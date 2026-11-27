@@ -67,7 +67,7 @@ the README on every merge because `make count --check-readme` enforces it.
 
 Cheapest breadth: the controls exist, the document label or edition is what is missing.
 
-- Edition bumps: CSA CCM 4.0 to 4.1.0, ISO/IEC 27701:2019 to 2025, PCI DSS 4.0 to 4.0.1, SWIFT CSP 2024 to 2025
+- Edition bumps: CSA CCM 4.0 to 4.1.0, PCI DSS 4.0 to 4.0.1, SWIFT CSP 2024 to 2025
   (all need a licensed or login-gated document).
 - Profile gates on existing modules: nine PCI DSS SAQ profiles, NIST SP 800-53 Rev 4 beside Rev 5 (pending the
   decision on attested 800-53 modules).
@@ -182,7 +182,7 @@ Profile counts in brackets are the number of SCF columns collapsed into that doc
 | ISO \| 27002 \| 2022 | covered | frameworks/management/iso27001: all 93 Annex A controls under the 2022 numbering with an iso27002 view (titles and attributes only; 35 fact-decided, 58 attested) |
 | ISO \| 27017 \| 2015 | gap |  |
 | ISO \| 27018 \| 2025 | gap |  |
-| ISO \| 27701 \| 2025 | partial | frameworks/privacy/iso27701 is 2019; SCF maps 2025 |
+| ISO \| 27701 \| 2025 | partial | frameworks/privacy/iso27701 is on the 2025 edition (108 items, ids from public pages: publisher preview for clauses 4-10, three corroborating sources for the 78 Annex A controls); text and requirement wording not licensed (bring your own licence) |
 | ISO \| 29100 \| 2024 | gap |  |
 | ISO \| 31000 \| 2018 | gap |  |
 | ISO \| 31010 \| 2009 | gap |  |

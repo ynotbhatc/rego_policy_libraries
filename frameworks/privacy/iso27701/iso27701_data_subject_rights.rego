@@ -18,7 +18,7 @@ package iso27701.data_subject_rights
 
 import rego.v1
 
-# View over data.iso27701.main: the per-control results of Obligations to PII principals: 7.3.1-7.3.10 (controllers) and 8.3.1 (processors).
+# View over data.iso27701.main: the per-control results of obligations to PII principals in ISO/IEC 27701:2025: A.1.3.2-A.1.3.11 (controllers) and A.2.3.2 (processors).
 # Every control is evaluated once, in iso27701_main.rego; this package keeps its earlier name and its
 # violations / compliant / compliance_report rules for callers that read one area.
 

@@ -335,7 +335,7 @@
    },
    "iso27701": {
     "label": "experimental",
-    "evidence": "Not validated: 108 controls of ISO/IEC 27701:2019 compiled from public secondary sources (publisher preview table of contents, NQA analyses, NIST crosswalk), not checked against the purchased standard; 5 clause 6 ids unconfirmed. Never run on real evidence.",
+    "evidence": "Not validated: 108 items of ISO/IEC 27701:2025 (30 clause 4-10 rows from the publisher preview, 78 Annex A controls corroborated by three public sources), not checked against the purchased standard; the 2019 correspondence is single-source. Never run on real evidence.",
     "modules": "frameworks/privacy/iso27701"
    },
    "iso_42001": {

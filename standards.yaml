@@ -493,7 +493,7 @@ frameworks:
       - {standard: ISO/IEC 27001, version: "2022", publisher: ISO/IEC, literal: "ISO/IEC 27001:2022", check: {method: manual, url: "https://www.iso.org/standard/27001", note: "iso.org blocks scripted fetches (403)"}}
   iso27701:
     standards:
-      - {standard: ISO/IEC 27701, version: "2019", publisher: ISO/IEC, literal: "27701:2019", check: {method: manual, url: "https://www.iso.org/standard/27701", note: "2019 edition, 108 controls compiled 2026-11-22 from public secondary sources (not the purchased text; 5 ids unconfirmed); the 2025 standalone edition renumbers Annex A and is not covered"}}
+      - {standard: ISO/IEC 27701, version: "2025", publisher: ISO/IEC, literal: "27701:2025", check: {method: manual, url: "https://www.iso.org/standard/27701", note: "2025 second edition (standalone), 108 items rebuilt 2026-11-27: 30 clause 4-10 rows (publisher preview) + 78 Annex A controls (ids corroborated by three public sources, not the purchased text); 2019 ids kept as legacy_id_2019; iso.org and the ISO online browsing platform answer 403 to scripted requests"}}
   iso_42001:
     standards:
       - {standard: ISO/IEC 42001, version: "2023", publisher: ISO/IEC, literal: "ISO/IEC 42001:2023", check: {method: manual, url: "https://www.iso.org/standard/42001"}}
@@ -675,6 +675,7 @@ registry_rows:
   "K8s Pod Security Standards": [pss_kubernetes]
   "PCI DSS": [pci_dss]
   "ISO/IEC 27001": [iso27001]
+  "ISO/IEC 27701": [iso27701]
   "ISO/IEC 42001": [iso_42001]
   "SOC 2 (TSC)": [soc2]
   "HIPAA Security Rule": [hipaa]

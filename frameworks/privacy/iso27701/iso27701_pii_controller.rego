@@ -18,7 +18,7 @@ package iso27701.pii_controller
 
 import rego.v1
 
-# View over data.iso27701.main: the per-control results of Annex A / clause 7: PII controllers.
+# View over data.iso27701.main: the per-control results of ISO/IEC 27701:2025 Annex A Table A.1: PII controllers.
 # Every control is evaluated once, in iso27701_main.rego; this package keeps its earlier name and its
 # violations / compliant / compliance_report rules for callers that read one area.
 
