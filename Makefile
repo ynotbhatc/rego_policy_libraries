@@ -149,6 +149,7 @@ check-generated: check-no-data check-standards
 	@OPA=$(OPA) python3 scripts/gen_govramp_framework_maps.py --check
 	@OPA=$(OPA) python3 scripts/gen_txramp_framework_maps.py --check
 	@OPA=$(OPA) python3 scripts/gen_owasp_asvs_index.py --check
+	@OPA=$(OPA) python3 scripts/gen_ens_index.py --check
 	@python3 scripts/gen_nist_framework_maps.py --check
 
 # one JSON Schema per framework key for the facts its module reads, generated from the rule tables, the collector
