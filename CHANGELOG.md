@@ -18,6 +18,12 @@ The module now follows the Customer Security Controls Framework v2026 (document 
 - [ ] **Report.** `version` is `CSCF v2026`; new fields `document_date`, `assessed_scope`, `passed_controls`, `not_applicable_controls`, `mandatory_controls_in_scope`, `advisory_controls_in_scope`, `mandatory_failed_controls`, `advisory_failed_controls`, `control_results`. `total_controls` stays 32 and passed + failed + not applicable always equals it; `failed_controls` now counts failed controls (it used to count findings, clamped at 32). `user_type` in the report is the assessed type or `"unknown"`. Findings no longer carry a fixed `(M)` or `(A)` tag from the v2024 table: the tag follows the control's status for the declared type (1.2, 1.3 and 2.7 are advisory for B; 6.2 and 6.3 for A4). Mandatory controls decide `compliant`; an advisory control whose evidence is missing is a failed advisory control, never a pass.
 - Per-type totals (derived from the document's summary table, p.28 and the per-control headers; the document states only 32, 26 and 6): A1 25 mandatory, 6 advisory, 1 not applicable; A2 25, 6, 1; A3 24, 6, 2; A4 21, 8, 3; B 16, 7, 9.
 
+### Added — ISO/IEC 27017:2026 and ISO/IEC 27018:2019 as deltas on ISO/IEC 27001 (2026-11-27)
+- **`iso_27017.main.compliance_report`** (framework key `iso_27017`, `frameworks/management/iso_27017/`, beside `iso27001`). The second edition of ISO/IEC 27017 (2026-07; replaces the 2015 edition, which is not covered) adds 4 cloud controls marked CLD: 5.38, 5.39, 8.35 and 8.36. The module takes one attested result per control and per role: `input.iso_27017.role` (`customer`, `provider` or `both`; missing or unknown is a finding and `both` is assessed), `input.iso_27017.controls` (control id to role to boolean) and `input.iso_27017.not_applicable` (control id to role to a non-empty reason). Only boolean `true` passes; a missing, null or non-boolean result is a finding naming the control and the role; a result for the role outside the declared one is ignored and listed. `total_controls` is 4. Which role each control addresses is not shown in the public contents and is unverified, so a result is asked for every role in scope.
+- **`iso_27018.main.compliance_report`** (framework key `iso_27018`, `frameworks/privacy/iso_27018/`, beside `iso27701`). ISO/IEC 27018:2019 Annex A has 25 extended controls (A.2.1 to A.12.2) for a public cloud PII processor. `input.iso_27018.public_cloud_pii_processor` must be a boolean (missing or other: a finding and the 25 are assessed; `false`: every control is not applicable with `not_applicable_reason`, `applicable` false and `compliant` false), `input.iso_27018.controls` (id to boolean) and `input.iso_27018.not_applicable` (id to reason). **A newer edition exists and is not covered:** ISO/IEC 27018:2025 (2025-08) is aligned with ISO/IEC 27002:2022 and its Annex A identifiers are not in any public preview found, so they are unverified.
+- **Link to ISO/IEC 27001.** Both modules are deltas: they do not re-evaluate Annex A. Each requires `iso27001_isms_in_place` (boolean): an ISO/IEC 27001 ISMS covering the cloud service is in place; missing, null, non-boolean or false is a finding and `compliant` is false. Run `iso27001.main` for the base.
+- **Licence treatment.** ISO text is copyrighted; the modules carry control identifiers, clause numbers and their own short labels only, with a note in `NOTICE`. `scripts/gen_iso_cloud_index.py` writes both indexes from `scripts/iso_cloud_controls.json` (source URLs, fetch dates, sha256 of the public contents pages, and the list of unverified facts) and is wired into `make check-generated`.
+
 ### Fixed — bad evidence never passes: every yes/no fact passes only as boolean `true` (audit 2026-11-24)
 Breaking for collectors across most of the library. Before this release a fact sent as the string `"false"`, `"no"` or `"true"`, as null, as 0 or 1, or left out could clear a finding, and the report said compliant. Now a yes/no fact passes only as the JSON boolean `true`; a missing, null or wrong-typed fact fails the control and the finding names the problem (`evidence missing: <path> not collected`, `evidence invalid: <path> is not a boolean (got string)`). A number sent as a string no longer passes where a number is required, and a missing number no longer defaults to a passing value. A fact that switches an obligation off must be stated (`false`), never inferred from a missing field. The bad-input harness (`make check-bad-input`) now feeds every entrypoint empty input, string and null versions of every input path its sources read, and mutated copies of its all-pass fixtures: on the previous main it reported 3,101 failures; it reports 0 known failures now, and 361 accepted cases (291 lines in `scripts/bad_input_accepted.txt`), each with a written reason citing the standard, the rule id or the collector contract (`scripts/bad_input_accepted.txt`). The unit-test count rose from 43,926 to 46,565; every test finishes inside the 30-second cap on OPA 1.10.0 as well as 1.22.4 (the long sweeps run in slices, each file with a test that the slices cover the whole set). A valid all-true input still passes as before. Control ids, citations and declared totals are unchanged except where listed under Changed.
 
@@ -237,6 +243,7 @@ Breaking for collectors of the frameworks below: facts must be JSON booleans, an
   below the top-level directory>` to `data.<top-level directory>.<path>`; no module reads it.
 - Not changed: the bundle published to GHCR excludes `crosswalk/` and every `*.json`
   (`.github/workflows/publish-ghcr.yml`), so it carries neither the crosswalk packages nor their data.
+
 ### Added — generated JSON Schemas for framework input facts, with a validator (2026-11-22)
 - `schemas/input/<framework key>/schema.json`: one JSON Schema (draft 2020-12) per `data.<key>.main.compliance_report`
   entrypoint for the facts the module reads, with `schemas/index.json` listing every key, its derivation and its
@@ -252,6 +259,7 @@ Breaking for collectors of the frameworks below: facts must be JSON booleans, an
 - `make check-generated` now runs `gen_input_schemas.py --check`: a stale schema fails, and so does a self-test
   (each key's all-pass fixture validates; a re-spelled key and a wrong-typed value are flagged).
 - Docs: `docs/INPUT_SCHEMAS.md`. No policy, entrypoint or report changes.
+
 ### Added — SOC 2: checks for the 12 optional criteria that had none (2026-11-22)
 - `soc2.criteria` now covers every one of the 61 criteria: all 28 criteria of the optional categories are
   evaluated for the categories in scope (was 16). `coverage.optional_criteria_not_mapped` is now empty.
@@ -397,6 +405,7 @@ Breaking for collectors of the frameworks below: facts must be JSON booleans, an
   finding is 99.78 %, which rounded to 100 beside `compliant == false`; it now reports 99.
 - `test_gate_transparent_when_facts_supplied` no longer requires a non-zero percentage from one supplied fact
   (1 of 445 rounds to 0); it requires a passed control and fewer failures than controls.
+
 ### Changed — CISA SCuBA M365 follows ScubaGear v2.0.0: Defender baseline replaced by Security Suite, Defender kept as a deprecated shim (2026-11-21, issue #341)
 
 - `benchmarks/scuba/m365` now implements every active policy of the ScubaGear v2.0.0 baselines (2026-10-22): 109
@@ -696,6 +705,7 @@ the 800-53B Low, Moderate and High baselines and the FedRAMP Rev 5 Low, Moderate
   reaches its 800-53 controls in `crosswalk.correlation` and the OSCAL baseline coverage.
 - Windows Server 2016 / 2019 stay unmapped: DISA retired both in July 2026 and their XCCDF is not in the
   compilation.
+
 ### Added — waivers: required fields, maximum time to live, expiring soon
 
 - `governance/exceptions/waivers.rego` reads optional site settings at `data.waivers.settings`:
@@ -717,6 +727,7 @@ the 800-53B Low, Moderate and High baselines and the FedRAMP Rev 5 Low, Moderate
   `not_reviewed`. An unrecognised status counts as Open, and a report without facts contributes Open rules.
 - Known gap: the crosswalk map predates the rule ids of the current RHEL 10, Ubuntu 24.04 and Windows Server
   2016 / 2019 modules; those rules are reported as unmapped until the map is regenerated.
+
 ### Added — NIST SP 800-53 Rev 5: every Low and Moderate baseline control
 
 The module evaluates 370 ids (was 266): 255 base controls and 115 enhancements, which is every control the
@@ -802,6 +813,7 @@ direction, 18 were incomplete, 11 failed open, 3 mishandled Not Applicable), 31 
 per rule (621 tests). The input contract changed (new fact paths and `input.attest.<key>` attestations, listed in the
 generator table); the collector must follow. `stamp_catalog.py rhel_9` is refused. The derived rhel_10 / Oracle Linux
 modules are unchanged until they are regenerated.
+
 ### Added — per-control results: every control's outcome, passes included
 
 Auditors asked for a record of what passed, not only what failed. `compliance_report` now carries `control_results`:
