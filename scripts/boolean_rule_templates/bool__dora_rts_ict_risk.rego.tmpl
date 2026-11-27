@@ -1,0 +1,10 @@
+# Variant bool__dora_rts_ict_risk: first registered from frameworks/financial/dora/dora_rts_ict_risk.rego (root rule _bool).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.bool__dora_rts_ict_risk
+
+import rego.v1
+
+_bool(x) := x if is_boolean(x)
+
+else := "undeclared"

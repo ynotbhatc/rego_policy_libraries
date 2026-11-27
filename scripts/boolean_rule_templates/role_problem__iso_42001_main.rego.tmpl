@@ -1,0 +1,23 @@
+# Variant role_problem__iso_42001_main: first registered from governance/iso_42001/iso_42001_main.rego (root rule _role_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _input
+package boolean_rule_templates.role_problem__iso_42001_main
+
+import rego.v1
+
+_role_problem := "evidence missing — input.organization_role not collected" if {
+	_fact(["organization_role"]) == null
+}
+
+_role_problem := sprintf("evidence invalid — input.organization_role is not a non-empty string (got %s)", [type_name(role)]) if {
+	role := _fact(["organization_role"])
+	role != null
+	not _nonempty_string(role)
+}
+
+_fact(path) := object.get(_input, path, null)
+
+_nonempty_string(value) if {
+	is_string(value)
+	trim_space(value) != ""
+}

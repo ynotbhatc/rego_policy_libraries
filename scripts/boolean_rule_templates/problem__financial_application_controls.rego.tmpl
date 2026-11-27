@@ -1,0 +1,17 @@
+# Variant problem__financial_application_controls: first registered from frameworks/financial/sox/application_controls/financial_application_controls.rego (root rule _problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _ref _sox
+package boolean_rule_templates.problem__financial_application_controls
+
+import rego.v1
+
+_problem(path) := sprintf("evidence missing: %s not collected", [_ref(path)]) if {
+	_fact(path) == null
+}
+
+_problem(path) := sprintf("%s is not a boolean (got %s)", [_ref(path), type_name(_fact(path))]) if {
+	_fact(path) != null
+	not is_boolean(_fact(path))
+}
+
+_fact(path) := object.get(_sox, split(path, "."), null)

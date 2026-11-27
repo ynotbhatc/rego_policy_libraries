@@ -1,0 +1,10 @@
+# Variant sign_in_readable__admin_center_validation: first registered from benchmarks/cis/saas/m365_v7/admin_center_validation.rego (root rule _sign_in_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: sign_in_state
+package boolean_rule_templates.sign_in_readable__admin_center_validation
+
+import rego.v1
+
+_sign_in_readable(oid) if not sign_in_state[oid]
+
+_sign_in_readable(oid) if is_boolean(sign_in_state[oid].account_enabled)

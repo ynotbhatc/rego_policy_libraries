@@ -1,0 +1,8 @@
+# Variant has_bool__cmmc_access_control: first registered from frameworks/federal/cmmc/cmmc_access_control.rego (root rule _has_bool).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.has_bool__cmmc_access_control
+
+import rego.v1
+
+_has_bool(x, key) if is_boolean(object.get(x, key, null))

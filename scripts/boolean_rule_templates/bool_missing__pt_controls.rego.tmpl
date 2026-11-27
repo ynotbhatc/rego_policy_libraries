@@ -1,0 +1,8 @@
+# Variant bool_missing__pt_controls: first registered from frameworks/federal/nist/sp_800_53/pii_processing_transparency/pt_controls.rego (root rule _bool_missing).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _val _p
+package boolean_rule_templates.bool_missing__pt_controls
+
+import rego.v1
+
+_bool_missing(sec, reqs) := {_p(array.concat(sec, [k])) | some k, _ in reqs; not is_boolean(_val(array.concat(sec, [k])))}

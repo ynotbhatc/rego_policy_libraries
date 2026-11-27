@@ -1,0 +1,8 @@
+# Variant attested__dfars_7012_main: first registered from frameworks/federal/dfars_7012/dfars_7012_main.rego (root rule _attested).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _in
+package boolean_rule_templates.attested__dfars_7012_main
+
+import rego.v1
+
+_attested(id) if _in.obligations[id] == true

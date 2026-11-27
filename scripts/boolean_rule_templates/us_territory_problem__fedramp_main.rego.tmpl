@@ -1,0 +1,16 @@
+# Variant us_territory_problem__fedramp_main: first registered from frameworks/federal/fedramp/fedramp_main.rego (root rule _us_territory_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.us_territory_problem__fedramp_main
+
+import rego.v1
+
+_us_territory_problem(location) := "" if {
+	is_object(location)
+	location.us_territory == false
+} else := " [evidence missing: us_territory not collected for this location]" if {
+	is_object(location)
+	object.get(location, "us_territory", null) == null
+} else := sprintf(" [evidence invalid: us_territory is not a boolean (got %s)]", [type_name(location.us_territory)]) if {
+	is_object(location)
+} else := sprintf(" [evidence invalid: the location entry is not an object (got %s)]", [type_name(location)])

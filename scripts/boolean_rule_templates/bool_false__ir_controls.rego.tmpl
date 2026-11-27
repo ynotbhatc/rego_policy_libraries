@@ -1,0 +1,13 @@
+# Variant bool_false__ir_controls: first registered from frameworks/federal/nist/sp_800_53/incident_response/ir_controls.rego (root rule _bool_false).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _get
+package boolean_rule_templates.bool_false__ir_controls
+
+import rego.v1
+
+_bool_false(checks) := {sprintf("%s (%s is false)", [c[1], _path(c[0])]) |
+	some c in checks
+	_get(c[0]) == false
+}
+
+_path(p) := concat("", ["input.ir_controls.", p])

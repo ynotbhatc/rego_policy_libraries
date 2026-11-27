@@ -1,0 +1,17 @@
+# Variant row_problem__cis_mysql_8: first registered from benchmarks/cis/mysql/cis_mysql_8.rego (root rule _row_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.row_problem__cis_mysql_8
+
+import rego.v1
+
+_row_problem(v, type) := "not collected" if {
+	type != "any"
+	v == null
+}
+
+_row_problem(v, type) := sprintf("is not a %s (got %s)", [type, type_name(v)]) if {
+	type != "any"
+	v != null
+	type_name(v) != type
+}

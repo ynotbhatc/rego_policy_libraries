@@ -1,0 +1,8 @@
+# Variant bool_unmet__pt_controls: first registered from frameworks/federal/nist/sp_800_53/pii_processing_transparency/pt_controls.rego (root rule _bool_unmet).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _val
+package boolean_rule_templates.bool_unmet__pt_controls
+
+import rego.v1
+
+_bool_unmet(sec, reqs) := {d | some k, d in reqs; _val(array.concat(sec, [k])) == false}

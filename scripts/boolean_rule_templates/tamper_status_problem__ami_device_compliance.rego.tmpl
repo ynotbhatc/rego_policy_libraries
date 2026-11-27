@@ -1,0 +1,14 @@
+# Variant tamper_status_problem__ami_device_compliance: first registered from frameworks/critical_infrastructure/ami/device_compliance/ami_device_compliance.rego (root rule _tamper_status_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.tamper_status_problem__ami_device_compliance
+
+import rego.v1
+
+_tamper_status_problem(device) := "" if {
+	object.get(device, ["security", "tamper_status"], false) == false
+} else := " (evidence missing: security.tamper_status is null)" if {
+	device.security.tamper_status == null
+} else := sprintf(" (evidence invalid: security.tamper_status %q is not a recognised status, expected ok or tamper_detected (got string))", [device.security.tamper_status]) if {
+	is_string(device.security.tamper_status)
+} else := sprintf(" (evidence invalid: security.tamper_status is not a non-empty string (got %s))", [type_name(device.security.tamper_status)])

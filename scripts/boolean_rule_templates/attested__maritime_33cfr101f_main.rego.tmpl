@@ -1,0 +1,8 @@
+# Variant attested__maritime_33cfr101f_main: first registered from frameworks/critical_infrastructure/maritime_33cfr101f/maritime_33cfr101f_main.rego (root rule _attested).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _given
+package boolean_rule_templates.attested__maritime_33cfr101f_main
+
+import rego.v1
+
+_attested(id) if _given[id] == true

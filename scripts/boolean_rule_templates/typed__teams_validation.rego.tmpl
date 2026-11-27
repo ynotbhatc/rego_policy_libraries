@@ -1,0 +1,18 @@
+# Variant typed__teams_validation: first registered from benchmarks/cis/saas/m365_v7/teams_validation.rego (root rule _typed).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.typed__teams_validation
+
+import rego.v1
+
+_typed(v, field) if {
+	field in STRING_FIELDS
+	is_string(v)
+}
+
+_typed(v, field) if {
+	not field in STRING_FIELDS
+	is_boolean(v)
+}
+
+STRING_FIELDS := {"AutoAdmittedUsers", "MeetingChatEnabledType", "DesignatedPresenterRoleMode", "ExternalAccessWithTrialTenants"}

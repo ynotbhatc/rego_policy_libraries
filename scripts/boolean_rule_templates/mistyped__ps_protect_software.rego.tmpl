@@ -1,0 +1,14 @@
+# Variant mistyped__ps_protect_software: first registered from frameworks/federal/nist_ssdf/ps_protect_software.rego (root rule _mistyped).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.mistyped__ps_protect_software
+
+import rego.v1
+
+_mistyped(path) if {
+	value := object.get(input, path, _absent)
+	value != _absent
+	not is_boolean(value)
+}
+
+_absent := "__absent__"

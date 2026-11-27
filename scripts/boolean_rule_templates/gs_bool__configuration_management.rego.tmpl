@@ -1,0 +1,12 @@
+# Variant gs_bool__configuration_management: first registered from benchmarks/stig/rhel_9/configuration_management.rego (root rule _gs_bool).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _str
+package boolean_rule_templates.gs_bool__configuration_management
+
+import rego.v1
+
+_gs_bool(path) := lower(s) if s := _str(path)
+
+_gs_bool(path) := "true" if object.get(input, path, null) == true
+
+_gs_bool(path) := "false" if object.get(input, path, null) == false
