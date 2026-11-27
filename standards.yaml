@@ -457,7 +457,7 @@ frameworks:
       - {standard: PCI DSS, version: v4.0.1, publisher: PCI SSC, literal: "PCI DSS v4.0.1", check: {method: page_regex, url: "https://www.pcisecuritystandards.org/document_library/", pattern: 'PCI[ -]DSS v?(\d+\.\d+(?:\.\d+)?)'}}
   swift_csp:
     standards:
-      - {standard: SWIFT Customer Security Controls Framework (CSCF), version: v2024, publisher: SWIFT, literal: "Customer Security Controls Framework (CSCF) v2024", check: {method: manual, url: "https://www.swift.com/myswift/customer-security-programme-csp", note: "annual CSCF each July; swift.com blocks scripted fetches (403). Module is behind: v2026 is the current attestation year"}}
+      - {standard: SWIFT Customer Security Controls Framework (CSCF), version: v2026, publisher: SWIFT, literal: "Customer Security Controls Framework (CSCF) v2026", check: {method: manual, url: "https://www.swift.com/myswift/customer-security-programme-csp", note: "annual CSCF each July; swift.com blocks scripted fetches (403). Module pins v2026 (document dated 01 July 2025, attestations July to December 2026); v2027 is published for the 2027 cycle and is not modelled"}}
   dora:
     standards:
       - {standard: DORA Regulation (EU) 2022/2554, version: 2022/2554, publisher: EU, literal: "Regulation (EU) 2022/2554", check: {method: manual, url: "https://eur-lex.europa.eu/eli/reg/2022/2554/oj"}}
