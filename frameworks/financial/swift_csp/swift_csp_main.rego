@@ -6,12 +6,12 @@
 #   source: swift
 #   domains: [financial, banking]
 #   coverage:
-#     checks: 45
-#     cited: 23
+#     checks: 103
+#     cited: 32
 #     expected: 32
-#     found: 45
+#     found: 32
 #     scope: directory
-#     density: over
+#     density: full
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report

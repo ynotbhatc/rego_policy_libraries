@@ -2,7 +2,7 @@
  "version": "2.5.0",
  "oscal-version": "1.2.3",
  "frameworks": 193,
- "controls": 25070,
+ "controls": 25083,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -1302,7 +1302,7 @@
   {
    "framework": "swift_csp",
    "file": "catalogs/swift_csp.json",
-   "controls": 23,
+   "controls": 36,
    "modules": 1,
    "uuid": "7e738ee0-10bb-5be5-aed7-d9539819e265"
   },

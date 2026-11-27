@@ -1745,7 +1745,7 @@
   "swift_csp": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/swift_csp/schema.json",
-   "known_paths": 99,
+   "known_paths": 126,
    "required_paths": 0,
    "source": [
     "frameworks/financial/swift_csp/"

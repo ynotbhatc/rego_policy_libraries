@@ -604939,7 +604939,7 @@
      {
       "uuid": "c20945bd-9d12-5493-87d3-de05c2657989",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/swift_csp.json",
-      "description": "Controls of swift_csp evaluated by the Rego Policy Libraries (23 controls, 1 Rego modules).",
+      "description": "Controls of swift_csp evaluated by the Rego Policy Libraries (36 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -604949,13 +604949,13 @@
       ],
       "implemented-requirements": [
        {
-        "uuid": "c009464f-9a25-5b62-97c2-b8177b35f75f",
-        "control-id": "swift_csp-SWIFT-CSP-1.1-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): SWIFT infrastructure not isolated in a secure zone separate from general IT",
+        "uuid": "b2fa64bc-a7a0-5e4b-acc1-735049235d80",
+        "control-id": "swift_csp-1.1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Swift infrastructure not isolated in a secure zone separate from the general IT environment",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 1.1(M)"
+          "value": "1.1"
          },
          {
           "name": "rego-package",
@@ -604974,13 +604974,13 @@
         ]
        },
        {
-        "uuid": "adb32cf0-49f1-5301-8c4d-7b93673023d3",
-        "control-id": "swift_csp-SWIFT-CSP-1.2-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): OS privileged accounts on SWIFT systems not restricted to minimum required",
+        "uuid": "c5070d56-a8d0-582e-af3a-8b0dd2f174d3",
+        "control-id": "swift_csp-1.2",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Administrator-level OS accounts on in-scope systems not restricted to the minimum required",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 1.2(M)"
+          "value": "1.2"
          },
          {
           "name": "rego-package",
@@ -604999,13 +604999,13 @@
         ]
        },
        {
-        "uuid": "481be288-b59b-570c-adec-b466701513cd",
-        "control-id": "swift_csp-SWIFT-CSP-1.3-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Virtualisation platform hosting SWIFT components not hardened",
+        "uuid": "60e95371-0a13-5cdf-b495-8f05cea204ce",
+        "control-id": "swift_csp-1.3",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Virtualisation platform hosting in-scope components not hardened",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 1.3(M)"
+          "value": "1.3"
          },
          {
           "name": "rego-package",
@@ -605024,13 +605024,13 @@
         ]
        },
        {
-        "uuid": "d2739bbd-85ac-5e2b-971b-8403342b4ce9",
-        "control-id": "swift_csp-SWIFT-CSP-1.4-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Internet access not restricted from SWIFT infrastructure zone",
+        "uuid": "e6f5b45e-5ec8-5576-b0e6-997e3b855e5f",
+        "control-id": "swift_csp-1.4",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Direct internet access from the secure zone and operator PCs not controlled",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 1.4(M)"
+          "value": "1.4"
          },
          {
           "name": "rego-package",
@@ -605049,13 +605049,13 @@
         ]
        },
        {
-        "uuid": "8ff83b9f-6149-57ee-afe8-f41ad24f6b23",
-        "control-id": "swift_csp-SWIFT-CSP-2.1-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): SWIFT data flows within internal network not protected with encryption",
+        "uuid": "d7119428-3294-5921-81b7-5505487fa55c",
+        "control-id": "swift_csp-1.5",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Customer connectivity infrastructure not isolated in a secure zone",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.1(M)"
+          "value": "1.5"
          },
          {
           "name": "rego-package",
@@ -605074,13 +605074,13 @@
         ]
        },
        {
-        "uuid": "820a70dc-8afa-5d37-8cfc-f5470b14ea84",
-        "control-id": "swift_csp-SWIFT-CSP-2.2-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): SWIFT software components not updated with latest security patches",
+        "uuid": "f0784619-bb8f-5d0d-9d05-5a1bb1439f1e",
+        "control-id": "swift_csp-2.1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Data flows between Swift-related components not protected for confidentiality",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.2(M)"
+          "value": "2.1"
          },
          {
           "name": "rego-package",
@@ -605099,13 +605099,13 @@
         ]
        },
        {
-        "uuid": "aeb80b53-3629-5a36-a45a-9fdd089daf98",
-        "control-id": "swift_csp-SWIFT-CSP-2.3-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Security hardening baseline not applied to SWIFT infrastructure systems",
+        "uuid": "e344d977-cd0c-5cc8-a74b-33a6f635ec32",
+        "control-id": "swift_csp-2.10",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Application hardening not applied to interfaces and connectors in the secure zone",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.3(M)"
+          "value": "2.10"
          },
          {
           "name": "rego-package",
@@ -605124,13 +605124,13 @@
         ]
        },
        {
-        "uuid": "13ae2973-131a-5a81-a448-e6250a78ebf0",
-        "control-id": "swift_csp-SWIFT-CSP-2.4-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Data flows between SWIFT infrastructure and back-office systems not encrypted",
+        "uuid": "f5d6bda0-5cf0-5843-a974-c59cbeb1de12",
+        "control-id": "swift_csp-2.11A",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): RMA controls restricting traffic to effective business counterparties not implemented",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.4(M)"
+          "value": "2.11A"
          },
          {
           "name": "rego-package",
@@ -605149,13 +605149,13 @@
         ]
        },
        {
-        "uuid": "193137d8-d244-5c19-943e-c85682c9bc1a",
-        "control-id": "swift_csp-SWIFT-CSP-2.5-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): SWIFT messages not integrity-protected for external transmission",
+        "uuid": "1312d436-4359-558d-87a3-d27aea06ce6b",
+        "control-id": "swift_csp-2.2",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): In-scope hardware and software outside vendor support or missing mandatory updates",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.5(M)"
+          "value": "2.2"
          },
          {
           "name": "rego-package",
@@ -605174,13 +605174,13 @@
         ]
        },
        {
-        "uuid": "24c1099d-0cd7-51ab-9554-1e5272ea9cdc",
-        "control-id": "swift_csp-SWIFT-CSP-2.6-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Operator sessions to SWIFT systems not encrypted",
+        "uuid": "68898d82-80f8-56d2-b75c-7ec2e58828d5",
+        "control-id": "swift_csp-2.3",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Hardening baseline not applied to in-scope systems",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.6(M)"
+          "value": "2.3"
          },
          {
           "name": "rego-package",
@@ -605199,13 +605199,13 @@
         ]
        },
        {
-        "uuid": "b3b4d0b2-6cbe-55fa-920b-b710198ef383",
-        "control-id": "swift_csp-SWIFT-CSP-2.7-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Vulnerability scanning of SWIFT infrastructure not conducted at least quarterly",
+        "uuid": "aa6bd7b1-3ef8-5cc6-b0e8-8b7a50ac1e9b",
+        "control-id": "swift_csp-2.4",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Flows between back-office first hops, bridging servers and the secure zone not protected for confidentiality, integrity and authentication",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.7(M)"
+          "value": "2.4"
          },
          {
           "name": "rego-package",
@@ -605224,13 +605224,13 @@
         ]
        },
        {
-        "uuid": "1555e42b-07b6-50a5-bb1b-354cc7579b2a",
-        "control-id": "swift_csp-SWIFT-CSP-2.8-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Outsourced SWIFT service provider not confirmed as CSCF compliant",
+        "uuid": "2d31f416-24eb-5049-b70c-41e7796a0b69",
+        "control-id": "swift_csp-2.5A",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Sensitive Swift data stored outside the secure zone not protected",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.8(M)"
+          "value": "2.5A"
          },
          {
           "name": "rego-package",
@@ -605249,13 +605249,13 @@
         ]
        },
        {
-        "uuid": "70f93574-ef14-5c11-b90a-7eee7cd5afe0",
-        "control-id": "swift_csp-SWIFT-CSP-4.1-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Strong password policy not enforced for all SWIFT system accounts",
+        "uuid": "e46496b8-25df-5146-8a01-0c7a4891e827",
+        "control-id": "swift_csp-2.6",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Interactive operator sessions not protected by a cryptographic protocol",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 4.1(M)"
+          "value": "2.6"
          },
          {
           "name": "rego-package",
@@ -605274,13 +605274,13 @@
         ]
        },
        {
-        "uuid": "f7024205-8577-5b98-9a7e-440108723faa",
-        "control-id": "swift_csp-SWIFT-CSP-5.1-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Least privilege not enforced for access to SWIFT systems",
+        "uuid": "6fd567b5-a3f7-5476-8036-09934b8cc10a",
+        "control-id": "swift_csp-2.7",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Vulnerability scanning not performed at least annually or after a significant change",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 5.1(M)"
+          "value": "2.7"
          },
          {
           "name": "rego-package",
@@ -605299,13 +605299,13 @@
         ]
        },
        {
-        "uuid": "df4fb328-9cd1-5e97-b2cb-4d10bf289692",
-        "control-id": "swift_csp-SWIFT-CSP-5.2-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Hardware authentication tokens not used for SWIFT Business Application access",
+        "uuid": "43839e69-86f4-5a28-ba2a-bdd491e9ce14",
+        "control-id": "swift_csp-2.8",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Outsourced Swift service provider not confirmed as meeting the CSCF",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 5.2(M)"
+          "value": "2.8"
          },
          {
           "name": "rego-package",
@@ -605324,13 +605324,13 @@
         ]
        },
        {
-        "uuid": "3e0ef7fb-0d9a-5418-bedc-9ee899a69e89",
-        "control-id": "swift_csp-SWIFT-CSP-5.4-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Stored credentials for SWIFT systems not encrypted",
+        "uuid": "0eb5d614-1364-5876-a0b2-01cad75fe9ec",
+        "control-id": "swift_csp-2.9",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Controls to detect, prevent or validate outbound transactions within normal business bounds not implemented",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 5.4(M)"
+          "value": "2.9"
          },
          {
           "name": "rego-package",
@@ -605349,13 +605349,13 @@
         ]
        },
        {
-        "uuid": "bfc0573d-8cbc-5eef-b88e-dc00799c05dc",
-        "control-id": "swift_csp-SWIFT-CSP-6.1-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Anti-malware software not deployed on all SWIFT infrastructure components",
+        "uuid": "c7cece79-009d-5b3e-8a7d-7fde6326156f",
+        "control-id": "swift_csp-3.1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Physical access to hosting sites and sensitive equipment not restricted",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 6.1(M)"
+          "value": "3.1"
          },
          {
           "name": "rego-package",
@@ -605374,13 +605374,13 @@
         ]
        },
        {
-        "uuid": "53ed738b-a5f2-58df-969d-4c1bd2834e3d",
-        "control-id": "swift_csp-SWIFT-CSP-6.4-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): All security events on SWIFT systems not captured in audit logs",
+        "uuid": "cdab21af-9d15-5c65-8ece-2dfa6f71c701",
+        "control-id": "swift_csp-4.1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Password policy covering length, complexity and validity not enforced on in-scope accounts",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 6.4(M)"
+          "value": "4.1"
          },
          {
           "name": "rego-package",
@@ -605399,13 +605399,13 @@
         ]
        },
        {
-        "uuid": "19447e53-f622-5ab1-b3d7-104c60d60b05",
-        "control-id": "swift_csp-SWIFT-CSP-7.1-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): SWIFT-specific cyber incident response plan not established",
+        "uuid": "14f2b0cd-a8a0-5fdf-8ff1-3cc64aa9ba0d",
+        "control-id": "swift_csp-4.2",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Multi-factor authentication not required for privileged access to in-scope systems",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 7.1(M)"
+          "value": "4.2"
          },
          {
           "name": "rego-package",
@@ -605424,13 +605424,13 @@
         ]
        },
        {
-        "uuid": "f58cdc8b-10ba-50c2-86f5-732e46a3452e",
-        "control-id": "swift_csp-SWIFT-CSP-7.2-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Annual security training not provided to personnel handling SWIFT systems",
+        "uuid": "759c6b11-169a-5f83-b465-7c37f55fd24d",
+        "control-id": "swift_csp-5.1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Least privilege not enforced for operator accounts",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 7.2(M)"
+          "value": "5.1"
          },
          {
           "name": "rego-package",
@@ -605449,13 +605449,13 @@
         ]
        },
        {
-        "uuid": "48ed715e-fbbd-53c2-a2c9-06dd73d024ff",
-        "control-id": "swift_csp-SWIFT-CSP-2.9-A",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Jump server not deployed for administrative access to SWIFT infrastructure",
+        "uuid": "6a9c598d-6b93-5490-bf97-cd0a3b1718aa",
+        "control-id": "swift_csp-5.2",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Token assignment, distribution and revocation not managed and tracked",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.9(A)"
+          "value": "5.2"
          },
          {
           "name": "rego-package",
@@ -605474,13 +605474,13 @@
         ]
        },
        {
-        "uuid": "70977beb-4635-5409-8ba4-3ec3332cb878",
-        "control-id": "swift_csp-SWIFT-CSP-6.2-A",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Transaction business controls not implemented to detect unusual payment patterns",
+        "uuid": "0d02b2c5-1e68-5318-acd6-fe8d18c62919",
+        "control-id": "swift_csp-5.3A",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Staff operating the Swift infrastructure not screened at appointment and periodically",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 6.2(A)"
+          "value": "5.3A"
          },
          {
           "name": "rego-package",
@@ -605499,13 +605499,338 @@
         ]
        },
        {
-        "uuid": "89731758-5a10-5f6e-8bc7-afe6f7c5282d",
-        "control-id": "swift_csp-SWIFT-CSP-6.3-A",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Software integrity of SWIFT applications not verified after installation",
+        "uuid": "aaab67e7-73d8-589f-83cd-dc1c260be478",
+        "control-id": "swift_csp-5.4",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Recorded passwords not held in a protected physical or logical repository",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 6.3(A)"
+          "value": "5.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f9d1ed29-ae66-5d56-8d0d-46cee7782f33",
+        "control-id": "swift_csp-6.1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Anti-malware not deployed on in-scope Windows systems",
+        "props": [
+         {
+          "name": "label",
+          "value": "6.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d24d4a4c-bb29-5873-bb55-728b81418b94",
+        "control-id": "swift_csp-6.2",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Software integrity of Swift-related components not checked at regular intervals",
+        "props": [
+         {
+          "name": "label",
+          "value": "6.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "81113496-9f22-5d3a-a8ea-ebfa7f26fbf4",
+        "control-id": "swift_csp-6.3",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Database integrity of transaction records not checked at regular intervals",
+        "props": [
+         {
+          "name": "label",
+          "value": "6.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "35e541c7-6212-54b5-bd8d-52e9d48630c3",
+        "control-id": "swift_csp-6.4",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Security events on in-scope components not captured in audit logs",
+        "props": [
+         {
+          "name": "label",
+          "value": "6.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "daf291ca-3936-5477-8582-3bf0b27ff53e",
+        "control-id": "swift_csp-6.5A",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Intrusion detection not implemented for network access to the Swift environment",
+        "props": [
+         {
+          "name": "label",
+          "value": "6.5A"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e7d5a2c0-4d17-5461-aef4-12721f08c8d9",
+        "control-id": "swift_csp-7.1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Cyber incident response plan covering the Swift environment not established",
+        "props": [
+         {
+          "name": "label",
+          "value": "7.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8dec45ec-baa7-5710-b1f1-1c8c4bbeddb1",
+        "control-id": "swift_csp-7.2",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Annual security awareness not provided to all staff with access to Swift-related systems",
+        "props": [
+         {
+          "name": "label",
+          "value": "7.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0cdf58fb-b1a1-53f8-8fd3-7983ae0509fa",
+        "control-id": "swift_csp-7.3A",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Penetration testing of the secure zone and Swift-related components not conducted regularly",
+        "props": [
+         {
+          "name": "label",
+          "value": "7.3A"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "686e5bb2-ba09-510e-a123-caf28ab0561f",
+        "control-id": "swift_csp-7.4A",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Scenario-based risk assessment not conducted regularly",
+        "props": [
+         {
+          "name": "label",
+          "value": "7.4A"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "be61179f-3d41-564a-a125-7022e456d9c7",
+        "control-id": "swift_csp-swift_csp.main-1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "swift_csp.main#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a1cffaa0-7994-512e-b44b-d81dd935dbdd",
+        "control-id": "swift_csp-swift_csp.main-2",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "swift_csp.main#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b4bb4ca6-9449-58eb-95cf-7a01abcb9a68",
+        "control-id": "swift_csp-swift_csp.main-3",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "swift_csp.main#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c23b658f-9843-5c94-b85b-98059b0a573b",
+        "control-id": "swift_csp-swift_csp.main-4",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "swift_csp.main#4"
          },
          {
           "name": "rego-package",
