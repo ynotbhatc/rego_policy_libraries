@@ -2,7 +2,7 @@
  "version": "2.5.0",
  "oscal-version": "1.2.3",
  "frameworks": 193,
- "controls": 25070,
+ "controls": 25075,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -532,7 +532,7 @@
   {
    "framework": "cra",
    "file": "catalogs/cra.json",
-   "controls": 200,
+   "controls": 201,
    "modules": 17,
    "uuid": "e28f2559-4b74-57b5-96c3-d4535e0646ee"
   },
@@ -651,7 +651,7 @@
   {
    "framework": "enforcement_supply_chain",
    "file": "catalogs/enforcement_supply_chain.json",
-   "controls": 28,
+   "controls": 32,
    "modules": 1,
    "uuid": "b787ba49-f217-522f-ad70-dc203778875c"
   },

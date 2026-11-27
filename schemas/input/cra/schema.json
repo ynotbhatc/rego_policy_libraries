@@ -2,21 +2,118 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/cra/schema.json",
  "title": "Input facts for cra",
- "description": "Input paths referenced in the sources of frameworks/compliance/cra/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/compliance/cra/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "cra",
  "x-entrypoint": "data.cra.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/compliance/cra/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.cra_all_pass_fixture_test.fx",
  "type": "object",
  "properties": {
+  "_any": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "boolean",
+   "x-type-source": "fixture",
+   "examples": [
+    true
+   ]
+  },
+  "api": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "certificate_pinning": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "payload_encryption": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "tls_required": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "token_encryption": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "artifact": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "is_release": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "signature_verified": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "signed": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "signing_identity": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "issuer": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "https://token.actions.githubusercontent.com"
+       ]
+      }
+     }
+    }
+   }
+  },
   "assessment_date": {
-   "description": "Read in cra_main.rego."
+   "description": "Read in cra_main.rego.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "2026-11-27"
+   ]
   },
   "authorised_representative": {
    "description": "Read in cra_authorised_representative.rego.",
+   "type": "object",
    "properties": {
     "appointed": {
      "description": "Read in cra_authorised_representative.rego."
@@ -25,13 +122,19 @@
      "description": "Read in cra_authorised_representative.rego."
     },
     "manufacturer_outside_eu": {
-     "description": "Read in cra_authorised_representative.rego."
+     "description": "Read in cra_authorised_representative.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "required": {
      "description": "Read in cra_authorised_representative.rego."
     },
     "tasks": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "conformity_assessment_delegated": {
        "description": "Read in cra_authorised_representative.rego."
@@ -43,58 +146,588 @@
     }
    }
   },
+  "backup": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "encryption": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "enabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "integrity_verification": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "key_escrow": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "separate_keys": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   }
+  },
+  "build": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "build_service_used": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "hardened_platform": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "isolated_environment": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "non_falsifiable_provenance": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "scripted": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "service_generated_provenance": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "certificates": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "lifecycle": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "automated_renewal": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "expiry_monitoring": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "secure_generation": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "regular_renewal": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "revocation_checking": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "secure_storage": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "trusted_ca_only": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
   "conformity_assessment": {
    "description": "Read in cra_conformity_assessment.rego.",
+   "type": "object",
    "properties": {
     "ce_marking": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "affixed": {
-       "description": "Read in cra_conformity_assessment.rego."
+       "description": "Read in cra_conformity_assessment.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "notified_body_number_included": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "visible_legible_indelible": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "declaration_of_conformity": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
+      "includes_required_elements": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "prepared": {
-       "description": "Read in cra_conformity_assessment.rego."
+       "description": "Read in cra_conformity_assessment.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
+    "european_cyber_cert_scheme_used": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
     "notified_body": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "engaged": {
        "description": "Read in cra_conformity_assessment.rego."
       }
      }
     },
+    "procedure_selected": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
     "procedure_used": {
-     "description": "Read in cra_conformity_assessment.rego."
+     "description": "Read in cra_conformity_assessment.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "module_a"
+     ]
     },
     "product_class": {
-     "description": "Read in cra_conformity_assessment.rego."
+     "description": "Read in cra_conformity_assessment.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "default"
+     ]
     },
     "product_placed_on_market": {
-     "description": "Read in cra_conformity_assessment.rego."
+     "description": "Read in cra_conformity_assessment.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "reassessment_on_substantial_modification": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "cryptography": {
    "description": "Read in cra_crypto_evidence.rego.",
+   "type": "object",
    "properties": {
+    "algorithms_in_use": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "AES-256-GCM"
+      ]
+     },
+     "examples": [
+      [
+       "AES-256-GCM"
+      ]
+     ]
+    },
+    "approved_algorithms": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "AES-256-GCM"
+      ]
+     },
+     "examples": [
+      [
+       "AES-256-GCM"
+      ]
+     ]
+    },
+    "at_rest": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "database_encryption_enabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "disk_encryption_enabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "ciphers_in_use": {
-     "description": "Read in cra_crypto_evidence.rego."
+     "description": "Read in cra_crypto_evidence.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "AES-256-GCM"
+      ]
+     },
+     "examples": [
+      [
+       "AES-256-GCM"
+      ]
+     ]
+    },
+    "fips_validated": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "policy": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "approved": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "approved_algorithms": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "AES-256-GCM"
+        ]
+       },
+       "examples": [
+        [
+         "AES-256-GCM"
+        ]
+       ]
+      },
+      "communicated": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "encryption_requirements": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "key_management_addressed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "regularly_reviewed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     },
     "protocols_in_use": {
-     "description": "Read in cra_crypto_evidence.rego."
+     "description": "Read in cra_crypto_evidence.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "TLS1.3"
+      ]
+     },
+     "examples": [
+      [
+       "TLS1.3"
+      ]
+     ]
+    },
+    "quantum_resistance": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "assessment_completed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "migration_plan": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "timeline_defined": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     },
     "signing": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
+      "anti_rollback_enforced": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "hardware_backed_key_storage": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "in_use": {
-       "description": "Read in cra_crypto_evidence.rego."
+       "description": "Read in cra_crypto_evidence.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   }
+  },
+  "database": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "connections": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "certificate_validation": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ssl_required": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "encryption": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "at_rest": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "in_transit": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "key_rotation": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "transparent_encryption": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -102,80 +735,911 @@
   },
   "declaration_of_conformity": {
    "description": "Read in cra_declaration_of_conformity.rego.",
+   "type": "object",
    "properties": {
+    "additional_info": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "support_period_stated": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "authorised_representative": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
+      "name": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "postal_address": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "required": {
-       "description": "Read in cra_declaration_of_conformity.rego."
+       "description": "Read in cra_declaration_of_conformity.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "conformity_statement": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "references_cra": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "languages": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "translated_for_member_states": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "manufacturer": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "name": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "postal_address": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "notified_body": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
+      "certificate_reference": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "id_number": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "involved": {
-       "description": "Read in cra_declaration_of_conformity.rego."
+       "description": "Read in cra_declaration_of_conformity.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "name": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "object_description": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "sufficient_for_traceability": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "product_identification": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "model_id": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "serial_or_batch": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "signature": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "place_and_date": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "signatory_function": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "signatory_name": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "signed_for_manufacturer": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "standards": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "harmonised_standards_referenced": {
-       "description": "Read in cra_declaration_of_conformity.rego."
+       "description": "Read in cra_declaration_of_conformity.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "standard_dates_versions_included": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
+    },
+    "statement_of_sole_responsibility": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "dependencies": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "name": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "a"
+      ]
+     },
+     "version": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "1.0.0"
+      ]
+     },
+     "vulnerabilities": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "array",
+      "x-type-source": "fixture",
+      "items": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+      },
+      "examples": [
+       []
+      ]
+     }
+    }
+   }
+  },
+  "digital_signatures": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "code_signing": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "document_signing": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "non_repudiation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "timestamp_verification": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "distributor": {
    "description": "Read in cra_distributor_obligations.rego.",
+   "type": "object",
    "properties": {
+    "action": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "availability_suspended": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "manufacturer_informed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "assumed_manufacturer_obligations": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "cooperation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "cooperate_on_corrective_action": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "provide_info_on_request": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "corrective_action": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "severity": {
-       "description": "Read in cra_distributor_obligations.rego."
+       "description": "Read in cra_distributor_obligations.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "low"
+       ]
+      },
+      "taken": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "withdrawal_or_recall": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "handling": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "storage_preserves_compliance": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "non_conformity_confirmed": {
-     "description": "Read in cra_distributor_obligations.rego."
+     "description": "Read in cra_distributor_obligations.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "non_conformity_suspected": {
-     "description": "Read in cra_distributor_obligations.rego."
+     "description": "Read in cra_distributor_obligations.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "product_is_imported": {
-     "description": "Read in cra_distributor_obligations.rego."
+     "description": "Read in cra_distributor_obligations.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "product_modified_after_placement": {
-     "description": "Read in cra_distributor_obligations.rego."
+     "description": "Read in cra_distributor_obligations.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "risk_awareness": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
+      "market_surveillance_informed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "significant_risk_known": {
-       "description": "Read in cra_distributor_obligations.rego."
+       "description": "Read in cra_distributor_obligations.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "sold_under_own_brand": {
-     "description": "Read in cra_distributor_obligations.rego."
+     "description": "Read in cra_distributor_obligations.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "verification": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "ce_marking_present": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "declaration_of_conformity_provided": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "importer_identification_clear": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "manufacturer_identification_clear": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "user_instructions_provided": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   }
+  },
+  "encryption": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "application_data": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "configuration_files": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "sensitive_fields": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "data_at_rest": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "enabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "key_management_integrated": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "strong_algorithms": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "data_in_transit": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "certificate_validation": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "minimum_tls_version": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "perfect_forward_secrecy": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "tls_enforced": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "filesystem": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "full_disk_encryption": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "secure_boot": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     }
    }
   },
   "entity_name": {
-   "description": "Read in cra_main.rego."
+   "description": "Read in cra_main.rego.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "Example Manufacturer"
+   ]
+  },
+  "essential_requirements": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "access_protection": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "authentication_state_of_the_art": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "identity_access_management": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "attack_surface": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "external_interfaces_minimized": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "availability": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "dos_protection": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "essential_functions_preserved": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "confidentiality": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "data_at_rest_encrypted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "data_in_transit_encrypted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "data_deletion": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "secure_erase_available": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "data_minimization": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "only_necessary_data_processed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "default_config": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "allows_reset_to_secure_defaults": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "secure_out_of_box": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "exploitation_mitigation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "techniques_implemented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "integrity": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "code_signing_enforced": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "tamper_detection": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "logging": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "security_events_recorded": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "user_can_opt_out": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "security_by_design": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "documented_assessment": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "threat_modeled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "vulnerability_protection": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "automatic_updates_default": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "security_updates_distinct": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   }
   },
   "foss": {
    "description": "Read in cra_foss_exclusion.rego.",
+   "type": "object",
    "properties": {
     "claimed_exemption": {
-     "description": "Read in cra_foss_exclusion.rego."
+     "description": "Read in cra_foss_exclusion.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "distribution": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "claimant_integrates_into_own_commercial_product": {
        "description": "Read in cra_foss_exclusion.rego."
@@ -193,6 +1657,7 @@
     },
     "revenue": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "commercial_saas_hosting": {
        "description": "Read in cra_foss_exclusion.rego."
@@ -210,31 +1675,249 @@
     }
    }
   },
+  "hsm": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "available": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "cryptographic_operations": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "fips_140_2_level": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "key_generation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "key_storage": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "tamper_protection": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
   "importer": {
    "description": "Read in cra_importer_obligations.rego.",
+   "type": "object",
    "properties": {
+    "assumed_manufacturer_obligations": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "cooperation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "cooperate_with_authorities": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "documentation_available_10_years": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "corrective_action": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "severity": {
-       "description": "Read in cra_importer_obligations.rego."
+       "description": "Read in cra_importer_obligations.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "low"
+       ]
+      },
+      "taken_immediately": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "withdrawal_or_recall_initiated": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "handling": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "storage_transport_preserves_compliance": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "identification": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "name_on_product": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "postal_address_on_product": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "non_conformity_known": {
-     "description": "Read in cra_importer_obligations.rego."
+     "description": "Read in cra_importer_obligations.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "placed_under_own_brand": {
-     "description": "Read in cra_importer_obligations.rego."
+     "description": "Read in cra_importer_obligations.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "risk_awareness": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
+      "manufacturer_informed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "market_surveillance_informed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "product_presents_cyber_risk": {
-       "description": "Read in cra_importer_obligations.rego."
+       "description": "Read in cra_importer_obligations.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "significant_risk": {
-       "description": "Read in cra_importer_obligations.rego."
+       "description": "Read in cra_importer_obligations.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "verification": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "ce_marking_present": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "conformity_assessment_performed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "declaration_of_conformity_accompanies_product": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "technical_documentation_exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -242,50 +1925,673 @@
   },
   "incident_reporting": {
    "description": "Read in cra_incident_reporting.rego.",
+   "type": "object",
    "properties": {
     "actively_exploited_vuln_known": {
-     "description": "Read in cra_incident_reporting.rego."
+     "description": "Read in cra_incident_reporting.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "affected_users_notified": {
-     "description": "Read in cra_incident_reporting.rego."
+     "description": "Read in cra_incident_reporting.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "corrective_measure_available": {
-     "description": "Read in cra_incident_reporting.rego."
+     "description": "Read in cra_incident_reporting.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "csirt_coordinator_identified": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "days_since_corrective_measure_available": {
-     "description": "Read in cra_incident_reporting.rego."
+     "description": "Read in cra_incident_reporting.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      5
+     ]
     },
     "days_since_incident_notification": {
-     "description": "Read in cra_incident_reporting.rego."
+     "description": "Read in cra_incident_reporting.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      5
+     ]
+    },
+    "early_warning_sent": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "final_vuln_report_sent": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "hours_since_aware_of_incident": {
-     "description": "Read in cra_incident_reporting.rego."
+     "description": "Read in cra_incident_reporting.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      10
+     ]
     },
     "hours_since_aware_of_vuln": {
-     "description": "Read in cra_incident_reporting.rego."
+     "description": "Read in cra_incident_reporting.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      10
+     ]
+    },
+    "incident_final_report_sent": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "incident_notification_sent": {
-     "description": "Read in cra_incident_reporting.rego."
+     "description": "Read in cra_incident_reporting.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mitigation_guidance_provided": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "notification_machine_readable_where_appropriate": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "process_documented": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "process_tested_annually": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "severe_incident_occurred": {
-     "description": "Read in cra_incident_reporting.rego."
+     "description": "Read in cra_incident_reporting.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "users_impacted": {
-     "description": "Read in cra_incident_reporting.rego."
+     "description": "Read in cra_incident_reporting.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "vulnerability_notification_sent": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "iso27001": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "org_defined": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "max_key_lifetime_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
+      }
+     }
+    }
+   }
+  },
+  "key_management": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "destruction": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "documented_process": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "secure_deletion": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "verification_required": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "distribution": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "authentication_required": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "encrypted_channels": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "integrity_protected": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "generation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "approved_algorithms": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "documented_process": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "random_source_secure": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "sufficient_entropy": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "key_specifications": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "aes": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "bits": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          256
+         ]
+        }
+       }
+      }
+     }
+    },
+    "rotation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "automated_process": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "emergency_procedures": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "max_lifetime_days": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        90
+       ]
+      },
+      "regular_schedule": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "storage": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "access_controlled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "audit_logged": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "backup_encrypted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "hardware_security_modules": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "usage": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "access_restricted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "audit_logged": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "purpose_specific": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     }
    }
   },
   "manufacturer": {
    "description": "Read in cra_manufacturer_obligations.rego.",
+   "type": "object",
    "properties": {
+    "eol": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "end_of_support_notification_planned": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "essential_requirements": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "met": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "governance": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "product_security_role_assigned": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "market_surveillance": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "cooperation_committed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "reporting": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "process_to_enisa_documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "risk_assessment": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "in_technical_documentation": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "performed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "support_period": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "declared": {
-       "description": "Read in cra_manufacturer_obligations.rego."
+       "description": "Read in cra_manufacturer_obligations.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "years": {
-       "description": "Read in cra_manufacturer_obligations.rego."
+       "description": "Read in cra_manufacturer_obligations.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        5
+       ]
+      }
+     }
+    },
+    "third_party_components": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "due_diligence_performed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "vulnerabilities_monitored": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "user_information": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "instructions_provided": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "security_relevant_info_included": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "vulnerability_handling": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "lifetime_coverage": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   }
+  },
+  "network": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "https": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "enforced": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "hsts_enabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "secure_cookies": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "ssh": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "key_based_auth": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "protocol_version": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "strong_ciphers": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "vpn": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "certificate_based": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "strong_encryption": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -293,75 +2599,371 @@
   },
   "online_marketplace": {
    "description": "Read in cra_online_marketplace.rego.",
+   "type": "object",
    "properties": {
+    "affected_buyers_notified": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "authority_takedown_order_actioned": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
     "authority_takedown_order_hours_pending": {
-     "description": "Read in cra_online_marketplace.rego."
+     "description": "Read in cra_online_marketplace.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "authority_takedown_order_received": {
-     "description": "Read in cra_online_marketplace.rego."
+     "description": "Read in cra_online_marketplace.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "buyers_affected": {
-     "description": "Read in cra_online_marketplace.rego."
+     "description": "Read in cra_online_marketplace.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "cooperation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "with_authorities_documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     },
     "is_marketplace_provider": {
-     "description": "Read in cra_online_marketplace.rego."
+     "description": "Read in cra_online_marketplace.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "listing_removed": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "manufacturer_notified": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "non_compliant_listing_identified": {
-     "description": "Read in cra_online_marketplace.rego."
+     "description": "Read in cra_online_marketplace.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "process_documentation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "cra_process_documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     },
     "products_offered": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "includes_products_with_digital_elements": {
-       "description": "Read in cra_online_marketplace.rego."
+       "description": "Read in cra_online_marketplace.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "random_checks": {
      "description": "Read in cra_online_marketplace.rego.",
+     "type": "object",
      "properties": {
       "performed": {
-       "description": "Read in cra_online_marketplace.rego."
+       "description": "Read in cra_online_marketplace.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "sample_size_pct": {
-       "description": "Read in cra_online_marketplace.rego."
+       "description": "Read in cra_online_marketplace.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        10
+       ]
+      }
+     }
+    },
+    "reporting_channel": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists_for_consumers": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "severity": {
-     "description": "Read in cra_online_marketplace.rego."
+     "description": "Read in cra_online_marketplace.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "low"
+     ]
+    },
+    "single_point_of_contact": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "designated_for_authorities": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "designated_for_end_users": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "trader_due_diligence": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "cra_compliance_attested": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "identity_verified": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     }
    }
   },
   "oss_steward": {
    "description": "Read in cra_oss_steward.rego.",
+   "type": "object",
    "properties": {
     "actively_exploited_vuln_known": {
      "description": "Read in cra_oss_steward.rego."
     },
     "ensures_product_viability": {
-     "description": "Read in cra_oss_steward.rego."
+     "description": "Read in cra_oss_steward.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "involved_in_development": {
-     "description": "Read in cra_oss_steward.rego."
+     "description": "Read in cra_oss_steward.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "is_legal_person": {
-     "description": "Read in cra_oss_steward.rego."
+     "description": "Read in cra_oss_steward.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "not_manufacturer_of_product": {
-     "description": "Read in cra_oss_steward.rego."
+     "description": "Read in cra_oss_steward.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "oss_product_intended_for_commercial_activities": {
-     "description": "Read in cra_oss_steward.rego."
+     "description": "Read in cra_oss_steward.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "provides_development_infrastructure": {
-     "description": "Read in cra_oss_steward.rego."
+     "description": "Read in cra_oss_steward.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "provides_systematic_sustained_support": {
-     "description": "Read in cra_oss_steward.rego."
+     "description": "Read in cra_oss_steward.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "severe_incident_affecting_provided_infrastructure": {
      "description": "Read in cra_oss_steward.rego."
+    }
+   }
+  },
+  "pki": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "certificate_authority": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "audited": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "trusted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "certificate_policies": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "certificate_revocation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "crl_available": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ocsp_enabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   }
+  },
+  "policy": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "enforce_license_compliance": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "expected_source_uri_prefix": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "https://github.com/org/"
+     ]
+    },
+    "required_slsa_level": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
     }
    }
   },
@@ -369,63 +2971,1015 @@
    "description": "Read in cra_main.rego."
   },
   "product_name": {
-   "description": "Read in cra_main.rego."
+   "description": "Read in cra_main.rego.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "Example gateway"
+   ]
   },
-  "substantial_modification": {
-   "description": "Read in cra_substantial_modification.rego, cra_supply_chain_evidence.rego.",
+  "provenance": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
    "properties": {
-    "changes": {
+    "build_definition": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
-      "added_network_connectivity": {
-       "description": "Read in cra_substantial_modification.rego."
-      },
-      "cryptographic_primitive_changed": {
-       "description": "Read in cra_substantial_modification.rego."
-      },
-      "sbom_changed": {
-       "description": "Read in cra_substantial_modification.rego, cra_supply_chain_evidence.rego."
-      },
-      "security_relevant": {
-       "description": "Read in cra_substantial_modification.rego."
+      "external_parameters": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "ref_type": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "tag"
+         ]
+        },
+        "source_uri": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "https://github.com/org/repo"
+         ]
+        }
+       }
       }
      }
     },
+    "exists": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "predicate_type": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "https://slsa.dev/provenance/v1"
+     ]
+    },
+    "run_details": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "builder": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "id": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "https://github.com/actions/runner"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "sbom": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "components": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "license_concluded": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "MIT"
+        ]
+       },
+       "license_declared": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "MIT"
+        ]
+       },
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "a"
+        ]
+       },
+       "purl": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "pkg:generic/a@1"
+        ]
+       }
+      }
+     }
+    },
+    "creation_timestamp": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-01-01T00:00:00Z"
+     ]
+    },
+    "document_namespace": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "https://example.org/spdx/a"
+     ]
+    },
+    "format": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "SPDX-2.3"
+     ]
+    },
+    "present": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "source": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "verified_history": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "version_controlled": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "substantial_modification": {
+   "description": "Read in cra_substantial_modification.rego, cra_supply_chain_evidence.rego.",
+   "type": "object",
+   "properties": {
+    "assessment_process": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "criteria_published": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "reviewed_annually": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "changes": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "added_network_connectivity": {
+       "description": "Read in cra_substantial_modification.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "cryptographic_primitive_changed": {
+       "description": "Read in cra_substantial_modification.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "cryptographic_review_performed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "risk_assessment_updated": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "sbom_changed": {
+       "description": "Read in cra_substantial_modification.rego, cra_supply_chain_evidence.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "sbom_published_after_change": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "security_relevant": {
+       "description": "Read in cra_substantial_modification.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "users_notified": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "conformity_reassessment": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "performed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "scope_appropriate": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "declaration_of_conformity_reissued": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "documentation_updated": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
     "modification_classified_substantial": {
-     "description": "Read in cra_substantial_modification.rego."
+     "description": "Read in cra_substantial_modification.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "modifier_assumed_manufacturer_obligations": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "modifier_is_not_original_manufacturer": {
-     "description": "Read in cra_substantial_modification.rego."
+     "description": "Read in cra_substantial_modification.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "support_period_recommitted": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "technical_documentation": {
    "description": "Read in cra_technical_documentation.rego.",
+   "type": "object",
    "properties": {
+    "declaration_of_conformity": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "signed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "design": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "architecture_diagram": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "cybersecurity_controls_mapped": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "product": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "classification": {
-       "description": "Read in cra_technical_documentation.rego."
+       "description": "Read in cra_technical_documentation.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "default"
+       ]
+      }
+     }
+    },
+    "product_description": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "intended_purpose": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "support_period_declared": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "retention": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "available_on_request": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "maintained_10_years": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "risk_assessment": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "mitigations_documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "threats_identified": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "sbom": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "included": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "testing": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "results_documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "third_party_assessment": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "vuln_process": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
    }
   },
+  "user_information": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "cybersecurity_properties": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "described": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "decommissioning": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "guidance_provided": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "intended_purpose": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "described": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "security_environment_specified": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "languages": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "member_state_languages_covered": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "manufacturer": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "contact_for_vulnerability_reports": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "electronic_contact_provided": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "name_provided": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "postal_address_provided": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "product_identifier": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "batch_or_serial_provided": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "type_provided": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "version_provided": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "readability": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "appropriate_for_users": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "risks_and_threats": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "sbom_access": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "disclosed_to_user": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "single_point_of_contact": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "published": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "support_period": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "disclosed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "end_of_support_date_disclosed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "updates": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "access_method_disclosed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "installation_instructions": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   }
+  },
+  "vulnerabilities": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "kev_hits": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "unaddressed": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
   "vulnerability_handling": {
    "description": "Read in cra_vulnerability_handling.rego.",
+   "type": "object",
    "properties": {
+    "coordinated_disclosure": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "contact_point_provided": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "policy_published": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "disclosure": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "cve_assigned": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "public_disclosure_after_patch": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "expected_use_years": {
-     "description": "Read in cra_vulnerability_handling.rego."
+     "description": "Read in cra_vulnerability_handling.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      5
+     ]
+    },
+    "mitigation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "compensating_controls_documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "remediation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "process_documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "security_updates_provided_free": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "reporting_channel": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "sbom": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "components_documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "machine_readable_format": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "maintained": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     },
     "support_period_years": {
-     "description": "Read in cra_vulnerability_handling.rego."
+     "description": "Read in cra_vulnerability_handling.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      5
+     ]
+    },
+    "testing": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "regular_testing_performed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "test_results_reviewed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "update_distribution": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "secure_channel": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "timely_delivery": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     }
    }
   }
  },
  "additionalProperties": true,
  "x-known-paths": [
+  "_any",
+  "api",
+  "api.certificate_pinning",
+  "api.payload_encryption",
+  "api.tls_required",
+  "api.token_encryption",
+  "artifact",
+  "artifact.is_release",
+  "artifact.signature_verified",
+  "artifact.signed",
+  "artifact.signing_identity",
+  "artifact.signing_identity.issuer",
   "assessment_date",
   "authorised_representative",
   "authorised_representative.appointed",
@@ -435,39 +3989,198 @@
   "authorised_representative.tasks",
   "authorised_representative.tasks.conformity_assessment_delegated",
   "authorised_representative.tasks.essential_requirements_delegated",
+  "backup",
+  "backup.encryption",
+  "backup.encryption.enabled",
+  "backup.encryption.integrity_verification",
+  "backup.encryption.key_escrow",
+  "backup.encryption.separate_keys",
+  "build",
+  "build.build_service_used",
+  "build.hardened_platform",
+  "build.isolated_environment",
+  "build.non_falsifiable_provenance",
+  "build.scripted",
+  "build.service_generated_provenance",
+  "certificates",
+  "certificates.lifecycle",
+  "certificates.lifecycle.automated_renewal",
+  "certificates.lifecycle.expiry_monitoring",
+  "certificates.lifecycle.secure_generation",
+  "certificates.regular_renewal",
+  "certificates.revocation_checking",
+  "certificates.secure_storage",
+  "certificates.trusted_ca_only",
   "conformity_assessment",
   "conformity_assessment.ce_marking",
   "conformity_assessment.ce_marking.affixed",
+  "conformity_assessment.ce_marking.notified_body_number_included",
+  "conformity_assessment.ce_marking.visible_legible_indelible",
   "conformity_assessment.declaration_of_conformity",
+  "conformity_assessment.declaration_of_conformity.includes_required_elements",
   "conformity_assessment.declaration_of_conformity.prepared",
+  "conformity_assessment.european_cyber_cert_scheme_used",
   "conformity_assessment.notified_body",
   "conformity_assessment.notified_body.engaged",
+  "conformity_assessment.procedure_selected",
   "conformity_assessment.procedure_used",
   "conformity_assessment.product_class",
   "conformity_assessment.product_placed_on_market",
+  "conformity_assessment.reassessment_on_substantial_modification",
   "cryptography",
+  "cryptography.algorithms_in_use",
+  "cryptography.approved_algorithms",
+  "cryptography.at_rest",
+  "cryptography.at_rest.database_encryption_enabled",
+  "cryptography.at_rest.disk_encryption_enabled",
   "cryptography.ciphers_in_use",
+  "cryptography.fips_validated",
+  "cryptography.policy",
+  "cryptography.policy.approved",
+  "cryptography.policy.approved_algorithms",
+  "cryptography.policy.communicated",
+  "cryptography.policy.documented",
+  "cryptography.policy.encryption_requirements",
+  "cryptography.policy.key_management_addressed",
+  "cryptography.policy.regularly_reviewed",
   "cryptography.protocols_in_use",
+  "cryptography.quantum_resistance",
+  "cryptography.quantum_resistance.assessment_completed",
+  "cryptography.quantum_resistance.migration_plan",
+  "cryptography.quantum_resistance.timeline_defined",
   "cryptography.signing",
+  "cryptography.signing.anti_rollback_enforced",
+  "cryptography.signing.hardware_backed_key_storage",
   "cryptography.signing.in_use",
+  "database",
+  "database.connections",
+  "database.connections.certificate_validation",
+  "database.connections.ssl_required",
+  "database.encryption",
+  "database.encryption.at_rest",
+  "database.encryption.in_transit",
+  "database.encryption.key_rotation",
+  "database.encryption.transparent_encryption",
   "declaration_of_conformity",
+  "declaration_of_conformity.additional_info",
+  "declaration_of_conformity.additional_info.support_period_stated",
   "declaration_of_conformity.authorised_representative",
+  "declaration_of_conformity.authorised_representative.name",
+  "declaration_of_conformity.authorised_representative.postal_address",
   "declaration_of_conformity.authorised_representative.required",
+  "declaration_of_conformity.conformity_statement",
+  "declaration_of_conformity.conformity_statement.references_cra",
+  "declaration_of_conformity.languages",
+  "declaration_of_conformity.languages.translated_for_member_states",
+  "declaration_of_conformity.manufacturer",
+  "declaration_of_conformity.manufacturer.name",
+  "declaration_of_conformity.manufacturer.postal_address",
   "declaration_of_conformity.notified_body",
+  "declaration_of_conformity.notified_body.certificate_reference",
+  "declaration_of_conformity.notified_body.id_number",
   "declaration_of_conformity.notified_body.involved",
+  "declaration_of_conformity.notified_body.name",
+  "declaration_of_conformity.object_description",
+  "declaration_of_conformity.object_description.sufficient_for_traceability",
+  "declaration_of_conformity.product_identification",
+  "declaration_of_conformity.product_identification.model_id",
+  "declaration_of_conformity.product_identification.serial_or_batch",
+  "declaration_of_conformity.signature",
+  "declaration_of_conformity.signature.place_and_date",
+  "declaration_of_conformity.signature.signatory_function",
+  "declaration_of_conformity.signature.signatory_name",
+  "declaration_of_conformity.signature.signed_for_manufacturer",
   "declaration_of_conformity.standards",
   "declaration_of_conformity.standards.harmonised_standards_referenced",
+  "declaration_of_conformity.standards.standard_dates_versions_included",
+  "declaration_of_conformity.statement_of_sole_responsibility",
+  "dependencies",
+  "dependencies[].name",
+  "dependencies[].version",
+  "dependencies[].vulnerabilities",
+  "digital_signatures",
+  "digital_signatures.code_signing",
+  "digital_signatures.document_signing",
+  "digital_signatures.non_repudiation",
+  "digital_signatures.timestamp_verification",
   "distributor",
+  "distributor.action",
+  "distributor.action.availability_suspended",
+  "distributor.action.manufacturer_informed",
+  "distributor.assumed_manufacturer_obligations",
+  "distributor.cooperation",
+  "distributor.cooperation.cooperate_on_corrective_action",
+  "distributor.cooperation.provide_info_on_request",
   "distributor.corrective_action",
   "distributor.corrective_action.severity",
+  "distributor.corrective_action.taken",
+  "distributor.corrective_action.withdrawal_or_recall",
+  "distributor.handling",
+  "distributor.handling.storage_preserves_compliance",
   "distributor.non_conformity_confirmed",
   "distributor.non_conformity_suspected",
   "distributor.product_is_imported",
   "distributor.product_modified_after_placement",
   "distributor.risk_awareness",
+  "distributor.risk_awareness.market_surveillance_informed",
   "distributor.risk_awareness.significant_risk_known",
   "distributor.sold_under_own_brand",
+  "distributor.verification",
+  "distributor.verification.ce_marking_present",
+  "distributor.verification.declaration_of_conformity_provided",
+  "distributor.verification.importer_identification_clear",
+  "distributor.verification.manufacturer_identification_clear",
+  "distributor.verification.user_instructions_provided",
+  "encryption",
+  "encryption.application_data",
+  "encryption.application_data.configuration_files",
+  "encryption.application_data.sensitive_fields",
+  "encryption.data_at_rest",
+  "encryption.data_at_rest.enabled",
+  "encryption.data_at_rest.key_management_integrated",
+  "encryption.data_at_rest.strong_algorithms",
+  "encryption.data_in_transit",
+  "encryption.data_in_transit.certificate_validation",
+  "encryption.data_in_transit.minimum_tls_version",
+  "encryption.data_in_transit.perfect_forward_secrecy",
+  "encryption.data_in_transit.tls_enforced",
+  "encryption.filesystem",
+  "encryption.filesystem.full_disk_encryption",
+  "encryption.filesystem.secure_boot",
   "entity_name",
+  "essential_requirements",
+  "essential_requirements.access_protection",
+  "essential_requirements.access_protection.authentication_state_of_the_art",
+  "essential_requirements.access_protection.identity_access_management",
+  "essential_requirements.attack_surface",
+  "essential_requirements.attack_surface.external_interfaces_minimized",
+  "essential_requirements.availability",
+  "essential_requirements.availability.dos_protection",
+  "essential_requirements.availability.essential_functions_preserved",
+  "essential_requirements.confidentiality",
+  "essential_requirements.confidentiality.data_at_rest_encrypted",
+  "essential_requirements.confidentiality.data_in_transit_encrypted",
+  "essential_requirements.data_deletion",
+  "essential_requirements.data_deletion.secure_erase_available",
+  "essential_requirements.data_minimization",
+  "essential_requirements.data_minimization.only_necessary_data_processed",
+  "essential_requirements.default_config",
+  "essential_requirements.default_config.allows_reset_to_secure_defaults",
+  "essential_requirements.default_config.secure_out_of_box",
+  "essential_requirements.exploitation_mitigation",
+  "essential_requirements.exploitation_mitigation.techniques_implemented",
+  "essential_requirements.integrity",
+  "essential_requirements.integrity.code_signing_enforced",
+  "essential_requirements.integrity.tamper_detection",
+  "essential_requirements.logging",
+  "essential_requirements.logging.security_events_recorded",
+  "essential_requirements.logging.user_can_opt_out",
+  "essential_requirements.security_by_design",
+  "essential_requirements.security_by_design.documented_assessment",
+  "essential_requirements.security_by_design.threat_modeled",
+  "essential_requirements.vulnerability_protection",
+  "essential_requirements.vulnerability_protection.automatic_updates_default",
+  "essential_requirements.vulnerability_protection.security_updates_distinct",
   "foss",
   "foss.claimed_exemption",
   "foss.distribution",
@@ -480,41 +4193,158 @@
   "foss.revenue.license_fees_collected",
   "foss.revenue.paid_support_offered",
   "foss.revenue.use_conditioned_on_personal_data",
+  "hsm",
+  "hsm.available",
+  "hsm.cryptographic_operations",
+  "hsm.fips_140_2_level",
+  "hsm.key_generation",
+  "hsm.key_storage",
+  "hsm.tamper_protection",
   "importer",
+  "importer.assumed_manufacturer_obligations",
+  "importer.cooperation",
+  "importer.cooperation.cooperate_with_authorities",
+  "importer.cooperation.documentation_available_10_years",
   "importer.corrective_action",
   "importer.corrective_action.severity",
+  "importer.corrective_action.taken_immediately",
+  "importer.corrective_action.withdrawal_or_recall_initiated",
+  "importer.handling",
+  "importer.handling.storage_transport_preserves_compliance",
+  "importer.identification",
+  "importer.identification.name_on_product",
+  "importer.identification.postal_address_on_product",
   "importer.non_conformity_known",
   "importer.placed_under_own_brand",
   "importer.risk_awareness",
+  "importer.risk_awareness.manufacturer_informed",
+  "importer.risk_awareness.market_surveillance_informed",
   "importer.risk_awareness.product_presents_cyber_risk",
   "importer.risk_awareness.significant_risk",
+  "importer.verification",
+  "importer.verification.ce_marking_present",
+  "importer.verification.conformity_assessment_performed",
+  "importer.verification.declaration_of_conformity_accompanies_product",
+  "importer.verification.technical_documentation_exists",
   "incident_reporting",
   "incident_reporting.actively_exploited_vuln_known",
   "incident_reporting.affected_users_notified",
   "incident_reporting.corrective_measure_available",
+  "incident_reporting.csirt_coordinator_identified",
   "incident_reporting.days_since_corrective_measure_available",
   "incident_reporting.days_since_incident_notification",
+  "incident_reporting.early_warning_sent",
+  "incident_reporting.final_vuln_report_sent",
   "incident_reporting.hours_since_aware_of_incident",
   "incident_reporting.hours_since_aware_of_vuln",
+  "incident_reporting.incident_final_report_sent",
   "incident_reporting.incident_notification_sent",
+  "incident_reporting.mitigation_guidance_provided",
+  "incident_reporting.notification_machine_readable_where_appropriate",
+  "incident_reporting.process_documented",
+  "incident_reporting.process_tested_annually",
   "incident_reporting.severe_incident_occurred",
   "incident_reporting.users_impacted",
+  "incident_reporting.vulnerability_notification_sent",
+  "iso27001",
+  "iso27001.org_defined",
+  "iso27001.org_defined.max_key_lifetime_days",
+  "key_management",
+  "key_management.destruction",
+  "key_management.destruction.documented_process",
+  "key_management.destruction.secure_deletion",
+  "key_management.destruction.verification_required",
+  "key_management.distribution",
+  "key_management.distribution.authentication_required",
+  "key_management.distribution.encrypted_channels",
+  "key_management.distribution.integrity_protected",
+  "key_management.generation",
+  "key_management.generation.approved_algorithms",
+  "key_management.generation.documented_process",
+  "key_management.generation.random_source_secure",
+  "key_management.generation.sufficient_entropy",
+  "key_management.key_specifications",
+  "key_management.key_specifications.aes",
+  "key_management.key_specifications.aes.bits",
+  "key_management.rotation",
+  "key_management.rotation.automated_process",
+  "key_management.rotation.emergency_procedures",
+  "key_management.rotation.max_lifetime_days",
+  "key_management.rotation.regular_schedule",
+  "key_management.storage",
+  "key_management.storage.access_controlled",
+  "key_management.storage.audit_logged",
+  "key_management.storage.backup_encrypted",
+  "key_management.storage.hardware_security_modules",
+  "key_management.usage",
+  "key_management.usage.access_restricted",
+  "key_management.usage.audit_logged",
+  "key_management.usage.purpose_specific",
   "manufacturer",
+  "manufacturer.eol",
+  "manufacturer.eol.end_of_support_notification_planned",
+  "manufacturer.essential_requirements",
+  "manufacturer.essential_requirements.met",
+  "manufacturer.governance",
+  "manufacturer.governance.product_security_role_assigned",
+  "manufacturer.market_surveillance",
+  "manufacturer.market_surveillance.cooperation_committed",
+  "manufacturer.reporting",
+  "manufacturer.reporting.process_to_enisa_documented",
+  "manufacturer.risk_assessment",
+  "manufacturer.risk_assessment.in_technical_documentation",
+  "manufacturer.risk_assessment.performed",
   "manufacturer.support_period",
   "manufacturer.support_period.declared",
   "manufacturer.support_period.years",
+  "manufacturer.third_party_components",
+  "manufacturer.third_party_components.due_diligence_performed",
+  "manufacturer.third_party_components.vulnerabilities_monitored",
+  "manufacturer.user_information",
+  "manufacturer.user_information.instructions_provided",
+  "manufacturer.user_information.security_relevant_info_included",
+  "manufacturer.vulnerability_handling",
+  "manufacturer.vulnerability_handling.lifetime_coverage",
+  "network",
+  "network.https",
+  "network.https.enforced",
+  "network.https.hsts_enabled",
+  "network.https.secure_cookies",
+  "network.ssh",
+  "network.ssh.key_based_auth",
+  "network.ssh.protocol_version",
+  "network.ssh.strong_ciphers",
+  "network.vpn",
+  "network.vpn.certificate_based",
+  "network.vpn.strong_encryption",
   "online_marketplace",
+  "online_marketplace.affected_buyers_notified",
+  "online_marketplace.authority_takedown_order_actioned",
   "online_marketplace.authority_takedown_order_hours_pending",
   "online_marketplace.authority_takedown_order_received",
   "online_marketplace.buyers_affected",
+  "online_marketplace.cooperation",
+  "online_marketplace.cooperation.with_authorities_documented",
   "online_marketplace.is_marketplace_provider",
+  "online_marketplace.listing_removed",
+  "online_marketplace.manufacturer_notified",
   "online_marketplace.non_compliant_listing_identified",
+  "online_marketplace.process_documentation",
+  "online_marketplace.process_documentation.cra_process_documented",
   "online_marketplace.products_offered",
   "online_marketplace.products_offered.includes_products_with_digital_elements",
   "online_marketplace.random_checks",
   "online_marketplace.random_checks.performed",
   "online_marketplace.random_checks.sample_size_pct",
+  "online_marketplace.reporting_channel",
+  "online_marketplace.reporting_channel.exists_for_consumers",
   "online_marketplace.severity",
+  "online_marketplace.single_point_of_contact",
+  "online_marketplace.single_point_of_contact.designated_for_authorities",
+  "online_marketplace.single_point_of_contact.designated_for_end_users",
+  "online_marketplace.trader_due_diligence",
+  "online_marketplace.trader_due_diligence.cra_compliance_attested",
+  "online_marketplace.trader_due_diligence.identity_verified",
   "oss_steward",
   "oss_steward.actively_exploited_vuln_known",
   "oss_steward.ensures_product_viability",
@@ -525,21 +4355,154 @@
   "oss_steward.provides_development_infrastructure",
   "oss_steward.provides_systematic_sustained_support",
   "oss_steward.severe_incident_affecting_provided_infrastructure",
+  "pki",
+  "pki.certificate_authority",
+  "pki.certificate_authority.audited",
+  "pki.certificate_authority.trusted",
+  "pki.certificate_policies",
+  "pki.certificate_policies.documented",
+  "pki.certificate_revocation",
+  "pki.certificate_revocation.crl_available",
+  "pki.certificate_revocation.ocsp_enabled",
+  "policy",
+  "policy.enforce_license_compliance",
+  "policy.expected_source_uri_prefix",
+  "policy.required_slsa_level",
   "product_class",
   "product_name",
+  "provenance",
+  "provenance.build_definition",
+  "provenance.build_definition.external_parameters",
+  "provenance.build_definition.external_parameters.ref_type",
+  "provenance.build_definition.external_parameters.source_uri",
+  "provenance.exists",
+  "provenance.predicate_type",
+  "provenance.run_details",
+  "provenance.run_details.builder",
+  "provenance.run_details.builder.id",
+  "sbom",
+  "sbom.components",
+  "sbom.components[].license_concluded",
+  "sbom.components[].license_declared",
+  "sbom.components[].name",
+  "sbom.components[].purl",
+  "sbom.creation_timestamp",
+  "sbom.document_namespace",
+  "sbom.format",
+  "sbom.present",
+  "source",
+  "source.verified_history",
+  "source.version_controlled",
   "substantial_modification",
+  "substantial_modification.assessment_process",
+  "substantial_modification.assessment_process.criteria_published",
+  "substantial_modification.assessment_process.documented",
+  "substantial_modification.assessment_process.reviewed_annually",
   "substantial_modification.changes",
   "substantial_modification.changes.added_network_connectivity",
   "substantial_modification.changes.cryptographic_primitive_changed",
+  "substantial_modification.changes.cryptographic_review_performed",
+  "substantial_modification.changes.risk_assessment_updated",
   "substantial_modification.changes.sbom_changed",
+  "substantial_modification.changes.sbom_published_after_change",
   "substantial_modification.changes.security_relevant",
+  "substantial_modification.changes.users_notified",
+  "substantial_modification.conformity_reassessment",
+  "substantial_modification.conformity_reassessment.performed",
+  "substantial_modification.conformity_reassessment.scope_appropriate",
+  "substantial_modification.declaration_of_conformity_reissued",
+  "substantial_modification.documentation_updated",
   "substantial_modification.modification_classified_substantial",
+  "substantial_modification.modifier_assumed_manufacturer_obligations",
   "substantial_modification.modifier_is_not_original_manufacturer",
+  "substantial_modification.support_period_recommitted",
   "technical_documentation",
+  "technical_documentation.declaration_of_conformity",
+  "technical_documentation.declaration_of_conformity.signed",
+  "technical_documentation.design",
+  "technical_documentation.design.architecture_diagram",
+  "technical_documentation.design.cybersecurity_controls_mapped",
   "technical_documentation.product",
   "technical_documentation.product.classification",
+  "technical_documentation.product_description",
+  "technical_documentation.product_description.documented",
+  "technical_documentation.product_description.intended_purpose",
+  "technical_documentation.product_description.support_period_declared",
+  "technical_documentation.retention",
+  "technical_documentation.retention.available_on_request",
+  "technical_documentation.retention.maintained_10_years",
+  "technical_documentation.risk_assessment",
+  "technical_documentation.risk_assessment.documented",
+  "technical_documentation.risk_assessment.mitigations_documented",
+  "technical_documentation.risk_assessment.threats_identified",
+  "technical_documentation.sbom",
+  "technical_documentation.sbom.included",
+  "technical_documentation.testing",
+  "technical_documentation.testing.results_documented",
+  "technical_documentation.testing.third_party_assessment",
+  "technical_documentation.vuln_process",
+  "technical_documentation.vuln_process.documented",
+  "user_information",
+  "user_information.cybersecurity_properties",
+  "user_information.cybersecurity_properties.described",
+  "user_information.decommissioning",
+  "user_information.decommissioning.guidance_provided",
+  "user_information.intended_purpose",
+  "user_information.intended_purpose.described",
+  "user_information.intended_purpose.security_environment_specified",
+  "user_information.languages",
+  "user_information.languages.member_state_languages_covered",
+  "user_information.manufacturer",
+  "user_information.manufacturer.contact_for_vulnerability_reports",
+  "user_information.manufacturer.electronic_contact_provided",
+  "user_information.manufacturer.name_provided",
+  "user_information.manufacturer.postal_address_provided",
+  "user_information.product_identifier",
+  "user_information.product_identifier.batch_or_serial_provided",
+  "user_information.product_identifier.type_provided",
+  "user_information.product_identifier.version_provided",
+  "user_information.readability",
+  "user_information.readability.appropriate_for_users",
+  "user_information.risks_and_threats",
+  "user_information.risks_and_threats.documented",
+  "user_information.sbom_access",
+  "user_information.sbom_access.disclosed_to_user",
+  "user_information.single_point_of_contact",
+  "user_information.single_point_of_contact.published",
+  "user_information.support_period",
+  "user_information.support_period.disclosed",
+  "user_information.support_period.end_of_support_date_disclosed",
+  "user_information.updates",
+  "user_information.updates.access_method_disclosed",
+  "user_information.updates.installation_instructions",
+  "vulnerabilities",
+  "vulnerabilities.kev_hits",
+  "vulnerabilities.unaddressed",
   "vulnerability_handling",
+  "vulnerability_handling.coordinated_disclosure",
+  "vulnerability_handling.coordinated_disclosure.contact_point_provided",
+  "vulnerability_handling.coordinated_disclosure.policy_published",
+  "vulnerability_handling.disclosure",
+  "vulnerability_handling.disclosure.cve_assigned",
+  "vulnerability_handling.disclosure.public_disclosure_after_patch",
   "vulnerability_handling.expected_use_years",
-  "vulnerability_handling.support_period_years"
+  "vulnerability_handling.mitigation",
+  "vulnerability_handling.mitigation.compensating_controls_documented",
+  "vulnerability_handling.remediation",
+  "vulnerability_handling.remediation.process_documented",
+  "vulnerability_handling.remediation.security_updates_provided_free",
+  "vulnerability_handling.reporting_channel",
+  "vulnerability_handling.reporting_channel.exists",
+  "vulnerability_handling.sbom",
+  "vulnerability_handling.sbom.components_documented",
+  "vulnerability_handling.sbom.machine_readable_format",
+  "vulnerability_handling.sbom.maintained",
+  "vulnerability_handling.support_period_years",
+  "vulnerability_handling.testing",
+  "vulnerability_handling.testing.regular_testing_performed",
+  "vulnerability_handling.testing.test_results_reviewed",
+  "vulnerability_handling.update_distribution",
+  "vulnerability_handling.update_distribution.secure_channel",
+  "vulnerability_handling.update_distribution.timely_delivery"
  ]
 }
