@@ -169,6 +169,29 @@ failure. The script's docstring is the full description; what a contributor need
 - `--only <package> --verbose` prints, for one module, the fixtures used, every known entry that still fails,
   and every accepted and excused case with its reason.
 
+#### Yes/no facts (`make check-boolean-rule`)
+
+Only the boolean `true` passes a yes/no fact. The product loads the library one file at a time, so a policy file
+cannot import a shared helper: every package carries its own small copy of the helper that reads a fact
+(boolean `false` is the plain finding; missing or null is "evidence missing ... not collected"; any other type is
+"evidence invalid ... is not a boolean (got <type>)"). The copies are kept honest by
+[`scripts/check_boolean_rule.py`](scripts/check_boolean_rule.py) against the reviewed templates in
+`scripts/boolean_rule_templates/` (`manifest.json` says which file carries which template).
+
+To add a yes/no fact to a module that has a helper, call the helper; never write `not input.x` or a bare
+`input.x`. To add the helper to a new package:
+
+1. Copy a template from `scripts/boolean_rule_templates/` (`unmet__cra_authorised_representative` is the one
+   most modules use: `_unmet` appends the evidence note to a finding, `_problem` names it). Rename the helper's
+   rules and variables freely; the field paths are arguments.
+2. Run `python3 scripts/check_boolean_rule.py --write` to register the file, then `--check`. A helper that
+   matches no template becomes a new reviewed template in the same diff; a registered copy that changed is
+   refused unless you pass `--accept-changes`, and the diff of the template shows what changed.
+3. Give the module an all-pass fixture ([Bad input never passes](#bad-input-never-passes-make-check-bad-input)).
+   The probe in `make check-boolean-rule` sends HITRUST, CSA CCM, CCPA, SWIFT CSP, NYDFS and the EU CRA every
+   yes/no fact as `"false"`, `"true"`, `"no"` and null and fails if one of them is compliant, has fewer findings
+   than boolean `false`, or does not name the problem.
+
 ---
 
 ## Pull request checklist
