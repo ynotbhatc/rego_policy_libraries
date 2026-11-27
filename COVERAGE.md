@@ -2,7 +2,7 @@
 
 > **Generated** — do not edit by hand. Refresh with `python3 scripts/coverage_report.py > COVERAGE.md`
 
-**996 of 1074 policy files have tests (93%).** 1673 test files, 78 policies still uncovered.
+**997 of 1076 policy files have tests (93%).** 1674 test files, 79 policies still uncovered.
 
 ## How far each framework has been validated
 
@@ -14,7 +14,7 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
   covers a subset of the benchmark; the evidence column says what is missing.
 - **experimental**: generated or new, not yet run on real evidence. Treat its results as unverified.
 
-**198 framework keys: 4 validated, 5 partial, 189 experimental.**
+**199 framework keys: 4 validated, 5 partial, 190 experimental.**
 
 | framework key | label | modules | evidence |
 |---|---|---|---|
@@ -105,6 +105,7 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `digital_sovereignty` | experimental |  |  |
 | `dora` | experimental |  |  |
 | `dpdp` | experimental |  |  |
+| `ens` | experimental |  |  |
 | `eo_14028` | experimental |  |  |
 | `essential_eight` | experimental |  |  |
 | `estate_continuity` | experimental |  |  |
@@ -247,6 +248,7 @@ took so two people do not write the same test.
 | `enforcement/terraform` | 1 |
 | `frameworks/financial` | 1 |
 | `frameworks/management` | 1 |
+| `frameworks/regional` | 1 |
 | `governance/ai` | 1 |
 | `governance/owasp_asvs` | 1 |
 | `threat_detection/crypto_mining` | 1 |
@@ -635,6 +637,12 @@ took so two people do not write the same test.
 <details><summary><code>frameworks/management/iso27001</code> — 1 file(s)</summary>
 
 - `iso27001_main.rego`
+
+</details>
+
+<details><summary><code>frameworks/regional/ens</code> — 1 file(s)</summary>
+
+- `ens_index.rego`
 
 </details>
 

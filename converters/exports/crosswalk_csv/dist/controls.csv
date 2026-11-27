@@ -15949,6 +15949,126 @@ enforcement_terraform,enforcement.terraform.plan#11,enforcement_terraform-enforc
 enforcement_terraform,enforcement.terraform.plan#12,enforcement_terraform-enforcement.terraform.plan-12,,enforcement,aac,iac terraform,enforcement.terraform.plan,enforcement/terraform/terraform_plan_validation.rego
 enforcement_terraform,enforcement.terraform.plan#13,enforcement_terraform-enforcement.terraform.plan-13,,enforcement,aac,iac terraform,enforcement.terraform.plan,enforcement/terraform/terraform_plan_validation.rego
 enforcement_terraform,enforcement.terraform.plan#14,enforcement_terraform-enforcement.terraform.plan-14,,enforcement,aac,iac terraform,enforcement.terraform.plan,enforcement/terraform/terraform_plan_validation.rego
+ens,mp.com.2,ens-mp.com.2,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.com.3,ens-mp.com.3,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.com.4,ens-mp.com.4,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.eq.1,ens-mp.eq.1,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.eq.2,ens-mp.eq.2,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.eq.3,ens-mp.eq.3,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.eq.4,ens-mp.eq.4,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.if.4,ens-mp.if.4,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.info.3,ens-mp.info.3,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.info.6,ens-mp.info.6,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.per.2,ens-mp.per.2,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.s.2,ens-mp.s.2,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.s.3,ens-mp.s.3,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.s.4,ens-mp.s.4,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.si.2,ens-mp.si.2,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.si.5,ens-mp.si.5,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.sw.1,ens-mp.sw.1,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,mp.sw.2,ens-mp.sw.2,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.acc.1,ens-op.acc.1,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.acc.2,ens-op.acc.2,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.acc.3,ens-op.acc.3,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.acc.5,ens-op.acc.5,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.acc.6,ens-op.acc.6,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.exp.10,ens-op.exp.10,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.exp.3,ens-op.exp.3,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.exp.4,ens-op.exp.4,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.exp.5,ens-op.exp.5,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.exp.6,ens-op.exp.6,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.exp.7,ens-op.exp.7,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.exp.8,ens-op.exp.8,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.ext.4,ens-op.ext.4,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.mon.1,ens-op.mon.1,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.mon.2,ens-op.mon.2,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.mon.3,ens-op.mon.3,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.nub.1,ens-op.nub.1,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.pl.1,ens-op.pl.1,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.pl.2,ens-op.pl.2,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,op.pl.4,ens-op.pl.4,,compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.com.1,ens-ENS-mp.com.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.com.2,ens-ENS-mp.com.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.com.3,ens-ENS-mp.com.3,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.com.4,ens-ENS-mp.com.4,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.eq.1,ens-ENS-mp.eq.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.eq.2,ens-ENS-mp.eq.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.eq.3,ens-ENS-mp.eq.3,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.eq.4,ens-ENS-mp.eq.4,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.if.1,ens-ENS-mp.if.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.if.2,ens-ENS-mp.if.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.if.3,ens-ENS-mp.if.3,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.if.4,ens-ENS-mp.if.4,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.if.5,ens-ENS-mp.if.5,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.if.6,ens-ENS-mp.if.6,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.if.7,ens-ENS-mp.if.7,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.info.1,ens-ENS-mp.info.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.info.2,ens-ENS-mp.info.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.info.3,ens-ENS-mp.info.3,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.info.4,ens-ENS-mp.info.4,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.info.5,ens-ENS-mp.info.5,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.info.6,ens-ENS-mp.info.6,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.per.1,ens-ENS-mp.per.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.per.2,ens-ENS-mp.per.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.per.3,ens-ENS-mp.per.3,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.per.4,ens-ENS-mp.per.4,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.s.1,ens-ENS-mp.s.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.s.2,ens-ENS-mp.s.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.s.3,ens-ENS-mp.s.3,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.s.4,ens-ENS-mp.s.4,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.si.1,ens-ENS-mp.si.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.si.2,ens-ENS-mp.si.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.si.3,ens-ENS-mp.si.3,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.si.4,ens-ENS-mp.si.4,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.si.5,ens-ENS-mp.si.5,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.sw.1,ens-ENS-mp.sw.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS mp.sw.2,ens-ENS-mp.sw.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.acc.1,ens-ENS-op.acc.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.acc.2,ens-ENS-op.acc.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.acc.3,ens-ENS-op.acc.3,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.acc.4,ens-ENS-op.acc.4,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.acc.5,ens-ENS-op.acc.5,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.acc.6,ens-ENS-op.acc.6,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.cont.1,ens-ENS-op.cont.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.cont.2,ens-ENS-op.cont.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.cont.3,ens-ENS-op.cont.3,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.cont.4,ens-ENS-op.cont.4,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.exp.1,ens-ENS-op.exp.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.exp.2,ens-ENS-op.exp.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.exp.3,ens-ENS-op.exp.3,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.exp.4,ens-ENS-op.exp.4,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.exp.5,ens-ENS-op.exp.5,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.exp.6,ens-ENS-op.exp.6,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.exp.7,ens-ENS-op.exp.7,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.exp.8,ens-ENS-op.exp.8,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.exp.9,ens-ENS-op.exp.9,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.exp.10,ens-ENS-op.exp.10,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.ext.1,ens-ENS-op.ext.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.ext.2,ens-ENS-op.ext.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.ext.3,ens-ENS-op.ext.3,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.ext.4,ens-ENS-op.ext.4,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.mon.1,ens-ENS-op.mon.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.mon.2,ens-ENS-op.mon.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.mon.3,ens-ENS-op.mon.3,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.nub.1,ens-ENS-op.nub.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.pl.1,ens-ENS-op.pl.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.pl.2,ens-ENS-op.pl.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.pl.3,ens-ENS-op.pl.3,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.pl.4,ens-ENS-op.pl.4,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS op.pl.5,ens-ENS-op.pl.5,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS org.1,ens-ENS-org.1,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS org.2,ens-ENS-org.2,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS org.3,ens-ENS-org.3,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,ENS org.4,ens-ENS-org.4,evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,boe,spain isms,ens.index,frameworks/regional/ens/ens_index.rego
+ens,Art. 12.2,ens-Art.-12.2,,compliance,boe,spain isms,ens.main,frameworks/regional/ens/ens_main.rego
+ens,"Art. 11.1, 13.2",ens-Art.-11.1-13.2,,compliance,boe,spain isms,ens.main,frameworks/regional/ens/ens_main.rego
+ens,Art. 13.3,ens-Art.-13.3,,compliance,boe,spain isms,ens.main,frameworks/regional/ens/ens_main.rego
+ens,Art. 28.2,ens-Art.-28.2,,compliance,boe,spain isms,ens.main,frameworks/regional/ens/ens_main.rego
+ens,Art. 38.2,ens-Art.-38.2,,compliance,boe,spain isms,ens.main,frameworks/regional/ens/ens_main.rego
+ens,"Anexo III 2.1.a, Art. 38.1",ens-Anexo-III-2.1.a-Art.-38.1,,compliance,boe,spain isms,ens.main,frameworks/regional/ens/ens_main.rego
+ens,Anexo III 2.1.b,ens-Anexo-III-2.1.b,,compliance,boe,spain isms,ens.main,frameworks/regional/ens/ens_main.rego
+ens,"Art. 38.1, 31.1",ens-Art.-38.1-31.1,,compliance,boe,spain isms,ens.main,frameworks/regional/ens/ens_main.rego
+ens,Anexo III 2.2.b,ens-Anexo-III-2.2.b,,compliance,boe,spain isms,ens.main,frameworks/regional/ens/ens_main.rego
 eo_14028,2.c.i,eo_14028-2.c.i,"service providers collect and preserve data, information, and reporting relevant to cybersecurity event prevention, detection, response, and investigation on all information systems over which they have control, including systems operated on behalf of agencies, consistent with agencies' requirements",compliance,us-federal,us-federal supply-chain zero-trust,eo_14028.main,frameworks/federal/eo_14028/eo_14028_main.rego
 eo_14028,2.c.ii,eo_14028-2.c.ii,"service providers share such data, information, and reporting, as they relate to cyber incidents or potential incidents relevant to any agency with which they have contracted, directly with such agency and any other agency that the Director of OMB ... deems appropriate",compliance,us-federal,us-federal supply-chain zero-trust,eo_14028.main,frameworks/federal/eo_14028/eo_14028_main.rego
 eo_14028,2.c.iii,eo_14028-2.c.iii,"service providers collaborate with Federal cybersecurity or investigative agencies in their investigations of and responses to incidents or potential incidents on Federal Information Systems, including by implementing technical capabilities, such as monitoring networks for threats in collaboration with agencies they support, as needed",compliance,us-federal,us-federal supply-chain zero-trust,eo_14028.main,frameworks/federal/eo_14028/eo_14028_main.rego

@@ -1,11 +1,11 @@
 {
  "generated_by": "scripts/gen_input_schemas.py",
- "entrypoints": 198,
- "with_schema": 198,
+ "entrypoints": 199,
+ "with_schema": 199,
  "by_derivation": {
   "table": 5,
   "manifest": 8,
-  "static-scan+fixture": 137,
+  "static-scan+fixture": 138,
   "paths-only": 48
  },
  "schemas": {
@@ -772,6 +772,15 @@
    "required_paths": 0,
    "source": [
     "frameworks/privacy/dpdp_india/"
+   ]
+  },
+  "ens": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/ens/schema.json",
+   "known_paths": 212,
+   "required_paths": 0,
+   "source": [
+    "frameworks/regional/ens/"
    ]
   },
   "eo_14028": {

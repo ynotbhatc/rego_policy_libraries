@@ -5,6 +5,15 @@
 #   framework: ens
 #   source: boe
 #   domains: [spain, isms]
+#   coverage:
+#     checks: 9
+#     cited: 9
+#     density: orchestrator
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package ens.main
 
 import data.ens.index

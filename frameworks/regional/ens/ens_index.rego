@@ -5,6 +5,15 @@
 #   framework: ens
 #   source: boe
 #   domains: [spain, isms]
+#   coverage:
+#     checks: 38
+#     cited: 38
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package ens.index
 
 import rego.v1

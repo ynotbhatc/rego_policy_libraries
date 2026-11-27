@@ -368988,6 +368988,3020 @@
       ]
      },
      {
+      "uuid": "12ed9297-c087-5135-9cb0-b018de879fa3",
+      "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/ens.json",
+      "description": "Controls of ens evaluated by the Rego Policy Libraries (120 controls, 2 Rego modules).",
+      "props": [
+       {
+        "name": "framework",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ens"
+       }
+      ],
+      "implemented-requirements": [
+       {
+        "uuid": "d749fa16-a360-5c21-a604-35e282fbf3c2",
+        "control-id": "ens-mp.com.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.com.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "669ddc2b-f5fd-5f70-b517-c4ca6363dcf2",
+        "control-id": "ens-mp.com.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.com.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "860220c5-3d45-50c2-9944-2433c7c99cf2",
+        "control-id": "ens-mp.com.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.com.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1aeab4a7-c4e6-5027-92fa-f170031c5b22",
+        "control-id": "ens-mp.eq.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.eq.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "97c37f57-df80-5297-8feb-c19cdc9851d6",
+        "control-id": "ens-mp.eq.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.eq.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8f1a8ea3-f3da-5ee1-9be0-5a2cb265a86c",
+        "control-id": "ens-mp.eq.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.eq.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d05dd431-2ab4-531c-a908-3299d12f8215",
+        "control-id": "ens-mp.eq.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.eq.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "56160149-5ada-5fd4-8a5f-88edb5ef3371",
+        "control-id": "ens-mp.if.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.if.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b9dae2e8-776d-5179-a881-04efd9bb2e5d",
+        "control-id": "ens-mp.info.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.info.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f7d0f575-72cf-5d29-b200-435c518e73c8",
+        "control-id": "ens-mp.info.6",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.info.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9541a159-758f-541b-b823-4f7a32baca3e",
+        "control-id": "ens-mp.per.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.per.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "73d350e5-2369-5bbc-88ab-13a995fb608a",
+        "control-id": "ens-mp.s.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.s.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f06d1d9c-0c5a-5f61-bea5-ab9360cfa027",
+        "control-id": "ens-mp.s.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.s.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "73fe7dea-da59-59cf-8f68-5fb4455dcc2f",
+        "control-id": "ens-mp.s.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.s.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5738f95f-89ff-5445-ae03-70ac23f9a4c3",
+        "control-id": "ens-mp.si.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.si.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "78b3ff51-d5ff-5471-8a23-01b39b4b0f4c",
+        "control-id": "ens-mp.si.5",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.si.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7b4b04b0-e957-5fac-82e1-134d8c181743",
+        "control-id": "ens-mp.sw.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.sw.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ce312855-9783-5975-93ba-cccbb1cc608e",
+        "control-id": "ens-mp.sw.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "mp.sw.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "bfb39766-83b5-52a6-a292-4e23f23d7eed",
+        "control-id": "ens-op.acc.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.acc.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "efe3f650-c919-5d4b-9ea6-d6c149e0089f",
+        "control-id": "ens-op.acc.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.acc.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a4fe32b6-ff3e-5ca4-8145-354d35b5857c",
+        "control-id": "ens-op.acc.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.acc.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3e56bd18-c771-5a51-b33d-395a4af540b9",
+        "control-id": "ens-op.acc.5",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.acc.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "724a9694-0df8-5997-8d86-aa44b340491d",
+        "control-id": "ens-op.acc.6",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.acc.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fc9268e8-2d46-50c2-916c-6188e5c79cfc",
+        "control-id": "ens-op.exp.10",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.exp.10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4d584fc4-fa44-5deb-9d61-87108786a28e",
+        "control-id": "ens-op.exp.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.exp.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "750b2775-ea89-5ed6-9547-c61aba2a8015",
+        "control-id": "ens-op.exp.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.exp.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7194059c-a7e8-59f3-96d7-c4bc2e6727e9",
+        "control-id": "ens-op.exp.5",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.exp.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "001f88bd-fba3-52ed-b600-ba24bfbfc1cc",
+        "control-id": "ens-op.exp.6",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.exp.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3e85212d-b702-574d-a3bd-3441f855e5c3",
+        "control-id": "ens-op.exp.7",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.exp.7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9f1f4159-bbdb-5f6a-8c77-5f1600e728d8",
+        "control-id": "ens-op.exp.8",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.exp.8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "839683b2-5937-5378-9243-0e492e4800a9",
+        "control-id": "ens-op.ext.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.ext.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "032b583b-428a-5abc-921a-6a0b63773a4c",
+        "control-id": "ens-op.mon.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.mon.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d5c59647-600a-563c-a459-02844c55508e",
+        "control-id": "ens-op.mon.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.mon.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8df41654-8c57-52f9-bb23-5f8f2576f7e7",
+        "control-id": "ens-op.mon.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.mon.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5a538baa-a932-5122-a56b-6184dfaf1be7",
+        "control-id": "ens-op.nub.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.nub.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d6e20921-4d6d-520d-9bb0-f82fb81bafd6",
+        "control-id": "ens-op.pl.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.pl.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3cbc0315-1919-5002-8c69-b87fd4e6e161",
+        "control-id": "ens-op.pl.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.pl.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "84a0c8c0-44b0-5ae3-944b-2d9e3b07e915",
+        "control-id": "ens-op.pl.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_index.rego (package ens.index); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "op.pl.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "13c8bfa8-e472-5aaf-9762-f5096cff4603",
+        "control-id": "ens-ENS-mp.com.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.com.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "24f47a7c-99cf-5b6a-b495-608f8fa5b92c",
+        "control-id": "ens-ENS-mp.com.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.com.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f9709c17-a9c5-55cc-9fa8-20cd379fef41",
+        "control-id": "ens-ENS-mp.com.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.com.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b1762dd2-34a4-531d-9475-0b25e1a3dcb4",
+        "control-id": "ens-ENS-mp.com.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.com.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dbc37982-8f20-594b-84d1-33b99ddede41",
+        "control-id": "ens-ENS-mp.eq.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.eq.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "66f446c6-62c6-5010-a5af-259045d43a5b",
+        "control-id": "ens-ENS-mp.eq.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.eq.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9629b5a5-1bc7-5ae9-8fd3-a73becbc6988",
+        "control-id": "ens-ENS-mp.eq.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.eq.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "429baa66-9642-55ac-af0e-d50ca31f3a9d",
+        "control-id": "ens-ENS-mp.eq.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.eq.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f4cfd227-42b5-5638-aa4f-e04143f65a49",
+        "control-id": "ens-ENS-mp.if.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.if.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c3b5fbb5-ddb7-50c6-8691-352f36e8937e",
+        "control-id": "ens-ENS-mp.if.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.if.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9613e9a5-c29b-5641-95e1-8beaa988eb5b",
+        "control-id": "ens-ENS-mp.if.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.if.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "623e75cd-c472-56ce-890f-4a560959878e",
+        "control-id": "ens-ENS-mp.if.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.if.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3dcc22af-e1cb-5eee-9853-2e2e13ae1db1",
+        "control-id": "ens-ENS-mp.if.5",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.if.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6a8f09c4-e7bb-59c6-ab24-805486f5e6ae",
+        "control-id": "ens-ENS-mp.if.6",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.if.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "864d6b27-4af5-517b-8db6-45238080daf5",
+        "control-id": "ens-ENS-mp.if.7",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.if.7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "83fe57a0-99e0-5f3a-9673-5018478c3f99",
+        "control-id": "ens-ENS-mp.info.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.info.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "99a58dcb-7eb8-56e6-9746-57c27af44265",
+        "control-id": "ens-ENS-mp.info.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.info.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e7a3dd7b-0c94-5f32-a076-f09523bb0902",
+        "control-id": "ens-ENS-mp.info.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.info.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "820d4ab0-ffda-5d18-bae3-0e951f0853f1",
+        "control-id": "ens-ENS-mp.info.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.info.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1586907f-3479-5c54-bff0-6baebf2afc23",
+        "control-id": "ens-ENS-mp.info.5",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.info.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c7f5a806-6468-5ca9-94d3-35988615bca9",
+        "control-id": "ens-ENS-mp.info.6",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.info.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "819c9959-d05a-58e5-bba1-10ac76c899f4",
+        "control-id": "ens-ENS-mp.per.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.per.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "67482869-6c8b-542f-acb7-a93163393edf",
+        "control-id": "ens-ENS-mp.per.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.per.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "eaab71cf-3c6d-5a83-a9b7-353942f47665",
+        "control-id": "ens-ENS-mp.per.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.per.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2035c6b4-0cef-5b52-a608-608218c4580c",
+        "control-id": "ens-ENS-mp.per.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.per.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a2b8c48f-bdec-5bcd-b2aa-fac97e5cddfa",
+        "control-id": "ens-ENS-mp.s.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.s.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "aebb6d2e-3f85-503a-9969-ad6ea32c7660",
+        "control-id": "ens-ENS-mp.s.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.s.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "aff5cf08-33da-5756-a812-ed960a4488dc",
+        "control-id": "ens-ENS-mp.s.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.s.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d7a34b92-6ce7-55d3-942b-25e3e12195e7",
+        "control-id": "ens-ENS-mp.s.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.s.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "17f4d61a-2b8f-5722-9482-21e5b5c170db",
+        "control-id": "ens-ENS-mp.si.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.si.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "366998fa-801f-5d29-8c38-f8e3f1154e7b",
+        "control-id": "ens-ENS-mp.si.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.si.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "19f2c772-9a14-5218-b587-6a7258f044a5",
+        "control-id": "ens-ENS-mp.si.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.si.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c71e8e7a-2b6e-5951-a3df-15da9eb76938",
+        "control-id": "ens-ENS-mp.si.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.si.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "24e72b56-2a0d-5488-9a32-730ec1904494",
+        "control-id": "ens-ENS-mp.si.5",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.si.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e3647977-2218-543e-8d10-c9e88a679819",
+        "control-id": "ens-ENS-mp.sw.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.sw.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5642dba2-9f44-5491-b623-4a23ef1a5c0c",
+        "control-id": "ens-ENS-mp.sw.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS mp.sw.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e630a686-6e6b-5e11-8def-81fd7a8cbb89",
+        "control-id": "ens-ENS-op.acc.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.acc.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "26eb258d-67fa-5b09-bfea-9b62b39717e2",
+        "control-id": "ens-ENS-op.acc.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.acc.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ec09912d-26c4-5006-9456-02e875fcccca",
+        "control-id": "ens-ENS-op.acc.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.acc.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c59f1477-6e95-57dc-b600-e6ed32ce5fd6",
+        "control-id": "ens-ENS-op.acc.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.acc.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1c4fe794-b622-568a-a413-f801ad7fbd6b",
+        "control-id": "ens-ENS-op.acc.5",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.acc.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fe83c58c-5323-5e47-9013-0788e604e3b4",
+        "control-id": "ens-ENS-op.acc.6",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.acc.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e157e3d3-e6e5-532f-ad14-e7709fd3d0b8",
+        "control-id": "ens-ENS-op.cont.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.cont.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a39b696f-704f-5426-b9d0-fd3641a9b106",
+        "control-id": "ens-ENS-op.cont.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.cont.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dabc2ebf-0c18-5e8d-a93b-91a43c7c77a9",
+        "control-id": "ens-ENS-op.cont.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.cont.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "58600b10-b16f-5d42-bae5-94f140a1fd4b",
+        "control-id": "ens-ENS-op.cont.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.cont.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c0fa3b7a-edea-58e1-b203-be4a4445ddec",
+        "control-id": "ens-ENS-op.exp.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.exp.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0b1c12fa-9cf1-523d-b387-efb2331674b4",
+        "control-id": "ens-ENS-op.exp.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.exp.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "82ff26e6-d685-59d7-85e4-7a28605c184a",
+        "control-id": "ens-ENS-op.exp.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.exp.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fbde98ae-509b-5529-9cc8-0d6c70bfadbc",
+        "control-id": "ens-ENS-op.exp.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.exp.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dd116452-409f-51f5-ad54-44efa18a4a4a",
+        "control-id": "ens-ENS-op.exp.5",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.exp.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e5822354-130e-580c-8eeb-4e881d559ce8",
+        "control-id": "ens-ENS-op.exp.6",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.exp.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1bfd120c-d566-5bdb-8441-65026d75ff07",
+        "control-id": "ens-ENS-op.exp.7",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.exp.7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "651c1946-e077-5ace-9abb-412897a86651",
+        "control-id": "ens-ENS-op.exp.8",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.exp.8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ba2e17bf-8dc2-57bd-8246-14fb75cee74b",
+        "control-id": "ens-ENS-op.exp.9",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.exp.9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2ada873b-eb30-5eb0-af1d-11cd891c63ca",
+        "control-id": "ens-ENS-op.exp.10",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.exp.10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "071c3dc8-2d09-59b8-a63b-8f532d70743c",
+        "control-id": "ens-ENS-op.ext.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.ext.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8a457bea-ed8b-5eb7-9493-9fed9af03053",
+        "control-id": "ens-ENS-op.ext.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.ext.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9a4d1f03-8e04-5ac9-a1d1-2d3044d1dea5",
+        "control-id": "ens-ENS-op.ext.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.ext.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "db6f4478-517c-5b3a-b337-f0fc31ea97a0",
+        "control-id": "ens-ENS-op.ext.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.ext.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "94417b60-c068-5c90-8bd2-eb5ec17405e2",
+        "control-id": "ens-ENS-op.mon.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.mon.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e90e7eee-273c-5007-beb0-d83080c69638",
+        "control-id": "ens-ENS-op.mon.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.mon.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c034d71f-24dc-556e-90ac-1c038161e58f",
+        "control-id": "ens-ENS-op.mon.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.mon.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e69d59c1-6bcb-5884-bed7-ff3770d14002",
+        "control-id": "ens-ENS-op.nub.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.nub.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "41f3e0e5-bb55-5dbd-b6bc-7be2c297fefa",
+        "control-id": "ens-ENS-op.pl.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.pl.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "82306e0d-0888-57f9-8c08-bf9b6222ce03",
+        "control-id": "ens-ENS-op.pl.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.pl.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b957e8ce-3a9a-5d2d-981e-318d9cfea14c",
+        "control-id": "ens-ENS-op.pl.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.pl.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d2862a43-df0a-5122-a3a6-b09db9c6cdfe",
+        "control-id": "ens-ENS-op.pl.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.pl.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a124fe42-9bc3-5923-98b9-0ac9e1bad5c1",
+        "control-id": "ens-ENS-op.pl.5",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS op.pl.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3b48c5b8-61d8-5146-8827-63403e565a3a",
+        "control-id": "ens-ENS-org.1",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS org.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "bda16239-3f0c-5a95-82c5-01463b08e616",
+        "control-id": "ens-ENS-org.2",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS org.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7bfc38d5-69d1-5cf9-a8b0-aede79a5b04e",
+        "control-id": "ens-ENS-org.3",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS org.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f876c551-83f2-5196-8a37-01a976d73686",
+        "control-id": "ens-ENS-org.4",
+        "description": "Evaluated by Rego package ens.index (frameworks/regional/ens/ens_index.rego): evaluated in frameworks/regional/ens/ens_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ENS org.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6cdd7dbd-23c8-5c46-b9c1-0557621b6c0d",
+        "control-id": "ens-Art.-12.2",
+        "description": "Evaluated by Rego package ens.main (frameworks/regional/ens/ens_main.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_main.rego (package ens.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "Art. 12.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c5567ba3-9a9a-5f12-bf5b-5bc02f9e67d9",
+        "control-id": "ens-Art.-11.1-13.2",
+        "description": "Evaluated by Rego package ens.main (frameworks/regional/ens/ens_main.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_main.rego (package ens.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "Art. 11.1, 13.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "48c57bb5-08b0-57cd-913c-1d179be9d6d8",
+        "control-id": "ens-Art.-13.3",
+        "description": "Evaluated by Rego package ens.main (frameworks/regional/ens/ens_main.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_main.rego (package ens.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "Art. 13.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e9a5414e-2ebd-57e6-8b26-55e8c1c36f6c",
+        "control-id": "ens-Art.-28.2",
+        "description": "Evaluated by Rego package ens.main (frameworks/regional/ens/ens_main.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_main.rego (package ens.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "Art. 28.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "71a43b7f-5c94-5fe1-94ff-3baeaeb389aa",
+        "control-id": "ens-Art.-38.2",
+        "description": "Evaluated by Rego package ens.main (frameworks/regional/ens/ens_main.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_main.rego (package ens.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "Art. 38.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "897d36d0-77fc-50cf-a955-d581effad581",
+        "control-id": "ens-Anexo-III-2.1.a-Art.-38.1",
+        "description": "Evaluated by Rego package ens.main (frameworks/regional/ens/ens_main.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_main.rego (package ens.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "Anexo III 2.1.a, Art. 38.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "742498dc-5cd1-5656-b0be-6cd9105bffd4",
+        "control-id": "ens-Anexo-III-2.1.b",
+        "description": "Evaluated by Rego package ens.main (frameworks/regional/ens/ens_main.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_main.rego (package ens.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "Anexo III 2.1.b"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "033b1a80-805d-5727-9d71-3822701e8420",
+        "control-id": "ens-Art.-38.1-31.1",
+        "description": "Evaluated by Rego package ens.main (frameworks/regional/ens/ens_main.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_main.rego (package ens.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "Art. 38.1, 31.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "40148218-d742-5d0a-8862-5b09e26f2922",
+        "control-id": "ens-Anexo-III-2.2.b",
+        "description": "Evaluated by Rego package ens.main (frameworks/regional/ens/ens_main.rego): Implemented by a Rego rule in frameworks/regional/ens/ens_main.rego (package ens.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "Anexo III 2.2.b"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ens.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/regional/ens/ens_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       }
+      ]
+     },
+     {
       "uuid": "e7edafcb-2785-5157-bba8-8e1157dc6692",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/eo_14028.json",
       "description": "Controls of eo_14028 evaluated by the Rego Policy Libraries (52 controls, 1 Rego modules).",
