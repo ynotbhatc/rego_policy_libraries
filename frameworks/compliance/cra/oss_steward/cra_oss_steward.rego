@@ -79,7 +79,7 @@ threshold_elements := [
 
 undeclared_elements := {e |
 	some e in threshold_elements
-	not is_boolean(object.get(object.get(_root, "oss_steward", {}), e, null))
+	not is_boolean(_fact(_root, ["oss_steward", e]))
 }
 
 declared_false if {

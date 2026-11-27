@@ -127,6 +127,16 @@ violation contains msg if {
 	msg := "CRA Art.22 (via SLSA): A substantial-modification SBOM change was declared, but SLSA still reports SBOM defects — refresh did not produce a clean inventory"
 }
 
+# ── Upstream not loaded ─────────────────────────────────────────────────
+# Every finding above is read from data.supply_chain.slsa. When that package is not loaded, `slsa.violations` is
+# undefined and none of the rules above can fire; the bridge would report zero findings and the CRA would read
+# "supply chain: compliant". No evidence is not evidence of compliance: say so.
+_slsa_loaded if is_set(slsa.violations)
+
+violation contains "CRA Annex I Part II (1), Art.13(6) (via SLSA): supply-chain evidence not evaluated — data.supply_chain.slsa is not loaded, so no SBOM, signing, provenance or dependency finding could be produced" if {
+	not _slsa_loaded
+}
+
 # ── Compliance + report ─────────────────────────────────────────────────
 
 compliant if count(violation) == 0

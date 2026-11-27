@@ -8,7 +8,6 @@ enforcement/aap/naming_and_source.rego	_nm_violations	cmp	_nm_cfg.pattern != ""
 enforcement/aap/naming_and_source.rego	_nm_violations	neg-call	not regex.match(_nm_cfg.pattern, _jt_name)
 
 # reason: input-contract validator: it reports a present-but-invalid value (a line earlier in the rule reads the same field, or the module documents the default); an absent value takes the documented default, or is reported by the module's own evidence-missing rule
-enforcement/supply_chain/slsa_governance.rego	violations	cmp	input.policy.required_slsa_level != false
 
 # reason: Terraform plan input: a change without change.actions / change.after is reported by SENTINEL-TF-000 (_change_problem); the line only filters which well-formed changes are judged
 enforcement/terraform/sentinel_terraform.rego	_change_problem	neg-call	not is_object(object.get(change.change, "after", null))
