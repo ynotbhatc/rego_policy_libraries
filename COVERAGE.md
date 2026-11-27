@@ -2,7 +2,7 @@
 
 > **Generated** — do not edit by hand. Refresh with `python3 scripts/coverage_report.py > COVERAGE.md`
 
-**996 of 1074 policy files have tests (93%).** 1673 test files, 78 policies still uncovered.
+**996 of 1075 policy files have tests (93%).** 1673 test files, 79 policies still uncovered.
 
 ## How far each framework has been validated
 
@@ -124,7 +124,7 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `iec_62443` | experimental |  |  |
 | `irs_1075` | experimental |  |  |
 | `iso27001` | experimental |  |  |
-| `iso27701` | experimental | `frameworks/privacy/iso27701` | Not validated: 108 controls of ISO/IEC 27701:2019 compiled from public secondary sources (publisher preview table of contents, NQA analyses, NIST crosswalk), not checked against the purchased standard; 5 clause 6 ids unconfirmed. Never run on real evidence. |
+| `iso27701` | experimental | `frameworks/privacy/iso27701` | Not validated: 108 items of ISO/IEC 27701:2025 (30 clause 4-10 rows from the publisher preview, 78 Annex A controls corroborated by three public sources), not checked against the purchased standard; the 2019 correspondence is single-source. Never run on real evidence. |
 | `iso_42001` | experimental |  |  |
 | `iso_42005` | experimental |  |  |
 | `itar` | experimental |  |  |
@@ -247,6 +247,7 @@ took so two people do not write the same test.
 | `enforcement/terraform` | 1 |
 | `frameworks/financial` | 1 |
 | `frameworks/management` | 1 |
+| `frameworks/privacy` | 1 |
 | `governance/ai` | 1 |
 | `governance/owasp_asvs` | 1 |
 | `threat_detection/crypto_mining` | 1 |
@@ -635,6 +636,12 @@ took so two people do not write the same test.
 <details><summary><code>frameworks/management/iso27001</code> — 1 file(s)</summary>
 
 - `iso27001_main.rego`
+
+</details>
+
+<details><summary><code>frameworks/privacy/iso27701</code> — 1 file(s)</summary>
+
+- `iso27701_index.rego`
 
 </details>
 
