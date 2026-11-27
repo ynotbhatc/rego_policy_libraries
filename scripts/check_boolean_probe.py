@@ -17,7 +17,7 @@ The input is built with the machinery of scripts/check_bad_input_fails.py (nothi
               boolean leaf replaced. This is the input a collector would really send, and it reaches facts the
               reference scan cannot name (CSA CCM and HITRUST read their facts through path arguments, so the scan
               finds one and four paths).
-  reference   only for a module with no all-pass fixture (the CRA): every input path the module's own sources read,
+  reference   only for a module with no all-pass fixture (none of the six today; the CRA had none until 2026-11-27): every input path the module's own sources read,
               as one document (scripts/input_refs.py), each leaf the bad value. The harness runs this document for
               all 90 entrypoints inside `make check-bad-input` as refs_str_false / refs_str_true / refs_str_no /
               refs_null; what it does not make is the findings-text assertion and a failure message that names the
@@ -50,15 +50,6 @@ CASES = [("str_false", "false"), ("str_true", "true"), ("str_no", "no"), ("null"
 NAMES_STRING = ("not a boolean", "must be true or false")
 NAMES_NULL = ("evidence missing", "not collected")
 CONTROL = "bool_false"
-# Findings known to vanish when a fact is a string, outside the six modules the probe is about: (entrypoint, text every
-# such finding contains, why). An entry that excuses nothing fails the probe (stale), so the list cannot outlive the
-# defect. The fix belongs in the named file; do not widen this list.
-KNOWN_LOST = [
-    ("cra/main/compliance_report", "(via SLSA)",
-     "cra.supply_chain_evidence re-frames the findings of supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego), "
-     "which tests `input.sbom.present`, `not input.sbom.document_namespace` and similar facts for truthiness, so the string "
-     "\"false\" reads as present. Not a CRA vulnerability-handling rule; reported to the owner of that module."),
-]
 FINDING_KEYS = {"violations", "findings", "failed_control_ids", "mandatory_violations", "advisory_violations"}
 SPLIT = re.compile(r" \u2014 | \[evidence| \(evidence| evidence (?:missing|invalid)")
 
@@ -129,7 +120,7 @@ def fixtures_for(ev, eps, layout):
     return {e: [(t[0] or "fixture", t[2]) for t in bad.select_fixtures(p)] for e, p in passing.items()}
 
 
-def judge(case, label, value, report, control, n_facts, sample, reference, entrypoint="", excused=None):
+def judge(case, label, value, report, control, n_facts, sample, reference):
     """[reason] a case fails for; empty when it holds. reference: the document replaced text and number leaves too
     (a fixture replaces boolean leaves only), and a string is valid text, so a control finding whose note says the
     fact is text or a number is not expected to survive."""
@@ -150,10 +141,6 @@ def judge(case, label, value, report, control, n_facts, sample, reference, entry
                        f"(`not input.x` shape); {facts}")
     if control[0] == "ok":
         lost = lost_findings(control[1], r, reference)
-        for ep, text, _why in KNOWN_LOST:
-            if ep == entrypoint and any(text in k for k in lost):
-                excused is not None and excused.add((ep, text))
-                lost = [k for k in lost if text not in k]
         if lost:
             out.append(f"{label} / {case}: {name}: {len(lost)} finding(s) boolean false produces are gone, e.g. "
                        f"`{lost[0][:120]}`; a string cleared them; {facts}")
@@ -199,21 +186,17 @@ def main():
     finally:
         ev.stop()
     results = {(j[0], j[1], j[2]): (j, r) for j, r in zip(jobs, out)}
-    excused = set()
     for (e, label, case), (j, r) in results.items():
         if case == CONTROL:
             continue
         total += 1
         control = results[(e, label, CONTROL)][1]
         failures += [f"{MODULES[e]} ({e.split('/')[0]}.main): {msg}" for msg in
-                     judge(case, label, j[3], r, control, j[5], j[6], label.startswith("reference"), e, excused)]
+                     judge(case, label, j[3], r, control, j[5], j[6], label.startswith("reference"))]
         if a.verbose:
             n = bad.findings(r[1]) if r[0] == "ok" else (None, None)
             c = bad.findings(control[1]) if control[0] == "ok" else (None, None)
             lines.append(f"  {MODULES[e]:38} {label:48} {case:10} findings {n[0]}/{n[1]} (bool false {c[0]}/{c[1]}), {j[5]} facts")
-    for ep, text, _why in KNOWN_LOST:
-        if ep in eps and (ep, text) not in excused:
-            failures.append(f"{MODULES[ep]}: KNOWN_LOST entry `{text}` excused nothing: the defect is fixed, remove the entry")
     secs = time.time() - t0
     if a.verbose:
         print("\n".join(lines))

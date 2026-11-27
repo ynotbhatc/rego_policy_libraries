@@ -488,6 +488,12 @@
     "variant": "attested__core"
    }
   ],
+  "enforcement/supply_chain/slsa_governance.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
   "frameworks/compliance/cra/authorised_representative/cra_authorised_representative.rego": [
    {
     "root": "_unmet",
@@ -1886,7 +1892,7 @@
    "template": "dlp_readable__purview_validation.rego.tmpl"
   },
   "domains_readable__defender_validation": {
-   "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego",
+   "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego | _domain_flag_readable tests d.dns_unavailable for truthiness on purpose: the field is a reason string (defender_validation.rego prints it in the finding), not a yes/no fact. Left as is by decision 2026-11-27.",
    "root": "_domains_readable",
    "template": "domains_readable__defender_validation.rego.tmpl"
   },
@@ -1981,7 +1987,7 @@
    "template": "selector_problem__lib.rego.tmpl"
   },
   "setting_readable__entra_validation": {
-   "description": "first registered from benchmarks/cis/saas/m365_v7/entra_validation.rego",
+   "description": "first registered from benchmarks/cis/saas/m365_v7/entra_validation.rego | _flag reads the strings \"True\"/\"False\" as booleans because Entra directory settings arrive as strings (entra_validation.rego documents it at _flag). A string \"true\" therefore reads as true here; the harness reports no failure for this module, so there is no accepted-list line. Left as is by decision 2026-11-27.",
    "root": "_setting_readable",
    "template": "setting_readable__entra_validation.rego.tmpl"
   },

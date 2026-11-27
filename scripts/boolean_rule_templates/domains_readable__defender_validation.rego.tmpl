@@ -1,5 +1,6 @@
 # Variant domains_readable__defender_validation: first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego (root rule _domains_readable).
 # Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# Reviewed exception to the evidence rule: _domain_flag_readable tests d.dns_unavailable for truthiness on purpose: the field is a reason string (defender_validation.rego prints it in the finding), not a yes/no fact. Left as is by decision 2026-11-27.
 # external: facts_present customer_domains
 package boolean_rule_templates.domains_readable__defender_validation
 
