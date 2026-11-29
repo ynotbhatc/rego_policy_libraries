@@ -180,8 +180,11 @@ governance_scaffold_tools := {
 # Push the registry the same way as the template registry:
 #   PUT /v1/data/aac/agents   e.g. ["aac-operator-agent", "aac-reporting-agent"]
 # Registry present  → only listed identities may act (fail-closed per identity).
-# Registry absent   → identity not yet enforced (transition state, so existing
-#                     deployments keep working until the ops push lands).
+# Registry absent   → no agent is authorised, and the reason says the registry
+#                     is missing (audit 2026-11-28 L2: the former transition rule
+#                     `agent_authorized if not data.aac.agents` authorised every
+#                     agent until the registry was pushed). A deployment must push
+#                     data/aac/agents before agents can act.
 # ---------------------------------------------------------------------------
 
 default agent_authorized := false
@@ -189,14 +192,17 @@ default agent_authorized := false
 # is_array guard: `some a in <object>` iterates VALUES, so a wrong-shaped push
 # (e.g. {"x": "agent-name"}) could authorize by value match — malformed
 # registries must fail CLOSED. Present-but-not-an-array → both rules fail →
-# deny. Only a truly ABSENT registry is the documented transition state.
+# deny. An absent registry also denies (fail closed).
 agent_authorized if {
 	is_array(data.aac.agents)
 	some a in data.aac.agents
 	a == input.agent
 }
 
-agent_authorized if not data.aac.agents
+# true when anything has been pushed to data/aac/agents (even a wrong shape, or false)
+_agent_registry_published if {
+	_ := data.aac.agents
+}
 
 # Tools that are always blocked regardless of context
 blocked_tools := {
@@ -353,8 +359,16 @@ reason := msg if {
 reason := msg if {
 	not allow
 	not agent_authorized
+	_agent_registry_published
 	risk_level in {"read_only", "low", "medium"}
 	msg := sprintf("Agent identity '%v' is not in the registered agent set (data/aac/agents) — denied", [object.get(input, ["agent"], "")])
+}
+
+reason := msg if {
+	not allow
+	not _agent_registry_published
+	risk_level in {"read_only", "low", "medium"}
+	msg := sprintf("Agent registry missing — data/aac/agents has not been published, so no agent identity (here '%v') is authorised; push the registry to enable agents — denied", [object.get(input, ["agent"], "")])
 }
 
 reason := msg if {
