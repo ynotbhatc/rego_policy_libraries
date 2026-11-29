@@ -22,6 +22,25 @@ import rego.v1
 # Simplified version for demonstration and testing
 # Covers key CIP-002 through CIP-013 standards
 
+# Evidence shapes (audit 2026-11-28 M5): a record list must be a list; count() of a string
+# is its length and iterating a string checks nothing, so "false" passed as evidence.
+_list(path) := v if {
+	v := object.get(input, path, null)
+	is_array(v)
+}
+
+else := []
+
+_nonempty_list(path) if count(_list(path)) > 0
+
+# Absent (or null) is "not supplied"; false, a string or a number is not absence.
+_absent(key) if object.get(input, key, null) == null
+
+_nonempty_string(v) if {
+	is_string(v)
+	v != ""
+}
+
 # Main NERC CIP compliance evaluation
 nerc_cip_compliant if {
 	bes_cyber_system_categorization_compliant # CIP-002
@@ -39,30 +58,18 @@ bes_cyber_system_categorization_compliant if {
 }
 
 all_bes_cyber_systems_identified if {
-	count(input.bes_cyber_systems) > 0
-	violations := [system |
-		system := input.bes_cyber_systems[_]
-		not system.system_id
-	]
-	count(violations) == 0
-	violations2 := [system |
-		system := input.bes_cyber_systems[_]
-		not system.system_name
-	]
-	count(violations2) == 0
-	violations3 := [system |
-		system := input.bes_cyber_systems[_]
-		not system.impact_categorization
-	]
-	count(violations3) == 0
+	_nonempty_list(["bes_cyber_systems"])
+	every system in input.bes_cyber_systems {
+		_nonempty_string(system.system_id)
+		_nonempty_string(system.system_name)
+	}
 }
 
 all_bes_cyber_systems_categorized if {
-	violations := [system |
-		system := input.bes_cyber_systems[_]
-		not system.impact_categorization in ["high", "medium", "low"]
-	]
-	count(violations) == 0
+	_nonempty_list(["bes_cyber_systems"])
+	every system in input.bes_cyber_systems {
+		system.impact_categorization in ["high", "medium", "low"]
+	}
 }
 
 categorization_criteria_documented if {
@@ -96,13 +103,20 @@ personnel_risk_assessment_compliant if {
 }
 
 # Evidence: a high/medium-impact BES system requires personnel records.
+personnel_records_present if _nonempty_list(["personnel"])
+
 personnel_records_present if {
-	count(object.get(input, "personnel", [])) > 0
+	not has_high_medium_systems
+	_absent("personnel")
 }
 
-personnel_records_present if not has_high_medium_systems
+personnel_records_present if {
+	not has_high_medium_systems
+	is_array(input.personnel)
+}
 
 personnel_with_access_have_assessments if {
+	personnel_records_present
 	violations := [person |
 		person := input.personnel[_]
 		person.access_level in ["authorized_unescorted_physical_access", "authorized_electronic_access", "authorized_cyber_asset_access"]
@@ -112,6 +126,7 @@ personnel_with_access_have_assessments if {
 }
 
 cybersecurity_training_completed if {
+	personnel_records_present
 	violations := [person |
 		person := input.personnel[_]
 		person.access_level in ["authorized_electronic_access", "authorized_cyber_asset_access"]
@@ -129,11 +144,14 @@ electronic_security_perimeter_compliant if {
 # High/medium-impact systems drive the perimeter, access-point, physical-control
 # and personnel evidence requirements. Absence of those records is a finding.
 high_medium_systems := [system |
-	some system in object.get(input, "bes_cyber_systems", [])
+	some system in _list(["bes_cyber_systems"])
 	system.impact_categorization in ["high", "medium"]
 ]
 
+# An inventory that is not a usable list cannot rule high/medium systems out.
 has_high_medium_systems if count(high_medium_systems) > 0
+
+has_high_medium_systems if not _nonempty_list(["bes_cyber_systems"])
 
 esp_documented(system_id) if {
 	input.electronic_security_perimeters[system_id].documented == true
@@ -152,7 +170,7 @@ electronic_security_perimeters_documented if {
 }
 
 electronic_access_points_controlled if {
-	count(object.get(input, "electronic_access_points", [])) > 0 # evidence missing otherwise
+	_nonempty_list(["electronic_access_points"]) # evidence missing otherwise
 	violations := [eap |
 		eap := input.electronic_access_points[_]
 		not eap.access_control.enabled == true
@@ -167,7 +185,7 @@ electronic_access_points_controlled if {
 
 electronic_access_points_controlled if {
 	not has_high_medium_systems
-	not input.electronic_access_points
+	_absent("electronic_access_points")
 }
 
 # CIP-006: Physical Security
@@ -185,7 +203,7 @@ physical_security_perimeters_defined if {
 }
 
 physical_access_controls_implemented if {
-	count(object.get(input, "physical_access_controls", [])) > 0 # evidence missing otherwise
+	_nonempty_list(["physical_access_controls"]) # evidence missing otherwise
 	violations := [control |
 		control := input.physical_access_controls[_]
 		not control.authentication_required == true
@@ -200,7 +218,7 @@ physical_access_controls_implemented if {
 
 physical_access_controls_implemented if {
 	not has_high_medium_systems
-	not input.physical_access_controls
+	_absent("physical_access_controls")
 }
 
 # NERC CIP Compliance Scoring

@@ -28,6 +28,30 @@ PostgreSQL compliance_results
 The Ansible playbook builds a single JSON object and POSTs it as `input` to OPA.
 Each section below maps to one or more keys in that object.
 
+### Product entrypoint contract (`nerc_cip_main`, framework key `nerc_cip`)
+
+`nerc_cip_main` evaluates its own, smaller set of facts; it does not read the section
+modules' reports (CIP-015 excepted, through `nerc_cip_cip015`). Shapes it requires (audit
+2026-11-28 M5: wrong-typed values used to pass):
+
+| Fact | Shape | Standard |
+|---|---|---|
+| `bes_cyber_systems` | non-empty list of objects, each `impact_level` high/medium/low | CIP-002 (and CIP-003 Section 6 scope) |
+| `personnel` | non-empty list of objects: `training_completed`, `risk_assessment_completed` | CIP-004 |
+| `electronic_access_points` | non-empty list of objects: `deny_by_default`, `authenticated` | CIP-005 R1 |
+| `remote_access.uses_intermediary_device`, `remote_access.intermediary_device.{in_esp, access_controlled, monitored}` | bool, each `true` | CIP-005 R2.1 |
+| `remote_access_sessions` | list (`[]` = no sessions), each `encryption_enabled: true` | CIP-005 R2.2 |
+| `remote_access.policy_documented`, `remote_access.authentication.{multi_factor, implemented}` | bool, each `true` | CIP-005 R2.3 |
+| `physical_security_perimeters` | non-empty object keyed by perimeter id, each `boundary_defined: true` | CIP-006 |
+| `patch_management`, `malicious_code_protection`, `system_access_controls` | non-empty objects keyed by system id | CIP-007 |
+| `recovery_plans`, `backup_procedures` | non-empty objects keyed by system id | CIP-009 |
+| `baseline_configurations`, `vulnerability_assessments` | non-empty objects keyed by system id | CIP-010 |
+| `control_center_communications.links` | non-empty list of objects: `encrypted`, `authenticated`, `availability_protected` | CIP-012 |
+| `insm.systems` | non-empty list; `system_id`, `esp_name` non-empty strings; `malicious_comm_detection.tools` a non-empty list; `insm.documentation_review.reviewer` a non-empty string | CIP-015 |
+
+Absent, null, the wrong type or empty is an evidence-missing finding under the standard;
+every yes/no fact passes only as boolean `true`.
+
 ---
 
 ## Standard versions the policies evaluate
@@ -154,6 +178,7 @@ disable_method, malicious_communications_detection}` for Section 6.
 | Input field | Type | Source system | Collection method | Status |
 |---|---|---|---|---|
 | `personnel[].person_id` | string | HR system / IAM (Active Directory) | AD group membership query for BES access groups | **Stubbed** |
+| `personnel[].had_shared_account_access` | bool | IAM / PAM | R5.4: for a terminated person, only `false` excuses the shared-account password change; absent or not a boolean is judged | **Stubbed** |
 | `personnel[].name` | string | HR / AD | As above | **Stubbed** |
 | `personnel[].role` | string | HR / AD | Job title or CIP role attribute | **Stubbed** |
 | `personnel[].risk_assessment_completed` | bool | HR / GRC | Background check completion flag | **Stubbed** |
@@ -246,6 +271,7 @@ disable_method, malicious_communications_detection}` for Section 6.
 | `patch_management[system_id].compliance_percentage` | float | Patch management | As above | **Stubbed** |
 | `patch_management.ics_cert_monitoring` | bool | ICS-CERT / CISA feed | CISA advisory RSS/API subscription confirmation | **Stubbed** |
 | `patch_management.tracking_process_documented` | bool | GRC platform | Process document existence | **Stubbed** |
+| `security_patches` | list (required) | Vulnerability scanner / patch management | Declared list: `[]` = no patches; absent or not a list = evidence missing (R2.2). `security_patches[].applicable`: only `false` takes a patch out of scope | **Stubbed** |
 | `security_patches[].cve_id` | string | Vulnerability scanner (Tenable, Qualys) | Tenable.io REST API or Qualys VMDR | **Stubbed** |
 | `security_patches[].severity` | enum | Vulnerability scanner | As above | **Stubbed** |
 | `security_patches[].applied` | bool | Patch management | Cross-reference vuln scan with patch DB | **Stubbed** |
@@ -255,6 +281,8 @@ disable_method, malicious_communications_detection}` for Section 6.
 | `malicious_code_protection.alternate_controls_when_av_not_available` | bool | GRC / CMDB | For air-gapped OT assets without AV support | **Stubbed** |
 | `system_access_controls[system_id].shared_accounts` | list | IAM / AD | AD query for shared accounts on system | **Stubbed** |
 | `system_access_controls[system_id].default_accounts_disabled` | bool | Ansible facts | Check `/etc/passwd` or Windows local users | **Partial** |
+| `user_accounts` | list (required) | IAM / AD | Declared list: `[]` = no accounts; absent or not a list = evidence missing (R5.3). `user_accounts[].shared`: only `false` is an unshared account | **Stubbed** |
+| `password_policy.lockout_threshold` | number 1-5 | IAM / AD | R5.5/R5.7: 0 or less (never lock out) fails | **Stubbed** |
 | `user_accounts[].account_id` | string | IAM / AD | AD user query scoped to BES systems | **Stubbed** |
 | `user_accounts[].has_access_to_bes_systems` | bool | IAM / PAM | AD group or PAM vault entitlement | **Stubbed** |
 | `password_policy.minimum_length` | int | AD Group Policy / system config | `community.windows.win_security_policy` or `ansible_facts` pam config | **Stubbed** |
@@ -287,7 +315,7 @@ disable_method, malicious_communications_detection}` for Section 6.
 | `incident_response_team[].person_id` | string | HR / GRC | IR team roster from GRC or HR | **Stubbed** |
 | `incident_response_team[].trained` | bool | LMS | IR training completion | **Stubbed** |
 | `incident_response_testing.last_test_date` | ISO-8601 | GRC / exercise records | Exercise completion record | **Stubbed** |
-| `incident_response_testing.test_type` | enum `tabletop\|functional\|full` | GRC | Exercise record | **Stubbed** |
+| `incident_response_testing.test_type` | string (non-empty; suggested `tabletop\|functional\|full`, vocabulary not enforced) | GRC | Exercise record; absent, empty or not a string fails R2.1 | **Stubbed** |
 | `incident_response_testing.lessons_learned_captured` | bool | GRC | After-action report existence | **Stubbed** |
 | `reportable_cyber_incidents[].incident_id` | string | SIEM / ITSM (ServiceNow) | Query incidents tagged "CIP-008-reportable" | **Live (CIP-008 playbook)** |
 | `reportable_cyber_incidents[].reported_to_nerc` | bool | E-ISAC / email records | E-ISAC submission confirmation | **Live (CIP-008 playbook)** |
@@ -335,6 +363,8 @@ disable_method, malicious_communications_detection}` for Section 6.
 | `baseline_configurations[system_id].established` | bool | CMDB / CIP-010 baseline store | Check baseline capture record in PostgreSQL | **Live (Template 116)** |
 | `baseline_configurations[system_id].captured_date` | ISO-8601 | PostgreSQL compliance DB | Query `baseline_captures` table | **Live (Template 116)** |
 | `baseline_configurations[system_id].components` | object | Ansible facts + CIP-010 playbook | OS, firmware, open ports, installed software | **Live (Template 116)** |
+| `configuration_changes` | list (required) | Change management (ServiceNow) | Declared list: `[]` = no changes; absent or not a list = evidence missing (R1.2, R1.4) | **Stubbed** |
+| `configuration_changes[].is_major_change` | bool | Change management | R1.4: only `false` skips the post-change check; absent or not a boolean is judged | **Stubbed** |
 | `configuration_changes[].change_id` | string | Change management (ServiceNow) | Query changes for BES-scoped systems | **Stubbed** |
 | `configuration_changes[].authorized` | bool | Change management | Change approval status | **Stubbed** |
 | `configuration_changes[].tested` | bool | Change management | Change test evidence flag | **Stubbed** |
@@ -382,6 +412,7 @@ disable_method, malicious_communications_detection}` for Section 6.
 | `media_disposals[].sanitization_verified` | bool | GRC / asset disposal | Destruction certificate existence | **Stubbed** |
 | `system_redeployments[].data_cleared` | bool | GRC / CMDB | Redeployment checklist | **Stubbed** |
 | `information_disposal.secure_deletion_methods` | bool | GRC platform | Deletion method documentation | **Stubbed** |
+| `information_access`, `bcsi_transmissions`, `media_disposals`, `system_redeployments` | list (required) | GRC / DLP / CMDB | Declared lists: `[]` = none (`system_redeployments: false` also = none); absent or not a list = evidence missing for the part that reads it | **Stubbed** |
 
 **Ansible approach:**
 - Encryption at rest: `amazon.aws.s3_bucket_info`, `azure.azcollection.azure_rm_storageaccount_info`, or check LUKS on Linux
@@ -396,6 +427,8 @@ disable_method, malicious_communications_detection}` for Section 6.
 |---|---|---|---|---|
 | `control_center_communications.inventory_maintained` | bool | CMDB / network documentation | Communication link inventory existence | **Stubbed** |
 | `control_center_communications.criticality_assessed` | bool | GRC | Criticality assessment completion | **Stubbed** |
+| `control_center_communications.links` | list (required, non-empty) | CMDB / network documentation | Control Center link inventory; absent, not a list or empty = evidence missing for every per-link part (R1, R1.1, R1.2, R1.4, R1.5) | **Stubbed** |
+| `control_center_communications.links[].real_time_assessment_data_flag`, `real_time_monitoring_data_flag` | bool | Network documentation / EMS | Data types carried on the link; each must be boolean `true` today | **Stubbed** |
 | `control_center_communications.links[].encrypted` | bool | Network device / VPN | Firewall/VPN tunnel status (Cisco, Palo Alto) | **Stubbed** |
 | `control_center_communications.links[].authenticated` | bool | Network device | Authentication configuration on link | **Stubbed** |
 | `control_center_communications.links[].availability_protection` | bool | Network / NOC | R1 Part 1.2 (new in -2): method against the loss of the ability to communicate (alternative path, carrier service level, ...) | **Stubbed** |
@@ -433,6 +466,7 @@ and testing are kept as R1 supporting checks (implementation evidence).
 | `supply_chain_plan.cip_senior_manager_approved` | bool | GRC | CIP-SM approval record | **Stubbed** |
 | `supply_chain_plan.last_review_date` | ISO-8601 | GRC | Review date | **Stubbed** |
 | `supply_chain_plan.processes.*` | bool ×10 | GRC | Plan process coverage audit | **Stubbed** |
+| `vendors` | list (required) | Procurement / CMDB | Vendor registry; `[]` = no vendors, absent or not a list = evidence missing (R1.1 and R2 fail) | **Stubbed** |
 | `vendors[].vendor_id` | string | Procurement / CMDB | Vendor registry query | **Stubbed** |
 | `vendors[].name` | string | Procurement system | As above | **Stubbed** |
 | `vendors[].provides_bes_products` | bool | CMDB / procurement | Product-to-BES mapping | **Stubbed** |

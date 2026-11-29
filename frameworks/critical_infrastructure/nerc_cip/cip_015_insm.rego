@@ -90,13 +90,21 @@ r1_compliant if {
 # At least one system must be evaluated for INSM applicability. Systems that are
 # explicitly out of scope (low impact, or no External Routable Connectivity) are
 # not judged: listing one must not make R1 false.
+# The system id and ESP name must be non-empty strings: bare references passed on 1, true
+# and the string "false", and count() of a string systems value is its length (audit
+# 2026-11-28 M5).
+_nonempty_string(v) if {
+	is_string(v)
+	v != ""
+}
+
 r1_systems_identified if {
-	count(input.insm.systems) > 0
+	insm_systems_present
 	every system in [s | some s in input.insm.systems; not insm_out_of_scope(s)] {
-		system.system_id
+		_nonempty_string(system.system_id)
 		system.impact_categorization in ["high", "medium"]
 		system.has_external_routable_connectivity == true
-		system.esp_name
+		_nonempty_string(system.esp_name)
 	}
 }
 
@@ -139,6 +147,9 @@ r2_2_ok(system) if {
 
 r2_3_ok(system) if {
 	system.malicious_comm_detection.capability_documented == true
+
+	# a non-empty list of tools; count() of a string or an object passed (audit 2026-11-28 M5)
+	is_array(system.malicious_comm_detection.tools)
 	count(system.malicious_comm_detection.tools) > 0
 }
 
@@ -204,10 +215,10 @@ r2_violations := violations if {
 		r2_applicable(system)
 		not r2_1_ok(system)
 		v := {
-			"system_id": system.system_id,
+			"system_id": object.get(system, "system_id", "unknown"),
 			"sub_requirement": "R1.2",
 			"finding": "Network baseline not established and documented for ESP",
-			"esp": system.esp_name,
+			"esp": object.get(system, "esp_name", "unknown"),
 		}
 	]
 	r2_2_v := [v |
@@ -215,10 +226,10 @@ r2_violations := violations if {
 		r2_applicable(system)
 		not r2_2_ok(system)
 		v := {
-			"system_id": system.system_id,
+			"system_id": object.get(system, "system_id", "unknown"),
 			"sub_requirement": "R1.2",
 			"finding": "Anomaly detection not implemented across the ESP",
-			"esp": system.esp_name,
+			"esp": object.get(system, "esp_name", "unknown"),
 		}
 	]
 	r2_3_v := [v |
@@ -226,10 +237,10 @@ r2_violations := violations if {
 		r2_applicable(system)
 		not r2_3_ok(system)
 		v := {
-			"system_id": system.system_id,
+			"system_id": object.get(system, "system_id", "unknown"),
 			"sub_requirement": "R1.2",
 			"finding": "Malicious communication detection capability not documented or no tools identified",
-			"esp": system.esp_name,
+			"esp": object.get(system, "esp_name", "unknown"),
 		}
 	]
 	r2_4_v := [v |
@@ -237,10 +248,10 @@ r2_violations := violations if {
 		r2_applicable(system)
 		not r2_4_ok(system)
 		v := {
-			"system_id": system.system_id,
+			"system_id": object.get(system, "system_id", "unknown"),
 			"sub_requirement": "R1.3",
 			"finding": "Response process for anomalous/malicious communications not fully documented (documented, notification, investigation)",
-			"esp": system.esp_name,
+			"esp": object.get(system, "esp_name", "unknown"),
 		}
 	]
 	v_1_2 := array.concat(r2_1_v, r2_2_v)
@@ -260,7 +271,7 @@ r3_compliant if {
 
 r3_documentation_exists if {
 	input.insm.documentation_review.documented == true
-	input.insm.documentation_review.reviewer
+	_nonempty_string(input.insm.documentation_review.reviewer)
 }
 
 r3_review_current if {
@@ -424,6 +435,11 @@ cip_015_score := score if {
 # Compliance Report
 # ---------------------------------------------------------------------------
 
+# insm.systems: null left count() undefined and the whole report with it (audit 2026-11-28 M5).
+_systems_list := input.insm.systems if insm_systems_present
+
+else := []
+
 cip_015_compliance_report := {
 	"standard": "CIP-015-1",
 	"title": "Internal Network Security Monitoring (INSM)",
@@ -443,7 +459,7 @@ cip_015_compliance_report := {
 	"not_implemented": ["R1.1 network data feeds", "R2 retention of INSM data", "R3 protection of INSM data"],
 	"violations": cip_015_violations,
 	"violation_count": count(cip_015_violations),
-	"systems_assessed": count(object.get(input, ["insm", "systems"], [])),
+	"systems_assessed": count(_systems_list),
 	"applicable_systems": count([s | s := input.insm.systems[_]; s.impact_categorization in ["high", "medium"]; s.has_external_routable_connectivity == true]),
 	"metadata": {
 		"standard": "NERC CIP-015-1",

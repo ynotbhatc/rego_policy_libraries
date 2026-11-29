@@ -123,15 +123,21 @@ control_center_communications_identified if {
 	input.control_center_communications.inventory_maintained == true
 	input.control_center_communications.criticality_assessed == true
 	input.control_center_communications.protection_requirements_defined == true
-	count(object.get(input, ["control_center_communications", "links"], [])) > 0
+
+	# A links value that is not a list (a string counted its characters) is not an inventory.
+	links_present
 }
 
 # All communication links must have their data types classified
+# The data-type flags must be boolean true: a bare reference passed on null, 1 and the
+# string "false" (audit 2026-11-28 M5). TODO(owner): both flags are required on every link;
+# whether a link that carries one data type only is classified is the owner's decision.
 communication_data_classified if {
+	links_present
 	every link in input.control_center_communications.links {
 		link.data_types_identified == true
-		link.real_time_assessment_data_flag
-		link.real_time_monitoring_data_flag
+		link.real_time_assessment_data_flag == true
+		link.real_time_monitoring_data_flag == true
 	}
 }
 
@@ -142,7 +148,10 @@ communication_data_classified if {
 # R1.1 - Method(s) used to mitigate the risk(s) posed by unauthorized disclosure
 # and unauthorized modification of the data while it is being transmitted
 
+# Per-link parts need the link inventory: absent, not a list or empty passed every per-link
+# part except R1.2 and R1.5 (audit 2026-11-28 M5).
 communication_protection_implemented if {
+	links_present
 	violations := [link |
 		link := input.control_center_communications.links[_]
 		not communication_protection_adequate(link)
@@ -158,6 +167,7 @@ communication_protection_adequate(link) if {
 
 # Encryption requirements for communication links
 communication_encryption if {
+	links_present
 	every link in input.control_center_communications.links {
 		link.encryption.algorithm_documented == true
 		link.encryption.key_management_documented == true
@@ -167,6 +177,7 @@ communication_encryption if {
 
 # Authentication for control center to control center links
 communication_authentication if {
+	links_present
 	every link in input.control_center_communications.links {
 		link.authentication.method_documented == true
 		link.authentication.bidirectional == true
@@ -505,6 +516,12 @@ compliant if {
 	communication_protection_tested
 }
 
+# The link list for the summary counts; links: null left count() undefined and the whole
+# report with it (audit 2026-11-28 M5).
+_link_list := input.control_center_communications.links if links_present
+
+else := []
+
 report := {
 	"standard": "CIP-012-2",
 	"title": "Communications Between Control Centers",
@@ -528,7 +545,7 @@ report := {
 		"R1_protection_tested": communication_protection_tested,
 	},
 	"link_summary": {
-		"total_links": count(object.get(input, ["control_center_communications", "links"], [])),
+		"total_links": count(_link_list),
 		"protected_links": count([l | l := input.control_center_communications.links[_]; l.encryption_enabled == true]),
 	},
 	"violations": violations,
