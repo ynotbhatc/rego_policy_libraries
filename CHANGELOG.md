@@ -59,6 +59,28 @@ Same rule as #358 / #361: a yes/no fact passes only as the boolean `true`; missi
   Left to the owner (tests lock today's behaviour, `TODO(owner)`): an absent or unknown `impact_categorization`,
   `criticality_level`, `access_level` or `employment_status` is out of scope; the CIP-008 test-type vocabulary;
   whether a CIP-012 link carrying one data type only is classified.
+- **NERC CIP product entrypoint** (`nerc_cip_main`, framework key `nerc_cip`; also `nerc.cip.simplified` and
+  `nerc_cip_cip015`). New `tests/test_nerc_cip_main_requirement_parts.rego` (all fourteen standards, the
+  bad-type matrix per fact, through `nerc_cip.main.compliance_report` too) and
+  `tests/test_nerc_cip_simplified_requirement_parts.rego`. Defects they found:
+  - CIP-002, 004, 005 and 012 passed when `bes_cyber_systems`, `personnel`, `electronic_access_points` or
+    `control_center_communications.links` was a string (`count()` of a string is its length), or when a
+    record was not an object (the id lookup raised an error that dropped the finding).
+  - CIP-007 passed with `system_access_controls` absent or wrong-typed (the R5 check was skipped).
+  - CIP-005 read only the EAPs: no remote-access fact was read. R2.1, R2.2 and R2.3 are evaluated now with
+    the facts of `cip_005_electronic_security.rego`.
+  - CIP-006 read only that `physical_security_perimeters` was non-empty; each perimeter now needs
+    `boundary_defined: true`.
+  - Per-system maps and record lists that were null, a number, a boolean or the wrong collection type
+    failed with no finding; each now has an evidence-missing finding.
+  - CIP-015 (`nerc_cip_cip015`): `system_id`, `esp_name` and `documentation_review.reviewer` were bare
+    references and `malicious_comm_detection.tools` was counted (a string passed); `insm.systems: null`
+    left the report undefined.
+  - `nerc.cip.simplified`: the same string-as-list holes, bare `system_id` / `system_name`, and the low
+    impact waiver read `false` as "not supplied".
+  **Breaking for collectors of the product entrypoint:** send `remote_access` (the R2 facts above) and
+  `remote_access_sessions` (`[]` when none), `system_access_controls`, and `boundary_defined` on every
+  perimeter. The required shapes are in the table in `DATA_SOURCES.md`, "Product entrypoint contract".
 - **CIS M365 section 4, deprecated tree** (`benchmarks/cis/saas/m365/exchange_validation.rego`). SPF, DKIM and
   DMARC as the string `"false"` passed. They pass only as boolean `true`; `is_initial` must be boolean `true` to
   skip a domain; a non-boolean `mailbox_audit_summary.evaluable` no longer suppresses the not-evaluable finding.

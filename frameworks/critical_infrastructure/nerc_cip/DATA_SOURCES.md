@@ -28,6 +28,30 @@ PostgreSQL compliance_results
 The Ansible playbook builds a single JSON object and POSTs it as `input` to OPA.
 Each section below maps to one or more keys in that object.
 
+### Product entrypoint contract (`nerc_cip_main`, framework key `nerc_cip`)
+
+`nerc_cip_main` evaluates its own, smaller set of facts; it does not read the section
+modules' reports (CIP-015 excepted, through `nerc_cip_cip015`). Shapes it requires (audit
+2026-11-28 M5: wrong-typed values used to pass):
+
+| Fact | Shape | Standard |
+|---|---|---|
+| `bes_cyber_systems` | non-empty list of objects, each `impact_level` high/medium/low | CIP-002 (and CIP-003 Section 6 scope) |
+| `personnel` | non-empty list of objects: `training_completed`, `risk_assessment_completed` | CIP-004 |
+| `electronic_access_points` | non-empty list of objects: `deny_by_default`, `authenticated` | CIP-005 R1 |
+| `remote_access.uses_intermediary_device`, `remote_access.intermediary_device.{in_esp, access_controlled, monitored}` | bool, each `true` | CIP-005 R2.1 |
+| `remote_access_sessions` | list (`[]` = no sessions), each `encryption_enabled: true` | CIP-005 R2.2 |
+| `remote_access.policy_documented`, `remote_access.authentication.{multi_factor, implemented}` | bool, each `true` | CIP-005 R2.3 |
+| `physical_security_perimeters` | non-empty object keyed by perimeter id, each `boundary_defined: true` | CIP-006 |
+| `patch_management`, `malicious_code_protection`, `system_access_controls` | non-empty objects keyed by system id | CIP-007 |
+| `recovery_plans`, `backup_procedures` | non-empty objects keyed by system id | CIP-009 |
+| `baseline_configurations`, `vulnerability_assessments` | non-empty objects keyed by system id | CIP-010 |
+| `control_center_communications.links` | non-empty list of objects: `encrypted`, `authenticated`, `availability_protected` | CIP-012 |
+| `insm.systems` | non-empty list; `system_id`, `esp_name` non-empty strings; `malicious_comm_detection.tools` a non-empty list; `insm.documentation_review.reviewer` a non-empty string | CIP-015 |
+
+Absent, null, the wrong type or empty is an evidence-missing finding under the standard;
+every yes/no fact passes only as boolean `true`.
+
 ---
 
 ## Standard versions the policies evaluate
