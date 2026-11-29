@@ -34,6 +34,21 @@ compliant if {
 
 violations := [v | some v in listener_violations]
 
+# Yes/no facts (admin_restrictions_enabled, logging_enabled, password_protected,
+# valid_node_checking_enabled) pass only as the boolean true: the library rule since #358 / #361.
+# Boolean false keeps the plain finding; a missing or non-boolean value says why it did not count
+# (audit 2026-11-29 sweep: `not x` read the string "false" as true, and `x == false` let a missing
+# or string value through).
+_bool_problem(obj, field) := "" if {
+	object.get(obj, field, null) == false
+} else := sprintf(" [evidence missing: %s not collected]", [field]) if {
+	object.get(obj, field, null) == null
+} else := sprintf(" [evidence invalid: %s is not a boolean (got %s)]", [field, type_name(obj[field])])
+
+_name(listener) := object.get(listener, "name", "unknown")
+
+_listener_ora := object.get(input, "listener_ora", {})
+
 # =============================================================================
 # EVIDENCE: at least one listener must be reported
 # =============================================================================
@@ -53,7 +68,7 @@ listener_violations contains violation if {
 	some listener in input.listeners
 	some service in listener.services
 	contains(lower(service), "extproc")
-	violation := sprintf("CIS 2.1.1: Listener '%s' has 'extproc' service enabled (CRITICAL: allows arbitrary code execution)", [listener.name])
+	violation := sprintf("CIS 2.1.1: Listener '%v' has 'extproc' service enabled (CRITICAL: allows arbitrary code execution)", [_name(listener)])
 }
 
 listener_violations contains violation if {
@@ -71,16 +86,16 @@ admin_on(listener) if listener.admin_restrictions == "ON"
 listener_violations contains violation if {
 	some listener in input.listeners
 	not admin_on(listener)
-	violation := sprintf("CIS 2.1.2: Listener '%s' has ADMIN_RESTRICTIONS_%s=%s (should be 'ON')", [
-		listener.name,
-		listener.name,
+	violation := sprintf("CIS 2.1.2: Listener '%v' has ADMIN_RESTRICTIONS_%v=%v (should be 'ON')", [
+		_name(listener),
+		_name(listener),
 		object.get(listener, "admin_restrictions", "<not set>"),
 	])
 }
 
 listener_violations contains violation if {
-	not input.listener_ora.admin_restrictions_enabled
-	violation := "CIS 2.1.2: ADMIN_RESTRICTIONS is not set to ON in listener.ora"
+	not input.listener_ora.admin_restrictions_enabled == true
+	violation := sprintf("CIS 2.1.2: ADMIN_RESTRICTIONS is not set to ON in listener.ora%s", [_bool_problem(_listener_ora, "admin_restrictions_enabled")])
 }
 
 # =============================================================================
@@ -89,15 +104,20 @@ listener_violations contains violation if {
 
 listener_violations contains violation if {
 	some listener in input.listeners
-	not listener.logging_enabled
-	violation := sprintf("CIS 2.1.3: Listener '%s' does not have logging enabled", [listener.name])
+	not listener.logging_enabled == true
+	violation := sprintf("CIS 2.1.3: Listener '%v' does not have logging enabled%s", [_name(listener), _bool_problem(listener, "logging_enabled")])
 }
 
 listener_violations contains violation if {
 	some listener in input.listeners
-	listener.logging_enabled
-	listener.log_directory == ""
-	violation := sprintf("CIS 2.1.3: Listener '%s' logging directory is not configured", [listener.name])
+	listener.logging_enabled == true
+	not _non_empty_string(object.get(listener, "log_directory", null))
+	violation := sprintf("CIS 2.1.3: Listener '%v' logging directory is not configured", [_name(listener)])
+}
+
+_non_empty_string(v) if {
+	is_string(v)
+	v != ""
 }
 
 # =============================================================================
@@ -107,7 +127,7 @@ listener_violations contains violation if {
 listener_violations contains violation if {
 	some listener in input.listeners
 	listener.port == 1521
-	violation := sprintf("CIS 2.1.4: Listener '%s' is using default port 1521 (security through obscurity)", [listener.name])
+	violation := sprintf("CIS 2.1.4: Listener '%v' is using default port 1521 (security through obscurity)", [_name(listener)])
 }
 
 # =============================================================================
@@ -116,15 +136,15 @@ listener_violations contains violation if {
 
 listener_violations contains violation if {
 	some listener in input.listeners
-	listener.password_protected == false
-	violation := sprintf("CIS 2.1.5: Listener '%s' is not password protected", [listener.name])
+	not listener.password_protected == true
+	violation := sprintf("CIS 2.1.5: Listener '%v' is not password protected%s", [_name(listener), _bool_problem(listener, "password_protected")])
 }
 
 listener_violations contains violation if {
 	some listener in input.listeners
 	listener.secure_protocol != "TCPS"
-	violation := sprintf("CIS 2.1.5: Listener '%s' is using insecure protocol '%s'", [
-		listener.name,
+	violation := sprintf("CIS 2.1.5: Listener '%v' is using insecure protocol '%v'", [
+		_name(listener),
 		listener.secure_protocol,
 	])
 }
@@ -132,7 +152,7 @@ listener_violations contains violation if {
 listener_violations contains violation if {
 	some listener in input.listeners
 	not listener.secure_protocol
-	violation := sprintf("CIS 2.1.5: Listener '%s' evidence missing — secure_protocol not collected", [listener.name])
+	violation := sprintf("CIS 2.1.5: Listener '%v' evidence missing — secure_protocol not collected", [_name(listener)])
 }
 
 # =============================================================================
@@ -141,8 +161,8 @@ listener_violations contains violation if {
 
 listener_violations contains violation if {
 	some listener in input.listeners
-	listener.valid_node_checking_enabled == false
-	violation := sprintf("CIS 2.1.6: Listener '%s' does not have VALID_NODE_CHECKING enabled", [listener.name])
+	not listener.valid_node_checking_enabled == true
+	violation := sprintf("CIS 2.1.6: Listener '%v' does not have VALID_NODE_CHECKING enabled%s", [_name(listener), _bool_problem(listener, "valid_node_checking_enabled")])
 }
 
 # =============================================================================
@@ -193,7 +213,7 @@ report := {
 		"extproc_enabled": count([l | some l in object.get(input, ["listeners"], []); some s in l.services; contains(lower(s), "extproc")]),
 		"admin_restrictions_off": count([l | some l in object.get(input, ["listeners"], []); not admin_on(l)]),
 		"using_default_port": count([l | some l in object.get(input, ["listeners"], []); l.port == 1521]),
-		"not_password_protected": count([l | some l in object.get(input, ["listeners"], []); l.password_protected == false]),
+		"not_password_protected": count([l | some l in object.get(input, ["listeners"], []); not l.password_protected == true]),
 	},
 	"risk_level": risk_level,
 	"collection_timestamp": object.get(input, ["collection_timestamp"], null),

@@ -28,6 +28,19 @@ import rego.v1
 
 default compliant := false
 
+# Yes/no facts (oracle_version.supported, oracle_inventory.exists) pass only as the boolean true: the
+# library rule since #358 / #361. Boolean false keeps the plain finding; a missing or non-boolean value
+# says why it did not count (audit 2026-11-29 sweep: `not x` read the string "false" as true).
+_bool_problem(obj, field) := "" if {
+	object.get(obj, field, null) == false
+} else := sprintf(" [evidence missing: %s not collected]", [field]) if {
+	object.get(obj, field, null) == null
+} else := sprintf(" [evidence invalid: %s is not a boolean (got %s)]", [field, type_name(obj[field])])
+
+_version := object.get(input, "oracle_version", {})
+
+_inventory := object.get(input, "oracle_inventory", {})
+
 compliant if {
 	count(violations) == 0
 }
@@ -39,10 +52,11 @@ violations := [v | some v in installation_violations]
 # =============================================================================
 
 installation_violations contains violation if {
-	not input.oracle_version.supported
-	violation := sprintf("CIS 1.1: Oracle version %s is not supported (end of support: %s)", [
-		input.oracle_version.version,
-		input.oracle_version.end_of_support,
+	not input.oracle_version.supported == true
+	violation := sprintf("CIS 1.1: Oracle version %v is not supported (end of support: %v)%s", [
+		object.get(_version, "version", "unknown"),
+		object.get(_version, "end_of_support", "unknown"),
+		_bool_problem(_version, "supported"),
 	])
 }
 
@@ -55,9 +69,9 @@ installation_violations contains violation if {
 installation_violations contains violation if {
 	some patch in input.critical_patches.missing_patches
 	violation := sprintf("CIS 1.1: Critical patch %s (released %s) is not installed - %s", [
-		patch.patch_id,
-		patch.release_date,
-		patch.description,
+		object.get(patch, "patch_id", "unknown"),
+		object.get(patch, "release_date", "unknown"),
+		object.get(patch, "description", "no description"),
 	])
 }
 
@@ -109,7 +123,7 @@ installation_violations contains violation if {
 oracle_home_has(key) if input.oracle_home[key]
 
 installation_violations contains violation if {
-	input.oracle_inventory.exists
+	input.oracle_inventory.exists == true
 	not input.oracle_inventory.permissions
 	violation := "CIS 1.1: evidence missing — oracle_inventory.permissions not collected"
 }
@@ -136,12 +150,12 @@ installation_violations contains violation if {
 # =============================================================================
 
 installation_violations contains violation if {
-	not input.oracle_inventory.exists
-	violation := "CIS 1.1: Oracle inventory (oraInventory) does not exist or is not accessible"
+	not input.oracle_inventory.exists == true
+	violation := sprintf("CIS 1.1: Oracle inventory (oraInventory) does not exist or is not accessible%s", [_bool_problem(_inventory, "exists")])
 }
 
 installation_violations contains violation if {
-	input.oracle_inventory.exists
+	input.oracle_inventory.exists == true
 	input.oracle_inventory.permissions
 	not mode_within(input.oracle_inventory.permissions, "0755")
 	violation := sprintf("CIS 1.1: Oracle inventory permissions %s are too permissive", [input.oracle_inventory.permissions])
@@ -174,7 +188,7 @@ risk_level := "critical" if {
 	is_number(input.critical_patches.critical_missing)
 	input.critical_patches.critical_missing > 0
 } else := "critical" if {
-	not input.oracle_version.supported
+	not input.oracle_version.supported == true
 } else := "high" if {
 	is_number(input.critical_patches.days_since_last_patch)
 	input.critical_patches.days_since_last_patch > 180
