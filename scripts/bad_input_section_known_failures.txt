@@ -5,8 +5,8 @@
 # This is the list TO FIX. Behaviour that was reviewed and is right is in bad_input_accepted.txt
 # (written by hand, one reason per line) and is never written here.
 # Format: <package> <case> <kind>: <detail>. Kinds: pass, fewer-findings, score-rise, undefined, error.
-# 775 entrypoints, 327 with an all-pass fixture, 2835 failures in 243 packages (fewer-findings 129, pass 2551, undefined 155).
-# Entrypoints without an all-pass fixture (base and reference cases only): 448
+# 775 entrypoints, 332 with an all-pass fixture, 2818 failures in 239 packages (fewer-findings 129, pass 2543, undefined 146).
+# Entrypoints without an all-pass fixture (base and reference cases only): 443
 
 aac.repo.hygiene keys_null undefined: compliance_report is undefined
 aac.repo.hygiene no_input undefined: compliance_report is undefined
@@ -2196,23 +2196,6 @@ nerc_cip.cip_002 refs_str_no fewer-findings: 9 violations, 10 with every fact bo
 nerc_cip.cip_002 refs_str_true fewer-findings: 9 violations, 10 with every fact boolean false
 nerc_cip.cip_003 drop:bes_cyber_systems pass: compliant=true score=null
 nerc_cip.cip_003 null:bes_cyber_systems pass: compliant=true score=null
-nerc_cip.cip_004 keys_null undefined: report is undefined
-nerc_cip.cip_004 no_input undefined: report is undefined
-nerc_cip.cip_004 null:personnel undefined: report is undefined
-nerc_cip.cip_008 keys_null undefined: report is undefined
-nerc_cip.cip_008 no_input undefined: report is undefined
-nerc_cip.cip_008 null:incident_response_team undefined: report is undefined
-nerc_cip.cip_012 boolno:control_center_communications.links[0].real_time_assessment_data_flag pass: compliant=true score=null
-nerc_cip.cip_012 boolno:control_center_communications.links[0].real_time_monitoring_data_flag pass: compliant=true score=null
-nerc_cip.cip_012 boolopp:control_center_communications.links[0].real_time_assessment_data_flag pass: compliant=true score=null
-nerc_cip.cip_012 boolopp:control_center_communications.links[0].real_time_monitoring_data_flag pass: compliant=true score=null
-nerc_cip.cip_012 boolstr:control_center_communications.links[0].real_time_assessment_data_flag pass: compliant=true score=null
-nerc_cip.cip_012 boolstr:control_center_communications.links[0].real_time_monitoring_data_flag pass: compliant=true score=null
-nerc_cip.cip_012 no_input undefined: report is undefined
-nerc_cip.cip_012 null:control_center_communications.links[0].real_time_assessment_data_flag pass: compliant=true score=null
-nerc_cip.cip_012 null:control_center_communications.links[0].real_time_monitoring_data_flag pass: compliant=true score=null
-nerc_cip.cip_013 keys_null undefined: report is undefined
-nerc_cip.cip_013 no_input undefined: report is undefined
 nerc_cip.cip_014 keys_null undefined: report is undefined
 nerc_cip.cip_014 no_input undefined: report is undefined
 nist.sp800_171.media_protection boolno:cui_access.remote_encryption.approved_algorithms pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)

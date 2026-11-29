@@ -6,7 +6,7 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 32
+#     checks: 33
 #     cited: 11
 #     density: sized
 #     basis: size
@@ -207,7 +207,13 @@ incident_response_testing_performed if {
 # R2.1 / R2.3 - Test must be documented and the records retained
 incident_response_test_documented if {
 	input.incident_response_testing.test_documented == true
-	input.incident_response_testing.test_type # actual_incident or exercise
+
+	# How the plan was tested, named as a non-empty string. A bare reference passed on null,
+	# true and 1 (audit 2026-11-28 M5). TODO(owner): R2.1 names an actual Reportable Cyber
+	# Security Incident, a paper drill or tabletop exercise, or an operational exercise; which
+	# vocabulary to enforce is open (DATA_SOURCES.md lists tabletop|functional|full).
+	is_string(input.incident_response_testing.test_type)
+	input.incident_response_testing.test_type != ""
 	input.incident_response_testing.participants_documented == true
 	input.incident_response_testing.lessons_learned_captured == true
 }
@@ -412,13 +418,15 @@ incidents_declared if input.reportable_cyber_incidents == false
 
 incidents_declared if is_array(input.reportable_cyber_incidents)
 
+# Undeclared applicability fails both incident-driven parts, so each gets its finding under
+# its own part (audit 2026-11-28 M5: R4.2 failed with no finding labelled R4.2).
 violations contains v if {
 	not incidents_declared
 	v := {
 		"standard": "CIP-008",
 		"requirement": "R3.1",
 		"severity": "high",
-		"description": "CIP-008 R3.1/R4.2: applicability not determined — reportable_cyber_incidents not declared",
+		"description": "CIP-008 R3.1: applicability not determined — reportable_cyber_incidents not declared",
 		"remediation": "Declare reportable_cyber_incidents as a list of incidents, or false when none occurred",
 	}
 }
@@ -432,6 +440,19 @@ violations contains v if {
 		"severity": "critical",
 		"description": "NERC E-ISAC not notified within 1 hour of reportable incident determination",
 		"remediation": "Implement 1-hour notification procedure to NERC E-ISAC for reportable incidents",
+	}
+}
+
+# R4.2 finding for undeclared applicability; kept after the substantive R4.2 finding so the
+# exports, which title a part by its first finding, keep the notification text.
+violations contains v if {
+	not incidents_declared
+	v := {
+		"standard": "CIP-008",
+		"requirement": "R4.2",
+		"severity": "high",
+		"description": "CIP-008 R4.2: applicability not determined — reportable_cyber_incidents not declared",
+		"remediation": "Declare reportable_cyber_incidents as a list of incidents, or false when none occurred",
 	}
 }
 
@@ -541,6 +562,12 @@ compliant if {
 	nerc_notification_timely
 }
 
+# The roster for the summary counts; incident_response_team: null left count() undefined
+# and the whole report with it (audit 2026-11-28 M5).
+_team_list := input.incident_response_team if is_array(input.incident_response_team)
+
+else := []
+
 report := {
 	"standard": "CIP-008-6",
 	"title": "Incident Reporting and Response Planning",
@@ -562,7 +589,7 @@ report := {
 		"R4_2_nerc_notification_timely": nerc_notification_timely,
 	},
 	"team_summary": {
-		"total_ir_team_members": count(object.get(input, ["incident_response_team"], [])),
+		"total_ir_team_members": count(_team_list),
 		"trained_members": count([m | m := input.incident_response_team[_]; m.training.completed == true]),
 	},
 	"violations": violations,

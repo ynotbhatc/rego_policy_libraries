@@ -6,7 +6,7 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 29
+#     checks: 30
 #     cited: 12
 #     density: sized
 #     basis: size
@@ -118,7 +118,10 @@ vendor_remote_access_controlled if {
 # R1 Part 1.1: Vendor Risk Assessments
 # =============================================================================
 
+# No vendor inventory (absent or not a list) is evidence missing, not a vacuous pass
+# (audit 2026-11-28 M5); an empty list states there are no vendors.
 vendor_risk_assessments_performed if {
+	is_array(input.vendors)
 	violations := [vendor |
 		vendor := input.vendors[_]
 		vendor.criticality_level in ["high", "medium"]
@@ -197,6 +200,7 @@ vendor_assessments_comprehensive if {
 
 # Procurement controls in vendor contracts
 vendor_contracts_include_security_requirements if {
+	is_array(input.vendors)
 	violations := [vendor |
 		vendor := input.vendors[_]
 		vendor.criticality_level in ["high", "medium"]
@@ -226,7 +230,10 @@ supply_chain_monitoring_implemented if {
 	input.supply_chain_monitoring.incident_detection == true
 }
 
-# Monitor vendor security notifications and bulletins
+# Monitor vendor security notifications and bulletins. Gates compliant, so it has a
+# default and a key in report.requirements (audit 2026-11-28 M5: it had neither).
+default vendor_notification_monitoring := false
+
 vendor_notification_monitoring if {
 	input.supply_chain_monitoring.vendor_bulletin_monitoring == true
 	input.supply_chain_monitoring.ics_cert_advisory_monitoring == true
@@ -492,6 +499,13 @@ compliant if {
 	vendor_assessments_comprehensive
 }
 
+# The vendor list for the summary counts; a vendors value that is not a list (null, a
+# string) counts as no vendors instead of leaving count() undefined, which took the
+# whole report with it (audit 2026-11-28 M5).
+_vendor_list := input.vendors if is_array(input.vendors)
+
+else := []
+
 report := {
 	"standard": "CIP-013-2",
 	"title": "Supply Chain Risk Management",
@@ -508,11 +522,12 @@ report := {
 		"R1_2_6_vendor_remote_access": vendor_remote_access_controlled,
 		"R2_vendor_contracts": vendor_contracts_include_security_requirements,
 		"R2_supporting_supply_chain_monitoring": supply_chain_monitoring_implemented,
+		"R2_supporting_vendor_notification_monitoring": vendor_notification_monitoring,
 		"R3_plan_review_current": supply_chain_plan_review_current,
 		"R3_senior_manager_approved": cip_senior_manager_approved,
 	},
 	"vendor_summary": {
-		"total_vendors": count(object.get(input, ["vendors"], [])),
+		"total_vendors": count(_vendor_list),
 		"critical_vendors": count([v | v := input.vendors[_]; v.criticality_level in ["high", "medium"]]),
 		"assessed_vendors": count([v | v := input.vendors[_]; input.vendor_risk_assessments[v.vendor_id].completed == true]),
 	},

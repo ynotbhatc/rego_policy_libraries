@@ -430488,7 +430488,7 @@
      {
       "uuid": "3a3371a1-dc4a-58b3-8787-00b7e38bbda2",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/nerc_cip.json",
-      "description": "Controls of nerc_cip evaluated by the Rego Policy Libraries (242 controls, 15 Rego modules).",
+      "description": "Controls of nerc_cip evaluated by the Rego Policy Libraries (243 controls, 15 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -435725,7 +435725,7 @@
        {
         "uuid": "9505c393-f2c1-5af2-9e77-4d2743b8a353",
         "control-id": "nerc_cip-nerc_cip.cip_013-11",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R2 vendor contracts",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R2 supporting vendor notification monitoring",
         "props": [
          {
           "name": "label",
@@ -435750,11 +435750,36 @@
        {
         "uuid": "e749c6be-e68d-59b3-bd2e-6f1b069f13e3",
         "control-id": "nerc_cip-nerc_cip.cip_013-12",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R3 plan review current",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R2 vendor contracts",
         "props": [
          {
           "name": "label",
           "value": "nerc_cip.cip_013#12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_013"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6754b251-7b5d-5cdb-b74f-330963a70de9",
+        "control-id": "nerc_cip-nerc_cip.cip_013-13",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R3 plan review current",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_013#13"
          },
          {
           "name": "rego-package",

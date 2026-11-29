@@ -5,6 +5,6 @@
 # This is the list TO FIX. Behaviour that was reviewed and is right is in bad_input_accepted.txt
 # (written by hand, one reason per line) and is never written here.
 # Format: <package> <case> <kind>: <detail>. Kinds: pass, fewer-findings, score-rise, undefined, error.
-# 200 entrypoints, 152 with an all-pass fixture, 0 failures in 0 packages; 371 accepted across both lists.
-# Entrypoints without an all-pass fixture (base and reference cases only): 48
+# 200 entrypoints, 153 with an all-pass fixture, 0 failures in 0 packages; 406 accepted across both lists.
+# Entrypoints without an all-pass fixture (base and reference cases only): 47
 

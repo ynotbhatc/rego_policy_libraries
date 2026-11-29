@@ -315,12 +315,15 @@ access_revoked_within_24h(person) if {
 
 # R5.4 - Change passwords for shared accounts known to the user after a
 # termination action
+# Only had_shared_account_access: false excuses the password change; an absent or
+# wrong-typed statement is judged (audit 2026-11-28 M5: "true", 1 or an absent flag
+# skipped the check).
 shared_accounts_managed if {
 	personnel_roster_present
 	violations := [person |
 		person := input.personnel[_]
 		person.employment_status == "terminated"
-		person.had_shared_account_access == true
+		not person.had_shared_account_access == false
 		not person.shared_account.password_changed == true
 	]
 	count(violations) == 0
@@ -758,6 +761,12 @@ compliant if {
 	bcsi_access_removed_on_termination
 }
 
+# The roster for the summary counts; personnel: null left count() undefined and the whole
+# report with it (audit 2026-11-28 M5).
+_personnel_list := input.personnel if is_array(input.personnel)
+
+else := []
+
 report := {
 	"standard": "CIP-004-7",
 	"title": "Personnel & Training",
@@ -781,7 +790,7 @@ report := {
 		"R6_3_bcsi_access_removed_on_termination": bcsi_access_removed_on_termination,
 	},
 	"personnel_summary": {
-		"total_personnel": count(object.get(input, ["personnel"], [])),
+		"total_personnel": count(_personnel_list),
 		"authorized_electronic": count([p | p := input.personnel[_]; p.access_level == "authorized_electronic_access"]),
 		"authorized_physical": count([p | p := input.personnel[_]; p.access_level == "authorized_unescorted_physical_access"]),
 	},
