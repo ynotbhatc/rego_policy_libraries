@@ -37,9 +37,22 @@ _bool_problem(obj, field) := "" if {
 	object.get(obj, field, null) == null
 } else := sprintf(" [evidence invalid: %s is not a boolean (got %s)]", [field, type_name(obj[field])])
 
-_version := object.get(input, "oracle_version", {})
+# The whole input, or {} when there is none, so the report is defined on any input.
+default _doc := {}
 
-_inventory := object.get(input, "oracle_inventory", {})
+_doc := input
+
+default _missing_patches := []
+
+_missing_patches := input.critical_patches.missing_patches if is_array(input.critical_patches.missing_patches)
+
+default _version := {}
+
+_version := input.oracle_version if is_object(input.oracle_version)
+
+default _inventory := {}
+
+_inventory := input.oracle_inventory if is_object(input.oracle_inventory)
 
 compliant if {
 	count(violations) == 0
@@ -82,7 +95,7 @@ installation_violations contains violation if {
 }
 
 installation_violations contains violation if {
-	not is_number(object.get(input, ["critical_patches", "days_since_last_patch"], 0))
+	not is_number(object.get(_doc, ["critical_patches", "days_since_last_patch"], null))
 	violation := "CIS 1.1: evidence missing — critical_patches.days_since_last_patch is not a number"
 }
 
@@ -93,7 +106,7 @@ installation_violations contains violation if {
 }
 
 installation_violations contains violation if {
-	not is_number(object.get(input, ["critical_patches", "critical_missing"], 0))
+	not is_number(object.get(_doc, ["critical_patches", "critical_missing"], null))
 	violation := "CIS 1.1: evidence missing — critical_patches.critical_missing is not a number"
 }
 
@@ -120,26 +133,33 @@ installation_violations contains violation if {
 	violation := sprintf("CIS 1.1: evidence missing — oracle_home.%s not collected", [key])
 }
 
-oracle_home_has(key) if input.oracle_home[key]
+# Present means a non-empty string; a mistyped value is missing evidence, and the value checks below
+# read only strings, so one gap is one finding.
+oracle_home_has(key) if {
+	is_string(input.oracle_home[key])
+	input.oracle_home[key] != ""
+}
 
 installation_violations contains violation if {
 	input.oracle_inventory.exists == true
-	not input.oracle_inventory.permissions
+	not is_string(object.get(_inventory, "permissions", null))
 	violation := "CIS 1.1: evidence missing — oracle_inventory.permissions not collected"
 }
 
 installation_violations contains violation if {
-	input.oracle_home.permissions
+	oracle_home_has("permissions")
 	not mode_within(input.oracle_home.permissions, "0755")
 	violation := sprintf("CIS 1.1: ORACLE_HOME permissions %s are too permissive (should be 755 or stricter, or not parseable as an octal mode)", [input.oracle_home.permissions])
 }
 
 installation_violations contains violation if {
+	oracle_home_has("owner")
 	input.oracle_home.owner != "oracle"
 	violation := sprintf("CIS 1.1: ORACLE_HOME owner is '%s' (should be 'oracle')", [input.oracle_home.owner])
 }
 
 installation_violations contains violation if {
+	oracle_home_has("group")
 	not contains(input.oracle_home.group, "dba")
 	not contains(input.oracle_home.group, "oinstall")
 	violation := sprintf("CIS 1.1: ORACLE_HOME group is '%s' (should be 'dba' or 'oinstall')", [input.oracle_home.group])
@@ -156,7 +176,7 @@ installation_violations contains violation if {
 
 installation_violations contains violation if {
 	input.oracle_inventory.exists == true
-	input.oracle_inventory.permissions
+	is_string(input.oracle_inventory.permissions)
 	not mode_within(input.oracle_inventory.permissions, "0755")
 	violation := sprintf("CIS 1.1: Oracle inventory permissions %s are too permissive", [input.oracle_inventory.permissions])
 }
@@ -170,18 +190,18 @@ report := {
 	"total_violations": count(violations),
 	"violations": violations,
 	"oracle_version": {
-		"version": object.get(input, ["oracle_version", "version"], null),
-		"supported": object.get(input, ["oracle_version", "supported"], null),
-		"end_of_support": object.get(input, ["oracle_version", "end_of_support"], null),
+		"version": object.get(_doc, ["oracle_version", "version"], null),
+		"supported": object.get(_doc, ["oracle_version", "supported"], null),
+		"end_of_support": object.get(_doc, ["oracle_version", "end_of_support"], null),
 	},
 	"patch_status": {
-		"last_patch_date": object.get(input, ["critical_patches", "last_patch_date"], null),
-		"days_since_last_patch": object.get(input, ["critical_patches", "days_since_last_patch"], null),
-		"critical_missing": object.get(input, ["critical_patches", "critical_missing"], null),
-		"total_missing": count(object.get(input, ["critical_patches", "missing_patches"], [])),
+		"last_patch_date": object.get(_doc, ["critical_patches", "last_patch_date"], null),
+		"days_since_last_patch": object.get(_doc, ["critical_patches", "days_since_last_patch"], null),
+		"critical_missing": object.get(_doc, ["critical_patches", "critical_missing"], null),
+		"total_missing": count(_missing_patches),
 	},
 	"risk_level": risk_level,
-	"collection_timestamp": object.get(input, ["collection_timestamp"], null),
+	"collection_timestamp": object.get(_doc, ["collection_timestamp"], null),
 }
 
 risk_level := "critical" if {
@@ -193,5 +213,5 @@ risk_level := "critical" if {
 	is_number(input.critical_patches.days_since_last_patch)
 	input.critical_patches.days_since_last_patch > 180
 } else := "medium" if {
-	count(object.get(input, ["critical_patches", "missing_patches"], [])) > 0
+	count(_missing_patches) > 0
 } else := "low"

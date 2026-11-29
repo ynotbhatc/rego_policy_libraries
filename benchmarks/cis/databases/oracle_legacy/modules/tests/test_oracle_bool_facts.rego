@@ -117,3 +117,30 @@ test_listener_without_name_still_reported if {
 	vs := lc.violations with input as json.remove(lc_set("/listeners/0/port", 1521), ["/listeners/0/name"])
 	"CIS 2.1.4: Listener 'unknown' is using default port 1521 (security through obscurity)" in vs
 }
+
+# Found by the section bad-input check: a missing or string port passed 2.1.4, a null listener_ora or
+# oracle_inventory dropped the finding, and a missing critical_patches block passed CIS 1.1.
+test_port_must_be_a_number if {
+	every v in ["1521", "1999", null] {
+		vs := lc.violations with input as lc_set("/listeners/0/port", v)
+		"CIS 2.1.4: Listener 'L1' evidence missing — port is not a number" in vs
+	}
+	vs := lc.violations with input as json.remove(lc_base, ["/listeners/0/port"])
+	"CIS 2.1.4: Listener 'L1' evidence missing — port is not a number" in vs
+}
+
+test_null_blocks_keep_their_findings if {
+	not ip.compliant with input as ip_set("/oracle_inventory", null)
+	not ip.compliant with input as ip_set("/oracle_version", null)
+	not ip.compliant with input as json.remove(ip_base, ["/critical_patches"])
+	not lc.compliant with input as lc_set("/listener_ora", null)
+	r := lc.report with input as lc_set("/listeners", null)
+	r.compliant == false
+}
+
+test_reports_defined_without_input if {
+	r := ip.report with input as {}
+	r.compliant == false
+	s := lc.report with input as {}
+	s.compliant == false
+}

@@ -47,7 +47,19 @@ _bool_problem(obj, field) := "" if {
 
 _name(listener) := object.get(listener, "name", "unknown")
 
-_listener_ora := object.get(input, "listener_ora", {})
+# The whole input, or {} when there is none, so the report is defined on any input.
+default _doc := {}
+
+_doc := input
+
+default _listener_ora := {}
+
+_listener_ora := input.listener_ora if is_object(input.listener_ora)
+
+# The report is defined on any input: an undefined report drops the row.
+default _listeners := []
+
+_listeners := input.listeners if is_array(input.listeners)
 
 # =============================================================================
 # EVIDENCE: at least one listener must be reported
@@ -130,6 +142,12 @@ listener_violations contains violation if {
 	violation := sprintf("CIS 2.1.4: Listener '%v' is using default port 1521 (security through obscurity)", [_name(listener)])
 }
 
+listener_violations contains violation if {
+	some listener in input.listeners
+	not is_number(object.get(listener, "port", null))
+	violation := sprintf("CIS 2.1.4: Listener '%v' evidence missing — port is not a number", [_name(listener)])
+}
+
 # =============================================================================
 # CIS 2.1.5 - ENSURE LISTENER SECURITY SETTINGS
 # =============================================================================
@@ -142,6 +160,7 @@ listener_violations contains violation if {
 
 listener_violations contains violation if {
 	some listener in input.listeners
+	is_string(listener.secure_protocol)
 	listener.secure_protocol != "TCPS"
 	violation := sprintf("CIS 2.1.5: Listener '%v' is using insecure protocol '%v'", [
 		_name(listener),
@@ -151,7 +170,7 @@ listener_violations contains violation if {
 
 listener_violations contains violation if {
 	some listener in input.listeners
-	not listener.secure_protocol
+	not is_string(object.get(listener, "secure_protocol", null))
 	violation := sprintf("CIS 2.1.5: Listener '%v' evidence missing — secure_protocol not collected", [_name(listener)])
 }
 
@@ -209,22 +228,22 @@ report := {
 	"total_violations": count(violations),
 	"violations": violations,
 	"listener_summary": {
-		"total_listeners": count(object.get(input, ["listeners"], [])),
-		"extproc_enabled": count([l | some l in object.get(input, ["listeners"], []); some s in l.services; contains(lower(s), "extproc")]),
-		"admin_restrictions_off": count([l | some l in object.get(input, ["listeners"], []); not admin_on(l)]),
-		"using_default_port": count([l | some l in object.get(input, ["listeners"], []); l.port == 1521]),
-		"not_password_protected": count([l | some l in object.get(input, ["listeners"], []); not l.password_protected == true]),
+		"total_listeners": count(_listeners),
+		"extproc_enabled": count([l | some l in _listeners; some s in l.services; contains(lower(s), "extproc")]),
+		"admin_restrictions_off": count([l | some l in _listeners; not admin_on(l)]),
+		"using_default_port": count([l | some l in _listeners; l.port == 1521]),
+		"not_password_protected": count([l | some l in _listeners; not l.password_protected == true]),
 	},
 	"risk_level": risk_level,
-	"collection_timestamp": object.get(input, ["collection_timestamp"], null),
+	"collection_timestamp": object.get(_doc, ["collection_timestamp"], null),
 }
 
 risk_level := "critical" if {
-	some listener in input.listeners
+	some listener in _listeners
 	some service in listener.services
 	contains(lower(service), "extproc")
 } else := "high" if {
-	count([l | some l in input.listeners; not admin_on(l)]) > 0
+	count([l | some l in _listeners; not admin_on(l)]) > 0
 } else := "medium" if {
 	count(violations) > 0
 } else := "low"
