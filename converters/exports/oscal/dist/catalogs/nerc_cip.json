@@ -4470,7 +4470,7 @@
        {
         "id": "nerc_cip-R3.1_obj.2",
         "name": "assessment-objective",
-        "prose": "CIP-008 R3.1/R4.2: applicability not determined — reportable_cyber_incidents not declared"
+        "prose": "CIP-008 R3.1: applicability not determined — reportable_cyber_incidents not declared"
        },
        {
         "id": "nerc_cip-R3.1_obj.3",
@@ -4609,6 +4609,11 @@
         "id": "nerc_cip-R4.2_obj.1",
         "name": "assessment-objective",
         "prose": "NERC E-ISAC not notified within 1 hour of reportable incident determination"
+       },
+       {
+        "id": "nerc_cip-R4.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "CIP-008 R4.2: applicability not determined — reportable_cyber_incidents not declared"
        }
       ],
       "class": "ot"
@@ -8592,7 +8597,7 @@
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-11",
-      "title": "R2 vendor contracts",
+      "title": "R2 supporting vendor notification monitoring",
       "props": [
        {
         "name": "label",
@@ -8618,14 +8623,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_013-11_stmt",
         "name": "statement",
-        "prose": "R2 vendor contracts"
+        "prose": "R2 supporting vendor notification monitoring"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-12",
-      "title": "R3 plan review current",
+      "title": "R2 vendor contracts",
       "props": [
        {
         "name": "label",
@@ -8650,6 +8655,39 @@
       "parts": [
        {
         "id": "nerc_cip-nerc_cip.cip_013-12_stmt",
+        "name": "statement",
+        "prose": "R2 vendor contracts"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_013-13",
+      "title": "R3 plan review current",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_013#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_013#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_013"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2e01dbc7-4afc-5ac9-9430-5f886ac0d47b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_013-13_stmt",
         "name": "statement",
         "prose": "R3 plan review current"
        }

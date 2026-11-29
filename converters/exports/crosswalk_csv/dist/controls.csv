@@ -18684,8 +18684,9 @@ nerc_cip,nerc_cip.cip_013#7,nerc_cip-nerc_cip.cip_013-7,R1 2 5 software authenti
 nerc_cip,nerc_cip.cip_013#8,nerc_cip-nerc_cip.cip_013-8,R1 2 6 vendor remote access,ot,nerc,ot energy bulk-electric,nerc_cip.cip_013,frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego
 nerc_cip,nerc_cip.cip_013#9,nerc_cip-nerc_cip.cip_013-9,R1 plan implemented,ot,nerc,ot energy bulk-electric,nerc_cip.cip_013,frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego
 nerc_cip,nerc_cip.cip_013#10,nerc_cip-nerc_cip.cip_013-10,R2 supporting supply chain monitoring,ot,nerc,ot energy bulk-electric,nerc_cip.cip_013,frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego
-nerc_cip,nerc_cip.cip_013#11,nerc_cip-nerc_cip.cip_013-11,R2 vendor contracts,ot,nerc,ot energy bulk-electric,nerc_cip.cip_013,frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego
-nerc_cip,nerc_cip.cip_013#12,nerc_cip-nerc_cip.cip_013-12,R3 plan review current,ot,nerc,ot energy bulk-electric,nerc_cip.cip_013,frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego
+nerc_cip,nerc_cip.cip_013#11,nerc_cip-nerc_cip.cip_013-11,R2 supporting vendor notification monitoring,ot,nerc,ot energy bulk-electric,nerc_cip.cip_013,frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego
+nerc_cip,nerc_cip.cip_013#12,nerc_cip-nerc_cip.cip_013-12,R2 vendor contracts,ot,nerc,ot energy bulk-electric,nerc_cip.cip_013,frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego
+nerc_cip,nerc_cip.cip_013#13,nerc_cip-nerc_cip.cip_013-13,R3 plan review current,ot,nerc,ot energy bulk-electric,nerc_cip.cip_013,frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego
 nerc_cip,requirements,nerc_cip-requirements,,ot,nerc,ot energy bulk-electric,nerc_cip.cip_013,frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego
 nerc_cip,vendor_summary,nerc_cip-vendor_summary,,ot,nerc,ot energy bulk-electric,nerc_cip.cip_013,frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego
 nerc_cip,R1,nerc_cip-R1,Transmission station risk assessment not performed or not documented,ot,nerc,ot energy bulk-electric,nerc_cip.cip_014,frameworks/critical_infrastructure/nerc_cip/cip_014_physical_security_transmission.rego

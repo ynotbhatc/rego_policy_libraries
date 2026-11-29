@@ -26,6 +26,39 @@ Same rule as #358 / #361: a yes/no fact passes only as the boolean `true`; missi
   names each fact that is false, missing or not a boolean. `report.requirements.R2_1_intermediate_system` is new.
   New requirement-part tests (`tests/test_cip_005_requirement_parts.rego`): an all-pass input and, per
   requirement key, inputs that break only that fact.
+- **NERC CIP-004, 007, 008, 009, 010, 011, 012, 013 requirement parts (audit M5).** New
+  `tests/test_cip_0NN_requirement_parts.rego` per module, the CIP-005 pattern: one all-pass input and, per
+  requirement key, each fact broken alone (boolean facts `false`, `"false"`, `"true"`, `1`, `null`, absent; dates
+  absent, null, not a date, stale, future, on the boundary; numeric thresholds on and past the boundary and as a
+  string or null) fails exactly that part, and the findings carry exactly that part's label. Defects they found:
+  - Record lists passed when absent or not a list (empty comprehension or vacuous `every`): CIP-007
+    `security_patches` (R2.2), `user_accounts` (R5.3); CIP-010 `configuration_changes` (R1.2, R1.4),
+    `vulnerability_assessments` as a list (R3.4); CIP-011 `information_access`, `bcsi_transmissions` (R1.2),
+    `media_disposals` (R2.2), `system_redeployments` (R2.1); CIP-012 `control_center_communications.links`
+    (R1, R1.1, R1.4); CIP-013 `vendors` (R1.1, R2). They now require a list; `[]` still declares none.
+  - Applicability flags read as `== true` skipped an item on `"true"` or an absent flag: CIP-004
+    `had_shared_account_access` (R5.4), CIP-007 `applicable` (R2.2) and `shared` (R5.3), CIP-010
+    `is_major_change` (R1.4). Only an explicit `false` takes an item out of scope now.
+  - Bare references passed on null, `1` and strings: CIP-008 `incident_response_testing.test_type` (R2.1, now a
+    non-empty string) and CIP-012 `real_time_assessment_data_flag` / `real_time_monitoring_data_flag` (R1, now
+    boolean `true`).
+  - CIP-007 R5.5 passed `lockout_threshold` 0 (never lock out) and negative values; it must be 1 to 5.
+  - CIP-013 `vendor_notification_monitoring` gated compliant with no default and no key in
+    `report.requirements`; it is `R2_supporting_vendor_notification_monitoring` now.
+  - CIP-008 with `reportable_cyber_incidents` undeclared failed R3.1 and R4.2 with one finding labelled R3.1;
+    each part has its own finding now.
+  - CIP-004, 008, 012, 013: a `null` roster, team, link or vendor list made `count()` in the summary undefined and
+    the whole `report` undefined. The summaries count a list only.
+  **Breaking for collectors:** these lists must now be sent (`[]` when empty): `security_patches`,
+  `user_accounts`, `configuration_changes`, `information_access`, `bcsi_transmissions`, `media_disposals`,
+  `system_redeployments`, `vendors`; `control_center_communications.links` must be a non-empty list. Rows must
+  carry `applicable: false` / `shared: false` / `is_major_change: false` / `had_shared_account_access: false` to be
+  out of scope: a collector built to the earlier DATA_SOURCES.md rows (which did not list these flags) now fails
+  R2.2 and R5.3 on every patch and account row. `lockout_threshold: 0` now fails. These are the per-module
+  `report`s only: `nerc_cip.main` has its own checks and does not read them.
+  Left to the owner (tests lock today's behaviour, `TODO(owner)`): an absent or unknown `impact_categorization`,
+  `criticality_level`, `access_level` or `employment_status` is out of scope; the CIP-008 test-type vocabulary;
+  whether a CIP-012 link carrying one data type only is classified.
 - **CIS M365 section 4, deprecated tree** (`benchmarks/cis/saas/m365/exchange_validation.rego`). SPF, DKIM and
   DMARC as the string `"false"` passed. They pass only as boolean `true`; `is_initial` must be boolean `true` to
   skip a domain; a non-boolean `mailbox_audit_summary.evaluable` no longer suppresses the not-evaluable finding.

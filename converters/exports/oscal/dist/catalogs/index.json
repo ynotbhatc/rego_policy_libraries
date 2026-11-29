@@ -2,7 +2,7 @@
  "version": "2.5.0",
  "oscal-version": "1.2.3",
  "frameworks": 195,
- "controls": 25105,
+ "controls": 25106,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -889,7 +889,7 @@
   {
    "framework": "nerc_cip",
    "file": "catalogs/nerc_cip.json",
-   "controls": 242,
+   "controls": 243,
    "modules": 15,
    "uuid": "f7adcad1-ce44-50a8-b933-d467aa138f2c"
   },
