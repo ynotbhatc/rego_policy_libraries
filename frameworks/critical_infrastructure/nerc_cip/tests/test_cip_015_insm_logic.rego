@@ -84,3 +84,31 @@ test_no_systems_r2_not_compliant if {
 	not c.r2_compliant with input as {}
 	not c.r2_compliant with input as {"insm": {"systems": []}}
 }
+
+# Audit 2026-11-28 (M5): the system id, ESP name and reviewer are non-empty strings, the tools
+# a non-empty list and the systems a list; a bare reference or count() of a string passed.
+test_typed_identifiers_required if {
+	every path in [["insm", "systems", 0, "system_id"], ["insm", "systems", 0, "esp_name"], ["insm", "documentation_review", "reviewer"]] {
+		every value in ["", 1, true, null] {
+			i := json.patch(base, [{"op": "replace", "path": concat("/", ["", concat("/", [sprintf("%v", [p]) | some p in path])]), "value": value}])
+			not c.cip_015_compliant with input as i
+		}
+	}
+}
+
+test_tools_must_be_a_non_empty_list if {
+	every value in ["ids", {"a": 1}, [], null] {
+		i := json.patch(base, [{"op": "replace", "path": "/insm/systems/0/malicious_comm_detection/tools", "value": value}])
+		not c.r2_3_compliant with input as i
+		not c.cip_015_compliant with input as i
+	}
+}
+
+test_systems_must_be_a_list_and_report_stays_defined if {
+	every value in ["false", null, 1, {}] {
+		i := json.patch(base, [{"op": "replace", "path": "/insm/systems", "value": value}])
+		not c.r1_systems_identified with input as i
+		r := c.cip_015_compliance_report with input as i
+		r.systems_assessed == 0
+	}
+}
