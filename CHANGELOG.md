@@ -8,6 +8,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — CI: newest pinned OPA leg is 1.23.0 (2026-11-29)
+- The newest pinned leg in `.github/workflows/opa-test.yml` moved from OPA 1.22.4 to 1.23.0 (released 2026-11-26). The oldest supported leg stays 1.10.0 and the published bundle is still built with 1.10.0. Audit 2026-11-28, L1.
+
 ### Fixed — external audit of main c8449770 (2026-11-28): string booleans and missing facts no longer pass
 Same rule as #358 / #361: a yes/no fact passes only as the boolean `true`; missing, null or another type
 (`"true"`, `"false"`, `1`) is a finding that says which.
