@@ -76,16 +76,15 @@ all_pass := {
 }
 
 # The entrypoint's verdict per standard, its overall verdict, and the standards its findings
-# name (each finding starts "CIP-0NN:").
+# name (each finding starts "CIP-0NN:"), read from one evaluation of the framework key,
+# which carries nerc_cip_main's report and all_violations.
 ev(doc) := {
 	"parts": {k: v.compliant | some k, v in r.standards},
 	"compliant": r.overall_compliant,
-	"labels": {substring(v, 0, 7) | some v in vs},
-	"key_compliant": k.compliant,
+	"labels": {substring(v, 0, 7) | some v in r.violations; is_string(v)},
+	"key_compliant": r.compliant,
 } if {
-	r := data.nerc_cip_main.report with input as doc with time.now_ns as now
-	vs := data.nerc_cip_main.all_violations with input as doc with time.now_ns as now
-	k := data.nerc_cip.main.compliance_report with input as doc with time.now_ns as now
+	r := data.nerc_cip.main.compliance_report with input as doc with time.now_ns as now
 }
 
 failed_parts(e) := {k | some k, v in e.parts; v != true}
