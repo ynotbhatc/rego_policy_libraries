@@ -45,6 +45,7 @@ violations := [v |
 		network_violations,
 		replication_violations,
 		mysql_row_evidence_violations,
+		mysql_flag_evidence_violations,
 	]
 	v := arrays[_][_]
 ]
@@ -195,17 +196,14 @@ local_infile_disabled if {
 	input.mysql.config.local_infile == "OFF"
 }
 
-skip_grant_tables_disabled if {
-	not input.mysql.startup_options.skip_grant_tables
-}
+# 2.2-2.4: the startup option is reported as a boolean (true = mysqld was started with it).
+# Only the boolean false passes; a missing flag is not evidence that the option was not used
+# (audit 2026-11-28 M1: `not input.mysql.startup_options.<flag>` passed when the flag was absent).
+skip_grant_tables_disabled if input.mysql.startup_options.skip_grant_tables == false
 
-skip_networking_disabled if {
-	not input.mysql.startup_options.skip_networking
-}
+skip_networking_disabled if input.mysql.startup_options.skip_networking == false
 
-skip_show_database_disabled if {
-	not input.mysql.startup_options.skip_show_database
-}
+skip_show_database_disabled if input.mysql.startup_options.skip_show_database == false
 
 symbolic_links_disabled if {
 	input.mysql.config.symbolic_links == "OFF"
@@ -474,9 +472,9 @@ local_infile_config_disabled if {
 	input.mysql.config.local_infile == "OFF"
 }
 
-skip_grant_tables_config_disabled if {
-	not input.mysql.config.skip_grant_tables
-}
+# config.* values are the server's ON / OFF strings, as for every other config check in this module;
+# only "OFF" passes (a missing value used to pass, and "OFF" used to fail).
+skip_grant_tables_config_disabled if input.mysql.config.skip_grant_tables == "OFF"
 
 mysql_sandbox_enabled if {
 	input.mysql.config.sandbox_mode == "ON"
@@ -1023,9 +1021,7 @@ port_non_default if {
 	input.mysql.config.port != 3306
 }
 
-skip_networking_disabled_network if {
-	not input.mysql.config.skip_networking
-}
+skip_networking_disabled_network if input.mysql.config.skip_networking == "OFF"
 
 skip_name_resolve_enabled if {
 	input.mysql.config.skip_name_resolve == "ON"
@@ -1336,4 +1332,35 @@ mysql_row_evidence_violations contains sprintf("1.6: evidence missing — mysql.
 	some i, r in _rows(["mysql", "user_profiles"])
 	is_object(r)
 	_row_problem(object.get(r, "content", null), "string")
+}
+
+# Why a skip flag did not pass (audit 2026-11-28 M1): missing or wrongly typed evidence is named, so a
+# finding is never only "must be Not Started" when the collector did not send the flag.
+_mysql_flag_checks := [
+	["2.2", "startup_options", "skip_grant_tables", "boolean"],
+	["2.3", "startup_options", "skip_networking", "boolean"],
+	["2.4", "startup_options", "skip_show_database", "boolean"],
+	["4.9", "config", "skip_grant_tables", "OFF"],
+	["8.3", "config", "skip_networking", "OFF"],
+]
+
+mysql_flag_evidence_violations contains sprintf("%s: evidence missing — mysql.%s.%s not collected", [id, section, flag]) if {
+	some [id, section, flag, _] in _mysql_flag_checks
+	object.get(input, ["mysql", section, flag], null) == null
+}
+
+mysql_flag_evidence_violations contains sprintf("%s: evidence invalid — mysql.%s.%s is not a boolean (got %s)", [id, section, flag, type_name(v)]) if {
+	some [id, section, flag, want] in _mysql_flag_checks
+	want == "boolean"
+	v := object.get(input, ["mysql", section, flag], null)
+	v != null
+	not is_boolean(v)
+}
+
+mysql_flag_evidence_violations contains sprintf("%s: evidence invalid — mysql.%s.%s must be the server value \"ON\" or \"OFF\" (got %s)", [id, section, flag, json.marshal(v)]) if {
+	some [id, section, flag, want] in _mysql_flag_checks
+	want == "OFF"
+	v := object.get(input, ["mysql", section, flag], null)
+	v != null
+	not v in {"ON", "OFF"}
 }
