@@ -492,6 +492,13 @@ deny contains reason if {
 # PC-004 — protected resources are never replaced or deleted
 # ---------------------------------------------------------------------------
 
+# The string "true" is accepted on purpose (reviewed in the audit 2026-11-29 sweep). _truthy reads
+# only tag and label values (_protected below), and those are strings in the plan: the AWS `tags` /
+# `tags_all`, Azure `tags` and Google `labels` arguments are all map(string) in the provider schemas,
+# so a tag written `protected = true` in HCL arrives in planned_state as "true"
+# (tests/fixtures/protected_*). The direction is fail safe: _truthy turns protection ON and
+# PC-004 then denies; a value it does not recognise ("false", "no", "1") leaves the resource
+# unprotected exactly as an absent tag does, and a masked value is denied by _protected_masked.
 _truthy(v) if v == true
 
 _truthy(v) if {
