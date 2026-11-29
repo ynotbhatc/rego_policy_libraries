@@ -11,6 +11,9 @@ import data.ai_governance.mcp
 # and one agent-authored-style name (the create side of create-then-launch
 # is closed separately; a REGISTERED name still launches — registration is
 # the human review boundary).
+# Published agent registry for the cases that must still be allowed (an absent registry now denies).
+_agents := ["aac-operator", "aac-reporter"]
+
 _templates := {"seeded": {
 	"26": "AAC - NERC CIP Compliance Report",
 	"27": "AAC - Load OPA Policies",
@@ -67,24 +70,28 @@ test_workflow_node_create_denied if {
 
 test_ordinary_allowlisted_launch_still_allowed if {
 	r := mcp.response with input as {"tool": "api_job_templates_launch_create", "arguments": {"id": 26}, "agent": "aac-operator"}
+		with data.aac.agents as _agents
 	r.allow == true
 	r.risk_level == "low"
 }
 
 test_registered_aac_name_launch_still_allowed if {
 	r := mcp.response with input as {"tool": "run_job", "arguments": {"template_id": "999"}, "agent": "aac-operator"}
+		with data.aac.agents as _agents
 		with data.aac.templates as _templates
 	r.allow == true
 }
 
 test_workflow_launch_of_registered_template_allowed if {
 	r := mcp.response with input as {"tool": "api_workflow_job_templates_launch_create", "arguments": {"id": "26"}, "agent": "aac-operator"}
+		with data.aac.agents as _agents
 		with data.aac.templates as {"seeded": {"26": "AAC - Nightly Audit"}}
 	r.allow == true
 }
 
 test_read_only_still_allowed if {
 	r := mcp.response with input as {"tool": "api_jobs_list", "arguments": {}, "agent": "aac-operator"}
+		with data.aac.agents as _agents
 	r.allow == true
 	r.risk_level == "read_only"
 }
@@ -104,9 +111,32 @@ test_registered_agent_allowed_when_registry_present if {
 	r.allow == true
 }
 
-test_identity_not_enforced_when_registry_absent if {
+# Audit 2026-11-28 (L2): an absent registry used to authorise every agent. It now denies, with a
+# reason that names the missing registry, at every risk level an agent could otherwise reach.
+test_absent_registry_denies_every_agent if {
+	every inp in [
+		{"tool": "api_jobs_list", "arguments": {}, "agent": "anything"},
+		{"tool": "api_jobs_list", "arguments": {}, "agent": "aac-operator"},
+		{"tool": "api_job_templates_launch_create", "arguments": {"id": 26}, "agent": "aac-operator"},
+		{"tool": "sync_project", "arguments": {}, "agent": "aac-operator"},
+	] {
+		r := mcp.response with input as inp
+		r.allow == false
+		r.decision == "DENY"
+		startswith(r.reason, "Agent registry missing")
+	}
+}
+
+test_absent_registry_response_keeps_its_shape if {
 	r := mcp.response with input as {"tool": "api_jobs_list", "arguments": {}, "agent": "anything"}
-	r.allow == true
+	object.keys(r) == {"allow", "decision", "risk_level", "reason", "tool", "agent"}
+}
+
+test_false_registry_denies_as_not_registered if {
+	r := mcp.response with input as {"tool": "api_jobs_list", "arguments": {}, "agent": "aac-operator"}
+		with data.aac.agents as false
+	r.allow == false
+	contains(r.reason, "not in the registered agent set")
 }
 
 # Identity denial never opens a stronger denial: governance-plane launch by an

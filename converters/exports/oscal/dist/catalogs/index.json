@@ -2,7 +2,7 @@
  "version": "2.5.0",
  "oscal-version": "1.2.3",
  "frameworks": 196,
- "controls": 25124,
+ "controls": 25131,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -238,7 +238,7 @@
   {
    "framework": "cis_mysql",
    "file": "catalogs/cis_mysql.json",
-   "controls": 160,
+   "controls": 163,
    "modules": 1,
    "uuid": "66318515-e476-5507-92aa-c364b116dccb"
   },
@@ -651,7 +651,7 @@
   {
    "framework": "enforcement_supply_chain",
    "file": "catalogs/enforcement_supply_chain.json",
-   "controls": 28,
+   "controls": 30,
    "modules": 1,
    "uuid": "b787ba49-f217-522f-ad70-dc203778875c"
   },
@@ -896,7 +896,7 @@
   {
    "framework": "nerc_cip",
    "file": "catalogs/nerc_cip.json",
-   "controls": 241,
+   "controls": 243,
    "modules": 15,
    "uuid": "f7adcad1-ce44-50a8-b933-d467aa138f2c"
   },

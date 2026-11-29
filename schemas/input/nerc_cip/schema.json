@@ -2,14 +2,15 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/nerc_cip/schema.json",
  "title": "Input facts for nerc_cip",
- "description": "Input paths referenced in the sources of frameworks/critical_infrastructure/nerc_cip/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/critical_infrastructure/nerc_cip/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "nerc_cip",
  "x-entrypoint": "data.nerc_cip.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/critical_infrastructure/nerc_cip/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.nerc_cip_main_parts_test.all_pass",
  "type": "object",
  "properties": {
   "applicable_transmission_stations": {
@@ -21,12 +22,15 @@
   },
   "attachment1": {
    "description": "Read in cip_002_asset_identification.rego.",
+   "type": "object",
    "properties": {
     "high_impact_criteria": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "criterion_2_1_control_centers": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "evaluated": {
          "description": "Read in cip_002_asset_identification.rego."
@@ -35,6 +39,7 @@
       },
       "criterion_2_2_transmission_facilities": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "evaluated": {
          "description": "Read in cip_002_asset_identification.rego."
@@ -43,6 +48,7 @@
       },
       "criterion_2_3_generation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "evaluated": {
          "description": "Read in cip_002_asset_identification.rego."
@@ -51,6 +57,7 @@
       },
       "criterion_2_4_systems": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "evaluated": {
          "description": "Read in cip_002_asset_identification.rego."
@@ -59,6 +66,7 @@
       },
       "criterion_2_5_fca": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "evaluated": {
          "description": "Read in cip_002_asset_identification.rego."
@@ -67,6 +75,7 @@
       },
       "criterion_2_6_eacms": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "evaluated": {
          "description": "Read in cip_002_asset_identification.rego."
@@ -80,9 +89,11 @@
     },
     "medium_impact_criteria": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "criterion_3_1_control_centers": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "evaluated": {
          "description": "Read in cip_002_asset_identification.rego."
@@ -91,6 +102,7 @@
       },
       "criterion_3_2_transmission": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "evaluated": {
          "description": "Read in cip_002_asset_identification.rego."
@@ -99,6 +111,7 @@
       },
       "criterion_3_3_generation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "evaluated": {
          "description": "Read in cip_002_asset_identification.rego."
@@ -107,6 +120,7 @@
       },
       "criterion_3_4_eacms": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "evaluated": {
          "description": "Read in cip_002_asset_identification.rego."
@@ -121,13 +135,48 @@
    }
   },
   "backup_procedures": {
-   "description": "Read in cip_009_recovery_plans.rego, nerc_cip_main.rego."
+   "description": "Read in cip_009_recovery_plans.rego, nerc_cip_main.rego.",
+   "type": "object",
+   "properties": {
+    "S1": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   }
   },
   "baseline_configurations": {
-   "description": "Read in cip_010_configuration_management.rego, nerc_cip_main.rego."
+   "description": "Read in cip_010_configuration_management.rego, nerc_cip_main.rego.",
+   "type": "object",
+   "properties": {
+    "S1": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   }
   },
   "bcsi_access": {
    "description": "Read in cip_004_personnel_training.rego.",
+   "type": "object",
    "properties": {
     "program_documented": {
      "description": "Read in cip_004_personnel_training.rego."
@@ -146,12 +195,14 @@
   },
   "bcsi_storage": {
    "description": "Read in cip_011_information_protection.rego.",
+   "type": "object",
    "properties": {
     "access_controls_implemented": {
      "description": "Read in cip_011_information_protection.rego."
     },
     "electronic": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "authentication_required": {
        "description": "Read in cip_011_information_protection.rego."
@@ -169,6 +220,7 @@
     },
     "physical": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "access_controlled": {
        "description": "Read in cip_011_information_protection.rego."
@@ -199,9 +251,11 @@
   },
   "bes_cyber_system_information": {
    "description": "Read in cip_011_information_protection.rego, nerc_cip_main.rego.",
+   "type": "object",
    "properties": {
     "categories": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "device_configurations": {
        "description": "Read in cip_011_information_protection.rego."
@@ -230,22 +284,48 @@
      "description": "Read in cip_011_information_protection.rego."
     },
     "inventory_maintained": {
-     "description": "Read in cip_011_information_protection.rego, nerc_cip_main.rego."
+     "description": "Read in cip_011_information_protection.rego, nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "bes_cyber_systems": {
    "description": "Read in cip_002_asset_identification.rego, cip_003_security_management.rego, cip_005_electronic_security.rego, cip_006_physical_security.rego and 5 more.",
-   "additionalProperties": {
-    "description": "Read in cip_002_asset_identification.rego, cip_005_electronic_security.rego, cip_006_physical_security.rego, cip_007_systems_security.rego and 4 more."
-   },
-   "x-variable-key": "<_>"
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "Read in cip_002_asset_identification.rego, cip_005_electronic_security.rego, cip_006_physical_security.rego, cip_007_systems_security.rego and 2 more.",
+    "type": "object",
+    "properties": {
+     "impact_level": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "high"
+      ]
+     },
+     "system_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "S1"
+      ]
+     }
+    }
+   }
   },
   "bes_environment_changes": {
    "description": "Read in cip_002_asset_identification.rego."
   },
   "categorization_documentation": {
    "description": "Read in cip_002_asset_identification.rego, nerc_cip_main.rego, nerc_cip_simplified.rego.",
+   "type": "object",
    "properties": {
     "approval_date": {
      "description": "Read in cip_002_asset_identification.rego."
@@ -257,13 +337,23 @@
      "description": "Read in cip_002_asset_identification.rego."
     },
     "criteria_defined": {
-     "description": "Read in cip_002_asset_identification.rego, nerc_cip_main.rego, nerc_cip_simplified.rego."
+     "description": "Read in cip_002_asset_identification.rego, nerc_cip_main.rego, nerc_cip_simplified.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "last_review_date": {
      "description": "Read in cip_002_asset_identification.rego."
     },
     "methodology_documented": {
-     "description": "Read in cip_002_asset_identification.rego, nerc_cip_main.rego, nerc_cip_simplified.rego."
+     "description": "Read in cip_002_asset_identification.rego, nerc_cip_main.rego, nerc_cip_simplified.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "rationale_provided": {
      "description": "Read in cip_002_asset_identification.rego, nerc_cip_simplified.rego."
@@ -272,6 +362,7 @@
   },
   "communication_contingency": {
    "description": "Read in cip_012_communications.rego.",
+   "type": "object",
    "properties": {
     "backup_communications": {
      "description": "Read in cip_012_communications.rego."
@@ -295,6 +386,7 @@
   },
   "communication_monitoring": {
    "description": "Read in cip_012_communications.rego.",
+   "type": "object",
    "properties": {
     "alerting_configured": {
      "description": "Read in cip_012_communications.rego."
@@ -315,6 +407,7 @@
   },
   "configuration_change_management": {
    "description": "Read in cip_010_configuration_management.rego.",
+   "type": "object",
    "properties": {
     "approval_process_defined": {
      "description": "Read in cip_010_configuration_management.rego."
@@ -342,12 +435,18 @@
   },
   "control_center_communications": {
    "description": "Read in cip_012_communications.rego, nerc_cip_main.rego.",
+   "type": "object",
    "properties": {
     "criticality_assessed": {
      "description": "Read in cip_012_communications.rego."
     },
     "inventory_maintained": {
-     "description": "Read in cip_012_communications.rego, nerc_cip_main.rego."
+     "description": "Read in cip_012_communications.rego, nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "last_review_date": {
      "description": "Read in cip_012_communications.rego."
@@ -357,16 +456,57 @@
     },
     "links": {
      "description": "Read in cip_012_communications.rego, nerc_cip_main.rego.",
-     "additionalProperties": {
-      "description": "Read in cip_012_communications.rego."
-     },
-     "x-variable-key": "<_>"
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "Read in cip_012_communications.rego.",
+      "type": "object",
+      "properties": {
+       "authenticated": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "availability_protected": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "encrypted": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "link_id": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "L1"
+        ]
+       }
+      }
+     }
     },
     "protection_requirements_defined": {
      "description": "Read in cip_012_communications.rego."
     },
     "recovery_methods_documented": {
-     "description": "Read in nerc_cip_main.rego."
+     "description": "Read in nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "test_documented": {
      "description": "Read in cip_012_communications.rego."
@@ -375,9 +515,11 @@
   },
   "cyber_security_training": {
    "description": "Read in cip_004_personnel_training.rego.",
+   "type": "object",
    "properties": {
     "content": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "acceptable_use": {
        "description": "Read in cip_004_personnel_training.rego."
@@ -406,9 +548,11 @@
   },
   "cybersecurity_organization": {
    "description": "Read in cip_003_security_management.rego, nerc_cip_main.rego, nerc_cip_simplified.rego.",
+   "type": "object",
    "properties": {
     "delegated_authority": {
      "description": "Read in cip_003_security_management.rego.",
+     "type": "object",
      "properties": {
       "current": {
        "description": "Read in cip_003_security_management.rego."
@@ -429,9 +573,39 @@
     },
     "low_impact_vendor_remote_access": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "allowed": {
-       "description": "Read in nerc_cip_main.rego."
+       "description": "Read in nerc_cip_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "determine_method": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "disable_method": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "malicious_communications_detection": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      },
      "additionalProperties": {
@@ -441,17 +615,29 @@
     },
     "policies": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "approved": {
-       "description": "Read in nerc_cip_main.rego, nerc_cip_simplified.rego."
+       "description": "Read in nerc_cip_main.rego, nerc_cip_simplified.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "documented": {
-       "description": "Read in nerc_cip_main.rego, nerc_cip_simplified.rego."
+       "description": "Read in nerc_cip_main.rego, nerc_cip_simplified.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "senior_manager": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "accountability_documented": {
        "description": "Read in cip_003_security_management.rego."
@@ -460,7 +646,12 @@
        "description": "Read in cip_003_security_management.rego, nerc_cip_simplified.rego."
       },
       "designated": {
-       "description": "Read in cip_003_security_management.rego, nerc_cip_main.rego, nerc_cip_simplified.rego."
+       "description": "Read in cip_003_security_management.rego, nerc_cip_main.rego, nerc_cip_simplified.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "name": {
        "description": "Read in cip_003_security_management.rego."
@@ -477,6 +668,7 @@
   },
   "cybersecurity_policies": {
    "description": "Read in cip_003_security_management.rego.",
+   "type": "object",
    "properties": {
     "approved": {
      "description": "Read in cip_003_security_management.rego."
@@ -511,10 +703,38 @@
   },
   "electronic_access_points": {
    "description": "Read in cip_005_electronic_security.rego, nerc_cip_main.rego, nerc_cip_simplified.rego.",
-   "additionalProperties": {
-    "description": "Read in cip_005_electronic_security.rego, nerc_cip_simplified.rego."
-   },
-   "x-variable-key": "<_>"
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "Read in cip_005_electronic_security.rego, nerc_cip_simplified.rego.",
+    "type": "object",
+    "properties": {
+     "authenticated": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "deny_by_default": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "eap_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "E1"
+      ]
+     }
+    }
+   }
   },
   "electronic_security_perimeter_ids": {
    "description": "Read in cip_005_electronic_security.rego."
@@ -533,6 +753,7 @@
   },
   "incident_identification": {
    "description": "Read in cip_008_incident_response.rego.",
+   "type": "object",
    "properties": {
     "criteria_documented": {
      "description": "Read in cip_008_incident_response.rego."
@@ -544,23 +765,37 @@
   },
   "incident_reporting": {
    "description": "Read in nerc_cip_main.rego.",
+   "type": "object",
    "properties": {
     "procedures_documented": {
-     "description": "Read in nerc_cip_main.rego."
+     "description": "Read in nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "incident_response_plan": {
    "description": "Read in cip_008_incident_response.rego, nerc_cip_main.rego.",
+   "type": "object",
    "properties": {
     "approved": {
-     "description": "Read in cip_008_incident_response.rego, nerc_cip_main.rego."
+     "description": "Read in cip_008_incident_response.rego, nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "classification": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "attempted_compromise": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "defined": {
          "description": "Read in cip_008_incident_response.rego."
@@ -569,6 +804,7 @@
       },
       "compromised_or_disrupted_operations": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "defined": {
          "description": "Read in cip_008_incident_response.rego."
@@ -581,13 +817,19 @@
      }
     },
     "documented": {
-     "description": "Read in cip_008_incident_response.rego, nerc_cip_main.rego."
+     "description": "Read in cip_008_incident_response.rego, nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "last_review_date": {
      "description": "Read in cip_008_incident_response.rego."
     },
     "processes": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "containment_procedures": {
        "description": "Read in cip_008_incident_response.rego."
@@ -611,6 +853,7 @@
     },
     "reporting": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "e_isac_notification": {
        "description": "Read in cip_008_incident_response.rego."
@@ -628,9 +871,11 @@
     },
     "roles_and_responsibilities": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "backup_lead": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "designated": {
          "description": "Read in cip_008_incident_response.rego."
@@ -645,6 +890,7 @@
       },
       "primary_lead": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "designated": {
          "description": "Read in cip_008_incident_response.rego."
@@ -664,12 +910,14 @@
   },
   "incident_response_testing": {
    "description": "Read in cip_008_incident_response.rego.",
+   "type": "object",
    "properties": {
     "last_test_date": {
      "description": "Read in cip_008_incident_response.rego."
     },
     "lessons_learned": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "plan_updated_if_needed": {
        "description": "Read in cip_008_incident_response.rego."
@@ -702,6 +950,7 @@
   },
   "information_disposal": {
    "description": "Read in cip_011_information_protection.rego, nerc_cip_main.rego.",
+   "type": "object",
    "properties": {
     "disposal_documentation": {
      "description": "Read in cip_011_information_protection.rego."
@@ -710,7 +959,12 @@
      "description": "Read in cip_011_information_protection.rego."
     },
     "procedures_documented": {
-     "description": "Read in cip_011_information_protection.rego, nerc_cip_main.rego."
+     "description": "Read in cip_011_information_protection.rego, nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "secure_deletion_methods": {
      "description": "Read in cip_011_information_protection.rego."
@@ -719,12 +973,23 @@
   },
   "information_protection": {
    "description": "Read in cip_011_information_protection.rego, nerc_cip_main.rego.",
+   "type": "object",
    "properties": {
     "access_controls_enforced": {
-     "description": "Read in cip_011_information_protection.rego, nerc_cip_main.rego."
+     "description": "Read in cip_011_information_protection.rego, nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "procedures_documented": {
-     "description": "Read in cip_011_information_protection.rego, nerc_cip_main.rego."
+     "description": "Read in cip_011_information_protection.rego, nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "program_documented": {
      "description": "Read in cip_011_information_protection.rego."
@@ -739,6 +1004,7 @@
   },
   "information_sharing_plan": {
    "description": "Read in cip_003_security_management.rego.",
+   "type": "object",
    "properties": {
     "contacts_current": {
      "description": "Read in cip_003_security_management.rego."
@@ -759,35 +1025,200 @@
   },
   "insm": {
    "description": "Read in cip_015_insm.rego.",
+   "type": "object",
    "properties": {
     "categorization_review_date": {
-     "description": "Read in cip_015_insm.rego."
+     "description": "Read in cip_015_insm.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-06-01T00:00:00Z"
+     ]
     },
     "documentation_review": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "documented": {
-       "description": "Read in cip_015_insm.rego."
+       "description": "Read in cip_015_insm.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "last_review_date": {
-       "description": "Read in cip_015_insm.rego."
+       "description": "Read in cip_015_insm.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2026-06-01T00:00:00Z"
+       ]
       },
       "reviewer": {
-       "description": "Read in cip_015_insm.rego."
+       "description": "Read in cip_015_insm.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "r1"
+       ]
       }
      }
     },
     "systems": {
      "description": "Read in cip_015_insm.rego.",
-     "additionalProperties": {
-      "description": "Read in cip_015_insm.rego."
-     },
-     "x-variable-key": "<_>"
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "Read in cip_015_insm.rego.",
+      "type": "object",
+      "properties": {
+       "anomaly_detection": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "covers_esp": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "implemented": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         }
+        }
+       },
+       "esp_name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ESP-1"
+        ]
+       },
+       "has_external_routable_connectivity": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "impact_categorization": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "high"
+        ]
+       },
+       "malicious_comm_detection": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "capability_documented": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "tools": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "array",
+          "x-type-source": "fixture",
+          "items": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "ids"
+           ]
+          },
+          "examples": [
+           [
+            "ids"
+           ]
+          ]
+         }
+        }
+       },
+       "network_baseline": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "documented": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "established": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         }
+        }
+       },
+       "response_process": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "documented": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "includes_investigation": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "includes_notification": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         }
+        }
+       },
+       "system_id": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "S1"
+        ]
+       }
+      }
+     }
     }
    }
   },
   "low_impact_plan": {
    "description": "Read in cip_003_security_management.rego.",
+   "type": "object",
    "properties": {
     "approved": {
      "description": "Read in cip_003_security_management.rego."
@@ -815,6 +1246,7 @@
     },
     "vendor_electronic_remote_access": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "allowed": {
        "description": "Read in cip_003_security_management.rego."
@@ -829,7 +1261,22 @@
   },
   "malicious_code_protection": {
    "description": "Read in cip_007_systems_security.rego, nerc_cip_main.rego.",
+   "type": "object",
    "properties": {
+    "S1": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "deployed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "alternate_controls_when_av_not_available": {
      "description": "Read in cip_007_systems_security.rego."
     },
@@ -840,6 +1287,7 @@
   },
   "malicious_code_response": {
    "description": "Read in cip_007_systems_security.rego.",
+   "type": "object",
    "properties": {
     "eradication_procedures": {
      "description": "Read in cip_007_systems_security.rego."
@@ -860,6 +1308,7 @@
   },
   "password_policy": {
    "description": "Read in cip_007_systems_security.rego.",
+   "type": "object",
    "properties": {
     "account_lockout_configured": {
      "description": "Read in cip_007_systems_security.rego."
@@ -880,7 +1329,22 @@
   },
   "patch_management": {
    "description": "Read in cip_007_systems_security.rego, nerc_cip_main.rego.",
+   "type": "object",
    "properties": {
+    "S1": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "patches_applied_or_mitigated": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "ics_cert_monitoring": {
      "description": "Read in cip_007_systems_security.rego."
     },
@@ -897,10 +1361,38 @@
   },
   "personnel": {
    "description": "Read in cip_004_personnel_training.rego, cip_006_physical_security.rego, nerc_cip_main.rego, nerc_cip_simplified.rego.",
-   "additionalProperties": {
-    "description": "Read in cip_004_personnel_training.rego, cip_006_physical_security.rego, nerc_cip_simplified.rego."
-   },
-   "x-variable-key": "<_>"
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "Read in cip_004_personnel_training.rego, cip_006_physical_security.rego, nerc_cip_simplified.rego.",
+    "type": "object",
+    "properties": {
+     "person_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "p1"
+      ]
+     },
+     "risk_assessment_completed": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "training_completed": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     }
+    }
+   }
   },
   "personnel_role_changes": {
    "description": "Read in cip_004_personnel_training.rego.",
@@ -911,6 +1403,7 @@
   },
   "physical_access_alerting": {
    "description": "Read in cip_006_physical_security.rego.",
+   "type": "object",
    "properties": {
     "after_hours_alert": {
      "description": "Read in cip_006_physical_security.rego."
@@ -941,6 +1434,23 @@
   },
   "physical_security_perimeters": {
    "description": "Read in cip_006_physical_security.rego, nerc_cip_main.rego, nerc_cip_simplified.rego.",
+   "type": "object",
+   "properties": {
+    "PSP-1": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "boundary_defined": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   },
    "additionalProperties": {
     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
     "properties": {
@@ -953,6 +1463,7 @@
   },
   "physical_security_plan": {
    "description": "Read in cip_006_physical_security.rego.",
+   "type": "object",
    "properties": {
     "approved": {
      "description": "Read in cip_006_physical_security.rego."
@@ -976,6 +1487,7 @@
   },
   "ports_and_services": {
    "description": "Read in cip_007_systems_security.rego.",
+   "type": "object",
    "properties": {
     "authorization_required": {
      "description": "Read in cip_007_systems_security.rego."
@@ -996,7 +1508,30 @@
   },
   "recovery_plans": {
    "description": "Read in cip_009_recovery_plans.rego, nerc_cip_main.rego.",
+   "type": "object",
    "properties": {
+    "S1": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "conditions_defined": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "activation_criteria_documented": {
      "description": "Read in cip_009_recovery_plans.rego."
     },
@@ -1011,6 +1546,7 @@
     },
     "log_preservation": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "forensic_preservation_addressed": {
        "description": "Read in cip_009_recovery_plans.rego."
@@ -1022,6 +1558,7 @@
     },
     "network_reconnection": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "process_documented": {
        "description": "Read in cip_009_recovery_plans.rego."
@@ -1036,6 +1573,7 @@
     },
     "roles_and_responsibilities": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "contact_list_current": {
        "description": "Read in cip_009_recovery_plans.rego."
@@ -1045,6 +1583,7 @@
       },
       "primary_lead": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "designated": {
          "description": "Read in cip_009_recovery_plans.rego."
@@ -1067,37 +1606,71 @@
   },
   "remote_access": {
    "description": "Read in cip_005_electronic_security.rego.",
+   "type": "object",
    "properties": {
     "authentication": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "implemented": {
-       "description": "Read in cip_005_electronic_security.rego."
+       "description": "Read in cip_005_electronic_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "multi_factor": {
-       "description": "Read in cip_005_electronic_security.rego."
+       "description": "Read in cip_005_electronic_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "intermediary_device": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "access_controlled": {
-       "description": "Read in cip_005_electronic_security.rego."
+       "description": "Read in cip_005_electronic_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "in_esp": {
-       "description": "Read in cip_005_electronic_security.rego."
+       "description": "Read in cip_005_electronic_security.rego, nerc_cip_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
       },
       "monitored": {
-       "description": "Read in cip_005_electronic_security.rego."
+       "description": "Read in cip_005_electronic_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "policy_documented": {
-     "description": "Read in cip_005_electronic_security.rego."
+     "description": "Read in cip_005_electronic_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "session_management": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "idle_timeout_minutes": {
        "description": "Read in cip_005_electronic_security.rego."
@@ -1108,19 +1681,45 @@
      }
     },
     "uses_intermediary_device": {
-     "description": "Read in cip_005_electronic_security.rego."
+     "description": "Read in cip_005_electronic_security.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "remote_access_sessions": {
-   "description": "Read in cip_005_electronic_security.rego.",
-   "additionalProperties": {
-    "description": "Read in cip_005_electronic_security.rego."
-   },
-   "x-variable-key": "<_>"
+   "description": "Read in cip_005_electronic_security.rego, nerc_cip_main.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "Read in cip_005_electronic_security.rego.",
+    "type": "object",
+    "properties": {
+     "encryption_enabled": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "session_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "RA1"
+      ]
+     }
+    }
+   }
   },
   "removable_media": {
    "description": "Read in cip_003_security_management.rego.",
+   "type": "object",
    "properties": {
     "authorization_required": {
      "description": "Read in cip_003_security_management.rego."
@@ -1145,6 +1744,7 @@
   },
   "security_awareness": {
    "description": "Read in cip_004_personnel_training.rego.",
+   "type": "object",
    "properties": {
     "last_reinforcement_date": {
      "description": "Read in cip_004_personnel_training.rego."
@@ -1162,6 +1762,7 @@
   },
   "security_event_alerting": {
    "description": "Read in cip_007_systems_security.rego.",
+   "type": "object",
    "properties": {
     "account_lockout_alert": {
      "description": "Read in cip_007_systems_security.rego."
@@ -1195,6 +1796,7 @@
   },
   "software_integrity": {
    "description": "Read in cip_010_configuration_management.rego.",
+   "type": "object",
    "properties": {
     "hash_verification": {
      "description": "Read in cip_010_configuration_management.rego."
@@ -1227,6 +1829,7 @@
   },
   "supply_chain_incident_response": {
    "description": "Read in cip_013_supply_chain.rego.",
+   "type": "object",
    "properties": {
     "coordination_tested": {
      "description": "Read in cip_013_supply_chain.rego."
@@ -1244,20 +1847,37 @@
   },
   "supply_chain_management": {
    "description": "Read in nerc_cip_main.rego.",
+   "type": "object",
    "properties": {
     "plan_approved": {
-     "description": "Read in nerc_cip_main.rego."
+     "description": "Read in nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "plan_documented": {
-     "description": "Read in nerc_cip_main.rego."
+     "description": "Read in nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "software_integrity_verification": {
-     "description": "Read in nerc_cip_main.rego."
+     "description": "Read in nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "supply_chain_monitoring": {
    "description": "Read in cip_013_supply_chain.rego.",
+   "type": "object",
    "properties": {
     "enabled": {
      "description": "Read in cip_013_supply_chain.rego."
@@ -1284,6 +1904,7 @@
   },
   "supply_chain_plan": {
    "description": "Read in cip_013_supply_chain.rego.",
+   "type": "object",
    "properties": {
     "approval_date": {
      "description": "Read in cip_013_supply_chain.rego."
@@ -1305,6 +1926,7 @@
     },
     "processes": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "hash_or_signature_verification": {
        "description": "Read in cip_013_supply_chain.rego."
@@ -1353,7 +1975,24 @@
    }
   },
   "system_access_controls": {
-   "description": "Read in cip_007_systems_security.rego, nerc_cip_main.rego."
+   "description": "Read in cip_007_systems_security.rego, nerc_cip_main.rego.",
+   "type": "object",
+   "properties": {
+    "S1": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "authentication_required": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   }
   },
   "system_configurations": {
    "description": "Read in cip_007_systems_security.rego."
@@ -1363,9 +2002,11 @@
   },
   "transient_cyber_assets": {
    "description": "Read in cip_003_security_management.rego, cip_010_configuration_management.rego.",
+   "type": "object",
    "properties": {
     "asset_management": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "authorization_required": {
        "description": "Read in cip_003_security_management.rego."
@@ -1377,6 +2018,7 @@
     },
     "config_management": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "inventory_maintained": {
        "description": "Read in cip_010_configuration_management.rego."
@@ -1391,12 +2033,14 @@
     },
     "controls": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "malicious_code_prevention": {
        "description": "Read in cip_003_security_management.rego."
       },
       "security_patches": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "applied": {
          "description": "Read in cip_003_security_management.rego."
@@ -1415,6 +2059,7 @@
   },
   "transmission_risk_assessment": {
    "description": "Read in cip_014_physical_security_transmission.rego.",
+   "type": "object",
    "properties": {
     "documented": {
      "description": "Read in cip_014_physical_security_transmission.rego."
@@ -1424,6 +2069,7 @@
     },
     "methodology": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "cascading_potential_assessed": {
        "description": "Read in cip_014_physical_security_transmission.rego."
@@ -1450,6 +2096,7 @@
     },
     "third_party_verification": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "documented": {
        "description": "Read in cip_014_physical_security_transmission.rego."
@@ -1481,12 +2128,23 @@
   },
   "transmission_security_assessments": {
    "description": "Read in nerc_cip_main.rego.",
+   "type": "object",
    "properties": {
     "completed": {
-     "description": "Read in nerc_cip_main.rego."
+     "description": "Read in nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "third_party_verified": {
-     "description": "Read in nerc_cip_main.rego."
+     "description": "Read in nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
@@ -1524,15 +2182,26 @@
   },
   "visitor_control_program": {
    "description": "Read in cip_006_physical_security.rego, nerc_cip_main.rego.",
+   "type": "object",
    "properties": {
     "access_logging": {
      "description": "Read in cip_006_physical_security.rego."
     },
     "documented": {
-     "description": "Read in cip_006_physical_security.rego, nerc_cip_main.rego."
+     "description": "Read in cip_006_physical_security.rego, nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "escort_procedures": {
-     "description": "Read in cip_006_physical_security.rego, nerc_cip_main.rego."
+     "description": "Read in cip_006_physical_security.rego, nerc_cip_main.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "identification_required": {
      "description": "Read in cip_006_physical_security.rego."
@@ -1543,10 +2212,28 @@
    }
   },
   "vulnerability_assessments": {
-   "description": "Read in cip_010_configuration_management.rego, nerc_cip_main.rego."
+   "description": "Read in cip_010_configuration_management.rego, nerc_cip_main.rego.",
+   "type": "object",
+   "properties": {
+    "S1": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "performed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   }
   },
   "vulnerability_monitoring": {
    "description": "Read in cip_010_configuration_management.rego.",
+   "type": "object",
    "properties": {
     "ics_cert_monitoring": {
      "description": "Read in cip_010_configuration_management.rego."
@@ -1589,7 +2276,11 @@
   "attachment1.medium_impact_criteria.criterion_3_4_eacms.evaluated",
   "attachment1.medium_impact_criteria.rationale_documented",
   "backup_procedures",
+  "backup_procedures.S1",
+  "backup_procedures.S1.documented",
   "baseline_configurations",
+  "baseline_configurations.S1",
+  "baseline_configurations.S1.documented",
   "bcsi_access",
   "bcsi_access.program_documented",
   "bcsi_access.provisioned",
@@ -1619,6 +2310,8 @@
   "bes_cyber_system_information.handling_procedures_defined",
   "bes_cyber_system_information.inventory_maintained",
   "bes_cyber_systems",
+  "bes_cyber_systems[].impact_level",
+  "bes_cyber_systems[].system_id",
   "bes_environment_changes",
   "categorization_documentation",
   "categorization_documentation.approval_date",
@@ -1654,6 +2347,10 @@
   "control_center_communications.last_review_date",
   "control_center_communications.last_test_date",
   "control_center_communications.links",
+  "control_center_communications.links[].authenticated",
+  "control_center_communications.links[].availability_protected",
+  "control_center_communications.links[].encrypted",
+  "control_center_communications.links[].link_id",
   "control_center_communications.protection_requirements_defined",
   "control_center_communications.recovery_methods_documented",
   "control_center_communications.test_documented",
@@ -1675,6 +2372,9 @@
   "cybersecurity_organization.delegated_authority.scope_defined",
   "cybersecurity_organization.low_impact_vendor_remote_access",
   "cybersecurity_organization.low_impact_vendor_remote_access.allowed",
+  "cybersecurity_organization.low_impact_vendor_remote_access.determine_method",
+  "cybersecurity_organization.low_impact_vendor_remote_access.disable_method",
+  "cybersecurity_organization.low_impact_vendor_remote_access.malicious_communications_detection",
   "cybersecurity_organization.policies",
   "cybersecurity_organization.policies.approved",
   "cybersecurity_organization.policies.documented",
@@ -1694,6 +2394,9 @@
   "cybersecurity_policies.low_impact_areas",
   "electronic_access_control_systems",
   "electronic_access_points",
+  "electronic_access_points[].authenticated",
+  "electronic_access_points[].deny_by_default",
+  "electronic_access_points[].eap_id",
   "electronic_security_perimeter_ids",
   "electronic_security_perimeters",
   "electronic_security_perimeters[\"<esp_id>\"].documented",
@@ -1766,6 +2469,23 @@
   "insm.documentation_review.last_review_date",
   "insm.documentation_review.reviewer",
   "insm.systems",
+  "insm.systems[].anomaly_detection",
+  "insm.systems[].anomaly_detection.covers_esp",
+  "insm.systems[].anomaly_detection.implemented",
+  "insm.systems[].esp_name",
+  "insm.systems[].has_external_routable_connectivity",
+  "insm.systems[].impact_categorization",
+  "insm.systems[].malicious_comm_detection",
+  "insm.systems[].malicious_comm_detection.capability_documented",
+  "insm.systems[].malicious_comm_detection.tools",
+  "insm.systems[].network_baseline",
+  "insm.systems[].network_baseline.documented",
+  "insm.systems[].network_baseline.established",
+  "insm.systems[].response_process",
+  "insm.systems[].response_process.documented",
+  "insm.systems[].response_process.includes_investigation",
+  "insm.systems[].response_process.includes_notification",
+  "insm.systems[].system_id",
   "low_impact_plan",
   "low_impact_plan.approved",
   "low_impact_plan.cyber_security_awareness",
@@ -1778,6 +2498,8 @@
   "low_impact_plan.vendor_electronic_remote_access",
   "low_impact_plan.vendor_electronic_remote_access.allowed",
   "malicious_code_protection",
+  "malicious_code_protection.S1",
+  "malicious_code_protection.S1.deployed",
   "malicious_code_protection.alternate_controls_when_av_not_available",
   "malicious_code_protection.mitigation_procedures_documented",
   "malicious_code_response",
@@ -1793,11 +2515,16 @@
   "password_policy.lockout_threshold",
   "password_policy.minimum_length",
   "patch_management",
+  "patch_management.S1",
+  "patch_management.S1.patches_applied_or_mitigated",
   "patch_management.ics_cert_monitoring",
   "patch_management.tracking_process_documented",
   "patch_management.vendor_notifications_monitored",
   "patch_management.vulnerability_sources_identified",
   "personnel",
+  "personnel[].person_id",
+  "personnel[].risk_assessment_completed",
+  "personnel[].training_completed",
   "personnel_role_changes",
   "physical_access_alerting",
   "physical_access_alerting.after_hours_alert",
@@ -1809,6 +2536,8 @@
   "physical_locations",
   "physical_security_perimeters",
   "physical_security_perimeters[\"<system_id>\"].boundary_defined",
+  "physical_security_perimeters[\"PSP-1\"]",
+  "physical_security_perimeters[\"PSP-1\"].boundary_defined",
   "physical_security_plan",
   "physical_security_plan.approved",
   "physical_security_plan.documented",
@@ -1823,6 +2552,9 @@
   "protected_cyber_assets",
   "qualifying_recovery_events",
   "recovery_plans",
+  "recovery_plans.S1",
+  "recovery_plans.S1.conditions_defined",
+  "recovery_plans.S1.documented",
   "recovery_plans.activation_criteria_documented",
   "recovery_plans.activation_criteria_tested",
   "recovery_plans.decision_authority_identified",
@@ -1855,6 +2587,8 @@
   "remote_access.session_management.timeout_implemented",
   "remote_access.uses_intermediary_device",
   "remote_access_sessions",
+  "remote_access_sessions[].encryption_enabled",
+  "remote_access_sessions[].session_id",
   "removable_media",
   "removable_media.authorization_required",
   "removable_media.encryption_when_applicable",
@@ -1923,6 +2657,8 @@
   "supply_chain_plan.processes.vendor_vulnerability_notification",
   "supply_chain_plan.vendor_requirements_defined",
   "system_access_controls",
+  "system_access_controls.S1",
+  "system_access_controls.S1.authentication_required",
   "system_configurations",
   "system_redeployments",
   "transient_cyber_assets",
@@ -1975,6 +2711,8 @@
   "visitor_control_program.identification_required",
   "visitor_control_program.visitor_log_maintained",
   "vulnerability_assessments",
+  "vulnerability_assessments.S1",
+  "vulnerability_assessments.S1.performed",
   "vulnerability_monitoring",
   "vulnerability_monitoring.ics_cert_monitoring",
   "vulnerability_monitoring.response_process_documented",

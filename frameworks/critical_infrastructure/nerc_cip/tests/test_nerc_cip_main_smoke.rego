@@ -32,7 +32,9 @@ test_missing_person_and_eap_ids_still_violate if {
 	not data.nerc_cip_main.cip_004_compliant with input as inp
 	not data.nerc_cip_main.cip_005_compliant with input as inp
 	count(data.nerc_cip_main.personnel_violations) == 2 with input as inp
-	count(data.nerc_cip_main.security_perimeter_violations) == 2 with input as inp
+
+	# two EAP findings; the R2 remote-access findings (no remote_access facts here) are extra
+	count({v | some v in data.nerc_cip_main.security_perimeter_violations with input as inp; startswith(v, "CIP-005: EAP ")}) == 2
 	count(data.nerc_cip_main.comms_protection_violations) == 2 with input as inp
 }
 

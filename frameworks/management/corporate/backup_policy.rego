@@ -21,6 +21,19 @@ import rego.v1
 # Corporate Backup and Recovery Policy Implementation
 # Validates backup procedures, retention, testing, and recovery capabilities
 
+# Yes/no facts (every `enabled`, `complete`, `procedures_documented`, `rbac_enabled`, `mfa_required`,
+# `encryption_in_transit`, `data_residency_compliant`) pass only as the boolean true: the library rule
+# since #358 / #361. A missing fact, null or another type ("true", "false", 1) does not pass (audit
+# 2026-11-29 sweep: `not x` read the string "false" as true, so it counted as enabled).
+# RTO and RPO hours must be numbers.
+_true(v) if v == true
+
+_bool_problem(obj, path) := "" if {
+	object.get(obj, path, null) == false
+} else := sprintf(" [evidence missing: %s not collected]", [concat(".", path)]) if {
+	object.get(obj, path, null) == null
+} else := sprintf(" [evidence invalid: %s is not a boolean (got %s)]", [concat(".", path), type_name(object.get(obj, path, null))])
+
 # Date normaliser: RFC3339 string or epoch nanoseconds; anything else is
 # undefined, so callers fail closed (a missing or unparseable date is never a pass).
 date_ns(v) := n if {
@@ -162,7 +175,7 @@ minimum_personal_data_retention(system) := max(array.concat([2], [n |
 automated_deletion_configured if {
 	violations := [system |
 		system := input.systems[_]
-		not system.backup_config.automated_deletion.enabled
+		not _true(object.get(system, ["backup_config", "automated_deletion", "enabled"], null))
 	]
 	count(violations) == 0
 }
@@ -230,7 +243,7 @@ minimum_success_rate(system) := 90 if {
 restore_test_documentation_complete if {
 	violations := [system |
 		system := input.systems[_]
-		not system.backup_config.test_documentation.complete
+		not _true(object.get(system, ["backup_config", "test_documentation", "complete"], null))
 	]
 	count(violations) == 0
 }
@@ -247,7 +260,7 @@ recovery_procedures_compliant if {
 rto_objectives_defined if {
 	violations := [system |
 		system := input.systems[_]
-		not system.recovery_config.rto_hours
+		not is_number(object.get(system, ["recovery_config", "rto_hours"], null))
 	]
 	count(violations) == 0
 }
@@ -255,7 +268,7 @@ rto_objectives_defined if {
 rpo_objectives_defined if {
 	violations := [system |
 		system := input.systems[_]
-		not system.recovery_config.rpo_hours
+		not is_number(object.get(system, ["recovery_config", "rpo_hours"], null))
 	]
 	count(violations) == 0
 }
@@ -263,7 +276,7 @@ rpo_objectives_defined if {
 recovery_procedures_documented if {
 	violations := [system |
 		system := input.systems[_]
-		not system.recovery_config.procedures_documented
+		not _true(object.get(system, ["recovery_config", "procedures_documented"], null))
 	]
 	count(violations) == 0
 }
@@ -301,7 +314,7 @@ backup_security_compliant if {
 backup_encryption_enabled if {
 	violations := [system |
 		system := input.systems[_]
-		not system.backup_config.encryption.enabled
+		not _true(object.get(system, ["backup_config", "encryption", "enabled"], null))
 	]
 	count(violations) == 0
 }
@@ -315,8 +328,8 @@ backup_access_controls_implemented if {
 }
 
 adequate_backup_access_controls(system) if {
-	system.backup_config.access_controls.rbac_enabled
-	system.backup_config.access_controls.mfa_required
+	system.backup_config.access_controls.rbac_enabled == true
+	system.backup_config.access_controls.mfa_required == true
 	count(system.backup_config.access_controls.authorized_users) <= max_backup_admins(system)
 }
 
@@ -336,7 +349,7 @@ immutable_storage_configured if {
 	violations := [system |
 		system := input.systems[_]
 		system.criticality_level in ["critical", "important"]
-		not system.backup_config.immutable_storage.enabled
+		not _true(object.get(system, ["backup_config", "immutable_storage", "enabled"], null))
 	]
 	count(violations) == 0
 }
@@ -344,7 +357,7 @@ immutable_storage_configured if {
 backup_integrity_verified if {
 	violations := [system |
 		system := input.systems[_]
-		not system.backup_config.integrity_verification.enabled
+		not _true(object.get(system, ["backup_config", "integrity_verification", "enabled"], null))
 	]
 	count(violations) == 0
 }
@@ -385,7 +398,7 @@ minimum_separation_distance(system) := 50 if { # 50km minimum
 secure_transmission_configured if {
 	violations := [system |
 		system := input.systems[_]
-		not system.backup_config.offsite.encryption_in_transit
+		not _true(object.get(system, ["backup_config", "offsite", "encryption_in_transit"], null))
 	]
 	count(violations) == 0
 }
@@ -402,7 +415,7 @@ vendor_compliance_adequate(vendor) if {
 	vendor.certifications[_] in ["SOC 2", "ISO 27001", "PCI DSS"]
 	is_number(vendor.sla.availability)
 	vendor.sla.availability >= 99.9
-	vendor.contract.data_residency_compliant
+	vendor.contract.data_residency_compliant == true
 }
 
 # Backup Performance Metrics
@@ -430,7 +443,7 @@ backup_performance_score := score if {
 
 	security_score := (count([system |
 		system := input.systems[_]
-		system.backup_config.encryption.enabled
+		system.backup_config.encryption.enabled == true
 		adequate_backup_access_controls(system)
 	]) * 100) / total_systems
 
@@ -510,12 +523,12 @@ recovery_violations := [violation |
 
 security_violations := [violation |
 	system := input.systems[_]
-	not system.backup_config.encryption.enabled
+	not _true(object.get(system, ["backup_config", "encryption", "enabled"], null))
 	violation := {
 		"system_id": system.id,
 		"type": "backup_security",
 		"severity": "critical",
-		"description": sprintf("Backup encryption not enabled for %s", [system.name]),
+		"description": sprintf("Backup encryption not enabled for %s%s", [object.get(system, "name", "unknown"), _bool_problem(system, ["backup_config", "encryption", "enabled"])]),
 		"remediation": "Enable backup encryption using AES-256 or equivalent",
 	}
 ]
@@ -555,8 +568,8 @@ pci_dss_backup_compliant if {
 
 	# Only systems holding cardholder data are in PCI DSS scope.
 	every system in [s | some s in input.systems; "cardholder_data" in s.data_types] {
-		system.backup_config.encryption.enabled
-		system.backup_config.access_controls.mfa_required
+		system.backup_config.encryption.enabled == true
+		system.backup_config.access_controls.mfa_required == true
 	}
 }
 

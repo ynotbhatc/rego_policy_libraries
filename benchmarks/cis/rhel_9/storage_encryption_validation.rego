@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, rhel]
 #   coverage:
-#     checks: 17
+#     checks: 19
 #     cited: 8
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.5.0
 package cis_rhel9.storage_encryption
 
 import rego.v1
@@ -26,18 +26,23 @@ import rego.v1
 #           on /etc/crypttab, /etc/fstab, and LUKS volume changes.
 #
 # Expected input.storage_encryption keys:
-#   fips_enabled              bool   — /proc/sys/crypto/fips_enabled == 1
+#   fips_enabled              bool or 0/1 — /proc/sys/crypto/fips_enabled. Contract: FIPS is on only
+#                             for the boolean true or the number 1 (the raw /proc value); it is off
+#                             for the boolean false or the number 0. Anything else ("1", "true",
+#                             "false", null, 2) is invalid evidence and a finding, never a pass.
 #   fips_mode_required        bool   — true for FISMA/FIPS environments
 #   crypto_policy             string — update-crypto-policies --show (DEFAULT/FUTURE/FIPS/LEGACY)
 #   luks_volumes              array  — [{device, version, cipher, active_key_slots}]
 #   unencrypted_data_partitions array — ["/dev/sdX", ...] data partitions without LUKS
 #   crypttab_entries          array  — [{name, device, options: [string]}]
 #   crypttab_missing_devices  array  — [{name, device}] entries whose devices don't exist
-#   fstab_entries             array  — [{device, mountpoint, encrypted: bool}]
+#   fstab_entries             array  — [{device, mountpoint, encrypted: bool}]; a mount counts as
+#                             encrypted only when encrypted is the boolean true
 #   fstab_unencrypted_data_mounts array — [{device, mountpoint}]
 #   data_encryption_required  bool   — enforce encryption on sensitive mountpoints
 #   swap_present              bool   — swapon --show has output
-#   swap_encrypted            bool   — swap is on a LUKS device or encrypted zram
+#   swap_encrypted            bool   — swap is on a LUKS device or encrypted zram; required when
+#                             swap_present is true, and only the boolean true passes
 
 default compliant := false
 
@@ -59,12 +64,42 @@ fips_compliant_policy(policy) if {
 	fips_ok[policy]
 }
 
+# Yes/no facts pass only as the boolean true (library rule since #358 / #361). Boolean false keeps the
+# plain finding; a missing or non-boolean value says why it did not count (audit 2026-11-29 sweep:
+# `not x` reads the string "false" as true, so it suppressed the finding).
+_bool_problem(obj, field) := "" if {
+	obj[field] == false
+} else := sprintf(" [evidence missing: %s not collected]", [field]) if {
+	object.get(obj, field, null) == null
+} else := sprintf(" [evidence invalid: %s is not a boolean (got %s)]", [field, type_name(obj[field])])
+
+# fips_enabled: the boolean or the raw /proc/sys/crypto/fips_enabled number (see the header).
+_fips_on(v) if v == true
+
+_fips_on(v) if {
+	is_number(v)
+	v == 1
+}
+
+_fips_off(v) if v == false
+
+_fips_off(v) if {
+	is_number(v)
+	v == 0
+}
+
+_fips_value := object.get(input, ["storage_encryption", "fips_enabled"], null)
+
+_fips_reported if _fips_on(_fips_value)
+
+else := false
+
 # ── FIPS Mode ─────────────────────────────────────────────────────────────────
 
 # STIG RHEL-09-672010: FIPS mode must be enabled when required
 violations contains msg if {
 	input.storage_encryption.fips_mode_required
-	not input.storage_encryption.fips_enabled
+	_fips_off(_fips_value)
 	msg := "STIG RHEL-09-672010: FIPS 140-2/140-3 mode is not enabled (/proc/sys/crypto/fips_enabled != 1)"
 }
 
@@ -159,10 +194,10 @@ violations contains msg if {
 	input.storage_encryption.data_encryption_required
 	some mount in input.storage_encryption.fstab_entries
 	sensitive_mountpoint(mount.mountpoint)
-	not mount.encrypted
+	not mount.encrypted == true
 	msg := sprintf(
-		"NIST SC-28: Sensitive mountpoint %v is on an unencrypted partition",
-		[mount.mountpoint],
+		"NIST SC-28: Sensitive mountpoint %v is on an unencrypted partition%s",
+		[mount.mountpoint, _bool_problem(mount, "encrypted")],
 	)
 }
 
@@ -171,8 +206,11 @@ violations contains msg if {
 # STIG RHEL-09-231040: Swap must be encrypted to protect in-memory data at rest
 violations contains msg if {
 	input.storage_encryption.swap_present
-	not input.storage_encryption.swap_encrypted
-	msg := "STIG RHEL-09-231040: Swap is not encrypted — sensitive in-memory data may persist at rest"
+	not input.storage_encryption.swap_encrypted == true
+	msg := sprintf(
+		"STIG RHEL-09-231040: Swap is not encrypted — sensitive in-memory data may persist at rest%s",
+		[_bool_problem(input.storage_encryption, "swap_encrypted")],
+	)
 }
 
 # ── Compliance ────────────────────────────────────────────────────────────────
@@ -192,7 +230,7 @@ required_arrays := [
 	"fstab_unencrypted_data_mounts",
 ]
 
-required_bools := ["fips_enabled", "swap_present"]
+required_bools := ["swap_present"]
 
 violations contains msg if {
 	input.storage_encryption
@@ -206,6 +244,22 @@ violations contains msg if {
 	some key in required_bools
 	not is_boolean(object.get(input.storage_encryption, key, null))
 	msg := sprintf("STIG RHEL-09-672010: evidence missing — storage_encryption.%s not collected", [key])
+}
+
+violations contains "STIG RHEL-09-672010: evidence missing — storage_encryption.fips_enabled not collected" if {
+	input.storage_encryption
+	_fips_value == null
+}
+
+violations contains msg if {
+	input.storage_encryption
+	_fips_value != null
+	not _fips_on(_fips_value)
+	not _fips_off(_fips_value)
+	msg := sprintf(
+		"STIG RHEL-09-672010: evidence invalid — storage_encryption.fips_enabled must be a boolean or the number 0 or 1 (got %s %v); FIPS mode is not shown to be enabled",
+		[type_name(_fips_value), _fips_value],
+	)
 }
 
 violations contains "STIG RHEL-09-672020: evidence missing — storage_encryption.crypto_policy not collected" if {
@@ -222,12 +276,21 @@ compliant if {
 	count(violations) == 0
 }
 
+# The report is defined on any input, none at all included: an undefined report drops the row.
+default _se := {}
+
+_se := input.storage_encryption if is_object(input.storage_encryption)
+
+_luks_volume_count := count(_se.luks_volumes) if is_array(_se.luks_volumes)
+
+else := 0
+
 compliance_report := {
 	"section": "storage_encryption",
 	"standards": ["STIG RHEL-09-231xxx", "STIG RHEL-09-672xxx", "NIST SP 800-53 SC-28", "NIST SP 800-53 SC-13"],
 	"violations": violations,
 	"compliant": compliant,
-	"fips_enabled": object.get(input, ["storage_encryption", "fips_enabled"], false),
-	"crypto_policy": object.get(input, ["storage_encryption", "crypto_policy"], "unknown"),
-	"luks_volume_count": count(object.get(input, ["storage_encryption", "luks_volumes"], [])),
+	"fips_enabled": _fips_reported,
+	"crypto_policy": object.get(_se, "crypto_policy", "unknown"),
+	"luks_volume_count": _luks_volume_count,
 }

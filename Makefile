@@ -1,5 +1,5 @@
 # Rego Policy Libraries — Makefile
-# Requires: opa (CI tests 1.10.0 and 1.22.4), curl
+# Requires: opa (CI tests 1.10.0 and 1.23.0), curl
 
 OPA ?= opa
 
@@ -105,8 +105,10 @@ check-no-library-tests:
 
 # bad input never passes (#301): empty / missing / null / string-typed input, every input path the module's
 # sources read set to "false" / "true" / "no" / null (no fixture needed), and mutated all-pass fixtures, for every
-# entrypoint; fails only on a failure not in scripts/bad_input_known_failures.txt (to fix) and not accepted with
-# a reason in scripts/bad_input_accepted.txt (reviewed and right; an entry that no longer fails is an error).
+# framework entrypoint and every section package with compliance_report / report / compliant; fails on a failure
+# not in scripts/bad_input_known_failures.txt or scripts/bad_input_section_known_failures.txt (to fix) and not
+# accepted with a reason in scripts/bad_input_accepted.txt (reviewed and right), and on a listed or accepted
+# entry that no longer fails (the lists only shrink).
 # CONTRIBUTING.md, "Bad input never passes". The unit tests of the check scripts (scripts/tests/) run first.
 check-bad-input:
 	@OPA=$(OPA) python3 -m unittest discover -s scripts/tests -q

@@ -59,7 +59,9 @@ test_undeclared_incident_list_fails_closed if {
 	not c.incident_triggered_plan_updates with input as i
 	not c.nerc_notification_timely with input as i
 	not c.compliant with input as i
-	count([v | some v in c.violations with input as i; contains(v.description, "applicability not determined — reportable_cyber_incidents")]) == 1
+
+	# one finding per incident-driven part (R3.1 and R4.2)
+	{v.requirement | some v in c.violations with input as i; contains(v.description, "applicability not determined — reportable_cyber_incidents")} == {"R3.1", "R4.2"}
 }
 
 test_explicit_false_incident_list_is_not_applicable if {
