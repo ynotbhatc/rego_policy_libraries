@@ -396,6 +396,8 @@ disable_method, malicious_communications_detection}` for Section 6.
 |---|---|---|---|---|
 | `control_center_communications.inventory_maintained` | bool | CMDB / network documentation | Communication link inventory existence | **Stubbed** |
 | `control_center_communications.criticality_assessed` | bool | GRC | Criticality assessment completion | **Stubbed** |
+| `control_center_communications.links` | list (required, non-empty) | CMDB / network documentation | Control Center link inventory; absent, not a list or empty = evidence missing for every per-link part (R1, R1.1, R1.2, R1.4, R1.5) | **Stubbed** |
+| `control_center_communications.links[].real_time_assessment_data_flag`, `real_time_monitoring_data_flag` | bool | Network documentation / EMS | Data types carried on the link; each must be boolean `true` today | **Stubbed** |
 | `control_center_communications.links[].encrypted` | bool | Network device / VPN | Firewall/VPN tunnel status (Cisco, Palo Alto) | **Stubbed** |
 | `control_center_communications.links[].authenticated` | bool | Network device | Authentication configuration on link | **Stubbed** |
 | `control_center_communications.links[].availability_protection` | bool | Network / NOC | R1 Part 1.2 (new in -2): method against the loss of the ability to communicate (alternative path, carrier service level, ...) | **Stubbed** |
