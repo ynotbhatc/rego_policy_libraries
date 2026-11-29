@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [database, mysql]
 #   coverage:
-#     checks: 165
+#     checks: 168
 #     cited: 156
 #     expected: 156
 #     found: 156

@@ -26,7 +26,7 @@
 #   source: cis
 #   domains: [saas, m365]
 #   coverage:
-#     checks: 22
+#     checks: 24
 #     cited: 7
 #     density: sized
 #     basis: size
