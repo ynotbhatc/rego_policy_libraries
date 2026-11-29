@@ -101511,7 +101511,7 @@
      {
       "uuid": "dc840460-3cf4-5c82-ad43-65d9f9df7cbb",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cis_mysql.json",
-      "description": "Controls of cis_mysql evaluated by the Rego Policy Libraries (160 controls, 1 Rego modules).",
+      "description": "Controls of cis_mysql evaluated by the Rego Policy Libraries (163 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -105503,6 +105503,81 @@
          {
           "name": "label",
           "value": "cis.mysql_8#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis.mysql_8"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/mysql/cis_mysql_8.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f8fe76f3-d46a-5698-808b-1177890a8c68",
+        "control-id": "cis_mysql-cis.mysql_8-5",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence missing — mysql.%s.%s not collected",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis.mysql_8#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis.mysql_8"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/mysql/cis_mysql_8.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "676d99d2-f791-5b4a-baf6-160ae5132a0d",
+        "control-id": "cis_mysql-cis.mysql_8-6",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence invalid — mysql.%s.%s is not a boolean (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis.mysql_8#6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis.mysql_8"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/mysql/cis_mysql_8.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "60543af6-d9ad-584f-90a1-080f64d6f2e4",
+        "control-id": "cis_mysql-cis.mysql_8-7",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence invalid — mysql.%s.%s must be the server value \"ON\" or \"OFF\" (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis.mysql_8#7"
          },
          {
           "name": "rego-package",
@@ -177147,7 +177222,7 @@
        {
         "uuid": "8ab88ba8-b5ed-5d47-9265-8c1be9d94828",
         "control-id": "cis_saas-CIS-4.5.1",
-        "description": "Evaluated by Rego package cis_m365.exchange (benchmarks/cis/saas/m365/exchange_validation.rego): evidence missing — verified_domains not collected",
+        "description": "Evaluated by Rego package cis_m365.exchange (benchmarks/cis/saas/m365/exchange_validation.rego): evidence invalid — verified_domains %q is_initial is not a boolean (got %s); the domain is checked as customer-owned",
         "props": [
          {
           "name": "label",
@@ -367812,7 +367887,7 @@
      {
       "uuid": "99a71239-2365-5ec4-a1ac-8b92716bc904",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/enforcement_supply_chain.json",
-      "description": "Controls of enforcement_supply_chain evaluated by the Rego Policy Libraries (28 controls, 1 Rego modules).",
+      "description": "Controls of enforcement_supply_chain evaluated by the Rego Policy Libraries (30 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -367849,11 +367924,61 @@
        {
         "uuid": "da3a4bd4-3ea4-5c20-b28e-5552cf683d92",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-2",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SLSA: Build provenance attestation is missing",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SLSA: evidence invalid - input.%s is not a boolean (got %s)",
         "props": [
          {
           "name": "label",
           "value": "supply_chain.slsa#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "supply_chain.slsa"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/supply_chain/slsa_governance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9f6c4d68-943f-5cae-bef3-77f28e9708da",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa-3",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): License: evidence invalid - input.sbom.components[%d].license_exemption_approved is not a boolean (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "supply_chain.slsa#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "supply_chain.slsa"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/supply_chain/slsa_governance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "973ba9ce-dfeb-583a-be09-9ee71abd6883",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa-4",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SLSA: Build provenance attestation is missing",
+        "props": [
+         {
+          "name": "label",
+          "value": "supply_chain.slsa#4"
          },
          {
           "name": "rego-package",
@@ -367897,13 +368022,13 @@
         ]
        },
        {
-        "uuid": "9f6c4d68-943f-5cae-bef3-77f28e9708da",
-        "control-id": "enforcement_supply_chain-supply_chain.slsa-3",
+        "uuid": "038f2ba1-db48-5154-957d-ab5be5742875",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa-5",
         "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SLSA Level %d: Required minimum SLSA level not met (current: %d)",
         "props": [
          {
           "name": "label",
-          "value": "supply_chain.slsa#3"
+          "value": "supply_chain.slsa#5"
          },
          {
           "name": "rego-package",
@@ -367972,59 +368097,9 @@
         ]
        },
        {
-        "uuid": "973ba9ce-dfeb-583a-be09-9ee71abd6883",
-        "control-id": "enforcement_supply_chain-supply_chain.slsa-4",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Signing: Artifact is not signed (Cosign/Sigstore signature missing)",
-        "props": [
-         {
-          "name": "label",
-          "value": "supply_chain.slsa#4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "supply_chain.slsa"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "enforcement/supply_chain/slsa_governance.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "038f2ba1-db48-5154-957d-ab5be5742875",
-        "control-id": "enforcement_supply_chain-supply_chain.slsa-5",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Signing: Artifact signature verification failed",
-        "props": [
-         {
-          "name": "label",
-          "value": "supply_chain.slsa#5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "supply_chain.slsa"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "enforcement/supply_chain/slsa_governance.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "ec7a9e2b-bbc6-5aae-8ac4-38c350b78d9f",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-6",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Signing: Signing identity not from an approved OIDC provider",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Signing: Artifact is not signed (Cosign/Sigstore signature missing)",
         "props": [
          {
           "name": "label",
@@ -368049,7 +368124,7 @@
        {
         "uuid": "928c13e7-74d5-5010-b9c6-72a64e982472",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-7",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: No SBOM attached to artifact (SPDX or CycloneDX required)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Signing: Artifact signature verification failed",
         "props": [
          {
           "name": "label",
@@ -368074,7 +368149,7 @@
        {
         "uuid": "6ae1a120-1a08-54f9-859d-c94d72e74bee",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-8",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM format not recognized (expected SPDX-2.x or CycloneDX-1.x)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Signing: Signing identity not from an approved OIDC provider",
         "props": [
          {
           "name": "label",
@@ -368099,7 +368174,7 @@
        {
         "uuid": "2b1fe43f-af93-5671-a7c1-6d2b067cbca3",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-9",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM contains no components (empty bill of materials)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: No SBOM attached to artifact (SPDX or CycloneDX required)",
         "props": [
          {
           "name": "label",
@@ -368124,7 +368199,7 @@
        {
         "uuid": "05b293ab-18b7-5dd8-a5d1-72709b725825",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-10",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM missing required field 'document_namespace'",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM format not recognized (expected SPDX-2.x or CycloneDX-1.x)",
         "props": [
          {
           "name": "label",
@@ -368149,7 +368224,7 @@
        {
         "uuid": "8428f672-e60a-5af6-9db4-1996fd0f6fba",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-11",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM missing required field 'creation_timestamp'",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM contains no components (empty bill of materials)",
         "props": [
          {
           "name": "label",
@@ -368174,7 +368249,7 @@
        {
         "uuid": "726ec16c-78ee-5668-a527-387c43246667",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-12",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM components are missing PURL (Package URL) identifiers",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM missing required field 'document_namespace'",
         "props": [
          {
           "name": "label",
@@ -368199,7 +368274,7 @@
        {
         "uuid": "5ed99eec-1ad8-5e98-b2a7-997726fd5bdb",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-13",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM components missing license declarations",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM missing required field 'creation_timestamp'",
         "props": [
          {
           "name": "label",
@@ -368224,7 +368299,7 @@
        {
         "uuid": "6b7ff74b-68da-5969-94b9-7ac3fbd8de93",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-14",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: Floating version constraint '%s' found in %s (pin to exact version)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM components are missing PURL (Package URL) identifiers",
         "props": [
          {
           "name": "label",
@@ -368249,7 +368324,7 @@
        {
         "uuid": "1b712b39-b4eb-5708-bbba-3b9edf02aee8",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-15",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s has known CVE %s (CVSS %.1f — %s)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM components missing license declarations",
         "props": [
          {
           "name": "label",
@@ -368274,7 +368349,7 @@
        {
         "uuid": "2eda7933-d69c-5349-aae8-3cf2d6daa828",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-16",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: Floating version constraint '%s' found in %s (pin to exact version)",
         "props": [
          {
           "name": "label",
@@ -368299,7 +368374,7 @@
        {
         "uuid": "d7f2c0f7-a08b-5c51-bc9f-11caa66fa94d",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-17",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s has critical CVE %s with no exemption",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s has known CVE %s (CVSS %.1f — %s)",
         "props": [
          {
           "name": "label",
@@ -368324,7 +368399,7 @@
        {
         "uuid": "772f52fc-7377-586d-a422-57c4594e1f1b",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-18",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): License: %s uses %s (strong copyleft — legal review required for commercial distribution)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored",
         "props": [
          {
           "name": "label",
@@ -368349,7 +368424,7 @@
        {
         "uuid": "081a1b9d-05b5-527c-aa0e-41709dd0e978",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-19",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): License: %s has no license declaration (unknown license risk)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s has critical CVE %s with no exemption",
         "props": [
          {
           "name": "label",
@@ -368374,7 +368449,7 @@
        {
         "uuid": "684db688-e1bf-57a1-8ee1-ef1b65df51c5",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-20",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Build source URI missing from provenance (cannot verify repository)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): License: %s uses %s (strong copyleft — legal review required for commercial distribution)",
         "props": [
          {
           "name": "label",
@@ -368399,7 +368474,7 @@
        {
         "uuid": "2aca7685-d73d-5154-be21-54581f2e68f0",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-21",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: policy.expected_source_uri_prefix is not set (source URI cannot be verified)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): License: %s has no license declaration (unknown license risk)",
         "props": [
          {
           "name": "label",
@@ -368424,7 +368499,7 @@
        {
         "uuid": "3cb1818b-9354-5134-8f7c-43fac8618cf2",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-22",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Build source URI does not match expected repository",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Build source URI missing from provenance (cannot verify repository)",
         "props": [
          {
           "name": "label",
@@ -368449,7 +368524,7 @@
        {
         "uuid": "70c348d3-b5ad-5a96-9d4d-ea4e060d4521",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-23",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Build triggered from unprotected ref (branch builds not allowed for releases)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: policy.expected_source_uri_prefix is not set (source URI cannot be verified)",
         "props": [
          {
           "name": "label",
@@ -368474,7 +368549,7 @@
        {
         "uuid": "fa13d54f-ab56-50e3-97a1-f392498d3c8e",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-24",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Provenance predicate type not SLSA v1.0",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Build source URI does not match expected repository",
         "props": [
          {
           "name": "label",
@@ -368499,11 +368574,61 @@
        {
         "uuid": "5afcc98b-f7cf-5e3f-a122-0ebc87e5c00b",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-25",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Builder identity not in approved builder registry",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Build triggered from unprotected ref (branch builds not allowed for releases)",
         "props": [
          {
           "name": "label",
           "value": "supply_chain.slsa#25"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "supply_chain.slsa"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/supply_chain/slsa_governance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0f0507ff-e74e-58eb-af58-cf88de2d6484",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa-26",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Provenance predicate type not SLSA v1.0",
+        "props": [
+         {
+          "name": "label",
+          "value": "supply_chain.slsa#26"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "supply_chain.slsa"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/supply_chain/slsa_governance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c5a9b844-6ee4-5fa6-b525-6b4a31c2877b",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa-27",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Builder identity not in approved builder registry",
+        "props": [
+         {
+          "name": "label",
+          "value": "supply_chain.slsa#27"
          },
          {
           "name": "rego-package",
@@ -430363,7 +430488,7 @@
      {
       "uuid": "3a3371a1-dc4a-58b3-8787-00b7e38bbda2",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/nerc_cip.json",
-      "description": "Controls of nerc_cip evaluated by the Rego Policy Libraries (241 controls, 15 Rego modules).",
+      "description": "Controls of nerc_cip evaluated by the Rego Policy Libraries (242 controls, 15 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -432225,7 +432350,7 @@
        {
         "uuid": "fcead734-3623-52b1-a033-14f8cd716f02",
         "control-id": "nerc_cip-nerc_cip.cip_005-8",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 2 remote access encrypted",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 1 intermediate system",
         "props": [
          {
           "name": "label",
@@ -432250,7 +432375,7 @@
        {
         "uuid": "fc602680-5886-562a-bd26-391904e50197",
         "control-id": "nerc_cip-nerc_cip.cip_005-9",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 3 remote access mfa",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 2 remote access encrypted",
         "props": [
          {
           "name": "label",
@@ -432275,7 +432400,7 @@
        {
         "uuid": "2db408d3-79b6-57ed-b033-b22d09039f0d",
         "control-id": "nerc_cip-nerc_cip.cip_005-10",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 supporting session monitoring",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 3 remote access mfa",
         "props": [
          {
           "name": "label",
@@ -432300,11 +432425,36 @@
        {
         "uuid": "61e948b1-0165-5e29-a869-e8c34e9f6167",
         "control-id": "nerc_cip-nerc_cip.cip_005-11",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 supporting session timeout",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 supporting session monitoring",
         "props": [
          {
           "name": "label",
           "value": "nerc_cip.cip_005#11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_005"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "bff02b68-ed73-506c-91ea-5e3b27110cbb",
+        "control-id": "nerc_cip-nerc_cip.cip_005-12",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 supporting session timeout",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_005#12"
          },
          {
           "name": "rego-package",

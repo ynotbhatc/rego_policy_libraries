@@ -673,13 +673,18 @@
         "id": "cis_saas-CIS-4.1.1_obj.4",
         "name": "assessment-objective",
         "prose": "evidence missing — mailbox_audit_summary not collected"
+       },
+       {
+        "id": "cis_saas-CIS-4.1.1_obj.5",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — mailbox_audit_summary.evaluable is not a boolean (got %s)"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-4.5.1",
-      "title": "evidence missing — verified_domains not collected",
+      "title": "evidence invalid — verified_domains %q is_initial is not a boolean (got %s); the domain is checked as customer-owned",
       "props": [
        {
         "name": "label",
@@ -705,12 +710,17 @@
        {
         "id": "cis_saas-CIS-4.5.1_stmt",
         "name": "statement",
-        "prose": "evidence missing — verified_domains not collected"
+        "prose": "evidence invalid — verified_domains %q is_initial is not a boolean (got %s); the domain is checked as customer-owned"
        },
        {
         "id": "cis_saas-CIS-4.5.1_obj.1",
         "name": "assessment-objective",
-        "prose": "domain %q has no SPF record published; spoofed mail will not be rejected"
+        "prose": "evidence missing — verified_domains not collected"
+       },
+       {
+        "id": "cis_saas-CIS-4.5.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "domain %q has no SPF record published; spoofed mail will not be rejected%s"
        }
       ],
       "class": "security"
@@ -748,7 +758,7 @@
        {
         "id": "cis_saas-CIS-4.6.1_obj.1",
         "name": "assessment-objective",
-        "prose": "domain %q has no DKIM CNAME selectors; outbound mail can't be cryptographically authenticated"
+        "prose": "domain %q has no DKIM CNAME selectors; outbound mail can't be cryptographically authenticated%s"
        }
       ],
       "class": "security"
@@ -786,7 +796,7 @@
        {
         "id": "cis_saas-CIS-4.7.1_obj.1",
         "name": "assessment-objective",
-        "prose": "domain %q has no DMARC record; recipients have no policy guidance on what to do with failed SPF/DKIM"
+        "prose": "domain %q has no DMARC record; recipients have no policy guidance on what to do with failed SPF/DKIM%s"
        }
       ],
       "class": "security"
