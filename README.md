@@ -110,7 +110,7 @@ A typical report:
 | **Application suite baselines** | 7 | SAP Security Baseline Template v2.6 (ABAP) |
 | **Regulatory Frameworks** | 412 | NIST (800-53, 800-171, CSF 2.0, AI RMF, SSDF, Zero Trust), ISO 27001 and 27701, SOC 2, PCI DSS, SOX, HIPAA, GDPR, CCPA, NERC CIP, IEC 62443, FedRAMP, GovRAMP (formerly StateRAMP), TX-RAMP, CMMC, CJIS, DORA, NIS2, NY DFS, SWIFT CSP, HITRUST, TISAX, COBIT, CIS Controls v8.1, UK Cyber Essentials, BSI C5, Essential Eight, MAS TRM, APRA CPS 234, HKMA, BNM RMiT, DPDP, CERT-In, METI, SAE AS9100D, and more |
 | **Enforcement** | 22 | Gates for Ansible, Terraform, Dockerfiles, Kubernetes admission, Git approvals, AAP jobs, CI/CD pipelines, SLSA supply chain |
-| **Governance** | 28 | AI agent authorisation, MCP tool calls, EU AI Act, ISO/IEC 41901 and 41905, OIDC tokens, FinOps tagging, estate continuity |
+| **Governance** | 28 | AI agent authorisation, MCP tool calls, EU AI Act, ISO/IEC 42001 and 42005, OIDC tokens, FinOps tagging, estate continuity |
 | **Crosswalks** | 2 | STIG ↔ NIST 800-53 and framework-to-framework maps |
 | **Threat Detection** | 2 | Cryptocurrency miner indicators |
 
