@@ -152,3 +152,13 @@ test_r2_1_passes_when_intermediate_system_outside_esp if {
 	r := c.report with input as all_pass
 	r.requirements.R2_1_intermediate_system == true
 }
+
+# Found by the section bad-input check: a null list made report undefined (the product drops the row).
+test_report_defined_and_failing_on_null_lists if {
+	every path in ["/electronic_access_points", "/electronic_security_perimeter_ids", "/bes_cyber_systems"] {
+		r := c.report with input as set_leaf(path, null)
+		r.compliant == false
+	}
+	r := c.report with input as {}
+	r.compliant == false
+}

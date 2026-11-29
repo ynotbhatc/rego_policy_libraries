@@ -417,6 +417,13 @@ compliant if {
 	access_attempt_logging
 }
 
+# The summary counts read lists only, so a null, a non-list or no input at all leaves the report
+# defined (an undefined report drops the row); the requirement checks above judge the evidence.
+_list_at(key) := v if {
+	v := object.get(input, key, [])
+	is_array(v)
+} else := []
+
 report := {
 	"standard": "CIP-005-7",
 	"title": "Electronic Security Perimeters",
@@ -436,10 +443,10 @@ report := {
 		"R2_supporting_session_monitoring": remote_access_monitored,
 	},
 	"esp_summary": {
-		"total_esps": count(object.get(input, ["electronic_security_perimeter_ids"], [])),
-		"total_eaps": count(object.get(input, ["electronic_access_points"], [])),
-		"high_impact_systems": count([s | s := input.bes_cyber_systems[_]; s.impact_categorization == "high"]),
-		"medium_impact_systems": count([s | s := input.bes_cyber_systems[_]; s.impact_categorization == "medium"]),
+		"total_esps": count(_list_at("electronic_security_perimeter_ids")),
+		"total_eaps": count(_list_at("electronic_access_points")),
+		"high_impact_systems": count([s | some s in _list_at("bes_cyber_systems"); s.impact_categorization == "high"]),
+		"medium_impact_systems": count([s | some s in _list_at("bes_cyber_systems"); s.impact_categorization == "medium"]),
 	},
 	"violations": violations,
 	"violation_count": count(violations),
