@@ -335,6 +335,8 @@ disable_method, malicious_communications_detection}` for Section 6.
 | `baseline_configurations[system_id].established` | bool | CMDB / CIP-010 baseline store | Check baseline capture record in PostgreSQL | **Live (Template 116)** |
 | `baseline_configurations[system_id].captured_date` | ISO-8601 | PostgreSQL compliance DB | Query `baseline_captures` table | **Live (Template 116)** |
 | `baseline_configurations[system_id].components` | object | Ansible facts + CIP-010 playbook | OS, firmware, open ports, installed software | **Live (Template 116)** |
+| `configuration_changes` | list (required) | Change management (ServiceNow) | Declared list: `[]` = no changes; absent or not a list = evidence missing (R1.2, R1.4) | **Stubbed** |
+| `configuration_changes[].is_major_change` | bool | Change management | R1.4: only `false` skips the post-change check; absent or not a boolean is judged | **Stubbed** |
 | `configuration_changes[].change_id` | string | Change management (ServiceNow) | Query changes for BES-scoped systems | **Stubbed** |
 | `configuration_changes[].authorized` | bool | Change management | Change approval status | **Stubbed** |
 | `configuration_changes[].tested` | bool | Change management | Change test evidence flag | **Stubbed** |
