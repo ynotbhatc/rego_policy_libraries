@@ -382,6 +382,7 @@ disable_method, malicious_communications_detection}` for Section 6.
 | `media_disposals[].sanitization_verified` | bool | GRC / asset disposal | Destruction certificate existence | **Stubbed** |
 | `system_redeployments[].data_cleared` | bool | GRC / CMDB | Redeployment checklist | **Stubbed** |
 | `information_disposal.secure_deletion_methods` | bool | GRC platform | Deletion method documentation | **Stubbed** |
+| `information_access`, `bcsi_transmissions`, `media_disposals`, `system_redeployments` | list (required) | GRC / DLP / CMDB | Declared lists: `[]` = none (`system_redeployments: false` also = none); absent or not a list = evidence missing for the part that reads it | **Stubbed** |
 
 **Ansible approach:**
 - Encryption at rest: `amazon.aws.s3_bucket_info`, `azure.azcollection.azure_rm_storageaccount_info`, or check LUKS on Linux
