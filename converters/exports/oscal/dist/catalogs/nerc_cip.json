@@ -813,7 +813,7 @@
        {
         "id": "nerc_cip-CIP-002_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing — bes_cyber_systems not collected"
+        "prose": "evidence missing — bes_cyber_systems not collected (not a non-empty list)"
        },
        {
         "id": "nerc_cip-CIP-002_obj.2",
@@ -2668,7 +2668,7 @@
        {
         "id": "nerc_cip-CIP-004_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing — personnel records not collected"
+        "prose": "evidence missing — personnel records not collected (not a non-empty list)"
        },
        {
         "id": "nerc_cip-CIP-004_obj.4",
@@ -3990,10 +3990,15 @@
        {
         "id": "nerc_cip-CIP-006_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing — physical_security_perimeters not collected"
+        "prose": "Physical Security Perimeter %v boundary not defined (boundary_defined is not true)"
        },
        {
         "id": "nerc_cip-CIP-006_obj.4",
+        "name": "assessment-objective",
+        "prose": "evidence missing — physical_security_perimeters not collected (not a non-empty object)"
+       },
+       {
+        "id": "nerc_cip-CIP-006_obj.5",
         "name": "assessment-objective",
         "prose": "Physical Security of BES Cyber Systems"
        }
@@ -4769,7 +4774,7 @@
        {
         "id": "nerc_cip-CIP-007_obj.4",
         "name": "assessment-objective",
-        "prose": "evidence missing — %s not collected"
+        "prose": "evidence missing — %s not collected (not a non-empty object keyed by system id)"
        },
        {
         "id": "nerc_cip-CIP-007_obj.5",
@@ -5959,7 +5964,7 @@
        {
         "id": "nerc_cip-CIP-009_obj.4",
         "name": "assessment-objective",
-        "prose": "evidence missing — %s not collected"
+        "prose": "evidence missing — %s not collected (not a non-empty object keyed by system id)"
        },
        {
         "id": "nerc_cip-CIP-009_obj.5",
@@ -6469,7 +6474,7 @@
        {
         "id": "nerc_cip-CIP-010_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing — %s not collected"
+        "prose": "evidence missing — %s not collected (not a non-empty object keyed by system id)"
        },
        {
         "id": "nerc_cip-CIP-010_obj.4",
@@ -7471,7 +7476,7 @@
        {
         "id": "nerc_cip-CIP-012_obj.5",
         "name": "assessment-objective",
-        "prose": "evidence missing — control_center_communications.links not collected"
+        "prose": "evidence missing — control_center_communications.links not collected (not a non-empty list)"
        },
        {
         "id": "nerc_cip-CIP-012_obj.6",
@@ -9766,12 +9771,27 @@
        {
         "id": "nerc_cip-CIP-005_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing — electronic_access_points not collected"
+        "prose": "evidence missing — electronic_access_points not collected (not a non-empty list)"
        },
        {
         "id": "nerc_cip-CIP-005_obj.3",
         "name": "assessment-objective",
+        "prose": "R2.2 evidence missing — remote_access_sessions not collected (a list; [] when there are no sessions)"
+       },
+       {
+        "id": "nerc_cip-CIP-005_obj.4",
+        "name": "assessment-objective",
+        "prose": "R2.2 Interactive Remote Access session %v is not encrypted"
+       },
+       {
+        "id": "nerc_cip-CIP-005_obj.5",
+        "name": "assessment-objective",
         "prose": "Electronic Security Perimeters"
+       },
+       {
+        "id": "nerc_cip-CIP-005_obj.6",
+        "name": "assessment-objective",
+        "prose": "R%s remote_access.%s %s"
        }
       ],
       "class": "ot"

@@ -18723,7 +18723,7 @@ nerc_cip,nerc_cip_cip015#7,nerc_cip-nerc_cip_cip015-7,R1 3 response process,ot,n
 nerc_cip,metadata,nerc_cip-metadata,,ot,nerc,ot energy bulk-electric,nerc_cip_cip015,frameworks/critical_infrastructure/nerc_cip/cip_015_insm.rego
 nerc_cip,requirements,nerc_cip-requirements,,ot,nerc,ot energy bulk-electric,nerc_cip_cip015,frameworks/critical_infrastructure/nerc_cip/cip_015_insm.rego
 nerc_cip,sub_requirements,nerc_cip-sub_requirements,,ot,nerc,ot energy bulk-electric,nerc_cip_cip015,frameworks/critical_infrastructure/nerc_cip/cip_015_insm.rego
-nerc_cip,CIP-002,nerc_cip-CIP-002,evidence missing — bes_cyber_systems not collected,ot,nerc,ot energy bulk-electric,nerc_cip_main,frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego
+nerc_cip,CIP-002,nerc_cip-CIP-002,evidence missing — bes_cyber_systems not collected (not a non-empty list),ot,nerc,ot energy bulk-electric,nerc_cip_main,frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego
 nerc_cip,CIP-003,nerc_cip-CIP-003,No designated CIP Senior Manager,ot,nerc,ot energy bulk-electric,nerc_cip_main,frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego
 nerc_cip,CIP-004,nerc_cip-CIP-004,Person %v has not completed CIP training,ot,nerc,ot energy bulk-electric,nerc_cip_main,frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego
 nerc_cip,CIP-005,nerc_cip-CIP-005,EAP %v does not enforce deny-by-default,ot,nerc,ot energy bulk-electric,nerc_cip_main,frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego
