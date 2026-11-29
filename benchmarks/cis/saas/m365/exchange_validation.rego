@@ -40,6 +40,15 @@ import rego.v1
 
 default compliant := false
 
+# Yes/no facts: only the boolean true passes (library rule since #358 / #361). Boolean false keeps
+# the plain finding; a missing or non-boolean value says why it did not count (audit 2026-11-28 H2:
+# SPF, DKIM and DMARC as the string "false" read as published, since `not "false"` is false).
+_bool_problem(obj, field) := "" if {
+	obj[field] == false
+} else := sprintf(" [evidence missing: %s not collected]", [field]) if {
+	object.get(obj, field, null) == null
+} else := sprintf(" [evidence invalid: %s is not a boolean (got %s)]", [field, type_name(obj[field])])
+
 # ── 4.1.1 — Mailbox auditing enabled tenant-wide ───────────────────
 
 # The Graph v1.0 surface lets us probe per-user mailboxAuditEnabled.
@@ -47,7 +56,7 @@ default compliant := false
 # almost certainly off (the per-user setting inherits the tenant
 # default unless explicitly overridden).
 violation_4_1_1 contains msg if {
-	input.mailbox_audit_summary.evaluable
+	input.mailbox_audit_summary.evaluable == true
 	is_number(input.mailbox_audit_summary.audit_disabled)
 	input.mailbox_audit_summary.audit_disabled > 0
 	msg := sprintf("CIS 4.1.1: %d of %d sampled mailboxes have audit disabled; enable tenant-wide mailbox audit", [
@@ -57,7 +66,7 @@ violation_4_1_1 contains msg if {
 }
 
 violation_4_1_1 contains msg if {
-	input.mailbox_audit_summary.evaluable
+	input.mailbox_audit_summary.evaluable == true
 	not is_number(object.get(input, ["mailbox_audit_summary", "audit_disabled"], 0))
 	msg := "CIS 4.1.1: evidence missing — mailbox_audit_summary.audit_disabled is not a number"
 }
@@ -65,7 +74,7 @@ violation_4_1_1 contains msg if {
 # When we couldn't evaluate (no mailboxAuditEnabled in any sampled
 # response), surface that explicitly rather than silently passing.
 violation_4_1_1 contains msg if {
-	not input.mailbox_audit_summary.evaluable
+	not input.mailbox_audit_summary.evaluable == true
 	is_number(input.mailbox_audit_summary.sampled)
 	input.mailbox_audit_summary.sampled > 0
 	msg := "CIS 4.1.1: mailbox audit state not evaluable via Graph; verify tenant-wide setting via Exchange admin center"
@@ -81,14 +90,30 @@ violation_4_1_1 contains msg if {
 	msg := "CIS 4.1.1: evidence missing — mailbox_audit_summary not collected"
 }
 
+violation_4_1_1 contains msg if {
+	is_object(input.mailbox_audit_summary)
+	"evaluable" in object.keys(input.mailbox_audit_summary)
+	not is_boolean(input.mailbox_audit_summary.evaluable)
+	msg := sprintf("CIS 4.1.1: evidence invalid — mailbox_audit_summary.evaluable is not a boolean (got %s)", [type_name(input.mailbox_audit_summary.evaluable)])
+}
+
 # ── 4.5.1 — SPF record on every verified non-Microsoft domain ──────
 
 # Microsoft's onmicrosoft.com domain auto-publishes SPF via Microsoft
 # itself; we only check customer-owned domains.
 
+# A domain is skipped only when is_initial is the boolean true; a missing or non-boolean value keeps
+# the domain in scope (fail closed) and is reported.
 customer_domains contains d if {
 	some d in input.verified_domains
-	not d.is_initial
+	not d.is_initial == true
+}
+
+violation_4_5_1 contains msg if {
+	some d in input.verified_domains
+	"is_initial" in object.keys(d)
+	not is_boolean(d.is_initial)
+	msg := sprintf("CIS 4.5.1: evidence invalid — verified_domains %q is_initial is not a boolean (got %s); the domain is checked as customer-owned", [object.get(d, "id", "unknown"), type_name(d.is_initial)])
 }
 
 violation_4_5_1 contains msg if {
@@ -98,8 +123,8 @@ violation_4_5_1 contains msg if {
 
 violation_4_5_1 contains msg if {
 	some d in customer_domains
-	not d.spf_present
-	msg := sprintf("CIS 4.5.1: domain %q has no SPF record published; spoofed mail will not be rejected", [d.id])
+	not d.spf_present == true
+	msg := sprintf("CIS 4.5.1: domain %q has no SPF record published; spoofed mail will not be rejected%s", [object.get(d, "id", "unknown"), _bool_problem(d, "spf_present")])
 }
 
 # ── 4.6.1 — DKIM signing for every verified non-Microsoft domain ──
@@ -111,8 +136,8 @@ violation_4_6_1 contains msg if {
 
 violation_4_6_1 contains msg if {
 	some d in customer_domains
-	not d.dkim_present
-	msg := sprintf("CIS 4.6.1: domain %q has no DKIM CNAME selectors; outbound mail can't be cryptographically authenticated", [d.id])
+	not d.dkim_present == true
+	msg := sprintf("CIS 4.6.1: domain %q has no DKIM CNAME selectors; outbound mail can't be cryptographically authenticated%s", [object.get(d, "id", "unknown"), _bool_problem(d, "dkim_present")])
 }
 
 # ── 4.7.1 — DMARC policy for every verified non-Microsoft domain ──
@@ -124,8 +149,8 @@ violation_4_7_1 contains msg if {
 
 violation_4_7_1 contains msg if {
 	some d in customer_domains
-	not d.dmarc_present
-	msg := sprintf("CIS 4.7.1: domain %q has no DMARC record; recipients have no policy guidance on what to do with failed SPF/DKIM", [d.id])
+	not d.dmarc_present == true
+	msg := sprintf("CIS 4.7.1: domain %q has no DMARC record; recipients have no policy guidance on what to do with failed SPF/DKIM%s", [object.get(d, "id", "unknown"), _bool_problem(d, "dmarc_present")])
 }
 
 # ── 4.8.1 — External sender tagging enabled ─────────────────────────
