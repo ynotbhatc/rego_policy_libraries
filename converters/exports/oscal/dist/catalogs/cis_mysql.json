@@ -5369,6 +5369,105 @@
        }
       ],
       "class": "security"
+     },
+     {
+      "id": "cis_mysql-cis.mysql_8-5",
+      "title": "%s: evidence missing — mysql.%s.%s not collected",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis.mysql_8#5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis.mysql_8#5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis.mysql_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e954d79f-23c0-54cb-a178-efe3c13c9aa4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_mysql-cis.mysql_8-5_stmt",
+        "name": "statement",
+        "prose": "%s: evidence missing — mysql.%s.%s not collected"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_mysql-cis.mysql_8-6",
+      "title": "%s: evidence invalid — mysql.%s.%s is not a boolean (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis.mysql_8#6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis.mysql_8#6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis.mysql_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e954d79f-23c0-54cb-a178-efe3c13c9aa4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_mysql-cis.mysql_8-6_stmt",
+        "name": "statement",
+        "prose": "%s: evidence invalid — mysql.%s.%s is not a boolean (got %s)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_mysql-cis.mysql_8-7",
+      "title": "%s: evidence invalid — mysql.%s.%s must be the server value \"ON\" or \"OFF\" (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis.mysql_8#7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis.mysql_8#7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis.mysql_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e954d79f-23c0-54cb-a178-efe3c13c9aa4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_mysql-cis.mysql_8-7_stmt",
+        "name": "statement",
+        "prose": "%s: evidence invalid — mysql.%s.%s must be the server value \"ON\" or \"OFF\" (got %s)"
+       }
+      ],
+      "class": "security"
      }
     ]
    }

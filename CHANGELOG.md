@@ -11,6 +11,37 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Changed — CI: newest pinned OPA leg is 1.23.0 (2026-11-29)
 - The newest pinned leg in `.github/workflows/opa-test.yml` moved from OPA 1.22.4 to 1.23.0 (released 2026-11-26). The oldest supported leg stays 1.10.0 and the published bundle is still built with 1.10.0. Audit 2026-11-28, L1.
 
+### Fixed — external audit of main c8449770 (2026-11-28): string booleans and missing facts no longer pass
+Same rule as #358 / #361: a yes/no fact passes only as the boolean `true`; missing, null or another type
+(`"true"`, `"false"`, `1`) is a finding that says which.
+- **SLSA governance** (`enforcement/supply_chain/slsa_governance.rego`, package `supply_chain.slsa`). A document
+  whose yes/no facts were the string `"false"` reported `compliant: true`, `current_slsa_level: 3` and no
+  violations. Every level gate and finding now requires the boolean; a present non-boolean is
+  `SLSA: evidence invalid - input.<path> is not a boolean (got <type>)`. `assessment.artifact_signed`,
+  `assessment.sbom_present` and `controls_checked.licenses` are booleans. A string
+  `license_exemption_approved` no longer suppresses the copyleft finding. `required_slsa_level: false` is
+  reported as not a number. `current_slsa_level` and the overlay's `report.build_level` agree on a document that
+  carries both contracts' facts (tested on all true, all `"false"`, all `false`, the bad-type matrix and a mixed
+  case); the two halves still read different fact names (see the PR).
+- **NERC CIP-005-7 R2 Part 2.1** (`cip_005_electronic_security.rego`). `controlled_intermediary` passed when
+  `remote_access.uses_intermediary_device` was absent or `false`. It now needs the flag and
+  `intermediary_device.in_esp`, `access_controlled`, `monitored` as boolean `true`; otherwise an R2.1 violation
+  names each fact that is false, missing or not a boolean. `report.requirements.R2_1_intermediate_system` is new.
+  New requirement-part tests (`tests/test_cip_005_requirement_parts.rego`): an all-pass input and, per
+  requirement key, inputs that break only that fact.
+- **CIS M365 section 4, deprecated tree** (`benchmarks/cis/saas/m365/exchange_validation.rego`). SPF, DKIM and
+  DMARC as the string `"false"` passed. They pass only as boolean `true`; `is_initial` must be boolean `true` to
+  skip a domain; a non-boolean `mailbox_audit_summary.evaluable` no longer suppresses the not-evaluable finding.
+  The tree stays loadable (benchmark versions are immutable); use `m365_v7/`.
+- **CIS MySQL 8.0** (`benchmarks/cis/mysql/cis_mysql_8.rego`). 2.2 to 2.4 passed when
+  `mysql.startup_options.<flag>` was missing; they pass only on boolean `false`. 4.9 and 8.3 read
+  `mysql.config.skip_grant_tables` / `skip_networking`, passed when missing and failed on the server value
+  `"OFF"`; they pass only on `"OFF"`, as every other `config.*` check does. Missing or mistyped flags are named.
+- **MCP governance** (`governance/mcp/mcp_governance.rego`). With no agent registry (`data/aac/agents`) every
+  agent was authorised (the documented transition state). No registry now means no agent is authorised, with the
+  reason `Agent registry missing ...`. **Breaking for deployments: push `data/aac/agents` before the pin moves.**
+- README: ISO/IEC 42001 and 42005 (was "41901 and 41905").
+
 ### Added — ISO/IEC 27017:2026 and ISO/IEC 27018:2019 as deltas on ISO/IEC 27001 (2026-11-27)
 - **`iso_27017.main.compliance_report`** (framework key `iso_27017`, `frameworks/management/iso_27017/`, beside `iso27001`). The second edition of ISO/IEC 27017 (2026-07; replaces the 2015 edition, which is not covered) adds 4 cloud controls marked CLD: 5.38, 5.39, 8.35 and 8.36. The module takes one attested result per control and per role: `input.iso_27017.role` (`customer`, `provider` or `both`; missing or unknown is a finding and `both` is assessed), `input.iso_27017.controls` (control id to role to boolean) and `input.iso_27017.not_applicable` (control id to role to a non-empty reason). Only boolean `true` passes; a missing, null or non-boolean result is a finding naming the control and the role; a result for the role outside the declared one is ignored and listed. `total_controls` is 4. Which role each control addresses is not shown in the public contents and is unverified, so a result is asked for every role in scope.
 - **`iso_27018.main.compliance_report`** (framework key `iso_27018`, `frameworks/privacy/iso_27018/`, beside `iso27701`). ISO/IEC 27018:2019 Annex A has 25 extended controls (A.2.1 to A.12.2) for a public cloud PII processor. `input.iso_27018.public_cloud_pii_processor` must be a boolean (missing or other: a finding and the 25 are assessed; `false`: every control is not applicable with `not_applicable_reason`, `applicable` false and `compliant` false), `input.iso_27018.controls` (id to boolean) and `input.iso_27018.not_applicable` (id to reason). **A newer edition exists and is not covered:** ISO/IEC 27018:2025 (2025-08) is aligned with ISO/IEC 27002:2022 and its Annex A identifiers are not in any public preview found, so they are unverified.
