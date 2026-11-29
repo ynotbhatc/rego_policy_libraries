@@ -170,10 +170,15 @@ patch_tracking_process if {
 
 # R2.2 - Evaluate security patches for applicability at least once every 35
 # calendar days (read here as: evaluated within 35 days of availability)
+# The patch list is a declared list ([] = no patches; absent or not a list = evidence
+# missing), and only applicable: false takes a patch out of scope; an absent or
+# wrong-typed flag is judged (audit 2026-11-28 M5: an absent list, "true" or a missing
+# flag passed R2.2 unseen).
 security_patch_evaluation_timely if {
+	is_array(input.security_patches)
 	violations := [patch |
 		patch := input.security_patches[_]
-		patch.applicable == true
+		not patch.applicable == false
 		not patch_evaluated_timely(patch)
 	]
 	count(violations) == 0
@@ -309,7 +314,7 @@ dated_evidence contains {
 	"value": field.value,
 } if {
 	some i, patch in input.security_patches
-	patch.applicable == true
+	not patch.applicable == false
 	patch.evaluation.completed == true
 	some field in [
 		{"name": "availability_date", "value": object.get(patch, "availability_date", null)},
@@ -351,6 +356,9 @@ password_policy_enforced if {
 	input.password_policy.expiration_configured == true
 	input.password_policy.account_lockout_configured == true
 	is_number(input.password_policy.lockout_threshold)
+
+	# 0 (or less) is "never lock out", not a limit (audit 2026-11-28 M5: it passed <= 5)
+	input.password_policy.lockout_threshold >= 1
 	input.password_policy.lockout_threshold <= 5
 }
 
@@ -369,10 +377,13 @@ default_password_vulnerability(system) if {
 
 # R5.3 - Shared accounts: individuals with authorized access are identified and
 # the account is justified
+# Same convention for accounts: [] = no accounts, absent or not a list = evidence missing,
+# and only shared: false is an unshared account (audit 2026-11-28 M5).
 shared_accounts_minimized if {
+	is_array(input.user_accounts)
 	violations := [account |
 		account := input.user_accounts[_]
-		account.shared == true
+		not account.shared == false
 		not account.technical_necessity_documented == true
 	]
 	count(violations) == 0
