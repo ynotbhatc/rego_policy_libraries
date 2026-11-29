@@ -52,6 +52,9 @@ same OPA server. The failures it found are listed in `scripts/bad_input_section_
 that only shrinks: a new failure fails the check, and so does a listed entry that no longer fails (this now
 applies to `scripts/bad_input_known_failures.txt` as well).
 
+### Changed — CI: newest pinned OPA leg is 1.23.0 (2026-11-29)
+- The newest pinned leg in `.github/workflows/opa-test.yml` moved from OPA 1.22.4 to 1.23.0 (released 2026-11-26). The oldest supported leg stays 1.10.0 and the published bundle is still built with 1.10.0. Audit 2026-11-28, L1.
+
 ### Fixed — external audit of main c8449770 (2026-11-28): string booleans and missing facts no longer pass
 Same rule as #358 / #361: a yes/no fact passes only as the boolean `true`; missing, null or another type
 (`"true"`, `"false"`, `1`) is a finding that says which.
