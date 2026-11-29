@@ -174,15 +174,32 @@ remote_access_session_timeout if {
 	input.remote_access.session_management.timeout_implemented == true
 }
 
-# R2.1 - Intermediate System for Interactive Remote Access
+# R2.1 - Intermediate System for all Interactive Remote Access: the initiating Cyber
+# Asset must not directly access an applicable Cyber Asset. No Intermediate System
+# (flag absent, false, or not a boolean) is a finding, not a pass (audit 2026-11-28 H1:
+# the former `not input.remote_access.uses_intermediary_device` branch passed it).
+default controlled_intermediary := false
+
 controlled_intermediary if {
-	not input.remote_access.uses_intermediary_device
-} else if {
 	input.remote_access.uses_intermediary_device == true
 	input.remote_access.intermediary_device.in_esp == true
 	input.remote_access.intermediary_device.access_controlled == true
 	input.remote_access.intermediary_device.monitored == true
 }
+
+# Why R2.1 did not pass, for the finding. Boolean false keeps the plain finding.
+_intermediary_fields := ["uses_intermediary_device", "intermediary_device.in_esp", "intermediary_device.access_controlled", "intermediary_device.monitored"]
+
+_intermediary_problems contains sprintf("remote_access.%s %s", [f, _bool_problem(object.get(input, array.concat(["remote_access"], split(f, ".")), null))]) if {
+	some f in _intermediary_fields
+	not object.get(input, array.concat(["remote_access"], split(f, ".")), null) == true
+}
+
+_bool_problem(v) := "is false" if v == false
+
+else := "not collected (evidence missing)" if v == null
+
+else := sprintf("is not a boolean (evidence invalid, got %s)", [type_name(v)])
 
 # R2 (supporting) - Monitor remote access sessions; not a numbered part (Part 2.4
 # is determining active vendor remote access sessions)
@@ -299,6 +316,17 @@ violations contains v if {
 }
 
 violations contains v if {
+	not controlled_intermediary
+	v := {
+		"standard": "CIP-005",
+		"requirement": "R2.1",
+		"severity": "critical",
+		"description": sprintf("Interactive Remote Access does not go through a controlled Intermediate System: %s", [concat("; ", sort([p | some p in _intermediary_problems]))]),
+		"remediation": "Route all Interactive Remote Access through an Intermediate System inside an access-controlled, monitored zone so the initiating Cyber Asset never directly accesses an applicable Cyber Asset",
+	}
+}
+
+violations contains v if {
 	not remote_access_session_timeout
 	v := {
 		"standard": "CIP-005",
@@ -383,6 +411,7 @@ report := {
 		"R1_5_esp_monitoring": esp_monitoring_enabled,
 		"R1_supporting_unused_ports_disabled": unused_ports_disabled,
 		"R1_supporting_access_logging": access_attempt_logging,
+		"R2_1_intermediate_system": controlled_intermediary,
 		"R2_2_remote_access_encrypted": remote_access_encrypted,
 		"R2_3_remote_access_mfa": remote_access_authentication_implemented,
 		"R2_supporting_session_timeout": remote_access_session_timeout,
