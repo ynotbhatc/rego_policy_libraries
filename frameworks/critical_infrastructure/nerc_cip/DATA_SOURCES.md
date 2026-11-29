@@ -246,6 +246,7 @@ disable_method, malicious_communications_detection}` for Section 6.
 | `patch_management[system_id].compliance_percentage` | float | Patch management | As above | **Stubbed** |
 | `patch_management.ics_cert_monitoring` | bool | ICS-CERT / CISA feed | CISA advisory RSS/API subscription confirmation | **Stubbed** |
 | `patch_management.tracking_process_documented` | bool | GRC platform | Process document existence | **Stubbed** |
+| `security_patches` | list (required) | Vulnerability scanner / patch management | Declared list: `[]` = no patches; absent or not a list = evidence missing (R2.2). `security_patches[].applicable`: only `false` takes a patch out of scope | **Stubbed** |
 | `security_patches[].cve_id` | string | Vulnerability scanner (Tenable, Qualys) | Tenable.io REST API or Qualys VMDR | **Stubbed** |
 | `security_patches[].severity` | enum | Vulnerability scanner | As above | **Stubbed** |
 | `security_patches[].applied` | bool | Patch management | Cross-reference vuln scan with patch DB | **Stubbed** |
@@ -255,6 +256,8 @@ disable_method, malicious_communications_detection}` for Section 6.
 | `malicious_code_protection.alternate_controls_when_av_not_available` | bool | GRC / CMDB | For air-gapped OT assets without AV support | **Stubbed** |
 | `system_access_controls[system_id].shared_accounts` | list | IAM / AD | AD query for shared accounts on system | **Stubbed** |
 | `system_access_controls[system_id].default_accounts_disabled` | bool | Ansible facts | Check `/etc/passwd` or Windows local users | **Partial** |
+| `user_accounts` | list (required) | IAM / AD | Declared list: `[]` = no accounts; absent or not a list = evidence missing (R5.3). `user_accounts[].shared`: only `false` is an unshared account | **Stubbed** |
+| `password_policy.lockout_threshold` | number 1-5 | IAM / AD | R5.5/R5.7: 0 or less (never lock out) fails | **Stubbed** |
 | `user_accounts[].account_id` | string | IAM / AD | AD user query scoped to BES systems | **Stubbed** |
 | `user_accounts[].has_access_to_bes_systems` | bool | IAM / PAM | AD group or PAM vault entitlement | **Stubbed** |
 | `password_policy.minimum_length` | int | AD Group Policy / system config | `community.windows.win_security_policy` or `ansible_facts` pam config | **Stubbed** |
