@@ -8,6 +8,49 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed — audit sweep (2026-11-29): the same two defect classes beyond the audited files
+The #366 sweep table, fixed. A yes/no fact passes only as the boolean `true`; a missing fact the control needs is
+a finding. **Inputs that passed before and now fail are marked (breaking).**
+- **NERC CIP-005-7 R2 Part 2.1 was inverted (breaking).** The NERC Glossary of Terms defines Intermediate System
+  (RM13-5-000, effective 2016-07-01): "The Intermediate System must not be located inside the Electronic Security
+  Perimeter." The rule required `remote_access.intermediary_device.in_esp == true`. It now passes only on boolean
+  `false`; `true` is a finding that quotes the location rule. A deployment that passed R2.1 with `in_esp: true`
+  now fails it: either the Intermediate System is inside the ESP (a real finding) or the value was set to meet
+  the old rule; check where the jump host sits. The report is also defined on null lists.
+- **CIS RHEL 9 storage encryption** (`benchmarks/cis/rhel_9/storage_encryption_validation.rego`). The string
+  `"false"` (and, for `fips_enabled`, the /proc value `0`) suppressed RHEL-09-672010, SC-28 and RHEL-09-231040.
+  Contract: `fips_enabled` is on for boolean `true` or the number `1`, off for `false` or `0`, anything else is
+  `evidence invalid`; `fips_enabled: 1` now passes (it was "evidence missing"). `swap_encrypted` (with swap
+  present) and `fstab_entries[].encrypted` pass only on `true` (breaking for a missing `swap_encrypted`). The
+  report is defined with no input.
+- **Corporate backup and password policies** (`frameworks/management/corporate/`). Every backup `enabled`,
+  `complete`, `procedures_documented`, `rbac_enabled`, `mfa_required`, `encryption_in_transit` and
+  `data_residency_compliant` passes only on `true`; RTO and RPO hours must be numbers. Password: a missing or
+  string `is_temporary` fails the temporary-password rule, `mfa_enabled` must be `true`, and the reuse check needs
+  `password.value_hash` and `user.password_history` (breaking: with neither it passed).
+- **CIS Oracle (legacy tree)** (`benchmarks/cis/databases/oracle_legacy/modules/`). `oracle_version.supported`,
+  `oracle_inventory.exists`, `listener_ora.admin_restrictions_enabled`, `logging_enabled` pass only on `true`;
+  `password_protected` and `valid_node_checking_enabled` used `== false` and now pass only on `true` (breaking:
+  missing failed open). Also: missing `critical_patches` counts, a missing or string listener `port`, logging on
+  with no `log_directory`, and null blocks are findings; reports are defined with no input.
+- **CIS RHEL 9 legacy SSH** (`benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego`). A missing
+  setting made the violation undefined, so the control passed: 17 of 21 controls were silent on an empty sshd
+  config (breaking). `sshd_config_stat.exists` passes only on `true`; missing host-key lists are findings.
+- **AAP enforcement** (`enforcement/aap/`). `allow_unlisted`, `unbound_teams_allowed` and `unbound_users_allowed`
+  set to the string `"false"` turned the gate OFF. Only `true` relaxes a gate; any other value keeps it on and the
+  decision carries `config invalid: data.aac.aap.config.<setting> must be a boolean` (breaking for a mistyped
+  config). A global credential is exempt as managed only when `managed` is `true`.
+- **Provider change gate** `_truthy`: reviewed, unchanged. The string `"true"` is the documented tag value
+  (aac-tfprovider `docs/CONTRACTS.md` §4); the comment now says so.
+
+### Changed — the bad-input check covers section modules (2026-11-29)
+`scripts/check_bad_input_fails.py` (`make check-bad-input`) evaluated only the 200 `<key>/main/compliance_report`
+entrypoints, which is why the 2026-11-28 audit findings were green. It now also evaluates every other library
+package that exposes `compliance_report`, `report` or `compliant` (775 packages), scoped to the package, in the
+same OPA server. The failures it found are listed in `scripts/bad_input_section_known_failures.txt`, a baseline
+that only shrinks: a new failure fails the check, and so does a listed entry that no longer fails (this now
+applies to `scripts/bad_input_known_failures.txt` as well).
+
 ### Fixed — external audit of main c8449770 (2026-11-28): string booleans and missing facts no longer pass
 Same rule as #358 / #361: a yes/no fact passes only as the boolean `true`; missing, null or another type
 (`"true"`, `"false"`, `1`) is a finding that says which.
@@ -21,9 +64,10 @@ Same rule as #358 / #361: a yes/no fact passes only as the boolean `true`; missi
   carries both contracts' facts (tested on all true, all `"false"`, all `false`, the bad-type matrix and a mixed
   case); the two halves still read different fact names (see the PR).
 - **NERC CIP-005-7 R2 Part 2.1** (`cip_005_electronic_security.rego`). `controlled_intermediary` passed when
-  `remote_access.uses_intermediary_device` was absent or `false`. It now needs the flag and
-  `intermediary_device.in_esp`, `access_controlled`, `monitored` as boolean `true`; otherwise an R2.1 violation
-  names each fact that is false, missing or not a boolean. `report.requirements.R2_1_intermediate_system` is new.
+  `remote_access.uses_intermediary_device` was absent or `false`. It now needs the flag,
+  `access_controlled` and `monitored` as boolean `true` and `intermediary_device.in_esp` as boolean `false`
+  (corrected by the sweep below: the Intermediate System must be outside the ESP); otherwise an R2.1 violation
+  names each fact that is wrong, missing or not a boolean. `report.requirements.R2_1_intermediate_system` is new.
   New requirement-part tests (`tests/test_cip_005_requirement_parts.rego`): an all-pass input and, per
   requirement key, inputs that break only that fact.
 - **CIS M365 section 4, deprecated tree** (`benchmarks/cis/saas/m365/exchange_validation.rego`). SPF, DKIM and
