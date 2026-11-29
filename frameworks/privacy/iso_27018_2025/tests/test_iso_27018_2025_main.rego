@@ -382,20 +382,32 @@ test_mixed_input_arithmetic if {
 
 # ── what differs from the 2019 module ───────────────────────────────────────
 
+# The 2019 module (frameworks/privacy/iso_27018) labels A.11.9 "Records of authorised users" and A.11.10 "User identifier
+# management"; the 2025 contents name the two subjects in the reverse order. Written inline so this directory tests alone.
 test_a_11_9_and_a_11_10_follow_the_2025_order if {
 	index.labels["A.11.9"] == "User identifier management"
 	index.labels["A.11.10"] == "Records of authorised users"
-	index.labels["A.11.9"] == data.iso_27018.index.labels["A.11.10"]
-	index.labels["A.11.10"] == data.iso_27018.index.labels["A.11.9"]
+	index.groups["A.11.9"] == "A.11"
+	index.groups["A.11.10"] == "A.11"
 }
 
-test_the_other_23_labels_match_the_2019_module if {
-	same := {id | some id in index.order; index.labels[id] == data.iso_27018.index.labels[id]}
-	count(same) == 23
-	not "A.11.9" in same
-	not "A.11.10" in same
-	index.order == data.iso_27018.index.order
-	index.groups == data.iso_27018.index.groups
+test_the_other_23_labels_are_those_of_the_2019_module if {
+	expected_2019 := {
+		"A.2.1": "Help with PII principals' requests", "A.3.1": "Processing only for the customer's purpose",
+		"A.3.2": "Processor's own commercial use of PII", "A.5.1": "Erasure of temporary files",
+		"A.6.1": "Notice of disclosure requests", "A.6.2": "Log of PII disclosures", "A.8.1": "Disclosure of sub-processors",
+		"A.10.1": "Notice of a PII breach", "A.10.2": "Retention of security policy records",
+		"A.10.3": "Return, transfer and disposal of PII", "A.11.1": "Staff confidentiality commitments",
+		"A.11.2": "Limits on creating hardcopy", "A.11.3": "Logging of data restoration",
+		"A.11.4": "Storage media leaving the premises", "A.11.5": "Unencrypted portable media and devices",
+		"A.11.6": "Encryption on public networks", "A.11.7": "Disposal of hardcopy", "A.11.8": "Unique user identifiers",
+		"A.11.11": "Security measures in the contract", "A.11.12": "Sub-contracted processing",
+		"A.11.13": "Reuse of storage space", "A.12.1": "Location of PII", "A.12.2": "Intended destination of PII",
+	}
+	count(expected_2019) == 23
+	every id, label in expected_2019 {
+		index.labels[id] == label
+	}
 }
 
 test_input_under_the_2019_key_is_not_read if {

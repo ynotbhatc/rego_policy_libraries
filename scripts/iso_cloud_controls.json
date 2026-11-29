@@ -173,16 +173,18 @@
      "sha256": "347a000d7313c2f0cd9c71fde39d30afe19fff227087ecceed3106788ab26932"
     },
     {
-     "what": "DIN's public table of contents of ISO/IEC 27018:2025-08: same clause list; Annex A listed without sub-clauses",
+     "what": "DIN's public table of contents of ISO/IEC 27018:2025-08: same clause list; Annex A listed without sub-clauses; DIN stamps each download, so the file sha256 differs per fetch and text_sha256 (of `pdftotext -layout` output) is the reproducible one",
      "url": "https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:395326191/toc-3646322/download",
      "fetched": "2026-11-29",
-     "sha256": "bce9b6516be23ae6dd2b23e9e0aa1eaea210bf66f555fae82b384302dd6dc016"
+     "sha256": "bce9b6516be23ae6dd2b23e9e0aa1eaea210bf66f555fae82b384302dd6dc016",
+     "text_sha256": "d5fb5f95fd98851dec1adff4f0e7b64a044635de08234b5c77d0f3370f9296c1"
     },
     {
-     "what": "DIN's public table of contents of ISO/IEC 27018:2019 (re-read for the comparison): A.11.9 is records of authorized users and A.11.10 is user ID management in 2019; in the 2025 contents the two subjects are in the other order. The other 23 identifiers name the same subject in both editions",
+     "what": "DIN's public table of contents of ISO/IEC 27018:2019 (re-read for the comparison): A.11.9 is records of authorized users and A.11.10 is user ID management in 2019; in the 2025 contents the two subjects are in the other order. The other 23 identifiers name the same subject in both editions; DIN stamps each download, so the file sha256 differs per fetch and text_sha256 (of `pdftotext -layout` output) is the reproducible one",
      "url": "https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:301539764/toc-3041120/download",
      "fetched": "2026-11-29",
-     "sha256": "2b68ea45b8facef18f83f75da2949f23d2466d9e98c4406df5a772cf9b4de939"
+     "sha256": "2b68ea45b8facef18f83f75da2949f23d2466d9e98c4406df5a772cf9b4de939",
+     "text_sha256": "c389072c28d39e3bc6d4d58e5b0a14a4312e4137eefc0f994e2f767d3147ee1e"
     },
     {
      "what": "IEC webstore catalogue page: ISO/IEC 27018, Edition 3.0, publication date 2025-08-26",
