@@ -1146,7 +1146,7 @@ def main():
     r = run(args)
     eps, fixtures, stats, refs = r.eps, r.fixtures, r.stats, r.refs
     scope = Scope(pkg_of(e) for e in eps)
-    scope.all = not args.only
+    scope.all = not args.only and not args.no_sections   # accepted entries of skipped packages are not judged
     known = {} if args.write_known else load_known()
     accepted, acc_errors = apply_accepted(entries, r.failures, r.cases, scope, r.excused, known)
     failures = {k: v for k, v in r.failures.items() if k not in accepted}
