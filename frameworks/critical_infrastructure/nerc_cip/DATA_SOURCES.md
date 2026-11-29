@@ -287,7 +287,7 @@ disable_method, malicious_communications_detection}` for Section 6.
 | `incident_response_team[].person_id` | string | HR / GRC | IR team roster from GRC or HR | **Stubbed** |
 | `incident_response_team[].trained` | bool | LMS | IR training completion | **Stubbed** |
 | `incident_response_testing.last_test_date` | ISO-8601 | GRC / exercise records | Exercise completion record | **Stubbed** |
-| `incident_response_testing.test_type` | enum `tabletop\|functional\|full` | GRC | Exercise record | **Stubbed** |
+| `incident_response_testing.test_type` | string (non-empty; suggested `tabletop\|functional\|full`, vocabulary not enforced) | GRC | Exercise record; absent, empty or not a string fails R2.1 | **Stubbed** |
 | `incident_response_testing.lessons_learned_captured` | bool | GRC | After-action report existence | **Stubbed** |
 | `reportable_cyber_incidents[].incident_id` | string | SIEM / ITSM (ServiceNow) | Query incidents tagged "CIP-008-reportable" | **Live (CIP-008 playbook)** |
 | `reportable_cyber_incidents[].reported_to_nerc` | bool | E-ISAC / email records | E-ISAC submission confirmation | **Live (CIP-008 playbook)** |
