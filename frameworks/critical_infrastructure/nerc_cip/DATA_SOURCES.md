@@ -154,6 +154,7 @@ disable_method, malicious_communications_detection}` for Section 6.
 | Input field | Type | Source system | Collection method | Status |
 |---|---|---|---|---|
 | `personnel[].person_id` | string | HR system / IAM (Active Directory) | AD group membership query for BES access groups | **Stubbed** |
+| `personnel[].had_shared_account_access` | bool | IAM / PAM | R5.4: for a terminated person, only `false` excuses the shared-account password change; absent or not a boolean is judged | **Stubbed** |
 | `personnel[].name` | string | HR / AD | As above | **Stubbed** |
 | `personnel[].role` | string | HR / AD | Job title or CIP role attribute | **Stubbed** |
 | `personnel[].risk_assessment_completed` | bool | HR / GRC | Background check completion flag | **Stubbed** |
