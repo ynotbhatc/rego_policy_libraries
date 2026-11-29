@@ -420388,6 +420388,645 @@
       ]
      },
      {
+      "uuid": "8fb64e63-b14c-5849-9e08-56ce41c2225c",
+      "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/iso_27018_2025.json",
+      "description": "Controls of iso_27018_2025 evaluated by the Rego Policy Libraries (25 controls, 1 Rego modules).",
+      "props": [
+       {
+        "name": "framework",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iso_27018_2025"
+       }
+      ],
+      "implemented-requirements": [
+       {
+        "uuid": "4aad14fa-22d4-563e-b1e4-d876247f659a",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.2.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.2.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ae8455fe-a17d-5a96-ad9b-18366b9c0bd2",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.3.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.3.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2c12b429-bee9-5a2f-85ed-6bb1a355439f",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.3.2",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.3.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6297067e-97e8-5392-a9fc-5c6a4dbc54f4",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.5.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.5.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b964e2f8-278b-555e-9842-ec730a428529",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.6.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.6.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b1400729-a50f-5ef1-baef-8f400705c76c",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.6.2",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.6.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d8943ba7-9053-563b-a7e6-d47ddeaf756f",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.8.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.8.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e71397cf-5506-50bd-9fa0-edb10223755b",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.10.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.10.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e2f5ec17-3580-501a-88a0-afe06a312b0e",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.10.2",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.10.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f1eabef9-546e-590e-a55d-0456813186d6",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.10.3",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.10.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2e4ccc8d-8b08-5296-bc56-de2cf8d88921",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "87f1cfae-c8ce-5754-92a2-633cdb750c2a",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.2",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "be33547b-6c08-52f2-b4e5-0284922c0d13",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.3",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "cd256556-207c-5765-9cfe-7568a63ddd0b",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.4",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "be0ca1f1-4818-52e2-a21b-9378e11682dc",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.5",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e9428564-18bf-5444-8ad0-08c3b9d18ce7",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.6",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "41cdd2b6-513b-5b1c-8071-116c92cd00b6",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.7",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "07521f04-a6c7-53dc-a65a-cf3be6fe6e24",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.8",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6bad6927-3003-5551-a712-b49a6f03fd1b",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.9",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "87be830e-8942-5d7c-8122-538144530302",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.10",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3c86cc24-b3a2-5b5d-af33-83f7b33fd60a",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.11",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "475ff4fe-73ec-5396-8ac5-8580fa0a07e1",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.12",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5cd12335-1608-541d-9f8a-f789150356c7",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.13",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "635f9402-81eb-5673-8c7a-0c166e46ae05",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.12.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.12.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e8f8fb5c-ac93-53d3-a5f8-ce5c76c8aa91",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.12.2",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.12.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       }
+      ]
+     },
+     {
       "uuid": "6d34aff7-0068-5862-acf4-0842ea9aebad",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/iso_42001.json",
       "description": "Controls of iso_42001 evaluated by the Rego Policy Libraries (38 controls, 1 Rego modules).",
