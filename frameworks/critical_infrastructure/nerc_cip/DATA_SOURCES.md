@@ -433,6 +433,7 @@ and testing are kept as R1 supporting checks (implementation evidence).
 | `supply_chain_plan.cip_senior_manager_approved` | bool | GRC | CIP-SM approval record | **Stubbed** |
 | `supply_chain_plan.last_review_date` | ISO-8601 | GRC | Review date | **Stubbed** |
 | `supply_chain_plan.processes.*` | bool ×10 | GRC | Plan process coverage audit | **Stubbed** |
+| `vendors` | list (required) | Procurement / CMDB | Vendor registry; `[]` = no vendors, absent or not a list = evidence missing (R1.1 and R2 fail) | **Stubbed** |
 | `vendors[].vendor_id` | string | Procurement / CMDB | Vendor registry query | **Stubbed** |
 | `vendors[].name` | string | Procurement system | As above | **Stubbed** |
 | `vendors[].provides_bes_products` | bool | CMDB / procurement | Product-to-BES mapping | **Stubbed** |
