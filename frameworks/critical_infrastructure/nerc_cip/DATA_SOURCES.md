@@ -195,7 +195,7 @@ disable_method, malicious_communications_detection}` for Section 6.
 | `network_port_management[system_id].unauthorized_ports` | list | Vulnerability scanner | Compare scan results against authorized port list | **Live (CIP-010 playbook)** |
 | `remote_access.multi_factor` | bool | IAM / VPN gateway | VPN MFA policy query (Cisco ISE, Palo Alto GP) | **Stubbed** |
 | `remote_access.uses_intermediary_device` | bool | Network topology / CMDB | Jump host presence in path | **Stubbed** |
-| `remote_access.intermediary_device.in_esp` | bool | CMDB | Jump host ESP membership | **Stubbed** |
+| `remote_access.intermediary_device.in_esp` | bool | CMDB | Jump host ESP membership. R2.1 passes only on `false`: the NERC Glossary says the Intermediate System must not be located inside the ESP | **Stubbed** |
 | `remote_access.session_management.idle_timeout_minutes` | int | VPN / jump host config | Ansible fact collection from jump host | **Stubbed** |
 | `remote_access_sessions[].mfa_used` | bool | VPN / IAM logs | SIEM query or VPN API | **Stubbed** |
 | `remote_access_sessions[].recorded` | bool | PAM / session recording | CyberArk / BeyondTrust session log query | **Stubbed** |
