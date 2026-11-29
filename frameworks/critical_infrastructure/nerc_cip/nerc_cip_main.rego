@@ -273,6 +273,16 @@ physical_security_violations contains msg if {
 	msg := "CIP-006: Visitor escort procedures not defined"
 }
 
+# Each Physical Security Perimeter states that its boundary is defined, the fact
+# cip_006_physical_security.rego and nerc.cip.simplified read (audit 2026-11-28 M5: the
+# entrypoint read only that the map was non-empty, so {"PSP-1": false} passed).
+physical_security_violations contains msg if {
+	_nonempty_object(_in(["physical_security_perimeters"]))
+	some psp_id, psp in input.physical_security_perimeters
+	not psp.boundary_defined == true
+	msg := sprintf("CIP-006: Physical Security Perimeter %v boundary not defined (boundary_defined is not true)", [psp_id])
+}
+
 physical_security_violations contains "CIP-006: evidence missing — physical_security_perimeters not collected (not a non-empty object)" if {
 	not _nonempty_object(_in(["physical_security_perimeters"]))
 }

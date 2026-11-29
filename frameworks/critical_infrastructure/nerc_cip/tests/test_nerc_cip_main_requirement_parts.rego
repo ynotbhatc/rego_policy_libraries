@@ -130,7 +130,11 @@ bool_facts := {
 		"/remote_access/intermediary_device/monitored",
 		"/remote_access_sessions/0/encryption_enabled",
 	],
-	"CIP-006": ["/visitor_control_program/documented", "/visitor_control_program/escort_procedures"],
+	"CIP-006": [
+		"/visitor_control_program/documented",
+		"/visitor_control_program/escort_procedures",
+		"/physical_security_perimeters/PSP-1/boundary_defined",
+	],
 	"CIP-007": [
 		"/patch_management/S1/patches_applied_or_mitigated",
 		"/malicious_code_protection/S1/deployed",
