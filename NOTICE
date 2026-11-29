@@ -25,10 +25,11 @@ https://creativecommons.org/licenses/by-nd/4.0/ plus Section 9 of the ISA workbo
 The Apache License 2.0 above covers this library's own code and text; the ISA numbering and structure used
 in that module and in its OSCAL and crosswalk exports remain under the ISA licence terms, unchanged.
 
-frameworks/management/iso_27017, frameworks/privacy/iso_27018: ISO/IEC 27017:2026 and ISO/IEC 27018:2019, Copyright
-ISO/IEC, are copyrighted standards and are not licensed for reproduction. These modules are independent works, not
+frameworks/management/iso_27017, frameworks/privacy/iso_27018, frameworks/privacy/iso_27018_2025: ISO/IEC 27017:2026,
+ISO/IEC 27018:2019 and ISO/IEC 27018:2025, Copyright ISO/IEC, are copyrighted standards and are not licensed for reproduction. These modules are independent works, not
 issued or endorsed by ISO or IEC, and carry no standard text: only the control identifiers and clause numbers (read from
-the publishers' and DIN's public contents pages, URLs and sha256 in scripts/iso_cloud_controls.json) and short labels
+the publishers' and DIN's public contents pages, including DIN's contents page of the CEN draft adoption
+prEN ISO/IEC 27018:2026 for the 2025 edition; URLs and sha256 in scripts/iso_cloud_controls.json) and short labels
 written for this library. Use them with your own licensed copy of each standard. The Apache License 2.0 above covers this
 library's own code and text only; the ISO/IEC identifiers and numbering remain under ISO/IEC's rights, unchanged.
 

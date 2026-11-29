@@ -345,8 +345,13 @@
    },
    "iso_27018": {
     "label": "experimental",
-    "evidence": "Not validated: the control identifiers were read from the publishers' public contents pages, not checked against the purchased standard; 25 Annex A controls of the 2019 second edition; the 2025 third edition is not covered (its Annex A ids are unverified). Attestation-only delta on ISO/IEC 27001; never run on real evidence.",
+    "evidence": "Not validated: the control identifiers were read from the publishers' public contents pages, not checked against the purchased standard; 25 Annex A controls of the 2019 second edition; the 2025 third edition is the separate key iso_27018_2025. Attestation-only delta on ISO/IEC 27001; never run on real evidence.",
     "modules": "frameworks/privacy/iso_27018"
+   },
+   "iso_27018_2025": {
+    "label": "experimental",
+    "evidence": "Not validated: the 25 Annex A identifiers of the 2025 third edition were read from DIN's public contents page of the CEN draft adoption prEN ISO/IEC 27018:2026 (single source), not checked against the purchased standard; A.11.9 and A.11.10 are in the reverse order of 2019; the 2025-to-2019 correspondence is not public. Attestation-only delta on ISO/IEC 27001; never run on real evidence.",
+    "modules": "frameworks/privacy/iso_27018_2025"
    },
    "iso_42001": {
     "label": "experimental"
