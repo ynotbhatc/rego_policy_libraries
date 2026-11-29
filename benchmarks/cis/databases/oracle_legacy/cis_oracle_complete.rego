@@ -31,6 +31,10 @@ import data.cis_oracle.user_account_management
 # MAIN COMPLIANCE RULE
 # =============================================================================
 
+# Without a default, compliant was undefined whenever a section failed (found by the section bad-input
+# check: undefined on every input it tried), and an undefined verdict drops the row.
+default compliant := false
+
 compliant if {
 	installation_patches.compliant
 	listener_configuration.compliant

@@ -86,10 +86,24 @@ _os_violations contains msg if {
 	)
 }
 
+# unbound_users_allowed relaxes the gate, so only the boolean true relaxes it. Any other value (the
+# string "false", null, 0) keeps the gate on and is itself a violation naming the bad setting (audit
+# 2026-11-29 sweep: `not "false"` is false, so the string "false" used to turn the gate OFF).
 _os_violations contains msg if {
 	_inv_name != ""
 	not _has_binding
-	not _os_cfg.unbound_users_allowed
+	v := _os_cfg.unbound_users_allowed
+	not is_boolean(v)
+	msg := sprintf(
+		"config invalid: data.aac.aap.config.owner_scope.unbound_users_allowed must be a boolean (got %s %v); the gate is enforced until the configuration is fixed.",
+		[type_name(v), v],
+	)
+}
+
+_os_violations contains msg if {
+	_inv_name != ""
+	not _has_binding
+	not _os_cfg.unbound_users_allowed == true
 	msg := sprintf(
 		"User '%s' has no inventory binding and unbound launches are disabled.",
 		[_username],
@@ -184,7 +198,9 @@ _cs_violations contains msg if {
 	_cs_cfg.deny_global_credentials
 	some cred in _credentials
 	cred.organization == null
-	not cred.managed
+
+	# managed exempts Red Hat-managed credentials; only the boolean true exempts one.
+	not cred.managed == true
 	not _cred_exempt(cred.name)
 	msg := sprintf(
 		"Credential '%s' is global (no owning organization) — scope it to an organization before use.",

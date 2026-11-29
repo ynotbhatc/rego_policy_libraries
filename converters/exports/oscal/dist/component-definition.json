@@ -58005,7 +58005,7 @@
        {
         "uuid": "d99cb3b0-8628-54e7-827a-a4bbe5cea581",
         "control-id": "cis_databases-CIS-1.1",
-        "description": "Evaluated by Rego package cis_oracle.installation_patches (benchmarks/cis/databases/oracle_legacy/modules/installation_patches.rego): Oracle version %s is not supported (end of support: %s)",
+        "description": "Evaluated by Rego package cis_oracle.installation_patches (benchmarks/cis/databases/oracle_legacy/modules/installation_patches.rego): Oracle version %v is not supported (end of support: %v)%s",
         "props": [
          {
           "name": "label",
@@ -58105,7 +58105,7 @@
        {
         "uuid": "5320de91-fc61-51fe-b807-e10ddc4ac25d",
         "control-id": "cis_databases-CIS-2.1.1",
-        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%s' has 'extproc' service enabled (CRITICAL: allows arbitrary code execution)",
+        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%v' has 'extproc' service enabled (CRITICAL: allows arbitrary code execution)",
         "props": [
          {
           "name": "label",
@@ -58130,7 +58130,7 @@
        {
         "uuid": "e8255662-a4e2-5874-84a2-1326de4974ed",
         "control-id": "cis_databases-CIS-2.1.2",
-        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%s' has ADMIN_RESTRICTIONS_%s=%s (should be 'ON')",
+        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%v' has ADMIN_RESTRICTIONS_%v=%v (should be 'ON')",
         "props": [
          {
           "name": "label",
@@ -58155,7 +58155,7 @@
        {
         "uuid": "4e4a0f8c-c926-559a-96fc-13b52367fcaf",
         "control-id": "cis_databases-CIS-2.1.3",
-        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%s' does not have logging enabled",
+        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%v' does not have logging enabled%s",
         "props": [
          {
           "name": "label",
@@ -58180,7 +58180,7 @@
        {
         "uuid": "6f52bb47-1698-5cd6-821d-574f416978f3",
         "control-id": "cis_databases-CIS-2.1.4",
-        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%s' is using default port 1521 (security through obscurity)",
+        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%v' is using default port 1521 (security through obscurity)",
         "props": [
          {
           "name": "label",
@@ -58205,7 +58205,7 @@
        {
         "uuid": "1e109c69-6078-5be2-8928-be27ea8c1f06",
         "control-id": "cis_databases-CIS-2.1.5",
-        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%s' is not password protected",
+        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%v' is not password protected%s",
         "props": [
          {
           "name": "label",
@@ -58230,7 +58230,7 @@
        {
         "uuid": "91150f4e-1792-51c8-a16d-b4f098db8986",
         "control-id": "cis_databases-CIS-2.1.6",
-        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%s' does not have VALID_NODE_CHECKING enabled",
+        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%v' does not have VALID_NODE_CHECKING enabled%s",
         "props": [
          {
           "name": "label",
@@ -158305,7 +158305,7 @@
        {
         "uuid": "b5df899a-6915-50bd-ba1d-0796f8de3ad4",
         "control-id": "cis_rhel_9-STIG-RHEL-09-231040",
-        "description": "Evaluated by Rego package cis_rhel9.storage_encryption (benchmarks/cis/rhel_9/storage_encryption_validation.rego): Swap is not encrypted — sensitive in-memory data may persist at rest",
+        "description": "Evaluated by Rego package cis_rhel9.storage_encryption (benchmarks/cis/rhel_9/storage_encryption_validation.rego): Swap is not encrypted — sensitive in-memory data may persist at rest%s",
         "props": [
          {
           "name": "label",
@@ -365087,7 +365087,7 @@
        {
         "uuid": "2a9687fc-e337-5d46-84a9-7f53f5525426",
         "control-id": "enforcement_aap-aac.aap.policy-2",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not in the approved allowlist %v.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -365112,7 +365112,7 @@
        {
         "uuid": "c9b76d41-f31c-5e74-98e0-9c98d8bee4ea",
         "control-id": "enforcement_aap-aac.aap.policy-3",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' looks like a secret — pass it through a credential or Ansible Vault, not extra_vars.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not in the approved allowlist %v.",
         "props": [
          {
           "name": "label",
@@ -365137,7 +365137,7 @@
        {
         "uuid": "a74ab2e4-2ba6-511c-ab4c-062ee0cf5e68",
         "control-id": "enforcement_aap-aac.aap.policy-4",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' value '%s' does not match the required format %s.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' looks like a secret — pass it through a credential or Ansible Vault, not extra_vars.",
         "props": [
          {
           "name": "label",
@@ -365162,7 +365162,7 @@
        {
         "uuid": "a90b6a11-e14c-590d-a735-8a067c063b49",
         "control-id": "enforcement_aap-aac.aap.policy-5",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not permitted for teams %v (permitted: %v).",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' value '%s' does not match the required format %s.",
         "props": [
          {
           "name": "label",
@@ -365187,7 +365187,7 @@
        {
         "uuid": "0ffe29cb-4adc-57e7-b4be-b51f6f398ac3",
         "control-id": "enforcement_aap-aac.aap.policy-6",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): User's teams %v have no extra_vars binding and unbound use is disabled.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not permitted for teams %v (permitted: %v).",
         "props": [
          {
           "name": "label",
@@ -365212,7 +365212,7 @@
        {
         "uuid": "f23f5e1b-a289-5dfe-8c2f-8ef7db8fc8d2",
         "control-id": "enforcement_aap-aac.aap.policy-7",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/naming_and_source.rego): Project branch '%s' is not approved for execution (allowed: %v).",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -365226,7 +365226,7 @@
          {
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "enforcement/aap/naming_and_source.rego"
+          "value": "enforcement/aap/extra_vars_control.rego"
          },
          {
           "name": "implementation-status",
@@ -365237,7 +365237,7 @@
        {
         "uuid": "9fe65fa1-1609-50ba-b685-fb9599edc851",
         "control-id": "enforcement_aap-aac.aap.policy-8",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/naming_and_source.rego): Project is pinned to commit %s rather than a named branch — automation must run from a reviewable ref.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): User's teams %v have no extra_vars binding and unbound use is disabled.",
         "props": [
          {
           "name": "label",
@@ -365251,7 +365251,7 @@
          {
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "enforcement/aap/naming_and_source.rego"
+          "value": "enforcement/aap/extra_vars_control.rego"
          },
          {
           "name": "implementation-status",

@@ -14360,6 +14360,16 @@
         "id": "cis_rhel_9-STIG-RHEL-09-672010_obj.2",
         "name": "assessment-objective",
         "prose": "evidence missing — storage_encryption.%s not collected"
+       },
+       {
+        "id": "cis_rhel_9-STIG-RHEL-09-672010_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — storage_encryption.fips_enabled not collected"
+       },
+       {
+        "id": "cis_rhel_9-STIG-RHEL-09-672010_obj.4",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — storage_encryption.fips_enabled must be a boolean or the number 0 or 1 (got %s %v); FIPS mode is not shown to be enabled"
        }
       ],
       "class": "security"
@@ -14483,7 +14493,7 @@
        {
         "id": "cis_rhel_9-NIST-SC-28_obj.3",
         "name": "assessment-objective",
-        "prose": "Sensitive mountpoint %v is on an unencrypted partition"
+        "prose": "Sensitive mountpoint %v is on an unencrypted partition%s"
        }
       ],
       "class": "security"
@@ -14561,7 +14571,7 @@
      },
      {
       "id": "cis_rhel_9-STIG-RHEL-09-231040",
-      "title": "Swap is not encrypted — sensitive in-memory data may persist at rest",
+      "title": "Swap is not encrypted — sensitive in-memory data may persist at rest%s",
       "props": [
        {
         "name": "label",
@@ -14587,7 +14597,7 @@
        {
         "id": "cis_rhel_9-STIG-RHEL-09-231040_stmt",
         "name": "statement",
-        "prose": "Swap is not encrypted — sensitive in-memory data may persist at rest"
+        "prose": "Swap is not encrypted — sensitive in-memory data may persist at rest%s"
        }
       ],
       "class": "security"

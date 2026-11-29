@@ -6,7 +6,7 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 68
+#     checks: 69
 #     cited: 16
 #     density: orchestrator
 #     basis: role
@@ -204,10 +204,13 @@ security_perimeter_violations contains "CIP-005: evidence missing — electronic
 
 # CIP-005-7 R2: Interactive Remote Access (audit 2026-11-28 M5: the entrypoint read only
 # the EAPs, so a document with no remote-access facts passed CIP-005). Same facts and the
-# same rule as cip_005_electronic_security.rego at this branch's base: each fact passes only
-# as boolean true; false, missing or another type is a finding.
+# same rule as cip_005_electronic_security.rego: each fact below passes only as boolean true;
+# false, missing or another type is a finding.
 #   R2.1 Intermediate System: remote_access.uses_intermediary_device and
-#        remote_access.intermediary_device.{in_esp, access_controlled, monitored}
+#        remote_access.intermediary_device.{access_controlled, monitored} as true, and
+#        remote_access.intermediary_device.in_esp as boolean false (rule further down): the
+#        NERC Glossary definition of Intermediate System (RM13-5-000, effective 2016-07-01)
+#        says it must not be located inside the Electronic Security Perimeter.
 #   R2.2 encryption: remote_access_sessions, a list ([] = no sessions), each session
 #        encryption_enabled
 #   R2.3 multi-factor authentication: remote_access.policy_documented and
@@ -215,7 +218,6 @@ security_perimeter_violations contains "CIP-005: evidence missing — electronic
 _remote_access_facts := {
 	"R2.1": [
 		["uses_intermediary_device"],
-		["intermediary_device", "in_esp"],
 		["intermediary_device", "access_controlled"],
 		["intermediary_device", "monitored"],
 	],
@@ -231,6 +233,18 @@ _bool_problem(v) := "is false" if v == false
 else := "not collected (evidence missing)" if v == null
 
 else := sprintf("is not a boolean (evidence invalid, got %s)", [type_name(v)])
+
+_in_esp_problem(v) := "is true (the Intermediate System must not be located inside the Electronic Security Perimeter)" if v == true
+
+else := "not collected (evidence missing)" if v == null
+
+else := sprintf("is not a boolean (evidence invalid, got %s)", [type_name(v)])
+
+security_perimeter_violations contains msg if {
+	v := object.get(input, ["remote_access", "intermediary_device", "in_esp"], null)
+	not v == false
+	msg := sprintf("CIP-005: R2.1 remote_access.intermediary_device.in_esp %s", [_in_esp_problem(v)])
+}
 
 security_perimeter_violations contains msg if {
 	some part, paths in _remote_access_facts

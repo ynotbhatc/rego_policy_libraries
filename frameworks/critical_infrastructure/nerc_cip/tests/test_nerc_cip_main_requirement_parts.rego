@@ -44,7 +44,7 @@ all_pass := {
 		"policy_documented": true,
 		"authentication": {"multi_factor": true, "implemented": true},
 		"uses_intermediary_device": true,
-		"intermediary_device": {"in_esp": true, "access_controlled": true, "monitored": true},
+		"intermediary_device": {"in_esp": false, "access_controlled": true, "monitored": true},
 	},
 	"remote_access_sessions": [{"session_id": "RA1", "encryption_enabled": true}],
 	"physical_security_perimeters": {"PSP-1": {"boundary_defined": true}},
@@ -124,7 +124,6 @@ bool_facts := {
 		"/remote_access/authentication/multi_factor",
 		"/remote_access/authentication/implemented",
 		"/remote_access/uses_intermediary_device",
-		"/remote_access/intermediary_device/in_esp",
 		"/remote_access/intermediary_device/access_controlled",
 		"/remote_access/intermediary_device/monitored",
 		"/remote_access_sessions/0/encryption_enabled",
@@ -288,6 +287,14 @@ test_cip_003_vendor_remote_access_declaration if {
 
 # CIP-005 R2.2: [] states there are no Interactive Remote Access sessions; anything else that
 # is not a list is a finding.
+# CIP-005 R2.1: the Intermediate System must be outside the ESP (NERC Glossary), so in_esp
+# passes only as boolean false. true, a string, a number, null and absent each fail CIP-005.
+test_cip_005_intermediate_system_inside_esp_fails if {
+	every value in [true, "false", "true", 0, 1, null, "<absent>"] {
+		mutation_right(ev(set_leaf(all_pass, "/remote_access/intermediary_device/in_esp", value)), {"CIP-005"})
+	}
+}
+
 test_cip_005_no_sessions_declared_passes if {
 	ev(set_leaf(all_pass, "/remote_access_sessions", [])).compliant == true
 }
