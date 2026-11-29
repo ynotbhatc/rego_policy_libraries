@@ -43,7 +43,7 @@ all_pass := {
 		"authentication": {"multi_factor": true, "implemented": true},
 		"session_management": {"idle_timeout_minutes": 15, "timeout_implemented": true},
 		"uses_intermediary_device": true,
-		"intermediary_device": {"in_esp": true, "access_controlled": true, "monitored": true},
+		"intermediary_device": {"in_esp": false, "access_controlled": true, "monitored": true},
 	},
 	"remote_access_sessions": [{"encryption_enabled": true, "session_monitoring": true}],
 }
@@ -88,12 +88,20 @@ test_every_evaluated_part_has_a_mutation if {
 	object.keys(r.requirements) == object.keys(part_facts)
 }
 
-# Each fact broken alone (false, "false", "true", 1, null, absent) fails its part, and only its part
-# among those that read it, and the report is not compliant.
+# The one fact whose passing value is false: the Intermediate System must not be located inside the
+# ESP (NERC Glossary of Terms, "Intermediate System", effective 2016-07-01).
+passes_on_false := {"/remote_access/intermediary_device/in_esp"}
+
+bad_values(path) := [true, "false", "true", 0, 1, null, "<absent>"] if path in passes_on_false
+
+else := [false, "false", "true", 1, null, "<absent>"]
+
+# Each fact broken alone (the wrong boolean, "false", "true", a number, null, absent) fails its part,
+# and only its part among those that read it, and the report is not compliant.
 test_each_part_fails_when_only_its_fact_breaks if {
 	every key, paths in part_facts {
 		every path in paths {
-			every value in [false, "false", "true", 1, null, "<absent>"] {
+			every value in bad_values(path) {
 				doc := set_leaf(path, value)
 				r := c.report with input as doc
 				r.requirements[key] == false
@@ -125,5 +133,32 @@ test_r2_1_fails_when_intermediary_device_block_missing if {
 	doc := set_leaf("/remote_access/intermediary_device", "<absent>")
 	r := c.report with input as doc
 	r.requirements.R2_1_intermediate_system == false
+	r.compliant == false
+}
+
+# Audit 2026-11-29 (Task 2 of the sweep): the rule used to require in_esp == true, which is the
+# location the glossary forbids. An Intermediate System inside the ESP fails R2.1 and says why.
+test_r2_1_fails_when_intermediate_system_inside_esp if {
+	doc := set_leaf("/remote_access/intermediary_device/in_esp", true)
+	r := c.report with input as doc
+	r.requirements.R2_1_intermediate_system == false
+	r.compliant == false
+	some v in r.violations
+	v.requirement == "R2.1"
+	v.description == "Interactive Remote Access does not go through a controlled Intermediate System: remote_access.intermediary_device.in_esp is true (the Intermediate System must not be located inside the Electronic Security Perimeter)"
+}
+
+test_r2_1_passes_when_intermediate_system_outside_esp if {
+	r := c.report with input as all_pass
+	r.requirements.R2_1_intermediate_system == true
+}
+
+# Found by the section bad-input check: a null list made report undefined (the product drops the row).
+test_report_defined_and_failing_on_null_lists if {
+	every path in ["/electronic_access_points", "/electronic_security_perimeter_ids", "/bes_cyber_systems"] {
+		r := c.report with input as set_leaf(path, null)
+		r.compliant == false
+	}
+	r := c.report with input as {}
 	r.compliant == false
 }

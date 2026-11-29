@@ -56,8 +56,9 @@ default unused_ports_disabled := false
 #       through an identified EAP, 1.3 inbound and outbound access permissions
 #       with deny by default, 1.4 Dial-up Connectivity authentication (not
 #       implemented), 1.5 detection of malicious communications
-#   R2  2.1 Intermediate System, 2.2 encryption, 2.3 multi-factor authentication,
-#       2.4 and 2.5 vendor remote access sessions (not implemented)
+#   R2  2.1 Intermediate System, located outside the ESP (intermediary_device.in_esp
+#       must be false), 2.2 encryption, 2.3 multi-factor authentication, 2.4 and 2.5
+#       vendor remote access sessions (not implemented)
 #   R3  vendor remote access to EACMS and PACS, 3.1 and 3.2 (not implemented)
 #
 # Unused ports, EAP access-attempt logging, idle session timeout and session
@@ -178,26 +179,43 @@ remote_access_session_timeout if {
 # Asset must not directly access an applicable Cyber Asset. No Intermediate System
 # (flag absent, false, or not a boolean) is a finding, not a pass (audit 2026-11-28 H1:
 # the former `not input.remote_access.uses_intermediary_device` branch passed it).
+#
+# Location: the Intermediate System must sit OUTSIDE the ESP, so intermediary_device.in_esp
+# passes only as the boolean false. NERC Glossary of Terms, "Intermediate System" (RM13-5-000,
+# effective 2016-07-01, the definition CIP-005-7 uses): "The Intermediate System must not be
+# located inside the Electronic Security Perimeter." (https://www.nerc.com/glossary-of-terms,
+# read 2026-11-29). The definition that replaces it on 2028-07-01 (RM24-8-000, with CIP-005-8)
+# drops that sentence; revisit this part when the module moves to CIP-005-8.
+# Before 2026-11-29 the rule required in_esp == true, which is inverted.
 default controlled_intermediary := false
 
 controlled_intermediary if {
 	input.remote_access.uses_intermediary_device == true
-	input.remote_access.intermediary_device.in_esp == true
+	input.remote_access.intermediary_device.in_esp == false
 	input.remote_access.intermediary_device.access_controlled == true
 	input.remote_access.intermediary_device.monitored == true
 }
 
-# Why R2.1 did not pass, for the finding. Boolean false keeps the plain finding.
-_intermediary_fields := ["uses_intermediary_device", "intermediary_device.in_esp", "intermediary_device.access_controlled", "intermediary_device.monitored"]
-
-_intermediary_problems contains sprintf("remote_access.%s %s", [f, _bool_problem(object.get(input, array.concat(["remote_access"], split(f, ".")), null))]) if {
-	some f in _intermediary_fields
-	not object.get(input, array.concat(["remote_access"], split(f, ".")), null) == true
+# Why R2.1 did not pass, for the finding. field -> the one boolean that passes it.
+_intermediary_fields := {
+	"uses_intermediary_device": true,
+	"intermediary_device.in_esp": false,
+	"intermediary_device.access_controlled": true,
+	"intermediary_device.monitored": true,
 }
 
-_bool_problem(v) := "is false" if v == false
+_intermediary_problems contains sprintf("remote_access.%s %s", [f, _bool_problem(object.get(input, array.concat(["remote_access"], split(f, ".")), null), want)]) if {
+	some f, want in _intermediary_fields
+	not object.get(input, array.concat(["remote_access"], split(f, ".")), null) == want
+}
 
-else := "not collected (evidence missing)" if v == null
+_bool_problem(v, want) := "is false" if {
+	want == true
+	v == false
+} else := "is true (the Intermediate System must not be located inside the Electronic Security Perimeter)" if {
+	want == false
+	v == true
+} else := "not collected (evidence missing)" if v == null
 
 else := sprintf("is not a boolean (evidence invalid, got %s)", [type_name(v)])
 
@@ -322,7 +340,7 @@ violations contains v if {
 		"requirement": "R2.1",
 		"severity": "critical",
 		"description": sprintf("Interactive Remote Access does not go through a controlled Intermediate System: %s", [concat("; ", sort([p | some p in _intermediary_problems]))]),
-		"remediation": "Route all Interactive Remote Access through an Intermediate System inside an access-controlled, monitored zone so the initiating Cyber Asset never directly accesses an applicable Cyber Asset",
+		"remediation": "Route all Interactive Remote Access through an access-controlled, monitored Intermediate System located outside the Electronic Security Perimeter, so the initiating Cyber Asset never directly accesses an applicable Cyber Asset",
 	}
 }
 
@@ -399,6 +417,13 @@ compliant if {
 	access_attempt_logging
 }
 
+# The summary counts read lists only, so a null, a non-list or no input at all leaves the report
+# defined (an undefined report drops the row); the requirement checks above judge the evidence.
+_list_at(key) := v if {
+	v := object.get(input, key, [])
+	is_array(v)
+} else := []
+
 report := {
 	"standard": "CIP-005-7",
 	"title": "Electronic Security Perimeters",
@@ -418,10 +443,10 @@ report := {
 		"R2_supporting_session_monitoring": remote_access_monitored,
 	},
 	"esp_summary": {
-		"total_esps": count(object.get(input, ["electronic_security_perimeter_ids"], [])),
-		"total_eaps": count(object.get(input, ["electronic_access_points"], [])),
-		"high_impact_systems": count([s | s := input.bes_cyber_systems[_]; s.impact_categorization == "high"]),
-		"medium_impact_systems": count([s | s := input.bes_cyber_systems[_]; s.impact_categorization == "medium"]),
+		"total_esps": count(_list_at("electronic_security_perimeter_ids")),
+		"total_eaps": count(_list_at("electronic_access_points")),
+		"high_impact_systems": count([s | some s in _list_at("bes_cyber_systems"); s.impact_categorization == "high"]),
+		"medium_impact_systems": count([s | some s in _list_at("bes_cyber_systems"); s.impact_categorization == "medium"]),
 	},
 	"violations": violations,
 	"violation_count": count(violations),

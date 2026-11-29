@@ -9776,20 +9776,25 @@
        {
         "id": "nerc_cip-CIP-005_obj.3",
         "name": "assessment-objective",
-        "prose": "R2.2 evidence missing — remote_access_sessions not collected (a list; [] when there are no sessions)"
+        "prose": "R2.1 remote_access.intermediary_device.in_esp %s"
        },
        {
         "id": "nerc_cip-CIP-005_obj.4",
         "name": "assessment-objective",
-        "prose": "R2.2 Interactive Remote Access session %v is not encrypted"
+        "prose": "R2.2 evidence missing — remote_access_sessions not collected (a list; [] when there are no sessions)"
        },
        {
         "id": "nerc_cip-CIP-005_obj.5",
         "name": "assessment-objective",
-        "prose": "Electronic Security Perimeters"
+        "prose": "R2.2 Interactive Remote Access session %v is not encrypted"
        },
        {
         "id": "nerc_cip-CIP-005_obj.6",
+        "name": "assessment-objective",
+        "prose": "Electronic Security Perimeters"
+       },
+       {
+        "id": "nerc_cip-CIP-005_obj.7",
         "name": "assessment-objective",
         "prose": "R%s remote_access.%s %s"
        }

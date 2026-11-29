@@ -1643,11 +1643,11 @@
        ]
       },
       "in_esp": {
-       "description": "Read in cip_005_electronic_security.rego.",
+       "description": "Read in cip_005_electronic_security.rego, nerc_cip_main.rego.",
        "type": "boolean",
        "x-type-source": "fixture",
        "examples": [
-        true
+        false
        ]
       },
       "monitored": {

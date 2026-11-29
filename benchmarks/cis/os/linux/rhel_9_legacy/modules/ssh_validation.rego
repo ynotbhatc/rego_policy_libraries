@@ -25,8 +25,12 @@ import rego.v1
 # CIS 5.1.1 - owner, group, and mode of /etc/ssh/sshd_config must be tightened
 # =============================================================================
 
+# exists is a yes/no fact: only the boolean true passes (audit 2026-11-29 sweep; the library rule since
+# #358 / #361). Findings read every fact with object.get, so a missing fact still produces the finding
+# instead of dropping it (an undefined sprintf argument used to drop the violation, and a missing
+# setting passed).
 validate_sshd_config_permissions if {
-	input.ssh.sshd_config_stat.exists
+	input.ssh.sshd_config_stat.exists == true
 	input.ssh.sshd_config_stat.mode == "0600"
 	input.ssh.sshd_config_stat.owner == "root"
 	input.ssh.sshd_config_stat.group == "root"
@@ -39,9 +43,9 @@ violations contains {
 	"description": "The /etc/ssh/sshd_config file must be owned by root and have mode 0600",
 	"status": "fail",
 	"finding": sprintf("sshd_config permissions: mode=%v owner=%v group=%v", [
-		input.ssh.sshd_config_stat.mode,
-		input.ssh.sshd_config_stat.owner,
-		input.ssh.sshd_config_stat.group,
+		object.get(input, ["ssh", "sshd_config_stat", "mode"], "not collected"),
+		object.get(input, ["ssh", "sshd_config_stat", "owner"], "not collected"),
+		object.get(input, ["ssh", "sshd_config_stat", "group"], "not collected"),
 	]),
 	"remediation": "Run: chown root:root /etc/ssh/sshd_config && chmod 0600 /etc/ssh/sshd_config",
 } if {
@@ -65,15 +69,27 @@ violations contains {
 	"description": "SSH private host keys must be protected with mode 0600 and owned by root",
 	"status": "fail",
 	"finding": sprintf("Private key %v has incorrect permissions: mode=%v owner=%v group=%v", [
-		key.path,
-		key.mode,
-		key.owner,
-		key.group,
+		object.get(key, "path", "not collected"),
+		object.get(key, "mode", "not collected"),
+		object.get(key, "owner", "not collected"),
+		object.get(key, "group", "not collected"),
 	]),
-	"remediation": sprintf("Run: chown root:root %v && chmod 0600 %v", [key.path, key.path]),
+	"remediation": sprintf("Run: chown root:root %v && chmod 0600 %v", [object.get(key, "path", "not collected"), object.get(key, "path", "not collected")]),
 } if {
 	some key in input.ssh.private_host_keys
 	not validate_ssh_private_key_permissions(key)
+}
+
+violations contains {
+	"control_id": "5.1.2",
+	"title": "owner, group, and mode of SSH private host key files must be tightened",
+	"severity": "critical",
+	"description": "SSH private host keys must be protected with mode 0600 and owned by root",
+	"status": "fail",
+	"finding": "evidence missing: ssh.private_host_keys not collected (a list is required, empty when the host has none)",
+	"remediation": "Collect the mode, owner and group of every /etc/ssh/ssh_host_*_key file",
+} if {
+	not is_array(object.get(input, ["ssh", "private_host_keys"], null))
 }
 
 # =============================================================================
@@ -93,15 +109,27 @@ violations contains {
 	"description": "SSH public host keys should have mode 0644 and be owned by root",
 	"status": "fail",
 	"finding": sprintf("Public key %v has incorrect permissions: mode=%v owner=%v group=%v", [
-		key.path,
-		key.mode,
-		key.owner,
-		key.group,
+		object.get(key, "path", "not collected"),
+		object.get(key, "mode", "not collected"),
+		object.get(key, "owner", "not collected"),
+		object.get(key, "group", "not collected"),
 	]),
-	"remediation": sprintf("Run: chown root:root %v && chmod 0644 %v", [key.path, key.path]),
+	"remediation": sprintf("Run: chown root:root %v && chmod 0644 %v", [object.get(key, "path", "not collected"), object.get(key, "path", "not collected")]),
 } if {
 	some key in input.ssh.public_host_keys
 	not validate_ssh_public_key_permissions(key)
+}
+
+violations contains {
+	"control_id": "5.1.3",
+	"title": "owner, group, and mode of SSH public host key files must be tightened",
+	"severity": "medium",
+	"description": "SSH public host keys should have mode 0644 and be owned by root",
+	"status": "fail",
+	"finding": "evidence missing: ssh.public_host_keys not collected (a list is required, empty when the host has none)",
+	"remediation": "Collect the mode, owner and group of every /etc/ssh/ssh_host_*_key.pub file",
+} if {
+	not is_array(object.get(input, ["ssh", "public_host_keys"], null))
 }
 
 # =============================================================================
@@ -150,7 +178,7 @@ violations contains {
 	"severity": "medium",
 	"description": "SSH LogLevel should be set to INFO or VERBOSE for adequate logging",
 	"status": "fail",
-	"finding": sprintf("SSH LogLevel is set to: %v", [input.ssh.config.LogLevel]),
+	"finding": sprintf("SSH LogLevel is set to: %v", [object.get(input, ["ssh", "config", "LogLevel"], "not set")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'LogLevel INFO' or 'LogLevel VERBOSE'",
 } if {
 	not validate_ssh_loglevel
@@ -170,7 +198,7 @@ violations contains {
 	"severity": "high",
 	"description": "SSH should use PAM for additional authentication and session management",
 	"status": "fail",
-	"finding": sprintf("SSH UsePAM is set to: %v", [input.ssh.config.UsePAM]),
+	"finding": sprintf("SSH UsePAM is set to: %v", [object.get(input, ["ssh", "config", "UsePAM"], "not set")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'UsePAM yes'",
 } if {
 	not validate_ssh_pam_enabled
@@ -190,7 +218,7 @@ violations contains {
 	"severity": "critical",
 	"description": "Direct root login via SSH should be disabled",
 	"status": "fail",
-	"finding": sprintf("SSH PermitRootLogin is set to: %v", [input.ssh.config.PermitRootLogin]),
+	"finding": sprintf("SSH PermitRootLogin is set to: %v", [object.get(input, ["ssh", "config", "PermitRootLogin"], "not set")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'PermitRootLogin no'",
 } if {
 	not validate_ssh_root_login_disabled
@@ -210,7 +238,7 @@ violations contains {
 	"severity": "high",
 	"description": "SSH host-based authentication should be disabled",
 	"status": "fail",
-	"finding": sprintf("SSH HostbasedAuthentication is set to: %v", [input.ssh.config.HostbasedAuthentication]),
+	"finding": sprintf("SSH HostbasedAuthentication is set to: %v", [object.get(input, ["ssh", "config", "HostbasedAuthentication"], "not set")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'HostbasedAuthentication no'",
 } if {
 	not validate_ssh_hostbased_disabled
@@ -230,7 +258,7 @@ violations contains {
 	"severity": "critical",
 	"description": "SSH should not permit empty passwords",
 	"status": "fail",
-	"finding": sprintf("SSH PermitEmptyPasswords is set to: %v", [input.ssh.config.PermitEmptyPasswords]),
+	"finding": sprintf("SSH PermitEmptyPasswords is set to: %v", [object.get(input, ["ssh", "config", "PermitEmptyPasswords"], "not set")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'PermitEmptyPasswords no'",
 } if {
 	not validate_ssh_empty_passwords_disabled
@@ -250,7 +278,7 @@ violations contains {
 	"severity": "high",
 	"description": "SSH should not permit user environment variables",
 	"status": "fail",
-	"finding": sprintf("SSH PermitUserEnvironment is set to: %v", [input.ssh.config.PermitUserEnvironment]),
+	"finding": sprintf("SSH PermitUserEnvironment is set to: %v", [object.get(input, ["ssh", "config", "PermitUserEnvironment"], "not set")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'PermitUserEnvironment no'",
 } if {
 	not validate_ssh_user_environment_disabled
@@ -270,7 +298,7 @@ violations contains {
 	"severity": "high",
 	"description": "SSH should ignore .rhosts and .shosts files",
 	"status": "fail",
-	"finding": sprintf("SSH IgnoreRhosts is set to: %v", [input.ssh.config.IgnoreRhosts]),
+	"finding": sprintf("SSH IgnoreRhosts is set to: %v", [object.get(input, ["ssh", "config", "IgnoreRhosts"], "not set")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'IgnoreRhosts yes'",
 } if {
 	not validate_ssh_ignore_rhosts
@@ -290,7 +318,7 @@ violations contains {
 	"severity": "medium",
 	"description": "SSH X11 forwarding should be disabled unless specifically required",
 	"status": "fail",
-	"finding": sprintf("SSH X11Forwarding is set to: %v", [input.ssh.config.X11Forwarding]),
+	"finding": sprintf("SSH X11Forwarding is set to: %v", [object.get(input, ["ssh", "config", "X11Forwarding"], "not set")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'X11Forwarding no'",
 } if {
 	not validate_ssh_x11_forwarding_disabled
@@ -427,8 +455,8 @@ violations contains {
 	"description": "SSH idle timeout should be configured to automatically disconnect idle sessions",
 	"status": "fail",
 	"finding": sprintf("SSH timeout settings: ClientAliveInterval=%v ClientAliveCountMax=%v", [
-		input.ssh.config.ClientAliveInterval,
-		input.ssh.config.ClientAliveCountMax,
+		object.get(input, ["ssh", "config", "ClientAliveInterval"], "not set"),
+		object.get(input, ["ssh", "config", "ClientAliveCountMax"], "not set"),
 	]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'ClientAliveInterval 300' and 'ClientAliveCountMax 3'",
 } if {
@@ -450,7 +478,7 @@ violations contains {
 	"severity": "medium",
 	"description": "SSH LoginGraceTime should be limited to reduce connection resource usage",
 	"status": "fail",
-	"finding": sprintf("SSH LoginGraceTime is set to: %v seconds", [input.ssh.config.LoginGraceTime]),
+	"finding": sprintf("SSH LoginGraceTime is set to: %v seconds", [object.get(input, ["ssh", "config", "LoginGraceTime"], "not set")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'LoginGraceTime 60'",
 } if {
 	not validate_ssh_login_grace_time
@@ -471,7 +499,7 @@ violations contains {
 	"severity": "low",
 	"description": "SSH should display a warning banner before authentication",
 	"status": "fail",
-	"finding": sprintf("SSH Banner is set to: %v", [input.ssh.config.Banner]),
+	"finding": sprintf("SSH Banner is set to: %v", [object.get(input, ["ssh", "config", "Banner"], "not set")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'Banner /etc/issue.net'",
 } if {
 	not validate_ssh_banner
@@ -492,7 +520,7 @@ violations contains {
 	"severity": "medium",
 	"description": "SSH should limit authentication attempts to prevent brute force attacks",
 	"status": "fail",
-	"finding": sprintf("SSH MaxAuthTries is set to: %v", [input.ssh.config.MaxAuthTries]),
+	"finding": sprintf("SSH MaxAuthTries is set to: %v", [object.get(input, ["ssh", "config", "MaxAuthTries"], "not set")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'MaxAuthTries 4'",
 } if {
 	not validate_ssh_max_auth_tries
@@ -515,7 +543,7 @@ violations contains {
 	"severity": "medium",
 	"description": "SSH MaxStartups should be configured to limit concurrent unauthenticated connections",
 	"status": "fail",
-	"finding": sprintf("SSH MaxStartups is set to: %v", [input.ssh.config.MaxStartups]),
+	"finding": sprintf("SSH MaxStartups is set to: %v", [object.get(input, ["ssh", "config", "MaxStartups"], "not set")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'MaxStartups 10:30:60'",
 } if {
 	not validate_ssh_max_startups
@@ -536,7 +564,7 @@ violations contains {
 	"severity": "low",
 	"description": "SSH should limit the number of concurrent sessions per connection",
 	"status": "fail",
-	"finding": sprintf("SSH MaxSessions is set to: %v", [input.ssh.config.MaxSessions]),
+	"finding": sprintf("SSH MaxSessions is set to: %v", [object.get(input, ["ssh", "config", "MaxSessions"], "not set")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'MaxSessions 10'",
 } if {
 	not validate_ssh_max_sessions
