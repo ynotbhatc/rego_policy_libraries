@@ -92,7 +92,7 @@ test_every_evaluated_part_has_a_mutation if {
 # ESP (NERC Glossary of Terms, "Intermediate System", effective 2016-07-01).
 passes_on_false := {"/remote_access/intermediary_device/in_esp"}
 
-bad_values(path) := [true, "false", "true", 0, null, "<absent>"] if path in passes_on_false
+bad_values(path) := [true, "false", "true", 0, 1, null, "<absent>"] if path in passes_on_false
 
 else := [false, "false", "true", 1, null, "<absent>"]
 
