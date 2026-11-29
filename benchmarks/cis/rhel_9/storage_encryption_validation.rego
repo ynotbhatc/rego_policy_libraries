@@ -276,12 +276,21 @@ compliant if {
 	count(violations) == 0
 }
 
+# The report is defined on any input, none at all included: an undefined report drops the row.
+default _se := {}
+
+_se := input.storage_encryption if is_object(input.storage_encryption)
+
+_luks_volume_count := count(_se.luks_volumes) if is_array(_se.luks_volumes)
+
+else := 0
+
 compliance_report := {
 	"section": "storage_encryption",
 	"standards": ["STIG RHEL-09-231xxx", "STIG RHEL-09-672xxx", "NIST SP 800-53 SC-28", "NIST SP 800-53 SC-13"],
 	"violations": violations,
 	"compliant": compliant,
 	"fips_enabled": _fips_reported,
-	"crypto_policy": object.get(input, ["storage_encryption", "crypto_policy"], "unknown"),
-	"luks_volume_count": count(object.get(input, ["storage_encryption", "luks_volumes"], [])),
+	"crypto_policy": object.get(_se, "crypto_policy", "unknown"),
+	"luks_volume_count": _luks_volume_count,
 }
