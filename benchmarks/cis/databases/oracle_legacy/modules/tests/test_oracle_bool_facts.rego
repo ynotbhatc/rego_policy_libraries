@@ -144,3 +144,7 @@ test_reports_defined_without_input if {
 	s := lc.report with input as {}
 	s.compliant == false
 }
+
+test_orchestrator_verdict_is_false_not_undefined if {
+	data.cis_oracle.compliant == false with input as {}
+}
