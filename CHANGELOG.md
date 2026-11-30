@@ -8,6 +8,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — breaking: SWIFT CSP moves from CSCF v2024 to CSCF v2026 (`swift_csp.main`)
+The module now follows the Customer Security Controls Framework v2026 (document dated 01 July 2025; attestations July to December 2026): all 32 controls (26 mandatory, 6 advisory), one result per control in `control_results`, and scope and mandatory/advisory status that depend on the architecture type. The v2024 module checked a subset of the ids and filed several checks under the wrong control; every id is now represented. Collector checklist, in order of impact:
+- [ ] **Architecture type.** Send `user_type` as `"A1"`, `"A2"`, `"A3"`, `"A4"` or `"B"` (trimmed, case-insensitive). It used to be echoed and drove nothing. Missing, null, not a string or unknown is a finding, the result is never compliant, and the widest scope is assessed (all 32 controls, each at its strictest status). A user of a customer client connector that attested as B before attests as A4.
+- [ ] **Explicit "does not apply" flags** (boolean, `false` means not applicable and the control counts as not applicable, an absent or non-boolean flag is a finding): `infrastructure.virtualised` (1.3, existed), `outsourcing.swift_activities` (2.8, existed), and two new ones, `token_management.tokens.in_use` (5.2) and `database_integrity.in_scope` (6.3, A1 without a messaging interface, or A4 without a connector database).
+- [ ] **Facts removed or replaced** (a collector that still sends the old name is no longer read): `patch_management.os.critical_patches_within_3_months` becomes `patch_management.security_updates.within_timelines` (the document's default targets, critical within one month and high within three, apply only when the user has no timelines of its own); `vulnerability_scanning.swift_zone.quarterly` becomes `vulnerability_scanning.swift_zone.annual_or_after_change` (the document requires annual or after a significant change; quarterly is a recommendation); `logging.retention.minimum_3_months_online` and `minimum_2_5_years_archived` become `logging.retention.interface_and_system_logs_12_months` and `logging.retention.operator_pc_firewall_database_logs_31_days`; `credential_storage.encrypted` becomes `credential_storage.repository_protected`; `token_management.hardware_tokens.used_for_swift` becomes `token_management.tokens.lifecycle_managed` (hardware tokens are not required, managed tokens are); `authentication.passwords.change_on_compromise` becomes `authentication.passwords.lockout_on_failed_attempts`; `transmission.swift_messages.integrity_protected` is replaced by the advisory 2.5A facts below; `network.jump_server.deployed` is dropped (a jump server is one design option inside 1.1, not a control).
+- [ ] **Facts that moved control, same path**: `access_control.privileged_access.mfa` is judged under 4.2 (was 5.1); `environment.transaction_business_controls.implemented` is now 2.9, mandatory (was advisory "6.2(A)"); `software_integrity.swift_components.verified` is 6.2 (was advisory "6.3(A)"); `environment.data_flow.documented` is the 2.4 flow inventory (was 1.1).
+- [ ] **New facts (booleans)**: 1.5 (A4 only) `environment.customer_zone.defined`, `.network_segmentation`; 2.1 `data_security.internal_flows.integrity_authenticated`; 2.4 advisory `back_office.legacy_direct_flows.protected`; 2.5A `external_transmission.data_outside_zone.protected`, `external_transmission.backups.encrypted_in_transit`; 2.10 `application_hardening.applications.hardened`, `application_hardening.interfaces.swift_compatible`; 2.11A `rma.business_controls.implemented`; 3.1 `physical_security.hardware.access_restricted`, `physical_security.removable_equipment.protected`; 4.2 `authentication.mfa.interactive_access`; 5.1 `access_control.swift_systems.separation_of_duties`; 5.3A `staff_screening.operators.screened_periodically`; 5.4 `credential_storage.access_need_to_know`; 6.2 `software_integrity.origin_verified`; 6.3 `database_integrity.checks_regular`; 6.4 `logging.monitoring.reviewed`; 6.5A `intrusion_detection.network.deployed`; 7.1 `incident_response.plan.tested`; 7.3A `penetration_testing.performed_regularly`; 7.4A `scenario_risk_assessment.performed_regularly`.
+- [ ] **Report.** `version` is `CSCF v2026`; new fields `document_date`, `assessed_scope`, `passed_controls`, `not_applicable_controls`, `mandatory_controls_in_scope`, `advisory_controls_in_scope`, `mandatory_failed_controls`, `advisory_failed_controls`, `control_results`. `total_controls` stays 32 and passed + failed + not applicable always equals it; `failed_controls` now counts failed controls (it used to count findings, clamped at 32). `user_type` in the report is the assessed type or `"unknown"`. Findings no longer carry a fixed `(M)` or `(A)` tag from the v2024 table: the tag follows the control's status for the declared type (1.2, 1.3 and 2.7 are advisory for B; 6.2 and 6.3 for A4). Mandatory controls decide `compliant`; an advisory control whose evidence is missing is a failed advisory control, never a pass.
+- Per-type totals (derived from the document's summary table, p.28 and the per-control headers; the document states only 32, 26 and 6): A1 25 mandatory, 6 advisory, 1 not applicable; A2 25, 6, 1; A3 24, 6, 2; A4 21, 8, 3; B 16, 7, 9.
+
 ### Added — ISO/IEC 27018:2025 as a delta on ISO/IEC 27001, beside the 2019 edition (2026-11-29)
 - **`iso_27018_2025.main.compliance_report`** (framework key `iso_27018_2025`, `frameworks/privacy/iso_27018_2025/`, beside `iso_27018`). The third edition of ISO/IEC 27018 (2025-08; cancels and replaces the 2019 edition, aligned with ISO/IEC 27002:2022, Annex A informative, new Annex B correspondence with 2019) has 25 Annex A extended controls, A.2.1 to A.12.2, in 8 groups. Same input and report shape as the 2019 module, under its own key: `input.iso_27018_2025.public_cloud_pii_processor`, `iso27001_isms_in_place`, `controls`, `not_applicable`. Only boolean `true` passes. Findings write `ISO/IEC 27018:2025 <id>`.
 - **Source and limits.** The identifiers come from DIN's public table of contents of the CEN draft adoption prEN ISO/IEC 27018:2026 (E DIN EN ISO/IEC 27018:2026-08, which names ISO/IEC 27018:2025 in its title), a single source, not the purchased ISO text; its clause list 5.1 to 8.34 matches the publisher's ISO preview. Compared title by title with the 2019 contents, A.11.9 and A.11.10 name their subjects in the reverse order (2025: A.11.9 user ID management, A.11.10 records of authorised users), so a 2019 result must not be sent as a 2025 result; the separate input key prevents that by default. Not verified: the 2025-to-2019 correspondence (Table B.1), the ISO/IEC 27002:2022 controls that carry added guidance (Table 1, not evaluated here), and whether iso.org lists the 2019 edition as withdrawn (iso.org blocks scripted fetches). Sources with fetch dates and sha256 in `scripts/iso_cloud_controls.json`; `scripts/gen_iso_cloud_index.py` now writes all three ISO cloud indexes.
@@ -279,7 +289,6 @@ Check each list against your collector before moving the pin. "Number" means a J
 - `make check-standards` compares `STANDARDS_UPDATE_REGISTRY.md` with `standards.yaml` (`registry_rows`) and checks the counts stated in `docs/FRAMEWORKS.md`; `make check-no-library-tests` rejects a `test_*` rule in a policy file. New registry row: TSA Pipeline Security Directives.
 
 ### Known limits (2026-11-24)
-- SWIFT CSP stays on CSCF v2024.
 - ISO/IEC 27701 stays on the 2019 edition.
 - The published GHCR bundle omits `crosswalk/` until a separate workflow change lands (tracked as its own pull request).
 - `enforcement/git` (the repository's own change-governance gates) is exempt from the metadata check, with the reason recorded in `scripts/check_metadata.py`.
@@ -373,6 +382,7 @@ Breaking for collectors of the frameworks below: facts must be JSON booleans, an
   below the top-level directory>` to `data.<top-level directory>.<path>`; no module reads it.
 - Not changed: the bundle published to GHCR excludes `crosswalk/` and every `*.json`
   (`.github/workflows/publish-ghcr.yml`), so it carries neither the crosswalk packages nor their data.
+
 ### Added — generated JSON Schemas for framework input facts, with a validator (2026-11-22)
 - `schemas/input/<framework key>/schema.json`: one JSON Schema (draft 2020-12) per `data.<key>.main.compliance_report`
   entrypoint for the facts the module reads, with `schemas/index.json` listing every key, its derivation and its
@@ -388,6 +398,7 @@ Breaking for collectors of the frameworks below: facts must be JSON booleans, an
 - `make check-generated` now runs `gen_input_schemas.py --check`: a stale schema fails, and so does a self-test
   (each key's all-pass fixture validates; a re-spelled key and a wrong-typed value are flagged).
 - Docs: `docs/INPUT_SCHEMAS.md`. No policy, entrypoint or report changes.
+
 ### Added — SOC 2: checks for the 12 optional criteria that had none (2026-11-22)
 - `soc2.criteria` now covers every one of the 61 criteria: all 28 criteria of the optional categories are
   evaluated for the categories in scope (was 16). `coverage.optional_criteria_not_mapped` is now empty.
@@ -533,6 +544,7 @@ Breaking for collectors of the frameworks below: facts must be JSON booleans, an
   finding is 99.78 %, which rounded to 100 beside `compliant == false`; it now reports 99.
 - `test_gate_transparent_when_facts_supplied` no longer requires a non-zero percentage from one supplied fact
   (1 of 445 rounds to 0); it requires a passed control and fewer failures than controls.
+
 ### Changed — CISA SCuBA M365 follows ScubaGear v2.0.0: Defender baseline replaced by Security Suite, Defender kept as a deprecated shim (2026-11-21, issue #341)
 
 - `benchmarks/scuba/m365` now implements every active policy of the ScubaGear v2.0.0 baselines (2026-10-22): 109
@@ -832,6 +844,7 @@ the 800-53B Low, Moderate and High baselines and the FedRAMP Rev 5 Low, Moderate
   reaches its 800-53 controls in `crosswalk.correlation` and the OSCAL baseline coverage.
 - Windows Server 2016 / 2019 stay unmapped: DISA retired both in July 2026 and their XCCDF is not in the
   compilation.
+
 ### Added — waivers: required fields, maximum time to live, expiring soon
 
 - `governance/exceptions/waivers.rego` reads optional site settings at `data.waivers.settings`:
@@ -853,6 +866,7 @@ the 800-53B Low, Moderate and High baselines and the FedRAMP Rev 5 Low, Moderate
   `not_reviewed`. An unrecognised status counts as Open, and a report without facts contributes Open rules.
 - Known gap: the crosswalk map predates the rule ids of the current RHEL 10, Ubuntu 24.04 and Windows Server
   2016 / 2019 modules; those rules are reported as unmapped until the map is regenerated.
+
 ### Added — NIST SP 800-53 Rev 5: every Low and Moderate baseline control
 
 The module evaluates 370 ids (was 266): 255 base controls and 115 enhancements, which is every control the
@@ -938,6 +952,7 @@ direction, 18 were incomplete, 11 failed open, 3 mishandled Not Applicable), 31 
 per rule (621 tests). The input contract changed (new fact paths and `input.attest.<key>` attestations, listed in the
 generator table); the collector must follow. `stamp_catalog.py rhel_9` is refused. The derived rhel_10 / Oracle Linux
 modules are unchanged until they are regenerated.
+
 ### Added — per-control results: every control's outcome, passes included
 
 Auditors asked for a record of what passed, not only what failed. `compliance_report` now carries `control_results`:
