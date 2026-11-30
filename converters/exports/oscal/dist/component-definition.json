@@ -410145,7 +410145,7 @@
      {
       "uuid": "8a7b0f3b-008a-55b3-9e06-947bec82eb63",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/iec_62443.json",
-      "description": "Controls of iec_62443 evaluated by the Rego Policy Libraries (144 controls, 12 Rego modules).",
+      "description": "Controls of iec_62443 evaluated by the Rego Policy Libraries (146 controls, 12 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -413580,34 +413580,9 @@
         ]
        },
        {
-        "uuid": "d7770fdd-66c8-52e0-8802-4b90f7927ea7",
-        "control-id": "iec_62443-IEC-62443-3-2-ZCR-1",
-        "description": "Evaluated by Rego package iec_62443.part3_2 (frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego): No cybersecurity risk assessment has been conducted. A formal risk assessment is the foundation for all IEC 62443 security decisions and must precede system design or security level assignment.",
-        "props": [
-         {
-          "name": "label",
-          "value": "IEC 62443-3-2 ZCR 1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iec_62443.part3_2"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "791b4db9-7d55-50dc-8c37-52693f439598",
         "control-id": "iec_62443-IEC-62443-3-2-ZCR-2",
-        "description": "Evaluated by Rego package iec_62443.part3_2 (frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego): Zones and conduits have not been formally defined. Partitioning the IACS into security zones and defining conduits between zones is a core IEC 62443 architectural requirement.",
+        "description": "Evaluated by Rego package iec_62443.part3_2 (frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego): No cybersecurity risk assessment has been conducted. A formal risk assessment is the foundation for all IEC 62443 security decisions and must precede system design or security level assignment.",
         "props": [
          {
           "name": "label",
@@ -413630,13 +413605,38 @@
         ]
        },
        {
-        "uuid": "1bfe97ed-7e1f-5b17-a62f-03a9ebbb0744",
-        "control-id": "iec_62443-IEC-62443-3-2-ZCR-3",
-        "description": "Evaluated by Rego package iec_62443.part3_2 (frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego): Target security levels (SL-T) have not been assigned per zone. Each zone must have a SL-T derived from the risk assessment results (SL 1–4).",
+        "uuid": "d7770fdd-66c8-52e0-8802-4b90f7927ea7",
+        "control-id": "iec_62443-IEC-62443-3-2-ZCR-1",
+        "description": "Evaluated by Rego package iec_62443.part3_2 (frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego): Asset inventory is incomplete. A complete inventory of all IACS assets (hardware, software, firmware, communication paths) is a prerequisite for risk assessment.",
         "props": [
          {
           "name": "label",
-          "value": "IEC 62443-3-2 ZCR 3"
+          "value": "IEC 62443-3-2 ZCR 1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.part3_2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c39c871c-e303-5072-a3cc-8be440ee4c24",
+        "control-id": "iec_62443-IEC-62443-3-2-ZCR-5",
+        "description": "Evaluated by Rego package iec_62443.part3_2 (frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego): No threat modeling performed. Threat modeling (identifying threat actors, threat vectors, and attack scenarios) is required to understand the IACS threat landscape.",
+        "props": [
+         {
+          "name": "label",
+          "value": "IEC 62443-3-2 ZCR 5"
          },
          {
           "name": "rego-package",
@@ -413657,7 +413657,7 @@
        {
         "uuid": "a9222a6a-6675-57df-8126-bb6433a50ab7",
         "control-id": "iec_62443-IEC-62443-3-2-ZCR-4",
-        "description": "Evaluated by Rego package iec_62443.part3_2 (frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego): High-level security requirements (HLSRs) have not been derived from the risk assessment. HLSRs form the basis for selecting and implementing specific security controls (mapped to IEC 62443-3-3 SRs).",
+        "description": "Evaluated by Rego package iec_62443.part3_2 (frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego): The initial risk has not been compared with the organization's tolerable risk. That comparison decides whether the system proceeds to a detailed assessment or the risk is already acceptable.",
         "props": [
          {
           "name": "label",
@@ -413680,13 +413680,63 @@
         ]
        },
        {
-        "uuid": "c39c871c-e303-5072-a3cc-8be440ee4c24",
-        "control-id": "iec_62443-IEC-62443-3-2-ZCR-5",
-        "description": "Evaluated by Rego package iec_62443.part3_2 (frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego): Residual risk after security control implementation has not been formally evaluated and accepted. Senior management must accept documented residual risk.",
+        "uuid": "1bfe97ed-7e1f-5b17-a62f-03a9ebbb0744",
+        "control-id": "iec_62443-IEC-62443-3-2-ZCR-3",
+        "description": "Evaluated by Rego package iec_62443.part3_2 (frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego): Zones and conduits have not been formally defined. Partitioning the IACS into security zones and defining conduits between zones is a core IEC 62443 architectural requirement.",
         "props": [
          {
           "name": "label",
-          "value": "IEC 62443-3-2 ZCR 5"
+          "value": "IEC 62443-3-2 ZCR 3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.part3_2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a1adc83d-aa6a-5fcd-8700-77d40dd90aad",
+        "control-id": "iec_62443-IEC-62443-3-2-ZCR-6",
+        "description": "Evaluated by Rego package iec_62443.part3_2 (frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego): High-level security requirements (HLSRs) have not been derived from the risk assessment. HLSRs form the basis for selecting and implementing specific security controls (mapped to IEC 62443-3-3 SRs).",
+        "props": [
+         {
+          "name": "label",
+          "value": "IEC 62443-3-2 ZCR 6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.part3_2"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fdd80814-acdd-5a70-8fe4-986e69be6cbc",
+        "control-id": "iec_62443-IEC-62443-3-2-ZCR-7",
+        "description": "Evaluated by Rego package iec_62443.part3_2 (frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego): The asset owner has not approved the assessment results, the zone and conduit design and the security requirements. Without that approval the assessment is a draft.",
+        "props": [
+         {
+          "name": "label",
+          "value": "IEC 62443-3-2 ZCR 7"
          },
          {
           "name": "rego-package",

@@ -10,7 +10,7 @@
   "frameworks/management/csa_ccm/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.csa_ccm.evidence_test.all_pass",
+ "x-fixture": "data.csa_ccm.control_ids_test._all_true",
  "type": "object",
  "properties": {
   "csa_ccm": {

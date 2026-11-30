@@ -1225,6 +1225,14 @@
       true
      ]
     },
+    "asset_owner_approved": {
+     "description": "Read in part3_risk_assessment.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
     "conducted": {
      "description": "Read in part2_security_management.rego, part3_risk_assessment.rego.",
      "type": "boolean",
@@ -1257,6 +1265,14 @@
       true
      ]
     },
+    "initial_risk_compared_to_tolerable": {
+     "description": "Read in part3_risk_assessment.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
     "residual_risk_accepted": {
      "description": "Read in part3_risk_assessment.rego.",
      "type": "boolean",
@@ -1271,6 +1287,14 @@
      "x-type-source": "fixture",
      "examples": [
       6
+     ]
+    },
+    "suc_perimeter_and_access_points_identified": {
+     "description": "Read in part3_risk_assessment.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
      ]
     },
     "target_sl_assigned_per_zone": {
@@ -1829,12 +1853,15 @@
   "patch_management.vendor_notification_subscriptions",
   "risk_assessment",
   "risk_assessment.asset_inventory_complete",
+  "risk_assessment.asset_owner_approved",
   "risk_assessment.conducted",
   "risk_assessment.consequence_analysis_performed",
   "risk_assessment.cyber_risk_identified",
   "risk_assessment.high_level_security_requirements",
+  "risk_assessment.initial_risk_compared_to_tolerable",
   "risk_assessment.residual_risk_accepted",
   "risk_assessment.review_frequency_months",
+  "risk_assessment.suc_perimeter_and_access_points_identified",
   "risk_assessment.target_sl_assigned_per_zone",
   "risk_assessment.third_party_review",
   "risk_assessment.threat_modeling_performed",

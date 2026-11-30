@@ -2,7 +2,7 @@
  "version": "2.5.0",
  "oscal-version": "1.2.3",
  "frameworks": 197,
- "controls": 25265,
+ "controls": 25267,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -805,7 +805,7 @@
   {
    "framework": "iec_62443",
    "file": "catalogs/iec_62443.json",
-   "controls": 144,
+   "controls": 146,
    "modules": 12,
    "uuid": "0a95f663-7e19-5836-bba8-c73581fb113c"
   },
