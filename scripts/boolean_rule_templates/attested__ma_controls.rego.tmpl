@@ -1,0 +1,15 @@
+# Variant attested__ma_controls: first registered from frameworks/federal/nist/sp_800_53/maintenance/ma_controls.rego (root rule _attested).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _get
+package boolean_rule_templates.attested__ma_controls
+
+import rego.v1
+
+_attested(name) if {
+	a := _get(concat(".", [name, "attestation"]))
+	a.attested == true
+	is_string(a.by)
+	trim_space(a.by) != ""
+	is_string(a.date)
+	trim_space(a.date) != ""
+}

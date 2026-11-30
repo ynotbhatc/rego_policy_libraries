@@ -1,0 +1,18 @@
+# Variant typed__sharepoint_validation: first registered from benchmarks/cis/saas/m365_v7/sharepoint_validation.rego (root rule _typed).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.typed__sharepoint_validation
+
+import rego.v1
+
+_typed(v, prop) if {
+	prop in STRING_PROPERTIES
+	is_string(v)
+}
+
+_typed(v, prop) if {
+	not prop in STRING_PROPERTIES
+	is_boolean(v)
+}
+
+STRING_PROPERTIES := {"SharingCapability", "OneDriveSharingCapability", "DefaultSharingLinkType", "SharingDomainRestrictionMode", "DefaultLinkPermission"}

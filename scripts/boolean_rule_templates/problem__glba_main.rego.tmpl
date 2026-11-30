@@ -1,0 +1,19 @@
+# Variant problem__glba_main: first registered from frameworks/financial/glba/glba_main.rego (root rule _problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _value
+package boolean_rule_templates.problem__glba_main
+
+import rego.v1
+
+_problem(path) := sprintf("evidence missing: input.%s not collected", [concat(".", path)]) if not _collected(path)
+
+_problem(path) := sprintf("evidence invalid: input.%s is not a boolean (got %s)", [concat(".", path), type_name(_value(path))]) if _mistyped(path)
+
+_collected(path) if _value(path) != _absent
+
+_mistyped(path) if {
+	_collected(path)
+	not is_boolean(_value(path))
+}
+
+_absent := "__absent__"

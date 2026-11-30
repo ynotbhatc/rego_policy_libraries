@@ -1,0 +1,18 @@
+# Variant profile_problem__cis_amazon_linux_2023_complete: first registered from benchmarks/cis/amazon_linux_2023/cis_amazon_linux_2023_complete.rego (root rule _profile_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: profile_selected
+package boolean_rule_templates.profile_problem__cis_amazon_linux_2023_complete
+
+import rego.v1
+
+_profile_problem := "evidence missing — profile not collected" if object.get(input, "profile", null) == null
+
+_profile_problem := sprintf("profile is not a string (got %s)", [type_name(input.profile)]) if {
+	object.get(input, "profile", null) != null
+	not is_string(input.profile)
+}
+
+_profile_problem := sprintf("profile %s is not a recognised profile", [json.marshal(input.profile)]) if {
+	is_string(input.profile)
+	not profile_selected
+}

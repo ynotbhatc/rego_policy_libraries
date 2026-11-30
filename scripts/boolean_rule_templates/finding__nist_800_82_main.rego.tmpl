@@ -1,0 +1,20 @@
+# Variant finding__nist_800_82_main: first registered from frameworks/critical_infrastructure/nist_800_82/nist_800_82_main.rego (root rule _finding).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _input
+package boolean_rule_templates.finding__nist_800_82_main
+
+import rego.v1
+
+_finding(msg, path) := msg if _fact(path) == false
+
+_finding(msg, path) := sprintf("%s [evidence missing: input.%s not collected]", [msg, concat(".", path)]) if {
+	_fact(path) == null
+}
+
+_finding(msg, path) := sprintf("%s [evidence invalid: input.%s is not a boolean (got %s)]", [msg, concat(".", path), type_name(_fact(path))]) if {
+	value := _fact(path)
+	value != null
+	not is_boolean(value)
+}
+
+_fact(path) := object.get(_input, path, null)

@@ -1,0 +1,12 @@
+# Variant none_boolean__sc_controls: first registered from frameworks/federal/nist/sp_800_53/system_communications/sc_controls.rego (root rule _none_boolean).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _val
+package boolean_rule_templates.none_boolean__sc_controls
+
+import rego.v1
+
+_none_boolean(paths) if {
+	every f in paths {
+		not is_boolean(_val(f))
+	}
+}

@@ -5,8 +5,8 @@
  "by_derivation": {
   "table": 5,
   "manifest": 8,
-  "static-scan+fixture": 142,
-  "paths-only": 47
+  "static-scan+fixture": 143,
+  "paths-only": 46
  },
  "schemas": {
   "aca_155_260": {
@@ -694,9 +694,9 @@
    ]
   },
   "cra": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cra/schema.json",
-   "known_paths": 115,
+   "known_paths": 536,
    "required_paths": 0,
    "source": [
     "frameworks/compliance/cra/"

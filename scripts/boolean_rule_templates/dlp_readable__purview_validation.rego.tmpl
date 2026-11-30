@@ -1,0 +1,11 @@
+# Variant dlp_readable__purview_validation: first registered from benchmarks/cis/saas/m365_v7/purview_validation.rego (root rule _dlp_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.dlp_readable__purview_validation
+
+import rego.v1
+
+_dlp_readable(p) if {
+	is_boolean(p.Enabled)
+	is_string(p.Mode)
+}

@@ -1,0 +1,18 @@
+# Variant key_problem__lib: first registered from benchmarks/cis/windows_10_modular/lib.rego (root rule _key_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.key_problem__lib
+
+import rego.v1
+
+_key_problem(k) := sprintf("%s is not an object (got %s)", [k[3], type_name(k[1])]) if not is_object(k[1])
+
+_key_problem(k) := sprintf("%s is not an object (got %s)", [k[0], type_name(k[1][k[2]])]) if {
+	is_object(k[1])
+	not _key_ok(k[1], k[2])
+}
+
+_key_ok(hive, path) if {
+	is_object(hive)
+	is_object(object.get(hive, path, {}))
+}

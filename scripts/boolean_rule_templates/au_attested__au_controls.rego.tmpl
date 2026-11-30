@@ -1,0 +1,17 @@
+# Variant au_attested__au_controls: first registered from frameworks/federal/nist/sp_800_53/audit_accountability/au_controls.rego (root rule _au_attested).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _au_get
+package boolean_rule_templates.au_attested__au_controls
+
+import rego.v1
+
+_au_attested(base) if {
+	a := _au_get(_au_f(base, "attestation"))
+	a.attested == true
+	is_string(a.by)
+	trim_space(a.by) != ""
+	is_string(a.date)
+	trim_space(a.date) != ""
+}
+
+_au_f(base, f) := concat(".", [base, f])

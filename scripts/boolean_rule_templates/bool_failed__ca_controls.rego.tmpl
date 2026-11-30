@@ -1,0 +1,11 @@
+# Variant bool_failed__ca_controls: first registered from frameworks/federal/nist/sp_800_53/assessment_authorization/ca_controls.rego (root rule _bool_failed).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _obj _path_str
+package boolean_rule_templates.bool_failed__ca_controls
+
+import rego.v1
+
+_bool_failed(path, checks) := {sprintf("%s (%s.%s is not true)", [c[1], _path_str(path), c[0]]) |
+	some c in checks
+	object.get(_obj(path), c[0], null) == false
+}

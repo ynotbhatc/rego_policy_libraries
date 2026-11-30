@@ -1,0 +1,12 @@
+# Variant bool_problem__backup_policy: first registered from frameworks/management/corporate/backup_policy.rego (root rule _bool_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.bool_problem__backup_policy
+
+import rego.v1
+
+_bool_problem(obj, path) := "" if {
+	object.get(obj, path, null) == false
+} else := sprintf(" [evidence missing: %s not collected]", [concat(".", path)]) if {
+	object.get(obj, path, null) == null
+} else := sprintf(" [evidence invalid: %s is not a boolean (got %s)]", [concat(".", path), type_name(object.get(obj, path, null))])

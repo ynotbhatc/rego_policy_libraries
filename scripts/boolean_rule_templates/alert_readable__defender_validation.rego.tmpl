@@ -1,0 +1,20 @@
+# Variant alert_readable__defender_validation: first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego (root rule _alert_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.alert_readable__defender_validation
+
+import rego.v1
+
+_alert_readable(a) if {
+	is_string(a.ThreatType)
+	is_string(a.Severity)
+	is_boolean(a.Disabled)
+	is_boolean(a.NotificationEnabled)
+	_texts(a.NotifyUser)
+	_texts(a.RecipientTags)
+	_texts(a.Filter)
+}
+
+_texts(v) := [v] if is_string(v)
+
+_texts(v) := [s | some s in v; is_string(s)] if is_array(v)

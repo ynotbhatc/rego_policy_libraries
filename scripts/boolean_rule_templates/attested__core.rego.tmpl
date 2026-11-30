@@ -1,0 +1,8 @@
+# Variant attested__core: first registered from benchmarks/stig/openshift_4/core.rego (root rule _attested).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.attested__core
+
+import rego.v1
+
+_attested(key) if input.attest[key] == true

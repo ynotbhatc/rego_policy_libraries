@@ -1,0 +1,12 @@
+# Variant bool_problem__nerc_cip_main: first registered from frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (root rule _bool_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.bool_problem__nerc_cip_main
+
+import rego.v1
+
+_bool_problem(v) := "is false" if v == false
+
+else := "not collected (evidence missing)" if v == null
+
+else := sprintf("is not a boolean (evidence invalid, got %s)", [type_name(v)])

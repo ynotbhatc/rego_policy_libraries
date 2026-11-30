@@ -1,0 +1,21 @@
+# Variant value_typed__soc2_criteria: first registered from frameworks/management/soc2/criteria/soc2_criteria.rego (root rule _value_typed).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _val
+package boolean_rule_templates.value_typed__soc2_criteria
+
+import rego.v1
+
+_value_typed(f) if {
+	f.test in {"true", "false"}
+	is_boolean(_val(f))
+}
+
+_value_typed(f) if {
+	f.test in {"empty", "min_count", "all_true"}
+	is_array(_val(f))
+}
+
+_value_typed(f) if {
+	f.test in {"max_commitment", "min_commitment"}
+	is_number(_val(f))
+}

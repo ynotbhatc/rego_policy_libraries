@@ -3,7 +3,7 @@
 
 OPA ?= opa
 
-.PHONY: test lint metadata check count mutation wasm wasm-classes coverage check-no-data check-no-library-tests check-bad-input check-generated check-bundle check-coverage check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases load-security load-compliance load-ot help
+.PHONY: test lint metadata check count mutation wasm wasm-classes coverage check-no-data check-no-library-tests check-bad-input check-boolean-rule check-generated check-bundle check-coverage check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases load-security load-compliance load-ot help
 
 help:
 	@echo "Targets:"
@@ -15,6 +15,7 @@ help:
 	@echo "  make standards-releases  Check upstream sources for releases newer than standards.yaml (network)"
 	@echo "  make mutation MODULE=<dir> [ARGS=...]  Mutation-test one module directory (slow; not run in CI)"
 	@echo "  make check-bad-input  Empty / null / string-typed input, string and null facts, and mutated fixtures never pass (known failures listed, accepted cases carry a reason)"
+	@echo "  make check-boolean-rule  Yes/no helper copies match their templates; six named modules stay non-compliant on string facts"
 	@echo "  make check-no-library-tests  No policy file defines a test_* rule (opa test would run it)"
 	@echo "  make schemas       Regenerate the input schemas (schemas/input/<key>/schema.json); check-generated fails when stale"
 	@echo "  make check-per-file-load  Upload every policy file one at a time into a throwaway OPA server, as the product does"
@@ -114,6 +115,15 @@ check-bad-input:
 	@OPA=$(OPA) python3 -m unittest discover -s scripts/tests -q
 	@OPA=$(OPA) python3 scripts/check_bad_input_fails.py --check
 
+# the yes/no evidence rule does not drift: every local copy of the helper matches its reviewed template
+# (scripts/boolean_rule_templates/), no helper-named rule is unregistered, and HITRUST, CSA CCM, CCPA, SWIFT CSP,
+# NYDFS and the EU CRA stay non-compliant, keep every finding boolean false produces and name the problem when every
+# yes/no fact is the string "false" / "true" / "no" or null. CONTRIBUTING.md, "Yes/no facts". Run by check-coverage.
+check-boolean-rule:
+	@OPA=$(OPA) python3 -m unittest scripts/tests/test_boolean_rule.py -q
+	@OPA=$(OPA) python3 scripts/check_boolean_rule.py --check
+	@OPA=$(OPA) python3 scripts/check_boolean_probe.py
+
 # Build the bundle exactly as the publish workflow does (scripts/build_bundle.sh) and check what is in it:
 # the crosswalk data ships, no test module ships, and fedramp reads benchmark results from the bundle.
 # The bundle is built in a temporary directory outside the tree and removed afterwards: a bundle left in the
@@ -130,6 +140,7 @@ check-coverage:
 	@python3 scripts/coverage_report.py --check
 	@$(MAKE) --no-print-directory check-generated
 	@$(MAKE) --no-print-directory check-bad-input
+	@$(MAKE) --no-print-directory check-boolean-rule
 
 # generated files that CI must see current: the no-data test lists every entrypoint; the NIST 800-53 index
 # matches the module and the OSCAL baseline profiles; the PCI DSS evidence_spec blocks match their rule bodies;

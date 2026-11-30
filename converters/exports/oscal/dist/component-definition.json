@@ -320424,7 +320424,7 @@
      {
       "uuid": "efeb910b-1dab-5775-8b93-83195c0c60f2",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cra.json",
-      "description": "Controls of cra evaluated by the Rego Policy Libraries (200 controls, 17 Rego modules).",
+      "description": "Controls of cra evaluated by the Rego Policy Libraries (201 controls, 17 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -324466,6 +324466,31 @@
          {
           "name": "label",
           "value": "CRA Art.22 (via SLSA)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.supply_chain_evidence"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6ba2aab2-bd28-5eba-b8c5-013d9d22a351",
+        "control-id": "cra-cra.supply_chain_evidence-2",
+        "description": "Evaluated by Rego package cra.supply_chain_evidence (frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego): CRA Annex I Part II (1), Art.13(6) (via SLSA): supply-chain evidence not evaluated — data.supply_chain.slsa is not loaded, so no SBOM, signing, provenance or dependency finding could be produced",
+        "props": [
+         {
+          "name": "label",
+          "value": "cra.supply_chain_evidence#2"
          },
          {
           "name": "rego-package",

@@ -1,0 +1,18 @@
+# Variant typed__tisax_main: first registered from frameworks/management/tisax/tisax_main.rego (root rule _typed).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _evidence
+package boolean_rule_templates.typed__tisax_main
+
+import rego.v1
+
+_typed(f) if {
+	f.test in {"true", "false"}
+	is_boolean(_fact(f))
+}
+
+_typed(f) if {
+	f.test in {"zero", "max", "min"}
+	is_number(_fact(f))
+}
+
+_fact(f) := object.get(_evidence, split(f.fact, "."), null)
