@@ -341,6 +341,21 @@
     "evidence": "Not validated: 108 controls of ISO/IEC 27701:2019 compiled from public secondary sources (publisher preview table of contents, NQA analyses, NIST crosswalk), not checked against the purchased standard; 5 clause 6 ids unconfirmed. Never run on real evidence.",
     "modules": "frameworks/privacy/iso27701"
    },
+   "iso_27017": {
+    "label": "experimental",
+    "evidence": "Not validated: the control identifiers were read from the publishers' public contents pages, not checked against the purchased standard; 4 cloud controls of the 2026 second edition; which role each control addresses is unverified; the 2015 edition is not covered. Attestation-only delta on ISO/IEC 27001; never run on real evidence.",
+    "modules": "frameworks/management/iso_27017"
+   },
+   "iso_27018": {
+    "label": "experimental",
+    "evidence": "Not validated: the control identifiers were read from the publishers' public contents pages, not checked against the purchased standard; 25 Annex A controls of the 2019 second edition; the 2025 third edition is the separate key iso_27018_2025. Attestation-only delta on ISO/IEC 27001; never run on real evidence.",
+    "modules": "frameworks/privacy/iso_27018"
+   },
+   "iso_27018_2025": {
+    "label": "experimental",
+    "evidence": "Not validated: the 25 Annex A identifiers of the 2025 third edition were read from DIN's public contents page of the CEN draft adoption prEN ISO/IEC 27018:2026 (single source), not checked against the purchased standard; A.11.9 and A.11.10 are in the reverse order of 2019; the 2025-to-2019 correspondence is not public. Attestation-only delta on ISO/IEC 27001; never run on real evidence.",
+    "modules": "frameworks/privacy/iso_27018_2025"
+   },
    "iso_42001": {
     "label": "experimental"
    },
@@ -613,9 +628,6 @@
     "label": "experimental"
    },
    "tsa_pipeline": {
-    "label": "experimental"
-   },
-   "txramp": {
     "label": "experimental"
    },
    "txramp": {

@@ -58005,7 +58005,7 @@
        {
         "uuid": "d99cb3b0-8628-54e7-827a-a4bbe5cea581",
         "control-id": "cis_databases-CIS-1.1",
-        "description": "Evaluated by Rego package cis_oracle.installation_patches (benchmarks/cis/databases/oracle_legacy/modules/installation_patches.rego): Oracle version %s is not supported (end of support: %s)",
+        "description": "Evaluated by Rego package cis_oracle.installation_patches (benchmarks/cis/databases/oracle_legacy/modules/installation_patches.rego): Oracle version %v is not supported (end of support: %v)%s",
         "props": [
          {
           "name": "label",
@@ -58105,7 +58105,7 @@
        {
         "uuid": "5320de91-fc61-51fe-b807-e10ddc4ac25d",
         "control-id": "cis_databases-CIS-2.1.1",
-        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%s' has 'extproc' service enabled (CRITICAL: allows arbitrary code execution)",
+        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%v' has 'extproc' service enabled (CRITICAL: allows arbitrary code execution)",
         "props": [
          {
           "name": "label",
@@ -58130,7 +58130,7 @@
        {
         "uuid": "e8255662-a4e2-5874-84a2-1326de4974ed",
         "control-id": "cis_databases-CIS-2.1.2",
-        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%s' has ADMIN_RESTRICTIONS_%s=%s (should be 'ON')",
+        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%v' has ADMIN_RESTRICTIONS_%v=%v (should be 'ON')",
         "props": [
          {
           "name": "label",
@@ -58155,7 +58155,7 @@
        {
         "uuid": "4e4a0f8c-c926-559a-96fc-13b52367fcaf",
         "control-id": "cis_databases-CIS-2.1.3",
-        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%s' does not have logging enabled",
+        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%v' does not have logging enabled%s",
         "props": [
          {
           "name": "label",
@@ -58180,7 +58180,7 @@
        {
         "uuid": "6f52bb47-1698-5cd6-821d-574f416978f3",
         "control-id": "cis_databases-CIS-2.1.4",
-        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%s' is using default port 1521 (security through obscurity)",
+        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%v' is using default port 1521 (security through obscurity)",
         "props": [
          {
           "name": "label",
@@ -58205,7 +58205,7 @@
        {
         "uuid": "1e109c69-6078-5be2-8928-be27ea8c1f06",
         "control-id": "cis_databases-CIS-2.1.5",
-        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%s' is not password protected",
+        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%v' is not password protected%s",
         "props": [
          {
           "name": "label",
@@ -58230,7 +58230,7 @@
        {
         "uuid": "91150f4e-1792-51c8-a16d-b4f098db8986",
         "control-id": "cis_databases-CIS-2.1.6",
-        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%s' does not have VALID_NODE_CHECKING enabled",
+        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%v' does not have VALID_NODE_CHECKING enabled%s",
         "props": [
          {
           "name": "label",
@@ -101511,7 +101511,7 @@
      {
       "uuid": "dc840460-3cf4-5c82-ad43-65d9f9df7cbb",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cis_mysql.json",
-      "description": "Controls of cis_mysql evaluated by the Rego Policy Libraries (160 controls, 1 Rego modules).",
+      "description": "Controls of cis_mysql evaluated by the Rego Policy Libraries (163 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -105503,6 +105503,81 @@
          {
           "name": "label",
           "value": "cis.mysql_8#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis.mysql_8"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/mysql/cis_mysql_8.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f8fe76f3-d46a-5698-808b-1177890a8c68",
+        "control-id": "cis_mysql-cis.mysql_8-5",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence missing — mysql.%s.%s not collected",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis.mysql_8#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis.mysql_8"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/mysql/cis_mysql_8.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "676d99d2-f791-5b4a-baf6-160ae5132a0d",
+        "control-id": "cis_mysql-cis.mysql_8-6",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence invalid — mysql.%s.%s is not a boolean (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis.mysql_8#6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis.mysql_8"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/mysql/cis_mysql_8.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "60543af6-d9ad-584f-90a1-080f64d6f2e4",
+        "control-id": "cis_mysql-cis.mysql_8-7",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence invalid — mysql.%s.%s must be the server value \"ON\" or \"OFF\" (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis.mysql_8#7"
          },
          {
           "name": "rego-package",
@@ -158230,7 +158305,7 @@
        {
         "uuid": "b5df899a-6915-50bd-ba1d-0796f8de3ad4",
         "control-id": "cis_rhel_9-STIG-RHEL-09-231040",
-        "description": "Evaluated by Rego package cis_rhel9.storage_encryption (benchmarks/cis/rhel_9/storage_encryption_validation.rego): Swap is not encrypted — sensitive in-memory data may persist at rest",
+        "description": "Evaluated by Rego package cis_rhel9.storage_encryption (benchmarks/cis/rhel_9/storage_encryption_validation.rego): Swap is not encrypted — sensitive in-memory data may persist at rest%s",
         "props": [
          {
           "name": "label",
@@ -177147,7 +177222,7 @@
        {
         "uuid": "8ab88ba8-b5ed-5d47-9265-8c1be9d94828",
         "control-id": "cis_saas-CIS-4.5.1",
-        "description": "Evaluated by Rego package cis_m365.exchange (benchmarks/cis/saas/m365/exchange_validation.rego): evidence missing — verified_domains not collected",
+        "description": "Evaluated by Rego package cis_m365.exchange (benchmarks/cis/saas/m365/exchange_validation.rego): evidence invalid — verified_domains %q is_initial is not a boolean (got %s); the domain is checked as customer-owned",
         "props": [
          {
           "name": "label",
@@ -365012,7 +365087,7 @@
        {
         "uuid": "2a9687fc-e337-5d46-84a9-7f53f5525426",
         "control-id": "enforcement_aap-aac.aap.policy-2",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not in the approved allowlist %v.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -365037,7 +365112,7 @@
        {
         "uuid": "c9b76d41-f31c-5e74-98e0-9c98d8bee4ea",
         "control-id": "enforcement_aap-aac.aap.policy-3",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' looks like a secret — pass it through a credential or Ansible Vault, not extra_vars.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not in the approved allowlist %v.",
         "props": [
          {
           "name": "label",
@@ -365062,7 +365137,7 @@
        {
         "uuid": "a74ab2e4-2ba6-511c-ab4c-062ee0cf5e68",
         "control-id": "enforcement_aap-aac.aap.policy-4",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' value '%s' does not match the required format %s.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' looks like a secret — pass it through a credential or Ansible Vault, not extra_vars.",
         "props": [
          {
           "name": "label",
@@ -365087,7 +365162,7 @@
        {
         "uuid": "a90b6a11-e14c-590d-a735-8a067c063b49",
         "control-id": "enforcement_aap-aac.aap.policy-5",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not permitted for teams %v (permitted: %v).",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' value '%s' does not match the required format %s.",
         "props": [
          {
           "name": "label",
@@ -365112,7 +365187,7 @@
        {
         "uuid": "0ffe29cb-4adc-57e7-b4be-b51f6f398ac3",
         "control-id": "enforcement_aap-aac.aap.policy-6",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): User's teams %v have no extra_vars binding and unbound use is disabled.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not permitted for teams %v (permitted: %v).",
         "props": [
          {
           "name": "label",
@@ -365137,7 +365212,7 @@
        {
         "uuid": "f23f5e1b-a289-5dfe-8c2f-8ef7db8fc8d2",
         "control-id": "enforcement_aap-aac.aap.policy-7",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/naming_and_source.rego): Project branch '%s' is not approved for execution (allowed: %v).",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -365151,7 +365226,7 @@
          {
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "enforcement/aap/naming_and_source.rego"
+          "value": "enforcement/aap/extra_vars_control.rego"
          },
          {
           "name": "implementation-status",
@@ -365162,7 +365237,7 @@
        {
         "uuid": "9fe65fa1-1609-50ba-b685-fb9599edc851",
         "control-id": "enforcement_aap-aac.aap.policy-8",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/naming_and_source.rego): Project is pinned to commit %s rather than a named branch — automation must run from a reviewable ref.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): User's teams %v have no extra_vars binding and unbound use is disabled.",
         "props": [
          {
           "name": "label",
@@ -365176,7 +365251,7 @@
          {
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "enforcement/aap/naming_and_source.rego"
+          "value": "enforcement/aap/extra_vars_control.rego"
          },
          {
           "name": "implementation-status",
@@ -367812,7 +367887,7 @@
      {
       "uuid": "99a71239-2365-5ec4-a1ac-8b92716bc904",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/enforcement_supply_chain.json",
-      "description": "Controls of enforcement_supply_chain evaluated by the Rego Policy Libraries (28 controls, 1 Rego modules).",
+      "description": "Controls of enforcement_supply_chain evaluated by the Rego Policy Libraries (30 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -367849,11 +367924,61 @@
        {
         "uuid": "da3a4bd4-3ea4-5c20-b28e-5552cf683d92",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-2",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SLSA: Build provenance attestation is missing",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SLSA: evidence invalid - input.%s is not a boolean (got %s)",
         "props": [
          {
           "name": "label",
           "value": "supply_chain.slsa#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "supply_chain.slsa"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/supply_chain/slsa_governance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9f6c4d68-943f-5cae-bef3-77f28e9708da",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa-3",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): License: evidence invalid - input.sbom.components[%d].license_exemption_approved is not a boolean (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "supply_chain.slsa#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "supply_chain.slsa"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/supply_chain/slsa_governance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "973ba9ce-dfeb-583a-be09-9ee71abd6883",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa-4",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SLSA: Build provenance attestation is missing",
+        "props": [
+         {
+          "name": "label",
+          "value": "supply_chain.slsa#4"
          },
          {
           "name": "rego-package",
@@ -367897,13 +368022,13 @@
         ]
        },
        {
-        "uuid": "9f6c4d68-943f-5cae-bef3-77f28e9708da",
-        "control-id": "enforcement_supply_chain-supply_chain.slsa-3",
+        "uuid": "038f2ba1-db48-5154-957d-ab5be5742875",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa-5",
         "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SLSA Level %d: Required minimum SLSA level not met (current: %d)",
         "props": [
          {
           "name": "label",
-          "value": "supply_chain.slsa#3"
+          "value": "supply_chain.slsa#5"
          },
          {
           "name": "rego-package",
@@ -367972,59 +368097,9 @@
         ]
        },
        {
-        "uuid": "973ba9ce-dfeb-583a-be09-9ee71abd6883",
-        "control-id": "enforcement_supply_chain-supply_chain.slsa-4",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Signing: Artifact is not signed (Cosign/Sigstore signature missing)",
-        "props": [
-         {
-          "name": "label",
-          "value": "supply_chain.slsa#4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "supply_chain.slsa"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "enforcement/supply_chain/slsa_governance.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "038f2ba1-db48-5154-957d-ab5be5742875",
-        "control-id": "enforcement_supply_chain-supply_chain.slsa-5",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Signing: Artifact signature verification failed",
-        "props": [
-         {
-          "name": "label",
-          "value": "supply_chain.slsa#5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "supply_chain.slsa"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "enforcement/supply_chain/slsa_governance.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "ec7a9e2b-bbc6-5aae-8ac4-38c350b78d9f",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-6",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Signing: Signing identity not from an approved OIDC provider",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Signing: Artifact is not signed (Cosign/Sigstore signature missing)",
         "props": [
          {
           "name": "label",
@@ -368049,7 +368124,7 @@
        {
         "uuid": "928c13e7-74d5-5010-b9c6-72a64e982472",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-7",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: No SBOM attached to artifact (SPDX or CycloneDX required)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Signing: Artifact signature verification failed",
         "props": [
          {
           "name": "label",
@@ -368074,7 +368149,7 @@
        {
         "uuid": "6ae1a120-1a08-54f9-859d-c94d72e74bee",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-8",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM format not recognized (expected SPDX-2.x or CycloneDX-1.x)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Signing: Signing identity not from an approved OIDC provider",
         "props": [
          {
           "name": "label",
@@ -368099,7 +368174,7 @@
        {
         "uuid": "2b1fe43f-af93-5671-a7c1-6d2b067cbca3",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-9",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM contains no components (empty bill of materials)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: No SBOM attached to artifact (SPDX or CycloneDX required)",
         "props": [
          {
           "name": "label",
@@ -368124,7 +368199,7 @@
        {
         "uuid": "05b293ab-18b7-5dd8-a5d1-72709b725825",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-10",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM missing required field 'document_namespace'",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM format not recognized (expected SPDX-2.x or CycloneDX-1.x)",
         "props": [
          {
           "name": "label",
@@ -368149,7 +368224,7 @@
        {
         "uuid": "8428f672-e60a-5af6-9db4-1996fd0f6fba",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-11",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM missing required field 'creation_timestamp'",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM contains no components (empty bill of materials)",
         "props": [
          {
           "name": "label",
@@ -368174,7 +368249,7 @@
        {
         "uuid": "726ec16c-78ee-5668-a527-387c43246667",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-12",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM components are missing PURL (Package URL) identifiers",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM missing required field 'document_namespace'",
         "props": [
          {
           "name": "label",
@@ -368199,7 +368274,7 @@
        {
         "uuid": "5ed99eec-1ad8-5e98-b2a7-997726fd5bdb",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-13",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM components missing license declarations",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM missing required field 'creation_timestamp'",
         "props": [
          {
           "name": "label",
@@ -368224,7 +368299,7 @@
        {
         "uuid": "6b7ff74b-68da-5969-94b9-7ac3fbd8de93",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-14",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: Floating version constraint '%s' found in %s (pin to exact version)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM components are missing PURL (Package URL) identifiers",
         "props": [
          {
           "name": "label",
@@ -368249,7 +368324,7 @@
        {
         "uuid": "1b712b39-b4eb-5708-bbba-3b9edf02aee8",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-15",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s has known CVE %s (CVSS %.1f — %s)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM components missing license declarations",
         "props": [
          {
           "name": "label",
@@ -368274,7 +368349,7 @@
        {
         "uuid": "2eda7933-d69c-5349-aae8-3cf2d6daa828",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-16",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: Floating version constraint '%s' found in %s (pin to exact version)",
         "props": [
          {
           "name": "label",
@@ -368299,7 +368374,7 @@
        {
         "uuid": "d7f2c0f7-a08b-5c51-bc9f-11caa66fa94d",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-17",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s has critical CVE %s with no exemption",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s has known CVE %s (CVSS %.1f — %s)",
         "props": [
          {
           "name": "label",
@@ -368324,7 +368399,7 @@
        {
         "uuid": "772f52fc-7377-586d-a422-57c4594e1f1b",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-18",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): License: %s uses %s (strong copyleft — legal review required for commercial distribution)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored",
         "props": [
          {
           "name": "label",
@@ -368349,7 +368424,7 @@
        {
         "uuid": "081a1b9d-05b5-527c-aa0e-41709dd0e978",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-19",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): License: %s has no license declaration (unknown license risk)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s has critical CVE %s with no exemption",
         "props": [
          {
           "name": "label",
@@ -368374,7 +368449,7 @@
        {
         "uuid": "684db688-e1bf-57a1-8ee1-ef1b65df51c5",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-20",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Build source URI missing from provenance (cannot verify repository)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): License: %s uses %s (strong copyleft — legal review required for commercial distribution)",
         "props": [
          {
           "name": "label",
@@ -368399,7 +368474,7 @@
        {
         "uuid": "2aca7685-d73d-5154-be21-54581f2e68f0",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-21",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: policy.expected_source_uri_prefix is not set (source URI cannot be verified)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): License: %s has no license declaration (unknown license risk)",
         "props": [
          {
           "name": "label",
@@ -368424,7 +368499,7 @@
        {
         "uuid": "3cb1818b-9354-5134-8f7c-43fac8618cf2",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-22",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Build source URI does not match expected repository",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Build source URI missing from provenance (cannot verify repository)",
         "props": [
          {
           "name": "label",
@@ -368449,7 +368524,7 @@
        {
         "uuid": "70c348d3-b5ad-5a96-9d4d-ea4e060d4521",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-23",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Build triggered from unprotected ref (branch builds not allowed for releases)",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: policy.expected_source_uri_prefix is not set (source URI cannot be verified)",
         "props": [
          {
           "name": "label",
@@ -368474,7 +368549,7 @@
        {
         "uuid": "fa13d54f-ab56-50e3-97a1-f392498d3c8e",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-24",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Provenance predicate type not SLSA v1.0",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Build source URI does not match expected repository",
         "props": [
          {
           "name": "label",
@@ -368499,11 +368574,61 @@
        {
         "uuid": "5afcc98b-f7cf-5e3f-a122-0ebc87e5c00b",
         "control-id": "enforcement_supply_chain-supply_chain.slsa-25",
-        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Builder identity not in approved builder registry",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Build triggered from unprotected ref (branch builds not allowed for releases)",
         "props": [
          {
           "name": "label",
           "value": "supply_chain.slsa#25"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "supply_chain.slsa"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/supply_chain/slsa_governance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0f0507ff-e74e-58eb-af58-cf88de2d6484",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa-26",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Provenance predicate type not SLSA v1.0",
+        "props": [
+         {
+          "name": "label",
+          "value": "supply_chain.slsa#26"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "supply_chain.slsa"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/supply_chain/slsa_governance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c5a9b844-6ee4-5fa6-b525-6b4a31c2877b",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa-27",
+        "description": "Evaluated by Rego package supply_chain.slsa (enforcement/supply_chain/slsa_governance.rego): Provenance: Builder identity not in approved builder registry",
+        "props": [
+         {
+          "name": "label",
+          "value": "supply_chain.slsa#27"
          },
          {
           "name": "rego-package",
@@ -422649,6 +422774,1398 @@
       ]
      },
      {
+      "uuid": "f40511d1-b5c8-55dc-8d9e-ed80922d6cc2",
+      "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/iso_27017.json",
+      "description": "Controls of iso_27017 evaluated by the Rego Policy Libraries (4 controls, 1 Rego modules).",
+      "props": [
+       {
+        "name": "framework",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iso_27017"
+       }
+      ],
+      "implemented-requirements": [
+       {
+        "uuid": "824a9b8c-0176-50d5-a099-716ecbf8dc99",
+        "control-id": "iso_27017-ISO-IEC-27017-5.38",
+        "description": "Evaluated by Rego package iso_27017.index (frameworks/management/iso_27017/iso_27017_index.rego): evaluated in frameworks/management/iso_27017/iso_27017_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27017 5.38"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27017.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso_27017/iso_27017_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "96c983d5-89ef-5d57-a771-066947038fc6",
+        "control-id": "iso_27017-ISO-IEC-27017-5.39",
+        "description": "Evaluated by Rego package iso_27017.index (frameworks/management/iso_27017/iso_27017_index.rego): evaluated in frameworks/management/iso_27017/iso_27017_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27017 5.39"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27017.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso_27017/iso_27017_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5e7478f6-3090-535a-b9fa-2a2cbe059c83",
+        "control-id": "iso_27017-ISO-IEC-27017-8.35",
+        "description": "Evaluated by Rego package iso_27017.index (frameworks/management/iso_27017/iso_27017_index.rego): evaluated in frameworks/management/iso_27017/iso_27017_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27017 8.35"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27017.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso_27017/iso_27017_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "68f1198d-760f-5113-8169-08cb8a4f3456",
+        "control-id": "iso_27017-ISO-IEC-27017-8.36",
+        "description": "Evaluated by Rego package iso_27017.index (frameworks/management/iso_27017/iso_27017_index.rego): evaluated in frameworks/management/iso_27017/iso_27017_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27017 8.36"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27017.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso_27017/iso_27017_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "uuid": "44dcf96a-5ad5-5b63-859e-f654bc7de877",
+      "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/iso_27018.json",
+      "description": "Controls of iso_27018 evaluated by the Rego Policy Libraries (25 controls, 1 Rego modules).",
+      "props": [
+       {
+        "name": "framework",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iso_27018"
+       }
+      ],
+      "implemented-requirements": [
+       {
+        "uuid": "c812b99d-31bf-5641-8c45-e37243764b2f",
+        "control-id": "iso_27018-ISO-IEC-27018-A.2.1",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.2.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "15a5cf62-06c2-5115-a8c5-3a3f9e742406",
+        "control-id": "iso_27018-ISO-IEC-27018-A.3.1",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.3.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "65d1834f-c2dc-5e54-a7b6-5b4b7efb762b",
+        "control-id": "iso_27018-ISO-IEC-27018-A.3.2",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.3.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "28229cae-db6c-5134-962d-efb3e564b2cb",
+        "control-id": "iso_27018-ISO-IEC-27018-A.5.1",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.5.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ee62c14d-f429-5950-af2d-233e044b386e",
+        "control-id": "iso_27018-ISO-IEC-27018-A.6.1",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.6.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "75172c19-78c1-5498-bfdf-c4fb31d70e5c",
+        "control-id": "iso_27018-ISO-IEC-27018-A.6.2",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.6.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ebe9c191-f6ab-5830-8ee1-6ffe4b5beb98",
+        "control-id": "iso_27018-ISO-IEC-27018-A.8.1",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.8.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1b667885-5679-5a65-9075-9e6f8c0afae9",
+        "control-id": "iso_27018-ISO-IEC-27018-A.10.1",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.10.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e679a595-ec52-510d-8c82-6e25af7e1a5e",
+        "control-id": "iso_27018-ISO-IEC-27018-A.10.2",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.10.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3388fa17-9052-5d22-b8ef-2bb33168b070",
+        "control-id": "iso_27018-ISO-IEC-27018-A.10.3",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.10.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e218871e-ee6f-50f4-b7bf-da750764818e",
+        "control-id": "iso_27018-ISO-IEC-27018-A.11.1",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.11.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "594f1632-1890-5a35-9b26-e213a17f9473",
+        "control-id": "iso_27018-ISO-IEC-27018-A.11.2",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.11.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b72e6419-426d-579e-a4a2-e4182cb084fa",
+        "control-id": "iso_27018-ISO-IEC-27018-A.11.3",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.11.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6d0b782a-32e4-57d5-bfb9-19d3688d6945",
+        "control-id": "iso_27018-ISO-IEC-27018-A.11.4",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.11.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "90ff9225-8afb-556a-9221-67c88520e6ee",
+        "control-id": "iso_27018-ISO-IEC-27018-A.11.5",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.11.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "785a1fb6-567d-5855-a01a-c13f2b76d87e",
+        "control-id": "iso_27018-ISO-IEC-27018-A.11.6",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.11.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "58637422-6d0f-5b55-a302-9d4d5515669f",
+        "control-id": "iso_27018-ISO-IEC-27018-A.11.7",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.11.7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0b557aef-3ebc-5060-8844-a6d48dc2ecfc",
+        "control-id": "iso_27018-ISO-IEC-27018-A.11.8",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.11.8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c15f5185-3f52-54f1-b687-655ca4b82a83",
+        "control-id": "iso_27018-ISO-IEC-27018-A.11.9",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.11.9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "191facba-a815-5b75-a6a1-5e3d49739734",
+        "control-id": "iso_27018-ISO-IEC-27018-A.11.10",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.11.10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ea585ad2-bce7-5977-8649-f2d15c7f6ff2",
+        "control-id": "iso_27018-ISO-IEC-27018-A.11.11",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.11.11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f4bf9eff-fc61-5061-9d96-e51777fe84bf",
+        "control-id": "iso_27018-ISO-IEC-27018-A.11.12",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.11.12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "80c27245-9356-5b46-bbf9-083d7ee89d5c",
+        "control-id": "iso_27018-ISO-IEC-27018-A.11.13",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.11.13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b3748c13-1818-5a98-ad14-a9e4322579f8",
+        "control-id": "iso_27018-ISO-IEC-27018-A.12.1",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.12.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "cf69e5af-96b5-51d5-be24-6606d70af14e",
+        "control-id": "iso_27018-ISO-IEC-27018-A.12.2",
+        "description": "Evaluated by Rego package iso_27018.index (frameworks/privacy/iso_27018/iso_27018_index.rego): evaluated in frameworks/privacy/iso_27018/iso_27018_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018 A.12.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018/iso_27018_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "uuid": "8fb64e63-b14c-5849-9e08-56ce41c2225c",
+      "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/iso_27018_2025.json",
+      "description": "Controls of iso_27018_2025 evaluated by the Rego Policy Libraries (25 controls, 1 Rego modules).",
+      "props": [
+       {
+        "name": "framework",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iso_27018_2025"
+       }
+      ],
+      "implemented-requirements": [
+       {
+        "uuid": "4aad14fa-22d4-563e-b1e4-d876247f659a",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.2.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.2.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ae8455fe-a17d-5a96-ad9b-18366b9c0bd2",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.3.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.3.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2c12b429-bee9-5a2f-85ed-6bb1a355439f",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.3.2",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.3.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6297067e-97e8-5392-a9fc-5c6a4dbc54f4",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.5.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.5.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b964e2f8-278b-555e-9842-ec730a428529",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.6.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.6.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b1400729-a50f-5ef1-baef-8f400705c76c",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.6.2",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.6.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d8943ba7-9053-563b-a7e6-d47ddeaf756f",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.8.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.8.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e71397cf-5506-50bd-9fa0-edb10223755b",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.10.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.10.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e2f5ec17-3580-501a-88a0-afe06a312b0e",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.10.2",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.10.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f1eabef9-546e-590e-a55d-0456813186d6",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.10.3",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.10.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2e4ccc8d-8b08-5296-bc56-de2cf8d88921",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "87f1cfae-c8ce-5754-92a2-633cdb750c2a",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.2",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "be33547b-6c08-52f2-b4e5-0284922c0d13",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.3",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "cd256556-207c-5765-9cfe-7568a63ddd0b",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.4",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "be0ca1f1-4818-52e2-a21b-9378e11682dc",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.5",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e9428564-18bf-5444-8ad0-08c3b9d18ce7",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.6",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "41cdd2b6-513b-5b1c-8071-116c92cd00b6",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.7",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "07521f04-a6c7-53dc-a65a-cf3be6fe6e24",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.8",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6bad6927-3003-5551-a712-b49a6f03fd1b",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.9",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "87be830e-8942-5d7c-8122-538144530302",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.10",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3c86cc24-b3a2-5b5d-af33-83f7b33fd60a",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.11",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "475ff4fe-73ec-5396-8ac5-8580fa0a07e1",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.12",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5cd12335-1608-541d-9f8a-f789150356c7",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.11.13",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.11.13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "635f9402-81eb-5673-8c7a-0c166e46ae05",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.12.1",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.12.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e8f8fb5c-ac93-53d3-a5f8-ce5c76c8aa91",
+        "control-id": "iso_27018_2025-ISO-IEC-27018-2025-A.12.2",
+        "description": "Evaluated by Rego package iso_27018_2025.index (frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego): evaluated in frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego by a table-driven rule (id from the module's CONTROL_INDEX)",
+        "props": [
+         {
+          "name": "label",
+          "value": "ISO/IEC 27018:2025 A.12.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso_27018_2025.index"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       }
+      ]
+     },
+     {
       "uuid": "6d34aff7-0068-5862-acf4-0842ea9aebad",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/iso_42001.json",
       "description": "Controls of iso_42001 evaluated by the Rego Policy Libraries (38 controls, 1 Rego modules).",
@@ -432624,7 +434141,7 @@
      {
       "uuid": "3a3371a1-dc4a-58b3-8787-00b7e38bbda2",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/nerc_cip.json",
-      "description": "Controls of nerc_cip evaluated by the Rego Policy Libraries (241 controls, 15 Rego modules).",
+      "description": "Controls of nerc_cip evaluated by the Rego Policy Libraries (243 controls, 15 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -434486,7 +436003,7 @@
        {
         "uuid": "fcead734-3623-52b1-a033-14f8cd716f02",
         "control-id": "nerc_cip-nerc_cip.cip_005-8",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 2 remote access encrypted",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 1 intermediate system",
         "props": [
          {
           "name": "label",
@@ -434511,7 +436028,7 @@
        {
         "uuid": "fc602680-5886-562a-bd26-391904e50197",
         "control-id": "nerc_cip-nerc_cip.cip_005-9",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 3 remote access mfa",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 2 remote access encrypted",
         "props": [
          {
           "name": "label",
@@ -434536,7 +436053,7 @@
        {
         "uuid": "2db408d3-79b6-57ed-b033-b22d09039f0d",
         "control-id": "nerc_cip-nerc_cip.cip_005-10",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 supporting session monitoring",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 3 remote access mfa",
         "props": [
          {
           "name": "label",
@@ -434561,11 +436078,36 @@
        {
         "uuid": "61e948b1-0165-5e29-a869-e8c34e9f6167",
         "control-id": "nerc_cip-nerc_cip.cip_005-11",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 supporting session timeout",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 supporting session monitoring",
         "props": [
          {
           "name": "label",
           "value": "nerc_cip.cip_005#11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_005"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "bff02b68-ed73-506c-91ea-5e3b27110cbb",
+        "control-id": "nerc_cip-nerc_cip.cip_005-12",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 supporting session timeout",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_005#12"
          },
          {
           "name": "rego-package",
@@ -437836,7 +439378,7 @@
        {
         "uuid": "9505c393-f2c1-5af2-9e77-4d2743b8a353",
         "control-id": "nerc_cip-nerc_cip.cip_013-11",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R2 vendor contracts",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R2 supporting vendor notification monitoring",
         "props": [
          {
           "name": "label",
@@ -437861,11 +439403,36 @@
        {
         "uuid": "e749c6be-e68d-59b3-bd2e-6f1b069f13e3",
         "control-id": "nerc_cip-nerc_cip.cip_013-12",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R3 plan review current",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R2 vendor contracts",
         "props": [
          {
           "name": "label",
           "value": "nerc_cip.cip_013#12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_013"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6754b251-7b5d-5cdb-b74f-330963a70de9",
+        "control-id": "nerc_cip-nerc_cip.cip_013-13",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R3 plan review current",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_013#13"
          },
          {
           "name": "rego-package",
@@ -607953,7 +609520,7 @@
      {
       "uuid": "c20945bd-9d12-5493-87d3-de05c2657989",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/swift_csp.json",
-      "description": "Controls of swift_csp evaluated by the Rego Policy Libraries (23 controls, 1 Rego modules).",
+      "description": "Controls of swift_csp evaluated by the Rego Policy Libraries (36 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -607963,13 +609530,13 @@
       ],
       "implemented-requirements": [
        {
-        "uuid": "c009464f-9a25-5b62-97c2-b8177b35f75f",
-        "control-id": "swift_csp-SWIFT-CSP-1.1-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): SWIFT infrastructure not isolated in a secure zone separate from general IT",
+        "uuid": "b2fa64bc-a7a0-5e4b-acc1-735049235d80",
+        "control-id": "swift_csp-1.1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Swift infrastructure not isolated in a secure zone separate from the general IT environment",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 1.1(M)"
+          "value": "1.1"
          },
          {
           "name": "rego-package",
@@ -607988,13 +609555,13 @@
         ]
        },
        {
-        "uuid": "adb32cf0-49f1-5301-8c4d-7b93673023d3",
-        "control-id": "swift_csp-SWIFT-CSP-1.2-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): OS privileged accounts on SWIFT systems not restricted to minimum required",
+        "uuid": "c5070d56-a8d0-582e-af3a-8b0dd2f174d3",
+        "control-id": "swift_csp-1.2",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Administrator-level OS accounts on in-scope systems not restricted to the minimum required",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 1.2(M)"
+          "value": "1.2"
          },
          {
           "name": "rego-package",
@@ -608013,13 +609580,13 @@
         ]
        },
        {
-        "uuid": "481be288-b59b-570c-adec-b466701513cd",
-        "control-id": "swift_csp-SWIFT-CSP-1.3-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Virtualisation platform hosting SWIFT components not hardened",
+        "uuid": "60e95371-0a13-5cdf-b495-8f05cea204ce",
+        "control-id": "swift_csp-1.3",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Virtualisation platform hosting in-scope components not hardened",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 1.3(M)"
+          "value": "1.3"
          },
          {
           "name": "rego-package",
@@ -608038,13 +609605,13 @@
         ]
        },
        {
-        "uuid": "d2739bbd-85ac-5e2b-971b-8403342b4ce9",
-        "control-id": "swift_csp-SWIFT-CSP-1.4-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Internet access not restricted from SWIFT infrastructure zone",
+        "uuid": "e6f5b45e-5ec8-5576-b0e6-997e3b855e5f",
+        "control-id": "swift_csp-1.4",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Direct internet access from the secure zone and operator PCs not controlled",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 1.4(M)"
+          "value": "1.4"
          },
          {
           "name": "rego-package",
@@ -608063,13 +609630,13 @@
         ]
        },
        {
-        "uuid": "8ff83b9f-6149-57ee-afe8-f41ad24f6b23",
-        "control-id": "swift_csp-SWIFT-CSP-2.1-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): SWIFT data flows within internal network not protected with encryption",
+        "uuid": "d7119428-3294-5921-81b7-5505487fa55c",
+        "control-id": "swift_csp-1.5",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Customer connectivity infrastructure not isolated in a secure zone",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.1(M)"
+          "value": "1.5"
          },
          {
           "name": "rego-package",
@@ -608088,13 +609655,13 @@
         ]
        },
        {
-        "uuid": "820a70dc-8afa-5d37-8cfc-f5470b14ea84",
-        "control-id": "swift_csp-SWIFT-CSP-2.2-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): SWIFT software components not updated with latest security patches",
+        "uuid": "f0784619-bb8f-5d0d-9d05-5a1bb1439f1e",
+        "control-id": "swift_csp-2.1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Data flows between Swift-related components not protected for confidentiality",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.2(M)"
+          "value": "2.1"
          },
          {
           "name": "rego-package",
@@ -608113,13 +609680,13 @@
         ]
        },
        {
-        "uuid": "aeb80b53-3629-5a36-a45a-9fdd089daf98",
-        "control-id": "swift_csp-SWIFT-CSP-2.3-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Security hardening baseline not applied to SWIFT infrastructure systems",
+        "uuid": "e344d977-cd0c-5cc8-a74b-33a6f635ec32",
+        "control-id": "swift_csp-2.10",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Application hardening not applied to interfaces and connectors in the secure zone",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.3(M)"
+          "value": "2.10"
          },
          {
           "name": "rego-package",
@@ -608138,13 +609705,13 @@
         ]
        },
        {
-        "uuid": "13ae2973-131a-5a81-a448-e6250a78ebf0",
-        "control-id": "swift_csp-SWIFT-CSP-2.4-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Data flows between SWIFT infrastructure and back-office systems not encrypted",
+        "uuid": "f5d6bda0-5cf0-5843-a974-c59cbeb1de12",
+        "control-id": "swift_csp-2.11A",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): RMA controls restricting traffic to effective business counterparties not implemented",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.4(M)"
+          "value": "2.11A"
          },
          {
           "name": "rego-package",
@@ -608163,13 +609730,13 @@
         ]
        },
        {
-        "uuid": "193137d8-d244-5c19-943e-c85682c9bc1a",
-        "control-id": "swift_csp-SWIFT-CSP-2.5-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): SWIFT messages not integrity-protected for external transmission",
+        "uuid": "1312d436-4359-558d-87a3-d27aea06ce6b",
+        "control-id": "swift_csp-2.2",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): In-scope hardware and software outside vendor support or missing mandatory updates",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.5(M)"
+          "value": "2.2"
          },
          {
           "name": "rego-package",
@@ -608188,13 +609755,13 @@
         ]
        },
        {
-        "uuid": "24c1099d-0cd7-51ab-9554-1e5272ea9cdc",
-        "control-id": "swift_csp-SWIFT-CSP-2.6-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Operator sessions to SWIFT systems not encrypted",
+        "uuid": "68898d82-80f8-56d2-b75c-7ec2e58828d5",
+        "control-id": "swift_csp-2.3",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Hardening baseline not applied to in-scope systems",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.6(M)"
+          "value": "2.3"
          },
          {
           "name": "rego-package",
@@ -608213,13 +609780,13 @@
         ]
        },
        {
-        "uuid": "b3b4d0b2-6cbe-55fa-920b-b710198ef383",
-        "control-id": "swift_csp-SWIFT-CSP-2.7-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Vulnerability scanning of SWIFT infrastructure not conducted at least quarterly",
+        "uuid": "aa6bd7b1-3ef8-5cc6-b0e8-8b7a50ac1e9b",
+        "control-id": "swift_csp-2.4",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Flows between back-office first hops, bridging servers and the secure zone not protected for confidentiality, integrity and authentication",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.7(M)"
+          "value": "2.4"
          },
          {
           "name": "rego-package",
@@ -608238,13 +609805,13 @@
         ]
        },
        {
-        "uuid": "1555e42b-07b6-50a5-bb1b-354cc7579b2a",
-        "control-id": "swift_csp-SWIFT-CSP-2.8-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Outsourced SWIFT service provider not confirmed as CSCF compliant",
+        "uuid": "2d31f416-24eb-5049-b70c-41e7796a0b69",
+        "control-id": "swift_csp-2.5A",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Sensitive Swift data stored outside the secure zone not protected",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.8(M)"
+          "value": "2.5A"
          },
          {
           "name": "rego-package",
@@ -608263,13 +609830,13 @@
         ]
        },
        {
-        "uuid": "70f93574-ef14-5c11-b90a-7eee7cd5afe0",
-        "control-id": "swift_csp-SWIFT-CSP-4.1-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Strong password policy not enforced for all SWIFT system accounts",
+        "uuid": "e46496b8-25df-5146-8a01-0c7a4891e827",
+        "control-id": "swift_csp-2.6",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Interactive operator sessions not protected by a cryptographic protocol",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 4.1(M)"
+          "value": "2.6"
          },
          {
           "name": "rego-package",
@@ -608288,13 +609855,13 @@
         ]
        },
        {
-        "uuid": "f7024205-8577-5b98-9a7e-440108723faa",
-        "control-id": "swift_csp-SWIFT-CSP-5.1-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Least privilege not enforced for access to SWIFT systems",
+        "uuid": "6fd567b5-a3f7-5476-8036-09934b8cc10a",
+        "control-id": "swift_csp-2.7",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Vulnerability scanning not performed at least annually or after a significant change",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 5.1(M)"
+          "value": "2.7"
          },
          {
           "name": "rego-package",
@@ -608313,13 +609880,13 @@
         ]
        },
        {
-        "uuid": "df4fb328-9cd1-5e97-b2cb-4d10bf289692",
-        "control-id": "swift_csp-SWIFT-CSP-5.2-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Hardware authentication tokens not used for SWIFT Business Application access",
+        "uuid": "43839e69-86f4-5a28-ba2a-bdd491e9ce14",
+        "control-id": "swift_csp-2.8",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Outsourced Swift service provider not confirmed as meeting the CSCF",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 5.2(M)"
+          "value": "2.8"
          },
          {
           "name": "rego-package",
@@ -608338,13 +609905,13 @@
         ]
        },
        {
-        "uuid": "3e0ef7fb-0d9a-5418-bedc-9ee899a69e89",
-        "control-id": "swift_csp-SWIFT-CSP-5.4-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Stored credentials for SWIFT systems not encrypted",
+        "uuid": "0eb5d614-1364-5876-a0b2-01cad75fe9ec",
+        "control-id": "swift_csp-2.9",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Controls to detect, prevent or validate outbound transactions within normal business bounds not implemented",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 5.4(M)"
+          "value": "2.9"
          },
          {
           "name": "rego-package",
@@ -608363,13 +609930,13 @@
         ]
        },
        {
-        "uuid": "bfc0573d-8cbc-5eef-b88e-dc00799c05dc",
-        "control-id": "swift_csp-SWIFT-CSP-6.1-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Anti-malware software not deployed on all SWIFT infrastructure components",
+        "uuid": "c7cece79-009d-5b3e-8a7d-7fde6326156f",
+        "control-id": "swift_csp-3.1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Physical access to hosting sites and sensitive equipment not restricted",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 6.1(M)"
+          "value": "3.1"
          },
          {
           "name": "rego-package",
@@ -608388,13 +609955,13 @@
         ]
        },
        {
-        "uuid": "53ed738b-a5f2-58df-969d-4c1bd2834e3d",
-        "control-id": "swift_csp-SWIFT-CSP-6.4-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): All security events on SWIFT systems not captured in audit logs",
+        "uuid": "cdab21af-9d15-5c65-8ece-2dfa6f71c701",
+        "control-id": "swift_csp-4.1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Password policy covering length, complexity and validity not enforced on in-scope accounts",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 6.4(M)"
+          "value": "4.1"
          },
          {
           "name": "rego-package",
@@ -608413,13 +609980,13 @@
         ]
        },
        {
-        "uuid": "19447e53-f622-5ab1-b3d7-104c60d60b05",
-        "control-id": "swift_csp-SWIFT-CSP-7.1-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): SWIFT-specific cyber incident response plan not established",
+        "uuid": "14f2b0cd-a8a0-5fdf-8ff1-3cc64aa9ba0d",
+        "control-id": "swift_csp-4.2",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Multi-factor authentication not required for privileged access to in-scope systems",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 7.1(M)"
+          "value": "4.2"
          },
          {
           "name": "rego-package",
@@ -608438,13 +610005,13 @@
         ]
        },
        {
-        "uuid": "f58cdc8b-10ba-50c2-86f5-732e46a3452e",
-        "control-id": "swift_csp-SWIFT-CSP-7.2-M",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Annual security training not provided to personnel handling SWIFT systems",
+        "uuid": "759c6b11-169a-5f83-b465-7c37f55fd24d",
+        "control-id": "swift_csp-5.1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Least privilege not enforced for operator accounts",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 7.2(M)"
+          "value": "5.1"
          },
          {
           "name": "rego-package",
@@ -608463,13 +610030,13 @@
         ]
        },
        {
-        "uuid": "48ed715e-fbbd-53c2-a2c9-06dd73d024ff",
-        "control-id": "swift_csp-SWIFT-CSP-2.9-A",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Jump server not deployed for administrative access to SWIFT infrastructure",
+        "uuid": "6a9c598d-6b93-5490-bf97-cd0a3b1718aa",
+        "control-id": "swift_csp-5.2",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Token assignment, distribution and revocation not managed and tracked",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 2.9(A)"
+          "value": "5.2"
          },
          {
           "name": "rego-package",
@@ -608488,13 +610055,13 @@
         ]
        },
        {
-        "uuid": "70977beb-4635-5409-8ba4-3ec3332cb878",
-        "control-id": "swift_csp-SWIFT-CSP-6.2-A",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Transaction business controls not implemented to detect unusual payment patterns",
+        "uuid": "0d02b2c5-1e68-5318-acd6-fe8d18c62919",
+        "control-id": "swift_csp-5.3A",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Staff operating the Swift infrastructure not screened at appointment and periodically",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 6.2(A)"
+          "value": "5.3A"
          },
          {
           "name": "rego-package",
@@ -608513,13 +610080,338 @@
         ]
        },
        {
-        "uuid": "89731758-5a10-5f6e-8bc7-afe6f7c5282d",
-        "control-id": "swift_csp-SWIFT-CSP-6.3-A",
-        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Software integrity of SWIFT applications not verified after installation",
+        "uuid": "aaab67e7-73d8-589f-83cd-dc1c260be478",
+        "control-id": "swift_csp-5.4",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Recorded passwords not held in a protected physical or logical repository",
         "props": [
          {
           "name": "label",
-          "value": "SWIFT CSP 6.3(A)"
+          "value": "5.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f9d1ed29-ae66-5d56-8d0d-46cee7782f33",
+        "control-id": "swift_csp-6.1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Anti-malware not deployed on in-scope Windows systems",
+        "props": [
+         {
+          "name": "label",
+          "value": "6.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d24d4a4c-bb29-5873-bb55-728b81418b94",
+        "control-id": "swift_csp-6.2",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Software integrity of Swift-related components not checked at regular intervals",
+        "props": [
+         {
+          "name": "label",
+          "value": "6.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "81113496-9f22-5d3a-a8ea-ebfa7f26fbf4",
+        "control-id": "swift_csp-6.3",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Database integrity of transaction records not checked at regular intervals",
+        "props": [
+         {
+          "name": "label",
+          "value": "6.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "35e541c7-6212-54b5-bd8d-52e9d48630c3",
+        "control-id": "swift_csp-6.4",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Security events on in-scope components not captured in audit logs",
+        "props": [
+         {
+          "name": "label",
+          "value": "6.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "daf291ca-3936-5477-8582-3bf0b27ff53e",
+        "control-id": "swift_csp-6.5A",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Intrusion detection not implemented for network access to the Swift environment",
+        "props": [
+         {
+          "name": "label",
+          "value": "6.5A"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e7d5a2c0-4d17-5461-aef4-12721f08c8d9",
+        "control-id": "swift_csp-7.1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Cyber incident response plan covering the Swift environment not established",
+        "props": [
+         {
+          "name": "label",
+          "value": "7.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8dec45ec-baa7-5710-b1f1-1c8c4bbeddb1",
+        "control-id": "swift_csp-7.2",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Annual security awareness not provided to all staff with access to Swift-related systems",
+        "props": [
+         {
+          "name": "label",
+          "value": "7.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0cdf58fb-b1a1-53f8-8fd3-7983ae0509fa",
+        "control-id": "swift_csp-7.3A",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Penetration testing of the secure zone and Swift-related components not conducted regularly",
+        "props": [
+         {
+          "name": "label",
+          "value": "7.3A"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "686e5bb2-ba09-510e-a123-caf28ab0561f",
+        "control-id": "swift_csp-7.4A",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Scenario-based risk assessment not conducted regularly",
+        "props": [
+         {
+          "name": "label",
+          "value": "7.4A"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "be61179f-3d41-564a-a125-7022e456d9c7",
+        "control-id": "swift_csp-swift_csp.main-1",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "swift_csp.main#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a1cffaa0-7994-512e-b44b-d81dd935dbdd",
+        "control-id": "swift_csp-swift_csp.main-2",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "swift_csp.main#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b4bb4ca6-9449-58eb-95cf-7a01abcb9a68",
+        "control-id": "swift_csp-swift_csp.main-3",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "swift_csp.main#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "swift_csp.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/swift_csp/swift_csp_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c23b658f-9843-5c94-b85b-98059b0a573b",
+        "control-id": "swift_csp-swift_csp.main-4",
+        "description": "Evaluated by Rego package swift_csp.main (frameworks/financial/swift_csp/swift_csp_main.rego): Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "swift_csp.main#4"
          },
          {
           "name": "rego-package",

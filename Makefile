@@ -1,5 +1,5 @@
 # Rego Policy Libraries — Makefile
-# Requires: opa (CI tests 1.10.0 and 1.22.4), curl
+# Requires: opa (CI tests 1.10.0 and 1.23.0), curl
 
 OPA ?= opa
 
@@ -105,8 +105,10 @@ check-no-library-tests:
 
 # bad input never passes (#301): empty / missing / null / string-typed input, every input path the module's
 # sources read set to "false" / "true" / "no" / null (no fixture needed), and mutated all-pass fixtures, for every
-# entrypoint; fails only on a failure not in scripts/bad_input_known_failures.txt (to fix) and not accepted with
-# a reason in scripts/bad_input_accepted.txt (reviewed and right; an entry that no longer fails is an error).
+# framework entrypoint and every section package with compliance_report / report / compliant; fails on a failure
+# not in scripts/bad_input_known_failures.txt or scripts/bad_input_section_known_failures.txt (to fix) and not
+# accepted with a reason in scripts/bad_input_accepted.txt (reviewed and right), and on a listed or accepted
+# entry that no longer fails (the lists only shrink).
 # CONTRIBUTING.md, "Bad input never passes". The unit tests of the check scripts (scripts/tests/) run first.
 check-bad-input:
 	@OPA=$(OPA) python3 -m unittest discover -s scripts/tests -q
@@ -135,7 +137,8 @@ check-coverage:
 # the input schemas (schemas/input/) match their sources and pass their self-tests; the site catalog's sections
 # hold every policy file once and add up to the README policy count; the crosswalk framework maps match the
 # FedRAMP profiles, the GovRAMP and TX-RAMP maps and indexes match scripts/govramp_baselines.json and
-# scripts/txramp_baselines.json, the OWASP ASVS index matches scripts/owasp_asvs_requirements.json, and, for the
+# scripts/txramp_baselines.json, the OWASP ASVS index matches scripts/owasp_asvs_requirements.json, the ISO/IEC 27017 and
+# 27018 (2019 and 2025) indexes match scripts/iso_cloud_controls.json, and, for the
 # NIST-published maps,
 # their recorded map hash and pinned sources (no network)
 check-generated: check-no-data check-standards
@@ -150,6 +153,7 @@ check-generated: check-no-data check-standards
 	@OPA=$(OPA) python3 scripts/gen_txramp_framework_maps.py --check
 	@OPA=$(OPA) python3 scripts/gen_owasp_asvs_index.py --check
 	@OPA=$(OPA) python3 scripts/gen_ens_index.py --check
+	@OPA=$(OPA) python3 scripts/gen_iso_cloud_index.py --check
 	@python3 scripts/gen_nist_framework_maps.py --check
 
 # one JSON Schema per framework key for the facts its module reads, generated from the rule tables, the collector

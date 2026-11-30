@@ -2633,6 +2633,11 @@
         "id": "cis_os-5.1.2_stmt",
         "name": "statement",
         "prose": "owner, group, and mode of SSH private host key files must be tightened"
+       },
+       {
+        "id": "cis_os-5.1.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "owner, group, and mode of SSH private host key files must be tightened"
        }
       ],
       "class": "security"
@@ -2665,6 +2670,11 @@
        {
         "id": "cis_os-5.1.3_stmt",
         "name": "statement",
+        "prose": "owner, group, and mode of SSH public host key files must be tightened"
+       },
+       {
+        "id": "cis_os-5.1.3_obj.1",
+        "name": "assessment-objective",
         "prose": "owner, group, and mode of SSH public host key files must be tightened"
        }
       ],

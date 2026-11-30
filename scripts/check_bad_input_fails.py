@@ -2,7 +2,25 @@
 """Bad input never passes (issue #301): every compliance_report entrypoint, evaluated on input that is empty,
 missing fields, null, or carries strings where numbers or booleans belong, must not report a pass.
 
-Entrypoints come from the wasm build's discovery (the same list `make check-no-data` uses). Per entrypoint:
+Two sets of entrypoints, one OPA server for both:
+  framework entrypoints  every `<key>/main/compliance_report`, from the wasm build's discovery (the same list
+                         `make check-no-data` uses).
+  section entrypoints    every other library package that exposes a verdict: `compliance_report`, else
+                         `report`, else `compliant` (a bare boolean, read as {"compliant": <value>}; a value that
+                         is not a boolean is not a pass). The audit of 2026-11-28 found section modules
+                         (supply_chain.slsa, cis_m365.exchange, nerc_cip.cip_005, cis.mysql_8) that passed on the
+                         string "false" while every framework entrypoint was green: a framework report that
+                         imports a section, or does not import it at all, does not show the section's own
+                         verdict (nerc_cip.main never read CIP-005 R2). So every such package is evaluated on its
+                         own, whether or not a framework entrypoint imports it. A section is scoped to its
+                         package: its sources are the files that declare the package (plus what they reference),
+                         and its fixture candidates come from the test files that name `data.<package>`. To keep
+                         the run CI-sized a section gets at most SECTION_FIXTURE_CAP fixtures and SECTION_LEAF_CAP
+                         / SECTION_FIELD_CAP mutations per fixture. For a `compliant`-only package there is no
+                         findings count, so the fewer-findings comparison does not apply to it. --no-sections
+                         runs the framework entrypoints only.
+
+Per entrypoint:
 
   base cases (every entrypoint)
     empty            {}
@@ -103,9 +121,13 @@ as their own kinds: they are not passes, but the product drops the row, so they 
 Kinds: pass, fewer-findings (reference cases), score-rise (fixture cases), undefined, error.
 
 Two lists, and a case is never in both:
-  scripts/bad_input_known_failures.txt   TO FIX. Generated (--write-known), one `<package> <case> <kind>: <detail>`
-      per line. The target fails only on a failure that is not listed, and prints every listed entry that now
-      holds (stale) so the list can be regenerated.
+  scripts/bad_input_known_failures.txt           TO FIX, framework entrypoints.
+  scripts/bad_input_section_known_failures.txt   TO FIX, section entrypoints (the debt the section scan found
+      when it was added; it may only shrink). Both are generated (--write-known), one `<package> <case> <kind>:
+      <detail>` per line, and are a baseline in the sense of scripts/check_undefined_negation.py: --check fails
+      on a failure that is not listed (new), AND on a listed entry that no longer fails (stale: the module was
+      fixed, the case is gone, or it is now accepted or excused), so a fixed entry must leave the list in the
+      same change and the list cannot outlive what it describes.
   scripts/bad_input_accepted.txt         REVIEWED AND RIGHT. Written by hand, one `<package> <case>: <reason>` per
       line (optionally `<package> <case> <kind>: <reason>`). The reason is mandatory, at least MIN_REASON
       characters, and not "by design" / "n/a" / "the harness cannot tell": it says which rule id, procedure or
@@ -117,7 +139,9 @@ Two lists, and a case is never in both:
       that is no entrypoint, or is also in the known list. The file's header repeats these rules.
 
     python3 scripts/check_bad_input_fails.py                 # report
-    python3 scripts/check_bad_input_fails.py --check         # exit 1 on an unlisted failure or a bad accepted entry
+    python3 scripts/check_bad_input_fails.py --check         # exit 1 on an unlisted failure, a stale known entry
+                                                             # or a bad accepted entry
+    python3 scripts/check_bad_input_fails.py --no-sections   # framework entrypoints only
     python3 scripts/check_bad_input_fails.py --write-known   # rewrite the known-failures list (accepted left out)
     python3 scripts/check_bad_input_fails.py --lint-accepted # form of the accepted file only; no OPA
     python3 scripts/check_bad_input_fails.py --accepted merged.txt --check   # try a merged accepted list first
@@ -140,6 +164,12 @@ import check_no_data_fails as nodata  # noqa: E402
 import input_refs  # noqa: E402
 
 KNOWN = ROOT / "scripts" / "bad_input_known_failures.txt"
+SECTION_KNOWN = ROOT / "scripts" / "bad_input_section_known_failures.txt"
+# section entrypoints: the verdict rule, in order of preference, and the per-section caps
+VERDICT_RULES = ("compliance_report", "report", "compliant")
+SECTION_FIXTURE_CAP = 2
+SECTION_LEAF_CAP = 40
+SECTION_FIELD_CAP = 40
 ACCEPTED = ROOT / "scripts" / "bad_input_accepted.txt"
 TREES = ["benchmarks", "frameworks", "governance", "threat_detection", "crosswalk", "enforcement"]
 TEST_RE = re.compile(r"(^|/)(test_[^/]*|[^/]*_test\.rego)$|/tests/")
@@ -180,28 +210,66 @@ def rego_files():
             yield f
 
 
-def module_layout(eps):
-    """{entrypoint: (module_dir, source_text_of_module_files, [test files])}"""
-    pkg_file = {}
-    srcs, tests = [], []
+VERDICT_RE = re.compile(r"^(?:default\s+)?(" + "|".join(VERDICT_RULES) + r")\b\s*(?::=|=|if\b|\{)", re.M)
+
+
+def package_files():
+    """({package: [library files declaring it]}, {package: {verdict rule names defined}}, [test files])."""
+    files, rules, tests = collections.defaultdict(list), collections.defaultdict(set), []
     for f in rego_files():
         rel = f.relative_to(ROOT).as_posix()
-        (tests if TEST_RE.search(rel) else srcs).append(f)
-    for f in srcs:
-        m = re.search(r"^package\s+([\w.]+)", f.read_text(errors="ignore"), re.M)
-        if m:
-            pkg_file.setdefault(m.group(1), f)
+        if TEST_RE.search(rel):
+            tests.append(f)
+            continue
+        text = f.read_text(errors="ignore")
+        m = re.search(r"^package\s+([\w.]+)", text, re.M)
+        if not m:
+            continue
+        files[m.group(1)].append(f)
+        rules[m.group(1)] |= set(VERDICT_RE.findall(strip_rego(text)[0]))
+    return files, rules, tests
+
+
+def section_entrypoints(covered, rules):
+    """Entrypoint paths for the library packages that expose a verdict and are not framework entrypoints:
+    `<pkg path>/<rule>`, the rule being the first of VERDICT_RULES the package defines."""
+    out = []
+    for pkg, have in sorted(rules.items()):
+        if pkg in covered or not have:
+            continue
+        rule = next(r for r in VERDICT_RULES if r in have)
+        out.append(pkg.replace(".", "/") + "/" + rule)
+    return out
+
+
+def module_layout(eps, sections=(), pf=None):
+    """{entrypoint: (module_dir, source_text_of_module_files, [test files], [source files])}.
+    A framework entrypoint is its module directory (main/ and lib/ are lifted to their parent). A section
+    entrypoint is its package: the files that declare it, and the test files that name data.<package>."""
+    files, _, tests = pf if pf is not None else package_files()
+    srcs = sorted({f for fs in files.values() for f in fs})
+    pkg_file = {pkg: fs[0] for pkg, fs in files.items()}
+    sections = set(sections)
+    test_text = {}
     out = {}
     for e in eps:
-        pkg = e.rsplit("/", 1)[0].replace("/", ".")
+        pkg = pkg_of(e)
         f = pkg_file.get(pkg)
         if f is None:
+            continue
+        if e in sections:
+            own = sorted(files[pkg])
+            if not test_text:
+                test_text = {t: t.read_text(errors="ignore") for t in tests}
+            ref = re.compile(r"\bdata\." + re.escape(pkg) + r"(?![\w])")
+            out[e] = (f.parent, "\n".join(s.read_text(errors="ignore") for s in own),
+                      [t for t in tests if ref.search(test_text[t])], own)
             continue
         d = f.parent
         if d.name in ("main", "lib"):
             d = d.parent
-        text = "\n".join(s.read_text(errors="ignore") for s in srcs if d in s.parents)
-        out[e] = (d, text, [t for t in tests if d in t.parents])
+        own = [s for s in srcs if d in s.parents]
+        out[e] = (d, "\n".join(s.read_text(errors="ignore") for s in own), [t for t in tests if d in t.parents], own)
     return out
 
 
@@ -577,17 +645,19 @@ def mutate(fx, family, path, v):
     raise ValueError(family)
 
 
-def case_specs(fx, src, earlier=()):
+def case_specs(fx, src, earlier=(), leaf_cap=None, field_cap=None):
     """[(case id, family, path)] for one fixture: which mutation each fixture case applies, and where.
     `earlier` holds the fixtures already given their cases (the primary, for a secondary): a field or leaf that
     one of them holds with the same value is not tried again, so a second fixture costs what it adds."""
     names = as_names(src)
+    leaf_cap = LEAF_CAP if leaf_cap is None else leaf_cap
+    field_cap = FIELD_CAP if field_cap is None else field_cap
     specs = []
     root, obj = field_root(fx)
     old = lambda p: any(get(e, p) == get(fx, p) and type(get(e, p)) is type(get(fx, p)) for e in earlier)  # noqa: E731
     if isinstance(obj, dict):
         named = [k for k in sorted(obj) if names.has(k) and not META_FIELD.search(k) and not old(root + (k,))]
-        for k in spread(named, FIELD_CAP, lambda k: fmt(root + (k,))):
+        for k in spread(named, field_cap, lambda k: fmt(root + (k,))):
             specs.append((f"drop:{fmt(root + (k,))}", "drop", root + (k,)))
             specs.append((f"null:{fmt(root + (k,))}", "null", root + (k,)))
     bools, nums = [], []
@@ -599,10 +669,10 @@ def case_specs(fx, src, earlier=()):
             bools.append(p)
         elif isinstance(v, (int, float)):
             nums.append(p)
-    for p in spread(nums, LEAF_CAP, fmt):
+    for p in spread(nums, leaf_cap, fmt):
         specs.append((f"numstr:{fmt(p)}", "numstr", p))
     seen = {c for c, _, _ in specs}
-    for p in spread(bools, LEAF_CAP, fmt):
+    for p in spread(bools, leaf_cap, fmt):
         for family in ("boolstr", "boolopp", "boolno", "null", "drop"):
             cid = f"{family}:{fmt(p)}"
             if cid not in seen:      # a boolean that is itself a top-level field already has drop: / null:
@@ -694,8 +764,7 @@ def module_refs(eps, layout, ev):
     for e in eps:
         if e not in layout:
             continue
-        d = layout[e][0]
-        cl = input_refs.closure(scan, [f for f in files if d in f.parents])
+        cl = input_refs.closure(scan, layout[e][3])
         out[e] = input_refs.maximal(set().union(*(scan.paths[f] for f in cl)) if cl else set())
     return out
 
@@ -822,18 +891,29 @@ def pkg_of(e):
     return e.rsplit("/", 1)[0].replace("/", ".")
 
 
+def as_verdict(e, kind, r):
+    """A `compliant`-only section is read as {"compliant": <value>}: a boolean true passes, anything else not."""
+    if kind == "ok" and e.endswith("/compliant"):
+        return kind, {"compliant": r} if isinstance(r, bool) else {"compliant": None, "verdict_type": type(r).__name__}
+    return kind, r
+
+
 def run(args):
     eps = nodata.entrypoints()
+    pf = package_files()
+    sections = [] if getattr(args, "no_sections", False) else section_entrypoints({pkg_of(e) for e in eps}, pf[1])
+    eps = sorted(eps + sections)
     if args.only:
         eps = [e for e in eps if pkg_of(e) in args.only]
-    layout = module_layout(eps)
+    sections = set(sections) & set(eps)
+    layout = module_layout(eps, sections, pf)
     # one server with the tests loaded: fixtures are test-package rules, and test packages never share a
     # name with a library package, so the entrypoints evaluate as they do under `opa test`
     ev = ts = External(args.server) if args.server else Server(True)
 
     def evaluate(jobs):
         with cf.ThreadPoolExecutor(WORKERS) as ex:
-            return list(ex.map(lambda j: ev.query(j[0], j[1], has_input=j[1] is not NO_INPUT), jobs))
+            return list(ex.map(lambda j: as_verdict(j[0], *ev.query(j[0], j[1], has_input=j[1] is not NO_INPUT)), jobs))
 
     try:
         ev.wait()
@@ -855,7 +935,7 @@ def run(args):
         for (e, c, v), (kind, r) in zip(trials, res):
             if kind == "ok" and passes(r):
                 passing[e].append((c, v, sum(1 for _ in leaves(v)), score(r), r))
-        fixtures = {e: select_fixtures(p) for e, p in passing.items()}
+        fixtures = {e: select_fixtures(p, SECTION_FIXTURE_CAP if e in sections else None) for e, p in passing.items()}
         t_fix = time.time()
         # 3. the input paths each module reads (parsed by the same server)
         refs = module_refs(eps, layout, ev)
@@ -870,8 +950,9 @@ def run(args):
             for cid, inp in ref_cases(refs.get(e)):
                 jobs.append((e, cid, inp, None, None, None, None))
             done = []
+            caps = (SECTION_LEAF_CAP, SECTION_FIELD_CAP) if e in sections else (None, None)
             for label, _, fx, _, base, _ in fixtures.get(e, []):
-                specs = case_specs(fx, names, done)
+                specs = case_specs(fx, names, done, *caps)
                 done.append(fx)
                 for cid, family, path in specs:
                     jobs.append((e, cid + (f"@{label}" if label else ""), mutate(fx, family, path, get(fx, path)),
@@ -888,7 +969,7 @@ def run(args):
             if kind == "error":
                 failures[(pkg, cid)] = f"error: {r}"
             elif kind == "undefined":
-                failures[(pkg, cid)] = "undefined: compliance_report is undefined"
+                failures[(pkg, cid)] = f"undefined: {e.rsplit('/', 1)[1]} is undefined"
             elif passes(r):
                 failures[(pkg, cid)] = f"pass: compliant={json.dumps(r.get('compliant'))} score={json.dumps(score(r))}"
                 if cid.startswith("refs_") and control.get(e, ("", None))[0] == "ok" and passes(control[e][1]):
@@ -906,17 +987,17 @@ def run(args):
     for k in excused:
         del failures[k]
     cases = {(pkg_of(j[0]), j[1]) for j in jobs if j[1] != CONTROL}
-    stats = {"entrypoints": len(eps), "with_fixture": len(fixtures), "cases": len(cases),
+    stats = {"entrypoints": len(eps), "sections": len(sections), "with_fixture": len(fixtures), "cases": len(cases),
              "fixtures": sum(len(v) for v in fixtures.values()),
              "with_refs": sum(1 for e in eps if refs.get(e)), "leaves": sum(len(v) for v in refs.values()),
              "seconds": round(time.time() - t0, 1), "fixture_seconds": round(t_fix - t0, 1),
              "scan_seconds": round(t_refs - t_fix, 1), "case_seconds": round(t_cases - t_refs, 1),
              "probe_seconds": round(time.time() - t_cases, 1)}
-    return Run(eps, fixtures, failures, stats, refs, cases, excused)
+    return Run(eps, fixtures, failures, stats, refs, cases, excused, {pkg_of(e) for e in sections})
 
 
 NO_INPUT = object()
-Run = collections.namedtuple("Run", "eps fixtures failures stats refs cases excused")
+Run = collections.namedtuple("Run", "eps fixtures failures stats refs cases excused section_pkgs")
 
 
 def excuse(spec, failures, fixtures, passing, evaluate):
@@ -993,32 +1074,46 @@ def excuse(spec, failures, fixtures, passing, evaluate):
     return excused
 
 
-def load_known():
+def read_known(path):
     known = {}
-    if KNOWN.exists():
-        for line in KNOWN.read_text().splitlines():
+    if path.exists():
+        for line in path.read_text().splitlines():
             if line.strip() and not line.startswith("#"):
                 pkg, cid, reason = line.split(" ", 2)
                 known[(pkg, cid)] = reason
     return known
 
 
-def write_known(failures, fixtures, eps, stats, accepted=0):
-    pkgs = {pkg_of(e) for e in eps}
-    withfx = {pkg_of(e) for e in fixtures}
-    lines = ["# Generated by scripts/check_bad_input_fails.py --write-known. Known bad-input failures (issue #301):",
-             "# entrypoints that pass, go undefined or error on empty / missing / null / string-typed input.",
-             "# `make check-bad-input` fails only on a failure NOT listed here. Fix the module, then regenerate.",
-             "# This is the list TO FIX. Behaviour that was reviewed and is right is in bad_input_accepted.txt",
-             "# (written by hand, one reason per line) and is never written here.",
-             "# Format: <package> <case> <kind>: <detail>. Kinds: pass, fewer-findings, score-rise, undefined, error.",
-             f"# {stats['entrypoints']} entrypoints, {stats['with_fixture']} with an all-pass fixture "
-             f"({stats['fixtures']} fixtures), {stats['cases']} cases, {len(failures)} failures in "
-             f"{len({p for p, _ in failures})} packages; {accepted} more accepted.",
-             "# Entrypoints without an all-pass fixture (base and reference cases only): "
-             + str(len(pkgs - withfx)) + f"; entrypoints with reference cases: {stats['with_refs']}", ""]
-    lines += [f"{p} {c} {r}" for (p, c), r in sorted(failures.items())]
-    KNOWN.write_text("\n".join(lines) + "\n")
+def load_known():
+    """Both known-failure lists, merged (a package is a framework entrypoint or a section, never both)."""
+    known = read_known(KNOWN)
+    known.update(read_known(SECTION_KNOWN))
+    return known
+
+
+def write_known(failures, fixtures, eps, stats, accepted=0, section_pkgs=frozenset()):
+    """Framework failures to KNOWN, section failures to SECTION_KNOWN, each with its own counts."""
+    for path, mine, what in ((KNOWN, lambda p: p not in section_pkgs, "framework entrypoints (<key>/main/compliance_report)"),
+                             (SECTION_KNOWN, lambda p: p in section_pkgs, "section entrypoints (packages with compliance_report, report or compliant)")):
+        my_eps = [e for e in eps if mine(pkg_of(e))]
+        pkgs = {pkg_of(e) for e in my_eps}
+        withfx = {pkg_of(e) for e in fixtures if mine(pkg_of(e))}
+        fails = {k: v for k, v in failures.items() if mine(k[0])}
+        kinds = collections.Counter(kind_of(v) for v in fails.values())
+        lines = ["# Generated by scripts/check_bad_input_fails.py --write-known. Known bad-input failures (issue #301)",
+                 f"# of the {what}: they pass, go undefined or error on empty / missing / null / string-typed input.",
+                 "# `make check-bad-input` fails on a failure NOT listed here, and on a listed entry that no longer fails",
+                 "# (stale): fix the module, then regenerate, in the same change. The list only shrinks.",
+                 "# This is the list TO FIX. Behaviour that was reviewed and is right is in bad_input_accepted.txt",
+                 "# (written by hand, one reason per line) and is never written here.",
+                 "# Format: <package> <case> <kind>: <detail>. Kinds: pass, fewer-findings, score-rise, undefined, error.",
+                 f"# {len(my_eps)} entrypoints, {len(withfx)} with an all-pass fixture, {len(fails)} failures in "
+                 f"{len({p for p, _ in fails})} packages"
+                 + (" (" + ", ".join(f"{k} {n}" for k, n in sorted(kinds.items())) + ")" if kinds else "")
+                 + (f"; {accepted} accepted across both lists." if path == KNOWN else "."),
+                 f"# Entrypoints without an all-pass fixture (base and reference cases only): {len(pkgs - withfx)}", ""]
+        lines += [f"{p} {c} {r}" for (p, c), r in sorted(fails.items())]
+        path.write_text("\n".join(lines) + "\n")
 
 
 def main():
@@ -1026,6 +1121,8 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--write-known", action="store_true")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--no-sections", action="store_true",
+                    help="framework entrypoints only (<key>/main/compliance_report); the section packages are skipped")
     ap.add_argument("--verbose", action="store_true")
     ap.add_argument("--summary", help="write the new failures per package, split by kind, to this file")
     ap.add_argument("--json", help="write every failure, accepted and excused case and the fixtures to this file")
@@ -1049,20 +1146,28 @@ def main():
     r = run(args)
     eps, fixtures, stats, refs = r.eps, r.fixtures, r.stats, r.refs
     scope = Scope(pkg_of(e) for e in eps)
-    scope.all = not args.only
+    scope.all = not args.only and not args.no_sections   # accepted entries of skipped packages are not judged
     known = {} if args.write_known else load_known()
     accepted, acc_errors = apply_accepted(entries, r.failures, r.cases, scope, r.excused, known)
     failures = {k: v for k, v in r.failures.items() if k not in accepted}
     if args.write_known:
-        write_known(failures, fixtures, eps, stats, len(accepted))
-        print(f"wrote {KNOWN.relative_to(ROOT)}: {len(failures)} failures ({len(accepted)} accepted, not written)")
+        if args.only or args.no_sections:
+            sys.exit("--write-known rewrites both lists and needs the whole run (no --only, no --no-sections)")
+        write_known(failures, fixtures, eps, stats, len(accepted), r.section_pkgs)
+        nsec = sum(1 for k in failures if k[0] in r.section_pkgs)
+        print(f"wrote {KNOWN.relative_to(ROOT)}: {len(failures) - nsec} failures; {SECTION_KNOWN.relative_to(ROOT)}: "
+              f"{nsec} failures ({len(accepted)} accepted, not written)")
         for msg in acc_errors:
             print(f"  ACCEPTED {msg}")
         return 1 if acc_errors else 0
     new = {k: v for k, v in failures.items() if k not in known}
-    stale = sorted(k for k in known if k[0] in scope and k not in failures)
+    # A known entry whose package is not evaluated in this run is judged only on a whole run (not --only, and
+    # not --no-sections for a section entry); one whose package is no entrypoint at all is stale.
+    whole = not args.only and not args.no_sections
+    stale = sorted(k for k in known if k not in failures and (k[0] in scope or (whole and k[0] not in scope)))
     why = collections.Counter(v.split(":", 1)[0] for v in r.excused.values())
-    print(f"bad input: {stats['entrypoints']} entrypoints, {stats['with_fixture']} with an all-pass fixture "
+    print(f"bad input: {stats['entrypoints']} entrypoints ({stats['entrypoints'] - stats['sections']} framework, "
+          f"{stats['sections']} section), {stats['with_fixture']} with an all-pass fixture "
           f"({stats['fixtures']} fixtures), {stats['with_refs']} with reference cases ({stats['leaves']} input paths), "
           f"{stats['cases']} cases in {stats['seconds']}s (fixtures {stats['fixture_seconds']}s, source scan "
           f"{stats['scan_seconds']}s, cases {stats['case_seconds']}s, probes {stats['probe_seconds']}s); "
@@ -1077,7 +1182,7 @@ def main():
     for msg in acc_errors:
         print(f"  ACCEPTED {msg}")
     if stale:
-        print("  stale known entries (module fixed, case gone, accepted or excused; run --write-known):")
+        print("  STALE known entries (module fixed, case gone, accepted or excused): remove them, run --write-known:")
         for p, c in stale:
             note = " (accepted)" if (p, c) in accepted else f" ({r.excused[(p, c)].split(':')[0]})" if (p, c) in r.excused \
                 else "" if (p, c) in r.cases else " (no such case now)"
@@ -1115,7 +1220,7 @@ def main():
                "accepted_unneeded_lines": sorted({int(m.group(1)) for m in (re.search(r" line (\d+): .*remove the line", e)
                                                                            for e in acc_errors) if m})}
         pathlib.Path(args.json).write_text(json.dumps(doc, indent=1) + "\n")
-    return 1 if args.check and (new or acc_errors) else 0
+    return 1 if args.check and (new or acc_errors or stale) else 0
 
 
 if __name__ == "__main__":

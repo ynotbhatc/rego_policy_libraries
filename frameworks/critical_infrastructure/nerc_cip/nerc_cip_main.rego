@@ -6,7 +6,7 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 64
+#     checks: 69
 #     cited: 16
 #     density: orchestrator
 #     basis: role
@@ -30,27 +30,55 @@ import rego.v1
 
 import data.nerc_cip_cip015
 
+# Evidence shapes (audit 2026-11-28 M5). A record list must be a non-empty list and a
+# per-system map a non-empty object: count() of a string is its length, and iterating a
+# string, a number or the wrong collection type checks nothing, so a wrong-typed value
+# passed as "evidence present, no findings". An id for a finding is read only from an
+# object (object.get on a string is an error, which dropped the finding).
+_nonempty_list(x) if {
+	is_array(x)
+	count(x) > 0
+}
+
+_nonempty_object(x) if {
+	is_object(x)
+	count(x) > 0
+}
+
+_in(path) := object.get(input, path, null)
+
+_id(record, key) := _id_or(record, key, "unknown")
+
+_id_or(record, key, fallback) := object.get(record, key, fallback) if is_object(record)
+
+else := fallback
+
 # =============================================================================
 # CIP-002: BES Cyber System Categorization
 # =============================================================================
 
+_valid_impact(s) if {
+	is_object(s)
+	s.impact_level in {"high", "medium", "low"}
+}
+
 all_bes_cyber_systems_categorized if {
-	count([s |
-		s := input.bes_cyber_systems[_]
-		not object.get(s, "impact_level", "") in {"high", "medium", "low"}
-	]) == 0
-	count(input.bes_cyber_systems) > 0
+	_nonempty_list(_in(["bes_cyber_systems"]))
+	every s in input.bes_cyber_systems {
+		_valid_impact(s)
+	}
 }
 
 # Findings for every CIP-002 gate, so compliant=false never has an empty list.
-cip_002_violations contains "CIP-002: evidence missing — bes_cyber_systems not collected" if {
-	count(object.get(input, "bes_cyber_systems", [])) == 0
+cip_002_violations contains "CIP-002: evidence missing — bes_cyber_systems not collected (not a non-empty list)" if {
+	not _nonempty_list(_in(["bes_cyber_systems"]))
 }
 
 cip_002_violations contains msg if {
-	some s in object.get(input, "bes_cyber_systems", [])
-	not object.get(s, "impact_level", "") in {"high", "medium", "low"}
-	msg := sprintf("CIP-002: BES Cyber System %v has no valid impact categorization (high/medium/low)", [object.get(s, "system_id", "unknown")])
+	_nonempty_list(_in(["bes_cyber_systems"]))
+	some s in input.bes_cyber_systems
+	not _valid_impact(s)
+	msg := sprintf("CIP-002: BES Cyber System %v has no valid impact categorization (high/medium/low)", [_id(s, "system_id")])
 }
 
 cip_002_violations contains "CIP-002: Categorization criteria not defined" if {
@@ -93,9 +121,10 @@ organization_violations contains msg if {
 # the inventory holds a low impact system, and also when there is no inventory
 # (absence of an inventory is not absence of low impact systems). Not allowing
 # vendor remote access must be stated with `allowed: false`.
-low_impact_systems_possible if count(object.get(input, "bes_cyber_systems", [])) == 0
+low_impact_systems_possible if not _nonempty_list(_in(["bes_cyber_systems"]))
 
 low_impact_systems_possible if {
+	_nonempty_list(_in(["bes_cyber_systems"]))
 	some s in input.bes_cyber_systems
 	s.impact_level == "low"
 }
@@ -127,26 +156,28 @@ cip_003_compliant if {
 # =============================================================================
 
 personnel_violations contains msg if {
+	_nonempty_list(_in(["personnel"]))
 	some person in input.personnel
 	not person.training_completed == true
-	msg := sprintf("CIP-004: Person %v has not completed CIP training", [object.get(person, "person_id", "unknown")])
+	msg := sprintf("CIP-004: Person %v has not completed CIP training", [_id(person, "person_id")])
 }
 
 personnel_violations contains msg if {
+	_nonempty_list(_in(["personnel"]))
 	some person in input.personnel
 	not person.risk_assessment_completed == true
-	msg := sprintf("CIP-004: Person %v has no completed risk assessment", [object.get(person, "person_id", "unknown")])
+	msg := sprintf("CIP-004: Person %v has no completed risk assessment", [_id(person, "person_id")])
 }
 
-personnel_violations contains "CIP-004: evidence missing — personnel records not collected" if {
-	count(object.get(input, "personnel", [])) == 0
+personnel_violations contains "CIP-004: evidence missing — personnel records not collected (not a non-empty list)" if {
+	not _nonempty_list(_in(["personnel"]))
 }
 
 default cip_004_compliant := false
 
 cip_004_compliant if {
 	count(personnel_violations) == 0
-	count(input.personnel) > 0
+	_nonempty_list(_in(["personnel"]))
 }
 
 # =============================================================================
@@ -154,26 +185,92 @@ cip_004_compliant if {
 # =============================================================================
 
 security_perimeter_violations contains msg if {
+	_nonempty_list(_in(["electronic_access_points"]))
 	some eap in input.electronic_access_points
 	not eap.deny_by_default == true
-	msg := sprintf("CIP-005: EAP %v does not enforce deny-by-default", [object.get(eap, "eap_id", "unknown")])
+	msg := sprintf("CIP-005: EAP %v does not enforce deny-by-default", [_id(eap, "eap_id")])
 }
 
 security_perimeter_violations contains msg if {
+	_nonempty_list(_in(["electronic_access_points"]))
 	some eap in input.electronic_access_points
 	not eap.authenticated == true
-	msg := sprintf("CIP-005: EAP %v does not require authentication", [object.get(eap, "eap_id", "unknown")])
+	msg := sprintf("CIP-005: EAP %v does not require authentication", [_id(eap, "eap_id")])
 }
 
-security_perimeter_violations contains "CIP-005: evidence missing — electronic_access_points not collected" if {
-	count(object.get(input, "electronic_access_points", [])) == 0
+security_perimeter_violations contains "CIP-005: evidence missing — electronic_access_points not collected (not a non-empty list)" if {
+	not _nonempty_list(_in(["electronic_access_points"]))
+}
+
+# CIP-005-7 R2: Interactive Remote Access (audit 2026-11-28 M5: the entrypoint read only
+# the EAPs, so a document with no remote-access facts passed CIP-005). Same facts and the
+# same rule as cip_005_electronic_security.rego: each fact below passes only as boolean true;
+# false, missing or another type is a finding.
+#   R2.1 Intermediate System: remote_access.uses_intermediary_device and
+#        remote_access.intermediary_device.{access_controlled, monitored} as true, and
+#        remote_access.intermediary_device.in_esp as boolean false (rule further down): the
+#        NERC Glossary definition of Intermediate System (RM13-5-000, effective 2016-07-01)
+#        says it must not be located inside the Electronic Security Perimeter.
+#   R2.2 encryption: remote_access_sessions, a list ([] = no sessions), each session
+#        encryption_enabled
+#   R2.3 multi-factor authentication: remote_access.policy_documented and
+#        remote_access.authentication.{multi_factor, implemented}
+_remote_access_facts := {
+	"R2.1": [
+		["uses_intermediary_device"],
+		["intermediary_device", "access_controlled"],
+		["intermediary_device", "monitored"],
+	],
+	"R2.3": [
+		["policy_documented"],
+		["authentication", "multi_factor"],
+		["authentication", "implemented"],
+	],
+}
+
+_bool_problem(v) := "is false" if v == false
+
+else := "not collected (evidence missing)" if v == null
+
+else := sprintf("is not a boolean (evidence invalid, got %s)", [type_name(v)])
+
+_in_esp_problem(v) := "is true (the Intermediate System must not be located inside the Electronic Security Perimeter)" if v == true
+
+else := "not collected (evidence missing)" if v == null
+
+else := sprintf("is not a boolean (evidence invalid, got %s)", [type_name(v)])
+
+security_perimeter_violations contains msg if {
+	v := object.get(input, ["remote_access", "intermediary_device", "in_esp"], null)
+	not v == false
+	msg := sprintf("CIP-005: R2.1 remote_access.intermediary_device.in_esp %s", [_in_esp_problem(v)])
+}
+
+security_perimeter_violations contains msg if {
+	some part, paths in _remote_access_facts
+	some path in paths
+	v := object.get(input, array.concat(["remote_access"], path), null)
+	not v == true
+	msg := sprintf("CIP-005: R%s remote_access.%s %s", [trim_prefix(part, "R"), concat(".", path), _bool_problem(v)])
+}
+
+security_perimeter_violations contains "CIP-005: R2.2 evidence missing — remote_access_sessions not collected (a list; [] when there are no sessions)" if {
+	not is_array(_in(["remote_access_sessions"]))
+}
+
+security_perimeter_violations contains msg if {
+	is_array(_in(["remote_access_sessions"]))
+	some i, session in input.remote_access_sessions
+	not session.encryption_enabled == true
+	msg := sprintf("CIP-005: R2.2 Interactive Remote Access session %v is not encrypted", [_id_or(session, "session_id", i)])
 }
 
 default cip_005_compliant := false
 
 cip_005_compliant if {
 	count(security_perimeter_violations) == 0
-	count(input.electronic_access_points) > 0
+	_nonempty_list(_in(["electronic_access_points"]))
+	is_array(_in(["remote_access_sessions"]))
 }
 
 # =============================================================================
@@ -190,15 +287,25 @@ physical_security_violations contains msg if {
 	msg := "CIP-006: Visitor escort procedures not defined"
 }
 
-physical_security_violations contains "CIP-006: evidence missing — physical_security_perimeters not collected" if {
-	count(object.get(input, "physical_security_perimeters", {})) == 0
+# Each Physical Security Perimeter states that its boundary is defined, the fact
+# cip_006_physical_security.rego and nerc.cip.simplified read (audit 2026-11-28 M5: the
+# entrypoint read only that the map was non-empty, so {"PSP-1": false} passed).
+physical_security_violations contains msg if {
+	_nonempty_object(_in(["physical_security_perimeters"]))
+	some psp_id, psp in input.physical_security_perimeters
+	not psp.boundary_defined == true
+	msg := sprintf("CIP-006: Physical Security Perimeter %v boundary not defined (boundary_defined is not true)", [psp_id])
+}
+
+physical_security_violations contains "CIP-006: evidence missing — physical_security_perimeters not collected (not a non-empty object)" if {
+	not _nonempty_object(_in(["physical_security_perimeters"]))
 }
 
 default cip_006_compliant := false
 
 cip_006_compliant if {
 	count(physical_security_violations) == 0
-	count(object.keys(input.physical_security_perimeters)) > 0
+	_nonempty_object(_in(["physical_security_perimeters"]))
 	input.visitor_control_program.documented == true
 }
 
@@ -207,33 +314,41 @@ cip_006_compliant if {
 # =============================================================================
 
 system_security_violations contains msg if {
+	_nonempty_object(_in(["patch_management"]))
 	some sys_id, pm in input.patch_management
 	not pm.patches_applied_or_mitigated == true
 	msg := sprintf("CIP-007: %v has unapplied/unmitigated patches", [sys_id])
 }
 
 system_security_violations contains msg if {
+	_nonempty_object(_in(["malicious_code_protection"]))
 	some sys_id, mcp in input.malicious_code_protection
 	not mcp.deployed == true
 	msg := sprintf("CIP-007: %v missing malicious code protection", [sys_id])
 }
 
 system_security_violations contains msg if {
+	_nonempty_object(_in(["system_access_controls"]))
 	some sys_id, sac in input.system_access_controls
 	not sac.authentication_required == true
 	msg := sprintf("CIP-007: %v does not require authentication", [sys_id])
 }
 
+# system_access_controls is evidence too: when it was absent the R5 authentication check
+# was skipped and CIP-007 passed (audit 2026-11-28 M5).
+_cip_007_maps := ["patch_management", "malicious_code_protection", "system_access_controls"]
+
 system_security_violations contains msg if {
-	some k in ["patch_management", "malicious_code_protection"]
-	count(object.get(input, k, {})) == 0
-	msg := sprintf("CIP-007: evidence missing — %s not collected", [k])
+	some k in _cip_007_maps
+	not _nonempty_object(_in([k]))
+	msg := sprintf("CIP-007: evidence missing — %s not collected (not a non-empty object keyed by system id)", [k])
 }
 
 system_security_management_compliant if {
 	count(system_security_violations) == 0
-	count(object.keys(input.patch_management)) > 0
-	count(object.keys(input.malicious_code_protection)) > 0
+	every k in _cip_007_maps {
+		_nonempty_object(_in([k]))
+	}
 }
 
 default cip_007_compliant := false
@@ -273,18 +388,21 @@ cip_008_compliant if {
 # =============================================================================
 
 recovery_plan_violations contains msg if {
+	_nonempty_object(_in(["recovery_plans"]))
 	some sys_id, rp in input.recovery_plans
 	not rp.documented == true
 	msg := sprintf("CIP-009: %v recovery plan is not documented", [sys_id])
 }
 
 recovery_plan_violations contains msg if {
+	_nonempty_object(_in(["recovery_plans"]))
 	some sys_id, rp in input.recovery_plans
 	not rp.conditions_defined == true
 	msg := sprintf("CIP-009: %v recovery plan missing conditions", [sys_id])
 }
 
 recovery_plan_violations contains msg if {
+	_nonempty_object(_in(["backup_procedures"]))
 	some sys_id, bp in input.backup_procedures
 	not bp.documented == true
 	msg := sprintf("CIP-009: %v backup procedures not documented", [sys_id])
@@ -292,14 +410,14 @@ recovery_plan_violations contains msg if {
 
 recovery_plan_violations contains msg if {
 	some k in ["recovery_plans", "backup_procedures"]
-	count(object.get(input, k, {})) == 0
-	msg := sprintf("CIP-009: evidence missing — %s not collected", [k])
+	not _nonempty_object(_in([k]))
+	msg := sprintf("CIP-009: evidence missing — %s not collected (not a non-empty object keyed by system id)", [k])
 }
 
 recovery_plans_compliant if {
 	count(recovery_plan_violations) == 0
-	count(object.keys(input.recovery_plans)) > 0
-	count(object.keys(input.backup_procedures)) > 0
+	_nonempty_object(_in(["recovery_plans"]))
+	_nonempty_object(_in(["backup_procedures"]))
 }
 
 default cip_009_compliant := false
@@ -313,12 +431,14 @@ cip_009_compliant if {
 # =============================================================================
 
 config_management_violations contains msg if {
+	_nonempty_object(_in(["baseline_configurations"]))
 	some sys_id, bc in input.baseline_configurations
 	not bc.documented == true
 	msg := sprintf("CIP-010: %v baseline configuration not documented", [sys_id])
 }
 
 config_management_violations contains msg if {
+	_nonempty_object(_in(["vulnerability_assessments"]))
 	some sys_id, va in input.vulnerability_assessments
 	not va.performed == true
 	msg := sprintf("CIP-010: %v vulnerability assessment not performed", [sys_id])
@@ -326,14 +446,14 @@ config_management_violations contains msg if {
 
 config_management_violations contains msg if {
 	some k in ["baseline_configurations", "vulnerability_assessments"]
-	count(object.get(input, k, {})) == 0
-	msg := sprintf("CIP-010: evidence missing — %s not collected", [k])
+	not _nonempty_object(_in([k]))
+	msg := sprintf("CIP-010: evidence missing — %s not collected (not a non-empty object keyed by system id)", [k])
 }
 
 configuration_change_management_compliant if {
 	count(config_management_violations) == 0
-	count(object.keys(input.baseline_configurations)) > 0
-	count(object.keys(input.vulnerability_assessments)) > 0
+	_nonempty_object(_in(["baseline_configurations"]))
+	_nonempty_object(_in(["vulnerability_assessments"]))
 }
 
 default cip_010_compliant := false
@@ -383,24 +503,27 @@ comms_protection_violations contains msg if {
 }
 
 comms_protection_violations contains msg if {
+	_nonempty_list(_in(["control_center_communications", "links"]))
 	some link in input.control_center_communications.links
 	not link.encrypted == true
-	msg := sprintf("CIP-012: Link %v is not encrypted", [object.get(link, "link_id", "unknown")])
+	msg := sprintf("CIP-012: Link %v is not encrypted", [_id(link, "link_id")])
 }
 
 comms_protection_violations contains msg if {
+	_nonempty_list(_in(["control_center_communications", "links"]))
 	some link in input.control_center_communications.links
 	not link.authenticated == true
-	msg := sprintf("CIP-012: Link %v is not authenticated", [object.get(link, "link_id", "unknown")])
+	msg := sprintf("CIP-012: Link %v is not authenticated", [_id(link, "link_id")])
 }
 
 # CIP-012-2 (US enforceable 2026-07-01) adds loss of availability: R1 Part 1.2
 # (methods against the loss of the ability to communicate) and Part 1.3 (methods
 # to initiate the recovery of communication links).
 comms_protection_violations contains msg if {
+	_nonempty_list(_in(["control_center_communications", "links"]))
 	some link in input.control_center_communications.links
 	not link.availability_protected == true
-	msg := sprintf("CIP-012: Link %v has no method against the loss of the ability to communicate (CIP-012-2 R1 Part 1.2)", [object.get(link, "link_id", "unknown")])
+	msg := sprintf("CIP-012: Link %v has no method against the loss of the ability to communicate (CIP-012-2 R1 Part 1.2)", [_id(link, "link_id")])
 }
 
 comms_protection_violations contains msg if {
@@ -408,14 +531,14 @@ comms_protection_violations contains msg if {
 	msg := "CIP-012: Methods to initiate the recovery of communication links not documented (CIP-012-2 R1 Part 1.3)"
 }
 
-comms_protection_violations contains "CIP-012: evidence missing — control_center_communications.links not collected" if {
-	count(object.get(input, ["control_center_communications", "links"], [])) == 0
+comms_protection_violations contains "CIP-012: evidence missing — control_center_communications.links not collected (not a non-empty list)" if {
+	not _nonempty_list(_in(["control_center_communications", "links"]))
 }
 
 communication_protection_implemented if {
 	count(comms_protection_violations) == 0
 	input.control_center_communications.inventory_maintained == true
-	count(input.control_center_communications.links) > 0
+	_nonempty_list(_in(["control_center_communications", "links"]))
 }
 
 default cip_012_compliant := false

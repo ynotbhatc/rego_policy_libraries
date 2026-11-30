@@ -1,8 +1,8 @@
 {
  "version": "2.5.0",
  "oscal-version": "1.2.3",
- "frameworks": 194,
- "controls": 25190,
+ "frameworks": 197,
+ "controls": 25264,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -238,7 +238,7 @@
   {
    "framework": "cis_mysql",
    "file": "catalogs/cis_mysql.json",
-   "controls": 160,
+   "controls": 163,
    "modules": 1,
    "uuid": "66318515-e476-5507-92aa-c364b116dccb"
   },
@@ -651,7 +651,7 @@
   {
    "framework": "enforcement_supply_chain",
    "file": "catalogs/enforcement_supply_chain.json",
-   "controls": 28,
+   "controls": 30,
    "modules": 1,
    "uuid": "b787ba49-f217-522f-ad70-dc203778875c"
   },
@@ -831,6 +831,27 @@
    "uuid": "a7e4a87b-6b15-50d2-a961-596917f5a8ea"
   },
   {
+   "framework": "iso_27017",
+   "file": "catalogs/iso_27017.json",
+   "controls": 4,
+   "modules": 1,
+   "uuid": "de5bac17-e800-584c-8c91-fbe3667c6d9c"
+  },
+  {
+   "framework": "iso_27018",
+   "file": "catalogs/iso_27018.json",
+   "controls": 25,
+   "modules": 1,
+   "uuid": "2abe4bfb-2a78-566f-96ed-88e7fb500d9b"
+  },
+  {
+   "framework": "iso_27018_2025",
+   "file": "catalogs/iso_27018_2025.json",
+   "controls": 25,
+   "modules": 1,
+   "uuid": "66e464e6-9a0b-5026-8a1f-1e2fe30dc6ec"
+  },
+  {
    "framework": "iso_42001",
    "file": "catalogs/iso_42001.json",
    "controls": 38,
@@ -882,7 +903,7 @@
   {
    "framework": "nerc_cip",
    "file": "catalogs/nerc_cip.json",
-   "controls": 241,
+   "controls": 243,
    "modules": 15,
    "uuid": "f7adcad1-ce44-50a8-b933-d467aa138f2c"
   },
@@ -1309,7 +1330,7 @@
   {
    "framework": "swift_csp",
    "file": "catalogs/swift_csp.json",
-   "controls": 23,
+   "controls": 36,
    "modules": 1,
    "uuid": "7e738ee0-10bb-5be5-aed7-d9539819e265"
   },
