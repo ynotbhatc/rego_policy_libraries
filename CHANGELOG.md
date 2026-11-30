@@ -8,6 +8,64 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed — breaking for consumers keyed on CCM ids: CSA CCM control ids and IEC 62443-3-2 ZCR numbering (audit 2026-11-30)
+**CSA CCM (`csa_ccm.main`, 16 domain modules).** The control ids in the finding messages did not follow CCM v4.0
+from IAM-02 on: password checks were filed under IAM-11, MFA under IAM-03, the logging section was shifted, and ids
+that do not exist (A&A-07, IVS-10, IVS-11) were in use. Every check now sits
+under the control whose subject it tests. This is a relabelling: no rule changed what it tests, and the SET of
+failing checks is the same for the all-pass, all-fail, empty and wrong-type fixtures, only the id prefix differs.
+- **Breaking for anything keyed on the id**: the literal message prefix (`IAM-14: ...`), `failed_control_ids`, a
+  crosswalk or export that joins on the prefix. The OSCAL catalog and crosswalk CSV number the checks by position and
+  carry no CCM id, so they are unchanged by this. The old-to-new table is below, by fact group; the full list of
+  `<domain>.<group>.<fact>` to id is `frameworks/management/csa_ccm/tests/test_csa_ccm_control_ids.rego`.
+- **Counts.** The module checks 127 of the 197 controls (it claimed 150, which counted a control once per module
+  and used ids that do not exist). 70 are not assessed: A&A 01; AIS 03; BCR 05; CCC 05; CEK 02, 04, 05, 06, 07, 08, 11, 15, 16, 17, 18, 19, 20; DCS 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15; DSP 07, 08, 13, 14, 15, 18; GRC 04, 08; HRS 03, 04, 07, 08, 12, 13; IAM 04, 11, 12; IVS 01, 05, 07, 08; LOG 10, 11, 12, 13; SEF 02; STA 02, 03, 04, 06, 10, 11, 12; TVM 02; UEM 03, 10, 11, 12.
+  `controls_checked` is now the number of distinct ids across the modules (the report adds `checked_control_ids`;
+  each domain report adds `control_ids`), because one control can be checked from two modules (for example
+  dependency scanning in the application module sits under TVM-05 beside the threat module's own checks); the
+  identity `passed_controls + failed_controls + controls_not_checked = 197` holds. `checks_total` is unchanged (549).
+- **Decisions for the owner.** (1) API security has no control in v4.0 (AIS-08 arrives in v4.1); the five checks sit
+  under AIS-04. (2) These groups have no control of their own and sit under the nearest: key storage (CEK-01),
+  certificate management (CEK-21), insider threat (HRS-09), third-party personnel (HRS-09), e-discovery (SEF-03),
+  removable media and network access control (UEM-05), supplier policy (STA-01), vendor offboarding (STA-09),
+  evidence retention (A&A-05), continuous compliance monitoring (A&A-04), zero trust (IAM-16). (3) SBOM and software
+  supply chain: v4.1 adds a service bill of materials control; here it sits under STA-07. (4) Whether to move the
+  module to CCM v4.1 (207 controls, infrastructure domain renamed I&S, DCS and STA renumbered).
+- **Old id to new id** (fact group: old to new; several new ids means the group was split by fact):
+  - application_security: appsec_policy AIS-01 to AIS-01; sdlc AIS-02 to AIS-02/AIS-04/AIS-06; testing AIS-03 to AIS-05/AIS-07; input_validation AIS-04 to AIS-04; api_security AIS-05 to AIS-04; dependencies AIS-06 to TVM-05; code_review AIS-07 to AIS-04.
+  - audit_assurance: independent_audit A&A-01 to A&A-02; audit_scope A&A-02 to A&A-03; findings_tracking A&A-03 to A&A-06; reporting A&A-04 to A&A-05; internal_audit A&A-05 to A&A-02; evidence_retention A&A-06 to A&A-05; continuous_monitoring A&A-07 to A&A-04.
+  - business_continuity: bcm_policy BCR-01 to BCR-01; bia BCR-02 to BCR-02; bcp BCR-03 to BCR-04; bcp_testing BCR-04 to BCR-06; drp BCR-05 to BCR-09; drp_testing BCR-06 to BCR-10; dependencies BCR-07 to BCR-02/BCR-11; rto_rpo BCR-08 to BCR-03; backup BCR-09 to BCR-08; crisis_communication BCR-10 to BCR-07; lessons_learned BCR-11 to BCR-04.
+  - change_control: change_policy CCC-01 to CCC-01; change_approval CCC-02 to CCC-03; emergency_change CCC-03 to CCC-08; config_baseline CCC-04 to CCC-06; config_tracking CCC-05 to CCC-03; unauthorized_change_detection CCC-06 to CCC-07; rollback CCC-07 to CCC-09; separation_of_duties CCC-08 to CCC-04; post_implementation_review CCC-09 to CCC-02.
+  - cryptography: crypto_policy CEK-01 to CEK-01; encryption_at_rest CEK-02 to CEK-03; encryption_in_transit CEK-03 to CEK-03; key_generation CEK-04 to CEK-10; key_storage CEK-05 to CEK-01; key_rotation CEK-06 to CEK-12; key_destruction CEK-07 to CEK-13/CEK-14; certificate_management CEK-08 to CEK-21; crypto_review CEK-09 to CEK-09.
+  - data_security: classification DSP-01 to DSP-01/DSP-04; labeling DSP-02 to DSP-04; retention DSP-03 to DSP-16; disposal DSP-04 to DSP-02; dlp DSP-05 to DSP-17; privacy DSP-06 to DSP-09/DSP-11/DSP-12; data_flows DSP-07 to DSP-05; cross_border DSP-08 to DSP-10/DSP-19; data_inventory DSP-09 to DSP-03/DSP-06; access_to_data DSP-10 to DSP-17.
+  - endpoint_management: uem_policy UEM-01 to UEM-01; mdm_deployment UEM-02 to UEM-04/UEM-05; device_encryption UEM-03 to UEM-08; remote_wipe UEM-04 to UEM-13; byod UEM-05 to UEM-07/UEM-14; edr UEM-06 to UEM-09; endpoint_patching UEM-07 to UEM-07; removable_media UEM-08 to UEM-05; screen_lock UEM-09 to UEM-06; application_control UEM-10 to UEM-02; configuration_baseline UEM-11 to UEM-05; network_access_control UEM-12 to UEM-05.
+  - governance: security_framework GRC-01 to GRC-03/GRC-05; roles_responsibilities GRC-02 to GRC-06; risk_management GRC-03 to GRC-02; compliance_obligations GRC-04 to GRC-07; executive_approval GRC-05 to GRC-01; metrics GRC-06 to GRC-05.
+  - human_resources: background_checks HRS-01 to HRS-01; security_awareness HRS-02 to HRS-11; acceptable_use HRS-03 to HRS-02; nda HRS-04 to HRS-10; termination HRS-05 to HRS-05/HRS-06; role_based_access_removal HRS-06 to HRS-06; insider_threat HRS-07 to HRS-09; security_roles HRS-08 to HRS-09/HRS-11; third_party_personnel HRS-09 to HRS-09.
+  - identity_access: iam_policy IAM-01 to IAM-01/IAM-05; identity_lifecycle IAM-02 to IAM-06/IAM-07/IAM-13; mfa IAM-03 to IAM-14; privileged_access IAM-04 to IAM-10; sso IAM-05 to IAM-14; service_accounts IAM-06 to IAM-03/IAM-05/IAM-14/IAM-15; access_reviews IAM-07 to IAM-07/IAM-08; jit_access IAM-08 to IAM-10; rbac IAM-09 to IAM-05/IAM-16; zero_trust IAM-10 to IAM-16/IVS-06; password_policy IAM-11 to IAM-02; account_lockout IAM-12 to IAM-14; federated_identity IAM-13 to IAM-03/IAM-07/IAM-14; privileged_identity IAM-14 to IAM-05/IAM-09/IAM-10.
+  - incident_management: ir_policy SEF-01 to SEF-01/SEF-03; classification SEF-02 to SEF-06; escalation SEF-03 to SEF-03/SEF-08; notification SEF-04 to SEF-07; forensic_readiness SEF-05 to SEF-03; post_incident_review SEF-06 to SEF-04; ir_testing SEF-06 to SEF-04; ediscovery SEF-07 to SEF-03/SEF-08; metrics SEF-08 to SEF-05.
+  - infrastructure: network_segmentation IVS-01 to IVS-06; hypervisor IVS-02 to IVS-04; vm_isolation IVS-03 to IVS-06; network_security_groups IVS-04 to IVS-03; container_security IVS-05 to IVS-04; workload_protection IVS-06 to IVS-09; vulnerability_scanning IVS-07 to TVM-07; host_hardening IVS-08 to IVS-04; network_monitoring IVS-09 to IVS-09; patch_management IVS-10 to TVM-03; resource_management IVS-11 to IVS-02.
+  - interoperability: data_portability IPY-01 to IPY-04; api_standards IPY-02 to IPY-02/IPY-03; exit_plan IPY-03 to IPY-01; data_format_standards IPY-04 to IPY-01; portability_testing IPY-05 to IPY-03.
+  - logging_monitoring: audit_logging LOG-01 to LOG-01/LOG-07; log_retention LOG-02 to LOG-02; centralized_logging LOG-03 to LOG-03; real_time_alerting LOG-04 to LOG-03/LOG-05; anomaly_detection LOG-05 to LOG-05; privileged_access_logging LOG-06 to LOG-08/LOG-09; ntp LOG-07 to LOG-06; log_integrity LOG-08 to LOG-04/LOG-09; monitoring_coverage LOG-09 to LOG-07; incident_detection LOG-10 to LOG-03; monitoring_program LOG-11 to LOG-01; data_access_logging LOG-12 to LOG-03/LOG-07; metrics_dashboards LOG-13 to LOG-03.
+  - supply_chain: supplier_policy STA-01 to STA-01; supplier_assessments STA-02 to STA-14; third_party_risk STA-03 to STA-08; subprocessor_inventory STA-04 to STA-07; contract_requirements STA-05 to STA-09; transparency STA-06 to STA-05/STA-13; software_supply_chain STA-07 to AIS-06/STA-07/TVM-05; offboarding STA-08 to STA-09; incident_response STA-09 to SEF-03/SEF-07.
+  - threat_vulnerability: tvm_policy TVM-01 to TVM-01/TVM-03; internal_scanning TVM-02 to TVM-07; external_scanning TVM-03 to TVM-07; patch_critical TVM-04 to TVM-03; patch_high TVM-05 to TVM-03/TVM-10; penetration_testing TVM-06 to TVM-06; threat_intel TVM-07 to TVM-04; cvss_scoring TVM-08 to TVM-08; remediation_tracking TVM-09 to TVM-09/TVM-10; zero_day_response TVM-10 to TVM-03.
+**IEC 62443-3-2 (`iec_62443.part3_2`).** The module numbered the initial risk assessment ZCR 1, partitioning ZCR 2,
+target security levels ZCR 3, requirements ZCR 4, residual risk ZCR 5, and stopped there; the standard has seven
+steps (ZCR 1 identify the system under consideration, 2 initial cyber security risk assessment, 3 partition into
+zones and conduits, 4 risk comparison, 5 detailed cyber security risk assessment, 6 document requirements, assumptions
+and constraints, 7 asset owner approval; numbering from the published tables of contents of ANSI/ISA-62443-3-2-2020
+and IEC 62443-3-2:2020). Renumbered: asset inventory ZCR 1; risk assessment conducted ZCR 2; zones and conduits ZCR 3;
+threat modelling, vulnerability assessment, consequence analysis, risk register, zone risk assessment, SL-T per zone
+and residual risk ZCR 5; high-level security requirements ZCR 6. Added three attested requirements so every step has
+a check: ZCR 1 perimeter and access points, ZCR 4 risk comparison, ZCR 7 asset owner approval.
+- [ ] **New required facts (booleans) under `risk_assessment`, breaking for collectors**: `suc_perimeter_and_access_points_identified`
+  (ZCR 1), `initial_risk_compared_to_tolerable` (ZCR 4), `asset_owner_approved` (ZCR 7). A missing or non-boolean
+  value is a finding, so an assessment that passed before fails until the collector sends them.
+- Not assessed within the steps: ZCR 1 is partial (no per-asset detail), ZCR 6 covers the requirements specification only, and the
+  sub-steps (ZCR 3.2 to 3.6 separation of business, safety, temporary, wireless and external-network assets, ZCR 5.x)
+  are not checked individually. Requirement text was not read (the standard is paid); only the headings are.
+- The message prefix `IEC 62443-3-2 ZCR n:` changes for the relabelled checks; `tests/test_part3_zcr_numbering.rego` locks
+  every fact to its step.
+
 ### Added — reference policy documents, a new section (`policy_documents/`, 2026-11-30)
 - **Eight written policies in the library's own words**, for customers to adopt as a reference: Information Security (umbrella, PL), Access Control, Identification and Authentication, Audit and Accountability, Configuration Management, Incident Response, Contingency Planning, and System and Information Integrity. The other families (AT, CA, MA, MP, PE, PS, PT, RA, SA, SC, SR) are listed as `planned` in `policy_documents/README.md`; no stubs. Every statement is a numbered "shall" requirement tied in the front matter to NIST SP 800-53 Rev. 5 spine controls, and every Moderate-baseline control of a policy's family is referenced or listed as not addressed. Values 800-53 leaves to the organisation are bracketed parameters with a recommended value, taken from the RHEL 9 STIG and CIS modules where a check exists (the stricter value where they differ) and marked "convention, no library check" where none does.
 - **`scripts/gen_policy_traceability.py`** (`--write`, `--check`, `--self-test`, `--docx DIR`) generates, from `converters/exports/crosswalk_csv/dist/`, each policy's traceability appendix (statement, spine controls, baseline, STIG rules, the NIST 800-53 module's evidence mode, citing frameworks), the status table in the README and `policy_documents/index.json`. `--check` fails on a stale generated part, an unknown spine id, front matter that disagrees with the body, an unreferenced Moderate control and a bracketed parameter without a Parameters row; it runs in `make check-generated`. New targets: `make policy-documents` (regenerate) and `make policy-documents-docx` (Word files in `dist/policy_documents/` with pandoc; not committed). Unit tests: `scripts/tests/test_policy_traceability.py`.

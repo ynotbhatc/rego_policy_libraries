@@ -5471,66 +5471,8 @@
     ],
     "controls": [
      {
-      "id": "iec_62443-IEC-62443-3-2-ZCR-1",
-      "title": "No cybersecurity risk assessment has been conducted. A formal risk assessment is the foundation for all IEC 62443 security decisions and must precede system design or security level assignment.",
-      "props": [
-       {
-        "name": "label",
-        "value": "IEC 62443-3-2 ZCR 1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "IEC 62443-3-2 ZCR 1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "iec_62443.part3_2"
-       }
-      ],
-      "links": [
-       {
-        "href": "#3fee31a8-2b72-520e-81f2-24588cbe9677",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "iec_62443-IEC-62443-3-2-ZCR-1_stmt",
-        "name": "statement",
-        "prose": "No cybersecurity risk assessment has been conducted. A formal risk assessment is the foundation for all IEC 62443 security decisions and must precede system design or security level assignment."
-       },
-       {
-        "id": "iec_62443-IEC-62443-3-2-ZCR-1_obj.1",
-        "name": "assessment-objective",
-        "prose": "Asset inventory is incomplete. A complete inventory of all IACS assets (hardware, software, firmware, communication paths) is a prerequisite for risk assessment."
-       },
-       {
-        "id": "iec_62443-IEC-62443-3-2-ZCR-1_obj.2",
-        "name": "assessment-objective",
-        "prose": "No threat modeling performed. Threat modeling (identifying threat actors, threat vectors, and attack scenarios) is required to understand the IACS threat landscape."
-       },
-       {
-        "id": "iec_62443-IEC-62443-3-2-ZCR-1_obj.3",
-        "name": "assessment-objective",
-        "prose": "No consequence analysis performed. The impact of potential cyber incidents on safety, operations, environment, financial, and reputation must be analyzed."
-       },
-       {
-        "id": "iec_62443-IEC-62443-3-2-ZCR-1_obj.4",
-        "name": "assessment-objective",
-        "prose": "No vulnerability assessment performed. Identify vulnerabilities in IACS components through analysis of known CVEs, configuration weaknesses, and architectural gaps."
-       },
-       {
-        "id": "iec_62443-IEC-62443-3-2-ZCR-1_obj.5",
-        "name": "assessment-objective",
-        "prose": "IACS cybersecurity risks have not been formally identified and documented. Risk register with likelihood, consequence, and risk rating is required."
-       }
-      ],
-      "class": "ot"
-     },
-     {
       "id": "iec_62443-IEC-62443-3-2-ZCR-2",
-      "title": "Zones and conduits have not been formally defined. Partitioning the IACS into security zones and defining conduits between zones is a core IEC 62443 architectural requirement.",
+      "title": "No cybersecurity risk assessment has been conducted. A formal risk assessment is the foundation for all IEC 62443 security decisions and must precede system design or security level assignment.",
       "props": [
        {
         "name": "label",
@@ -5556,32 +5498,22 @@
        {
         "id": "iec_62443-IEC-62443-3-2-ZCR-2_stmt",
         "name": "statement",
-        "prose": "Zones and conduits have not been formally defined. Partitioning the IACS into security zones and defining conduits between zones is a core IEC 62443 architectural requirement."
-       },
-       {
-        "id": "iec_62443-IEC-62443-3-2-ZCR-2_obj.1",
-        "name": "assessment-objective",
-        "prose": "No security zones defined. The IACS must be divided into security zones based on criticality, function, and required security level."
-       },
-       {
-        "id": "iec_62443-IEC-62443-3-2-ZCR-2_obj.2",
-        "name": "assessment-objective",
-        "prose": "Zone '%v' has no documented risk assessment. Each zone must have a zone-specific risk assessment driving its target security level assignment."
+        "prose": "No cybersecurity risk assessment has been conducted. A formal risk assessment is the foundation for all IEC 62443 security decisions and must precede system design or security level assignment."
        }
       ],
       "class": "ot"
      },
      {
-      "id": "iec_62443-IEC-62443-3-2-ZCR-3",
-      "title": "Target security levels (SL-T) have not been assigned per zone. Each zone must have a SL-T derived from the risk assessment results (SL 1–4).",
+      "id": "iec_62443-IEC-62443-3-2-ZCR-1",
+      "title": "Asset inventory is incomplete. A complete inventory of all IACS assets (hardware, software, firmware, communication paths) is a prerequisite for risk assessment.",
       "props": [
        {
         "name": "label",
-        "value": "IEC 62443-3-2 ZCR 3"
+        "value": "IEC 62443-3-2 ZCR 1"
        },
        {
         "name": "alt-identifier",
-        "value": "IEC 62443-3-2 ZCR 3"
+        "value": "IEC 62443-3-2 ZCR 1"
        },
        {
         "name": "rego-package",
@@ -5597,64 +5529,21 @@
       ],
       "parts": [
        {
-        "id": "iec_62443-IEC-62443-3-2-ZCR-3_stmt",
+        "id": "iec_62443-IEC-62443-3-2-ZCR-1_stmt",
         "name": "statement",
-        "prose": "Target security levels (SL-T) have not been assigned per zone. Each zone must have a SL-T derived from the risk assessment results (SL 1–4)."
+        "prose": "Asset inventory is incomplete. A complete inventory of all IACS assets (hardware, software, firmware, communication paths) is a prerequisite for risk assessment."
        },
        {
-        "id": "iec_62443-IEC-62443-3-2-ZCR-3_obj.1",
+        "id": "iec_62443-IEC-62443-3-2-ZCR-1_obj.1",
         "name": "assessment-objective",
-        "prose": "Zone '%v' does not have a defined security level. All zones must have an explicit SL-T (1–4) based on the zone risk assessment."
-       },
-       {
-        "id": "iec_62443-IEC-62443-3-2-ZCR-3_obj.2",
-        "name": "assessment-objective",
-        "prose": "High-criticality zone '%v' has Security Level %v. High-criticality IACS zones should have SL-T of at least 2 (SL 3 or 4 recommended for BES and safety-critical systems)."
-       },
-       {
-        "id": "iec_62443-IEC-62443-3-2-ZCR-3_obj.3",
-        "name": "assessment-objective",
-        "prose": "evidence missing - zone '%v' has no numeric security_level (got %s), so its SL-T cannot be verified."
-       }
-      ],
-      "class": "ot"
-     },
-     {
-      "id": "iec_62443-IEC-62443-3-2-ZCR-4",
-      "title": "High-level security requirements (HLSRs) have not been derived from the risk assessment. HLSRs form the basis for selecting and implementing specific security controls (mapped to IEC 62443-3-3 SRs).",
-      "props": [
-       {
-        "name": "label",
-        "value": "IEC 62443-3-2 ZCR 4"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "IEC 62443-3-2 ZCR 4"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "iec_62443.part3_2"
-       }
-      ],
-      "links": [
-       {
-        "href": "#3fee31a8-2b72-520e-81f2-24588cbe9677",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "iec_62443-IEC-62443-3-2-ZCR-4_stmt",
-        "name": "statement",
-        "prose": "High-level security requirements (HLSRs) have not been derived from the risk assessment. HLSRs form the basis for selecting and implementing specific security controls (mapped to IEC 62443-3-3 SRs)."
+        "prose": "The system under consideration has no identified perimeter and access points. Every route into and out of the IACS (network, remote, removable media, physical) must be known before it can be partitioned or assessed."
        }
       ],
       "class": "ot"
      },
      {
       "id": "iec_62443-IEC-62443-3-2-ZCR-5",
-      "title": "Residual risk after security control implementation has not been formally evaluated and accepted. Senior management must accept documented residual risk.",
+      "title": "No threat modeling performed. Threat modeling (identifying threat actors, threat vectors, and attack scenarios) is required to understand the IACS threat landscape.",
       "props": [
        {
         "name": "label",
@@ -5680,7 +5569,189 @@
        {
         "id": "iec_62443-IEC-62443-3-2-ZCR-5_stmt",
         "name": "statement",
+        "prose": "No threat modeling performed. Threat modeling (identifying threat actors, threat vectors, and attack scenarios) is required to understand the IACS threat landscape."
+       },
+       {
+        "id": "iec_62443-IEC-62443-3-2-ZCR-5_obj.1",
+        "name": "assessment-objective",
+        "prose": "No consequence analysis performed. The impact of potential cyber incidents on safety, operations, environment, financial, and reputation must be analyzed."
+       },
+       {
+        "id": "iec_62443-IEC-62443-3-2-ZCR-5_obj.2",
+        "name": "assessment-objective",
+        "prose": "No vulnerability assessment performed. Identify vulnerabilities in IACS components through analysis of known CVEs, configuration weaknesses, and architectural gaps."
+       },
+       {
+        "id": "iec_62443-IEC-62443-3-2-ZCR-5_obj.3",
+        "name": "assessment-objective",
+        "prose": "IACS cybersecurity risks have not been formally identified and documented. Risk register with likelihood, consequence, and risk rating is required."
+       },
+       {
+        "id": "iec_62443-IEC-62443-3-2-ZCR-5_obj.4",
+        "name": "assessment-objective",
+        "prose": "Zone '%v' has no documented risk assessment. Each zone must have a zone-specific risk assessment driving its target security level assignment."
+       },
+       {
+        "id": "iec_62443-IEC-62443-3-2-ZCR-5_obj.5",
+        "name": "assessment-objective",
+        "prose": "Target security levels (SL-T) have not been assigned per zone. Each zone must have a SL-T derived from the risk assessment results (SL 1–4)."
+       },
+       {
+        "id": "iec_62443-IEC-62443-3-2-ZCR-5_obj.6",
+        "name": "assessment-objective",
+        "prose": "Zone '%v' does not have a defined security level. All zones must have an explicit SL-T (1–4) based on the zone risk assessment."
+       },
+       {
+        "id": "iec_62443-IEC-62443-3-2-ZCR-5_obj.7",
+        "name": "assessment-objective",
+        "prose": "High-criticality zone '%v' has Security Level %v. High-criticality IACS zones should have SL-T of at least 2 (SL 3 or 4 recommended for BES and safety-critical systems)."
+       },
+       {
+        "id": "iec_62443-IEC-62443-3-2-ZCR-5_obj.8",
+        "name": "assessment-objective",
+        "prose": "evidence missing - zone '%v' has no numeric security_level (got %s), so its SL-T cannot be verified."
+       },
+       {
+        "id": "iec_62443-IEC-62443-3-2-ZCR-5_obj.9",
+        "name": "assessment-objective",
         "prose": "Residual risk after security control implementation has not been formally evaluated and accepted. Senior management must accept documented residual risk."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-IEC-62443-3-2-ZCR-4",
+      "title": "The initial risk has not been compared with the organization's tolerable risk. That comparison decides whether the system proceeds to a detailed assessment or the risk is already acceptable.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IEC 62443-3-2 ZCR 4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IEC 62443-3-2 ZCR 4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.part3_2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3fee31a8-2b72-520e-81f2-24588cbe9677",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-IEC-62443-3-2-ZCR-4_stmt",
+        "name": "statement",
+        "prose": "The initial risk has not been compared with the organization's tolerable risk. That comparison decides whether the system proceeds to a detailed assessment or the risk is already acceptable."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-IEC-62443-3-2-ZCR-3",
+      "title": "Zones and conduits have not been formally defined. Partitioning the IACS into security zones and defining conduits between zones is a core IEC 62443 architectural requirement.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IEC 62443-3-2 ZCR 3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IEC 62443-3-2 ZCR 3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.part3_2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3fee31a8-2b72-520e-81f2-24588cbe9677",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-IEC-62443-3-2-ZCR-3_stmt",
+        "name": "statement",
+        "prose": "Zones and conduits have not been formally defined. Partitioning the IACS into security zones and defining conduits between zones is a core IEC 62443 architectural requirement."
+       },
+       {
+        "id": "iec_62443-IEC-62443-3-2-ZCR-3_obj.1",
+        "name": "assessment-objective",
+        "prose": "No security zones defined. The IACS must be divided into security zones based on criticality, function, and required security level."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-IEC-62443-3-2-ZCR-6",
+      "title": "High-level security requirements (HLSRs) have not been derived from the risk assessment. HLSRs form the basis for selecting and implementing specific security controls (mapped to IEC 62443-3-3 SRs).",
+      "props": [
+       {
+        "name": "label",
+        "value": "IEC 62443-3-2 ZCR 6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IEC 62443-3-2 ZCR 6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.part3_2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3fee31a8-2b72-520e-81f2-24588cbe9677",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-IEC-62443-3-2-ZCR-6_stmt",
+        "name": "statement",
+        "prose": "High-level security requirements (HLSRs) have not been derived from the risk assessment. HLSRs form the basis for selecting and implementing specific security controls (mapped to IEC 62443-3-3 SRs)."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-IEC-62443-3-2-ZCR-7",
+      "title": "The asset owner has not approved the assessment results, the zone and conduit design and the security requirements. Without that approval the assessment is a draft.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IEC 62443-3-2 ZCR 7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IEC 62443-3-2 ZCR 7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.part3_2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3fee31a8-2b72-520e-81f2-24588cbe9677",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-IEC-62443-3-2-ZCR-7_stmt",
+        "name": "statement",
+        "prose": "The asset owner has not approved the assessment results, the zone and conduit design and the security requirements. Without that approval the assessment is a draft."
        }
       ],
       "class": "ot"

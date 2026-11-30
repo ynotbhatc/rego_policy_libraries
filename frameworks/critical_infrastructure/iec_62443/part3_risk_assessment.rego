@@ -6,8 +6,8 @@
 #   source: iec
 #   domains: [ot, industrial]
 #   coverage:
-#     checks: 19
-#     cited: 6
+#     checks: 22
+#     cited: 8
 #     density: sized
 #     basis: size
 #     tested: true
@@ -27,16 +27,30 @@ import rego.v1
 # by providing a structured approach to identifying zones, conduits, target
 # security levels, and residual risk.
 #
-# Key Requirement Areas:
-#   - System partitioning (zone and conduit definition)
-#   - Target security level (SL-T) assignment
-#   - Risk assessment methodology
-#   - Residual risk evaluation
-#   - High-level security requirements derivation
+# Steps of the standard (the seven ZCR steps; numbering from the published tables of contents of
+# ANSI/ISA-62443-3-2-2020 and IEC 62443-3-2:2020, requirement text not read):
+#   ZCR 1  Identify the system under consideration       checked: asset inventory, perimeter and access points
+#   ZCR 2  Initial cyber security risk assessment        checked: assessment conducted
+#   ZCR 3  Partition into zones and conduits             checked: zones and conduits defined, zones present
+#   ZCR 4  Risk comparison (initial vs tolerable risk)   checked: comparison done
+#   ZCR 5  Detailed cyber security risk assessment       checked: threats, vulnerabilities, consequence, risk
+#                                                        register, zone risk assessment, SL-T per zone,
+#                                                        residual risk
+#   ZCR 6  Document requirements, assumptions, constraints   checked: high-level security requirements only
+#   ZCR 7  Asset owner approval                          checked: approval attested
+# All seven steps carry at least one check; ZCR 6 is partial (the requirements specification only, not the
+# SUC description, drawings, assumptions, threat environment, policies, tolerable risk or regulatory
+# requirements) and ZCR 1 is partial (no per-asset detail). Sub-steps (ZCR 3.2 to 3.6 separation of business,
+# safety, temporary, wireless and external-network assets; ZCR 5.x) are not checked individually. Before
+# 2026-11-30 the labels ran ZCR 1 to 5 against a different scheme (initial risk assessment as ZCR 1, partitioning as
+# ZCR 2, SL-T as ZCR 3, requirements as ZCR 4) and ZCR 4 and ZCR 7 had no check.
 #
 # Input shape:
 #   input.risk_assessment
 #     .conducted                              - bool
+#     .suc_perimeter_and_access_points_identified - bool
+#     .initial_risk_compared_to_tolerable     - bool
+#     .asset_owner_approved                   - bool
 #     .cyber_risk_identified                  - bool
 #     .threat_modeling_performed              - bool
 #     .vulnerability_assessment_performed     - bool
@@ -59,12 +73,12 @@ import rego.v1
 default compliant := false
 
 # ---------------------------------------------------------------------------
-# Initial Cybersecurity Risk Assessment (ZCR 1)
+# Identify the System under Consideration (ZCR 1) and Initial Risk Assessment (ZCR 2)
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
 	not input.risk_assessment.conducted == true
-	finding := "IEC 62443-3-2 ZCR 1: No cybersecurity risk assessment has been conducted. A formal risk assessment is the foundation for all IEC 62443 security decisions and must precede system design or security level assignment."
+	finding := "IEC 62443-3-2 ZCR 2: No cybersecurity risk assessment has been conducted. A formal risk assessment is the foundation for all IEC 62443 security decisions and must precede system design or security level assignment."
 	msg := concat("", [finding, _ev_input("risk_assessment.conducted")])
 }
 
@@ -75,61 +89,77 @@ violations contains msg if {
 }
 
 violations contains msg if {
+	not input.risk_assessment.suc_perimeter_and_access_points_identified == true
+	finding := "IEC 62443-3-2 ZCR 1: The system under consideration has no identified perimeter and access points. Every route into and out of the IACS (network, remote, removable media, physical) must be known before it can be partitioned or assessed."
+	msg := concat("", [finding, _ev_input("risk_assessment.suc_perimeter_and_access_points_identified")])
+}
+
+violations contains msg if {
 	not input.risk_assessment.threat_modeling_performed == true
-	finding := "IEC 62443-3-2 ZCR 1: No threat modeling performed. Threat modeling (identifying threat actors, threat vectors, and attack scenarios) is required to understand the IACS threat landscape."
+	finding := "IEC 62443-3-2 ZCR 5: No threat modeling performed. Threat modeling (identifying threat actors, threat vectors, and attack scenarios) is required to understand the IACS threat landscape."
 	msg := concat("", [finding, _ev_input("risk_assessment.threat_modeling_performed")])
 }
 
 violations contains msg if {
 	not input.risk_assessment.consequence_analysis_performed == true
-	finding := "IEC 62443-3-2 ZCR 1: No consequence analysis performed. The impact of potential cyber incidents on safety, operations, environment, financial, and reputation must be analyzed."
+	finding := "IEC 62443-3-2 ZCR 5: No consequence analysis performed. The impact of potential cyber incidents on safety, operations, environment, financial, and reputation must be analyzed."
 	msg := concat("", [finding, _ev_input("risk_assessment.consequence_analysis_performed")])
 }
 
 violations contains msg if {
 	not input.risk_assessment.vulnerability_assessment_performed == true
-	finding := "IEC 62443-3-2 ZCR 1: No vulnerability assessment performed. Identify vulnerabilities in IACS components through analysis of known CVEs, configuration weaknesses, and architectural gaps."
+	finding := "IEC 62443-3-2 ZCR 5: No vulnerability assessment performed. Identify vulnerabilities in IACS components through analysis of known CVEs, configuration weaknesses, and architectural gaps."
 	msg := concat("", [finding, _ev_input("risk_assessment.vulnerability_assessment_performed")])
 }
 
 violations contains msg if {
 	not input.risk_assessment.cyber_risk_identified == true
-	finding := "IEC 62443-3-2 ZCR 1: IACS cybersecurity risks have not been formally identified and documented. Risk register with likelihood, consequence, and risk rating is required."
+	finding := "IEC 62443-3-2 ZCR 5: IACS cybersecurity risks have not been formally identified and documented. Risk register with likelihood, consequence, and risk rating is required."
 	msg := concat("", [finding, _ev_input("risk_assessment.cyber_risk_identified")])
 }
 
 # ---------------------------------------------------------------------------
-# System Partitioning — Zone and Conduit Definition (ZCR 2)
+# Risk Comparison (ZCR 4)
+# ---------------------------------------------------------------------------
+
+violations contains msg if {
+	not input.risk_assessment.initial_risk_compared_to_tolerable == true
+	finding := "IEC 62443-3-2 ZCR 4: The initial risk has not been compared with the organization's tolerable risk. That comparison decides whether the system proceeds to a detailed assessment or the risk is already acceptable."
+	msg := concat("", [finding, _ev_input("risk_assessment.initial_risk_compared_to_tolerable")])
+}
+
+# ---------------------------------------------------------------------------
+# Partition the System into Zones and Conduits (ZCR 3)
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
 	not input.risk_assessment.zones_and_conduits_defined == true
-	finding := "IEC 62443-3-2 ZCR 2: Zones and conduits have not been formally defined. Partitioning the IACS into security zones and defining conduits between zones is a core IEC 62443 architectural requirement."
+	finding := "IEC 62443-3-2 ZCR 3: Zones and conduits have not been formally defined. Partitioning the IACS into security zones and defining conduits between zones is a core IEC 62443 architectural requirement."
 	msg := concat("", [finding, _ev_input("risk_assessment.zones_and_conduits_defined")])
 }
 
 violations contains msg if {
 	not _zones_collected
-	msg := "IEC 62443-3-2 ZCR 2: No security zones defined. The IACS must be divided into security zones based on criticality, function, and required security level."
+	msg := "IEC 62443-3-2 ZCR 3: No security zones defined. The IACS must be divided into security zones based on criticality, function, and required security level."
 }
 
 violations contains msg if {
 	some zone in input.zones
 	not zone.risk_assessment_documented == true
 	finding := sprintf(
-		"IEC 62443-3-2 ZCR 2: Zone '%v' has no documented risk assessment. Each zone must have a zone-specific risk assessment driving its target security level assignment.",
+		"IEC 62443-3-2 ZCR 5: Zone '%v' has no documented risk assessment. Each zone must have a zone-specific risk assessment driving its target security level assignment.",
 		[object.get(zone, "name", "<unnamed>")],
 	)
 	msg := concat("", [finding, _ev_item(zone, "risk_assessment_documented")])
 }
 
 # ---------------------------------------------------------------------------
-# Target Security Level Assignment (ZCR 3)
+# Detailed Risk Assessment, Zone Risk and Target Security Level (ZCR 5)
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
 	not input.risk_assessment.target_sl_assigned_per_zone == true
-	finding := "IEC 62443-3-2 ZCR 3: Target security levels (SL-T) have not been assigned per zone. Each zone must have a SL-T derived from the risk assessment results (SL 1–4)."
+	finding := "IEC 62443-3-2 ZCR 5: Target security levels (SL-T) have not been assigned per zone. Each zone must have a SL-T derived from the risk assessment results (SL 1–4)."
 	msg := concat("", [finding, _ev_input("risk_assessment.target_sl_assigned_per_zone")])
 }
 
@@ -137,7 +167,7 @@ violations contains msg if {
 	some zone in input.zones
 	not zone.security_level_defined == true
 	finding := sprintf(
-		"IEC 62443-3-2 ZCR 3: Zone '%v' does not have a defined security level. All zones must have an explicit SL-T (1–4) based on the zone risk assessment.",
+		"IEC 62443-3-2 ZCR 5: Zone '%v' does not have a defined security level. All zones must have an explicit SL-T (1–4) based on the zone risk assessment.",
 		[object.get(zone, "name", "<unnamed>")],
 	)
 	msg := concat("", [finding, _ev_item(zone, "security_level_defined")])
@@ -150,7 +180,7 @@ violations contains msg if {
 	is_number(zone.security_level)
 	zone.security_level < 2
 	msg := sprintf(
-		"IEC 62443-3-2 ZCR 3: High-criticality zone '%v' has Security Level %v. High-criticality IACS zones should have SL-T of at least 2 (SL 3 or 4 recommended for BES and safety-critical systems).",
+		"IEC 62443-3-2 ZCR 5: High-criticality zone '%v' has Security Level %v. High-criticality IACS zones should have SL-T of at least 2 (SL 3 or 4 recommended for BES and safety-critical systems).",
 		[object.get(zone, "name", "<unnamed>"), zone.security_level],
 	)
 }
@@ -160,18 +190,18 @@ violations contains msg if {
 	some zone in input.zones
 	not is_number(object.get(zone, "security_level", null))
 	msg := sprintf(
-		"IEC 62443-3-2 ZCR 3: evidence missing - zone '%v' has no numeric security_level (got %s), so its SL-T cannot be verified.",
+		"IEC 62443-3-2 ZCR 5: evidence missing - zone '%v' has no numeric security_level (got %s), so its SL-T cannot be verified.",
 		[object.get(zone, "name", "<unnamed>"), type_name(object.get(zone, "security_level", null))],
 	)
 }
 
 # ---------------------------------------------------------------------------
-# High-Level Security Requirements (ZCR 4)
+# Document Cyber Security Requirements (ZCR 6)
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
 	not input.risk_assessment.high_level_security_requirements == true
-	finding := "IEC 62443-3-2 ZCR 4: High-level security requirements (HLSRs) have not been derived from the risk assessment. HLSRs form the basis for selecting and implementing specific security controls (mapped to IEC 62443-3-3 SRs)."
+	finding := "IEC 62443-3-2 ZCR 6: High-level security requirements (HLSRs) have not been derived from the risk assessment. HLSRs form the basis for selecting and implementing specific security controls (mapped to IEC 62443-3-3 SRs)."
 	msg := concat("", [finding, _ev_input("risk_assessment.high_level_security_requirements")])
 }
 
@@ -183,6 +213,16 @@ violations contains msg if {
 	not input.risk_assessment.residual_risk_accepted == true
 	finding := "IEC 62443-3-2 ZCR 5: Residual risk after security control implementation has not been formally evaluated and accepted. Senior management must accept documented residual risk."
 	msg := concat("", [finding, _ev_input("risk_assessment.residual_risk_accepted")])
+}
+
+# ---------------------------------------------------------------------------
+# Asset Owner Approval (ZCR 7)
+# ---------------------------------------------------------------------------
+
+violations contains msg if {
+	not input.risk_assessment.asset_owner_approved == true
+	finding := "IEC 62443-3-2 ZCR 7: The asset owner has not approved the assessment results, the zone and conduit design and the security requirements. Without that approval the assessment is a draft."
+	msg := concat("", [finding, _ev_input("risk_assessment.asset_owner_approved")])
 }
 
 # ---------------------------------------------------------------------------

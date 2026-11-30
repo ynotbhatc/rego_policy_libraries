@@ -63,67 +63,67 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("HRS-02: Security awareness training program not established for all personnel", ["security_awareness", "training_program_established"])
+	msg := _finding("HRS-11: Security awareness training program not established for all personnel", ["security_awareness", "training_program_established"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-02: Security awareness training not completed by new employees before granting system access", ["security_awareness", "training_conducted_at_hire"])
+	msg := _finding("HRS-11: Security awareness training not completed by new employees before granting system access", ["security_awareness", "training_conducted_at_hire"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-02: Annual security awareness training not required for all personnel", ["security_awareness", "annual_training_required"])
+	msg := _finding("HRS-11: Annual security awareness training not required for all personnel", ["security_awareness", "annual_training_required"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-02: Cloud security topics not included in security awareness training curriculum", ["security_awareness", "cloud_security_topics_included"])
+	msg := _finding("HRS-11: Cloud security topics not included in security awareness training curriculum", ["security_awareness", "cloud_security_topics_included"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-02: Training completion not tracked to ensure all personnel have completed required training", ["security_awareness", "completion_tracked"])
+	msg := _finding("HRS-11: Training completion not tracked to ensure all personnel have completed required training", ["security_awareness", "completion_tracked"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-03: Acceptable use policy for information systems and cloud resources not established", ["acceptable_use", "policy_established"])
+	msg := _finding("HRS-02: Acceptable use policy for information systems and cloud resources not established", ["acceptable_use", "policy_established"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-03: Employees have not formally acknowledged and signed the acceptable use policy", ["acceptable_use", "employees_acknowledged"])
+	msg := _finding("HRS-02: Employees have not formally acknowledged and signed the acceptable use policy", ["acceptable_use", "employees_acknowledged"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-03: Acceptable use policy not reviewed and updated at least annually", ["acceptable_use", "policy_reviewed_annually"])
+	msg := _finding("HRS-02: Acceptable use policy not reviewed and updated at least annually", ["acceptable_use", "policy_reviewed_annually"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-03: Disciplinary process for acceptable use policy violations not defined and communicated", ["acceptable_use", "violations_enforced"])
+	msg := _finding("HRS-02: Disciplinary process for acceptable use policy violations not defined and communicated", ["acceptable_use", "violations_enforced"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-04: Non-disclosure agreements not required for personnel with access to sensitive or proprietary information", ["nda", "nda_required"])
+	msg := _finding("HRS-10: Non-disclosure agreements not required for personnel with access to sensitive or proprietary information", ["nda", "nda_required"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-04: NDAs not signed before granting access to sensitive information or cloud environments", ["nda", "nda_signed_before_access"])
+	msg := _finding("HRS-10: NDAs not signed before granting access to sensitive information or cloud environments", ["nda", "nda_signed_before_access"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-04: NDAs do not explicitly cover cloud-hosted data and third-party cloud environments", ["nda", "nda_covers_cloud_data"])
+	msg := _finding("HRS-10: NDAs do not explicitly cover cloud-hosted data and third-party cloud environments", ["nda", "nda_covers_cloud_data"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-04: NDA signing records not maintained for audit and legal purposes", ["nda", "nda_records_maintained"])
+	msg := _finding("HRS-10: NDA signing records not maintained for audit and legal purposes", ["nda", "nda_records_maintained"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-05: Employee and contractor termination procedure not formally defined", ["termination", "termination_procedure_defined"])
+	msg := _finding("HRS-06: Employee and contractor termination procedure not formally defined", ["termination", "termination_procedure_defined"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-05: System and cloud access not revoked within defined timeframe upon termination", ["termination", "access_revoked_timely"])
+	msg := _finding("HRS-06: System and cloud access not revoked within defined timeframe upon termination", ["termination", "access_revoked_timely"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-05: Privileged access not revoked immediately upon termination — elevated access must be removed without delay", ["termination", "privileged_access_revoked_immediately"])
+	msg := _finding("HRS-06: Privileged access not revoked immediately upon termination — elevated access must be removed without delay", ["termination", "privileged_access_revoked_immediately"])
 }
 
 violations contains msg if {
@@ -131,7 +131,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("HRS-05: Exit process not documented with checklist of security-relevant steps to complete upon separation", ["termination", "exit_process_documented"])
+	msg := _finding("HRS-06: Exit process not documented with checklist of security-relevant steps to complete upon separation", ["termination", "exit_process_documented"])
 }
 
 violations contains msg if {
@@ -151,31 +151,31 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("HRS-07: Insider threat program not established — behavioral monitoring and detection controls must be implemented", ["insider_threat", "program_exists"])
+	msg := _finding("HRS-09: Insider threat program not established — behavioral monitoring and detection controls must be implemented", ["insider_threat", "program_exists"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-07: User behavior monitoring not implemented to detect potential insider threat indicators", ["insider_threat", "monitoring_implemented"])
+	msg := _finding("HRS-09: User behavior monitoring not implemented to detect potential insider threat indicators", ["insider_threat", "monitoring_implemented"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-07: Mechanism for reporting suspected insider threat activity not established and communicated to personnel", ["insider_threat", "reporting_mechanism_exists"])
+	msg := _finding("HRS-09: Mechanism for reporting suspected insider threat activity not established and communicated to personnel", ["insider_threat", "reporting_mechanism_exists"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-07: Enhanced monitoring controls not applied to personnel with high-privilege access or elevated risk", ["insider_threat", "high_risk_personnel_controls"])
+	msg := _finding("HRS-09: Enhanced monitoring controls not applied to personnel with high-privilege access or elevated risk", ["insider_threat", "high_risk_personnel_controls"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-08: Specialized security training not provided to personnel in security-relevant roles (admins, developers, security team)", ["security_roles", "specialized_training_provided"])
+	msg := _finding("HRS-11: Specialized security training not provided to personnel in security-relevant roles (admins, developers, security team)", ["security_roles", "specialized_training_provided"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-08: Security certifications not encouraged or required for personnel in cloud security roles", ["security_roles", "certifications_encouraged"])
+	msg := _finding("HRS-11: Security certifications not encouraged or required for personnel in cloud security roles", ["security_roles", "certifications_encouraged"])
 }
 
 violations contains msg if {
-	msg := _finding("HRS-08: Security responsibilities not formally documented in job descriptions for roles with security functions", ["security_roles", "security_responsibilities_documented"])
+	msg := _finding("HRS-09: Security responsibilities not formally documented in job descriptions for roles with security functions", ["security_roles", "security_responsibilities_documented"])
 }
 
 violations contains msg if {
@@ -194,7 +194,7 @@ compliant if count(violations) == 0
 
 # The control ids this module carries checks for. A control can have several checks, so the report counts
 # both: violations lists one finding per failed check, failed_controls counts the controls they belong to.
-_control_ids := ["HRS-01", "HRS-02", "HRS-03", "HRS-04", "HRS-05", "HRS-06", "HRS-07", "HRS-08", "HRS-09"]
+_control_ids := ["HRS-01", "HRS-02", "HRS-05", "HRS-06", "HRS-09", "HRS-10", "HRS-11"]
 
 failed_control_ids := sort({id |
 	some msg in violations
@@ -205,6 +205,7 @@ compliance_report := {
 	"domain": "HRS — Human Resources",
 	"compliant": compliant,
 	"controls_checked": count(_control_ids),
+	"control_ids": _control_ids,
 	"failed_controls": count(failed_control_ids),
 	"passed_controls": count(_control_ids) - count(failed_control_ids),
 	"failed_control_ids": failed_control_ids,

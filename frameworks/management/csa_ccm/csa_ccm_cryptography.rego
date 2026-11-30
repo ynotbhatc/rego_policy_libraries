@@ -63,19 +63,19 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("CEK-02: Sensitive data not encrypted at rest — data classification must drive encryption requirements", ["encryption_at_rest", "sensitive_data_encrypted"])
+	msg := _finding("CEK-03: Sensitive data not encrypted at rest — data classification must drive encryption requirements", ["encryption_at_rest", "sensitive_data_encrypted"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-02: Database encryption at rest not enabled for databases containing sensitive or regulated data", ["encryption_at_rest", "database_encryption_enabled"])
+	msg := _finding("CEK-03: Database encryption at rest not enabled for databases containing sensitive or regulated data", ["encryption_at_rest", "database_encryption_enabled"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-02: Storage-level encryption not enabled for cloud storage containing sensitive data", ["encryption_at_rest", "storage_encryption_enabled"])
+	msg := _finding("CEK-03: Storage-level encryption not enabled for cloud storage containing sensitive data", ["encryption_at_rest", "storage_encryption_enabled"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-02: Backup data not encrypted — backup storage must enforce encryption at rest", ["encryption_at_rest", "backup_encryption_enabled"])
+	msg := _finding("CEK-03: Backup data not encrypted — backup storage must enforce encryption at rest", ["encryption_at_rest", "backup_encryption_enabled"])
 }
 
 violations contains msg if {
@@ -96,79 +96,79 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("CEK-04: Key generation does not use approved algorithms — AES-256, RSA-2048+, or ECC-256+ required", ["key_generation", "approved_algorithms_used"])
+	msg := _finding("CEK-10: Key generation does not use approved algorithms — AES-256, RSA-2048+, or ECC-256+ required", ["key_generation", "approved_algorithms_used"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-04: Cryptographic key length does not meet minimum standards for the algorithm in use", ["key_generation", "key_length_meets_standard"])
+	msg := _finding("CEK-10: Cryptographic key length does not meet minimum standards for the algorithm in use", ["key_generation", "key_length_meets_standard"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-04: Random number generator used for key generation not validated as cryptographically secure", ["key_generation", "random_number_generator_validated"])
+	msg := _finding("CEK-10: Random number generator used for key generation not validated as cryptographically secure", ["key_generation", "random_number_generator_validated"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-04: Weak or deprecated key types (MD5, SHA-1 for signing, DSA-1024) not explicitly prohibited", ["key_generation", "weak_keys_prohibited"])
+	msg := _finding("CEK-10: Weak or deprecated key types (MD5, SHA-1 for signing, DSA-1024) not explicitly prohibited", ["key_generation", "weak_keys_prohibited"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-05: Cryptographic keys not protected using HSM or equivalent key management service", ["key_storage", "hsm_or_equivalent_used"])
+	msg := _finding("CEK-01: Cryptographic keys not protected using HSM or equivalent key management service", ["key_storage", "hsm_or_equivalent_used"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-05: Cryptographic keys stored in plaintext — keys must be encrypted when stored", ["key_storage", "keys_never_stored_in_plaintext"])
+	msg := _finding("CEK-01: Cryptographic keys stored in plaintext — keys must be encrypted when stored", ["key_storage", "keys_never_stored_in_plaintext"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-05: Access to cryptographic keys not restricted — least-privilege access to keys must be enforced", ["key_storage", "key_access_restricted"])
+	msg := _finding("CEK-01: Access to cryptographic keys not restricted — least-privilege access to keys must be enforced", ["key_storage", "key_access_restricted"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-05: Access to cryptographic keys not logged — all key access must generate an audit record", ["key_storage", "key_access_logged"])
+	msg := _finding("CEK-01: Access to cryptographic keys not logged — all key access must generate an audit record", ["key_storage", "key_access_logged"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-06: Key rotation schedule not defined — rotation frequency must be specified per key type", ["key_rotation", "rotation_schedule_defined"])
+	msg := _finding("CEK-12: Key rotation schedule not defined — rotation frequency must be specified per key type", ["key_rotation", "rotation_schedule_defined"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-06: Key rotation not enforced per defined schedule — keys must be rotated automatically or with documented process", ["key_rotation", "rotation_enforced"])
+	msg := _finding("CEK-12: Key rotation not enforced per defined schedule — keys must be rotated automatically or with documented process", ["key_rotation", "rotation_enforced"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-06: Emergency key rotation procedure not defined for use when compromise is suspected", ["key_rotation", "emergency_rotation_procedure"])
+	msg := _finding("CEK-12: Emergency key rotation procedure not defined for use when compromise is suspected", ["key_rotation", "emergency_rotation_procedure"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-06: Key rotation events not logged — rotation history must be maintained for audit", ["key_rotation", "rotation_logged"])
+	msg := _finding("CEK-12: Key rotation events not logged — rotation history must be maintained for audit", ["key_rotation", "rotation_logged"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-07: Key destruction and revocation procedures not defined", ["key_destruction", "destruction_procedure_defined"])
+	msg := _finding("CEK-14: Key destruction and revocation procedures not defined", ["key_destruction", "destruction_procedure_defined"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-07: Key destruction process does not guarantee keys are cryptographically irrecoverable", ["key_destruction", "destroyed_keys_irrecoverable"])
+	msg := _finding("CEK-14: Key destruction process does not guarantee keys are cryptographically irrecoverable", ["key_destruction", "destroyed_keys_irrecoverable"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-07: Key revocation does not occur within defined timeframe upon suspected compromise or employee departure", ["key_destruction", "revocation_timely"])
+	msg := _finding("CEK-13: Key revocation does not occur within defined timeframe upon suspected compromise or employee departure", ["key_destruction", "revocation_timely"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-08: Certificate lifecycle management not implemented — issuance, renewal, and revocation must be managed", ["certificate_management", "lifecycle_management_implemented"])
+	msg := _finding("CEK-21: Certificate lifecycle management not implemented — issuance, renewal, and revocation must be managed", ["certificate_management", "lifecycle_management_implemented"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-08: Certificate expiry monitoring not enabled — alerts must fire before certificate expiration", ["certificate_management", "expiry_monitoring_enabled"])
+	msg := _finding("CEK-21: Certificate expiry monitoring not enabled — alerts must fire before certificate expiration", ["certificate_management", "expiry_monitoring_enabled"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-08: Certificate inventory not maintained — all issued certificates must be catalogued", ["certificate_management", "certificate_inventory_maintained"])
+	msg := _finding("CEK-21: Certificate inventory not maintained — all issued certificates must be catalogued", ["certificate_management", "certificate_inventory_maintained"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-08: Certificate revocation (CRL or OCSP) not implemented and checked by relying parties", ["certificate_management", "crl_or_ocsp_implemented"])
+	msg := _finding("CEK-21: Certificate revocation (CRL or OCSP) not implemented and checked by relying parties", ["certificate_management", "crl_or_ocsp_implemented"])
 }
 
 violations contains msg if {
@@ -187,7 +187,7 @@ compliant if count(violations) == 0
 
 # The control ids this module carries checks for. A control can have several checks, so the report counts
 # both: violations lists one finding per failed check, failed_controls counts the controls they belong to.
-_control_ids := ["CEK-01", "CEK-02", "CEK-03", "CEK-04", "CEK-05", "CEK-06", "CEK-07", "CEK-08", "CEK-09"]
+_control_ids := ["CEK-01", "CEK-03", "CEK-09", "CEK-10", "CEK-12", "CEK-13", "CEK-14", "CEK-21"]
 
 failed_control_ids := sort({id |
 	some msg in violations
@@ -198,6 +198,7 @@ compliance_report := {
 	"domain": "CEK — Cryptography, Encryption & Key Management",
 	"compliant": compliant,
 	"controls_checked": count(_control_ids),
+	"control_ids": _control_ids,
 	"failed_controls": count(failed_control_ids),
 	"passed_controls": count(_control_ids) - count(failed_control_ids),
 	"failed_control_ids": failed_control_ids,

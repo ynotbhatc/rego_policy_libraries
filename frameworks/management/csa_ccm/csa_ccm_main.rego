@@ -21,6 +21,26 @@ package csa_ccm.main
 
 import rego.v1
 
+# Control ids are those of CSA CCM v4.0 (197 control specifications in 17 domains). Audit 2026-11-30: before it the
+# ids did not follow the matrix from IAM-02 on (password checks sat under IAM-11, MFA under IAM-03, the logging
+# section was shifted, A&A-07, IVS-10, IVS-11 and others do not exist). Each check now sits under the control whose
+# subject it tests; tests/test_csa_ccm_control_ids.rego locks every id to the fact it reads.
+#
+# Assessed: 127 of the 197 controls have at least one check (549 checks in 16 domain modules). The other 70 are NOT
+# assessed and are reported as controls_not_checked, never as passed: A&A 01; AIS 03; BCR 05; CCC 05; CEK 02, 04, 05, 06, 07, 08, 11, 15, 16, 17, 18, 19, 20; DCS 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15; DSP 07, 08, 13, 14, 15, 18; GRC 04, 08; HRS 03, 04, 07, 08, 12, 13; IAM 04, 11, 12; IVS 01, 05, 07, 08; LOG 10, 11, 12, 13; SEF 02; STA 02, 03, 04, 06, 10, 11, 12; TVM 02; UEM 03, 10, 11, 12.
+# The datacenter security domain (DCS, 15 controls) has no module at all.
+#
+# A check whose subject has no control of its own in v4.0 stays under the nearest control and is listed in the
+# CHANGELOG as a decision (API security has no control before v4.1, certificate management, key storage, insider
+# threat, e-discovery, removable media, NAC, SBOM and zero trust have none in any version read). The
+# version stays v4.0; a move to v4.1 (207 controls, renumbered infrastructure domain I&S) is the owner's decision.
+#
+# UNVERIFIED: the control titles were taken from CSA's own "Implementing CCM" pages (IAM, LOG, TVM, GRC, IVS, IPY,
+# CCC, HRS, SEF, STA) and, for A&A, AIS, BCR, CEK, DSP and UEM, from two public secondary tables that agree
+# (Open Security Architecture for v4.0, MITRE CTID mappings for v4.1). CSA's own workbook was not downloaded.
+# Which control a check belongs to is a judgement from the control title and, where CSA published it, its
+# description; it was not checked against the full specification text.
+
 import data.csa_ccm.application_security
 import data.csa_ccm.audit_assurance
 import data.csa_ccm.business_continuity
@@ -158,8 +178,11 @@ _violations := sort({v |
 
 # Controls and findings are counted separately. A control can carry several checks, so `violations` holds
 # one finding per failed check (up to checks_total) while failed_controls counts the distinct control ids
-# those findings belong to. The domain modules carry checks for controls_checked of the 197 declared
-# controls; the rest have no check here and are reported as controls_not_checked, never as passed:
+# those findings belong to. A control id can also be checked from more than one domain module (a check sits
+# under the control whose subject it tests, wherever its fact is collected), so controls_checked is the
+# number of DISTINCT control ids across the modules, never the sum of the per-module counts. The modules
+# carry checks for controls_checked of the 197 declared controls; the rest have no check here and are
+# reported as controls_not_checked, never as passed:
 #   passed_controls + failed_controls + controls_not_checked == total_controls
 _total_controls := 197
 
@@ -168,7 +191,12 @@ _failed_control_ids := sort({id |
 	id := split(msg, ":")[0]
 })
 
-_controls_checked := sum([report.details.controls_checked | some report in domain_reports])
+_checked_control_ids := sort({id |
+	some report in domain_reports
+	some id in report.details.control_ids
+})
+
+_controls_checked := count(_checked_control_ids)
 
 _checks_total := sum([report.details.checks_total | some report in domain_reports])
 
@@ -177,6 +205,7 @@ compliance_report := {
 	"compliant": overall_compliant,
 	"total_controls": _total_controls,
 	"controls_checked": _controls_checked,
+	"checked_control_ids": _checked_control_ids,
 	"controls_not_checked": _total_controls - _controls_checked,
 	"failed_controls": count(_failed_control_ids),
 	"passed_controls": _controls_checked - count(_failed_control_ids),

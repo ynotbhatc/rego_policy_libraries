@@ -930,7 +930,7 @@
   "iec_62443": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/iec_62443/schema.json",
-   "known_paths": 208,
+   "known_paths": 211,
    "required_paths": 0,
    "source": [
     "frameworks/critical_infrastructure/iec_62443/"
