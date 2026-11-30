@@ -36,8 +36,6 @@ frameworks/regional/dcc/dcc_main.rego	violations	neg-var	not lvl in {0, 1, 2, 3}
 
 # reason: only an explicit false takes a control out of scope (documented in the module): a missing value is the default, in scope
 frameworks/management/tisax/tisax_main.rego	_part_in_scope	get-default	object.get(_scope, p, true) != false
-frameworks/privacy/iso27701/iso27701_main.rego	_group_in_scope	get-default	object.get(_scope, "pii_controller", true) != false
-frameworks/privacy/iso27701/iso27701_main.rego	_group_in_scope	get-default	object.get(_scope, "pii_processor", true) != false
 
 # reason: the id iterates the same domain that defines the status table (_status_of is defined for every id of _order = sorted applicable), so the lookup is defined for every id it sees
 frameworks/management/tisax/tisax_main.rego	failed_control_ids	cmp	_status_of[id] != "pass"

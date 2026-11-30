@@ -957,7 +957,7 @@
   "iso27701": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/iso27701/schema.json",
-   "known_paths": 425,
+   "known_paths": 432,
    "required_paths": 0,
    "source": [
     "frameworks/privacy/iso27701/"

@@ -150,6 +150,7 @@ check-coverage:
 # the input schemas (schemas/input/) match their sources and pass their self-tests; the site catalog's sections
 # hold every policy file once and add up to the README policy count; the crosswalk framework maps match the
 # FedRAMP profiles, the GovRAMP and TX-RAMP maps and indexes match scripts/govramp_baselines.json and
+# scripts/txramp_baselines.json, the OWASP ASVS index matches scripts/owasp_asvs_requirements.json, the ISO/IEC 27701 index matches scripts/iso27701_2025_index.json, and, for the
 # scripts/txramp_baselines.json, the OWASP ASVS index matches scripts/owasp_asvs_requirements.json, the ISO/IEC 27017 and
 # 27018 (2019 and 2025) indexes match scripts/iso_cloud_controls.json, and, for the
 # NIST-published maps,
@@ -168,6 +169,7 @@ check-generated: check-no-data check-standards
 	@OPA=$(OPA) python3 scripts/gen_ens_index.py --check
 	@OPA=$(OPA) python3 scripts/gen_iso_cloud_index.py --check
 	@python3 scripts/gen_nist_framework_maps.py --check
+	@OPA=$(OPA) python3 scripts/gen_iso27701_index.py --check
 	@python3 scripts/gen_policy_traceability.py --check
 
 # the reference policies of policy_documents/: statements, spine ids, Moderate-baseline coverage, parameters and the
