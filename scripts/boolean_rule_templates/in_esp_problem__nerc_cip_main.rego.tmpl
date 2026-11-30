@@ -1,0 +1,12 @@
+# Variant in_esp_problem__nerc_cip_main: first registered from frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (root rule _in_esp_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.in_esp_problem__nerc_cip_main
+
+import rego.v1
+
+_in_esp_problem(v) := "is true (the Intermediate System must not be located inside the Electronic Security Perimeter)" if v == true
+
+else := "not collected (evidence missing)" if v == null
+
+else := sprintf("is not a boolean (evidence invalid, got %s)", [type_name(v)])

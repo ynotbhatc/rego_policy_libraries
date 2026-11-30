@@ -66,16 +66,16 @@
     ],
     "controls": [
      {
-      "id": "swift_csp-SWIFT-CSP-1.1-M",
-      "title": "SWIFT infrastructure not isolated in a secure zone separate from general IT",
+      "id": "swift_csp-1.1",
+      "title": "Swift infrastructure not isolated in a secure zone separate from the general IT environment",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 1.1(M)"
+        "value": "1.1"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 1.1(M)"
+        "value": "1.1"
        },
        {
         "name": "rego-package",
@@ -91,34 +91,29 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-1.1-M_stmt",
+        "id": "swift_csp-1.1_stmt",
         "name": "statement",
-        "prose": "SWIFT infrastructure not isolated in a secure zone separate from general IT"
+        "prose": "Swift infrastructure not isolated in a secure zone separate from the general IT environment"
        },
        {
-        "id": "swift_csp-SWIFT-CSP-1.1-M_obj.1",
+        "id": "swift_csp-1.1_obj.1",
         "name": "assessment-objective",
-        "prose": "Network segmentation not implemented between SWIFT zone and other networks"
-       },
-       {
-        "id": "swift_csp-SWIFT-CSP-1.1-M_obj.2",
-        "name": "assessment-objective",
-        "prose": "Data flows between SWIFT zone and other components not documented"
+        "prose": "Network segmentation not implemented between the secure zone and other networks"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-1.2-M",
-      "title": "OS privileged accounts on SWIFT systems not restricted to minimum required",
+      "id": "swift_csp-1.2",
+      "title": "Administrator-level OS accounts on in-scope systems not restricted to the minimum required",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 1.2(M)"
+        "value": "1.2"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 1.2(M)"
+        "value": "1.2"
        },
        {
         "name": "rego-package",
@@ -134,29 +129,29 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-1.2-M_stmt",
+        "id": "swift_csp-1.2_stmt",
         "name": "statement",
-        "prose": "OS privileged accounts on SWIFT systems not restricted to minimum required"
+        "prose": "Administrator-level OS accounts on in-scope systems not restricted to the minimum required"
        },
        {
-        "id": "swift_csp-SWIFT-CSP-1.2-M_obj.1",
+        "id": "swift_csp-1.2_obj.1",
         "name": "assessment-objective",
-        "prose": "Administrative accounts on SWIFT systems used for day-to-day tasks"
+        "prose": "Administrator-level accounts used for day-to-day tasks instead of a least-privilege account"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-1.3-M",
-      "title": "Virtualisation platform hosting SWIFT components not hardened",
+      "id": "swift_csp-1.3",
+      "title": "Virtualisation platform hosting in-scope components not hardened",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 1.3(M)"
+        "value": "1.3"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 1.3(M)"
+        "value": "1.3"
        },
        {
         "name": "rego-package",
@@ -172,34 +167,34 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-1.3-M_stmt",
+        "id": "swift_csp-1.3_stmt",
         "name": "statement",
-        "prose": "Virtualisation platform hosting SWIFT components not hardened"
+        "prose": "Virtualisation platform hosting in-scope components not hardened"
        },
        {
-        "id": "swift_csp-SWIFT-CSP-1.3-M_obj.1",
+        "id": "swift_csp-1.3_obj.1",
         "name": "assessment-objective",
-        "prose": "SWIFT VMs not isolated from non-SWIFT VMs on shared infrastructure"
+        "prose": "Swift-related VMs not isolated from other VMs on the shared platform"
        },
        {
-        "id": "swift_csp-SWIFT-CSP-1.3-M_obj.2",
+        "id": "swift_csp-1.3_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing — infrastructure.virtualised not collected; applicability of virtualisation platform security cannot be determined"
+        "prose": "applicability of virtualisation platform protection cannot be determined"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-1.4-M",
-      "title": "Internet access not restricted from SWIFT infrastructure zone",
+      "id": "swift_csp-1.4",
+      "title": "Direct internet access from the secure zone and operator PCs not controlled",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 1.4(M)"
+        "value": "1.4"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 1.4(M)"
+        "value": "1.4"
        },
        {
         "name": "rego-package",
@@ -215,29 +210,29 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-1.4-M_stmt",
+        "id": "swift_csp-1.4_stmt",
         "name": "statement",
-        "prose": "Internet access not restricted from SWIFT infrastructure zone"
+        "prose": "Direct internet access from the secure zone and operator PCs not controlled"
        },
        {
-        "id": "swift_csp-SWIFT-CSP-1.4-M_obj.1",
+        "id": "swift_csp-1.4_obj.1",
         "name": "assessment-objective",
-        "prose": "Outbound internet traffic from SWIFT environment not controlled and filtered"
+        "prose": "Outbound internet traffic from the Swift environment not filtered"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-2.1-M",
-      "title": "SWIFT data flows within internal network not protected with encryption",
+      "id": "swift_csp-1.5",
+      "title": "Customer connectivity infrastructure not isolated in a secure zone",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 2.1(M)"
+        "value": "1.5"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 2.1(M)"
+        "value": "1.5"
        },
        {
         "name": "rego-package",
@@ -253,62 +248,29 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-2.1-M_stmt",
+        "id": "swift_csp-1.5_stmt",
         "name": "statement",
-        "prose": "SWIFT data flows within internal network not protected with encryption"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "swift_csp-SWIFT-CSP-2.2-M",
-      "title": "SWIFT software components not updated with latest security patches",
-      "props": [
-       {
-        "name": "label",
-        "value": "SWIFT CSP 2.2(M)"
+        "prose": "Customer connectivity infrastructure not isolated in a secure zone"
        },
        {
-        "name": "alt-identifier",
-        "value": "SWIFT CSP 2.2(M)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "swift_csp.main"
-       }
-      ],
-      "links": [
-       {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "swift_csp-SWIFT-CSP-2.2-M_stmt",
-        "name": "statement",
-        "prose": "SWIFT software components not updated with latest security patches"
-       },
-       {
-        "id": "swift_csp-SWIFT-CSP-2.2-M_obj.1",
+        "id": "swift_csp-1.5_obj.1",
         "name": "assessment-objective",
-        "prose": "Critical OS patches on SWIFT systems not applied within 3 months"
+        "prose": "Network segmentation not implemented between the customer secure zone and other networks"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-2.3-M",
-      "title": "Security hardening baseline not applied to SWIFT infrastructure systems",
+      "id": "swift_csp-2.1",
+      "title": "Data flows between Swift-related components not protected for confidentiality",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 2.3(M)"
+        "value": "2.1"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 2.3(M)"
+        "value": "2.1"
        },
        {
         "name": "rego-package",
@@ -324,29 +286,29 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-2.3-M_stmt",
+        "id": "swift_csp-2.1_stmt",
         "name": "statement",
-        "prose": "Security hardening baseline not applied to SWIFT infrastructure systems"
+        "prose": "Data flows between Swift-related components not protected for confidentiality"
        },
        {
-        "id": "swift_csp-SWIFT-CSP-2.3-M_obj.1",
+        "id": "swift_csp-2.1_obj.1",
         "name": "assessment-objective",
-        "prose": "Unnecessary services, ports, and programs not disabled on SWIFT systems"
+        "prose": "Data flows between Swift-related components not protected for integrity and authentication"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-2.4-M",
-      "title": "Data flows between SWIFT infrastructure and back-office systems not encrypted",
+      "id": "swift_csp-2.10",
+      "title": "Application hardening not applied to interfaces and connectors in the secure zone",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 2.4(M)"
+        "value": "2.10"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 2.4(M)"
+        "value": "2.10"
        },
        {
         "name": "rego-package",
@@ -362,128 +324,29 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-2.4-M_stmt",
+        "id": "swift_csp-2.10_stmt",
         "name": "statement",
-        "prose": "Data flows between SWIFT infrastructure and back-office systems not encrypted"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "swift_csp-SWIFT-CSP-2.5-M",
-      "title": "SWIFT messages not integrity-protected for external transmission",
-      "props": [
-       {
-        "name": "label",
-        "value": "SWIFT CSP 2.5(M)"
+        "prose": "Application hardening not applied to interfaces and connectors in the secure zone"
        },
        {
-        "name": "alt-identifier",
-        "value": "SWIFT CSP 2.5(M)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "swift_csp.main"
-       }
-      ],
-      "links": [
-       {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "swift_csp-SWIFT-CSP-2.5-M_stmt",
-        "name": "statement",
-        "prose": "SWIFT messages not integrity-protected for external transmission"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "swift_csp-SWIFT-CSP-2.6-M",
-      "title": "Operator sessions to SWIFT systems not encrypted",
-      "props": [
-       {
-        "name": "label",
-        "value": "SWIFT CSP 2.6(M)"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SWIFT CSP 2.6(M)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "swift_csp.main"
-       }
-      ],
-      "links": [
-       {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "swift_csp-SWIFT-CSP-2.6-M_stmt",
-        "name": "statement",
-        "prose": "Operator sessions to SWIFT systems not encrypted"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "swift_csp-SWIFT-CSP-2.7-M",
-      "title": "Vulnerability scanning of SWIFT infrastructure not conducted at least quarterly",
-      "props": [
-       {
-        "name": "label",
-        "value": "SWIFT CSP 2.7(M)"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SWIFT CSP 2.7(M)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "swift_csp.main"
-       }
-      ],
-      "links": [
-       {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "swift_csp-SWIFT-CSP-2.7-M_stmt",
-        "name": "statement",
-        "prose": "Vulnerability scanning of SWIFT infrastructure not conducted at least quarterly"
-       },
-       {
-        "id": "swift_csp-SWIFT-CSP-2.7-M_obj.1",
+        "id": "swift_csp-2.10_obj.1",
         "name": "assessment-objective",
-        "prose": "Critical and high vulnerabilities on SWIFT systems not remediated within defined timeframes"
+        "prose": "Messaging or communication interface in the secure zone is not Swift-compatible"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-2.8-M",
-      "title": "Outsourced SWIFT service provider not confirmed as CSCF compliant",
+      "id": "swift_csp-2.11A",
+      "title": "RMA controls restricting traffic to effective business counterparties not implemented",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 2.8(M)"
+        "value": "2.11A"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 2.8(M)"
+        "value": "2.11A"
        },
        {
         "name": "rego-package",
@@ -499,29 +362,24 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-2.8-M_stmt",
+        "id": "swift_csp-2.11A_stmt",
         "name": "statement",
-        "prose": "Outsourced SWIFT service provider not confirmed as CSCF compliant"
-       },
-       {
-        "id": "swift_csp-SWIFT-CSP-2.8-M_obj.1",
-        "name": "assessment-objective",
-        "prose": "evidence missing — outsourcing.swift_activities not collected; applicability of outsourced activity protection cannot be determined"
+        "prose": "RMA controls restricting traffic to effective business counterparties not implemented"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-4.1-M",
-      "title": "Strong password policy not enforced for all SWIFT system accounts",
+      "id": "swift_csp-2.2",
+      "title": "In-scope hardware and software outside vendor support or missing mandatory updates",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 4.1(M)"
+        "value": "2.2"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 4.1(M)"
+        "value": "2.2"
        },
        {
         "name": "rego-package",
@@ -537,29 +395,29 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-4.1-M_stmt",
+        "id": "swift_csp-2.2_stmt",
         "name": "statement",
-        "prose": "Strong password policy not enforced for all SWIFT system accounts"
+        "prose": "In-scope hardware and software outside vendor support or missing mandatory updates"
        },
        {
-        "id": "swift_csp-SWIFT-CSP-4.1-M_obj.1",
+        "id": "swift_csp-2.2_obj.1",
         "name": "assessment-objective",
-        "prose": "Process not in place to immediately change passwords on suspected compromise"
+        "prose": "Security updates not applied within the user-defined timelines (default guideline: critical within one month, high within three)"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-5.1-M",
-      "title": "Least privilege not enforced for access to SWIFT systems",
+      "id": "swift_csp-2.3",
+      "title": "Hardening baseline not applied to in-scope systems",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 5.1(M)"
+        "value": "2.3"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 5.1(M)"
+        "value": "2.3"
        },
        {
         "name": "rego-package",
@@ -575,39 +433,29 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-5.1-M_stmt",
+        "id": "swift_csp-2.3_stmt",
         "name": "statement",
-        "prose": "Least privilege not enforced for access to SWIFT systems"
+        "prose": "Hardening baseline not applied to in-scope systems"
        },
        {
-        "id": "swift_csp-SWIFT-CSP-5.1-M_obj.1",
+        "id": "swift_csp-2.3_obj.1",
         "name": "assessment-objective",
-        "prose": "Role-based access controls not implemented for SWIFT systems"
-       },
-       {
-        "id": "swift_csp-SWIFT-CSP-5.1-M_obj.2",
-        "name": "assessment-objective",
-        "prose": "MFA not required for all privileged access to SWIFT infrastructure"
-       },
-       {
-        "id": "swift_csp-SWIFT-CSP-5.1-M_obj.3",
-        "name": "assessment-objective",
-        "prose": "Periodic reviews of user access rights to SWIFT systems not conducted"
+        "prose": "Unnecessary services, ports and programs not disabled on in-scope systems"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-5.2-M",
-      "title": "Hardware authentication tokens not used for SWIFT Business Application access",
+      "id": "swift_csp-2.4",
+      "title": "Flows between back-office first hops, bridging servers and the secure zone not protected for confidentiality, integrity and authentication",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 5.2(M)"
+        "value": "2.4"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 5.2(M)"
+        "value": "2.4"
        },
        {
         "name": "rego-package",
@@ -623,29 +471,34 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-5.2-M_stmt",
+        "id": "swift_csp-2.4_stmt",
         "name": "statement",
-        "prose": "Hardware authentication tokens not used for SWIFT Business Application access"
+        "prose": "Flows between back-office first hops, bridging servers and the secure zone not protected for confidentiality, integrity and authentication"
        },
        {
-        "id": "swift_csp-SWIFT-CSP-5.2-M_obj.1",
+        "id": "swift_csp-2.4_obj.1",
         "name": "assessment-objective",
-        "prose": "Authentication tokens not stored securely when not in use"
+        "prose": "Back-office data flows not inventoried"
+       },
+       {
+        "id": "swift_csp-2.4_obj.2",
+        "name": "assessment-objective",
+        "prose": "Legacy direct flows between back-office first hops and bridging servers or the secure zone not protected (advisory until a later CSCF version)"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-5.4-M",
-      "title": "Stored credentials for SWIFT systems not encrypted",
+      "id": "swift_csp-2.5A",
+      "title": "Sensitive Swift data stored outside the secure zone not protected",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 5.4(M)"
+        "value": "2.5A"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 5.4(M)"
+        "value": "2.5A"
        },
        {
         "name": "rego-package",
@@ -661,24 +514,29 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-5.4-M_stmt",
+        "id": "swift_csp-2.5A_stmt",
         "name": "statement",
-        "prose": "Stored credentials for SWIFT systems not encrypted"
+        "prose": "Sensitive Swift data stored outside the secure zone not protected"
+       },
+       {
+        "id": "swift_csp-2.5A_obj.1",
+        "name": "assessment-objective",
+        "prose": "Back-ups and extracts leaving the secure zone not encrypted in transit"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-6.1-M",
-      "title": "Anti-malware software not deployed on all SWIFT infrastructure components",
+      "id": "swift_csp-2.6",
+      "title": "Interactive operator sessions not protected by a cryptographic protocol",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 6.1(M)"
+        "value": "2.6"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 6.1(M)"
+        "value": "2.6"
        },
        {
         "name": "rego-package",
@@ -694,29 +552,24 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-6.1-M_stmt",
+        "id": "swift_csp-2.6_stmt",
         "name": "statement",
-        "prose": "Anti-malware software not deployed on all SWIFT infrastructure components"
-       },
-       {
-        "id": "swift_csp-SWIFT-CSP-6.1-M_obj.1",
-        "name": "assessment-objective",
-        "prose": "Anti-malware signatures on SWIFT systems not regularly updated"
+        "prose": "Interactive operator sessions not protected by a cryptographic protocol"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-6.4-M",
-      "title": "All security events on SWIFT systems not captured in audit logs",
+      "id": "swift_csp-2.7",
+      "title": "Vulnerability scanning not performed at least annually or after a significant change",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 6.4(M)"
+        "value": "2.7"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 6.4(M)"
+        "value": "2.7"
        },
        {
         "name": "rego-package",
@@ -732,39 +585,29 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-6.4-M_stmt",
+        "id": "swift_csp-2.7_stmt",
         "name": "statement",
-        "prose": "All security events on SWIFT systems not captured in audit logs"
+        "prose": "Vulnerability scanning not performed at least annually or after a significant change"
        },
        {
-        "id": "swift_csp-SWIFT-CSP-6.4-M_obj.1",
+        "id": "swift_csp-2.7_obj.1",
         "name": "assessment-objective",
-        "prose": "SWIFT transaction logs not maintained for all processed messages"
-       },
-       {
-        "id": "swift_csp-SWIFT-CSP-6.4-M_obj.2",
-        "name": "assessment-objective",
-        "prose": "Logs not retained for minimum 3 months in readily accessible form"
-       },
-       {
-        "id": "swift_csp-SWIFT-CSP-6.4-M_obj.3",
-        "name": "assessment-objective",
-        "prose": "Logs not archived for minimum 2.5 years total"
+        "prose": "Scan results not considered for resolving action"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-7.1-M",
-      "title": "SWIFT-specific cyber incident response plan not established",
+      "id": "swift_csp-2.8",
+      "title": "Outsourced Swift service provider not confirmed as meeting the CSCF",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 7.1(M)"
+        "value": "2.8"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 7.1(M)"
+        "value": "2.8"
        },
        {
         "name": "rego-package",
@@ -780,34 +623,100 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-7.1-M_stmt",
+        "id": "swift_csp-2.8_stmt",
         "name": "statement",
-        "prose": "SWIFT-specific cyber incident response plan not established"
+        "prose": "Outsourced Swift service provider not confirmed as meeting the CSCF"
        },
        {
-        "id": "swift_csp-SWIFT-CSP-7.1-M_obj.1",
+        "id": "swift_csp-2.8_obj.1",
         "name": "assessment-objective",
-        "prose": "Incident response plan does not include SWIFT notification procedures"
+        "prose": "applicability of outsourced activity protection cannot be determined"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-2.9",
+      "title": "Controls to detect, prevent or validate outbound transactions within normal business bounds not implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "2.9"
        },
        {
-        "id": "swift_csp-SWIFT-CSP-7.1-M_obj.2",
+        "name": "alt-identifier",
+        "value": "2.9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-2.9_stmt",
+        "name": "statement",
+        "prose": "Controls to detect, prevent or validate outbound transactions within normal business bounds not implemented"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-3.1",
+      "title": "Physical access to hosting sites and sensitive equipment not restricted",
+      "props": [
+       {
+        "name": "label",
+        "value": "3.1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "3.1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-3.1_stmt",
+        "name": "statement",
+        "prose": "Physical access to hosting sites and sensitive equipment not restricted"
+       },
+       {
+        "id": "swift_csp-3.1_obj.1",
         "name": "assessment-objective",
-        "prose": "Process not established to notify SWIFT of confirmed fraud or security incidents"
+        "prose": "Removable equipment (tokens, back-up devices) not physically protected"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-7.2-M",
-      "title": "Annual security training not provided to personnel handling SWIFT systems",
+      "id": "swift_csp-4.1",
+      "title": "Password policy covering length, complexity and validity not enforced on in-scope accounts",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 7.2(M)"
+        "value": "4.1"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 7.2(M)"
+        "value": "4.1"
        },
        {
         "name": "rego-package",
@@ -823,29 +732,29 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-7.2-M_stmt",
+        "id": "swift_csp-4.1_stmt",
         "name": "statement",
-        "prose": "Annual security training not provided to personnel handling SWIFT systems"
+        "prose": "Password policy covering length, complexity and validity not enforced on in-scope accounts"
        },
        {
-        "id": "swift_csp-SWIFT-CSP-7.2-M_obj.1",
+        "id": "swift_csp-4.1_obj.1",
         "name": "assessment-objective",
-        "prose": "Security training does not include social engineering and fraud awareness"
+        "prose": "Account lock-out on failed login attempts not enforced"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-2.9-A",
-      "title": "Jump server not deployed for administrative access to SWIFT infrastructure",
+      "id": "swift_csp-4.2",
+      "title": "Multi-factor authentication not required for privileged access to in-scope systems",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 2.9(A)"
+        "value": "4.2"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 2.9(A)"
+        "value": "4.2"
        },
        {
         "name": "rego-package",
@@ -861,24 +770,29 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-2.9-A_stmt",
+        "id": "swift_csp-4.2_stmt",
         "name": "statement",
-        "prose": "Jump server not deployed for administrative access to SWIFT infrastructure"
+        "prose": "Multi-factor authentication not required for privileged access to in-scope systems"
+       },
+       {
+        "id": "swift_csp-4.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "Multi-factor authentication not required for interactive access to Swift-related components"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-6.2-A",
-      "title": "Transaction business controls not implemented to detect unusual payment patterns",
+      "id": "swift_csp-5.1",
+      "title": "Least privilege not enforced for operator accounts",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 6.2(A)"
+        "value": "5.1"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 6.2(A)"
+        "value": "5.1"
        },
        {
         "name": "rego-package",
@@ -894,24 +808,39 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-6.2-A_stmt",
+        "id": "swift_csp-5.1_stmt",
         "name": "statement",
-        "prose": "Transaction business controls not implemented to detect unusual payment patterns"
+        "prose": "Least privilege not enforced for operator accounts"
+       },
+       {
+        "id": "swift_csp-5.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "Role-based, need-to-know access not implemented"
+       },
+       {
+        "id": "swift_csp-5.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "Separation of duties not enforced for operator accounts"
+       },
+       {
+        "id": "swift_csp-5.1_obj.3",
+        "name": "assessment-objective",
+        "prose": "Periodic review of operator accounts and access rights not conducted"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "swift_csp-SWIFT-CSP-6.3-A",
-      "title": "Software integrity of SWIFT applications not verified after installation",
+      "id": "swift_csp-5.2",
+      "title": "Token assignment, distribution and revocation not managed and tracked",
       "props": [
        {
         "name": "label",
-        "value": "SWIFT CSP 6.3(A)"
+        "value": "5.2"
        },
        {
         "name": "alt-identifier",
-        "value": "SWIFT CSP 6.3(A)"
+        "value": "5.2"
        },
        {
         "name": "rego-package",
@@ -927,9 +856,574 @@
       ],
       "parts": [
        {
-        "id": "swift_csp-SWIFT-CSP-6.3-A_stmt",
+        "id": "swift_csp-5.2_stmt",
         "name": "statement",
-        "prose": "Software integrity of SWIFT applications not verified after installation"
+        "prose": "Token assignment, distribution and revocation not managed and tracked"
+       },
+       {
+        "id": "swift_csp-5.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "Tokens not stored securely when not in use"
+       },
+       {
+        "id": "swift_csp-5.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "applicability of token management cannot be determined"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-5.3A",
+      "title": "Staff operating the Swift infrastructure not screened at appointment and periodically",
+      "props": [
+       {
+        "name": "label",
+        "value": "5.3A"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "5.3A"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-5.3A_stmt",
+        "name": "statement",
+        "prose": "Staff operating the Swift infrastructure not screened at appointment and periodically"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-5.4",
+      "title": "Recorded passwords not held in a protected physical or logical repository",
+      "props": [
+       {
+        "name": "label",
+        "value": "5.4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "5.4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-5.4_stmt",
+        "name": "statement",
+        "prose": "Recorded passwords not held in a protected physical or logical repository"
+       },
+       {
+        "id": "swift_csp-5.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "Access to the password repository not restricted on a need-to-know basis"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-6.1",
+      "title": "Anti-malware not deployed on in-scope Windows systems",
+      "props": [
+       {
+        "name": "label",
+        "value": "6.1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "6.1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-6.1_stmt",
+        "name": "statement",
+        "prose": "Anti-malware not deployed on in-scope Windows systems"
+       },
+       {
+        "id": "swift_csp-6.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "Anti-malware signatures or engines not kept up to date"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-6.2",
+      "title": "Software integrity of Swift-related components not checked at regular intervals",
+      "props": [
+       {
+        "name": "label",
+        "value": "6.2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "6.2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-6.2_stmt",
+        "name": "statement",
+        "prose": "Software integrity of Swift-related components not checked at regular intervals"
+       },
+       {
+        "id": "swift_csp-6.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "Origin and integrity of software not verified at download and deployment"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-6.3",
+      "title": "Database integrity of transaction records not checked at regular intervals",
+      "props": [
+       {
+        "name": "label",
+        "value": "6.3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "6.3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-6.3_stmt",
+        "name": "statement",
+        "prose": "Database integrity of transaction records not checked at regular intervals"
+       },
+       {
+        "id": "swift_csp-6.3_obj.1",
+        "name": "assessment-objective",
+        "prose": "applicability of database integrity cannot be determined"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-6.4",
+      "title": "Security events on in-scope components not captured in audit logs",
+      "props": [
+       {
+        "name": "label",
+        "value": "6.4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "6.4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-6.4_stmt",
+        "name": "statement",
+        "prose": "Security events on in-scope components not captured in audit logs"
+       },
+       {
+        "id": "swift_csp-6.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "Swift transaction activity not logged"
+       },
+       {
+        "id": "swift_csp-6.4_obj.2",
+        "name": "assessment-objective",
+        "prose": "Interface and system audit logs not retained for 12 months (guideline) and protected from enterprise administrators"
+       },
+       {
+        "id": "swift_csp-6.4_obj.3",
+        "name": "assessment-objective",
+        "prose": "Operator PC, firewall and database audit logs not retained for 31 days (guideline minimum)"
+       },
+       {
+        "id": "swift_csp-6.4_obj.4",
+        "name": "assessment-objective",
+        "prose": "Logs not reviewed (daily human review or automated monitoring with alerting)"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-6.5A",
+      "title": "Intrusion detection not implemented for network access to the Swift environment",
+      "props": [
+       {
+        "name": "label",
+        "value": "6.5A"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "6.5A"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-6.5A_stmt",
+        "name": "statement",
+        "prose": "Intrusion detection not implemented for network access to the Swift environment"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-7.1",
+      "title": "Cyber incident response plan covering the Swift environment not established",
+      "props": [
+       {
+        "name": "label",
+        "value": "7.1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "7.1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-7.1_stmt",
+        "name": "statement",
+        "prose": "Cyber incident response plan covering the Swift environment not established"
+       },
+       {
+        "id": "swift_csp-7.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "Incident response plan does not include notifying Swift"
+       },
+       {
+        "id": "swift_csp-7.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "Process to notify Swift of a security incident and share threat information not established"
+       },
+       {
+        "id": "swift_csp-7.1_obj.3",
+        "name": "assessment-objective",
+        "prose": "Incident response plan not tested"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-7.2",
+      "title": "Annual security awareness not provided to all staff with access to Swift-related systems",
+      "props": [
+       {
+        "name": "label",
+        "value": "7.2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "7.2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-7.2_stmt",
+        "name": "statement",
+        "prose": "Annual security awareness not provided to all staff with access to Swift-related systems"
+       },
+       {
+        "id": "swift_csp-7.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "Awareness training does not cover phishing and social engineering"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-7.3A",
+      "title": "Penetration testing of the secure zone and Swift-related components not conducted regularly",
+      "props": [
+       {
+        "name": "label",
+        "value": "7.3A"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "7.3A"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-7.3A_stmt",
+        "name": "statement",
+        "prose": "Penetration testing of the secure zone and Swift-related components not conducted regularly"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-7.4A",
+      "title": "Scenario-based risk assessment not conducted regularly",
+      "props": [
+       {
+        "name": "label",
+        "value": "7.4A"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "7.4A"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-7.4A_stmt",
+        "name": "statement",
+        "prose": "Scenario-based risk assessment not conducted regularly"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-swift_csp.main-1",
+      "title": "Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "swift_csp.main#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "swift_csp.main#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-swift_csp.main-1_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-swift_csp.main-2",
+      "title": "Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "swift_csp.main#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "swift_csp.main#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-swift_csp.main-2_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-swift_csp.main-3",
+      "title": "Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "swift_csp.main#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "swift_csp.main#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-swift_csp.main-3_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "swift_csp-swift_csp.main-4",
+      "title": "Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "swift_csp.main#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "swift_csp.main#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "swift_csp.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "swift_csp-swift_csp.main-4_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/financial/swift_csp/swift_csp_main.rego (package swift_csp.main); see the rule body."
        }
       ],
       "class": "compliance"

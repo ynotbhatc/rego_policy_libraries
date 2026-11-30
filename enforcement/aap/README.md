@@ -69,6 +69,11 @@ opa run --server \
 Every block under `data.aac.aap.config.*` is optional; anything absent falls back to the defaults
 declared in the policy.
 
+Switches that relax a gate (`extra_vars.allow_unlisted`, `team_extra_vars.unbound_teams_allowed`,
+`owner_scope.unbound_users_allowed`) must be JSON booleans. Only `true` relaxes the gate. Any other
+value (the string `"false"`, `null`, `0`) keeps the gate on, and the decision carries a
+`config invalid: ...` violation that names the setting until it is fixed.
+
 ### Defaults are permissive by design
 
 An unconfigured deployment allows automation. Bindings, allowlists, and freezes only take effect

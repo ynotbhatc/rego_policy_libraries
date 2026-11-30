@@ -18,6 +18,18 @@
     "variant": "profile_problem__cis_amazon_linux_2023_complete"
    }
   ],
+  "benchmarks/cis/databases/oracle_legacy/modules/installation_patches.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__installation_patches"
+   }
+  ],
+  "benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__installation_patches"
+   }
+  ],
   "benchmarks/cis/debian_12/cis_debian_12.rego": [
    {
     "root": "_profile_problem",
@@ -48,6 +60,12 @@
     "variant": "profile_problem__cis_amazon_linux_2023_complete"
    }
   ],
+  "benchmarks/cis/rhel_9/storage_encryption_validation.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__storage_encryption_validation"
+   }
+  ],
   "benchmarks/cis/rocky_linux_8/cis_rocky_linux_8_complete.rego": [
    {
     "root": "_profile_problem",
@@ -58,6 +76,12 @@
    {
     "root": "_profile_problem",
     "variant": "profile_problem__cis_amazon_linux_2023_complete"
+   }
+  ],
+  "benchmarks/cis/saas/m365/exchange_validation.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__storage_encryption_validation"
    }
   ],
   "benchmarks/cis/saas/m365_v7/admin_center_validation.rego": [
@@ -488,12 +512,6 @@
     "variant": "attested__core"
    }
   ],
-  "enforcement/supply_chain/slsa_governance.rego": [
-   {
-    "root": "_unmet",
-    "variant": "unmet__cra_authorised_representative"
-   }
-  ],
   "frameworks/compliance/cra/authorised_representative/cra_authorised_representative.rego": [
    {
     "root": "_unmet",
@@ -666,6 +684,22 @@
    {
     "root": "_attested",
     "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__cip_005_electronic_security"
+   }
+  ],
+  "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__nerc_cip_main"
+   },
+   {
+    "root": "_in_esp_problem",
+    "variant": "in_esp_problem__nerc_cip_main"
    }
   ],
   "frameworks/critical_infrastructure/nist_800_82/nist_800_82_main.rego": [
@@ -1290,6 +1324,10 @@
   ],
   "frameworks/financial/swift_csp/swift_csp_main.rego": [
    {
+    "root": "_arch_problem",
+    "variant": "arch_problem__swift_csp_main"
+   },
+   {
     "root": "_unmet",
     "variant": "unmet__cra_authorised_representative"
    }
@@ -1356,6 +1394,12 @@
    {
     "root": "_problem",
     "variant": "problem__glba_main"
+   }
+  ],
+  "frameworks/management/corporate/backup_policy.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__backup_policy"
    }
   ],
   "frameworks/management/csa_ccm/csa_ccm_application_security.rego": [
@@ -1741,6 +1785,11 @@
    "root": "_alert_readable",
    "template": "alert_readable__defender_validation.rego.tmpl"
   },
+  "arch_problem__swift_csp_main": {
+   "description": "first registered from frameworks/financial/swift_csp/swift_csp_main.rego",
+   "root": "_arch_problem",
+   "template": "arch_problem__swift_csp_main.rego.tmpl"
+  },
   "attestation_problem__nist_csf_main": {
    "description": "attestation note: empty for false, evidence missing, evidence invalid (not a boolean)",
    "root": "_attestation_problem",
@@ -1871,10 +1920,35 @@
    "root": "_bool_missing",
    "template": "bool_missing__pt_controls.rego.tmpl"
   },
+  "bool_problem__backup_policy": {
+   "description": "first registered from frameworks/management/corporate/backup_policy.rego",
+   "root": "_bool_problem",
+   "template": "bool_problem__backup_policy.rego.tmpl"
+  },
+  "bool_problem__cip_005_electronic_security": {
+   "description": "first registered from frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego",
+   "root": "_bool_problem",
+   "template": "bool_problem__cip_005_electronic_security.rego.tmpl"
+  },
   "bool_problem__fedramp_main": {
    "description": "_bool_problem(section, name, field): an else-chain naming false / missing / not-a-boolean (FedRAMP)",
    "root": "_bool_problem",
    "template": "bool_problem__fedramp_main.rego.tmpl"
+  },
+  "bool_problem__installation_patches": {
+   "description": "first registered from benchmarks/cis/databases/oracle_legacy/modules/installation_patches.rego",
+   "root": "_bool_problem",
+   "template": "bool_problem__installation_patches.rego.tmpl"
+  },
+  "bool_problem__nerc_cip_main": {
+   "description": "first registered from frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego",
+   "root": "_bool_problem",
+   "template": "bool_problem__nerc_cip_main.rego.tmpl"
+  },
+  "bool_problem__storage_encryption_validation": {
+   "description": "first registered from benchmarks/cis/rhel_9/storage_encryption_validation.rego",
+   "root": "_bool_problem",
+   "template": "bool_problem__storage_encryption_validation.rego.tmpl"
   },
   "bool_unmet__pt_controls": {
    "description": "NIST SP 800-53 family helper: the set of facts that are boolean false",
@@ -1935,6 +2009,11 @@
    "description": "first registered from frameworks/federal/cmmc/cmmc_access_control.rego",
    "root": "_has_bool",
    "template": "has_bool__cmmc_access_control.rego.tmpl"
+  },
+  "in_esp_problem__nerc_cip_main": {
+   "description": "first registered from frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego",
+   "root": "_in_esp_problem",
+   "template": "in_esp_problem__nerc_cip_main.rego.tmpl"
   },
   "key_problem__lib": {
    "description": "first registered from benchmarks/cis/windows_10_modular/lib.rego",

@@ -1,0 +1,24 @@
+# Variant arch_problem__swift_csp_main: first registered from frameworks/financial/swift_csp/swift_csp_main.rego (root rule _arch_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.arch_problem__swift_csp_main
+
+import rego.v1
+
+_arch_problem := "evidence missing: user_type not collected" if _fact(_root, ["user_type"]) == null
+
+_arch_problem := sprintf("evidence invalid: user_type is not a string (got %s)", [type_name(_fact(_root, ["user_type"]))]) if {
+	_fact(_root, ["user_type"]) != null
+	not is_string(_fact(_root, ["user_type"]))
+}
+
+_arch_problem := "evidence invalid: user_type is not one of A1, A2, A3, A4, B" if is_string(_fact(_root, ["user_type"]))
+
+_fact(root, path) := value if {
+	is_object(root)
+	value := object.get(root, path, null)
+} else := null
+
+default _root := {}
+
+_root := input if is_object(input)

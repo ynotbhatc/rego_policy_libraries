@@ -1,0 +1,12 @@
+# Variant bool_problem__storage_encryption_validation: first registered from benchmarks/cis/rhel_9/storage_encryption_validation.rego (root rule _bool_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.bool_problem__storage_encryption_validation
+
+import rego.v1
+
+_bool_problem(obj, field) := "" if {
+	obj[field] == false
+} else := sprintf(" [evidence missing: %s not collected]", [field]) if {
+	object.get(obj, field, null) == null
+} else := sprintf(" [evidence invalid: %s is not a boolean (got %s)]", [field, type_name(obj[field])])

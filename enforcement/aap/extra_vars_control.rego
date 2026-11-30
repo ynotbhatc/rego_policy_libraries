@@ -18,14 +18,14 @@
 #   source: aac
 #   domains: [ansible, aap]
 #   coverage:
-#     checks: 6
+#     checks: 8
 #     cited: 0
 #     density: gate
 #     basis: role
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.5.0
 package aac.aap.policy
 
 import rego.v1
@@ -77,8 +77,24 @@ _ev_violations contains msg if {
 }
 
 # --- allowlist enforcement -------------------------------------------------
+# allow_unlisted and unbound_teams_allowed relax a gate, so only the boolean true relaxes it. Any other
+# value (the string "false", null, 0) keeps the gate on and is itself a violation that names the bad
+# setting: the operator meant something, and silence would hide the typo (audit 2026-11-29 sweep:
+# `not "false"` is false, so the string "false" used to turn the gate OFF).
+_ev_config_invalid(name, v) := sprintf(
+	"config invalid: data.aac.aap.config.%s must be a boolean (got %s %v); the gate is enforced until the configuration is fixed.",
+	[name, type_name(v), v],
+)
+
 _ev_violations contains msg if {
-	not _ev_cfg.allow_unlisted
+	count(_ev_allowlist) > 0
+	count(_ev_keys) > 0
+	not is_boolean(_ev_cfg.allow_unlisted)
+	msg := _ev_config_invalid("extra_vars.allow_unlisted", _ev_cfg.allow_unlisted)
+}
+
+_ev_violations contains msg if {
+	not _ev_cfg.allow_unlisted == true
 	count(_ev_allowlist) > 0
 	some k in _ev_keys
 	not k in _ev_allowlist
@@ -173,7 +189,14 @@ _tev_violations contains msg if {
 _tev_violations contains msg if {
 	count(_extra_vars) > 0
 	not _has_team_binding
-	not _tev_cfg.unbound_teams_allowed
+	not is_boolean(_tev_cfg.unbound_teams_allowed)
+	msg := _ev_config_invalid("team_extra_vars.unbound_teams_allowed", _tev_cfg.unbound_teams_allowed)
+}
+
+_tev_violations contains msg if {
+	count(_extra_vars) > 0
+	not _has_team_binding
+	not _tev_cfg.unbound_teams_allowed == true
 	msg := sprintf(
 		"User's teams %v have no extra_vars binding and unbound use is disabled.",
 		[_user_teams],

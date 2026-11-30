@@ -144,7 +144,10 @@ baseline_configuration_exists(system) if {
 
 # R1.2 - Authorize and document changes that deviate from the baseline (with
 # Part 1.3, baseline updated after the change)
+# The change list is a declared list: [] states there were no changes; absent or not a
+# list is evidence missing (audit 2026-11-28 M5: R1.2 and R1.4 passed on an absent list).
 configuration_changes_authorized if {
+	is_array(input.configuration_changes)
 	violations := [change |
 		change := input.configuration_changes[_]
 		not change_control_adequate(change)
@@ -230,7 +233,10 @@ vulnerability_assessment_current(system) if {
 
 # R3.4 - Document the results and the action plan to remediate or mitigate the
 # vulnerabilities identified
+# Assessments are keyed by system_id; a value that is not an object is not a result set
+# (audit 2026-11-28 M5: [] passed as a vacuous every).
 vulnerability_remediation_tracked if {
+	is_object(input.vulnerability_assessments)
 	every assessment in input.vulnerability_assessments {
 		assessment.vulnerabilities_tracked == true
 		assessment.remediation_status_documented == true
@@ -252,10 +258,13 @@ authenticated_scanning_used if {
 
 # R1.4 - After a change, verify that the required cyber security controls are
 # not adversely affected (read here from the post-change assessment flag)
+# Only a change declared not major (is_major_change: false) skips the check; an absent or
+# wrong-typed flag is judged (audit 2026-11-28 M5: "true" and an absent flag skipped it).
 post_change_assessment if {
+	is_array(input.configuration_changes)
 	violations := [change |
 		change := input.configuration_changes[_]
-		change.is_major_change == true
+		not change.is_major_change == false
 		not change.post_change_vulnerability_assessment_performed == true
 	]
 	count(violations) == 0

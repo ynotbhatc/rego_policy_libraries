@@ -100,7 +100,11 @@ character_class_present(password, "special") if {
 
 # Password History Requirements
 # Corporate Policy: "Users cannot reuse their last 12 passwords"
+# The history must be knowable: without the pre-hashed candidate and the history list there is
+# nothing to compare, which is not a pass (audit 2026-11-29 sweep).
 history_requirements_met if {
+	is_string(input.password.value_hash)
+	is_array(input.user.password_history)
 	not password_in_history
 }
 
@@ -277,13 +281,16 @@ contains_predictable_patterns if {
 
 # Temporary Password Rules
 # Corporate Policy: "Temporary passwords must be changed on first login"
+# is_temporary and must_change_password are yes/no facts: only a boolean decides. A missing or
+# non-boolean is_temporary is not a pass (audit 2026-11-29 sweep: `not input.password.is_temporary`
+# passed when the flag was missing or the string "false").
 temporary_password_compliant if {
-	not input.password.is_temporary
+	input.password.is_temporary == false
 }
 
 temporary_password_compliant if {
-	input.password.is_temporary
-	input.user.must_change_password
+	input.password.is_temporary == true
+	input.user.must_change_password == true
 	temporary_password_not_expired
 }
 
@@ -297,7 +304,7 @@ temporary_password_not_expired if {
 mfa_frequency_reduced if {
 	is_number(password_strength_score)
 	password_strength_score >= 85
-	input.user.mfa_enabled
+	input.user.mfa_enabled == true
 }
 
 password_strength_score := score if {

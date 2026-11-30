@@ -436,6 +436,11 @@ test_dpdp_main_fails_on_no_data if {
 	_fails(r)
 }
 
+test_ens_main_fails_on_no_data if {
+	r := data.ens.main.compliance_report with input as {}
+	_fails(r)
+}
+
 test_eo_14028_main_fails_on_no_data if {
 	r := data.eo_14028.main.compliance_report with input as {}
 	_fails(r)
@@ -533,6 +538,21 @@ test_iso27001_main_fails_on_no_data if {
 
 test_iso27701_main_fails_on_no_data if {
 	r := data.iso27701.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_iso_27017_main_fails_on_no_data if {
+	r := data.iso_27017.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_iso_27018_main_fails_on_no_data if {
+	r := data.iso_27018.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_iso_27018_2025_main_fails_on_no_data if {
+	r := data.iso_27018_2025.main.compliance_report with input as {}
 	_fails(r)
 }
 

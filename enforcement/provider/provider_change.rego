@@ -492,6 +492,15 @@ deny contains reason if {
 # PC-004 — protected resources are never replaced or deleted
 # ---------------------------------------------------------------------------
 
+# The string "true" is accepted on purpose (reviewed in the audit 2026-11-29 sweep). It is the
+# documented input: aac-tfprovider docs/CONTRACTS.md §4 (v1.2, 2026-10-29) says "`protected` accepts
+# `"true"` or boolean `true`". _truthy reads only tag and label values (_protected below), and those
+# are strings in the plan: the AWS `tags` / `tags_all`, Azure `tags` and Google `labels` arguments are
+# map(string) in the provider schemas, so `protected = true` in HCL arrives as "true"
+# (tests/fixtures/protected_*). Accepting "true" turns protection ON, so PC-004 denies more, not less.
+# The other side is not fail safe and is an open decision for the owner: a tag value the contract
+# does not name ("yes", "1", "on", "TRUE " with a space) leaves the resource unprotected, exactly as
+# an absent tag does; only a masked value is denied (_protected_masked).
 _truthy(v) if v == true
 
 _truthy(v) if {

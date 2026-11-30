@@ -36,14 +36,11 @@ test_null_required_level_is_a_finding if {
 test_text_required_level_is_a_finding_and_default_applies if {
 	vs := data.supply_chain.slsa.violations with input as {"policy": {"required_slsa_level": "x"}}
 	"SLSA Level: evidence missing - input.policy.required_slsa_level is not a number" in vs
-	# the fact is missing, so the finding text carries the evidence note after its boolean-false text
-	some v in vs
-	startswith(v, "SLSA Level 2: Source code not in a version control system")
+	"SLSA Level 2: Source code not in a version control system" in vs
 }
 
 test_numeric_required_level_unchanged if {
 	vs := data.supply_chain.slsa.violations with input as {"policy": {"required_slsa_level": 3}}
 	not "SLSA Level: evidence missing - input.policy.required_slsa_level is not a number" in vs
-	some v in vs
-	startswith(v, "SLSA Level 3: Build platform is not hardened (shared/mutable environment)")
+	"SLSA Level 3: Build platform is not hardened (shared/mutable environment)" in vs
 }
