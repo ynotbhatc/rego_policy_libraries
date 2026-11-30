@@ -138,7 +138,7 @@ check-coverage:
 # hold every policy file once and add up to the README policy count; the crosswalk framework maps match the
 # FedRAMP profiles, the GovRAMP and TX-RAMP maps and indexes match scripts/govramp_baselines.json and
 # scripts/txramp_baselines.json, the OWASP ASVS index matches scripts/owasp_asvs_requirements.json, the ISO/IEC 27017 and
-# 27018 indexes match scripts/iso_cloud_controls.json, and, for the
+# 27018 (2019 and 2025) indexes match scripts/iso_cloud_controls.json, and, for the
 # NIST-published maps,
 # their recorded map hash and pinned sources (no network)
 check-generated: check-no-data check-standards
