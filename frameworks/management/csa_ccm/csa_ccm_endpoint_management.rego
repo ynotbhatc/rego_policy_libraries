@@ -63,75 +63,75 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("UEM-02: MDM/UEM solution not deployed — endpoint management must be centralized for all managed devices", ["mdm_deployment", "mdm_uem_solution_deployed"])
+	msg := _finding("UEM-05: MDM/UEM solution not deployed — endpoint management must be centralized for all managed devices", ["mdm_deployment", "mdm_uem_solution_deployed"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-02: All managed devices not enrolled in MDM/UEM platform — unenrolled devices must be blocked from corporate resources", ["mdm_deployment", "all_managed_devices_enrolled"])
+	msg := _finding("UEM-05: All managed devices not enrolled in MDM/UEM platform — unenrolled devices must be blocked from corporate resources", ["mdm_deployment", "all_managed_devices_enrolled"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-02: Device compliance policies not enforced via MDM/UEM — non-compliant devices must be blocked or quarantined", ["mdm_deployment", "compliance_policies_enforced"])
+	msg := _finding("UEM-05: Device compliance policies not enforced via MDM/UEM — non-compliant devices must be blocked or quarantined", ["mdm_deployment", "compliance_policies_enforced"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-02: Device inventory not maintained through MDM/UEM — all managed endpoints must be catalogued", ["mdm_deployment", "device_inventory_maintained"])
+	msg := _finding("UEM-04: Device inventory not maintained through MDM/UEM — all managed endpoints must be catalogued", ["mdm_deployment", "device_inventory_maintained"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-03: Device encryption not enforced on all managed endpoints — full-disk encryption must be enabled", ["device_encryption", "encryption_enforced"])
+	msg := _finding("UEM-08: Device encryption not enforced on all managed endpoints — full-disk encryption must be enabled", ["device_encryption", "encryption_enforced"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-03: Endpoint encryption compliance not monitored — devices without encryption must be identified and remediated", ["device_encryption", "encryption_compliance_monitored"])
+	msg := _finding("UEM-08: Endpoint encryption compliance not monitored — devices without encryption must be identified and remediated", ["device_encryption", "encryption_compliance_monitored"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-03: Mobile device encryption not enforced — smartphones and tablets accessing corporate data must encrypt storage", ["device_encryption", "mobile_device_encryption_enforced"])
+	msg := _finding("UEM-08: Mobile device encryption not enforced — smartphones and tablets accessing corporate data must encrypt storage", ["device_encryption", "mobile_device_encryption_enforced"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-04: Remote wipe capability not enabled for managed devices — lost or stolen devices must be remotely wiped", ["remote_wipe", "remote_wipe_capability_enabled"])
+	msg := _finding("UEM-13: Remote wipe capability not enabled for managed devices — lost or stolen devices must be remotely wiped", ["remote_wipe", "remote_wipe_capability_enabled"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-04: Remote wipe procedure not defined — process for initiating wipe upon device loss or employee termination must be documented", ["remote_wipe", "remote_wipe_procedure_defined"])
+	msg := _finding("UEM-13: Remote wipe procedure not defined — process for initiating wipe upon device loss or employee termination must be documented", ["remote_wipe", "remote_wipe_procedure_defined"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-04: Selective wipe capability not implemented for BYOD — corporate data must be removable without wiping personal data", ["remote_wipe", "selective_wipe_for_byod"])
+	msg := _finding("UEM-13: Selective wipe capability not implemented for BYOD — corporate data must be removable without wiping personal data", ["remote_wipe", "selective_wipe_for_byod"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-05: BYOD policy not enforced — personal devices accessing corporate resources must meet minimum security requirements", ["byod", "byod_policy_enforced"])
+	msg := _finding("UEM-14: BYOD policy not enforced — personal devices accessing corporate resources must meet minimum security requirements", ["byod", "byod_policy_enforced"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-05: Containerization or mobile application management (MAM) not implemented to isolate corporate data on BYOD devices", ["byod", "containerization_or_mam_implemented"])
+	msg := _finding("UEM-14: Containerization or mobile application management (MAM) not implemented to isolate corporate data on BYOD devices", ["byod", "containerization_or_mam_implemented"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-05: Jailbroken or rooted devices not blocked from accessing corporate applications and data", ["byod", "jailbroken_rooted_devices_blocked"])
+	msg := _finding("UEM-14: Jailbroken or rooted devices not blocked from accessing corporate applications and data", ["byod", "jailbroken_rooted_devices_blocked"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-05: Minimum OS version not enforced for BYOD devices — outdated OS versions must be blocked", ["byod", "minimum_os_version_enforced"])
+	msg := _finding("UEM-07: Minimum OS version not enforced for BYOD devices — outdated OS versions must be blocked", ["byod", "minimum_os_version_enforced"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-06: Endpoint detection and response (EDR) solution not deployed on managed endpoints", ["edr", "edr_solution_deployed"])
+	msg := _finding("UEM-09: Endpoint detection and response (EDR) solution not deployed on managed endpoints", ["edr", "edr_solution_deployed"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-06: EDR coverage not complete — all managed servers and workstations must have EDR agent installed and reporting", ["edr", "edr_coverage_complete"])
+	msg := _finding("UEM-09: EDR coverage not complete — all managed servers and workstations must have EDR agent installed and reporting", ["edr", "edr_coverage_complete"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-06: EDR alerts not actively monitored — threat detections must be reviewed and responded to within defined SLA", ["edr", "edr_alerts_monitored"])
+	msg := _finding("UEM-09: EDR alerts not actively monitored — threat detections must be reviewed and responded to within defined SLA", ["edr", "edr_alerts_monitored"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-06: EDR automated response not enabled — high-confidence threat detections should trigger automated containment", ["edr", "automated_response_enabled"])
+	msg := _finding("UEM-09: EDR automated response not enabled — high-confidence threat detections should trigger automated containment", ["edr", "automated_response_enabled"])
 }
 
 violations contains msg if {
@@ -151,62 +151,62 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("UEM-08: Removable media (USB, external drives) policy not defined — use must be governed and restricted", ["removable_media", "removable_media_policy_defined"])
+	msg := _finding("UEM-05: Removable media (USB, external drives) policy not defined — use must be governed and restricted", ["removable_media", "removable_media_policy_defined"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-08: Unauthorized removable media not blocked — only approved and encrypted media must be permitted", ["removable_media", "unauthorized_media_blocked"])
+	msg := _finding("UEM-05: Unauthorized removable media not blocked — only approved and encrypted media must be permitted", ["removable_media", "unauthorized_media_blocked"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-08: Removable media not scanned for malware upon connection — automatic scanning must be enforced", ["removable_media", "media_scanning_enforced"])
+	msg := _finding("UEM-05: Removable media not scanned for malware upon connection — automatic scanning must be enforced", ["removable_media", "media_scanning_enforced"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-09: Screen lock not enforced on managed endpoints — automatic lock after defined idle period must be configured", ["screen_lock", "screen_lock_enforced"])
+	msg := _finding("UEM-06: Screen lock not enforced on managed endpoints — automatic lock after defined idle period must be configured", ["screen_lock", "screen_lock_enforced"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-09: Screen lock timeout not appropriate — maximum idle time before lock must not exceed 15 minutes", ["screen_lock", "screen_lock_timeout_appropriate"])
+	msg := _finding("UEM-06: Screen lock timeout not appropriate — maximum idle time before lock must not exceed 15 minutes", ["screen_lock", "screen_lock_timeout_appropriate"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-10: Application allowlisting or application control not implemented — unauthorized applications must be prevented from executing", ["application_control", "application_allowlisting_implemented"])
+	msg := _finding("UEM-02: Application allowlisting or application control not implemented — unauthorized applications must be prevented from executing", ["application_control", "application_allowlisting_implemented"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-10: Unauthorized application execution not blocked — software installation without approval must be prevented", ["application_control", "unauthorized_apps_blocked"])
+	msg := _finding("UEM-02: Unauthorized application execution not blocked — software installation without approval must be prevented", ["application_control", "unauthorized_apps_blocked"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-11: Endpoint hardening standards not applied — managed endpoints must be configured per security baseline (CIS Benchmark)", ["configuration_baseline", "endpoint_hardening_standards_applied"])
+	msg := _finding("UEM-05: Endpoint hardening standards not applied — managed endpoints must be configured per security baseline (CIS Benchmark)", ["configuration_baseline", "endpoint_hardening_standards_applied"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-11: Configuration drift from endpoint hardening baseline not detected — deviation from standard must trigger remediation", ["configuration_baseline", "baseline_drift_detected"])
+	msg := _finding("UEM-05: Configuration drift from endpoint hardening baseline not detected — deviation from standard must trigger remediation", ["configuration_baseline", "baseline_drift_detected"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-11: New endpoints not hardened before deployment — security configuration must be applied prior to production use", ["configuration_baseline", "new_devices_hardened_before_deployment"])
+	msg := _finding("UEM-05: New endpoints not hardened before deployment — security configuration must be applied prior to production use", ["configuration_baseline", "new_devices_hardened_before_deployment"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-12: Network access control (NAC) not implemented — device compliance must be verified before granting network access", ["network_access_control", "nac_implemented"])
+	msg := _finding("UEM-05: Network access control (NAC) not implemented — device compliance must be verified before granting network access", ["network_access_control", "nac_implemented"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-12: Non-compliant devices not quarantined — devices failing compliance checks must be isolated from corporate networks", ["network_access_control", "non_compliant_devices_quarantined"])
+	msg := _finding("UEM-05: Non-compliant devices not quarantined — devices failing compliance checks must be isolated from corporate networks", ["network_access_control", "non_compliant_devices_quarantined"])
 }
 
 violations contains msg if {
-	msg := _finding("UEM-12: Guest and BYOD network not segregated from corporate network — untrusted devices must access only segregated network segments", ["network_access_control", "guest_network_segregated"])
+	msg := _finding("UEM-05: Guest and BYOD network not segregated from corporate network — untrusted devices must access only segregated network segments", ["network_access_control", "guest_network_segregated"])
 }
 
 compliant if count(violations) == 0
 
 # The control ids this module carries checks for. A control can have several checks, so the report counts
 # both: violations lists one finding per failed check, failed_controls counts the controls they belong to.
-_control_ids := ["UEM-01", "UEM-02", "UEM-03", "UEM-04", "UEM-05", "UEM-06", "UEM-07", "UEM-08", "UEM-09", "UEM-10", "UEM-11", "UEM-12"]
+_control_ids := ["UEM-01", "UEM-02", "UEM-04", "UEM-05", "UEM-06", "UEM-07", "UEM-08", "UEM-09", "UEM-13", "UEM-14"]
 
 failed_control_ids := sort({id |
 	some msg in violations
@@ -217,6 +217,7 @@ compliance_report := {
 	"domain": "UEM — Universal Endpoint Management",
 	"compliant": compliant,
 	"controls_checked": count(_control_ids),
+	"control_ids": _control_ids,
 	"failed_controls": count(failed_control_ids),
 	"passed_controls": count(_control_ids) - count(failed_control_ids),
 	"failed_control_ids": failed_control_ids,

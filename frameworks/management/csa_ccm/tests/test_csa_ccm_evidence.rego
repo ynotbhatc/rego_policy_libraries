@@ -933,32 +933,32 @@ _domains := {
 	},
 	"audit_assurance": {
 		"checks": 26,
-		"controls": 7,
+		"controls": 5,
 		"conditional": 4,
 	},
 	"business_continuity": {
 		"checks": 43,
-		"controls": 11,
+		"controls": 10,
 		"conditional": 0,
 	},
 	"change_control": {
 		"checks": 34,
-		"controls": 9,
+		"controls": 8,
 		"conditional": 0,
 	},
 	"cryptography": {
 		"checks": 34,
-		"controls": 9,
+		"controls": 8,
 		"conditional": 1,
 	},
 	"data_security": {
 		"checks": 35,
-		"controls": 10,
+		"controls": 13,
 		"conditional": 0,
 	},
 	"endpoint_management": {
 		"checks": 39,
-		"controls": 12,
+		"controls": 10,
 		"conditional": 0,
 	},
 	"governance": {
@@ -968,7 +968,7 @@ _domains := {
 	},
 	"human_resources": {
 		"checks": 36,
-		"controls": 9,
+		"controls": 7,
 		"conditional": 0,
 	},
 	"identity_access": {
@@ -978,32 +978,32 @@ _domains := {
 	},
 	"incident_management": {
 		"checks": 33,
-		"controls": 8,
+		"controls": 7,
 		"conditional": 0,
 	},
 	"infrastructure": {
 		"checks": 38,
-		"controls": 11,
+		"controls": 7,
 		"conditional": 0,
 	},
 	"interoperability": {
 		"checks": 19,
-		"controls": 5,
+		"controls": 4,
 		"conditional": 0,
 	},
 	"logging_monitoring": {
 		"checks": 40,
-		"controls": 13,
+		"controls": 9,
 		"conditional": 0,
 	},
 	"supply_chain": {
 		"checks": 32,
-		"controls": 9,
+		"controls": 11,
 		"conditional": 0,
 	},
 	"threat_vulnerability": {
 		"checks": 35,
-		"controls": 10,
+		"controls": 8,
 		"conditional": 0,
 	},
 }
@@ -1260,7 +1260,7 @@ test_domain_section_of_the_wrong_type_fails if {
 test_input_that_is_not_an_object_fails if {
 	r := data.csa_ccm.main.compliance_report with input as "true"
 	r.compliant == false
-	r.failed_controls == 150
+	r.failed_controls == 127
 }
 
 # ── Main report ──────────────────────────────────────────────────────────────
@@ -1272,7 +1272,7 @@ test_main_all_true_passes if {
 	r.domains_passing == 16
 	r.violation_count == 0
 	r.failed_controls == 0
-	r.passed_controls == 150
+	r.passed_controls == 127
 	r.total_controls == 197
 }
 
@@ -1281,7 +1281,7 @@ test_main_counts_are_consistent if {
 	every inp in [{}, all_pass, _all_set(false), _all_set("false"), _all_set("true"), _all_set(null)] {
 		r := data.csa_ccm.main.compliance_report with input as inp
 		r.total_controls == 197
-		r.controls_checked == 150
+		r.controls_checked == 127
 		r.checks_total == 549
 		(r.passed_controls + r.failed_controls) + r.controls_not_checked == r.total_controls
 		r.failed_controls <= r.total_controls
@@ -1291,12 +1291,12 @@ test_main_counts_are_consistent if {
 	}
 }
 
-test_main_bad_evidence_everywhere_fails_all_150_checked_controls if {
+test_main_bad_evidence_everywhere_fails_all_127_checked_controls if {
 	every inp in [{}, _all_set(false), _all_set("false"), _all_set("true"), _all_set(null), _all_set(0)] {
 		r := data.csa_ccm.main.compliance_report with input as inp
 		r.compliant == false
 		r.domains_passing == 0
-		r.failed_controls == 150
+		r.failed_controls == 127
 		r.passed_controls == 0
 		r.violation_count == 543
 	}
@@ -1308,15 +1308,15 @@ test_main_one_string_fact_fails_one_control if {
 	r := data.csa_ccm.main.compliance_report with input as inp
 	r.compliant == false
 	r.domains_passing == 15
-	r.failed_control_ids == ["IAM-03"]
-	r.passed_controls == 149
-	r.violations == ["IAM-03: Multi-factor authentication (MFA) not enforced for access to cloud management consoles and sensitive systems — evidence invalid: input.csa_ccm.identity_access.mfa.mfa_enforced is not a boolean (got string)"]
+	r.failed_control_ids == ["IAM-14"]
+	r.passed_controls == 126
+	r.violations == ["IAM-14: Multi-factor authentication (MFA) not enforced for access to cloud management consoles and sensitive systems — evidence invalid: input.csa_ccm.identity_access.mfa.mfa_enforced is not a boolean (got string)"]
 }
 
 # A check that depends on another fact stays silent unless that fact is the boolean true.
 test_conditional_check_needs_boolean_true if {
 	path := ["csa_ccm", "identity_access", "sso", "sso_uses_federated_identity"]
-	federated := "IAM-05: SSO not federated with enterprise identity provider — applications must authenticate through central IdP"
+	federated := "IAM-14: SSO not federated with enterprise identity provider — applications must authenticate through central IdP"
 	r1 := _report("identity_access", _set(path, false))
 	federated in r1.violations
 	inp := json.patch(all_pass, [

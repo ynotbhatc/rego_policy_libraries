@@ -46,7 +46,7 @@ This page is written by hand and is not the full list: the [site catalog](https:
 | DORA (Regulation (EU) 2022/2554 with RTS 2024/1774 on the ICT risk management framework) / NIS2 (Directive (EU) 2022/2555) | `frameworks/financial/dora/`, `frameworks/compliance/nis2/` | DORA: the Regulation's ICT articles plus the RTS rows, with the simplified-framework gate; NIS2: Article 20, the Article 21(2) measures and the Article 23(4) reporting steps in one module. Each module reports the number it evaluates as `total_controls` |
 | NCSC CAF 4.0 | `frameworks/compliance/ncsc_caf/` | 23 contributing outcomes as the module lists them (16 technical, 7 organisational), in seven section modules; not checked against the outcome count of the published CAF 4.0 |
 | Digital Sovereignty | `frameworks/sovereignty/` | 7 domains |
-| **CSA CCM v4.0** | `frameworks/management/csa_ccm/` | 16 domains, 197 controls |
+| **CSA CCM v4.0** | `frameworks/management/csa_ccm/` | 16 of 17 domains (no datacenter security), 127 of 197 controls assessed |
 | **ISO/IEC 27701:2019** (**experimental, not validated**: control list compiled from public secondary sources, not checked against the purchased standard, never run on real evidence; [README](../frameworks/privacy/iso27701/README.md)) | `frameworks/privacy/iso27701/` | 108 controls: clause 5 (23), clause 6 (36), Annex A controllers (31), Annex B processors (18); 8 from system facts, 100 attested |
 | **ISO/IEC 27017:2026** (delta on ISO/IEC 27001; the 2015 edition is not covered) | `frameworks/management/iso_27017/` | 4 additional cloud controls (5.38, 5.39, 8.35, 8.36), one attested result per control and per role (`customer`, `provider` or `both`); a required attestation that an ISO/IEC 27001 ISMS covers the cloud service. Identifiers and own labels only, no ISO text; which role each control addresses is unverified |
 | **ISO/IEC 27018:2019** (delta on ISO/IEC 27001; the 2025 third edition is the separate key `iso_27018_2025`, below) | `frameworks/privacy/iso_27018/` | 25 Annex A extended controls (A.2.1 to A.12.2) for a public cloud PII processor, one attested result per control; an explicit statement that the organization is such a processor (false makes every control not applicable, with a reason); a required attestation that an ISO/IEC 27001 ISMS covers the cloud service. Identifiers and own labels only, no ISO text |
@@ -154,7 +154,7 @@ Modules for IEC 62443 Industrial Automation and Control Systems (IACS) Security 
 | `part2_security_management.rego` | 2-1 | Security Management System (CSMS) | — |
 | `part2_patch_management.rego` | 2-3 | Patch Management in IACS Environments | — |
 | `part2_service_provider.rego` | 2-4 | Security Program for IACS Service Providers (SP.01–SP.10) | — |
-| `part3_risk_assessment.rego` | 3-2 | Security Risk Assessment (ZCR 1–5) | — |
+| `part3_risk_assessment.rego` | 3-2 | Security Risk Assessment (ZCR 1–7) | — |
 | `iec_62443_main.rego` | All | Main orchestrator — aggregates all parts | 51 SRs; `total_controls` 55 with the four process modules |
 
 **Security Level (SL) tiering:** All FR modules enforce SL-differentiated requirements — violations are tagged with the SL at which they apply (SL 1 baseline through SL 4 state-sponsored threat protection).
