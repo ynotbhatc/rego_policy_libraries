@@ -27,6 +27,7 @@ python3 scripts/gen_bundle_manifest.py "$REV" >/dev/null
   --ignore 'schemas' \
   --ignore 'converters' \
   --ignore 'examples' \
+  --ignore 'policy_documents' \
   --ignore '.github' \
   --ignore '.git' \
   --ignore '.claude'

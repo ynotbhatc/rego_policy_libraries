@@ -496,6 +496,7 @@ from OPA's parser on every pull request (`make count`); CI fails if the publishe
 - [Repository](https://github.com/ynotbhatc/rego_policy_libraries): source, tests, CHANGELOG
 - [Monthly standards sweeps](https://github.com/ynotbhatc/rego_policy_libraries/blob/main/docs/sweeps/README.md): what changed upstream and what the library did about it
 - [Sample facts for one RHEL 9 server]({REPO}/examples/rhel9/README.md): the input shape, and what a mixed result looks like
+- [Reference policy documents]({REPO}/policy_documents/README.md): written policies (access control, incident response and more), each statement traced to NIST SP 800-53 controls and to the library's checks
 
 ## Quickstart
 

@@ -127,6 +127,7 @@ Every framework, its path and what it covers: [docs/FRAMEWORKS.md](docs/FRAMEWOR
 | Writing or fixing a policy | [CONTRIBUTING.md](CONTRIBUTING.md), [CLAUDE.md](CLAUDE.md) for the house rules, `make test` |
 | Preparing an audit or an authorisation package | [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md) for scope, the OSCAL exports below for evidence |
 | Using it from another engine or format | [`converters/`](converters/) |
+| Adopting a written policy (access control, incident response and more) | [`policy_documents/`](policy_documents/README.md): reference policies whose statements trace to NIST SP 800-53 controls, and through them to the checks above |
 
 For language models and other tools that read plain text, the site publishes a short summary of the library: [llms.txt](https://ynotbhatc.github.io/rego_policy_libraries/llms.txt).
 
