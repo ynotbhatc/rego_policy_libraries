@@ -3,7 +3,7 @@
 
 OPA ?= opa
 
-.PHONY: test lint metadata check count mutation wasm wasm-classes coverage check-no-data check-no-library-tests check-bad-input check-boolean-rule check-generated check-bundle check-coverage check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases load-security load-compliance load-ot help
+.PHONY: test lint metadata check count mutation wasm wasm-classes coverage check-no-data check-no-library-tests check-bad-input check-boolean-rule check-generated check-bundle check-coverage check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases policy-documents policy-documents-docx load-security load-compliance load-ot help
 
 help:
 	@echo "Targets:"
@@ -19,6 +19,8 @@ help:
 	@echo "  make check-no-library-tests  No policy file defines a test_* rule (opa test would run it)"
 	@echo "  make schemas       Regenerate the input schemas (schemas/input/<key>/schema.json); check-generated fails when stale"
 	@echo "  make check-per-file-load  Upload every policy file one at a time into a throwaway OPA server, as the product does"
+	@echo "  make policy-documents  Regenerate the traceability appendices, README table and index.json of policy_documents/; check-generated fails when they are stale"
+	@echo "  make policy-documents-docx  Convert the reference policies to Word files in dist/policy_documents/ (needs pandoc; not committed)"
 	@echo "  make load-security    Load benchmarks into opa-security (:8181)"
 	@echo "  make load-compliance  Load frameworks into opa-compliance (:8182)"
 	@echo "  make load-ot          Load OT policies into opa-ot (:8183)"
@@ -168,6 +170,17 @@ check-generated: check-no-data check-standards
 	@OPA=$(OPA) python3 scripts/gen_iso_cloud_index.py --check
 	@python3 scripts/gen_nist_framework_maps.py --check
 	@OPA=$(OPA) python3 scripts/gen_iso27701_index.py --check
+	@python3 scripts/gen_policy_traceability.py --check
+
+# the reference policies of policy_documents/: statements, spine ids, Moderate-baseline coverage, parameters and the
+# generated appendices (scripts/gen_policy_traceability.py)
+policy-documents:
+	@python3 scripts/gen_policy_traceability.py --write
+
+# Word files for customers; pandoc is required and nothing under dist/ is committed
+policy-documents-docx:
+	@command -v pandoc >/dev/null 2>&1 || { echo "pandoc is not installed: install it (for example 'dnf install pandoc') to build the Word files" >&2; exit 1; }
+	@python3 scripts/gen_policy_traceability.py --docx dist/policy_documents
 
 # one JSON Schema per framework key for the facts its module reads, generated from the rule tables, the collector
 # manifests and the sources (docs/INPUT_SCHEMAS.md); validate a document with scripts/validate_input.py

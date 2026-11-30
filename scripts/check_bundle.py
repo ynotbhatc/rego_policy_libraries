@@ -15,7 +15,7 @@ from __future__ import annotations
 import json, os, pathlib, re, subprocess, sys, tarfile, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-IGNORED_TREES = {"docs", "scripts", "tools", "standard", "schemas", "converters", "examples", ".github", ".git",
+IGNORED_TREES = {"docs", "scripts", "tools", "standard", "schemas", "converters", "examples", "policy_documents", ".github", ".git",
                  ".claude", "tests", "_framework_key_tests"}
 DATA_NAMES = {"data.json", "data.yaml", "data.yml"}
 CROSSWALK_SETS = {"stig_800_53", "framework_maps", "attack_800_53"}
