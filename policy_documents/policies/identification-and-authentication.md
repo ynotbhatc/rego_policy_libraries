@@ -18,29 +18,37 @@ statements:
   - {id: IAP-06, spine: [IA-3], parameters: []}
   - {id: IAP-07, spine: [IA-4], parameters: []}
   - {id: IAP-08, spine: [IA-4], parameters: []}
-  - {id: IAP-09, spine: [IA-5], parameters: []}
-  - {id: IAP-10, spine: [IA-5], parameters: []}
-  - {id: IAP-11, spine: [IA-5], parameters: [password minimum length]}
-  - {id: IAP-12, spine: [IA-5], parameters: [password character classes]}
-  - {id: IAP-13, spine: [IA-5], parameters: [password change difference]}
-  - {id: IAP-14, spine: [IA-5], parameters: []}
-  - {id: IAP-15, spine: [IA-5], parameters: [password repeated characters]}
-  - {id: IAP-16, spine: [IA-5], parameters: [password maximum age]}
-  - {id: IAP-17, spine: [IA-5], parameters: [password minimum age]}
-  - {id: IAP-18, spine: [IA-5], parameters: [password history]}
-  - {id: IAP-19, spine: [IA-5], parameters: [password hash]}
-  - {id: IAP-20, spine: [IA-5], parameters: [password hash rounds]}
-  - {id: IAP-21, spine: [IA-5], parameters: []}
-  - {id: IAP-22, spine: [IA-5], parameters: [service credential rotation]}
-  - {id: IAP-23, spine: [IA-5], parameters: []}
+  - {id: IAP-09, spine: [IA-4], parameters: []}
+  - {id: IAP-10, spine: [IA-4], parameters: []}
+  - {id: IAP-11, spine: [IA-5], parameters: []}
+  - {id: IAP-12, spine: [IA-5], parameters: []}
+  - {id: IAP-13, spine: [IA-5], parameters: []}
+  - {id: IAP-14, spine: [IA-5], parameters: [password minimum length]}
+  - {id: IAP-15, spine: [IA-5], parameters: [password character classes]}
+  - {id: IAP-16, spine: [IA-5], parameters: [password change difference]}
+  - {id: IAP-17, spine: [IA-5], parameters: []}
+  - {id: IAP-18, spine: [IA-5], parameters: [password repeated characters]}
+  - {id: IAP-19, spine: [IA-5], parameters: [password maximum age]}
+  - {id: IAP-20, spine: [IA-5], parameters: [password minimum age]}
+  - {id: IAP-21, spine: [IA-5], parameters: [password history]}
+  - {id: IAP-22, spine: [IA-5], parameters: [password hash]}
+  - {id: IAP-23, spine: [IA-5], parameters: [password hash rounds]}
   - {id: IAP-24, spine: [IA-5], parameters: []}
-  - {id: IAP-25, spine: [IA-5], parameters: []}
-  - {id: IAP-26, spine: [IA-6], parameters: []}
-  - {id: IAP-27, spine: [IA-7], parameters: []}
-  - {id: IAP-28, spine: [IA-8], parameters: []}
-  - {id: IAP-29, spine: [IA-11], parameters: []}
-  - {id: IAP-30, spine: [IA-12], parameters: []}
-  - {id: IAP-31, spine: [IA-12], parameters: []}
+  - {id: IAP-25, spine: [IA-5], parameters: [service credential rotation]}
+  - {id: IAP-26, spine: [IA-5], parameters: []}
+  - {id: IAP-27, spine: [IA-5], parameters: []}
+  - {id: IAP-28, spine: [IA-5], parameters: []}
+  - {id: IAP-29, spine: [IA-5], parameters: []}
+  - {id: IAP-30, spine: [IA-5], parameters: []}
+  - {id: IAP-31, spine: [IA-6], parameters: []}
+  - {id: IAP-32, spine: [IA-7], parameters: []}
+  - {id: IAP-33, spine: [IA-8], parameters: []}
+  - {id: IAP-34, spine: [IA-8], parameters: []}
+  - {id: IAP-35, spine: [IA-11], parameters: []}
+  - {id: IAP-36, spine: [IA-11], parameters: []}
+  - {id: IAP-37, spine: [IA-11], parameters: []}
+  - {id: IAP-38, spine: [IA-12], parameters: []}
+  - {id: IAP-39, spine: [IA-12], parameters: []}
 ---
 
 # Identification and Authentication Policy
@@ -101,61 +109,77 @@ they use. What an account may do once signed in is in the Access Control Policy.
 
 ### 4.3 Identifiers
 
-**IAP-07** The identity administrator shall create each identifier only on approval, shall make it unique to one individual, device or service, and shall record who it belongs to.
+**IAP-07** The identity administrator shall create each identifier only on approval.
 
-**IAP-08** An identifier that has been used shall never be assigned to a different individual, device or service.
+**IAP-08** The identity administrator shall make each identifier unique to one individual, device or service.
+
+**IAP-09** The identity administrator shall record who or what each identifier belongs to.
+
+**IAP-10** An identifier that has been used shall never be assigned to a different individual, device or service.
 
 ### 4.4 Authenticators
 
-**IAP-09** The identity administrator shall confirm a person's identity before issuing, resetting or replacing that person's authenticator, and shall issue an initial password that is unique and must be changed at first use.
+**IAP-11** The identity administrator shall confirm a person's identity before issuing, resetting or replacing that person's authenticator.
 
-**IAP-10** A default authenticator supplied with a product shall be changed before the product is put into use.
+**IAP-12** The identity administrator shall issue an initial password that is unique and must be changed at first use.
 
-**IAP-11** A password shall be at least [password minimum length: 15 characters] long.
+**IAP-13** A default authenticator supplied with a product shall be changed before the product is put into use.
 
-**IAP-12** A password shall contain characters from at least [password character classes: 4] of the four classes: upper case, lower case, digits and special characters.
+**IAP-14** A password shall be at least [password minimum length: 15 characters] long.
 
-**IAP-13** A new password shall differ from the one it replaces in at least [password change difference: 8 characters].
+**IAP-15** A password shall contain characters from at least [password character classes: 4] of the four classes: upper case, lower case, digits and special characters.
 
-**IAP-14** A password shall be refused when it is a dictionary word or appears on the organisation's list of common or compromised passwords.
+**IAP-16** A new password shall differ from the one it replaces in at least [password change difference: 8 characters].
 
-**IAP-15** A password shall not repeat the same character more than [password repeated characters: 3] times in a row.
+**IAP-17** A password shall be refused when it is a dictionary word or appears on the organisation's list of common or compromised passwords.
 
-**IAP-16** A password shall be changed at least every [password maximum age: 180 days].
+**IAP-18** A password shall not repeat the same character more than [password repeated characters: 3] times in a row.
 
-**IAP-17** A password shall not be changed again until [password minimum age: 1 day] has passed.
+**IAP-19** A password shall be changed at least every [password maximum age: 180 days].
 
-**IAP-18** A system shall not accept a password that matches one of the user's last [password history: 24 passwords].
+**IAP-20** A password shall not be changed again until [password minimum age: 1 day] has passed.
 
-**IAP-19** A system shall store a password only as a salted, one-way hash made with [password hash: SHA-512] or a stronger method.
+**IAP-21** A system shall not accept a password that matches one of the user's last [password history: 24 passwords].
 
-**IAP-20** A system shall apply at least [password hash rounds: 100000] hashing rounds when it stores a password.
+**IAP-22** A system shall store a password only as a salted, one-way hash made with [password hash: SHA-512] or a stronger method.
 
-**IAP-21** No account on any system shall have an empty password.
+**IAP-23** A system shall apply at least [password hash rounds: 100000] hashing rounds when it stores a password.
 
-**IAP-22** A key, token, certificate or other non-password credential held by a service shall be replaced at least every [service credential rotation: 12 months].
+**IAP-24** No account on any system shall have an empty password.
 
-**IAP-23** A credential shall be kept in a protected secret store and never in source code, a document, a ticket or a chat message.
+**IAP-25** A key, token, certificate or other non-password credential held by a service shall be replaced at least every [service credential rotation: 12 months].
 
-**IAP-24** A credential shall be replaced at once when it is lost or when it may be compromised, and when a person who knew it leaves a role that required it.
+**IAP-26** A credential shall be kept in a protected secret store and never in source code, a document, a ticket or a chat message.
 
-**IAP-25** A user shall not share an authenticator and shall protect it from loss, theft and disclosure.
+**IAP-27** A credential shall be replaced at once when it is lost or may be compromised.
 
-**IAP-26** A system shall not display a password, or the secret part of any other authenticator, while it is being entered.
+**IAP-28** A credential shall be replaced when a person who knew it leaves a role that required it.
 
-**IAP-27** Cryptography used to authenticate shall come from modules that have been validated to a recognised national or international standard.
+**IAP-29** A user shall not share an authenticator.
+
+**IAP-30** A user shall protect an authenticator from loss, theft and disclosure.
+
+**IAP-31** A system shall not display a password, or the secret part of any other authenticator, while it is being entered.
+
+**IAP-32** Cryptography used to authenticate shall come from modules that have been validated to a recognised national or international standard.
 
 ### 4.5 External users and re-authentication
 
-**IAP-28** A person or system outside the organisation who is given access shall be uniquely identified and authenticated, and credentials from another organisation shall be accepted only from a provider that the policy owner has approved.
+**IAP-33** A person or system outside the organisation who is given access shall be uniquely identified and authenticated.
 
-**IAP-29** A user shall authenticate again after a session lock, when moving to a role with more rights, and each time a privileged command is run.
+**IAP-34** Credentials from another organisation shall be accepted only from a provider that the policy owner has approved.
+
+**IAP-35** A user shall authenticate again after a session lock.
+
+**IAP-36** A user shall authenticate again when moving to a role with more rights.
+
+**IAP-37** A user shall authenticate again each time a privileged command is run.
 
 ### 4.6 Identity proofing
 
-**IAP-30** The organisation shall verify the identity of a person against an approved process, and to a level that matches the access to be given, before an account is issued.
+**IAP-38** The organisation shall verify the identity of a person against an approved process, and to a level that matches the access to be given, before an account is issued.
 
-**IAP-31** The organisation shall keep a record of how each person's identity was verified for as long as the account exists.
+**IAP-39** The organisation shall keep a record of how each person's identity was verified for as long as the account exists.
 
 ### Parameters
 
@@ -178,19 +202,12 @@ certificate sign-in (RHEL-09-611165) are in the same module, `benchmarks/stig/rh
 
 ## 5. Exceptions
 
-A person who cannot meet a statement of this policy asks for an exception in writing. The request names the
-statement, the system, the reason, the risk, the compensating measures and the end date. The system owner supports
-it, the policy owner assesses it and the Chief Information Officer approves or refuses it. An exception lasts no
-longer than 12 months, and a shorter period is set where the risk calls for it; it is never open ended. Every
-exception is entered in the organisation's exception register with the approver and the end date, and the policy
-owner reviews open exceptions every quarter. The organisation-wide process is in the Information Security Policy.
+Exceptions to this policy follow the process of the Information Security Policy: a written request, assessed by the owner of this policy, approved or refused by the Chief Information Officer, limited in term and recorded in the exception register. A system that cannot meet a password rule, for example because its product has a fixed limit, is covered by an exception that states the compensating measures.
 
 ## 6. Compliance and enforcement
 
-The information security function checks system settings against this policy at least every quarter, using the
-automated checks cited in Appendix A where they exist and signed attestation where they do not. A system that
-cannot meet a password rule, for example because its product has a fixed limit, is recorded as an exception with the
-compensating measures. A breach of this policy may lead to disciplinary action, and a contractor's breach may end the
+The information security function checks system settings against this policy on the compliance reporting cycle of the Information Security Policy, using the
+automated checks cited in Appendix A where they exist and signed attestation where they do not. A breach of this policy may lead to disciplinary action, and a contractor's breach may end the
 contract.
 
 ## 7. Related documents
@@ -233,8 +250,8 @@ Generated by `scripts/gen_policy_traceability.py` from the 800-53 spine (`conver
 | IAP-06 | IA-3 (M H) | IA-3: 50 STIG rules, collected facts |
 | IAP-07 | IA-4 (L M H) | IA-4: 5 STIG rules, collected facts |
 | IAP-08 | IA-4 (L M H) | IA-4: 5 STIG rules, collected facts |
-| IAP-09 | IA-5 (L M H) | IA-5: 302 STIG rules, collected facts |
-| IAP-10 | IA-5 (L M H) | IA-5: 302 STIG rules, collected facts |
+| IAP-09 | IA-4 (L M H) | IA-4: 5 STIG rules, collected facts |
+| IAP-10 | IA-4 (L M H) | IA-4: 5 STIG rules, collected facts |
 | IAP-11 | IA-5 (L M H) | IA-5: 302 STIG rules, collected facts |
 | IAP-12 | IA-5 (L M H) | IA-5: 302 STIG rules, collected facts |
 | IAP-13 | IA-5 (L M H) | IA-5: 302 STIG rules, collected facts |
@@ -250,12 +267,20 @@ Generated by `scripts/gen_policy_traceability.py` from the 800-53 spine (`conver
 | IAP-23 | IA-5 (L M H) | IA-5: 302 STIG rules, collected facts |
 | IAP-24 | IA-5 (L M H) | IA-5: 302 STIG rules, collected facts |
 | IAP-25 | IA-5 (L M H) | IA-5: 302 STIG rules, collected facts |
-| IAP-26 | IA-6 (L M H) | IA-6: 4 STIG rules, collected facts |
-| IAP-27 | IA-7 (L M H) | IA-7: 51 STIG rules, collected facts |
-| IAP-28 | IA-8 (L M H) | IA-8: 19 STIG rules, collected facts |
-| IAP-29 | IA-11 (L M H) | IA-11: 48 STIG rules, collected facts |
-| IAP-30 | IA-12 (M H) | IA-12: collected facts |
-| IAP-31 | IA-12 (M H) | IA-12: collected facts |
+| IAP-26 | IA-5 (L M H) | IA-5: 302 STIG rules, collected facts |
+| IAP-27 | IA-5 (L M H) | IA-5: 302 STIG rules, collected facts |
+| IAP-28 | IA-5 (L M H) | IA-5: 302 STIG rules, collected facts |
+| IAP-29 | IA-5 (L M H) | IA-5: 302 STIG rules, collected facts |
+| IAP-30 | IA-5 (L M H) | IA-5: 302 STIG rules, collected facts |
+| IAP-31 | IA-6 (L M H) | IA-6: 4 STIG rules, collected facts |
+| IAP-32 | IA-7 (L M H) | IA-7: 51 STIG rules, collected facts |
+| IAP-33 | IA-8 (L M H) | IA-8: 19 STIG rules, collected facts |
+| IAP-34 | IA-8 (L M H) | IA-8: 19 STIG rules, collected facts |
+| IAP-35 | IA-11 (L M H) | IA-11: 48 STIG rules, collected facts |
+| IAP-36 | IA-11 (L M H) | IA-11: 48 STIG rules, collected facts |
+| IAP-37 | IA-11 (L M H) | IA-11: 48 STIG rules, collected facts |
+| IAP-38 | IA-12 (M H) | IA-12: collected facts |
+| IAP-39 | IA-12 (M H) | IA-12: collected facts |
 
 ### A.2 Evidence for each control
 

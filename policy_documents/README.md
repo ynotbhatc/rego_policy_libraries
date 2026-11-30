@@ -83,14 +83,14 @@ library's own. You may copy, adapt and adopt it under that licence.
 
 | Policy | Families | Version | Status | Statements | Scope |
 |---|---|---|---|---|---|
-| [Information Security Policy](policies/information-security.md) | PL, PM | 1.0 | published | 19 | The umbrella policy. Governance, roles, risk acceptance, exceptions, review and how the topic policies fit together. |
-| [Access Control Policy](policies/access-control.md) | AC | 1.0 | published | 37 | Who may have an account, what each account may do, and how access is limited, locked, ended and reviewed. |
-| [Audit and Accountability Policy](policies/audit-and-accountability.md) | AU | 1.0 | published | 23 | Which events systems record, what a record holds, how records are protected, reviewed and kept, and how clocks are kept in step. |
-| [Configuration Management Policy](policies/configuration-management.md) | CM | 1.0 | published | 24 | Inventory, secure baselines, controlled change, least functionality and software use for every system. |
-| [Contingency Planning Policy](policies/contingency-planning.md) | CP | 1.0 | published | 18 | Plans, alternate sites, backups, training and tests that keep essential services running or bring them back after a disruption. |
-| [Identification and Authentication Policy](policies/identification-and-authentication.md) | IA | 1.0 | published | 31 | How people, devices and services prove who they are, and how passwords, keys and other authenticators are issued, protected and replaced. |
-| [Incident Response Policy](policies/incident-response.md) | IR | 1.0 | published | 17 | How security incidents are prepared for, reported, handled, recorded and learned from, and how the response is trained and tested. |
-| [System and Information Integrity Policy](policies/system-and-information-integrity.md) | SI | 1.0 | published | 24 | Patching of flaws, protection against malicious code, system monitoring, integrity checking and safe handling of input, errors and output. |
+| [Information Security Policy](policies/information-security.md) | PL, PM | 1.0 | published | 29 | The umbrella policy. Governance, roles, risk acceptance, exceptions, review and how the topic policies fit together. |
+| [Access Control Policy](policies/access-control.md) | AC | 1.0 | published | 55 | Who may have an account, what each account may do, and how access is limited, locked, ended and reviewed. |
+| [Audit and Accountability Policy](policies/audit-and-accountability.md) | AU | 1.0 | published | 27 | Which events systems record, what a record holds, how records are protected, reviewed and kept, and how clocks are kept in step. |
+| [Configuration Management Policy](policies/configuration-management.md) | CM | 1.0 | published | 29 | Inventory, secure baselines, controlled change, least functionality and software use for every system. |
+| [Contingency Planning Policy](policies/contingency-planning.md) | CP | 1.0 | published | 26 | Plans, alternate sites, backups, training and tests that keep essential services running or bring them back after a disruption. |
+| [Identification and Authentication Policy](policies/identification-and-authentication.md) | IA | 1.0 | published | 39 | How people, devices and services prove who they are, and how passwords, keys and other authenticators are issued, protected and replaced. |
+| [Incident Response Policy](policies/incident-response.md) | IR | 1.0 | published | 21 | How security incidents are prepared for, reported, handled, recorded and learned from, and how the response is trained and tested. |
+| [System and Information Integrity Policy](policies/system-and-information-integrity.md) | SI | 1.0 | published | 33 | Patching of flaws, protection against malicious code, system monitoring, integrity checking and safe handling of input, errors and output. |
 | Awareness and Training Policy | AT | | planned | | Security and privacy awareness, role-based training and training records. |
 | Assessment, Authorization and Monitoring Policy | CA | | planned | | Control assessments, system interconnections, remediation plans and continuous monitoring. |
 | Maintenance Policy | MA | | planned | | Controlled maintenance, maintenance tools and supervised remote and third-party maintenance. |

@@ -15,19 +15,27 @@ statements:
   - {id: CPP-03, spine: [CP-2], parameters: [recovery objectives]}
   - {id: CPP-04, spine: [CP-2], parameters: [contingency plan review]}
   - {id: CPP-05, spine: [CP-2], parameters: []}
-  - {id: CPP-06, spine: [CP-3], parameters: [contingency training]}
-  - {id: CPP-07, spine: [CP-4], parameters: [contingency test]}
-  - {id: CPP-08, spine: [CP-4], parameters: []}
-  - {id: CPP-09, spine: [CP-6], parameters: []}
-  - {id: CPP-10, spine: [CP-6], parameters: []}
-  - {id: CPP-11, spine: [CP-7], parameters: []}
-  - {id: CPP-12, spine: [CP-8], parameters: []}
-  - {id: CPP-13, spine: [CP-9], parameters: [backup frequency]}
-  - {id: CPP-14, spine: [CP-9], parameters: []}
-  - {id: CPP-15, spine: [CP-9], parameters: [backup restore test]}
-  - {id: CPP-16, spine: [CP-9], parameters: []}
-  - {id: CPP-17, spine: [CP-10], parameters: []}
-  - {id: CPP-18, spine: [CP-10], parameters: []}
+  - {id: CPP-06, spine: [CP-2], parameters: []}
+  - {id: CPP-07, spine: [CP-3], parameters: [contingency training]}
+  - {id: CPP-08, spine: [CP-4], parameters: [contingency test]}
+  - {id: CPP-09, spine: [CP-4], parameters: []}
+  - {id: CPP-10, spine: [CP-4], parameters: []}
+  - {id: CPP-11, spine: [CP-6], parameters: []}
+  - {id: CPP-12, spine: [CP-6], parameters: []}
+  - {id: CPP-13, spine: [CP-6], parameters: []}
+  - {id: CPP-14, spine: [CP-7], parameters: []}
+  - {id: CPP-15, spine: [CP-8], parameters: []}
+  - {id: CPP-16, spine: [CP-9], parameters: [backup frequency]}
+  - {id: CPP-17, spine: [CP-9], parameters: []}
+  - {id: CPP-18, spine: [CP-9], parameters: []}
+  - {id: CPP-19, spine: [CP-9], parameters: []}
+  - {id: CPP-20, spine: [CP-9], parameters: []}
+  - {id: CPP-21, spine: [CP-9], parameters: [backup restore test]}
+  - {id: CPP-22, spine: [CP-9], parameters: []}
+  - {id: CPP-23, spine: [CP-9], parameters: []}
+  - {id: CPP-24, spine: [CP-10], parameters: []}
+  - {id: CPP-25, spine: [CP-10], parameters: []}
+  - {id: CPP-26, spine: [CP-10], parameters: []}
 ---
 
 # Contingency Planning Policy
@@ -84,41 +92,57 @@ itself is in the Incident Response Policy.
 
 **CPP-04** The system owner shall review each plan at least every [contingency plan review: 12 months] and after a significant change, a test that showed a weakness or a disruption.
 
-**CPP-05** The contingency coordinator shall give each plan to the people named in it and shall keep a copy that can be read when the organisation's own systems are down.
+**CPP-05** The contingency coordinator shall give each plan to the people named in it.
+
+**CPP-06** The contingency coordinator shall keep a copy of each plan that can be read when the organisation's own systems are down.
 
 ### 4.3 Training and testing
 
-**CPP-06** People with a role in a plan shall be trained before taking the role, when the plan changes materially and at least every [contingency training: 12 months].
+**CPP-07** People with a role in a plan shall be trained before taking the role, when the plan changes materially and at least every [contingency training: 12 months].
 
-**CPP-07** The system owner shall test each plan at least every [contingency test: 12 months] and shall record the result.
+**CPP-08** The system owner shall test each plan at least every [contingency test: 12 months] and shall record the result.
 
-**CPP-08** The system owner shall review each test with the contingency coordinator and shall correct the plan for every weakness it shows.
+**CPP-09** The system owner shall review each test with the contingency coordinator.
+
+**CPP-10** The system owner shall correct the plan for every weakness a test shows.
 
 ### 4.4 Alternate sites and services
 
-**CPP-09** The organisation shall hold a store for backups at an alternate site that is far enough from the primary site that one event is unlikely to reach both.
+**CPP-11** The organisation shall hold a store for backups at an alternate site that is far enough from the primary site that one event is unlikely to reach both.
 
-**CPP-10** The alternate storage site shall be reachable and shall give its contents the same protection as the primary site.
+**CPP-12** The alternate storage site shall be reachable when it is needed.
 
-**CPP-11** The organisation shall arrange an alternate processing site, or an equivalent cloud capacity, that can resume each essential function within its recovery objectives.
+**CPP-13** The alternate storage site shall give its contents the same protection as the primary site.
 
-**CPP-12** The organisation shall arrange alternate telecommunications services with providers that do not share a single point of failure with the primary services, so that essential functions can resume within their recovery objectives.
+**CPP-14** The organisation shall arrange an alternate processing site, or an equivalent cloud capacity, that can resume each essential function within its recovery objectives.
+
+**CPP-15** The organisation shall arrange alternate telecommunications services with providers that do not share a single point of failure with the primary services, so that essential functions can resume within their recovery objectives.
 
 ### 4.5 Backup
 
-**CPP-13** The backup and recovery administrator shall back up user data, system configuration and the documentation needed to restore a system at least every [backup frequency: 1 day] for data that changes daily, and as often as the recovery objectives require for any other data.
+**CPP-16** The backup and recovery administrator shall back up user data, system configuration and the documentation needed to restore a system at least every [backup frequency: 1 day] where the data changes daily.
 
-**CPP-14** Backups shall be protected from unauthorised access and change, encrypted when stored and sent, and at least one copy shall be kept where a compromise of production credentials cannot alter or delete it.
+**CPP-17** The backup and recovery administrator shall back up all other data as often as the recovery objectives require.
 
-**CPP-15** The backup and recovery administrator shall restore a sample of backups at least every [backup restore test: 3 months] to prove that they can be read and used.
+**CPP-18** Backups shall be protected from unauthorised access and change.
 
-**CPP-16** The backup and recovery administrator shall record which backup holds which data, and shall keep each backup for the period its owner set.
+**CPP-19** Backups shall be encrypted when stored and when sent.
+
+**CPP-20** At least one copy of each backup shall be kept where a compromise of production credentials cannot alter or delete it.
+
+**CPP-21** The backup and recovery administrator shall restore a sample of backups at least every [backup restore test: 3 months] to prove that they can be read and used.
+
+**CPP-22** The backup and recovery administrator shall record which backup holds which data.
+
+**CPP-23** The backup and recovery administrator shall keep each backup for the period its owner set.
 
 ### 4.6 Recovery
 
-**CPP-17** After a disruption the system owner shall recover each system to a known, secure state, using the approved baseline, before it returns to service.
+**CPP-24** After a disruption the system owner shall recover each system to a known, secure state, using the approved baseline, before it returns to service.
 
-**CPP-18** The system owner shall check that recovered data is complete and that security settings have been restored before the system is released for use.
+**CPP-25** The system owner shall check that recovered data is complete before the system is released for use.
+
+**CPP-26** The system owner shall check that security settings have been restored before the system is released for use.
 
 ### Parameters
 
@@ -134,16 +158,11 @@ itself is in the Incident Response Policy.
 
 ## 5. Exceptions
 
-A person who cannot meet a statement of this policy asks for an exception in writing. The request names the
-statement, the system, the reason, the risk, the compensating measures and the end date. The system owner supports
-it, the policy owner assesses it and the Chief Information Officer approves or refuses it. An exception lasts no
-longer than 12 months, and a shorter period is set where the risk calls for it; it is never open ended. Every
-exception is entered in the organisation's exception register with the approver and the end date, and the policy
-owner reviews open exceptions every quarter. The organisation-wide process is in the Information Security Policy.
+Exceptions to this policy follow the process of the Information Security Policy: a written request, assessed by the owner of this policy, approved or refused by the Chief Information Officer, limited in term and recorded in the exception register. An exception for a system without a current, tested contingency plan states the interim arrangements for recovering it.
 
 ## 6. Compliance and enforcement
 
-The policy owner reports each quarter on plans that are out of date, tests that are overdue, restore test results and
+The policy owner reports for each compliance report of the Information Security Policy on plans that are out of date, tests that are overdue, restore test results and
 open corrective actions. The information security function checks plans, tests and backups against this policy, using
 the automated checks cited in Appendix A where they exist and signed attestation where they do not. A breach of this
 policy may lead to disciplinary action, and a contractor's breach may end the contract.
@@ -184,19 +203,27 @@ Generated by `scripts/gen_policy_traceability.py` from the 800-53 spine (`conver
 | CPP-03 | CP-2 (L M H) | CP-2: collected facts |
 | CPP-04 | CP-2 (L M H) | CP-2: collected facts |
 | CPP-05 | CP-2 (L M H) | CP-2: collected facts |
-| CPP-06 | CP-3 (L M H) | CP-3: collected facts |
-| CPP-07 | CP-4 (L M H) | CP-4: collected facts |
+| CPP-06 | CP-2 (L M H) | CP-2: collected facts |
+| CPP-07 | CP-3 (L M H) | CP-3: collected facts |
 | CPP-08 | CP-4 (L M H) | CP-4: collected facts |
-| CPP-09 | CP-6 (M H) | CP-6: collected facts |
-| CPP-10 | CP-6 (M H) | CP-6: collected facts |
-| CPP-11 | CP-7 (M H) | CP-7: collected facts |
-| CPP-12 | CP-8 (M H) | CP-8: collected facts |
-| CPP-13 | CP-9 (L M H) | CP-9: 1 STIG rules, collected facts |
-| CPP-14 | CP-9 (L M H) | CP-9: 1 STIG rules, collected facts |
-| CPP-15 | CP-9 (L M H) | CP-9: 1 STIG rules, collected facts |
+| CPP-09 | CP-4 (L M H) | CP-4: collected facts |
+| CPP-10 | CP-4 (L M H) | CP-4: collected facts |
+| CPP-11 | CP-6 (M H) | CP-6: collected facts |
+| CPP-12 | CP-6 (M H) | CP-6: collected facts |
+| CPP-13 | CP-6 (M H) | CP-6: collected facts |
+| CPP-14 | CP-7 (M H) | CP-7: collected facts |
+| CPP-15 | CP-8 (M H) | CP-8: collected facts |
 | CPP-16 | CP-9 (L M H) | CP-9: 1 STIG rules, collected facts |
-| CPP-17 | CP-10 (L M H) | CP-10: collected facts |
-| CPP-18 | CP-10 (L M H) | CP-10: collected facts |
+| CPP-17 | CP-9 (L M H) | CP-9: 1 STIG rules, collected facts |
+| CPP-18 | CP-9 (L M H) | CP-9: 1 STIG rules, collected facts |
+| CPP-19 | CP-9 (L M H) | CP-9: 1 STIG rules, collected facts |
+| CPP-20 | CP-9 (L M H) | CP-9: 1 STIG rules, collected facts |
+| CPP-21 | CP-9 (L M H) | CP-9: 1 STIG rules, collected facts |
+| CPP-22 | CP-9 (L M H) | CP-9: 1 STIG rules, collected facts |
+| CPP-23 | CP-9 (L M H) | CP-9: 1 STIG rules, collected facts |
+| CPP-24 | CP-10 (L M H) | CP-10: collected facts |
+| CPP-25 | CP-10 (L M H) | CP-10: collected facts |
+| CPP-26 | CP-10 (L M H) | CP-10: collected facts |
 
 ### A.2 Evidence for each control
 

@@ -19,21 +19,30 @@ statements:
   - {id: SIP-07, spine: [SI-2], parameters: []}
   - {id: SIP-08, spine: [SI-2], parameters: [patch status check]}
   - {id: SIP-09, spine: [SI-2], parameters: []}
-  - {id: SIP-10, spine: [SI-3], parameters: []}
-  - {id: SIP-11, spine: [SI-3], parameters: [malware full scan]}
+  - {id: SIP-10, spine: [SI-2], parameters: []}
+  - {id: SIP-11, spine: [SI-3], parameters: []}
   - {id: SIP-12, spine: [SI-3], parameters: []}
-  - {id: SIP-13, spine: [SI-4], parameters: []}
-  - {id: SIP-14, spine: [SI-4], parameters: []}
-  - {id: SIP-15, spine: [SI-5], parameters: []}
-  - {id: SIP-16, spine: [SI-5], parameters: [advisory assessment]}
-  - {id: SIP-17, spine: [SI-7], parameters: [file integrity check]}
-  - {id: SIP-18, spine: [SI-7], parameters: [integrity hash]}
-  - {id: SIP-19, spine: [SI-7], parameters: []}
-  - {id: SIP-20, spine: [SI-8], parameters: []}
-  - {id: SIP-21, spine: [SI-10], parameters: []}
-  - {id: SIP-22, spine: [SI-11], parameters: []}
-  - {id: SIP-23, spine: [SI-12], parameters: []}
-  - {id: SIP-24, spine: [SI-16], parameters: []}
+  - {id: SIP-13, spine: [SI-3], parameters: []}
+  - {id: SIP-14, spine: [SI-3], parameters: [malware full scan]}
+  - {id: SIP-15, spine: [SI-3], parameters: []}
+  - {id: SIP-16, spine: [SI-3], parameters: []}
+  - {id: SIP-17, spine: [SI-4], parameters: []}
+  - {id: SIP-18, spine: [SI-4], parameters: []}
+  - {id: SIP-19, spine: [SI-4], parameters: []}
+  - {id: SIP-20, spine: [SI-5], parameters: []}
+  - {id: SIP-21, spine: [SI-5], parameters: []}
+  - {id: SIP-22, spine: [SI-5], parameters: [advisory assessment]}
+  - {id: SIP-23, spine: [SI-7], parameters: [file integrity check]}
+  - {id: SIP-24, spine: [SI-7], parameters: []}
+  - {id: SIP-25, spine: [SI-7], parameters: [integrity hash]}
+  - {id: SIP-26, spine: [SI-7], parameters: []}
+  - {id: SIP-27, spine: [SI-8], parameters: []}
+  - {id: SIP-28, spine: [SI-10], parameters: []}
+  - {id: SIP-29, spine: [SI-11], parameters: []}
+  - {id: SIP-30, spine: [SI-11], parameters: []}
+  - {id: SIP-31, spine: [SI-12], parameters: []}
+  - {id: SIP-32, spine: [SI-12], parameters: []}
+  - {id: SIP-33, spine: [SI-16], parameters: []}
 ---
 
 # System and Information Integrity Policy
@@ -96,49 +105,67 @@ Management Policy.
 
 **SIP-07** A system shall take updates only from vendor sources whose signatures it verifies.
 
-**SIP-08** Patch status shall be checked by automated means at least every [patch status check: 7 days], and a system that is behind shall be reported to its owner.
+**SIP-08** Patch status shall be checked by automated means at least every [patch status check: 7 days].
 
-**SIP-09** Software and hardware that the vendor no longer supports with security fixes shall be replaced, or kept only under an exception with compensating measures.
+**SIP-09** A system that is behind on patches shall be reported to its owner.
+
+**SIP-10** Software and hardware that the vendor no longer supports with security fixes shall be replaced, or kept only under an exception with compensating measures.
 
 ### 4.3 Malicious code protection
 
-**SIP-10** Every endpoint and server shall run protection against malicious code at its points of entry and exit, wherever the platform supports it.
+**SIP-11** Every endpoint and server shall run protection against malicious code at its points of entry and exit, wherever the platform supports it.
 
-**SIP-11** The protection shall update its signatures or rules automatically, scan in real time and run a full scan at least every [malware full scan: 7 days].
+**SIP-12** The protection shall update its signatures or rules automatically.
 
-**SIP-12** A detection shall raise an alert to security operations and shall isolate or remove the item, and the event shall be handled under the Incident Response Policy.
+**SIP-13** The protection shall scan in real time.
+
+**SIP-14** The protection shall run a full scan at least every [malware full scan: 7 days].
+
+**SIP-15** A detection shall raise an alert to security operations and shall isolate or remove the item.
+
+**SIP-16** A detection shall be handled under the Incident Response Policy.
 
 ### 4.4 Monitoring and advisories
 
-**SIP-13** Security operations shall monitor systems and the network to detect attacks, unauthorised connections and unauthorised use, at the network boundary and at key internal points.
+**SIP-17** Security operations shall monitor systems and the network to detect attacks, unauthorised connections and unauthorised use, at the network boundary and at key internal points.
 
-**SIP-14** Monitoring tools shall alert named staff to events they detect, and the staff shall triage each alert at the pace the severity levels of the incident response plan require.
+**SIP-18** Monitoring tools shall alert named staff to the events they detect.
 
-**SIP-15** The policy owner shall subscribe to security advisories from vendors of the organisation's technologies and from national authorities, and shall name who receives them.
+**SIP-19** The named staff shall triage each alert at the pace the severity levels of the incident response plan require.
 
-**SIP-16** The recipients shall assess each advisory within [advisory assessment: 2 business days] and pass any needed action to the system owner as a flaw to fix under this policy.
+**SIP-20** The policy owner shall subscribe to security advisories from vendors of the organisation's technologies and from national authorities.
+
+**SIP-21** The policy owner shall name who receives the advisories.
+
+**SIP-22** The recipients shall assess each advisory within [advisory assessment: 2 business days] and pass any needed action to the system owner as a flaw to fix under this policy.
 
 ### 4.5 Integrity checking
 
-**SIP-17** Each server shall have its software, firmware and critical configuration files checked for unauthorised change at least every [file integrity check: 1 day], and a change shall alert the administrators.
+**SIP-23** Each server shall have its software, firmware and critical configuration files checked for unauthorised change at least every [file integrity check: 1 day].
 
-**SIP-18** Integrity checks shall compare cryptographic hashes at least as strong as [integrity hash: SHA-512].
+**SIP-24** A change found by an integrity check shall alert the administrators.
 
-**SIP-19** An unauthorised change found by an integrity check shall be treated as a security incident.
+**SIP-25** Integrity checks shall compare cryptographic hashes at least as strong as [integrity hash: SHA-512].
+
+**SIP-26** An unauthorised change found by an integrity check shall be treated as a security incident.
 
 ### 4.6 Input, errors and output
 
-**SIP-20** The organisation shall protect its mail and messaging systems against unsolicited and malicious messages at the points where messages enter and on the endpoints that receive them.
+**SIP-27** The organisation shall protect its mail and messaging systems against unsolicited and malicious messages at the points where messages enter and on the endpoints that receive them.
 
-**SIP-21** An application shall check that input is of the right type, length, range and format, and shall reject input that is not.
+**SIP-28** An application shall check that input is of the right type, length, range and format, and shall reject input that is not.
 
-**SIP-22** An application shall show users only the error information they need to correct their input, and shall keep detailed error information in the logs where only administrators can read it.
+**SIP-29** An application shall show users only the error information they need to correct their input.
 
-**SIP-23** The system owner shall handle and keep the information a system produces according to the law, contracts and the organisation's records schedule, and shall dispose of it securely at the end of its retention.
+**SIP-30** An application shall keep detailed error information in logs that only administrators can read.
+
+**SIP-31** The system owner shall handle and keep the information a system produces according to the law, contracts and the organisation's records schedule.
+
+**SIP-32** The system owner shall dispose of that information securely at the end of its retention.
 
 ### 4.7 Memory protection
 
-**SIP-24** A system shall enable the protections the platform offers against unauthorised code running from memory, including address space randomisation and non-executable memory.
+**SIP-33** A system shall enable the protections the platform offers against unauthorised code running from memory, including address space randomisation and non-executable memory.
 
 ### Parameters
 
@@ -161,18 +188,11 @@ RHEL-09-214025) in `benchmarks/stig/rhel_9/software_integrity.rego`; the integri
 
 ## 5. Exceptions
 
-A person who cannot meet a statement of this policy asks for an exception in writing. The request names the
-statement, the system, the reason, the risk, the compensating measures and the end date. The system owner supports
-it, the policy owner assesses it and the Chief Information Officer approves or refuses it. An exception lasts no
-longer than 12 months, and a shorter period is set where the risk calls for it; it is never open ended. For a
-patch window, the exception names the flaw and the date by which it will be fixed or the measures that reduce the
-risk. Every exception is entered in the organisation's exception register with the approver and the end date, and
-the policy owner reviews open exceptions every quarter. The organisation-wide process is in the Information
-Security Policy.
+Exceptions to this policy follow the process of the Information Security Policy: a written request, assessed by the owner of this policy, approved or refused by the Chief Information Officer, limited in term and recorded in the exception register. For a patch window, the exception names the flaw and the date by which it will be fixed, or the measures that reduce the risk until then.
 
 ## 6. Compliance and enforcement
 
-The policy owner reports each quarter on patch status against the windows, systems without protection or
+The policy owner reports for each compliance report of the Information Security Policy on patch status against the windows, systems without protection or
 monitoring, integrity findings and open exceptions. The information security function checks systems against this
 policy, using the automated checks cited in Appendix A where they exist and signed attestation where they do not.
 A breach of this policy may lead to disciplinary action, and a contractor's breach may end the contract.
@@ -217,21 +237,30 @@ Generated by `scripts/gen_policy_traceability.py` from the 800-53 spine (`conver
 | SIP-07 | SI-2 (L M H) | SI-2: 30 STIG rules, collected facts |
 | SIP-08 | SI-2 (L M H) | SI-2: 30 STIG rules, collected facts |
 | SIP-09 | SI-2 (L M H) | SI-2: 30 STIG rules, collected facts |
-| SIP-10 | SI-3 (L M H) | SI-3: 1 STIG rules, collected facts |
+| SIP-10 | SI-2 (L M H) | SI-2: 30 STIG rules, collected facts |
 | SIP-11 | SI-3 (L M H) | SI-3: 1 STIG rules, collected facts |
 | SIP-12 | SI-3 (L M H) | SI-3: 1 STIG rules, collected facts |
-| SIP-13 | SI-4 (L M H) | SI-4: collected facts |
-| SIP-14 | SI-4 (L M H) | SI-4: collected facts |
-| SIP-15 | SI-5 (L M H) | SI-5: collected facts |
-| SIP-16 | SI-5 (L M H) | SI-5: collected facts |
-| SIP-17 | SI-7 (M H) | SI-7: collected facts |
-| SIP-18 | SI-7 (M H) | SI-7: collected facts |
-| SIP-19 | SI-7 (M H) | SI-7: collected facts |
-| SIP-20 | SI-8 (M H) | SI-8: collected facts |
-| SIP-21 | SI-10 (M H) | SI-10: 11 STIG rules, collected facts |
-| SIP-22 | SI-11 (M H) | SI-11: 106 STIG rules, collected facts |
-| SIP-23 | SI-12 (L M H) | SI-12: collected facts |
-| SIP-24 | SI-16 (M H) | SI-16: 41 STIG rules, collected facts |
+| SIP-13 | SI-3 (L M H) | SI-3: 1 STIG rules, collected facts |
+| SIP-14 | SI-3 (L M H) | SI-3: 1 STIG rules, collected facts |
+| SIP-15 | SI-3 (L M H) | SI-3: 1 STIG rules, collected facts |
+| SIP-16 | SI-3 (L M H) | SI-3: 1 STIG rules, collected facts |
+| SIP-17 | SI-4 (L M H) | SI-4: collected facts |
+| SIP-18 | SI-4 (L M H) | SI-4: collected facts |
+| SIP-19 | SI-4 (L M H) | SI-4: collected facts |
+| SIP-20 | SI-5 (L M H) | SI-5: collected facts |
+| SIP-21 | SI-5 (L M H) | SI-5: collected facts |
+| SIP-22 | SI-5 (L M H) | SI-5: collected facts |
+| SIP-23 | SI-7 (M H) | SI-7: collected facts |
+| SIP-24 | SI-7 (M H) | SI-7: collected facts |
+| SIP-25 | SI-7 (M H) | SI-7: collected facts |
+| SIP-26 | SI-7 (M H) | SI-7: collected facts |
+| SIP-27 | SI-8 (M H) | SI-8: collected facts |
+| SIP-28 | SI-10 (M H) | SI-10: 11 STIG rules, collected facts |
+| SIP-29 | SI-11 (M H) | SI-11: 106 STIG rules, collected facts |
+| SIP-30 | SI-11 (M H) | SI-11: 106 STIG rules, collected facts |
+| SIP-31 | SI-12 (L M H) | SI-12: collected facts |
+| SIP-32 | SI-12 (L M H) | SI-12: collected facts |
+| SIP-33 | SI-16 (M H) | SI-16: 41 STIG rules, collected facts |
 
 ### A.2 Evidence for each control
 

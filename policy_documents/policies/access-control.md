@@ -14,39 +14,57 @@ statements:
   - {id: ACP-02, spine: [AC-2], parameters: []}
   - {id: ACP-03, spine: [AC-2], parameters: []}
   - {id: ACP-04, spine: [AC-2], parameters: []}
-  - {id: ACP-05, spine: [AC-2], parameters: [temporary account lifetime]}
-  - {id: ACP-06, spine: [AC-2], parameters: [leaver account disablement]}
-  - {id: ACP-07, spine: [AC-2], parameters: []}
-  - {id: ACP-08, spine: [AC-2], parameters: [inactive account limit]}
-  - {id: ACP-09, spine: [AC-2, AC-6], parameters: [privileged account review, user account review]}
-  - {id: ACP-10, spine: [AC-2], parameters: []}
-  - {id: ACP-11, spine: [AC-2], parameters: []}
-  - {id: ACP-12, spine: [AC-3], parameters: []}
-  - {id: ACP-13, spine: [AC-3], parameters: []}
-  - {id: ACP-14, spine: [AC-4], parameters: []}
-  - {id: ACP-15, spine: [AC-4], parameters: []}
-  - {id: ACP-16, spine: [AC-5], parameters: []}
-  - {id: ACP-17, spine: [AC-6], parameters: []}
-  - {id: ACP-18, spine: [AC-6], parameters: []}
-  - {id: ACP-19, spine: [AC-6], parameters: [privileged re-authentication timeout]}
-  - {id: ACP-20, spine: [AC-7], parameters: [lockout threshold, lockout window]}
-  - {id: ACP-21, spine: [AC-7], parameters: []}
-  - {id: ACP-22, spine: [AC-7], parameters: [lockout duration]}
-  - {id: ACP-23, spine: [AC-8], parameters: []}
-  - {id: ACP-24, spine: [AC-10], parameters: [concurrent sessions]}
-  - {id: ACP-25, spine: [AC-11], parameters: [session lock]}
-  - {id: ACP-26, spine: [AC-11], parameters: []}
-  - {id: ACP-27, spine: [AC-12], parameters: [session termination]}
-  - {id: ACP-28, spine: [AC-14], parameters: []}
-  - {id: ACP-29, spine: [AC-17], parameters: []}
-  - {id: ACP-30, spine: [AC-17], parameters: []}
-  - {id: ACP-31, spine: [AC-17], parameters: []}
-  - {id: ACP-32, spine: [AC-17], parameters: []}
-  - {id: ACP-33, spine: [AC-18], parameters: []}
-  - {id: ACP-34, spine: [AC-19], parameters: []}
-  - {id: ACP-35, spine: [AC-20], parameters: []}
-  - {id: ACP-36, spine: [AC-21], parameters: []}
-  - {id: ACP-37, spine: [AC-22], parameters: [public content review]}
+  - {id: ACP-05, spine: [AC-2], parameters: []}
+  - {id: ACP-06, spine: [AC-2], parameters: [temporary account lifetime]}
+  - {id: ACP-07, spine: [AC-2], parameters: [leaver account disablement]}
+  - {id: ACP-08, spine: [AC-2], parameters: []}
+  - {id: ACP-09, spine: [AC-2], parameters: [inactive account limit]}
+  - {id: ACP-10, spine: [AC-2, AC-6], parameters: [privileged account review]}
+  - {id: ACP-11, spine: [AC-2, AC-6], parameters: [user account review]}
+  - {id: ACP-12, spine: [AC-2, AC-6], parameters: []}
+  - {id: ACP-13, spine: [AC-2], parameters: []}
+  - {id: ACP-14, spine: [AC-2], parameters: []}
+  - {id: ACP-15, spine: [AC-3], parameters: []}
+  - {id: ACP-16, spine: [AC-3], parameters: []}
+  - {id: ACP-17, spine: [AC-4], parameters: []}
+  - {id: ACP-18, spine: [AC-4], parameters: []}
+  - {id: ACP-19, spine: [AC-4], parameters: []}
+  - {id: ACP-20, spine: [AC-5], parameters: []}
+  - {id: ACP-21, spine: [AC-5], parameters: []}
+  - {id: ACP-22, spine: [AC-6], parameters: []}
+  - {id: ACP-23, spine: [AC-6], parameters: []}
+  - {id: ACP-24, spine: [AC-6], parameters: []}
+  - {id: ACP-25, spine: [AC-6], parameters: [privileged re-authentication timeout]}
+  - {id: ACP-26, spine: [AC-6], parameters: []}
+  - {id: ACP-27, spine: [AC-7], parameters: [lockout threshold, lockout window]}
+  - {id: ACP-28, spine: [AC-7], parameters: []}
+  - {id: ACP-29, spine: [AC-7], parameters: [lockout duration]}
+  - {id: ACP-30, spine: [AC-7], parameters: []}
+  - {id: ACP-31, spine: [AC-8], parameters: []}
+  - {id: ACP-32, spine: [AC-8], parameters: []}
+  - {id: ACP-33, spine: [AC-10], parameters: [concurrent sessions]}
+  - {id: ACP-34, spine: [AC-11], parameters: [session lock]}
+  - {id: ACP-35, spine: [AC-11], parameters: []}
+  - {id: ACP-36, spine: [AC-12], parameters: [session termination]}
+  - {id: ACP-37, spine: [AC-14], parameters: []}
+  - {id: ACP-38, spine: [AC-14], parameters: []}
+  - {id: ACP-39, spine: [AC-14], parameters: []}
+  - {id: ACP-40, spine: [AC-17], parameters: []}
+  - {id: ACP-41, spine: [AC-17], parameters: []}
+  - {id: ACP-42, spine: [AC-17], parameters: []}
+  - {id: ACP-43, spine: [AC-17], parameters: []}
+  - {id: ACP-44, spine: [AC-17], parameters: []}
+  - {id: ACP-45, spine: [AC-18], parameters: []}
+  - {id: ACP-46, spine: [AC-18], parameters: []}
+  - {id: ACP-47, spine: [AC-19], parameters: []}
+  - {id: ACP-48, spine: [AC-19], parameters: []}
+  - {id: ACP-49, spine: [AC-19], parameters: []}
+  - {id: ACP-50, spine: [AC-20], parameters: []}
+  - {id: ACP-51, spine: [AC-21], parameters: []}
+  - {id: ACP-52, spine: [AC-21], parameters: []}
+  - {id: ACP-53, spine: [AC-22], parameters: []}
+  - {id: ACP-54, spine: [AC-22], parameters: []}
+  - {id: ACP-55, spine: [AC-22], parameters: [public content review]}
 ---
 
 # Access Control Policy
@@ -101,85 +119,121 @@ Accountability Policy.
 
 **ACP-02** An account shall be requested by the user's line manager, approved by the system owner and recorded before the account administrator creates it.
 
-**ACP-03** Every account shall have a named owner and a recorded purpose, and an account shared by several people shall not be used for interactive login unless an exception approves it.
+**ACP-03** Every account shall have a named owner and a recorded purpose.
 
-**ACP-04** Service and other non-human accounts shall be kept separate from user accounts, shall not be used for interactive login and shall be reviewed with the user accounts.
+**ACP-04** An account shared by several people shall not be used for interactive login unless an exception approves it.
 
-**ACP-05** A temporary or emergency account shall have an expiry date no more than [temporary account lifetime: 72 hours] after it is created.
+**ACP-05** Service and other non-human accounts shall be kept separate from user accounts and shall not be used for interactive login.
 
-**ACP-06** The account administrator shall disable the accounts of a person within [leaver account disablement: 24 hours] of the person leaving.
+**ACP-06** A temporary or emergency account shall have an expiry date no more than [temporary account lifetime: 72 hours] after it is created.
 
-**ACP-07** The account administrator shall change a person's access on the day the person's new role starts.
+**ACP-07** The account administrator shall disable the accounts of a person within [leaver account disablement: 24 hours] of the person leaving.
 
-**ACP-08** An account that has not been used for [inactive account limit: 35 days] shall be disabled automatically or by the account administrator.
+**ACP-08** The account administrator shall change a person's access on the day the person's new role starts.
 
-**ACP-09** The system owner shall review all accounts and their access rights against current need, privileged accounts at least every [privileged account review: 3 months] and other accounts at least every [user account review: 12 months], and shall have access that is no longer needed removed.
+**ACP-09** An account that has not been used for [inactive account limit: 35 days] shall be disabled automatically or by the account administrator.
 
-**ACP-10** Each creation, change, disabling and removal of an account shall be recorded.
+**ACP-10** The system owner shall review every privileged account and its access rights against current need at least every [privileged account review: 3 months].
 
-**ACP-11** The information security function shall investigate use of an account that does not fit its owner's role or usual pattern.
+**ACP-11** The system owner shall review every other account and its access rights against current need at least every [user account review: 12 months].
+
+**ACP-12** The system owner shall have access that a review shows is no longer needed removed.
+
+**ACP-13** Each creation, change, disabling and removal of an account shall be recorded.
+
+**ACP-14** The information security function shall investigate use of an account that does not fit its owner's role or usual pattern.
 
 ### 4.3 Access enforcement and information flow
 
-**ACP-12** Each system shall enforce the access that has been approved for each account and shall refuse everything that has not been approved.
+**ACP-15** Each system shall enforce the access that has been approved for each account and shall refuse everything that has not been approved.
 
-**ACP-13** Access shall be granted through roles or groups, not to individual accounts one right at a time, wherever the system supports it.
+**ACP-16** Access shall be granted through roles or groups, not to individual accounts one right at a time, wherever the system supports it.
 
-**ACP-14** Network boundary devices and host firewalls shall deny traffic by default and allow only the flows that are documented and approved.
+**ACP-17** Network boundary devices and host firewalls shall deny traffic by default and allow only the flows that are documented and approved.
 
-**ACP-15** The system owner shall approve any flow of information between systems of different sensitivity before it is enabled, and shall record it.
+**ACP-18** The system owner shall approve any flow of information between systems of different sensitivity before it is enabled.
+
+**ACP-19** The system owner shall record each approved flow of information between systems of different sensitivity.
 
 ### 4.4 Separation of duties and least privilege
 
-**ACP-16** The system owner shall divide duties so that no one person can both request and approve their own access, or both make and approve a change to a production system.
+**ACP-20** The system owner shall divide duties so that no one person can both request and approve their own access.
 
-**ACP-17** Each account shall hold only the access its owner needs for the work assigned to it.
+**ACP-21** The system owner shall divide duties so that no one person can both make and approve a change to a production system.
 
-**ACP-18** A person who needs administrative rights shall use a separate administrative account for that work and shall not use it for email, web browsing or other routine tasks.
+**ACP-22** Each account shall hold only the access its owner needs for the work assigned to it.
 
-**ACP-19** A privileged command on a Linux system shall require the user to authenticate again each time it is run ([privileged re-authentication timeout: 0 minutes]), and the system shall not allow privileged commands to run without a password.
+**ACP-23** A person who needs administrative rights shall use a separate administrative account for that work.
+
+**ACP-24** A person shall not use an administrative account for email, web browsing or other routine tasks.
+
+**ACP-25** A privileged command on a Linux system shall require the user to authenticate again each time it is run ([privileged re-authentication timeout: 0 minutes]).
+
+**ACP-26** A Linux system shall not allow a privileged command to run without a password.
 
 ### 4.5 Failed sign-in attempts, notice, sessions
 
-**ACP-20** A system shall lock an account after [lockout threshold: 3 attempts] failed sign-in attempts within [lockout window: 15 minutes].
+**ACP-27** A system shall lock an account after [lockout threshold: 3 attempts] failed sign-in attempts within [lockout window: 15 minutes].
 
-**ACP-21** The lockout rule shall also apply to the administrator account.
+**ACP-28** The lockout rule shall also apply to the administrator account.
 
-**ACP-22** A locked account shall stay locked for [lockout duration: until released by an administrator], and the administrator shall confirm the user's identity before releasing it.
+**ACP-29** A locked account shall stay locked for [lockout duration: until released by an administrator].
 
-**ACP-23** Each system shall show an approved notice before sign-in that states that use is limited to authorised people, that use is monitored and that misuse may lead to action, and the notice text shall be approved by the organisation's legal adviser.
+**ACP-30** The administrator shall confirm the user's identity before releasing a locked account.
 
-**ACP-24** A system shall allow no more than [concurrent sessions: 10] sessions at the same time for one account.
+**ACP-31** Each system shall show an approved notice before sign-in that states that use is limited to authorised people, that use is monitored and that misuse may lead to action.
 
-**ACP-25** A system shall lock a session, and hide what it was showing, after [session lock: 10 minutes] without activity.
+**ACP-32** The organisation's legal adviser shall approve the text of the notice.
 
-**ACP-26** A system shall let the user lock a session at any time.
+**ACP-33** A system shall allow no more than [concurrent sessions: 10] sessions at the same time for one account.
 
-**ACP-27** A system shall end a remote or command-line session after [session termination: 10 minutes] without activity.
+**ACP-34** A system shall lock a session, and hide what it was showing, after [session lock: 10 minutes] without activity.
 
-**ACP-28** The system owner shall record any action that people may take without identifying themselves, shall keep such actions to publicly available information and shall have them approved by the policy owner.
+**ACP-35** A system shall let the user lock a session at any time.
+
+**ACP-36** A system shall end a remote or command-line session after [session termination: 10 minutes] without activity.
+
+**ACP-37** The system owner shall record any action that people may take without identifying themselves.
+
+**ACP-38** Actions that people may take without identifying themselves shall be limited to publicly available information.
+
+**ACP-39** The policy owner shall approve each action that people may take without identifying themselves.
 
 ### 4.6 Remote, wireless and mobile access
 
-**ACP-29** Remote access shall use only the methods the policy owner has approved, shall be encrypted and shall pass through a managed access point.
+**ACP-40** Remote access shall use only the methods the policy owner has approved, and shall pass through a managed access point.
 
-**ACP-30** Remote access shall be authorised by the system owner before it is enabled.
+**ACP-41** Remote access shall be encrypted.
 
-**ACP-31** On Linux systems the secure shell service shall refuse direct sign-in by the administrator account and sign-in with an empty password.
+**ACP-42** Remote access shall be authorised by the system owner before it is enabled.
 
-**ACP-32** A privileged command run over a remote connection shall be allowed only for the tasks the system owner has listed, and the reason shall be recorded.
+**ACP-43** On Linux systems the secure shell service shall refuse direct sign-in by the administrator account and sign-in with an empty password.
 
-**ACP-33** A wireless connection to the organisation's network shall be authorised before it is enabled and shall use encrypted, authenticated links.
+**ACP-44** A privileged command run over a remote connection shall be allowed only for the tasks the system owner has listed, and the reason shall be recorded.
 
-**ACP-34** A mobile device that holds or reaches organisation data shall be authorised, configured to the organisation's standard, protected by a screen lock and encryption, and able to be wiped from a distance.
+**ACP-45** A wireless connection to the organisation's network shall be authorised before it is enabled.
+
+**ACP-46** A wireless connection to the organisation's network shall use encrypted, authenticated links.
+
+**ACP-47** A mobile device that holds or reaches organisation data shall be authorised and configured to the organisation's standard.
+
+**ACP-48** A mobile device that holds or reaches organisation data shall be protected by a screen lock and encryption.
+
+**ACP-49** A mobile device that holds or reaches organisation data shall be able to be wiped from a distance.
 
 ### 4.7 External systems, sharing and public content
 
-**ACP-35** Organisation information shall be processed on, or reached from, an external system only when a written agreement or an approved configuration limits what the external party may do with it.
+**ACP-50** Organisation information shall be processed on, or reached from, an external system only when a written agreement or an approved configuration limits what the external party may do with it.
 
-**ACP-36** The owner of a set of information shall decide whether it may be shared, with whom and under what restrictions, and the person sharing it shall check those restrictions first.
+**ACP-51** The owner of a set of information shall decide whether it may be shared, with whom and under what restrictions.
 
-**ACP-37** Only people named by the policy owner shall publish on a publicly accessible system, each item shall be checked for sensitive content before it goes live, and published content shall be reviewed at least every [public content review: 3 months].
+**ACP-52** A person who shares information shall check those restrictions first.
+
+**ACP-53** Only people named by the policy owner shall publish on a publicly accessible system.
+
+**ACP-54** Each item shall be checked for sensitive content before it goes live on a publicly accessible system.
+
+**ACP-55** Published content shall be reviewed at least every [public content review: 3 months].
 
 ### Parameters
 
@@ -196,24 +250,19 @@ Accountability Policy.
 | lockout window | 15 minutes | `benchmarks/stig/rhel_9/account_auth.rego` (RHEL-09-411085: fail_interval 900 seconds or less) |
 | lockout duration | until released by an administrator | `benchmarks/stig/rhel_9/account_auth.rego` (RHEL-09-411090: unlock_time 0). The CIS RHEL 9 check in `benchmarks/cis/rhel_9/pam_validation.rego` (5.3.3.1.2) accepts 0 or 900 seconds or more, so 0 satisfies both |
 | concurrent sessions | 10 | `benchmarks/stig/rhel_9/account_auth.rego` (RHEL-09-412040: maxlogins 10 or less) |
-| session lock | 10 minutes | `benchmarks/stig/rhel_9/configuration_management.rego` (RHEL-09-271065: idle delay 600 seconds or less, not 0). The CIS RHEL 9 check in `benchmarks/cis/rhel_9/pam_validation.rego` allows a shell timeout up to 900 seconds; the stricter value is recommended |
-| session termination | 10 minutes | `benchmarks/stig/rhel_9/account_auth.rego` (RHEL-09-412035: TMOUT 600 or less; RHEL-09-412080: StopIdleSessionSec 600) and `benchmarks/stig/rhel_9/ssh_config.rego` (RHEL-09-255100: ClientAliveInterval 600 or less) |
+| session lock | 10 minutes | `benchmarks/stig/rhel_9/configuration_management.rego` (RHEL-09-271065: idle delay 600 seconds or less, not 0). The CIS RHEL 9 check in `benchmarks/cis/rhel_9/initial_setup_validation.rego` (1.8.3) allows an idle delay up to 900 seconds; the stricter value is recommended |
+| session termination | 10 minutes | `benchmarks/stig/rhel_9/account_auth.rego` (RHEL-09-412035: TMOUT 600 or less; RHEL-09-412080: StopIdleSessionSec 600) and `benchmarks/stig/rhel_9/ssh_config.rego` (RHEL-09-255100: ClientAliveInterval 600 or less). The CIS RHEL 9 check in `benchmarks/cis/rhel_9/pam_validation.rego` (5.4.3.2) allows a shell timeout up to 900 seconds; the stricter value is recommended |
 | public content review | 3 months | convention, no library check |
 
 ## 5. Exceptions
 
-A person who cannot meet a statement of this policy asks for an exception in writing. The request names the
-statement, the system, the reason, the risk, the compensating measures and the end date. The system owner supports
-it, the policy owner assesses it and the Chief Information Officer approves or refuses it. An exception lasts no
-longer than 12 months, and a shorter period is set where the risk calls for it; it is never open ended. Every
-exception is entered in the organisation's exception register with the approver and the end date, and the policy
-owner reviews open exceptions every quarter. The organisation-wide process is in the Information Security Policy.
+Exceptions to this policy follow the process of the Information Security Policy: a written request, assessed by the owner of this policy, approved or refused by the Chief Information Officer, limited in term and recorded in the exception register. An exception that allows a shared account to be used for interactive login names every person who uses the account.
 
 ## 6. Compliance and enforcement
 
-The system owner shows compliance with the account reviews of statement ACP-09 and with the settings in the
-Parameters table. The information security function checks the settings of systems against this policy at least
-every quarter, using the automated checks cited in Appendix A where they exist and signed attestation where they do
+The system owner shows compliance with the account reviews of statements ACP-10 and ACP-11 and with the settings in the
+Parameters table. The information security function checks the settings of systems against this policy on the
+compliance reporting cycle of the Information Security Policy, using the automated checks cited in Appendix A where they exist and signed attestation where they do
 not. A breach of this policy may lead to disciplinary action, and a contractor's breach may end the contract.
 
 ## 7. Related documents
@@ -256,35 +305,53 @@ Generated by `scripts/gen_policy_traceability.py` from the 800-53 spine (`conver
 | ACP-06 | AC-2 (L M H) | AC-2: 128 STIG rules, collected facts |
 | ACP-07 | AC-2 (L M H) | AC-2: 128 STIG rules, collected facts |
 | ACP-08 | AC-2 (L M H) | AC-2: 128 STIG rules, collected facts |
-| ACP-09 | AC-2 (L M H)<br>AC-6 (M H) | AC-2: 128 STIG rules, collected facts<br>AC-6: 201 STIG rules, collected facts |
-| ACP-10 | AC-2 (L M H) | AC-2: 128 STIG rules, collected facts |
-| ACP-11 | AC-2 (L M H) | AC-2: 128 STIG rules, collected facts |
-| ACP-12 | AC-3 (L M H) | AC-3: 192 STIG rules, collected facts |
-| ACP-13 | AC-3 (L M H) | AC-3: 192 STIG rules, collected facts |
-| ACP-14 | AC-4 (M H) | AC-4: 3 STIG rules, collected facts |
-| ACP-15 | AC-4 (M H) | AC-4: 3 STIG rules, collected facts |
-| ACP-16 | AC-5 (M H) | AC-5: collected facts |
-| ACP-17 | AC-6 (M H) | AC-6: 201 STIG rules, collected facts |
-| ACP-18 | AC-6 (M H) | AC-6: 201 STIG rules, collected facts |
-| ACP-19 | AC-6 (M H) | AC-6: 201 STIG rules, collected facts |
-| ACP-20 | AC-7 (L M H) | AC-7: 88 STIG rules, collected facts |
-| ACP-21 | AC-7 (L M H) | AC-7: 88 STIG rules, collected facts |
-| ACP-22 | AC-7 (L M H) | AC-7: 88 STIG rules, collected facts |
-| ACP-23 | AC-8 (L M H) | AC-8: 50 STIG rules, collected facts |
-| ACP-24 | AC-10 (H) | AC-10: 19 STIG rules, collected facts |
-| ACP-25 | AC-11 (M H) | AC-11: 62 STIG rules, collected facts |
-| ACP-26 | AC-11 (M H) | AC-11: 62 STIG rules, collected facts |
-| ACP-27 | AC-12 (M H) | AC-12: 27 STIG rules, collected facts |
-| ACP-28 | AC-14 (L M H) | AC-14: collected facts |
-| ACP-29 | AC-17 (L M H) | AC-17: 136 STIG rules, collected facts |
-| ACP-30 | AC-17 (L M H) | AC-17: 136 STIG rules, collected facts |
-| ACP-31 | AC-17 (L M H) | AC-17: 136 STIG rules, collected facts |
-| ACP-32 | AC-17 (L M H) | AC-17: 136 STIG rules, collected facts |
-| ACP-33 | AC-18 (L M H) | AC-18: 11 STIG rules, collected facts |
-| ACP-34 | AC-19 (L M H) | AC-19: collected facts |
-| ACP-35 | AC-20 (L M H) | AC-20: collected facts |
-| ACP-36 | AC-21 (M H) | AC-21: collected facts |
-| ACP-37 | AC-22 (L M H) | AC-22: collected facts |
+| ACP-09 | AC-2 (L M H) | AC-2: 128 STIG rules, collected facts |
+| ACP-10 | AC-2 (L M H); AC-6 (M H) | AC-2: 128 STIG rules, collected facts; AC-6: 201 STIG rules, collected facts |
+| ACP-11 | AC-2 (L M H); AC-6 (M H) | AC-2: 128 STIG rules, collected facts; AC-6: 201 STIG rules, collected facts |
+| ACP-12 | AC-2 (L M H); AC-6 (M H) | AC-2: 128 STIG rules, collected facts; AC-6: 201 STIG rules, collected facts |
+| ACP-13 | AC-2 (L M H) | AC-2: 128 STIG rules, collected facts |
+| ACP-14 | AC-2 (L M H) | AC-2: 128 STIG rules, collected facts |
+| ACP-15 | AC-3 (L M H) | AC-3: 192 STIG rules, collected facts |
+| ACP-16 | AC-3 (L M H) | AC-3: 192 STIG rules, collected facts |
+| ACP-17 | AC-4 (M H) | AC-4: 3 STIG rules, collected facts |
+| ACP-18 | AC-4 (M H) | AC-4: 3 STIG rules, collected facts |
+| ACP-19 | AC-4 (M H) | AC-4: 3 STIG rules, collected facts |
+| ACP-20 | AC-5 (M H) | AC-5: collected facts |
+| ACP-21 | AC-5 (M H) | AC-5: collected facts |
+| ACP-22 | AC-6 (M H) | AC-6: 201 STIG rules, collected facts |
+| ACP-23 | AC-6 (M H) | AC-6: 201 STIG rules, collected facts |
+| ACP-24 | AC-6 (M H) | AC-6: 201 STIG rules, collected facts |
+| ACP-25 | AC-6 (M H) | AC-6: 201 STIG rules, collected facts |
+| ACP-26 | AC-6 (M H) | AC-6: 201 STIG rules, collected facts |
+| ACP-27 | AC-7 (L M H) | AC-7: 88 STIG rules, collected facts |
+| ACP-28 | AC-7 (L M H) | AC-7: 88 STIG rules, collected facts |
+| ACP-29 | AC-7 (L M H) | AC-7: 88 STIG rules, collected facts |
+| ACP-30 | AC-7 (L M H) | AC-7: 88 STIG rules, collected facts |
+| ACP-31 | AC-8 (L M H) | AC-8: 50 STIG rules, collected facts |
+| ACP-32 | AC-8 (L M H) | AC-8: 50 STIG rules, collected facts |
+| ACP-33 | AC-10 (H) | AC-10: 19 STIG rules, collected facts |
+| ACP-34 | AC-11 (M H) | AC-11: 62 STIG rules, collected facts |
+| ACP-35 | AC-11 (M H) | AC-11: 62 STIG rules, collected facts |
+| ACP-36 | AC-12 (M H) | AC-12: 27 STIG rules, collected facts |
+| ACP-37 | AC-14 (L M H) | AC-14: collected facts |
+| ACP-38 | AC-14 (L M H) | AC-14: collected facts |
+| ACP-39 | AC-14 (L M H) | AC-14: collected facts |
+| ACP-40 | AC-17 (L M H) | AC-17: 136 STIG rules, collected facts |
+| ACP-41 | AC-17 (L M H) | AC-17: 136 STIG rules, collected facts |
+| ACP-42 | AC-17 (L M H) | AC-17: 136 STIG rules, collected facts |
+| ACP-43 | AC-17 (L M H) | AC-17: 136 STIG rules, collected facts |
+| ACP-44 | AC-17 (L M H) | AC-17: 136 STIG rules, collected facts |
+| ACP-45 | AC-18 (L M H) | AC-18: 11 STIG rules, collected facts |
+| ACP-46 | AC-18 (L M H) | AC-18: 11 STIG rules, collected facts |
+| ACP-47 | AC-19 (L M H) | AC-19: collected facts |
+| ACP-48 | AC-19 (L M H) | AC-19: collected facts |
+| ACP-49 | AC-19 (L M H) | AC-19: collected facts |
+| ACP-50 | AC-20 (L M H) | AC-20: collected facts |
+| ACP-51 | AC-21 (M H) | AC-21: collected facts |
+| ACP-52 | AC-21 (M H) | AC-21: collected facts |
+| ACP-53 | AC-22 (L M H) | AC-22: collected facts |
+| ACP-54 | AC-22 (L M H) | AC-22: collected facts |
+| ACP-55 | AC-22 (L M H) | AC-22: collected facts |
 
 ### A.2 Evidence for each control
 

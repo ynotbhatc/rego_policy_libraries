@@ -15,25 +15,30 @@ statements:
   - {id: CMP-03, spine: [CM-8], parameters: []}
   - {id: CMP-04, spine: [CM-8], parameters: [inventory reconciliation]}
   - {id: CMP-05, spine: [CM-8], parameters: []}
-  - {id: CMP-06, spine: [CM-2], parameters: []}
-  - {id: CMP-07, spine: [CM-2], parameters: [baseline review]}
-  - {id: CMP-08, spine: [CM-6], parameters: []}
-  - {id: CMP-09, spine: [CM-6], parameters: []}
-  - {id: CMP-10, spine: [CM-6], parameters: [configuration scan]}
-  - {id: CMP-11, spine: [CM-3], parameters: []}
-  - {id: CMP-12, spine: [CM-3], parameters: []}
-  - {id: CMP-13, spine: [CM-3], parameters: [emergency change review]}
-  - {id: CMP-14, spine: [CM-4], parameters: []}
-  - {id: CMP-15, spine: [CM-5], parameters: []}
-  - {id: CMP-16, spine: [CM-5], parameters: []}
-  - {id: CMP-17, spine: [CM-7], parameters: []}
-  - {id: CMP-18, spine: [CM-7], parameters: [ports and services review]}
-  - {id: CMP-19, spine: [CM-7], parameters: []}
+  - {id: CMP-06, spine: [CM-8], parameters: []}
+  - {id: CMP-07, spine: [CM-2], parameters: []}
+  - {id: CMP-08, spine: [CM-2], parameters: [baseline review]}
+  - {id: CMP-09, spine: [CM-2], parameters: []}
+  - {id: CMP-10, spine: [CM-6], parameters: []}
+  - {id: CMP-11, spine: [CM-6], parameters: []}
+  - {id: CMP-12, spine: [CM-6], parameters: [configuration scan]}
+  - {id: CMP-13, spine: [CM-6], parameters: []}
+  - {id: CMP-14, spine: [CM-3], parameters: []}
+  - {id: CMP-15, spine: [CM-3], parameters: []}
+  - {id: CMP-16, spine: [CM-3], parameters: [emergency change review]}
+  - {id: CMP-17, spine: [CM-4], parameters: []}
+  - {id: CMP-18, spine: [CM-5], parameters: []}
+  - {id: CMP-19, spine: [CM-5], parameters: []}
   - {id: CMP-20, spine: [CM-7], parameters: []}
-  - {id: CMP-21, spine: [CM-10], parameters: []}
-  - {id: CMP-22, spine: [CM-11], parameters: []}
-  - {id: CMP-23, spine: [CM-11], parameters: []}
-  - {id: CMP-24, spine: [CM-12], parameters: []}
+  - {id: CMP-21, spine: [CM-7], parameters: [ports and services review]}
+  - {id: CMP-22, spine: [CM-7], parameters: []}
+  - {id: CMP-23, spine: [CM-7], parameters: []}
+  - {id: CMP-24, spine: [CM-10], parameters: []}
+  - {id: CMP-25, spine: [CM-10], parameters: []}
+  - {id: CMP-26, spine: [CM-11], parameters: []}
+  - {id: CMP-27, spine: [CM-11], parameters: []}
+  - {id: CMP-28, spine: [CM-12], parameters: []}
+  - {id: CMP-29, spine: [CM-12], parameters: []}
 ---
 
 # Configuration Management Policy
@@ -87,57 +92,67 @@ Information Integrity Policy and follows the change rules of this one.
 
 **CMP-03** The configuration manager shall keep an inventory of every hardware, software, firmware, virtual, container and cloud component, with its owner, location, version and the system it belongs to.
 
-**CMP-04** The inventory shall be reconciled with what is found on the network and in the cloud accounts at least every [inventory reconciliation: 1 month], and every difference shall be resolved or reported.
+**CMP-04** The inventory shall be reconciled with what is found on the network and in the cloud accounts at least every [inventory reconciliation: 1 month].
 
-**CMP-05** The inventory shall be updated when a component is installed, removed or upgraded.
+**CMP-05** Every difference found by a reconciliation shall be resolved or reported.
+
+**CMP-06** The inventory shall be updated when a component is installed, removed or upgraded.
 
 ### 4.3 Baselines and settings
 
-**CMP-06** Each type of system shall have a documented baseline configuration that the system owner has approved and that is held under version control.
+**CMP-07** Each type of system shall have a documented baseline configuration that the system owner has approved and that is held under version control.
 
-**CMP-07** Each baseline shall be reviewed at least every [baseline review: 12 months] and after a major change, and earlier versions shall be kept so that a system can be rolled back.
+**CMP-08** Each baseline shall be reviewed at least every [baseline review: 12 months] and after a major change.
 
-**CMP-08** Security settings in a baseline shall be taken from an industry hardening benchmark that the policy owner has approved, and the baseline shall name the benchmark and its version.
+**CMP-09** Earlier versions of each baseline shall be kept so that a system can be rolled back.
 
-**CMP-09** A setting that differs from the benchmark shall be recorded with the reason and the approver, as an exception.
+**CMP-10** Security settings in a baseline shall be taken from an industry hardening benchmark that the policy owner has approved, and the baseline shall name the benchmark and its version.
 
-**CMP-10** Systems shall be checked against their baseline by automated means at least every [configuration scan: 7 days], and a difference shall be reported to the system owner and corrected or recorded as an exception.
+**CMP-11** A setting that differs from the benchmark shall be recorded with the reason and the approver, as an exception.
+
+**CMP-12** Systems shall be checked against their baseline by automated means at least every [configuration scan: 7 days].
+
+**CMP-13** A difference between a system and its baseline shall be reported to the system owner and corrected or recorded as an exception.
 
 ### 4.4 Change control
 
-**CMP-11** A change to a production system shall be requested, assessed, approved by the change approver and recorded before it is made.
+**CMP-14** A change to a production system shall be requested, assessed, approved by the change approver and recorded before it is made.
 
-**CMP-12** A change shall be tested before it reaches production and shall have a plan for undoing it.
+**CMP-15** A change shall be tested before it reaches production and shall have a plan for undoing it.
 
-**CMP-13** An emergency change may be made without prior approval when it is needed to stop harm, and the change approver shall review it within [emergency change review: 3 working days].
+**CMP-16** An emergency change may be made without prior approval when it is needed to stop harm, and the change approver shall review it within [emergency change review: 3 working days].
 
-**CMP-14** The security effect of a proposed change shall be assessed before it is approved.
+**CMP-17** The security effect of a proposed change shall be assessed before it is approved.
 
-**CMP-15** Only people the system owner has authorised shall be able to change the configuration of a production system, and the authorisation shall be reviewed under the Access Control Policy.
+**CMP-18** Only people the system owner has authorised shall be able to change the configuration of a production system.
 
-**CMP-16** Changes to production shall be made through the approved tooling, which records them, and not by unrecorded direct edits.
+**CMP-19** Changes to production shall be made through the approved tooling, which records them, and not by unrecorded direct edits.
 
 ### 4.5 Least functionality
 
-**CMP-17** A system shall provide only the functions, ports, protocols and services it needs for its purpose, and everything else shall be disabled or removed.
+**CMP-20** A system shall provide only the functions, ports, protocols and services it needs for its purpose, and everything else shall be disabled or removed.
 
-**CMP-18** The system owner shall review the ports, protocols and services each system allows at least every [ports and services review: 12 months].
+**CMP-21** The system owner shall review the ports, protocols and services each system allows at least every [ports and services review: 12 months].
 
-**CMP-19** A system shall allow only approved software to run where the platform can enforce that.
+**CMP-22** A system shall allow only approved software to run where the platform can enforce that.
 
-**CMP-20** Removable storage and unneeded peripheral interfaces shall be disabled by default and enabled only where the system owner has approved a need.
+**CMP-23** Removable storage and unneeded peripheral interfaces shall be disabled by default and enabled only where the system owner has approved a need.
 
 ### 4.6 Software use
 
-**CMP-21** Software shall be used only within its licence, and the configuration manager shall track licences against installations.
+**CMP-24** Software shall be used only within its licence.
 
-**CMP-22** Users shall install software only from sources that the policy owner has approved, and only where the system owner permits it.
+**CMP-25** The configuration manager shall track licences against installations.
 
-**CMP-23** A system shall install software packages only from sources whose digital signatures it verifies.
+**CMP-26** Users shall install software only from sources that the policy owner has approved, and only where the system owner permits it.
+
+**CMP-27** A system shall install software packages only from sources whose digital signatures it verifies.
 
 ### 4.7 Information location
 
-**CMP-24** The system owner shall record where sensitive information is processed, stored and sent, and which components handle it, and shall update the record when the system changes.
+**CMP-28** The system owner shall record where sensitive information is processed, stored and sent, and which components handle it.
+
+**CMP-29** The system owner shall update that record when the system changes.
 
 ### Parameters
 
@@ -154,22 +169,16 @@ Settings this policy relies on are checked in the RHEL 9 STIG module: signed pac
 RHEL-09-214025) and application allow-listing (RHEL-09-433010) in `benchmarks/stig/rhel_9/software_integrity.rego`;
 USB storage blocked (RHEL-09-291010), the default-deny firewall zone (RHEL-09-251020) and the SELinux and kernel
 settings of a hardened baseline in `benchmarks/stig/rhel_9/configuration_management.rego` and
-`benchmarks/stig/rhel_9/network.rego`. The scan interval of statement CMP-10 is a convention: the library checks a
+`benchmarks/stig/rhel_9/network.rego`. The scan interval of statement CMP-12 is a convention: the library checks a
 system's settings when it is given the facts and does not schedule the scan.
 
 ## 5. Exceptions
 
-A person who cannot meet a statement of this policy asks for an exception in writing. The request names the
-statement, the system, the reason, the risk, the compensating measures and the end date. The system owner supports
-it, the policy owner assesses it and the Chief Information Officer approves or refuses it. An exception lasts no
-longer than 12 months, and a shorter period is set where the risk calls for it; it is never open ended. Every
-exception is entered in the organisation's exception register with the approver and the end date, and the policy
-owner reviews open exceptions every quarter. A setting that differs from a benchmark (statement CMP-09) is an
-exception of this kind. The organisation-wide process is in the Information Security Policy.
+Exceptions to this policy follow the process of the Information Security Policy: a written request, assessed by the owner of this policy, approved or refused by the Chief Information Officer, limited in term and recorded in the exception register. A setting that differs from a benchmark (statement CMP-11) is an exception of this kind and is recorded with its reason and approver.
 
 ## 6. Compliance and enforcement
 
-The configuration manager reports to the policy owner each quarter on inventory completeness, drift from baselines
+The configuration manager reports to the policy owner for each compliance report of the Information Security Policy on inventory completeness, drift from baselines
 and open exceptions. The information security function checks systems against their baselines, using the
 automated checks cited in Appendix A where they exist and signed attestation where they do not. A change made
 outside this policy is reported as a security incident. A breach of this policy may lead to disciplinary action, and
@@ -212,25 +221,30 @@ Generated by `scripts/gen_policy_traceability.py` from the 800-53 spine (`conver
 | CMP-03 | CM-8 (L M H) | CM-8: collected facts |
 | CMP-04 | CM-8 (L M H) | CM-8: collected facts |
 | CMP-05 | CM-8 (L M H) | CM-8: collected facts |
-| CMP-06 | CM-2 (L M H) | CM-2: collected facts |
+| CMP-06 | CM-8 (L M H) | CM-8: collected facts |
 | CMP-07 | CM-2 (L M H) | CM-2: collected facts |
-| CMP-08 | CM-6 (L M H) | CM-6: 917 STIG rules, collected facts |
-| CMP-09 | CM-6 (L M H) | CM-6: 917 STIG rules, collected facts |
+| CMP-08 | CM-2 (L M H) | CM-2: collected facts |
+| CMP-09 | CM-2 (L M H) | CM-2: collected facts |
 | CMP-10 | CM-6 (L M H) | CM-6: 917 STIG rules, collected facts |
-| CMP-11 | CM-3 (M H) | CM-3: 21 STIG rules, collected facts |
-| CMP-12 | CM-3 (M H) | CM-3: 21 STIG rules, collected facts |
-| CMP-13 | CM-3 (M H) | CM-3: 21 STIG rules, collected facts |
-| CMP-14 | CM-4 (L M H) | CM-4: collected facts |
-| CMP-15 | CM-5 (L M H) | CM-5: 160 STIG rules, collected facts |
-| CMP-16 | CM-5 (L M H) | CM-5: 160 STIG rules, collected facts |
-| CMP-17 | CM-7 (L M H) | CM-7: 410 STIG rules, collected facts |
-| CMP-18 | CM-7 (L M H) | CM-7: 410 STIG rules, collected facts |
-| CMP-19 | CM-7 (L M H) | CM-7: 410 STIG rules, collected facts |
+| CMP-11 | CM-6 (L M H) | CM-6: 917 STIG rules, collected facts |
+| CMP-12 | CM-6 (L M H) | CM-6: 917 STIG rules, collected facts |
+| CMP-13 | CM-6 (L M H) | CM-6: 917 STIG rules, collected facts |
+| CMP-14 | CM-3 (M H) | CM-3: 21 STIG rules, collected facts |
+| CMP-15 | CM-3 (M H) | CM-3: 21 STIG rules, collected facts |
+| CMP-16 | CM-3 (M H) | CM-3: 21 STIG rules, collected facts |
+| CMP-17 | CM-4 (L M H) | CM-4: collected facts |
+| CMP-18 | CM-5 (L M H) | CM-5: 160 STIG rules, collected facts |
+| CMP-19 | CM-5 (L M H) | CM-5: 160 STIG rules, collected facts |
 | CMP-20 | CM-7 (L M H) | CM-7: 410 STIG rules, collected facts |
-| CMP-21 | CM-10 (L M H) | CM-10: collected facts |
-| CMP-22 | CM-11 (L M H) | CM-11: 11 STIG rules, collected facts |
-| CMP-23 | CM-11 (L M H) | CM-11: 11 STIG rules, collected facts |
-| CMP-24 | CM-12 (M H) | CM-12: collected facts |
+| CMP-21 | CM-7 (L M H) | CM-7: 410 STIG rules, collected facts |
+| CMP-22 | CM-7 (L M H) | CM-7: 410 STIG rules, collected facts |
+| CMP-23 | CM-7 (L M H) | CM-7: 410 STIG rules, collected facts |
+| CMP-24 | CM-10 (L M H) | CM-10: collected facts |
+| CMP-25 | CM-10 (L M H) | CM-10: collected facts |
+| CMP-26 | CM-11 (L M H) | CM-11: 11 STIG rules, collected facts |
+| CMP-27 | CM-11 (L M H) | CM-11: 11 STIG rules, collected facts |
+| CMP-28 | CM-12 (M H) | CM-12: collected facts |
+| CMP-29 | CM-12 (M H) | CM-12: collected facts |
 
 ### A.2 Evidence for each control
 

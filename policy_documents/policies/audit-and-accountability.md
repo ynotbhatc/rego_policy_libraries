@@ -21,18 +21,22 @@ statements:
   - {id: AUP-09, spine: [AU-5], parameters: [audit storage warning]}
   - {id: AUP-10, spine: [AU-5], parameters: [audit storage critical]}
   - {id: AUP-11, spine: [AU-5], parameters: []}
-  - {id: AUP-12, spine: [AU-6], parameters: [audit review frequency]}
-  - {id: AUP-13, spine: [AU-6], parameters: []}
+  - {id: AUP-12, spine: [AU-5], parameters: []}
+  - {id: AUP-13, spine: [AU-6], parameters: [audit review frequency]}
   - {id: AUP-14, spine: [AU-6], parameters: []}
-  - {id: AUP-15, spine: [AU-7], parameters: []}
-  - {id: AUP-16, spine: [AU-8], parameters: []}
-  - {id: AUP-17, spine: [AU-9], parameters: []}
-  - {id: AUP-18, spine: [AU-9], parameters: []}
+  - {id: AUP-15, spine: [AU-6], parameters: []}
+  - {id: AUP-16, spine: [AU-7], parameters: []}
+  - {id: AUP-17, spine: [AU-8], parameters: []}
+  - {id: AUP-18, spine: [AU-8], parameters: []}
   - {id: AUP-19, spine: [AU-9], parameters: []}
-  - {id: AUP-20, spine: [AU-11], parameters: [log retention]}
-  - {id: AUP-21, spine: [AU-11], parameters: [log online availability]}
-  - {id: AUP-22, spine: [AU-12], parameters: []}
-  - {id: AUP-23, spine: [AU-12], parameters: []}
+  - {id: AUP-20, spine: [AU-9], parameters: []}
+  - {id: AUP-21, spine: [AU-9], parameters: []}
+  - {id: AUP-22, spine: [AU-11], parameters: [log retention]}
+  - {id: AUP-23, spine: [AU-11], parameters: [log online availability]}
+  - {id: AUP-24, spine: [AU-11], parameters: [log online availability]}
+  - {id: AUP-25, spine: [AU-12], parameters: []}
+  - {id: AUP-26, spine: [AU-12], parameters: []}
+  - {id: AUP-27, spine: [AU-12], parameters: []}
 ---
 
 # Audit and Accountability Policy
@@ -103,39 +107,47 @@ who administer those tools. How incidents found in the records are handled is in
 
 **AUP-10** A system shall take the action the system owner has chosen for a critical shortage, which is a halt or a restriction to administrator access only, when free audit storage falls to [audit storage critical: 5% free].
 
-**AUP-11** When a system cannot write audit records, because the store is full or has failed, it shall alert the system owner and the information security function and shall take the action the system owner has chosen rather than continue without recording.
+**AUP-11** When a system cannot write audit records, because the store is full or has failed, it shall alert the system owner and the information security function.
+
+**AUP-12** When a system cannot write audit records, it shall take the action the system owner has chosen rather than continue without recording.
 
 ### 4.4 Review and reporting
 
-**AUP-12** A security analyst shall review audit records for signs of unauthorised or unusual activity at least every [audit review frequency: 7 days].
+**AUP-13** A security analyst shall review audit records for signs of unauthorised or unusual activity at least every [audit review frequency: 7 days].
 
-**AUP-13** The organisation shall correlate audit records from different systems, by automated means where it can, so that activity that crosses systems can be followed.
+**AUP-14** The organisation shall correlate audit records from different systems, by automated means where it can, so that activity that crosses systems can be followed.
 
-**AUP-14** A security analyst shall report suspected inappropriate or unusual activity to the information security function, which handles it under the Incident Response Policy.
+**AUP-15** A security analyst shall report suspected inappropriate or unusual activity to the information security function, which handles it under the Incident Response Policy.
 
-**AUP-15** The log platform shall let an analyst search, sort, filter and report on records without changing the original records.
+**AUP-16** The log platform shall let an analyst search, sort, filter and report on records without changing the original records.
 
 ### 4.5 Time
 
-**AUP-16** Every system shall keep its clock synchronised with an approved time source and shall stamp audit records in, or convertible to, Coordinated Universal Time.
+**AUP-17** Every system shall keep its clock synchronised with an approved time source.
+
+**AUP-18** Every system shall stamp audit records in, or convertible to, Coordinated Universal Time.
 
 ### 4.6 Protection and retention
 
-**AUP-17** Audit records, audit settings and audit tools shall be readable and changeable only by the roles the log platform administrator has named, and shall not be readable by other users.
+**AUP-19** Audit records, audit settings and audit tools shall be readable and changeable only by the roles the log platform administrator has named.
 
-**AUP-18** A system shall send its audit records to the central log service over an encrypted connection, promptly after they are made, so that a compromise of the system cannot erase them.
+**AUP-20** A system shall send its audit records to the central log service over an encrypted connection, promptly after they are made, so that a compromise of the system cannot erase them.
 
-**AUP-19** A person who administers a system shall not hold the right to alter or delete that system's records in the central log service.
+**AUP-21** A person who administers a system shall not hold the right to alter or delete that system's records in the central log service.
 
-**AUP-20** Audit records shall be kept for at least [log retention: 12 months], and for longer where a law, contract or investigation requires.
+**AUP-22** Audit records shall be kept for at least [log retention: 12 months], and for longer where a law, contract or investigation requires.
 
-**AUP-21** Records from the most recent [log online availability: 3 months] shall be searchable at once, and older records shall be restorable on request.
+**AUP-23** Records from the most recent [log online availability: 3 months] shall be searchable at once.
+
+**AUP-24** Records older than [log online availability: 3 months] shall be restorable on request.
 
 ### 4.7 Generation
 
-**AUP-22** Each system shall run its audit service from start-up and shall produce a record for every event on the list for that system.
+**AUP-25** Each system shall run its audit service from start-up and shall produce a record for every event on the list for that system.
 
-**AUP-23** Only the administrators the system owner has named shall choose which events a system records, and every change to those choices shall itself be recorded.
+**AUP-26** Only the administrators the system owner has named shall choose which events a system records.
+
+**AUP-27** Every change to the choice of events a system records shall itself be recorded.
 
 ### Parameters
 
@@ -158,16 +170,11 @@ changes and file access failures (RHEL-09-6540xx). The CIS RHEL 9 module checks 
 
 ## 5. Exceptions
 
-A person who cannot meet a statement of this policy asks for an exception in writing. The request names the
-statement, the system, the reason, the risk, the compensating measures and the end date. The system owner supports
-it, the policy owner assesses it and the Chief Information Officer approves or refuses it. An exception lasts no
-longer than 12 months, and a shorter period is set where the risk calls for it; it is never open ended. Every
-exception is entered in the organisation's exception register with the approver and the end date, and the policy
-owner reviews open exceptions every quarter. The organisation-wide process is in the Information Security Policy.
+Exceptions to this policy follow the process of the Information Security Policy: a written request, assessed by the owner of this policy, approved or refused by the Chief Information Officer, limited in term and recorded in the exception register. An exception for a system that cannot forward its records to the central log service names where the records are kept and who reviews them.
 
 ## 6. Compliance and enforcement
 
-The information security function checks, at least every quarter, that each system records the required events,
+The information security function checks, on the compliance reporting cycle of the Information Security Policy, that each system records the required events,
 forwards them to the central log service and keeps the retention periods in this policy. It uses the automated
 checks cited in Appendix A where they exist and signed attestation where they do not. A breach of this policy may
 lead to disciplinary action, and a contractor's breach may end the contract. Tampering with audit records is treated
@@ -215,18 +222,22 @@ Generated by `scripts/gen_policy_traceability.py` from the 800-53 spine (`conver
 | AUP-09 | AU-5 (L M H) | AU-5: 74 STIG rules, collected facts |
 | AUP-10 | AU-5 (L M H) | AU-5: 74 STIG rules, collected facts |
 | AUP-11 | AU-5 (L M H) | AU-5: 74 STIG rules, collected facts |
-| AUP-12 | AU-6 (L M H) | AU-6: 24 STIG rules, collected facts |
+| AUP-12 | AU-5 (L M H) | AU-5: 74 STIG rules, collected facts |
 | AUP-13 | AU-6 (L M H) | AU-6: 24 STIG rules, collected facts |
 | AUP-14 | AU-6 (L M H) | AU-6: 24 STIG rules, collected facts |
-| AUP-15 | AU-7 (M H) | AU-7: 18 STIG rules, collected facts |
-| AUP-16 | AU-8 (L M H) | AU-8: 36 STIG rules, collected facts |
-| AUP-17 | AU-9 (L M H) | AU-9: 150 STIG rules, collected facts |
-| AUP-18 | AU-9 (L M H) | AU-9: 150 STIG rules, collected facts |
+| AUP-15 | AU-6 (L M H) | AU-6: 24 STIG rules, collected facts |
+| AUP-16 | AU-7 (M H) | AU-7: 18 STIG rules, collected facts |
+| AUP-17 | AU-8 (L M H) | AU-8: 36 STIG rules, collected facts |
+| AUP-18 | AU-8 (L M H) | AU-8: 36 STIG rules, collected facts |
 | AUP-19 | AU-9 (L M H) | AU-9: 150 STIG rules, collected facts |
-| AUP-20 | AU-11 (L M H) | AU-11: collected facts |
-| AUP-21 | AU-11 (L M H) | AU-11: collected facts |
-| AUP-22 | AU-12 (L M H) | AU-12: 733 STIG rules, collected facts |
-| AUP-23 | AU-12 (L M H) | AU-12: 733 STIG rules, collected facts |
+| AUP-20 | AU-9 (L M H) | AU-9: 150 STIG rules, collected facts |
+| AUP-21 | AU-9 (L M H) | AU-9: 150 STIG rules, collected facts |
+| AUP-22 | AU-11 (L M H) | AU-11: collected facts |
+| AUP-23 | AU-11 (L M H) | AU-11: collected facts |
+| AUP-24 | AU-11 (L M H) | AU-11: collected facts |
+| AUP-25 | AU-12 (L M H) | AU-12: 733 STIG rules, collected facts |
+| AUP-26 | AU-12 (L M H) | AU-12: 733 STIG rules, collected facts |
+| AUP-27 | AU-12 (L M H) | AU-12: 733 STIG rules, collected facts |
 
 ### A.2 Evidence for each control
 
