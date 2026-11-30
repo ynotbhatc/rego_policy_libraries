@@ -1,0 +1,12 @@
+# Variant bool_problem__fedramp_main: first registered from frameworks/federal/fedramp/fedramp_main.rego (root rule _bool_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.bool_problem__fedramp_main
+
+import rego.v1
+
+_bool_problem(section, name, field) := "" if {
+	section[field] == false
+} else := sprintf(" [evidence missing: input.%s.%s not collected]", [name, field]) if {
+	object.get(section, field, null) == null
+} else := sprintf(" [evidence invalid: input.%s.%s is not a boolean (got %s)]", [name, field, type_name(section[field])])

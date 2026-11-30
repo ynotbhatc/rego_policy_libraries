@@ -32,7 +32,7 @@ default compliant := false
 # the Union. Decisions 2026-10-19: `manufacturer_outside_eu` must be declared. An explicit `false`
 # is "not applicable" (pass); an undeclared flag is "applicability not determined" (violation).
 violation contains "CRA Art.18: applicability not determined — manufacturer_outside_eu not declared" if {
-	not is_boolean(object.get(object.get(_root, "authorised_representative", {}), "manufacturer_outside_eu", null))
+	not is_boolean(_fact(_root, ["authorised_representative", "manufacturer_outside_eu"]))
 }
 
 # Art.18(1) — Mandate must be in writing (required, or a representative has actually been appointed)

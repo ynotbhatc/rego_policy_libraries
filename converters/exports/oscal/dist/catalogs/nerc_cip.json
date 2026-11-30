@@ -291,6 +291,10 @@
         "rel": "implementation"
        },
        {
+        "href": "#2c881ed0-6f85-5fb3-a298-7d16bd457c0c",
+        "rel": "implementation"
+       },
+       {
         "href": "#741cffa6-b4b5-5ba1-93f8-9537001ffdee",
         "rel": "implementation"
        },
@@ -330,35 +334,40 @@
        {
         "id": "nerc_cip-R2.1_obj.3",
         "name": "assessment-objective",
-        "prose": "Security patch tracking process not documented or vulnerability sources not identified"
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego (package nerc_cip.cip_005); see the rule body."
        },
        {
         "id": "nerc_cip-R2.1_obj.4",
         "name": "assessment-objective",
-        "prose": "Incident Response Plan not tested within 15 calendar months"
+        "prose": "Security patch tracking process not documented or vulnerability sources not identified"
        },
        {
         "id": "nerc_cip-R2.1_obj.5",
         "name": "assessment-objective",
-        "prose": "CIP-008 R2.1: incident response test documented requirement not met"
+        "prose": "Incident Response Plan not tested within 15 calendar months"
        },
        {
         "id": "nerc_cip-R2.1_obj.6",
         "name": "assessment-objective",
-        "prose": "Recovery plan not tested within 15 calendar months for one or more systems"
+        "prose": "CIP-008 R2.1: incident response test documented requirement not met"
        },
        {
         "id": "nerc_cip-R2.1_obj.7",
         "name": "assessment-objective",
-        "prose": "Unauthorized change monitoring not implemented for all applicable systems"
+        "prose": "Recovery plan not tested within 15 calendar months for one or more systems"
        },
        {
         "id": "nerc_cip-R2.1_obj.8",
         "name": "assessment-objective",
-        "prose": "Configuration monitoring review not performed within 35 days for some systems"
+        "prose": "Unauthorized change monitoring not implemented for all applicable systems"
        },
        {
         "id": "nerc_cip-R2.1_obj.9",
+        "name": "assessment-objective",
+        "prose": "Configuration monitoring review not performed within 35 days for some systems"
+       },
+       {
+        "id": "nerc_cip-R2.1_obj.10",
         "name": "assessment-objective",
         "prose": "BCSI not verified as cleared before system redeployment or release for reuse (or system_redeployments not declared)"
        }
@@ -804,7 +813,7 @@
        {
         "id": "nerc_cip-CIP-002_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing — bes_cyber_systems not collected"
+        "prose": "evidence missing — bes_cyber_systems not collected (not a non-empty list)"
        },
        {
         "id": "nerc_cip-CIP-002_obj.2",
@@ -2659,7 +2668,7 @@
        {
         "id": "nerc_cip-CIP-004_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing — personnel records not collected"
+        "prose": "evidence missing — personnel records not collected (not a non-empty list)"
        },
        {
         "id": "nerc_cip-CIP-004_obj.4",
@@ -3612,7 +3621,7 @@
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-8",
-      "title": "R2 2 remote access encrypted",
+      "title": "R2 1 intermediate system",
       "props": [
        {
         "name": "label",
@@ -3638,14 +3647,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_005-8_stmt",
         "name": "statement",
-        "prose": "R2 2 remote access encrypted"
+        "prose": "R2 1 intermediate system"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-9",
-      "title": "R2 3 remote access mfa",
+      "title": "R2 2 remote access encrypted",
       "props": [
        {
         "name": "label",
@@ -3671,14 +3680,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_005-9_stmt",
         "name": "statement",
-        "prose": "R2 3 remote access mfa"
+        "prose": "R2 2 remote access encrypted"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-10",
-      "title": "R2 supporting session monitoring",
+      "title": "R2 3 remote access mfa",
       "props": [
        {
         "name": "label",
@@ -3704,14 +3713,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_005-10_stmt",
         "name": "statement",
-        "prose": "R2 supporting session monitoring"
+        "prose": "R2 3 remote access mfa"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-11",
-      "title": "R2 supporting session timeout",
+      "title": "R2 supporting session monitoring",
       "props": [
        {
         "name": "label",
@@ -3736,6 +3745,39 @@
       "parts": [
        {
         "id": "nerc_cip-nerc_cip.cip_005-11_stmt",
+        "name": "statement",
+        "prose": "R2 supporting session monitoring"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_005-12",
+      "title": "R2 supporting session timeout",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_005#12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_005#12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_005"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2c881ed0-6f85-5fb3-a298-7d16bd457c0c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_005-12_stmt",
         "name": "statement",
         "prose": "R2 supporting session timeout"
        }
@@ -3948,10 +3990,15 @@
        {
         "id": "nerc_cip-CIP-006_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing — physical_security_perimeters not collected"
+        "prose": "Physical Security Perimeter %v boundary not defined (boundary_defined is not true)"
        },
        {
         "id": "nerc_cip-CIP-006_obj.4",
+        "name": "assessment-objective",
+        "prose": "evidence missing — physical_security_perimeters not collected (not a non-empty object)"
+       },
+       {
+        "id": "nerc_cip-CIP-006_obj.5",
         "name": "assessment-objective",
         "prose": "Physical Security of BES Cyber Systems"
        }
@@ -4428,7 +4475,7 @@
        {
         "id": "nerc_cip-R3.1_obj.2",
         "name": "assessment-objective",
-        "prose": "CIP-008 R3.1/R4.2: applicability not determined — reportable_cyber_incidents not declared"
+        "prose": "CIP-008 R3.1: applicability not determined — reportable_cyber_incidents not declared"
        },
        {
         "id": "nerc_cip-R3.1_obj.3",
@@ -4567,6 +4614,11 @@
         "id": "nerc_cip-R4.2_obj.1",
         "name": "assessment-objective",
         "prose": "NERC E-ISAC not notified within 1 hour of reportable incident determination"
+       },
+       {
+        "id": "nerc_cip-R4.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "CIP-008 R4.2: applicability not determined — reportable_cyber_incidents not declared"
        }
       ],
       "class": "ot"
@@ -4722,7 +4774,7 @@
        {
         "id": "nerc_cip-CIP-007_obj.4",
         "name": "assessment-objective",
-        "prose": "evidence missing — %s not collected"
+        "prose": "evidence missing — %s not collected (not a non-empty object keyed by system id)"
        },
        {
         "id": "nerc_cip-CIP-007_obj.5",
@@ -5912,7 +5964,7 @@
        {
         "id": "nerc_cip-CIP-009_obj.4",
         "name": "assessment-objective",
-        "prose": "evidence missing — %s not collected"
+        "prose": "evidence missing — %s not collected (not a non-empty object keyed by system id)"
        },
        {
         "id": "nerc_cip-CIP-009_obj.5",
@@ -6422,7 +6474,7 @@
        {
         "id": "nerc_cip-CIP-010_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing — %s not collected"
+        "prose": "evidence missing — %s not collected (not a non-empty object keyed by system id)"
        },
        {
         "id": "nerc_cip-CIP-010_obj.4",
@@ -7424,7 +7476,7 @@
        {
         "id": "nerc_cip-CIP-012_obj.5",
         "name": "assessment-objective",
-        "prose": "evidence missing — control_center_communications.links not collected"
+        "prose": "evidence missing — control_center_communications.links not collected (not a non-empty list)"
        },
        {
         "id": "nerc_cip-CIP-012_obj.6",
@@ -8550,7 +8602,7 @@
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-11",
-      "title": "R2 vendor contracts",
+      "title": "R2 supporting vendor notification monitoring",
       "props": [
        {
         "name": "label",
@@ -8576,14 +8628,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_013-11_stmt",
         "name": "statement",
-        "prose": "R2 vendor contracts"
+        "prose": "R2 supporting vendor notification monitoring"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-12",
-      "title": "R3 plan review current",
+      "title": "R2 vendor contracts",
       "props": [
        {
         "name": "label",
@@ -8608,6 +8660,39 @@
       "parts": [
        {
         "id": "nerc_cip-nerc_cip.cip_013-12_stmt",
+        "name": "statement",
+        "prose": "R2 vendor contracts"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_013-13",
+      "title": "R3 plan review current",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_013#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_013#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_013"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2e01dbc7-4afc-5ac9-9430-5f886ac0d47b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_013-13_stmt",
         "name": "statement",
         "prose": "R3 plan review current"
        }
@@ -9686,12 +9771,32 @@
        {
         "id": "nerc_cip-CIP-005_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing — electronic_access_points not collected"
+        "prose": "evidence missing — electronic_access_points not collected (not a non-empty list)"
        },
        {
         "id": "nerc_cip-CIP-005_obj.3",
         "name": "assessment-objective",
+        "prose": "R2.1 remote_access.intermediary_device.in_esp %s"
+       },
+       {
+        "id": "nerc_cip-CIP-005_obj.4",
+        "name": "assessment-objective",
+        "prose": "R2.2 evidence missing — remote_access_sessions not collected (a list; [] when there are no sessions)"
+       },
+       {
+        "id": "nerc_cip-CIP-005_obj.5",
+        "name": "assessment-objective",
+        "prose": "R2.2 Interactive Remote Access session %v is not encrypted"
+       },
+       {
+        "id": "nerc_cip-CIP-005_obj.6",
+        "name": "assessment-objective",
         "prose": "Electronic Security Perimeters"
+       },
+       {
+        "id": "nerc_cip-CIP-005_obj.7",
+        "name": "assessment-objective",
+        "prose": "R%s remote_access.%s %s"
        }
       ],
       "class": "ot"

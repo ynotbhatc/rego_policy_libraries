@@ -1,0 +1,57 @@
+# Variant type_problem__lib: first registered from benchmarks/cis/windows_10_modular/lib.rego (root rule _type_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _as
+package boolean_rule_templates.type_problem__lib
+
+import rego.v1
+
+_type_problem(r) := sprintf("%s is not a number (got %s)", [r[0], type_name(r[1])]) if {
+	_wants_number(r[3], r[4])
+	r[2] in {"dword", "any"}
+	not _empty(r[1])
+	not is_number(_as(r[1], r[2]))
+}
+
+_type_problem(r) := sprintf("%s is not a string holding a number (got %s)", [r[0], type_name(r[1])]) if {
+	_wants_number(r[3], r[4])
+	r[2] == "sz"
+	not _empty(r[1])
+	not _digits(r[1])
+}
+
+_type_problem(r) := sprintf("%s is not a string (got %s)", [r[0], type_name(r[1])]) if {
+	_wants_string(r[3], r[4])
+	r[1] != null
+	not is_string(r[1])
+}
+
+_type_problem(r) := sprintf("%s is not a list (got %s)", [r[0], type_name(r[1])]) if {
+	r[3] == "set"
+	r[1] != null
+	not is_array(r[1])
+}
+
+_wants_number(op, _) if op in {"ge", "ge_or_forever", "le", "le_not0", "range", "in", "bits"}
+
+_wants_number(op, want) if {
+	op in {"eq", "eq_or_absent", "ne"}
+	is_number(want)
+}
+
+_empty(null) := true
+
+_empty("") := true
+
+_empty([]) := true
+
+_digits(v) if {
+	is_string(v)
+	regex.match(`^\s*-?[0-9]+\s*$`, v)
+}
+
+_wants_string(op, _) if op in {"nonempty", "has_all"}
+
+_wants_string(op, want) if {
+	op in {"eq", "ne"}
+	is_string(want)
+}

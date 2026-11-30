@@ -70,7 +70,7 @@ exempt if {
 # ── Applicability and marker declarations ──────────────────────────────────
 
 violation contains "CRA Art.3(22): applicability not determined — foss.claimed_exemption not declared" if {
-	not is_boolean(object.get(object.get(_root, "foss", {}), "claimed_exemption", null))
+	not is_boolean(_fact(_root, ["foss", "claimed_exemption"]))
 }
 
 # A claimed exclusion rests on the two Art. 3(22) threshold facts; they must be stated as true or false.

@@ -30,16 +30,17 @@ test_swift_csp_main_violations_on_empty_input if {
 test_semrev_missing_virtualised_flag_raises_1_3 if {
 	v := data.swift_csp.main.violations with input as {"outsourcing": {"swift_activities": false}}
 	some m in v
-	startswith(m, "SWIFT CSP 1.3(M): evidence missing")
+	startswith(m, "SWIFT CSP 1.3(M): applicability of virtualisation platform protection cannot be determined — evidence missing")
 }
 
 test_semrev_missing_swift_activities_flag_raises_2_8 if {
 	v := data.swift_csp.main.violations with input as {"infrastructure": {"virtualised": false}}
 	some m in v
-	startswith(m, "SWIFT CSP 2.8(M): evidence missing")
+	startswith(m, "SWIFT CSP 2.8(M): applicability of outsourced activity protection cannot be determined — evidence missing")
 }
 
 test_semrev_explicit_not_applicable_flags_raise_no_applicability_finding if {
-	v := data.swift_csp.main.violations with input as {"infrastructure": {"virtualised": false}, "outsourcing": {"swift_activities": false}}
-	count([m | some m in v; contains(m, "applicability of")]) == 0
+	v := data.swift_csp.main.violations with input as {"user_type": "A1", "infrastructure": {"virtualised": false}, "outsourcing": {"swift_activities": false}}
+	count([m | some m in v; startswith(m, "SWIFT CSP 1.3(M): applicability of")]) == 0
+	count([m | some m in v; startswith(m, "SWIFT CSP 2.8(M): applicability of")]) == 0
 }

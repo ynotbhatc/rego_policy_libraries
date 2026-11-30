@@ -1,0 +1,18 @@
+# Variant attested__ps_controls: first registered from frameworks/federal/nist/sp_800_53/personnel_security/ps_controls.rego (root rule _attested).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _ps
+package boolean_rule_templates.attested__ps_controls
+
+import rego.v1
+
+_attested(name) if {
+	a := object.get(_ps, [name, "attestation"], null)
+	a.attested == true
+	_text(a.by)
+	_text(a.date)
+}
+
+_text(x) if {
+	is_string(x)
+	trim_space(x) != ""
+}

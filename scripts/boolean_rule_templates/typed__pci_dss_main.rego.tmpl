@@ -1,0 +1,18 @@
+# Variant typed__pci_dss_main: first registered from frameworks/financial/pci_dss/pci_dss_main.rego (root rule _typed).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.typed__pci_dss_main
+
+import rego.v1
+
+_typed(test, v) if {
+	test in {"true", "false"}
+	is_boolean(v)
+}
+
+_typed(test, v) if {
+	test in {"ge", "le", "within"}
+	is_number(v)
+}
+
+_typed("str_ge", v) if is_string(v)

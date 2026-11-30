@@ -1,0 +1,10 @@
+# Variant au_bool_false__au_controls: first registered from frameworks/federal/nist/sp_800_53/audit_accountability/au_controls.rego (root rule _au_bool_false).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _au_get
+package boolean_rule_templates.au_bool_false__au_controls
+
+import rego.v1
+
+_au_bool_false(ps) := {sprintf("%s is not true", [_au_path(p)]) | some p in ps; _au_get(p) == false}
+
+_au_path(p) := concat(".", ["input.au_controls", p])

@@ -1,0 +1,13 @@
+# Variant bool_missing__ma_controls: first registered from frameworks/federal/nist/sp_800_53/maintenance/ma_controls.rego (root rule _bool_missing).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _get
+package boolean_rule_templates.bool_missing__ma_controls
+
+import rego.v1
+
+_bool_missing(paths) := {_path(p) |
+	some p in paths
+	not is_boolean(_get(p))
+}
+
+_path(p) := concat("", ["input.ma_controls.", p])

@@ -25,6 +25,14 @@ https://creativecommons.org/licenses/by-nd/4.0/ plus Section 9 of the ISA workbo
 The Apache License 2.0 above covers this library's own code and text; the ISA numbering and structure used
 in that module and in its OSCAL and crosswalk exports remain under the ISA licence terms, unchanged.
 
+frameworks/management/iso_27017, frameworks/privacy/iso_27018, frameworks/privacy/iso_27018_2025: ISO/IEC 27017:2026,
+ISO/IEC 27018:2019 and ISO/IEC 27018:2025, Copyright ISO/IEC, are copyrighted standards and are not licensed for reproduction. These modules are independent works, not
+issued or endorsed by ISO or IEC, and carry no standard text: only the control identifiers and clause numbers (read from
+the publishers' and DIN's public contents pages, including DIN's contents page of the CEN draft adoption
+prEN ISO/IEC 27018:2026 for the 2025 edition; URLs and sha256 in scripts/iso_cloud_controls.json) and short labels
+written for this library. Use them with your own licensed copy of each standard. The Apache License 2.0 above covers this
+library's own code and text only; the ISO/IEC identifiers and numbering remain under ISO/IEC's rights, unchanged.
+
 governance/owasp_asvs: OWASP Application Security Verification Standard 5.0.0, Copyright (c) 2008-2025 The OWASP
 Foundation, released under the Creative Commons Attribution-ShareAlike 4.0 International licence
 (https://creativecommons.org/licenses/by-sa/4.0/). The module is an independent work, not issued or endorsed by
@@ -34,6 +42,15 @@ chapter and section numbers and the level of each requirement from the standard'
 plus short chapter labels written for this library; no requirement text is reproduced. The Apache License 2.0
 above covers this library's own code and text; the ASVS identifiers, numbering and levels used in that module
 and in its OSCAL and crosswalk exports remain under the ASVS licence terms, unchanged.
+
+frameworks/regional/ens: Esquema Nacional de Seguridad, Real Decreto 311/2022, de 3 de mayo (BOE-A-2022-7191), official
+text of the Boletin Oficial del Estado. Basado en datos de la Agencia Estatal Boletín Oficial del Estado (https://www.boe.es),
+reused under the BOE's reuse conditions (licencia tipo approved by Resolucion de la Agencia of 27 June 2024,
+https://www.boe.es/informacion/aviso_legal/index.php). The module takes only the measure identifiers, group and family codes
+and the applicability table of Anexo II 2.4 (sha256 of the fetched document in scripts/ens_measures.json), plus short labels
+written for this library; no measure text is reproduced. It is not the official text and is not issued or endorsed by the
+Agencia Estatal Boletin Oficial del Estado, the Centro Criptologico Nacional or any Spanish authority; the consolidated text
+is informative only.
 
 crosswalk/ (data shipped in the published bundle): the mapping data is taken unchanged from its publishers;
 each data set records its source URL, date and sha256 in its own `meta`.

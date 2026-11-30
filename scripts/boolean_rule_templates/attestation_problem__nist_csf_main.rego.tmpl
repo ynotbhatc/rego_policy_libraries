@@ -1,0 +1,17 @@
+# Variant attestation_problem__nist_csf_main: first registered from frameworks/federal/nist/cybersecurity_framework_2.0/nist_csf_main.rego (root rule _attestation_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _given _has_attestation
+package boolean_rule_templates.attestation_problem__nist_csf_main
+
+import rego.v1
+
+_attestation_problem(sid) := "" if _given[sid] == false
+
+_attestation_problem(sid) := " [evidence missing — attestation not collected]" if {
+	not _has_attestation(sid)
+}
+
+_attestation_problem(sid) := sprintf(" [evidence invalid — attestation is not a boolean (got %v)]", [type_name(_given[sid])]) if {
+	_has_attestation(sid)
+	not is_boolean(_given[sid])
+}

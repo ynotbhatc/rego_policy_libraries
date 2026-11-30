@@ -1,0 +1,22 @@
+# Variant finding__csa_ccm_application_security: first registered from frameworks/management/csa_ccm/csa_ccm_application_security.rego (root rule _finding).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _field _doc
+package boolean_rule_templates.finding__csa_ccm_application_security
+
+import rego.v1
+
+_finding(text, path) := text if _fact(path) == false
+
+_finding(text, path) := sprintf("%s — evidence missing: %s not collected", [text, _field(path)]) if {
+	_fact(path) == null
+}
+
+_finding(text, path) := sprintf("%s — evidence invalid: %s is not a boolean (got %s)", [text, _field(path), type_name(value)]) if {
+	value := _fact(path)
+	value != null
+	not is_boolean(value)
+}
+
+_fact(path) := object.get(_doc, array.concat(_base, path), null)
+
+_base := ["csa_ccm", "application_security"]

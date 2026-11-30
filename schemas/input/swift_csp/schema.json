@@ -10,7 +10,7 @@
   "frameworks/financial/swift_csp/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.swift_csp.evidence_rule_test.mandatory_facts",
+ "x-fixture": "data.swift_csp.evidence_rule_test.fixture_a1",
  "type": "object",
  "properties": {
   "access_control": {
@@ -64,6 +64,48 @@
        "examples": [
         true
        ]
+      },
+      "separation_of_duties": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   }
+  },
+  "application_hardening": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "applications": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "hardened": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "interfaces": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "swift_compatible": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -76,11 +118,25 @@
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
    "type": "object",
    "properties": {
+    "mfa": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "interactive_access": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "passwords": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
-      "change_on_compromise": {
+      "lockout_on_failed_attempts": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -124,7 +180,15 @@
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
    "type": "object",
    "properties": {
-    "encrypted": {
+    "access_need_to_know": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "repository_protected": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
      "x-type-source": "fixture",
@@ -149,8 +213,38 @@
        "examples": [
         true
        ]
+      },
+      "integrity_authenticated": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
+    }
+   }
+  },
+  "database_integrity": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "checks_regular": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "in_scope": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
@@ -161,6 +255,28 @@
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
    "type": "object",
    "properties": {
+    "customer_zone": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "defined": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "network_segmentation": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "data_flow": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
@@ -188,6 +304,20 @@
        ]
       },
       "network_segmentation": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "transaction_business_controls": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "implemented": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -256,6 +386,14 @@
        "examples": [
         true
        ]
+      },
+      "tested": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
@@ -276,7 +414,7 @@
    }
   },
   "infrastructure": {
-   "description": "Read in swift_csp_main.rego.",
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
    "type": "object",
    "properties": {
     "virtualisation": {
@@ -302,7 +440,7 @@
      }
     },
     "virtualised": {
-     "description": "Read in swift_csp_main.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
@@ -315,11 +453,25 @@
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
    "type": "object",
    "properties": {
+    "monitoring": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "reviewed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "retention": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
-      "minimum_2_5_years_archived": {
+      "interface_and_system_logs_12_months": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -327,7 +479,7 @@
         true
        ]
       },
-      "minimum_3_months_online": {
+      "operator_pc_firewall_database_logs_31_days": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -467,7 +619,7 @@
    }
   },
   "outsourcing": {
-   "description": "Read in swift_csp_main.rego.",
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
    "type": "object",
    "properties": {
     "service_provider": {
@@ -485,7 +637,7 @@
      }
     },
     "swift_activities": {
-     "description": "Read in swift_csp_main.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
@@ -498,11 +650,11 @@
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
    "type": "object",
    "properties": {
-    "os": {
+    "security_updates": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
-      "critical_patches_within_3_months": {
+      "within_timelines": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -517,6 +669,40 @@
      "type": "object",
      "properties": {
       "current": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   }
+  },
+  "physical_security": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hardware": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "access_restricted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "removable_equipment": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "protected": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -548,18 +734,23 @@
     }
    }
   },
-  "swift_bic": {
-   "description": "Read in swift_csp_main.rego."
-  },
-  "token_management": {
+  "software_integrity": {
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
    "type": "object",
    "properties": {
-    "hardware_tokens": {
+    "origin_verified": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "swift_components": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
-      "used_for_swift": {
+      "verified": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -568,11 +759,36 @@
        ]
       }
      }
-    },
+    }
+   }
+  },
+  "swift_bic": {
+   "description": "Read in swift_csp_main.rego."
+  },
+  "token_management": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
     "tokens": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
+      "in_use": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "lifecycle_managed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "secure_storage": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
@@ -619,28 +835,13 @@
     }
    }
   },
-  "transmission": {
-   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-   "type": "object",
-   "properties": {
-    "swift_messages": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
-     "properties": {
-      "integrity_protected": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
-      }
-     }
-    }
-   }
-  },
   "user_type": {
-   "description": "Read in swift_csp_main.rego."
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "A1"
+   ]
   },
   "vulnerability_scanning": {
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
@@ -664,7 +865,7 @@
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
-      "quarterly": {
+      "annual_or_after_change": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -687,26 +888,44 @@
   "access_control.swift_systems",
   "access_control.swift_systems.least_privilege",
   "access_control.swift_systems.role_based",
+  "access_control.swift_systems.separation_of_duties",
+  "application_hardening",
+  "application_hardening.applications",
+  "application_hardening.applications.hardened",
+  "application_hardening.interfaces",
+  "application_hardening.interfaces.swift_compatible",
   "assessment_date",
   "authentication",
+  "authentication.mfa",
+  "authentication.mfa.interactive_access",
   "authentication.passwords",
-  "authentication.passwords.change_on_compromise",
+  "authentication.passwords.lockout_on_failed_attempts",
   "authentication.passwords.strong_policy",
   "back_office",
   "back_office.data_flows",
   "back_office.data_flows.encrypted",
   "credential_storage",
-  "credential_storage.encrypted",
+  "credential_storage.access_need_to_know",
+  "credential_storage.repository_protected",
   "data_security",
   "data_security.internal_flows",
   "data_security.internal_flows.encrypted",
+  "data_security.internal_flows.integrity_authenticated",
+  "database_integrity",
+  "database_integrity.checks_regular",
+  "database_integrity.in_scope",
   "entity_name",
   "environment",
+  "environment.customer_zone",
+  "environment.customer_zone.defined",
+  "environment.customer_zone.network_segmentation",
   "environment.data_flow",
   "environment.data_flow.documented",
   "environment.secure_zone",
   "environment.secure_zone.defined",
   "environment.secure_zone.network_segmentation",
+  "environment.transaction_business_controls",
+  "environment.transaction_business_controls.implemented",
   "hardening",
   "hardening.swift_systems",
   "hardening.swift_systems.baseline_applied",
@@ -716,6 +935,7 @@
   "incident_response.plan",
   "incident_response.plan.swift_notification_included",
   "incident_response.plan.swift_specific",
+  "incident_response.plan.tested",
   "incident_response.swift_notification",
   "incident_response.swift_notification.process_exists",
   "infrastructure",
@@ -724,9 +944,11 @@
   "infrastructure.virtualisation.swift_vms_isolated",
   "infrastructure.virtualised",
   "logging",
+  "logging.monitoring",
+  "logging.monitoring.reviewed",
   "logging.retention",
-  "logging.retention.minimum_2_5_years_archived",
-  "logging.retention.minimum_3_months_online",
+  "logging.retention.interface_and_system_logs_12_months",
+  "logging.retention.operator_pc_firewall_database_logs_31_days",
   "logging.swift_systems",
   "logging.swift_systems.all_events_captured",
   "logging.swift_transactions",
@@ -751,32 +973,38 @@
   "outsourcing.service_provider.cscf_compliant",
   "outsourcing.swift_activities",
   "patch_management",
-  "patch_management.os",
-  "patch_management.os.critical_patches_within_3_months",
+  "patch_management.security_updates",
+  "patch_management.security_updates.within_timelines",
   "patch_management.swift_components",
   "patch_management.swift_components.current",
+  "physical_security",
+  "physical_security.hardware",
+  "physical_security.hardware.access_restricted",
+  "physical_security.removable_equipment",
+  "physical_security.removable_equipment.protected",
   "sessions",
   "sessions.operator",
   "sessions.operator.encrypted",
+  "software_integrity",
+  "software_integrity.origin_verified",
+  "software_integrity.swift_components",
+  "software_integrity.swift_components.verified",
   "swift_bic",
   "token_management",
-  "token_management.hardware_tokens",
-  "token_management.hardware_tokens.used_for_swift",
   "token_management.tokens",
+  "token_management.tokens.in_use",
+  "token_management.tokens.lifecycle_managed",
   "token_management.tokens.secure_storage",
   "training",
   "training.social_engineering",
   "training.social_engineering.included",
   "training.swift_staff",
   "training.swift_staff.annual",
-  "transmission",
-  "transmission.swift_messages",
-  "transmission.swift_messages.integrity_protected",
   "user_type",
   "vulnerability_scanning",
   "vulnerability_scanning.findings",
   "vulnerability_scanning.findings.remediated_timely",
   "vulnerability_scanning.swift_zone",
-  "vulnerability_scanning.swift_zone.quarterly"
+  "vulnerability_scanning.swift_zone.annual_or_after_change"
  ]
 }

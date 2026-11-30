@@ -132,7 +132,12 @@ information_protection_program if {
 
 # R1.2 - Access controls for BCSI that allow only authorized access (the access
 # management program itself is CIP-004-7 R6)
+# Record lists are declared lists: [] states there are none; absent or not a list is
+# evidence missing, not a vacuous pass (audit 2026-11-28 M5: information_access,
+# bcsi_transmissions, media_disposals and system_redeployments passed on absent or
+# wrong-typed lists).
 information_access_controls_enforced if {
+	is_array(input.information_access)
 	violations := [access |
 		access := input.information_access[_]
 		not information_access_adequate(access)
@@ -215,6 +220,7 @@ bcsi_physical_access_controlled if {
 
 # BCSI transmitted outside the ESP must be protected
 bcsi_transmission_protected if {
+	is_array(input.bcsi_transmissions)
 	violations := [transmission |
 		transmission := input.bcsi_transmissions[_]
 
@@ -251,6 +257,7 @@ information_disposal_procedures_implemented if {
 
 # Verification that media is sanitized before disposal
 media_sanitization_verified if {
+	is_array(input.media_disposals)
 	every disposal in input.media_disposals {
 		disposal.sanitization_performed == true
 		disposal.sanitization_method_documented == true
@@ -268,6 +275,7 @@ redeployment_bcsi_cleared if {
 }
 
 redeployment_bcsi_cleared if {
+	is_array(input.system_redeployments)
 	every redeployment in input.system_redeployments {
 		redeployment.bcsi_cleared == true
 		redeployment.clearing_method_documented == true

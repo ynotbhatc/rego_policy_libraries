@@ -6062,6 +6062,39 @@
        }
       ],
       "class": "compliance"
+     },
+     {
+      "id": "cra-cra.supply_chain_evidence-2",
+      "title": "CRA Annex I Part II (1), Art.13(6) (via SLSA): supply-chain evidence not evaluated — data.supply_chain.slsa is not loaded, so no SBOM, signing, provenance or dependency finding could be produced",
+      "props": [
+       {
+        "name": "label",
+        "value": "cra.supply_chain_evidence#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cra.supply_chain_evidence#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.supply_chain_evidence"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7d32c51b-e4f9-5bb9-9663-6838d056039d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-cra.supply_chain_evidence-2_stmt",
+        "name": "statement",
+        "prose": "CRA Annex I Part II (1), Art.13(6) (via SLSA): supply-chain evidence not evaluated — data.supply_chain.slsa is not loaded, so no SBOM, signing, provenance or dependency finding could be produced"
+       }
+      ],
+      "class": "compliance"
      }
     ]
    },

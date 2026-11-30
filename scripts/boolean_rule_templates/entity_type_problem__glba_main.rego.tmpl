@@ -1,0 +1,14 @@
+# Variant entity_type_problem__glba_main: first registered from frameworks/financial/glba/glba_main.rego (root rule _entity_type_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _value
+package boolean_rule_templates.entity_type_problem__glba_main
+
+import rego.v1
+
+_entity_type_problem := " [evidence missing: input.entity_type not collected]" if {
+	not _collected(["entity_type"])
+} else := sprintf(" [evidence invalid: input.entity_type is not a non-empty string (got %s)]", [type_name(input.entity_type)])
+
+_collected(path) if _value(path) != _absent
+
+_absent := "__absent__"

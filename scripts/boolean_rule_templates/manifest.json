@@ -1,0 +1,2134 @@
+{
+ "files": {
+  "benchmarks/cis/aks/cis_aks.rego": [
+   {
+    "root": "_cv_not_boolean",
+    "variant": "cv_not_boolean__cis_aks"
+   }
+  ],
+  "benchmarks/cis/aks_automatic/cis_aks_automatic.rego": [
+   {
+    "root": "_cv_not_boolean",
+    "variant": "cv_not_boolean__cis_aks"
+   }
+  ],
+  "benchmarks/cis/amazon_linux_2023/cis_amazon_linux_2023_complete.rego": [
+   {
+    "root": "_profile_problem",
+    "variant": "profile_problem__cis_amazon_linux_2023_complete"
+   }
+  ],
+  "benchmarks/cis/databases/oracle_legacy/modules/installation_patches.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__installation_patches"
+   }
+  ],
+  "benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__installation_patches"
+   }
+  ],
+  "benchmarks/cis/debian_12/cis_debian_12.rego": [
+   {
+    "root": "_profile_problem",
+    "variant": "profile_problem__cis_amazon_linux_2023_complete"
+   }
+  ],
+  "benchmarks/cis/debian_13/cis_debian_13.rego": [
+   {
+    "root": "_profile_problem",
+    "variant": "profile_problem__cis_amazon_linux_2023_complete"
+   }
+  ],
+  "benchmarks/cis/mysql/cis_mysql_8.rego": [
+   {
+    "root": "_row_problem",
+    "variant": "row_problem__cis_mysql_8"
+   }
+  ],
+  "benchmarks/cis/rhel_8/cis_rhel8_complete.rego": [
+   {
+    "root": "_profile_problem",
+    "variant": "profile_problem__cis_amazon_linux_2023_complete"
+   }
+  ],
+  "benchmarks/cis/rhel_9/cis_rhel9_complete.rego": [
+   {
+    "root": "_profile_problem",
+    "variant": "profile_problem__cis_amazon_linux_2023_complete"
+   }
+  ],
+  "benchmarks/cis/rhel_9/storage_encryption_validation.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__storage_encryption_validation"
+   }
+  ],
+  "benchmarks/cis/rocky_linux_8/cis_rocky_linux_8_complete.rego": [
+   {
+    "root": "_profile_problem",
+    "variant": "profile_problem__cis_amazon_linux_2023_complete"
+   }
+  ],
+  "benchmarks/cis/rocky_linux_9/cis_rocky_linux_9_complete.rego": [
+   {
+    "root": "_profile_problem",
+    "variant": "profile_problem__cis_amazon_linux_2023_complete"
+   }
+  ],
+  "benchmarks/cis/saas/m365/exchange_validation.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__storage_encryption_validation"
+   }
+  ],
+  "benchmarks/cis/saas/m365_v7/admin_center_validation.rego": [
+   {
+    "root": "_sign_in_readable",
+    "variant": "sign_in_readable__admin_center_validation"
+   },
+   {
+    "root": "_timeout_readable",
+    "variant": "timeout_readable__admin_center_validation"
+   }
+  ],
+  "benchmarks/cis/saas/m365_v7/defender_validation.rego": [
+   {
+    "root": "_alert_readable",
+    "variant": "alert_readable__defender_validation"
+   },
+   {
+    "root": "_domains_readable",
+    "variant": "domains_readable__defender_validation"
+   }
+  ],
+  "benchmarks/cis/saas/m365_v7/entra_validation.rego": [
+   {
+    "root": "_setting_readable",
+    "variant": "setting_readable__entra_validation"
+   }
+  ],
+  "benchmarks/cis/saas/m365_v7/purview_validation.rego": [
+   {
+    "root": "_dlp_readable",
+    "variant": "dlp_readable__purview_validation"
+   },
+   {
+    "root": "_labels_readable",
+    "variant": "labels_readable__purview_validation"
+   }
+  ],
+  "benchmarks/cis/saas/m365_v7/sharepoint_validation.rego": [
+   {
+    "root": "_typed",
+    "variant": "typed__sharepoint_validation"
+   }
+  ],
+  "benchmarks/cis/saas/m365_v7/teams_validation.rego": [
+   {
+    "root": "_typed",
+    "variant": "typed__teams_validation"
+   }
+  ],
+  "benchmarks/cis/suse_16/cis_suse_16.rego": [
+   {
+    "root": "_profile_problem",
+    "variant": "profile_problem__cis_amazon_linux_2023_complete"
+   }
+  ],
+  "benchmarks/cis/ubuntu_22_04/cis_ubuntu_22_04.rego": [
+   {
+    "root": "_profile_problem",
+    "variant": "profile_problem__cis_amazon_linux_2023_complete"
+   }
+  ],
+  "benchmarks/cis/ubuntu_24_04/cis_ubuntu_24_04.rego": [
+   {
+    "root": "_profile_problem",
+    "variant": "profile_problem__cis_amazon_linux_2023_complete"
+   }
+  ],
+  "benchmarks/cis/ubuntu_26_04/cis_ubuntu_26_04.rego": [
+   {
+    "root": "_profile_problem",
+    "variant": "profile_problem__cis_amazon_linux_2023_complete"
+   }
+  ],
+  "benchmarks/cis/windows_10_modular/lib.rego": [
+   {
+    "root": "_key_problem",
+    "variant": "key_problem__lib"
+   },
+   {
+    "root": "_selector_problem",
+    "variant": "selector_problem__lib"
+   },
+   {
+    "root": "_type_problem",
+    "variant": "type_problem__lib"
+   }
+  ],
+  "benchmarks/cis/windows_11_modular/lib.rego": [
+   {
+    "root": "_key_problem",
+    "variant": "key_problem__lib"
+   },
+   {
+    "root": "_selector_problem",
+    "variant": "selector_problem__lib"
+   },
+   {
+    "root": "_type_problem",
+    "variant": "type_problem__lib"
+   }
+  ],
+  "benchmarks/cis/windows_server_2016_modular/lib.rego": [
+   {
+    "root": "_key_problem",
+    "variant": "key_problem__lib"
+   },
+   {
+    "root": "_selector_problem",
+    "variant": "selector_problem__lib"
+   },
+   {
+    "root": "_type_problem",
+    "variant": "type_problem__lib"
+   }
+  ],
+  "benchmarks/cis/windows_server_2019_modular/lib.rego": [
+   {
+    "root": "_key_problem",
+    "variant": "key_problem__lib"
+   },
+   {
+    "root": "_selector_problem",
+    "variant": "selector_problem__lib"
+   },
+   {
+    "root": "_type_problem",
+    "variant": "type_problem__lib"
+   }
+  ],
+  "benchmarks/cis/windows_server_2022_modular/lib.rego": [
+   {
+    "root": "_key_problem",
+    "variant": "key_problem__lib"
+   },
+   {
+    "root": "_selector_problem",
+    "variant": "selector_problem__lib"
+   },
+   {
+    "root": "_type_problem",
+    "variant": "type_problem__lib"
+   }
+  ],
+  "benchmarks/cis/windows_server_2025_modular/lib.rego": [
+   {
+    "root": "_key_problem",
+    "variant": "key_problem__lib"
+   },
+   {
+    "root": "_selector_problem",
+    "variant": "selector_problem__lib"
+   },
+   {
+    "root": "_type_problem",
+    "variant": "type_problem__lib"
+   }
+  ],
+  "benchmarks/scuba/m365/aad_validation.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__aad_validation"
+   }
+  ],
+  "benchmarks/scuba/m365/exo_validation.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__aad_validation"
+   }
+  ],
+  "benchmarks/scuba/m365/powerbi_validation.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__aad_validation"
+   }
+  ],
+  "benchmarks/scuba/m365/powerplatform_validation.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__aad_validation"
+   }
+  ],
+  "benchmarks/scuba/m365/securitysuite_validation.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__aad_validation"
+   }
+  ],
+  "benchmarks/scuba/m365/sharepoint_validation.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__aad_validation"
+   }
+  ],
+  "benchmarks/scuba/m365/teams_validation.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__aad_validation"
+   }
+  ],
+  "benchmarks/stig/openshift_4/core.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_8/account_auth.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_8/audit_logging.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_8/configuration_management.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_8/file_permissions.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_8/network.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_8/pki_crypto.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_8/services.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_8/software_integrity.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_8/ssh_config.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_9/account_auth.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_9/audit_logging.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_9/configuration_management.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_9/file_permissions.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_9/network.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_9/pki_crypto.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_9/services.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_9/software_integrity.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/oracle_linux_9/ssh_config.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_10/account_auth.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_10/audit_logging.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_10/configuration_management.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_10/file_permissions.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_10/network.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_10/pki_crypto.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_10/services.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_10/software_integrity.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_10/ssh_config.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_9/account_auth.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_9/audit_logging.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_9/configuration_management.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   },
+   {
+    "root": "_gs_bool",
+    "variant": "gs_bool__configuration_management"
+   }
+  ],
+  "benchmarks/stig/rhel_9/file_permissions.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_9/network.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_9/pki_crypto.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   },
+   {
+    "root": "_gs_bool",
+    "variant": "gs_bool__configuration_management"
+   }
+  ],
+  "benchmarks/stig/rhel_9/services.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_9/software_integrity.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/rhel_9/ssh_config.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "frameworks/compliance/cra/authorised_representative/cra_authorised_representative.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/crypto_evidence/cra_crypto_evidence.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/foss_exclusion/cra_foss_exclusion.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/online_marketplace/cra_online_marketplace.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/oss_steward/cra_oss_steward.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/substantial_modification/cra_substantial_modification.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/user_information/cra_user_information.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/compliance/cra/vulnerability_handling/cra_vulnerability_handling.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/critical_infrastructure/ami/device_compliance/ami_device_compliance.rego": [
+   {
+    "root": "_tamper_status_problem",
+    "variant": "tamper_status_problem__ami_device_compliance"
+   }
+  ],
+  "frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/iec_62443/fr4_data_confidentiality.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/iec_62443/fr6_timely_response.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/iec_62443/part2_patch_management.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/iec_62443/part2_security_management.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/iec_62443/part2_service_provider.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/maritime_33cfr101f/maritime_33cfr101f_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__cip_005_electronic_security"
+   }
+  ],
+  "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__nerc_cip_main"
+   },
+   {
+    "root": "_in_esp_problem",
+    "variant": "in_esp_problem__nerc_cip_main"
+   }
+  ],
+  "frameworks/critical_infrastructure/nist_800_82/nist_800_82_main.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__nist_800_82_main"
+   }
+  ],
+  "frameworks/critical_infrastructure/nrc_73_54/nrc_73_54_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/critical_infrastructure/tsa_pipeline/sd01_cybersecurity_coordinator.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/tsa_pipeline/sd01_incident_reporting.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/tsa_pipeline/sd01_vulnerability_assessment.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/tsa_pipeline/sd02_access_control.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/tsa_pipeline/sd02_assessment_plan.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/tsa_pipeline/sd02_continuous_monitoring.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/tsa_pipeline/sd02_critical_cyber_systems.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/tsa_pipeline/sd02_implementation_plan.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/tsa_pipeline/sd02_incident_response_plan.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/tsa_pipeline/sd02_network_segmentation.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/tsa_pipeline/sd02_patch_management.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/critical_infrastructure/tsa_pipeline/sd02_records.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/federal/cisa_cpg/cisa_cpg_main.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__nist_800_82_main"
+   }
+  ],
+  "frameworks/federal/cisa_ssdaf/cisa_ssdaf_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__cisa_ssdaf_main"
+   }
+  ],
+  "frameworks/federal/cmmc/cmmc_access_control.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   },
+   {
+    "root": "_has_bool",
+    "variant": "has_bool__cmmc_access_control"
+   }
+  ],
+  "frameworks/federal/cmmc/cmmc_audit_accountability.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/federal/cmmc/cmmc_awareness_training.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/federal/cmmc/cmmc_configuration_management.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/federal/cmmc/cmmc_identification_authentication.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/federal/cmmc/cmmc_incident_response.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/federal/cmmc/cmmc_maintenance.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/federal/cmmc/cmmc_media_protection.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/federal/cmmc/cmmc_personnel_security.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/federal/cmmc/cmmc_physical_protection.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/federal/cmmc/cmmc_risk_assessment.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/federal/cmmc/cmmc_security_assessment.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/federal/cmmc/cmmc_system_communications_protection.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/federal/cmmc/cmmc_system_information_integrity.rego": [
+   {
+    "root": "_ev_item",
+    "variant": "ev_item__fr1_identification_authentication"
+   }
+  ],
+  "frameworks/federal/dfars_7012/dfars_7012_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__dfars_7012_main"
+   }
+  ],
+  "frameworks/federal/eo_14028/eo_14028_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__dfars_7012_main"
+   }
+  ],
+  "frameworks/federal/fedramp/fedramp_main.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__fedramp_main"
+   },
+   {
+    "root": "_us_territory_problem",
+    "variant": "us_territory_problem__fedramp_main"
+   }
+  ],
+  "frameworks/federal/fedramp_20x/fedramp_20x_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "frameworks/federal/govramp/govramp_main.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__fedramp_main"
+   }
+  ],
+  "frameworks/federal/nispom/nispom_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/federal/nist/ai_rmf/nist_ai_600_1_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/federal/nist/ai_rmf/nist_ai_rmf_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/federal/nist/cybersecurity_framework_2.0/detect/detect.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__nist_800_82_main"
+   }
+  ],
+  "frameworks/federal/nist/cybersecurity_framework_2.0/identify/identify.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__nist_800_82_main"
+   }
+  ],
+  "frameworks/federal/nist/cybersecurity_framework_2.0/nist_csf_main.rego": [
+   {
+    "root": "_attestation_problem",
+    "variant": "attestation_problem__nist_csf_main"
+   },
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/federal/nist/cybersecurity_framework_2.0/recover/recover.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__nist_800_82_main"
+   }
+  ],
+  "frameworks/federal/nist/cybersecurity_framework_2.0/respond/respond.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__nist_800_82_main"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego": [
+   {
+    "root": "_attestation_problem",
+    "variant": "attestation_problem__nist_csf_main"
+   },
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_171_r2/nist_800_171_r2_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__dfars_7012_main"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_172/nist_800_172_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__dfars_7012_main"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/access_control/ac_controls.rego": [
+   {
+    "root": "_ac_bool_false",
+    "variant": "ac_bool_false__ac_controls"
+   },
+   {
+    "root": "_ac_bool_missing",
+    "variant": "ac_bool_missing__ac_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/assessment_authorization/ca_controls.rego": [
+   {
+    "root": "_bool_failed",
+    "variant": "bool_failed__ca_controls"
+   },
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__ca_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/audit_accountability/au_controls.rego": [
+   {
+    "root": "_au_attested",
+    "variant": "au_attested__au_controls"
+   },
+   {
+    "root": "_au_bool_false",
+    "variant": "au_bool_false__au_controls"
+   },
+   {
+    "root": "_au_bool_missing",
+    "variant": "au_bool_missing__au_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/awareness_training/at_controls.rego": [
+   {
+    "root": "_bool_failed",
+    "variant": "bool_failed__ca_controls"
+   },
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__ca_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/configuration_management/cm_controls.rego": [
+   {
+    "root": "_bool_false",
+    "variant": "bool_false__cm_controls"
+   },
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__cm_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/contingency_planning/cp_controls.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__cp_controls"
+   },
+   {
+    "root": "_bool_failed",
+    "variant": "bool_failed__ca_controls"
+   },
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__ca_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/identification_authentication/ia_controls.rego": [
+   {
+    "root": "_bool_failed",
+    "variant": "bool_failed__ca_controls"
+   },
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__ca_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/incident_response/ir_controls.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__cp_controls"
+   },
+   {
+    "root": "_bool_false",
+    "variant": "bool_false__ir_controls"
+   },
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__ir_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/maintenance/ma_controls.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__ma_controls"
+   },
+   {
+    "root": "_bool_false",
+    "variant": "bool_false__ma_controls"
+   },
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__ma_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/media_protection/mp_controls.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__ma_controls"
+   },
+   {
+    "root": "_bool_false",
+    "variant": "bool_false__mp_controls"
+   },
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__mp_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/personnel_security/ps_controls.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__ps_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/physical_environmental/pe_controls.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__ma_controls"
+   },
+   {
+    "root": "_bool_false",
+    "variant": "bool_false__pe_controls"
+   },
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__pe_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/pii_processing_transparency/pt_controls.rego": [
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__pt_controls"
+   },
+   {
+    "root": "_bool_unmet",
+    "variant": "bool_unmet__pt_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/planning/pl_controls.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__ps_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/program_management/pm_controls.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__ps_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/risk_assessment/ra_controls.rego": [
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__pt_controls"
+   },
+   {
+    "root": "_bool_unmet",
+    "variant": "bool_unmet__pt_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/supply_chain_risk/sr_controls.rego": [
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__pt_controls"
+   },
+   {
+    "root": "_bool_unmet",
+    "variant": "bool_unmet__pt_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/system_communications/sc_controls.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__sc_controls"
+   },
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__pt_controls"
+   },
+   {
+    "root": "_bool_unmet",
+    "variant": "bool_unmet__pt_controls"
+   },
+   {
+    "root": "_none_boolean",
+    "variant": "none_boolean__sc_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/system_information_integrity/si_controls.rego": [
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__pt_controls"
+   },
+   {
+    "root": "_bool_unmet",
+    "variant": "bool_unmet__pt_controls"
+   }
+  ],
+  "frameworks/federal/nist/sp_800_53/system_services_acquisition/sa_controls.rego": [
+   {
+    "root": "_bool_missing",
+    "variant": "bool_missing__pt_controls"
+   },
+   {
+    "root": "_bool_unmet",
+    "variant": "bool_unmet__pt_controls"
+   }
+  ],
+  "frameworks/federal/nist_ssdf/ps_protect_software.rego": [
+   {
+    "root": "_mistyped",
+    "variant": "mistyped__ps_protect_software"
+   }
+  ],
+  "frameworks/federal/pqc/cswp39_crypto_agility.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/federal/txramp/txramp_main.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__fedramp_main"
+   }
+  ],
+  "frameworks/financial/apra_cps234/cps234_main.rego": [
+   {
+    "root": "_attestation_problem",
+    "variant": "attestation_problem__nist_csf_main"
+   },
+   {
+    "root": "_attested",
+    "variant": "attested__dfars_7012_main"
+   }
+  ],
+  "frameworks/financial/bnm_rmit/rmit_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__dfars_7012_main"
+   }
+  ],
+  "frameworks/financial/dora/dora_rts_ict_risk.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   },
+   {
+    "root": "_bool",
+    "variant": "bool__dora_rts_ict_risk"
+   }
+  ],
+  "frameworks/financial/glba/glba_main.rego": [
+   {
+    "root": "_entity_type_problem",
+    "variant": "entity_type_problem__glba_main"
+   },
+   {
+    "root": "_problem",
+    "variant": "problem__glba_main"
+   }
+  ],
+  "frameworks/financial/hkma_trm/hkma_trm_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__dfars_7012_main"
+   }
+  ],
+  "frameworks/financial/mas_trm/mas_trm_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "frameworks/financial/ny_dfs/ny_dfs_main.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/financial/pci_dss/pci_dss_main.rego": [
+   {
+    "root": "_typed",
+    "variant": "typed__pci_dss_main"
+   }
+  ],
+  "frameworks/financial/sec_cyber/sec_cyber_main.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__nist_800_82_main"
+   }
+  ],
+  "frameworks/financial/sox/application_controls/financial_application_controls.rego": [
+   {
+    "root": "_problem",
+    "variant": "problem__financial_application_controls"
+   }
+  ],
+  "frameworks/financial/sox/itgc/it_general_controls.rego": [
+   {
+    "root": "_problem",
+    "variant": "problem__financial_application_controls"
+   }
+  ],
+  "frameworks/financial/sox/sox_main.rego": [
+   {
+    "root": "_problem",
+    "variant": "problem__financial_application_controls"
+   }
+  ],
+  "frameworks/financial/sox/sox_simplified.rego": [
+   {
+    "root": "_problem",
+    "variant": "problem__financial_application_controls"
+   }
+  ],
+  "frameworks/financial/swift_csp/swift_csp_main.rego": [
+   {
+    "root": "_arch_problem",
+    "variant": "arch_problem__swift_csp_main"
+   },
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/management/as9100d/as9100d_context.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "frameworks/management/as9100d/as9100d_improvement.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   },
+   {
+    "root": "_bool",
+    "variant": "has_bool__cmmc_access_control"
+   }
+  ],
+  "frameworks/management/as9100d/as9100d_leadership.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "frameworks/management/as9100d/as9100d_operation.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   },
+   {
+    "root": "_bool",
+    "variant": "has_bool__cmmc_access_control"
+   }
+  ],
+  "frameworks/management/as9100d/as9100d_performance.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   },
+   {
+    "root": "_bool",
+    "variant": "has_bool__cmmc_access_control"
+   }
+  ],
+  "frameworks/management/as9100d/as9100d_planning.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "frameworks/management/as9100d/as9100d_support.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   },
+   {
+    "root": "_bool",
+    "variant": "has_bool__cmmc_access_control"
+   }
+  ],
+  "frameworks/management/cobit/cobit_main.rego": [
+   {
+    "root": "_problem",
+    "variant": "problem__glba_main"
+   }
+  ],
+  "frameworks/management/corporate/backup_policy.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__backup_policy"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_application_security.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_audit_assurance.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_business_continuity.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_change_control.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_cryptography.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_data_security.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_endpoint_management.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_governance.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_human_resources.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_identity_access.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_incident_management.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_infrastructure.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_interoperability.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_logging_monitoring.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_supply_chain.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/csa_ccm/csa_ccm_threat_vulnerability.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__csa_ccm_application_security"
+   }
+  ],
+  "frameworks/management/hitrust/hitrust_main.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__hitrust_main"
+   }
+  ],
+  "frameworks/management/iso27001/iso27001_policy.rego": [
+   {
+    "root": "_attestation_problem",
+    "variant": "attestation_problem__nist_csf_main"
+   },
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/management/soc2/criteria/soc2_criteria.rego": [
+   {
+    "root": "_typed",
+    "variant": "typed__soc2_criteria"
+   },
+   {
+    "root": "_value_typed",
+    "variant": "value_typed__soc2_criteria"
+   }
+  ],
+  "frameworks/management/tisax/tisax_main.rego": [
+   {
+    "root": "_typed",
+    "variant": "typed__tisax_main"
+   }
+  ],
+  "frameworks/privacy/aca_155_260/aca_155_260_main.rego": [
+   {
+    "root": "_attestation_problem",
+    "variant": "attestation_problem__nist_csf_main"
+   }
+  ],
+  "frameworks/privacy/ccpa/ccpa_admt.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/privacy/ccpa/ccpa_business_obligations.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/privacy/ccpa/ccpa_consumer_rights.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/privacy/ccpa/ccpa_cybersecurity_audits.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/privacy/ccpa/ccpa_data_practices.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/privacy/ccpa/ccpa_risk_assessments.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/privacy/ccpa/ccpa_sensitive_data.rego": [
+   {
+    "root": "_unmet",
+    "variant": "unmet__cra_authorised_representative"
+   }
+  ],
+  "frameworks/privacy/coppa/coppa_main.rego": [
+   {
+    "root": "_problem",
+    "variant": "problem__glba_main"
+   }
+  ],
+  "frameworks/privacy/ferpa/ferpa_main.rego": [
+   {
+    "root": "_problem",
+    "variant": "problem__glba_main"
+   }
+  ],
+  "frameworks/privacy/hipaa/hipaa_hitech.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/privacy/hipaa/hipaa_part160.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/privacy/hipaa/hipaa_part162.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/privacy/hipaa/hipaa_privacy_rule.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/privacy/hipaa/hipaa_security_rule.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/privacy/iso27701/iso27701_main.rego": [
+   {
+    "root": "_typed",
+    "variant": "typed__tisax_main"
+   }
+  ],
+  "frameworks/privacy/uk_dpa_2018/uk_dpa_2018_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/asset_management.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/bsi_c5_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/business_continuity.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/communication_security.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/compliance_audit.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/cryptography.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/government_inquiries.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/identity_access_management.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/incident_management.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/operations.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/organisation_information_security.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/personnel.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/physical_security.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/portability_interoperability.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/product_security.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/security_policies.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/supplier_control.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/bsi_c5/system_development.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__maritime_33cfr101f_main"
+   }
+  ],
+  "frameworks/regional/dcc/dcc_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "frameworks/regional/meti_csm/meti_csm_main.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "frameworks/regulatory/itar/itar_main.rego": [
+   {
+    "root": "_problem",
+    "variant": "problem__glba_main"
+   }
+  ],
+  "governance/iso_42001/iso_42001_main.rego": [
+   {
+    "root": "_finding",
+    "variant": "finding__nist_800_82_main"
+   },
+   {
+    "root": "_role_problem",
+    "variant": "role_problem__iso_42001_main"
+   }
+  ]
+ },
+ "variants": {
+  "ac_bool_false__ac_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/access_control/ac_controls.rego",
+   "root": "_ac_bool_false",
+   "template": "ac_bool_false__ac_controls.rego.tmpl"
+  },
+  "ac_bool_missing__ac_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/access_control/ac_controls.rego",
+   "root": "_ac_bool_missing",
+   "template": "ac_bool_missing__ac_controls.rego.tmpl"
+  },
+  "alert_readable__defender_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego",
+   "root": "_alert_readable",
+   "template": "alert_readable__defender_validation.rego.tmpl"
+  },
+  "arch_problem__swift_csp_main": {
+   "description": "first registered from frameworks/financial/swift_csp/swift_csp_main.rego",
+   "root": "_arch_problem",
+   "template": "arch_problem__swift_csp_main.rego.tmpl"
+  },
+  "attestation_problem__nist_csf_main": {
+   "description": "attestation note: empty for false, evidence missing, evidence invalid (not a boolean)",
+   "root": "_attestation_problem",
+   "template": "attestation_problem__nist_csf_main.rego.tmpl"
+  },
+  "attested__cisa_ssdaf_main": {
+   "description": "first registered from frameworks/federal/cisa_ssdaf/cisa_ssdaf_main.rego",
+   "root": "_attested",
+   "template": "attested__cisa_ssdaf_main.rego.tmpl"
+  },
+  "attested__core": {
+   "description": "attestation reader: input.attest[key] == true, so only the boolean true attests (STIG and CIS key modules)",
+   "root": "_attested",
+   "template": "attested__core.rego.tmpl"
+  },
+  "attested__cp_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/contingency_planning/cp_controls.rego",
+   "root": "_attested",
+   "template": "attested__cp_controls.rego.tmpl"
+  },
+  "attested__dfars_7012_main": {
+   "description": "first registered from frameworks/federal/dfars_7012/dfars_7012_main.rego",
+   "root": "_attested",
+   "template": "attested__dfars_7012_main.rego.tmpl"
+  },
+  "attested__ma_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/maintenance/ma_controls.rego",
+   "root": "_attested",
+   "template": "attested__ma_controls.rego.tmpl"
+  },
+  "attested__maritime_33cfr101f_main": {
+   "description": "attestation reader over a module table: _given[id] == true",
+   "root": "_attested",
+   "template": "attested__maritime_33cfr101f_main.rego.tmpl"
+  },
+  "attested__ps_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/personnel_security/ps_controls.rego",
+   "root": "_attested",
+   "template": "attested__ps_controls.rego.tmpl"
+  },
+  "attested__sc_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/system_communications/sc_controls.rego",
+   "root": "_attested",
+   "template": "attested__sc_controls.rego.tmpl"
+  },
+  "au_attested__au_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/audit_accountability/au_controls.rego",
+   "root": "_au_attested",
+   "template": "au_attested__au_controls.rego.tmpl"
+  },
+  "au_bool_false__au_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/audit_accountability/au_controls.rego",
+   "root": "_au_bool_false",
+   "template": "au_bool_false__au_controls.rego.tmpl"
+  },
+  "au_bool_missing__au_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/audit_accountability/au_controls.rego",
+   "root": "_au_bool_missing",
+   "template": "au_bool_missing__au_controls.rego.tmpl"
+  },
+  "bool__dora_rts_ict_risk": {
+   "description": "first registered from frameworks/financial/dora/dora_rts_ict_risk.rego",
+   "root": "_bool",
+   "template": "bool__dora_rts_ict_risk.rego.tmpl"
+  },
+  "bool_failed__ca_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/assessment_authorization/ca_controls.rego",
+   "root": "_bool_failed",
+   "template": "bool_failed__ca_controls.rego.tmpl"
+  },
+  "bool_false__cm_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/configuration_management/cm_controls.rego",
+   "root": "_bool_false",
+   "template": "bool_false__cm_controls.rego.tmpl"
+  },
+  "bool_false__ir_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/incident_response/ir_controls.rego",
+   "root": "_bool_false",
+   "template": "bool_false__ir_controls.rego.tmpl"
+  },
+  "bool_false__ma_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/maintenance/ma_controls.rego",
+   "root": "_bool_false",
+   "template": "bool_false__ma_controls.rego.tmpl"
+  },
+  "bool_false__mp_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/media_protection/mp_controls.rego",
+   "root": "_bool_false",
+   "template": "bool_false__mp_controls.rego.tmpl"
+  },
+  "bool_false__pe_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/physical_environmental/pe_controls.rego",
+   "root": "_bool_false",
+   "template": "bool_false__pe_controls.rego.tmpl"
+  },
+  "bool_missing__ca_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/assessment_authorization/ca_controls.rego",
+   "root": "_bool_missing",
+   "template": "bool_missing__ca_controls.rego.tmpl"
+  },
+  "bool_missing__cm_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/configuration_management/cm_controls.rego",
+   "root": "_bool_missing",
+   "template": "bool_missing__cm_controls.rego.tmpl"
+  },
+  "bool_missing__ir_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/incident_response/ir_controls.rego",
+   "root": "_bool_missing",
+   "template": "bool_missing__ir_controls.rego.tmpl"
+  },
+  "bool_missing__ma_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/maintenance/ma_controls.rego",
+   "root": "_bool_missing",
+   "template": "bool_missing__ma_controls.rego.tmpl"
+  },
+  "bool_missing__mp_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/media_protection/mp_controls.rego",
+   "root": "_bool_missing",
+   "template": "bool_missing__mp_controls.rego.tmpl"
+  },
+  "bool_missing__pe_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/physical_environmental/pe_controls.rego",
+   "root": "_bool_missing",
+   "template": "bool_missing__pe_controls.rego.tmpl"
+  },
+  "bool_missing__pt_controls": {
+   "description": "NIST SP 800-53 family helper: the set of facts that are not booleans (not is_boolean)",
+   "root": "_bool_missing",
+   "template": "bool_missing__pt_controls.rego.tmpl"
+  },
+  "bool_problem__backup_policy": {
+   "description": "first registered from frameworks/management/corporate/backup_policy.rego",
+   "root": "_bool_problem",
+   "template": "bool_problem__backup_policy.rego.tmpl"
+  },
+  "bool_problem__cip_005_electronic_security": {
+   "description": "first registered from frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego",
+   "root": "_bool_problem",
+   "template": "bool_problem__cip_005_electronic_security.rego.tmpl"
+  },
+  "bool_problem__fedramp_main": {
+   "description": "_bool_problem(section, name, field): an else-chain naming false / missing / not-a-boolean (FedRAMP)",
+   "root": "_bool_problem",
+   "template": "bool_problem__fedramp_main.rego.tmpl"
+  },
+  "bool_problem__installation_patches": {
+   "description": "first registered from benchmarks/cis/databases/oracle_legacy/modules/installation_patches.rego",
+   "root": "_bool_problem",
+   "template": "bool_problem__installation_patches.rego.tmpl"
+  },
+  "bool_problem__nerc_cip_main": {
+   "description": "first registered from frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego",
+   "root": "_bool_problem",
+   "template": "bool_problem__nerc_cip_main.rego.tmpl"
+  },
+  "bool_problem__storage_encryption_validation": {
+   "description": "first registered from benchmarks/cis/rhel_9/storage_encryption_validation.rego",
+   "root": "_bool_problem",
+   "template": "bool_problem__storage_encryption_validation.rego.tmpl"
+  },
+  "bool_unmet__pt_controls": {
+   "description": "NIST SP 800-53 family helper: the set of facts that are boolean false",
+   "root": "_bool_unmet",
+   "template": "bool_unmet__pt_controls.rego.tmpl"
+  },
+  "cv_not_boolean__cis_aks": {
+   "description": "first registered from benchmarks/cis/aks/cis_aks.rego",
+   "root": "_cv_not_boolean",
+   "template": "cv_not_boolean__cis_aks.rego.tmpl"
+  },
+  "dlp_readable__purview_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/purview_validation.rego",
+   "root": "_dlp_readable",
+   "template": "dlp_readable__purview_validation.rego.tmpl"
+  },
+  "domains_readable__defender_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego | _domain_flag_readable tests d.dns_unavailable for truthiness on purpose: the field is a reason string (defender_validation.rego prints it in the finding), not a yes/no fact. Left as is by decision 2026-11-27.",
+   "root": "_domains_readable",
+   "template": "domains_readable__defender_validation.rego.tmpl"
+  },
+  "entity_type_problem__glba_main": {
+   "description": "first registered from frameworks/financial/glba/glba_main.rego",
+   "root": "_entity_type_problem",
+   "template": "entity_type_problem__glba_main.rego.tmpl"
+  },
+  "ev_item__fr1_identification_authentication": {
+   "description": "_ev_item + _evidence_note: empty note for a boolean, evidence missing for null, evidence invalid (not a boolean) for any other type (IEC 62443, TSA pipeline)",
+   "root": "_ev_item",
+   "template": "ev_item__fr1_identification_authentication.rego.tmpl"
+  },
+  "finding__aad_validation": {
+   "description": "_finding(text, path) for the CISA SCuBA M365 modules: false / not collected / must be true or false",
+   "root": "_finding",
+   "template": "finding__aad_validation.rego.tmpl"
+  },
+  "finding__csa_ccm_application_security": {
+   "description": "_finding(text, path) + _fact: the plain finding for false, evidence missing for null, evidence invalid (not a boolean) otherwise (CSA CCM, HITRUST)",
+   "root": "_finding",
+   "template": "finding__csa_ccm_application_security.rego.tmpl"
+  },
+  "finding__hitrust_main": {
+   "description": "first registered from frameworks/management/hitrust/hitrust_main.rego",
+   "root": "_finding",
+   "template": "finding__hitrust_main.rego.tmpl"
+  },
+  "finding__nist_800_82_main": {
+   "description": "_finding(text, path) for NIST SP 800-82 and related modules",
+   "root": "_finding",
+   "template": "finding__nist_800_82_main.rego.tmpl"
+  },
+  "gs_bool__configuration_management": {
+   "description": "first registered from benchmarks/stig/rhel_9/configuration_management.rego",
+   "root": "_gs_bool",
+   "template": "gs_bool__configuration_management.rego.tmpl"
+  },
+  "has_bool__cmmc_access_control": {
+   "description": "first registered from frameworks/federal/cmmc/cmmc_access_control.rego",
+   "root": "_has_bool",
+   "template": "has_bool__cmmc_access_control.rego.tmpl"
+  },
+  "in_esp_problem__nerc_cip_main": {
+   "description": "first registered from frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego",
+   "root": "_in_esp_problem",
+   "template": "in_esp_problem__nerc_cip_main.rego.tmpl"
+  },
+  "key_problem__lib": {
+   "description": "first registered from benchmarks/cis/windows_10_modular/lib.rego",
+   "root": "_key_problem",
+   "template": "key_problem__lib.rego.tmpl"
+  },
+  "labels_readable__purview_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/purview_validation.rego",
+   "root": "_labels_readable",
+   "template": "labels_readable__purview_validation.rego.tmpl"
+  },
+  "mistyped__ps_protect_software": {
+   "description": "first registered from frameworks/federal/nist_ssdf/ps_protect_software.rego",
+   "root": "_mistyped",
+   "template": "mistyped__ps_protect_software.rego.tmpl"
+  },
+  "none_boolean__sc_controls": {
+   "description": "first registered from frameworks/federal/nist/sp_800_53/system_communications/sc_controls.rego",
+   "root": "_none_boolean",
+   "template": "none_boolean__sc_controls.rego.tmpl"
+  },
+  "problem__financial_application_controls": {
+   "description": "first registered from frameworks/financial/sox/application_controls/financial_application_controls.rego",
+   "root": "_problem",
+   "template": "problem__financial_application_controls.rego.tmpl"
+  },
+  "problem__glba_main": {
+   "description": "_problem(path) naming missing / not-a-boolean evidence (GLBA, FERPA, COPPA, ITAR family)",
+   "root": "_problem",
+   "template": "problem__glba_main.rego.tmpl"
+  },
+  "profile_problem__cis_amazon_linux_2023_complete": {
+   "description": "CIS profile selector (string) problem text; reads no boolean fact, kept for its type check",
+   "root": "_profile_problem",
+   "template": "profile_problem__cis_amazon_linux_2023_complete.rego.tmpl"
+  },
+  "role_problem__iso_42001_main": {
+   "description": "first registered from governance/iso_42001/iso_42001_main.rego",
+   "root": "_role_problem",
+   "template": "role_problem__iso_42001_main.rego.tmpl"
+  },
+  "row_problem__cis_mysql_8": {
+   "description": "first registered from benchmarks/cis/mysql/cis_mysql_8.rego",
+   "root": "_row_problem",
+   "template": "row_problem__cis_mysql_8.rego.tmpl"
+  },
+  "selector_problem__lib": {
+   "description": "first registered from benchmarks/cis/windows_10_modular/lib.rego",
+   "root": "_selector_problem",
+   "template": "selector_problem__lib.rego.tmpl"
+  },
+  "setting_readable__entra_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/entra_validation.rego | _flag reads the strings \"True\"/\"False\" as booleans because Entra directory settings arrive as strings (entra_validation.rego documents it at _flag). A string \"true\" therefore reads as true here; the harness reports no failure for this module, so there is no accepted-list line. Left as is by decision 2026-11-27.",
+   "root": "_setting_readable",
+   "template": "setting_readable__entra_validation.rego.tmpl"
+  },
+  "sign_in_readable__admin_center_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/admin_center_validation.rego",
+   "root": "_sign_in_readable",
+   "template": "sign_in_readable__admin_center_validation.rego.tmpl"
+  },
+  "tamper_status_problem__ami_device_compliance": {
+   "description": "first registered from frameworks/critical_infrastructure/ami/device_compliance/ami_device_compliance.rego",
+   "root": "_tamper_status_problem",
+   "template": "tamper_status_problem__ami_device_compliance.rego.tmpl"
+  },
+  "timeout_readable__admin_center_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/admin_center_validation.rego",
+   "root": "_timeout_readable",
+   "template": "timeout_readable__admin_center_validation.rego.tmpl"
+  },
+  "type_problem__lib": {
+   "description": "first registered from benchmarks/cis/windows_10_modular/lib.rego",
+   "root": "_type_problem",
+   "template": "type_problem__lib.rego.tmpl"
+  },
+  "typed__pci_dss_main": {
+   "description": "first registered from frameworks/financial/pci_dss/pci_dss_main.rego",
+   "root": "_typed",
+   "template": "typed__pci_dss_main.rego.tmpl"
+  },
+  "typed__sharepoint_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/sharepoint_validation.rego",
+   "root": "_typed",
+   "template": "typed__sharepoint_validation.rego.tmpl"
+  },
+  "typed__soc2_criteria": {
+   "description": "first registered from frameworks/management/soc2/criteria/soc2_criteria.rego",
+   "root": "_typed",
+   "template": "typed__soc2_criteria.rego.tmpl"
+  },
+  "typed__teams_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/teams_validation.rego",
+   "root": "_typed",
+   "template": "typed__teams_validation.rego.tmpl"
+  },
+  "typed__tisax_main": {
+   "description": "first registered from frameworks/management/tisax/tisax_main.rego",
+   "root": "_typed",
+   "template": "typed__tisax_main.rego.tmpl"
+  },
+  "unmet__cra_authorised_representative": {
+   "description": "_unmet + _problem + _fact: empty for false, ' - evidence missing' for null, ' - evidence invalid ... is not a boolean (got <type>)' otherwise (EU CRA, CCPA, NYDFS, SWIFT CSP, SOX, others)",
+   "root": "_unmet",
+   "template": "unmet__cra_authorised_representative.rego.tmpl"
+  },
+  "us_territory_problem__fedramp_main": {
+   "description": "first registered from frameworks/federal/fedramp/fedramp_main.rego",
+   "root": "_us_territory_problem",
+   "template": "us_territory_problem__fedramp_main.rego.tmpl"
+  },
+  "value_typed__soc2_criteria": {
+   "description": "first registered from frameworks/management/soc2/criteria/soc2_criteria.rego",
+   "root": "_value_typed",
+   "template": "value_typed__soc2_criteria.rego.tmpl"
+  }
+ }
+}

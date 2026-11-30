@@ -1,0 +1,25 @@
+# Variant setting_readable__entra_validation: first registered from benchmarks/cis/saas/m365_v7/entra_validation.rego (root rule _setting_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# Reviewed exception to the evidence rule: _flag reads the strings "True"/"False" as booleans because Entra directory settings arrive as strings (entra_validation.rego documents it at _flag). A string "true" therefore reads as true here; the harness reports no failure for this module, so there is no accepted-list line. Left as is by decision 2026-11-27.
+# external: 
+package boolean_rule_templates.setting_readable__entra_validation
+
+import rego.v1
+
+_setting_readable("lockout", field) if is_number(_number(input.entra.lockout[field]))
+
+_setting_readable("group_creation", field) if is_boolean(_flag(input.entra.group_creation[field]))
+
+_number(v) := v if is_number(v)
+
+_number(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?[0-9]+$`, v)
+}
+
+_flag(v) := v if is_boolean(v)
+
+_flag(v) := lower(v) == "true" if {
+	is_string(v)
+	lower(v) in {"true", "false"}
+}

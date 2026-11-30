@@ -1,0 +1,24 @@
+# Variant attested__cisa_ssdaf_main: first registered from frameworks/federal/cisa_ssdaf/cisa_ssdaf_main.rego (root rule _attested).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _in
+package boolean_rule_templates.attested__cisa_ssdaf_main
+
+import rego.v1
+
+_attested(id) if {
+	id != "III.signature"
+	_in.attestations[id] == true
+}
+
+_attested("III.signature") if _signed
+
+_signed if {
+	_in.signatory.type in {"ceo", "designee"}
+	is_string(_in.signatory.name)
+	is_string(_in.signatory.date)
+}
+
+_signed if {
+	_in.signatory.type == "3pao"
+	_in.signatory.assessment_attached == true
+}

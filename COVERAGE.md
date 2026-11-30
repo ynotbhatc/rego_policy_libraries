@@ -2,7 +2,7 @@
 
 > **Generated** — do not edit by hand. Refresh with `python3 scripts/coverage_report.py > COVERAGE.md`
 
-**996 of 1075 policy files have tests (93%).** 1673 test files, 79 policies still uncovered.
+**1000 of 1083 policy files have tests (92%).** 1699 test files, 83 policies still uncovered.
 
 ## How far each framework has been validated
 
@@ -14,7 +14,7 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
   covers a subset of the benchmark; the evidence column says what is missing.
 - **experimental**: generated or new, not yet run on real evidence. Treat its results as unverified.
 
-**198 framework keys: 4 validated, 5 partial, 189 experimental.**
+**202 framework keys: 4 validated, 5 partial, 193 experimental.**
 
 | framework key | label | modules | evidence |
 |---|---|---|---|
@@ -105,6 +105,7 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `digital_sovereignty` | experimental |  |  |
 | `dora` | experimental |  |  |
 | `dpdp` | experimental |  |  |
+| `ens` | experimental |  |  |
 | `eo_14028` | experimental |  |  |
 | `essential_eight` | experimental |  |  |
 | `estate_continuity` | experimental |  |  |
@@ -125,6 +126,9 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `irs_1075` | experimental |  |  |
 | `iso27001` | experimental |  |  |
 | `iso27701` | experimental | `frameworks/privacy/iso27701` | Not validated: 108 items of ISO/IEC 27701:2025 (30 clause 4-10 rows from the publisher preview, 78 Annex A controls corroborated by three public sources), not checked against the purchased standard; the 2019 correspondence is single-source. Never run on real evidence. |
+| `iso_27017` | experimental | `frameworks/management/iso_27017` | Not validated: the control identifiers were read from the publishers' public contents pages, not checked against the purchased standard; 4 cloud controls of the 2026 second edition; which role each control addresses is unverified; the 2015 edition is not covered. Attestation-only delta on ISO/IEC 27001; never run on real evidence. |
+| `iso_27018` | experimental | `frameworks/privacy/iso_27018` | Not validated: the control identifiers were read from the publishers' public contents pages, not checked against the purchased standard; 25 Annex A controls of the 2019 second edition; the 2025 third edition is the separate key iso_27018_2025. Attestation-only delta on ISO/IEC 27001; never run on real evidence. |
+| `iso_27018_2025` | experimental | `frameworks/privacy/iso_27018_2025` | Not validated: the 25 Annex A identifiers of the 2025 third edition were read from DIN's public contents page of the CEN draft adoption prEN ISO/IEC 27018:2026 (single source), not checked against the purchased standard; A.11.9 and A.11.10 are in the reverse order of 2019; the 2025-to-2019 correspondence is not public. Attestation-only delta on ISO/IEC 27001; never run on real evidence. |
 | `iso_42001` | experimental |  |  |
 | `iso_42005` | experimental |  |  |
 | `itar` | experimental |  |  |
@@ -240,14 +244,15 @@ took so two people do not write the same test.
 | `benchmarks/stig` | 20 |
 | `frameworks/federal` | 8 |
 | `benchmarks/sap` | 4 |
+| `frameworks/privacy` | 3 |
 | `frameworks/critical_infrastructure` | 2 |
+| `frameworks/management` | 2 |
 | `enforcement/ansible` | 1 |
 | `enforcement/dockerfile` | 1 |
 | `enforcement/kubernetes` | 1 |
 | `enforcement/terraform` | 1 |
 | `frameworks/financial` | 1 |
-| `frameworks/management` | 1 |
-| `frameworks/privacy` | 1 |
+| `frameworks/regional` | 1 |
 | `governance/ai` | 1 |
 | `governance/owasp_asvs` | 1 |
 | `threat_detection/crypto_mining` | 1 |
@@ -639,9 +644,33 @@ took so two people do not write the same test.
 
 </details>
 
+<details><summary><code>frameworks/management/iso_27017</code> — 1 file(s)</summary>
+
+- `iso_27017_index.rego`
+
+</details>
+
 <details><summary><code>frameworks/privacy/iso27701</code> — 1 file(s)</summary>
 
 - `iso27701_index.rego`
+
+</details>
+
+<details><summary><code>frameworks/privacy/iso_27018</code> — 1 file(s)</summary>
+
+- `iso_27018_index.rego`
+
+</details>
+
+<details><summary><code>frameworks/privacy/iso_27018_2025</code> — 1 file(s)</summary>
+
+- `iso_27018_2025_index.rego`
+
+</details>
+
+<details><summary><code>frameworks/regional/ens</code> — 1 file(s)</summary>
+
+- `ens_index.rego`
 
 </details>
 

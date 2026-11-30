@@ -1,0 +1,26 @@
+# Variant finding__aad_validation: first registered from benchmarks/scuba/m365/aad_validation.rego (root rule _finding).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.finding__aad_validation
+
+import rego.v1
+
+_finding(text, path) := text if object.get(input, path, null) == false
+
+_finding(text, path) := sprintf("%s evidence missing — input.%s not collected", [_policy(text), concat(".", path)]) if {
+	not _collected(path)
+}
+
+_finding(text, path) := sprintf("%s evidence invalid — input.%s must be true or false, got %s", [_policy(text), concat(".", path), json.marshal(v)]) if {
+	_collected(path)
+	v := object.get(input, path, null)
+	not is_boolean(v)
+}
+
+_policy(text) := concat("", [split(text, "): ")[0], "):"])
+
+_collected(path) if {
+	parent := object.get(input, array.slice(path, 0, count(path) - 1), null)
+	is_object(parent)
+	path[count(path) - 1] in object.keys(parent)
+}

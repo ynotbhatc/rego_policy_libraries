@@ -1,0 +1,10 @@
+# Variant ac_bool_false__ac_controls: first registered from frameworks/federal/nist/sp_800_53/access_control/ac_controls.rego (root rule _ac_bool_false).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _ac_get
+package boolean_rule_templates.ac_bool_false__ac_controls
+
+import rego.v1
+
+_ac_bool_false(ps) := {sprintf("%s is not true", [_ac_path(p)]) | some p in ps; _ac_get(p) == false}
+
+_ac_path(p) := concat(".", ["input.ac_controls", p])

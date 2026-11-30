@@ -1,12 +1,12 @@
 {
  "generated_by": "scripts/gen_input_schemas.py",
- "entrypoints": 198,
- "with_schema": 198,
+ "entrypoints": 202,
+ "with_schema": 202,
  "by_derivation": {
   "table": 5,
   "manifest": 8,
-  "static-scan+fixture": 137,
-  "paths-only": 48
+  "static-scan+fixture": 143,
+  "paths-only": 46
  },
  "schemas": {
   "aca_155_260": {
@@ -694,9 +694,9 @@
    ]
   },
   "cra": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cra/schema.json",
-   "known_paths": 115,
+   "known_paths": 536,
    "required_paths": 0,
    "source": [
     "frameworks/compliance/cra/"
@@ -772,6 +772,15 @@
    "required_paths": 0,
    "source": [
     "frameworks/privacy/dpdp_india/"
+   ]
+  },
+  "ens": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/ens/schema.json",
+   "known_paths": 212,
+   "required_paths": 0,
+   "source": [
+    "frameworks/regional/ens/"
    ]
   },
   "eo_14028": {
@@ -954,6 +963,33 @@
     "frameworks/privacy/iso27701/"
    ]
   },
+  "iso_27017": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/iso_27017/schema.json",
+   "known_paths": 19,
+   "required_paths": 0,
+   "source": [
+    "frameworks/management/iso_27017/"
+   ]
+  },
+  "iso_27018": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/iso_27018/schema.json",
+   "known_paths": 33,
+   "required_paths": 0,
+   "source": [
+    "frameworks/privacy/iso_27018/"
+   ]
+  },
+  "iso_27018_2025": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/iso_27018_2025/schema.json",
+   "known_paths": 33,
+   "required_paths": 0,
+   "source": [
+    "frameworks/privacy/iso_27018_2025/"
+   ]
+  },
   "iso_42001": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/iso_42001/schema.json",
@@ -1036,9 +1072,9 @@
    ]
   },
   "nerc_cip": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/nerc_cip/schema.json",
-   "known_paths": 417,
+   "known_paths": 468,
    "required_paths": 0,
    "source": [
     "frameworks/critical_infrastructure/nerc_cip/"
@@ -1745,7 +1781,7 @@
   "swift_csp": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/swift_csp/schema.json",
-   "known_paths": 99,
+   "known_paths": 126,
    "required_paths": 0,
    "source": [
     "frameworks/financial/swift_csp/"

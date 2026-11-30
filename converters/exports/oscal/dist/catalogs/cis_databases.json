@@ -825,7 +825,7 @@
     "controls": [
      {
       "id": "cis_databases-CIS-1.1",
-      "title": "Oracle version %s is not supported (end of support: %s)",
+      "title": "Oracle version %v is not supported (end of support: %v)%s",
       "props": [
        {
         "name": "label",
@@ -851,7 +851,7 @@
        {
         "id": "cis_databases-CIS-1.1_stmt",
         "name": "statement",
-        "prose": "Oracle version %s is not supported (end of support: %s)"
+        "prose": "Oracle version %v is not supported (end of support: %v)%s"
        },
        {
         "id": "cis_databases-CIS-1.1_obj.1",
@@ -911,7 +911,7 @@
        {
         "id": "cis_databases-CIS-1.1_obj.12",
         "name": "assessment-objective",
-        "prose": "Oracle inventory (oraInventory) does not exist or is not accessible"
+        "prose": "Oracle inventory (oraInventory) does not exist or is not accessible%s"
        },
        {
         "id": "cis_databases-CIS-1.1_obj.13",
@@ -1061,7 +1061,7 @@
      },
      {
       "id": "cis_databases-CIS-2.1.1",
-      "title": "Listener '%s' has 'extproc' service enabled (CRITICAL: allows arbitrary code execution)",
+      "title": "Listener '%v' has 'extproc' service enabled (CRITICAL: allows arbitrary code execution)",
       "props": [
        {
         "name": "label",
@@ -1087,7 +1087,7 @@
        {
         "id": "cis_databases-CIS-2.1.1_stmt",
         "name": "statement",
-        "prose": "Listener '%s' has 'extproc' service enabled (CRITICAL: allows arbitrary code execution)"
+        "prose": "Listener '%v' has 'extproc' service enabled (CRITICAL: allows arbitrary code execution)"
        },
        {
         "id": "cis_databases-CIS-2.1.1_obj.1",
@@ -1099,7 +1099,7 @@
      },
      {
       "id": "cis_databases-CIS-2.1.2",
-      "title": "Listener '%s' has ADMIN_RESTRICTIONS_%s=%s (should be 'ON')",
+      "title": "Listener '%v' has ADMIN_RESTRICTIONS_%v=%v (should be 'ON')",
       "props": [
        {
         "name": "label",
@@ -1125,19 +1125,19 @@
        {
         "id": "cis_databases-CIS-2.1.2_stmt",
         "name": "statement",
-        "prose": "Listener '%s' has ADMIN_RESTRICTIONS_%s=%s (should be 'ON')"
+        "prose": "Listener '%v' has ADMIN_RESTRICTIONS_%v=%v (should be 'ON')"
        },
        {
         "id": "cis_databases-CIS-2.1.2_obj.1",
         "name": "assessment-objective",
-        "prose": "ADMIN_RESTRICTIONS is not set to ON in listener.ora"
+        "prose": "ADMIN_RESTRICTIONS is not set to ON in listener.ora%s"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_databases-CIS-2.1.3",
-      "title": "Listener '%s' does not have logging enabled",
+      "title": "Listener '%v' does not have logging enabled%s",
       "props": [
        {
         "name": "label",
@@ -1163,19 +1163,19 @@
        {
         "id": "cis_databases-CIS-2.1.3_stmt",
         "name": "statement",
-        "prose": "Listener '%s' does not have logging enabled"
+        "prose": "Listener '%v' does not have logging enabled%s"
        },
        {
         "id": "cis_databases-CIS-2.1.3_obj.1",
         "name": "assessment-objective",
-        "prose": "Listener '%s' logging directory is not configured"
+        "prose": "Listener '%v' logging directory is not configured"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_databases-CIS-2.1.4",
-      "title": "Listener '%s' is using default port 1521 (security through obscurity)",
+      "title": "Listener '%v' is using default port 1521 (security through obscurity)",
       "props": [
        {
         "name": "label",
@@ -1201,14 +1201,19 @@
        {
         "id": "cis_databases-CIS-2.1.4_stmt",
         "name": "statement",
-        "prose": "Listener '%s' is using default port 1521 (security through obscurity)"
+        "prose": "Listener '%v' is using default port 1521 (security through obscurity)"
+       },
+       {
+        "id": "cis_databases-CIS-2.1.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "Listener '%v' evidence missing — port is not a number"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_databases-CIS-2.1.5",
-      "title": "Listener '%s' is not password protected",
+      "title": "Listener '%v' is not password protected%s",
       "props": [
        {
         "name": "label",
@@ -1234,24 +1239,24 @@
        {
         "id": "cis_databases-CIS-2.1.5_stmt",
         "name": "statement",
-        "prose": "Listener '%s' is not password protected"
+        "prose": "Listener '%v' is not password protected%s"
        },
        {
         "id": "cis_databases-CIS-2.1.5_obj.1",
         "name": "assessment-objective",
-        "prose": "Listener '%s' is using insecure protocol '%s'"
+        "prose": "Listener '%v' is using insecure protocol '%v'"
        },
        {
         "id": "cis_databases-CIS-2.1.5_obj.2",
         "name": "assessment-objective",
-        "prose": "Listener '%s' evidence missing — secure_protocol not collected"
+        "prose": "Listener '%v' evidence missing — secure_protocol not collected"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_databases-CIS-2.1.6",
-      "title": "Listener '%s' does not have VALID_NODE_CHECKING enabled",
+      "title": "Listener '%v' does not have VALID_NODE_CHECKING enabled%s",
       "props": [
        {
         "name": "label",
@@ -1277,7 +1282,7 @@
        {
         "id": "cis_databases-CIS-2.1.6_stmt",
         "name": "statement",
-        "prose": "Listener '%s' does not have VALID_NODE_CHECKING enabled"
+        "prose": "Listener '%v' does not have VALID_NODE_CHECKING enabled%s"
        }
       ],
       "class": "security"

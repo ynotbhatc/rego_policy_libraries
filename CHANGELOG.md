@@ -18,8 +18,173 @@ Check each list against your collector before moving the pin.
 - [ ] The old boolean paths (`pims_requirements.*`, `pii_controller.*`, `pii_processor.*`, `data_subject_rights.*`) are still read, now for the matching 2025 control (`legacy_fact_paths_accepted: true`); the report says `legacy_attestation_ids_accepted: false`.
 - [ ] Item count and ids change: total 108 as before, but 7 (not 8) items are decided from facts and 101 (not 100) by attestation; a consumer that matched `id_source`, `unconfirmed_ids`, `group_results` keys (`clause_5`, `clause_6`, `annex_a`, `annex_b` are now `clauses`, `table_a1`, `table_a2`, `table_a3`) or the area views' counts must be updated. `pii_processor` now holds 18 items (A.2), `data_subject_rights` 11 (A.1.3.2 to A.1.3.11 and A.2.3.2), `pims_requirements` 59 (clauses and Table A.3).
 
+### Changed — breaking: SWIFT CSP moves from CSCF v2024 to CSCF v2026 (`swift_csp.main`)
+The module now follows the Customer Security Controls Framework v2026 (document dated 01 July 2025; attestations July to December 2026): all 32 controls (26 mandatory, 6 advisory), one result per control in `control_results`, and scope and mandatory/advisory status that depend on the architecture type. The v2024 module checked a subset of the ids and filed several checks under the wrong control; every id is now represented. Collector checklist, in order of impact:
+- [ ] **Architecture type.** Send `user_type` as `"A1"`, `"A2"`, `"A3"`, `"A4"` or `"B"` (trimmed, case-insensitive). It used to be echoed and drove nothing. Missing, null, not a string or unknown is a finding, the result is never compliant, and the widest scope is assessed (all 32 controls, each at its strictest status). A user of a customer client connector that attested as B before attests as A4.
+- [ ] **Explicit "does not apply" flags** (boolean, `false` means not applicable and the control counts as not applicable, an absent or non-boolean flag is a finding): `infrastructure.virtualised` (1.3, existed), `outsourcing.swift_activities` (2.8, existed), and two new ones, `token_management.tokens.in_use` (5.2) and `database_integrity.in_scope` (6.3, A1 without a messaging interface, or A4 without a connector database).
+- [ ] **Facts removed or replaced** (a collector that still sends the old name is no longer read): `patch_management.os.critical_patches_within_3_months` becomes `patch_management.security_updates.within_timelines` (the document's default targets, critical within one month and high within three, apply only when the user has no timelines of its own); `vulnerability_scanning.swift_zone.quarterly` becomes `vulnerability_scanning.swift_zone.annual_or_after_change` (the document requires annual or after a significant change; quarterly is a recommendation); `logging.retention.minimum_3_months_online` and `minimum_2_5_years_archived` become `logging.retention.interface_and_system_logs_12_months` and `logging.retention.operator_pc_firewall_database_logs_31_days`; `credential_storage.encrypted` becomes `credential_storage.repository_protected`; `token_management.hardware_tokens.used_for_swift` becomes `token_management.tokens.lifecycle_managed` (hardware tokens are not required, managed tokens are); `authentication.passwords.change_on_compromise` becomes `authentication.passwords.lockout_on_failed_attempts`; `transmission.swift_messages.integrity_protected` is replaced by the advisory 2.5A facts below; `network.jump_server.deployed` is dropped (a jump server is one design option inside 1.1, not a control).
+- [ ] **Facts that moved control, same path**: `access_control.privileged_access.mfa` is judged under 4.2 (was 5.1); `environment.transaction_business_controls.implemented` is now 2.9, mandatory (was advisory "6.2(A)"); `software_integrity.swift_components.verified` is 6.2 (was advisory "6.3(A)"); `environment.data_flow.documented` is the 2.4 flow inventory (was 1.1).
+- [ ] **New facts (booleans)**: 1.5 (A4 only) `environment.customer_zone.defined`, `.network_segmentation`; 2.1 `data_security.internal_flows.integrity_authenticated`; 2.4 advisory `back_office.legacy_direct_flows.protected`; 2.5A `external_transmission.data_outside_zone.protected`, `external_transmission.backups.encrypted_in_transit`; 2.10 `application_hardening.applications.hardened`, `application_hardening.interfaces.swift_compatible`; 2.11A `rma.business_controls.implemented`; 3.1 `physical_security.hardware.access_restricted`, `physical_security.removable_equipment.protected`; 4.2 `authentication.mfa.interactive_access`; 5.1 `access_control.swift_systems.separation_of_duties`; 5.3A `staff_screening.operators.screened_periodically`; 5.4 `credential_storage.access_need_to_know`; 6.2 `software_integrity.origin_verified`; 6.3 `database_integrity.checks_regular`; 6.4 `logging.monitoring.reviewed`; 6.5A `intrusion_detection.network.deployed`; 7.1 `incident_response.plan.tested`; 7.3A `penetration_testing.performed_regularly`; 7.4A `scenario_risk_assessment.performed_regularly`.
+- [ ] **Report.** `version` is `CSCF v2026`; new fields `document_date`, `assessed_scope`, `passed_controls`, `not_applicable_controls`, `mandatory_controls_in_scope`, `advisory_controls_in_scope`, `mandatory_failed_controls`, `advisory_failed_controls`, `control_results`. `total_controls` stays 32 and passed + failed + not applicable always equals it; `failed_controls` now counts failed controls (it used to count findings, clamped at 32). `user_type` in the report is the assessed type or `"unknown"`. Findings no longer carry a fixed `(M)` or `(A)` tag from the v2024 table: the tag follows the control's status for the declared type (1.2, 1.3 and 2.7 are advisory for B; 6.2 and 6.3 for A4). Mandatory controls decide `compliant`; an advisory control whose evidence is missing is a failed advisory control, never a pass.
+- Per-type totals (derived from the document's summary table, p.28 and the per-control headers; the document states only 32, 26 and 6): A1 25 mandatory, 6 advisory, 1 not applicable; A2 25, 6, 1; A3 24, 6, 2; A4 21, 8, 3; B 16, 7, 9.
+
+### Added — ISO/IEC 27018:2025 as a delta on ISO/IEC 27001, beside the 2019 edition (2026-11-29)
+- **`iso_27018_2025.main.compliance_report`** (framework key `iso_27018_2025`, `frameworks/privacy/iso_27018_2025/`, beside `iso_27018`). The third edition of ISO/IEC 27018 (2025-08; cancels and replaces the 2019 edition, aligned with ISO/IEC 27002:2022, Annex A informative, new Annex B correspondence with 2019) has 25 Annex A extended controls, A.2.1 to A.12.2, in 8 groups. Same input and report shape as the 2019 module, under its own key: `input.iso_27018_2025.public_cloud_pii_processor`, `iso27001_isms_in_place`, `controls`, `not_applicable`. Only boolean `true` passes. Findings write `ISO/IEC 27018:2025 <id>`.
+- **Source and limits.** The identifiers come from DIN's public table of contents of the CEN draft adoption prEN ISO/IEC 27018:2026 (E DIN EN ISO/IEC 27018:2026-08, which names ISO/IEC 27018:2025 in its title), a single source, not the purchased ISO text; its clause list 5.1 to 8.34 matches the publisher's ISO preview. Compared title by title with the 2019 contents, A.11.9 and A.11.10 name their subjects in the reverse order (2025: A.11.9 user ID management, A.11.10 records of authorised users), so a 2019 result must not be sent as a 2025 result; the separate input key prevents that by default. Not verified: the 2025-to-2019 correspondence (Table B.1), the ISO/IEC 27002:2022 controls that carry added guidance (Table 1, not evaluated here), and whether iso.org lists the 2019 edition as withdrawn (iso.org blocks scripted fetches). Sources with fetch dates and sha256 in `scripts/iso_cloud_controls.json`; `scripts/gen_iso_cloud_index.py` now writes all three ISO cloud indexes.
+- **The 2019 module stays** (`iso_27018`), not deprecated. Its report field `newer_edition_not_covered` is renamed `newer_edition` and now names the `iso_27018_2025` key.
+
+### Fixed — audit sweep (2026-11-29): the same two defect classes beyond the audited files
+The #366 sweep table, fixed. A yes/no fact passes only as the boolean `true`; a missing fact the control needs is
+a finding. **Inputs that passed before and now fail are marked (breaking).**
+- **NERC CIP-005-7 R2 Part 2.1 was inverted (breaking).** The NERC Glossary of Terms defines Intermediate System
+  (RM13-5-000, effective 2016-07-01): "The Intermediate System must not be located inside the Electronic Security
+  Perimeter." The rule required `remote_access.intermediary_device.in_esp == true`. It now passes only on boolean
+  `false`; `true` is a finding that quotes the location rule. A deployment that passed R2.1 with `in_esp: true`
+  now fails it: either the Intermediate System is inside the ESP (a real finding) or the value was set to meet
+  the old rule; check where the jump host sits. The report is also defined on null lists. The product entrypoint
+  (`nerc_cip_main`, key `nerc_cip.main`) reads the same fact the same way: `in_esp` passes only as boolean `false`.
+- **CIS RHEL 9 storage encryption** (`benchmarks/cis/rhel_9/storage_encryption_validation.rego`). The string
+  `"false"` (and, for `fips_enabled`, the /proc value `0`) suppressed RHEL-09-672010, SC-28 and RHEL-09-231040.
+  Contract: `fips_enabled` is on for boolean `true` or the number `1`, off for `false` or `0`, anything else is
+  `evidence invalid`; `fips_enabled: 1` now passes (it was "evidence missing"). `swap_encrypted` (with swap
+  present) and `fstab_entries[].encrypted` pass only on `true` (breaking for a missing `swap_encrypted`). The
+  report is defined with no input.
+- **Corporate backup and password policies** (`frameworks/management/corporate/`). Every backup `enabled`,
+  `complete`, `procedures_documented`, `rbac_enabled`, `mfa_required`, `encryption_in_transit` and
+  `data_residency_compliant` passes only on `true`; RTO and RPO hours must be numbers. Password: a missing or
+  string `is_temporary` fails the temporary-password rule, `mfa_enabled` must be `true`, and the reuse check needs
+  `password.value_hash` and `user.password_history` (breaking: with neither it passed).
+- **CIS Oracle (legacy tree)** (`benchmarks/cis/databases/oracle_legacy/modules/`). `oracle_version.supported`,
+  `oracle_inventory.exists`, `listener_ora.admin_restrictions_enabled`, `logging_enabled` pass only on `true`;
+  `password_protected` and `valid_node_checking_enabled` used `== false` and now pass only on `true` (breaking:
+  missing failed open). Also: missing `critical_patches` counts, a missing or string listener `port`, logging on
+  with no `log_directory`, and null blocks are findings; reports are defined with no input.
+- **CIS RHEL 9 legacy SSH** (`benchmarks/cis/os/linux/rhel_9_legacy/modules/ssh_validation.rego`). A missing
+  setting made the violation undefined, so the control passed: 17 of 21 controls were silent on an empty sshd
+  config (breaking). `sshd_config_stat.exists` passes only on `true`; missing host-key lists are findings.
+- **AAP enforcement** (`enforcement/aap/`). `allow_unlisted`, `unbound_teams_allowed` and `unbound_users_allowed`
+  set to the string `"false"` turned the gate OFF. Only `true` relaxes a gate; any other value keeps it on and the
+  decision carries `config invalid: data.aac.aap.config.<setting> must be a boolean` (breaking for a mistyped
+  config). A global credential is exempt as managed only when `managed` is `true`.
+- **Provider change gate** `_truthy`: reviewed, unchanged. The string `"true"` is the documented tag value
+  (aac-tfprovider `docs/CONTRACTS.md` §4); the comment now says so.
+
+### Changed — the bad-input check covers section modules (2026-11-29)
+`scripts/check_bad_input_fails.py` (`make check-bad-input`) evaluated only the 200 `<key>/main/compliance_report`
+entrypoints, which is why the 2026-11-28 audit findings were green. It now also evaluates every other library
+package that exposes `compliance_report`, `report` or `compliant` (775 packages), scoped to the package, in the
+same OPA server. The failures it found are listed in `scripts/bad_input_section_known_failures.txt`, a baseline
+that only shrinks: a new failure fails the check, and so does a listed entry that no longer fails (this now
+applies to `scripts/bad_input_known_failures.txt` as well).
+
+### Changed — CI: newest pinned OPA leg is 1.23.0 (2026-11-29)
+- The newest pinned leg in `.github/workflows/opa-test.yml` moved from OPA 1.22.4 to 1.23.0 (released 2026-11-26). The oldest supported leg stays 1.10.0 and the published bundle is still built with 1.10.0. Audit 2026-11-28, L1.
+
+### Fixed — external audit of main c8449770 (2026-11-28): string booleans and missing facts no longer pass
+Same rule as #358 / #361: a yes/no fact passes only as the boolean `true`; missing, null or another type
+(`"true"`, `"false"`, `1`) is a finding that says which.
+- **SLSA governance** (`enforcement/supply_chain/slsa_governance.rego`, package `supply_chain.slsa`). A document
+  whose yes/no facts were the string `"false"` reported `compliant: true`, `current_slsa_level: 3` and no
+  violations. Every level gate and finding now requires the boolean; a present non-boolean is
+  `SLSA: evidence invalid - input.<path> is not a boolean (got <type>)`. `assessment.artifact_signed`,
+  `assessment.sbom_present` and `controls_checked.licenses` are booleans. A string
+  `license_exemption_approved` no longer suppresses the copyleft finding. `required_slsa_level: false` is
+  reported as not a number. `current_slsa_level` and the overlay's `report.build_level` agree on a document that
+  carries both contracts' facts (tested on all true, all `"false"`, all `false`, the bad-type matrix and a mixed
+  case); the two halves still read different fact names (see the PR).
+- **NERC CIP-005-7 R2 Part 2.1** (`cip_005_electronic_security.rego`). `controlled_intermediary` passed when
+  `remote_access.uses_intermediary_device` was absent or `false`. It now needs the flag,
+  `access_controlled` and `monitored` as boolean `true` and `intermediary_device.in_esp` as boolean `false`
+  (corrected by the sweep below: the Intermediate System must be outside the ESP); otherwise an R2.1 violation
+  names each fact that is wrong, missing or not a boolean. `report.requirements.R2_1_intermediate_system` is new.
+  New requirement-part tests (`tests/test_cip_005_requirement_parts.rego`): an all-pass input and, per
+  requirement key, inputs that break only that fact.
+- **NERC CIP-004, 007, 008, 009, 010, 011, 012, 013 requirement parts (audit M5).** New
+  `tests/test_cip_0NN_requirement_parts.rego` per module, the CIP-005 pattern: one all-pass input and, per
+  requirement key, each fact broken alone (boolean facts `false`, `"false"`, `"true"`, `1`, `null`, absent; dates
+  absent, null, not a date, stale, future, on the boundary; numeric thresholds on and past the boundary and as a
+  string or null) fails exactly that part, and the findings carry exactly that part's label. Defects they found:
+  - Record lists passed when absent or not a list (empty comprehension or vacuous `every`): CIP-007
+    `security_patches` (R2.2), `user_accounts` (R5.3); CIP-010 `configuration_changes` (R1.2, R1.4),
+    `vulnerability_assessments` as a list (R3.4); CIP-011 `information_access`, `bcsi_transmissions` (R1.2),
+    `media_disposals` (R2.2), `system_redeployments` (R2.1); CIP-012 `control_center_communications.links`
+    (R1, R1.1, R1.4); CIP-013 `vendors` (R1.1, R2). They now require a list; `[]` still declares none.
+  - Applicability flags read as `== true` skipped an item on `"true"` or an absent flag: CIP-004
+    `had_shared_account_access` (R5.4), CIP-007 `applicable` (R2.2) and `shared` (R5.3), CIP-010
+    `is_major_change` (R1.4). Only an explicit `false` takes an item out of scope now.
+  - Bare references passed on null, `1` and strings: CIP-008 `incident_response_testing.test_type` (R2.1, now a
+    non-empty string) and CIP-012 `real_time_assessment_data_flag` / `real_time_monitoring_data_flag` (R1, now
+    boolean `true`).
+  - CIP-007 R5.5 passed `lockout_threshold` 0 (never lock out) and negative values; it must be 1 to 5.
+  - CIP-013 `vendor_notification_monitoring` gated compliant with no default and no key in
+    `report.requirements`; it is `R2_supporting_vendor_notification_monitoring` now.
+  - CIP-008 with `reportable_cyber_incidents` undeclared failed R3.1 and R4.2 with one finding labelled R3.1;
+    each part has its own finding now.
+  - CIP-004, 008, 012, 013: a `null` roster, team, link or vendor list made `count()` in the summary undefined and
+    the whole `report` undefined. The summaries count a list only.
+  **Breaking for collectors:** these lists must now be sent (`[]` when empty): `security_patches`,
+  `user_accounts`, `configuration_changes`, `information_access`, `bcsi_transmissions`, `media_disposals`,
+  `system_redeployments`, `vendors`; `control_center_communications.links` must be a non-empty list. Rows must
+  carry `applicable: false` / `shared: false` / `is_major_change: false` / `had_shared_account_access: false` to be
+  out of scope: a collector built to the earlier DATA_SOURCES.md rows (which did not list these flags) now fails
+  R2.2 and R5.3 on every patch and account row. `lockout_threshold: 0` now fails. These are the per-module
+  `report`s only: `nerc_cip.main` has its own checks and does not read them.
+  Left to the owner (tests lock today's behaviour, `TODO(owner)`): an absent or unknown `impact_categorization`,
+  `criticality_level`, `access_level` or `employment_status` is out of scope; the CIP-008 test-type vocabulary;
+  whether a CIP-012 link carrying one data type only is classified.
+- **NERC CIP product entrypoint** (`nerc_cip_main`, framework key `nerc_cip`; also `nerc.cip.simplified` and
+  `nerc_cip_cip015`). New `tests/test_nerc_cip_main_requirement_parts.rego` (all fourteen standards, the
+  bad-type matrix per fact, through `nerc_cip.main.compliance_report` too) and
+  `tests/test_nerc_cip_simplified_requirement_parts.rego`. Defects they found:
+  - CIP-002, 004, 005 and 012 passed when `bes_cyber_systems`, `personnel`, `electronic_access_points` or
+    `control_center_communications.links` was a string (`count()` of a string is its length), or when a
+    record was not an object (the id lookup raised an error that dropped the finding).
+  - CIP-007 passed with `system_access_controls` absent or wrong-typed (the R5 check was skipped).
+  - CIP-005 read only the EAPs: no remote-access fact was read. R2.1, R2.2 and R2.3 are evaluated now with
+    the facts of `cip_005_electronic_security.rego`.
+  - CIP-006 read only that `physical_security_perimeters` was non-empty; each perimeter now needs
+    `boundary_defined: true`.
+  - Per-system maps and record lists that were null, a number, a boolean or the wrong collection type
+    failed with no finding; each now has an evidence-missing finding.
+  - CIP-015 (`nerc_cip_cip015`): `system_id`, `esp_name` and `documentation_review.reviewer` were bare
+    references and `malicious_comm_detection.tools` was counted (a string passed); `insm.systems: null`
+    left the report undefined.
+  - `nerc.cip.simplified`: the same string-as-list holes, bare `system_id` / `system_name`, and the low
+    impact waiver read `false` as "not supplied".
+  **Breaking for collectors of the product entrypoint:** send `remote_access` (the R2 facts above) and
+  `remote_access_sessions` (`[]` when none), `system_access_controls`, and `boundary_defined` on every
+  perimeter. The required shapes are in the table in `DATA_SOURCES.md`, "Product entrypoint contract".
+- **CIS M365 section 4, deprecated tree** (`benchmarks/cis/saas/m365/exchange_validation.rego`). SPF, DKIM and
+  DMARC as the string `"false"` passed. They pass only as boolean `true`; `is_initial` must be boolean `true` to
+  skip a domain; a non-boolean `mailbox_audit_summary.evaluable` no longer suppresses the not-evaluable finding.
+  The tree stays loadable (benchmark versions are immutable); use `m365_v7/`.
+- **CIS MySQL 8.0** (`benchmarks/cis/mysql/cis_mysql_8.rego`). 2.2 to 2.4 passed when
+  `mysql.startup_options.<flag>` was missing; they pass only on boolean `false`. 4.9 and 8.3 read
+  `mysql.config.skip_grant_tables` / `skip_networking`, passed when missing and failed on the server value
+  `"OFF"`; they pass only on `"OFF"`, as every other `config.*` check does. Missing or mistyped flags are named.
+- **MCP governance** (`governance/mcp/mcp_governance.rego`). With no agent registry (`data/aac/agents`) every
+  agent was authorised (the documented transition state). No registry now means no agent is authorised, with the
+  reason `Agent registry missing ...`. **Breaking for deployments: push `data/aac/agents` before the pin moves.**
+- README: ISO/IEC 42001 and 42005 (was "41901 and 41905").
+
+### Added — ISO/IEC 27017:2026 and ISO/IEC 27018:2019 as deltas on ISO/IEC 27001 (2026-11-27)
+- **`iso_27017.main.compliance_report`** (framework key `iso_27017`, `frameworks/management/iso_27017/`, beside `iso27001`). The second edition of ISO/IEC 27017 (2026-07; replaces the 2015 edition, which is not covered) adds 4 cloud controls marked CLD: 5.38, 5.39, 8.35 and 8.36. The module takes one attested result per control and per role: `input.iso_27017.role` (`customer`, `provider` or `both`; missing or unknown is a finding and `both` is assessed), `input.iso_27017.controls` (control id to role to boolean) and `input.iso_27017.not_applicable` (control id to role to a non-empty reason). Only boolean `true` passes; a missing, null or non-boolean result is a finding naming the control and the role; a result for the role outside the declared one is ignored and listed. `total_controls` is 4. Which role each control addresses is not shown in the public contents and is unverified, so a result is asked for every role in scope.
+- **`iso_27018.main.compliance_report`** (framework key `iso_27018`, `frameworks/privacy/iso_27018/`, beside `iso27701`). ISO/IEC 27018:2019 Annex A has 25 extended controls (A.2.1 to A.12.2) for a public cloud PII processor. `input.iso_27018.public_cloud_pii_processor` must be a boolean (missing or other: a finding and the 25 are assessed; `false`: every control is not applicable with `not_applicable_reason`, `applicable` false and `compliant` false), `input.iso_27018.controls` (id to boolean) and `input.iso_27018.not_applicable` (id to reason). **A newer edition exists and is not covered:** ISO/IEC 27018:2025 (2025-08) is aligned with ISO/IEC 27002:2022 and its Annex A identifiers are not in any public preview found, so they are unverified.
+- **Link to ISO/IEC 27001.** Both modules are deltas: they do not re-evaluate Annex A. Each requires `iso27001_isms_in_place` (boolean): an ISO/IEC 27001 ISMS covering the cloud service is in place; missing, null, non-boolean or false is a finding and `compliant` is false. Run `iso27001.main` for the base.
+- **Licence treatment.** ISO text is copyrighted; the modules carry control identifiers, clause numbers and their own short labels only, with a note in `NOTICE`. `scripts/gen_iso_cloud_index.py` writes both indexes from `scripts/iso_cloud_controls.json` (source URLs, fetch dates, sha256 of the public contents pages, and the list of unverified facts) and is wired into `make check-generated`.
+
 ### Fixed — bad evidence never passes: every yes/no fact passes only as boolean `true` (audit 2026-11-24)
 Breaking for collectors across most of the library. Before this release a fact sent as the string `"false"`, `"no"` or `"true"`, as null, as 0 or 1, or left out could clear a finding, and the report said compliant. Now a yes/no fact passes only as the JSON boolean `true`; a missing, null or wrong-typed fact fails the control and the finding names the problem (`evidence missing: <path> not collected`, `evidence invalid: <path> is not a boolean (got string)`). A number sent as a string no longer passes where a number is required, and a missing number no longer defaults to a passing value. A fact that switches an obligation off must be stated (`false`), never inferred from a missing field. The bad-input harness (`make check-bad-input`) now feeds every entrypoint empty input, string and null versions of every input path its sources read, and mutated copies of its all-pass fixtures: on the previous main it reported 3,101 failures; it reports 0 known failures now, and 361 accepted cases (291 lines in `scripts/bad_input_accepted.txt`), each with a written reason citing the standard, the rule id or the collector contract (`scripts/bad_input_accepted.txt`). The unit-test count rose from 43,926 to 46,565; every test finishes inside the 30-second cap on OPA 1.10.0 as well as 1.22.4 (the long sweeps run in slices, each file with a test that the slices cover the whole set). A valid all-true input still passes as before. Control ids, citations and declared totals are unchanged except where listed under Changed.
+
+### Fixed — breaking: the CRA supply-chain bridge and null CRA sections fail closed (2026-11-30)
+The SLSA string-boolean fix itself landed separately (see the 2026-11-28 audit entry). This entry covers what `cra.main` did around it.
+
+- [ ] `cra.main`: when `data.supply_chain.slsa` is not loaded the bridge used to produce no findings and the supply-chain section read compliant. It now reports "supply-chain evidence not evaluated" and the section fails. The crypto bridge already failed closed when its upstream is absent.
+- [ ] `cra.main`: a null `authorised_representative`, `foss` or `oss_steward` section used to read as "does not apply" (`not f(object.get(null, ...))` is undefined); it is now "not declared". State the applicability fact (`manufacturer_outside_eu`, `claimed_exemption`, the steward threshold facts) as `false` when a module does not apply.
+- Added: `frameworks/compliance/cra/tests/test_cra_all_pass_fixture.rego`, an all-pass `cra.main` input that the bad-input harness mutates, and `test_cra_slsa_not_loaded.rego`.
+
+### Added — drift check and probe for the yes/no evidence rule (2026-11-27)
+`make check-boolean-rule` (part of `make check-coverage`) keeps the boolean rule from drifting. `scripts/check_boolean_rule.py` compares every local copy of the yes/no helper (314 copies in 256 files, 72 reviewed variants in `scripts/boolean_rule_templates/`) with its template after normalising rule and variable names, and fails when a copy changes (a truthiness test instead of `== true`, a dropped `is_boolean` guard, a `not` on a possibly undefined path), when a helper-named rule is in no registry entry, or when an entry points at nothing; `scripts/check_boolean_probe.py` sends HITRUST, CSA CCM, CCPA, SWIFT CSP, NYDFS and the EU CRA every yes/no fact as `"false"`, `"true"`, `"no"` and null and asserts non-compliance, no finding lost against boolean `false`, and a finding that names the problem. No policy changed.
 
 ### Changed — breaking: facts a collector must send, or send with a different type (2026-11-24)
 Check each list against your collector before moving the pin. "Number" means a JSON number, "boolean" a JSON boolean.
@@ -113,6 +278,11 @@ Check each list against your collector before moving the pin. "Number" means a J
 - **NIST SP 800-53 text.** The converters' OSCAL pin moves from v1.5.0 to v1.6.0 (usnistgov/oscal-content `f0de6d8d`, catalog sha256 `64ca6b41…`) because v1.5.0 repeated the SA-15(12) statement under SA-15(13); the policy module was written from the corrected text.
 
 
+### Added — Spain ENS (Real Decreto 311/2022): one result per security measure of the declared category (2026-11-27)
+- **`ens.main.compliance_report`** (framework key `ens`, `frameworks/regional/ens/`, next to `bsi_c5` and `cyber_essentials`). The Esquema Nacional de Seguridad has 73 measures in Anexo II (org 4, op 33, mp 36); the table of Anexo II 2.4 marks each as not applicable, applicable, or applicable with reinforcements per system category, so `total_controls` is 52 (BASICA), 68 (MEDIA) or 73 (ALTA). Each measure is an attested result of the self-assessment (BASICA) or audit (MEDIA, ALTA).
+- **Input a collector or assessor must send:** `input.ens.category` (`"basica"`, `"media"` or `"alta"`; a missing or other value is a finding and ALTA is assessed), `input.ens.measures` (object: id such as `op.acc.6` to boolean; only `true` passes, `false` fails, a missing, null or non-boolean value is a finding naming the id), `input.ens.reinforcements` (object: id to an object of reinforcement to boolean, e.g. `{"op.acc.6": {"R2": true, "R5": true}}`; each `+ Rn` of the category's cell must be `true`, one alternative of a `[R1 o R2]` group must be `true`; cells are read as printed, not cumulatively), optionally `input.ens.not_applicable` (id to a non-empty reason, refused for a measure the table marks n.a. at the category) and `input.ens.programme` (booleans: `security_policy_approved`, `roles_assigned`, `security_responsible_separate`, `applicability_declaration_signed`, `conformity_published`, plus `self_assessment_documented` and `self_assessment_reviewed` at BASICA or `certification_audit_current` and `audit_report_reviewed` at MEDIA and ALTA, each cited to its article). The report has `control_results`, `group_results`, `family_results`, `programme_results` and `passed_controls + failed_controls + not_applicable_controls == total_controls`.
+- **Limits.** Measures the table selects by security dimension are assessed at the category, which can ask for more than the decree when a dimension is lower than the category; the remedy is `not_applicable` with a reason. The conformity certificate's validity period and the certifier's accreditation are in the conformity ITS, not in the decree, and are not modelled. Source and licence: BOE official text, "Basado en datos de la Agencia Estatal Boletín Oficial del Estado"; `scripts/gen_ens_index.py` writes `ens_index.rego` from `scripts/ens_measures.json` (ids, applicability cells, sha256 of the document) and is checked by `make check-generated`.
+
 ### Added — OWASP ASVS 5.0.0: one result per requirement of the declared level (2026-11-26)
 - **`owasp_asvs.main.compliance_report`** (framework key `owasp_asvs`, `governance/owasp_asvs/`, next to `owasp_top10` and `owasp_llm`). The Application Security Verification Standard 5.0.0 (release tag `v5.0.0_release`, 2025-05-30) has 345 requirements in 17 chapters and 80 sections; every requirement carries the lowest level that includes it (70 at L1, 183 at L2, 92 at L3) and the levels are cumulative, so `total_controls` is 70, 253 or 345 for the declared level. Requirements are verified by testing or review, so each is a verifier's attested result.
 - **Input a collector or assessor must send:** `input.owasp_asvs.level` (the JSON number 1, 2 or 3; a missing or other value is a finding and Level 3 is assessed), `input.owasp_asvs.requirements` (object: id such as `V1.2.3` to boolean; only `true` passes, `false` fails, a missing, null or non-boolean value is a finding naming the id) and optionally `input.owasp_asvs.not_applicable` (object: id to a non-empty reason string; counted in `not_applicable_controls`, refused for an id above the declared level, an unknown id, or an id that also has a result). Unknown ids are findings; a result for a real id above the level is ignored and listed in `results_above_level`. The report has `control_results`, `chapter_results` and `passed_controls + failed_controls + not_applicable_controls == total_controls`.
@@ -144,7 +314,6 @@ Check each list against your collector before moving the pin. "Number" means a J
 - `make check-standards` compares `STANDARDS_UPDATE_REGISTRY.md` with `standards.yaml` (`registry_rows`) and checks the counts stated in `docs/FRAMEWORKS.md`; `make check-no-library-tests` rejects a `test_*` rule in a policy file. New registry row: TSA Pipeline Security Directives.
 
 ### Known limits (2026-11-24)
-- SWIFT CSP stays on CSCF v2024.
 - ISO/IEC 27701 stays on the 2019 edition.
 - The published GHCR bundle omits `crosswalk/` until a separate workflow change lands (tracked as its own pull request).
 - `enforcement/git` (the repository's own change-governance gates) is exempt from the metadata check, with the reason recorded in `scripts/check_metadata.py`.
@@ -238,6 +407,7 @@ Breaking for collectors of the frameworks below: facts must be JSON booleans, an
   below the top-level directory>` to `data.<top-level directory>.<path>`; no module reads it.
 - Not changed: the bundle published to GHCR excludes `crosswalk/` and every `*.json`
   (`.github/workflows/publish-ghcr.yml`), so it carries neither the crosswalk packages nor their data.
+
 ### Added — generated JSON Schemas for framework input facts, with a validator (2026-11-22)
 - `schemas/input/<framework key>/schema.json`: one JSON Schema (draft 2020-12) per `data.<key>.main.compliance_report`
   entrypoint for the facts the module reads, with `schemas/index.json` listing every key, its derivation and its
@@ -253,6 +423,7 @@ Breaking for collectors of the frameworks below: facts must be JSON booleans, an
 - `make check-generated` now runs `gen_input_schemas.py --check`: a stale schema fails, and so does a self-test
   (each key's all-pass fixture validates; a re-spelled key and a wrong-typed value are flagged).
 - Docs: `docs/INPUT_SCHEMAS.md`. No policy, entrypoint or report changes.
+
 ### Added — SOC 2: checks for the 12 optional criteria that had none (2026-11-22)
 - `soc2.criteria` now covers every one of the 61 criteria: all 28 criteria of the optional categories are
   evaluated for the categories in scope (was 16). `coverage.optional_criteria_not_mapped` is now empty.
@@ -398,6 +569,7 @@ Breaking for collectors of the frameworks below: facts must be JSON booleans, an
   finding is 99.78 %, which rounded to 100 beside `compliant == false`; it now reports 99.
 - `test_gate_transparent_when_facts_supplied` no longer requires a non-zero percentage from one supplied fact
   (1 of 445 rounds to 0); it requires a passed control and fewer failures than controls.
+
 ### Changed — CISA SCuBA M365 follows ScubaGear v2.0.0: Defender baseline replaced by Security Suite, Defender kept as a deprecated shim (2026-11-21, issue #341)
 
 - `benchmarks/scuba/m365` now implements every active policy of the ScubaGear v2.0.0 baselines (2026-10-22): 109
@@ -697,6 +869,7 @@ the 800-53B Low, Moderate and High baselines and the FedRAMP Rev 5 Low, Moderate
   reaches its 800-53 controls in `crosswalk.correlation` and the OSCAL baseline coverage.
 - Windows Server 2016 / 2019 stay unmapped: DISA retired both in July 2026 and their XCCDF is not in the
   compilation.
+
 ### Added — waivers: required fields, maximum time to live, expiring soon
 
 - `governance/exceptions/waivers.rego` reads optional site settings at `data.waivers.settings`:
@@ -718,6 +891,7 @@ the 800-53B Low, Moderate and High baselines and the FedRAMP Rev 5 Low, Moderate
   `not_reviewed`. An unrecognised status counts as Open, and a report without facts contributes Open rules.
 - Known gap: the crosswalk map predates the rule ids of the current RHEL 10, Ubuntu 24.04 and Windows Server
   2016 / 2019 modules; those rules are reported as unmapped until the map is regenerated.
+
 ### Added — NIST SP 800-53 Rev 5: every Low and Moderate baseline control
 
 The module evaluates 370 ids (was 266): 255 base controls and 115 enhancements, which is every control the
@@ -803,6 +977,7 @@ direction, 18 were incomplete, 11 failed open, 3 mishandled Not Applicable), 31 
 per rule (621 tests). The input contract changed (new fact paths and `input.attest.<key>` attestations, listed in the
 generator table); the collector must follow. `stamp_catalog.py rhel_9` is refused. The derived rhel_10 / Oracle Linux
 modules are unchanged until they are regenerated.
+
 ### Added — per-control results: every control's outcome, passes included
 
 Auditors asked for a record of what passed, not only what failed. `compliance_report` now carries `control_results`:

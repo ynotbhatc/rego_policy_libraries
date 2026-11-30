@@ -1,0 +1,24 @@
+# Variant selector_problem__lib: first registered from benchmarks/cis/windows_10_modular/lib.rego (root rule _selector_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _selectors _profile_malformed _cis_profile
+package boolean_rule_templates.selector_problem__lib
+
+import rego.v1
+
+_selector_problem(key) := sprintf("input.cis_profile is not an object (got %s)", [type_name(input.cis_profile)]) if {
+	key in _selectors
+	_profile_malformed
+}
+
+_selector_problem(key) := sprintf("input.cis_profile.%s is not a boolean (got %s)", [key, type_name(v)]) if {
+	key in _selectors
+	not _profile_malformed
+	v := _cis_profile[key]
+	not is_boolean(v)
+}
+
+_selector_problem(key) := sprintf("input.cis_profile.%s was not stated (state true or false)", [key]) if {
+	key in _selectors
+	not _profile_malformed
+	not key in object.keys(_cis_profile)
+}

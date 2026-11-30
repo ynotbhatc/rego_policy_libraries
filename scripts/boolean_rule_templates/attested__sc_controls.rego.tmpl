@@ -1,0 +1,19 @@
+# Variant attested__sc_controls: first registered from frameworks/federal/nist/sp_800_53/system_communications/sc_controls.rego (root rule _attested).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _val
+package boolean_rule_templates.attested__sc_controls
+
+import rego.v1
+
+_attested(sec) if {
+	a := _val(array.concat(sec, ["attestation"]))
+	is_object(a)
+	object.get(a, "attested", null) == true
+	_nonempty_string(object.get(a, "by", null))
+	_nonempty_string(object.get(a, "date", null))
+}
+
+_nonempty_string(x) if {
+	is_string(x)
+	x != ""
+}

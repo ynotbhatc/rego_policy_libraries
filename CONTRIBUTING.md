@@ -141,7 +141,10 @@ Tests go in a test file (`tests/`, `test_*.rego` or `*_test.rego`) in a package 
 `scripts/check_bad_input_fails.py` evaluates every `compliance_report` entrypoint on input that is empty, null
 or wrongly typed, and on mutated copies of the module's own all-pass test fixtures (a boolean as `"true"`,
 `"false"`, `"no"`, null or missing; a number as a string; a field dropped). A report that still passes is a
-failure. The script's docstring is the full description; what a contributor needs:
+failure. It runs on the framework entrypoints (`<key>/main/compliance_report`) and on every other library
+package that exposes `compliance_report`, `report` or `compliant` (section entrypoints: a framework report does
+not show a section's own verdict). A section's fixtures come from the test files that name `data.<package>`.
+The script's docstring is the full description; what a contributor needs:
 
 - **Give the module an all-pass fixture.** Any object-valued rule in the module's tests on which the entrypoint
   reports a pass is found by evaluation. When a module has levels or profiles (CIS Level 1 and 2, FedRAMP
@@ -157,8 +160,11 @@ failure. The script's docstring is the full description; what a contributor need
   detail says `inert`: add the fixture that reads the fact, or take the unread field out of the fixture. (On a
   further fixture the same finding is printed as `unread` and is not a failure.)
 - **Two lists, never the same case in both.**
-  [`scripts/bad_input_known_failures.txt`](scripts/bad_input_known_failures.txt) is generated
-  (`--write-known`) and is the list to fix. [`scripts/bad_input_accepted.txt`](scripts/bad_input_accepted.txt)
+  [`scripts/bad_input_known_failures.txt`](scripts/bad_input_known_failures.txt) (framework entrypoints) and
+  [`scripts/bad_input_section_known_failures.txt`](scripts/bad_input_section_known_failures.txt) (section
+  entrypoints) are generated (`--write-known`) and are the list to fix. They only shrink: a failure that is not
+  listed fails the check, and so does a listed entry that no longer fails. When you fix a module, run
+  `--write-known` in the same change. [`scripts/bad_input_accepted.txt`](scripts/bad_input_accepted.txt)
   is written by hand and holds behaviour that was reviewed and is right, one
   `<package> <case>: <reason>` per line. The reason is mandatory and must say why: the rule id, audit
   procedure or collector contract that makes a string, a missing fact or an unscored fact correct ("by design"
@@ -168,6 +174,29 @@ failure. The script's docstring is the full description; what a contributor need
   `python3 scripts/check_bad_input_fails.py --lint-accepted`.
 - `--only <package> --verbose` prints, for one module, the fixtures used, every known entry that still fails,
   and every accepted and excused case with its reason.
+
+#### Yes/no facts (`make check-boolean-rule`)
+
+Only the boolean `true` passes a yes/no fact. The product loads the library one file at a time, so a policy file
+cannot import a shared helper: every package carries its own small copy of the helper that reads a fact
+(boolean `false` is the plain finding; missing or null is "evidence missing ... not collected"; any other type is
+"evidence invalid ... is not a boolean (got <type>)"). The copies are kept honest by
+[`scripts/check_boolean_rule.py`](scripts/check_boolean_rule.py) against the reviewed templates in
+`scripts/boolean_rule_templates/` (`manifest.json` says which file carries which template).
+
+To add a yes/no fact to a module that has a helper, call the helper; never write `not input.x` or a bare
+`input.x`. To add the helper to a new package:
+
+1. Copy a template from `scripts/boolean_rule_templates/` (`unmet__cra_authorised_representative` is the one
+   most modules use: `_unmet` appends the evidence note to a finding, `_problem` names it). Rename the helper's
+   rules and variables freely; the field paths are arguments.
+2. Run `python3 scripts/check_boolean_rule.py --write` to register the file, then `--check`. A helper that
+   matches no template becomes a new reviewed template in the same diff; a registered copy that changed is
+   refused unless you pass `--accept-changes`, and the diff of the template shows what changed.
+3. Give the module an all-pass fixture ([Bad input never passes](#bad-input-never-passes-make-check-bad-input)).
+   The probe in `make check-boolean-rule` sends HITRUST, CSA CCM, CCPA, SWIFT CSP, NYDFS and the EU CRA every
+   yes/no fact as `"false"`, `"true"`, `"no"` and null and fails if one of them is compliant, has fewer findings
+   than boolean `false`, or does not name the problem.
 
 ---
 

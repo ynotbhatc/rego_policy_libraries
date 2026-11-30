@@ -1,0 +1,12 @@
+# Variant cv_not_boolean__cis_aks: first registered from benchmarks/cis/aks/cis_aks.rego (root rule _cv_not_boolean).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _cv
+package boolean_rule_templates.cv_not_boolean__cis_aks
+
+import rego.v1
+
+_cv_not_boolean(path) if {
+	v := _cv(path)
+	not is_null(v)
+	not is_boolean(v)
+}
