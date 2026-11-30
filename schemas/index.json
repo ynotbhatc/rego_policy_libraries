@@ -1,11 +1,11 @@
 {
  "generated_by": "scripts/gen_input_schemas.py",
- "entrypoints": 200,
- "with_schema": 200,
+ "entrypoints": 201,
+ "with_schema": 201,
  "by_derivation": {
   "table": 5,
   "manifest": 8,
-  "static-scan+fixture": 140,
+  "static-scan+fixture": 141,
   "paths-only": 47
  },
  "schemas": {
@@ -970,6 +970,15 @@
    "required_paths": 0,
    "source": [
     "frameworks/privacy/iso_27018/"
+   ]
+  },
+  "iso_27018_2025": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/iso_27018_2025/schema.json",
+   "known_paths": 33,
+   "required_paths": 0,
+   "source": [
+    "frameworks/privacy/iso_27018_2025/"
    ]
   },
   "iso_42001": {

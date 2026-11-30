@@ -26,11 +26,12 @@ import rego.v1
 # Place in the library: frameworks/privacy/, beside iso27701 (the PII-management standard built on the same ISMS).
 #
 # EDITION BUILT: ISO/IEC 27018:2019 (second edition, 2019-01), Annex A (normative): 25 extended controls, A.2.1 to A.12.2.
-# A NEWER EDITION EXISTS and is NOT covered: ISO/IEC 27018:2025 (third edition, 2025-08) cancels and replaces the 2019
+# A NEWER EDITION EXISTS and has its own module: ISO/IEC 27018:2025 (third edition, 2025-08) cancels and replaces the 2019
 # edition, is aligned with ISO/IEC 27002:2022, makes Annex A informative and adds an Annex B that maps it to the 2019
-# edition. The public previews of the 2025 edition stop before its Annex A sub-clauses, so its control identifiers are
-# UNVERIFIED and may be renumbered; the 2019 identifiers were the ones that could be checked. Same approach as iso27701,
-# which also builds the 2019 edition and says so.
+# edition. It is framework key iso_27018_2025 (frameworks/privacy/iso_27018_2025/), input under input.iso_27018_2025; its
+# identifiers come from the contents of the CEN draft adoption, and A.11.9 / A.11.10 name their subjects in the reverse
+# order of 2019, so results attested against one edition must not be fed to the other. This 2019 module stays in place
+# for organizations still assessed against the 2019 edition; it is not deprecated.
 #
 # FACTS CHECKED, fetched 2026-11-27 (UTC); URL and sha256 of every file are in scripts/iso_cloud_controls.json:
 #   - DIN's public table of contents of ISO/IEC 27018:2019 lists Annex A with sub-clauses A.1 to A.12 and the control
@@ -45,8 +46,8 @@ import rego.v1
 #     https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27018%7Bed3.0%7Den.pdf
 #   - A vendor's published statement of applicability lists the same 25 identifiers (cross-check only).
 #   - iso.org catalogue pages answered HTTP 403 to automated requests; that was not worked around.
-# UNVERIFIED: the 2025 Annex A identifiers; whether the 2025 edition keeps, renumbers, merges or drops any of the 25; the
-# control text (the full standard is a paid document and no text is reproduced here).
+# UNVERIFIED: the 2025-to-2019 correspondence (Table B.1 of the 2025 edition is not public); the control text (the full
+# standard is a paid document and no text is reproduced here).
 #
 # LICENCE POSITION. ISO/IEC standards are copyrighted and are not licensed for reproduction. This module carries only the
 # identifiers (which locate a control in the owner's own copy of the standard), the clause structure (group numbers) and
@@ -323,7 +324,7 @@ compliance_report := {
 	"framework_key": "iso_27018",
 	"standard_version": "2019",
 	"edition": "second edition, 2019-01",
-	"newer_edition_not_covered": "ISO/IEC 27018:2025 (third edition, 2025-08); its Annex A identifiers are unverified",
+	"newer_edition": "ISO/IEC 27018:2025 (third edition, 2025-08) is framework key iso_27018_2025; A.11.9 and A.11.10 name different subjects in the two editions",
 	"approval": "Not issued or endorsed by ISO or IEC: an independent check set over the assessor's attested results, not a conformity assessment",
 	"attribution": "ISO/IEC 27018:2019 © ISO/IEC; control identifiers and clause numbers only, with this library's own labels; no standard text is reproduced",
 	"applicable": standard_applies,

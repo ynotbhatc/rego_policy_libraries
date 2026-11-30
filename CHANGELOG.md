@@ -8,6 +8,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — ISO/IEC 27018:2025 as a delta on ISO/IEC 27001, beside the 2019 edition (2026-11-29)
+- **`iso_27018_2025.main.compliance_report`** (framework key `iso_27018_2025`, `frameworks/privacy/iso_27018_2025/`, beside `iso_27018`). The third edition of ISO/IEC 27018 (2025-08; cancels and replaces the 2019 edition, aligned with ISO/IEC 27002:2022, Annex A informative, new Annex B correspondence with 2019) has 25 Annex A extended controls, A.2.1 to A.12.2, in 8 groups. Same input and report shape as the 2019 module, under its own key: `input.iso_27018_2025.public_cloud_pii_processor`, `iso27001_isms_in_place`, `controls`, `not_applicable`. Only boolean `true` passes. Findings write `ISO/IEC 27018:2025 <id>`.
+- **Source and limits.** The identifiers come from DIN's public table of contents of the CEN draft adoption prEN ISO/IEC 27018:2026 (E DIN EN ISO/IEC 27018:2026-08, which names ISO/IEC 27018:2025 in its title), a single source, not the purchased ISO text; its clause list 5.1 to 8.34 matches the publisher's ISO preview. Compared title by title with the 2019 contents, A.11.9 and A.11.10 name their subjects in the reverse order (2025: A.11.9 user ID management, A.11.10 records of authorised users), so a 2019 result must not be sent as a 2025 result; the separate input key prevents that by default. Not verified: the 2025-to-2019 correspondence (Table B.1), the ISO/IEC 27002:2022 controls that carry added guidance (Table 1, not evaluated here), and whether iso.org lists the 2019 edition as withdrawn (iso.org blocks scripted fetches). Sources with fetch dates and sha256 in `scripts/iso_cloud_controls.json`; `scripts/gen_iso_cloud_index.py` now writes all three ISO cloud indexes.
+- **The 2019 module stays** (`iso_27018`), not deprecated. Its report field `newer_edition_not_covered` is renamed `newer_edition` and now names the `iso_27018_2025` key.
+
 ### Fixed — audit sweep (2026-11-29): the same two defect classes beyond the audited files
 The #366 sweep table, fixed. A yes/no fact passes only as the boolean `true`; a missing fact the control needs is
 a finding. **Inputs that passed before and now fail are marked (breaking).**

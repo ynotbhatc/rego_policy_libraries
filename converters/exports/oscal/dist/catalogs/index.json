@@ -1,8 +1,8 @@
 {
  "version": "2.5.0",
  "oscal-version": "1.2.3",
- "frameworks": 195,
- "controls": 25106,
+ "frameworks": 196,
+ "controls": 25131,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -836,6 +836,13 @@
    "controls": 25,
    "modules": 1,
    "uuid": "2abe4bfb-2a78-566f-96ed-88e7fb500d9b"
+  },
+  {
+   "framework": "iso_27018_2025",
+   "file": "catalogs/iso_27018_2025.json",
+   "controls": 25,
+   "modules": 1,
+   "uuid": "66e464e6-9a0b-5026-8a1f-1e2fe30dc6ec"
   },
   {
    "framework": "iso_42001",

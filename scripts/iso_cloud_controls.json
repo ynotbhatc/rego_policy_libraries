@@ -63,7 +63,7 @@
    "edition": "2019",
    "edition_label": "second edition, 2019-01",
    "published": "2019-01",
-   "newer_edition": "ISO/IEC 27018:2025, third edition, 2025-08 (cancels and replaces the 2019 edition; aligned with ISO/IEC 27002:2022; Annex A informative; Annex B maps to the 2019 edition). Its Annex A control identifiers are NOT verified here and may be renumbered.",
+   "newer_edition": "ISO/IEC 27018:2025, third edition, 2025-08 (cancels and replaces the 2019 edition; aligned with ISO/IEC 27002:2022; Annex A informative; Annex B maps to the 2019 edition): covered by framework key iso_27018_2025 (frameworks/privacy/iso_27018_2025/). This 2019 module stays in place",
    "replaces": "ISO/IEC 27018:2014 (first edition; the 2019 edition is a minor revision that corrects an editorial mistake in Annex A)",
    "base": "ISO/IEC 27002 (2013 clause structure in the 2019 edition); Annex A adds PII-processor controls grouped by privacy principle (ISO/IEC 29100)",
    "sources": [
@@ -105,8 +105,8 @@
     }
    ],
    "unverified": [
-    "the Annex A control identifiers of the 2025 third edition (its contents stop at the Annex A heading); this module is the 2019 second edition",
-    "whether the 2025 edition keeps, renumbers, merges or drops any of the 25 controls (its Annex B holds the correspondence)",
+    "the 2025 third edition is a separate module (iso_27018_2025); its identifiers come from the contents of the CEN draft adoption, see the iso_27018_2025 section",
+    "the 2025-to-2019 correspondence (Annex B, Table B.1, of the 2025 edition) is not public",
     "the control text (not available in the previews): each of the 25 is one attestation of the declared owner's reading of the standard"
    ],
    "expected": {
@@ -144,6 +144,110 @@
      ["A.11.8", "A.11", "Unique user identifiers"],
      ["A.11.9", "A.11", "Records of authorised users"],
      ["A.11.10", "A.11", "User identifier management"],
+     ["A.11.11", "A.11", "Security measures in the contract"],
+     ["A.11.12", "A.11", "Sub-contracted processing"],
+     ["A.11.13", "A.11", "Reuse of storage space"],
+     ["A.12.1", "A.12", "Location of PII"],
+     ["A.12.2", "A.12", "Intended destination of PII"]
+    ]
+  },
+  "iso_27018_2025": {
+   "standard": "ISO/IEC 27018",
+   "edition": "2025",
+   "edition_label": "third edition, 2025-08",
+   "published": "2025-08",
+   "replaces": "ISO/IEC 27018:2019 (second edition; covered by framework key iso_27018, kept in place). The SIS catalogue lists the 2025 edition as Valid and as replacing the 2019 edition; whether iso.org lists the 2019 edition as withdrawn, and from when, is not verified",
+   "base": "ISO/IEC 27002:2022 (clauses 5 to 8 of this edition follow its 93 controls, 5.1 to 8.34); Annex A (informative in this edition, normative in 2019) adds the PII-processor extended controls, grouped by privacy principle (ISO/IEC 29100)",
+   "sources": [
+    {
+     "what": "Annex A sub-clauses and control identifiers of the 2025 edition: DIN's public table of contents of the draft E DIN EN ISO/IEC 27018:2026-08 (German and English version prEN ISO/IEC 27018:2026, the CEN adoption of ISO/IEC 27018:2025, as its title says). Lists Anhang A (informativ) with A.1 to A.12 and the 25 identifiers A.2.1, A.3.1, A.3.2, A.5.1, A.6.1, A.6.2, A.8.1, A.10.1 to A.10.3, A.11.1 to A.11.13, A.12.1, A.12.2; Anhang B correspondence with ISO/IEC 27018:2019 (Table B.1); clauses 5.1 to 8.34 identical in number to the ISO preview. Titles are in German and are compared, not copied. Single national-body source. DIN stamps each download (PDF ModDate), so the file sha256 differs per fetch; text_sha256 is of `pdftotext -layout` output and is stable across fetches",
+     "url": "https://www.din.de/de/mitwirken/normenausschuesse/nia/entwuerfe/wdc-beuth:din21:403181737/toc-3706490/download",
+     "fetched": "2026-11-29",
+     "sha256": "20afcd110870f9bf8c6503c1e87e90d79f30f10d73540fb3f3eb30bb84e61bbc",
+     "text_sha256": "24634bf8f2ab81e7bd5e33124a1349122878c1703e9adfb19496e8761f0b9eda"
+    },
+    {
+     "what": "Publisher's public preview PDF of ISO/IEC 27018:2025 (VDE Verlag): cover (Third edition, 2025-08); contents (clauses 5.1 to 8.34; Annex A informative, page 22, without sub-clauses; Annex B correspondence with the 2019 edition, page 30); foreword (cancels and replaces the second edition ISO/IEC 27018:2019, technically revised; main changes: aligned with ISO/IEC 27002:2022, Annex B added); scope. The preview stops in clause 3",
+     "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27018%7Bed3.0%7Den.pdf",
+     "fetched": "2026-11-29",
+     "sha256": "347a000d7313c2f0cd9c71fde39d30afe19fff227087ecceed3106788ab26932"
+    },
+    {
+     "what": "DIN's public table of contents of ISO/IEC 27018:2025-08: same clause list; Annex A listed without sub-clauses; DIN stamps each download, so the file sha256 differs per fetch and text_sha256 (of `pdftotext -layout` output) is the reproducible one",
+     "url": "https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:395326191/toc-3646322/download",
+     "fetched": "2026-11-29",
+     "sha256": "bce9b6516be23ae6dd2b23e9e0aa1eaea210bf66f555fae82b384302dd6dc016",
+     "text_sha256": "d5fb5f95fd98851dec1adff4f0e7b64a044635de08234b5c77d0f3370f9296c1"
+    },
+    {
+     "what": "DIN's public table of contents of ISO/IEC 27018:2019 (re-read for the comparison): A.11.9 is records of authorized users and A.11.10 is user ID management in 2019; in the 2025 contents the two subjects are in the other order. The other 23 identifiers name the same subject in both editions; DIN stamps each download, so the file sha256 differs per fetch and text_sha256 (of `pdftotext -layout` output) is the reproducible one",
+     "url": "https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:301539764/toc-3041120/download",
+     "fetched": "2026-11-29",
+     "sha256": "2b68ea45b8facef18f83f75da2949f23d2466d9e98c4406df5a772cf9b4de939",
+     "text_sha256": "c389072c28d39e3bc6d4d58e5b0a14a4312e4137eefc0f994e2f767d3147ee1e"
+    },
+    {
+     "what": "IEC webstore catalogue page: ISO/IEC 27018, Edition 3.0, publication date 2025-08-26",
+     "url": "https://webstore.iec.ch/en/publication/109374",
+     "fetched": "2026-11-29",
+     "sha256": ""
+    },
+    {
+     "what": "Swedish Institute for Standards catalogue page: ISO/IEC 27018:2025, Edition 3, approved 2025-08-26, Status Valid, Replaces ISO/IEC 27018:2019",
+     "url": "https://www.sis.se/en/produkter/information-technology-office-machines/it-security/isoiec-270182025/",
+     "fetched": "2026-11-29",
+     "sha256": ""
+    },
+    {
+     "what": "iso.org catalogue pages (88150, 27018) answered HTTP 403 to automated requests and were not worked around",
+     "url": "https://www.iso.org/standard/88150.html",
+     "fetched": "2026-11-29",
+     "sha256": ""
+    }
+   ],
+   "unverified": [
+    "the published ISO text itself: the Annex A identifiers come from the contents of the CEN draft adoption (prEN ISO/IEC 27018:2026), a single source; an edit at CEN stage or a German-version ordering error cannot be excluded",
+    "the A.11.9 / A.11.10 order: the 2025 contents put user ID management at A.11.9 and records of authorized users at A.11.10, the reverse of 2019; Table B.1 (2025 to 2019 correspondence) is not public, so whether this is a renumbering is not confirmed",
+    "that an identifier kept from 2019 carries the same control content in 2025 (same subject in the contents only); Table B.1 is not public",
+    "which ISO/IEC 27002:2022 controls carry added PII-processor guidance in clauses 5 to 8 (Table 1 of the edition is not public); this delta module does not evaluate them",
+    "the control text (not in any preview): each of the 25 is one attestation of the declared owner's reading of the standard",
+    "whether iso.org lists ISO/IEC 27018:2019 as withdrawn, and the date (iso.org blocks scripted fetches)"
+   ],
+   "expected": {
+    "controls": 25,
+    "groups": 8
+   },
+   "groups": {
+    "A.2": "Consent",
+    "A.3": "Purpose",
+    "A.5": "Minimisation",
+    "A.6": "Use and disclosure",
+    "A.8": "Openness",
+    "A.10": "Accountability",
+    "A.11": "Security",
+    "A.12": "Compliance"
+   },
+   "controls": [
+     ["A.2.1", "A.2", "Help with PII principals' requests"],
+     ["A.3.1", "A.3", "Processing only for the customer's purpose"],
+     ["A.3.2", "A.3", "Processor's own commercial use of PII"],
+     ["A.5.1", "A.5", "Erasure of temporary files"],
+     ["A.6.1", "A.6", "Notice of disclosure requests"],
+     ["A.6.2", "A.6", "Log of PII disclosures"],
+     ["A.8.1", "A.8", "Disclosure of sub-processors"],
+     ["A.10.1", "A.10", "Notice of a PII breach"],
+     ["A.10.2", "A.10", "Retention of security policy records"],
+     ["A.10.3", "A.10", "Return, transfer and disposal of PII"],
+     ["A.11.1", "A.11", "Staff confidentiality commitments"],
+     ["A.11.2", "A.11", "Limits on creating hardcopy"],
+     ["A.11.3", "A.11", "Logging of data restoration"],
+     ["A.11.4", "A.11", "Storage media leaving the premises"],
+     ["A.11.5", "A.11", "Unencrypted portable media and devices"],
+     ["A.11.6", "A.11", "Encryption on public networks"],
+     ["A.11.7", "A.11", "Disposal of hardcopy"],
+     ["A.11.8", "A.11", "Unique user identifiers"],
+     ["A.11.9", "A.11", "User identifier management"],
+     ["A.11.10", "A.11", "Records of authorised users"],
      ["A.11.11", "A.11", "Security measures in the contract"],
      ["A.11.12", "A.11", "Sub-contracted processing"],
      ["A.11.13", "A.11", "Reuse of storage space"],
