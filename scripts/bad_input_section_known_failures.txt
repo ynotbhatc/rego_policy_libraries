@@ -1334,9 +1334,6 @@ cis_windows_server_2022_legacy refs_str_true undefined: compliant is undefined
 cis_windows_server_2025 numstr:registry.HKLM\SOFTWARE\Microsoft\Cryptography\Wintrust\Config.EnableCertPaddingCheck pass: compliant=true score=null
 cis_windows_server_2025.account_policies numstr:registry.HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS.PasswordComplexity pass: compliant=null score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cis_windows_server_2025.account_policies numstr:registry.HKLM\System\CurrentControlSet\Services\Netlogon\Parameters.MaximumPasswordAge pass: compliant=null score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.authorised_representative keys_null pass: compliant=true score=null
-cra.authorised_representative keys_str_num pass: compliant=true score=null
-cra.authorised_representative keys_str_true pass: compliant=true score=null
 cra.conformity_assessment refs_str_false fewer-findings: 4 violations, 5 with every fact boolean false
 cra.conformity_assessment refs_str_no fewer-findings: 4 violations, 5 with every fact boolean false
 cra.conformity_assessment refs_str_true fewer-findings: 4 violations, 5 with every fact boolean false
@@ -1355,9 +1352,6 @@ cra.essential_requirements drop:declaration_of_conformity.notified_body.name pas
 cra.essential_requirements null:declaration_of_conformity.authorised_representative.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cra.essential_requirements null:declaration_of_conformity.manufacturer.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cra.essential_requirements null:declaration_of_conformity.notified_body.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.foss_exclusion keys_null pass: compliant=true score=null
-cra.foss_exclusion keys_str_num pass: compliant=true score=null
-cra.foss_exclusion keys_str_true pass: compliant=true score=null
 cra.incident_reporting boolno:declaration_of_conformity.authorised_representative.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cra.incident_reporting boolno:declaration_of_conformity.manufacturer.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cra.incident_reporting boolno:declaration_of_conformity.notified_body.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
@@ -1388,9 +1382,6 @@ cra.incident_reporting null:declaration_of_conformity.notified_body.name pass: c
 cra.incident_reporting null:oss_steward.actively_exploited_vuln_known pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cra.incident_reporting null:oss_steward.csirt_coordinator_identified pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cra.incident_reporting null:vulnerability_handling.remediation.process_documented pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.oss_steward keys_null pass: compliant=true score=null
-cra.oss_steward keys_str_num pass: compliant=true score=null
-cra.oss_steward keys_str_true pass: compliant=true score=null
 cra.technical_documentation refs_str_false fewer-findings: 14 violations, 15 with every fact boolean false
 cra.technical_documentation refs_str_no fewer-findings: 14 violations, 15 with every fact boolean false
 cra.technical_documentation refs_str_true fewer-findings: 14 violations, 15 with every fact boolean false
