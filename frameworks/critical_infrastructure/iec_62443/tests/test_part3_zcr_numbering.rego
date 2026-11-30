@@ -31,7 +31,7 @@ _facts := {
 _zone := {"name": "z1", "risk_assessment_documented": true, "security_level_defined": true, "security_level": 3, "criticality": "high"}
 
 _pass := {
-	"target_sl": 2,
+	"target_sl": 3,
 	"risk_assessment": object.union({f: true | some f, _ in _facts}, {"review_frequency_months": 12, "third_party_review": true}),
 	"zones": [_zone],
 }
