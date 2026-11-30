@@ -2,7 +2,7 @@
 
 > **Generated** — do not edit by hand. Refresh with `python3 scripts/coverage_report.py > COVERAGE.md`
 
-**1000 of 1082 policy files have tests (92%).** 1701 test files, 82 policies still uncovered.
+**1000 of 1083 policy files have tests (92%).** 1701 test files, 83 policies still uncovered.
 
 ## How far each framework has been validated
 
@@ -125,7 +125,7 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `iec_62443` | experimental |  |  |
 | `irs_1075` | experimental |  |  |
 | `iso27001` | experimental |  |  |
-| `iso27701` | experimental | `frameworks/privacy/iso27701` | Not validated: 108 controls of ISO/IEC 27701:2019 compiled from public secondary sources (publisher preview table of contents, NQA analyses, NIST crosswalk), not checked against the purchased standard; 5 clause 6 ids unconfirmed. Never run on real evidence. |
+| `iso27701` | experimental | `frameworks/privacy/iso27701` | Not validated: 108 items of ISO/IEC 27701:2025 (30 clause 4-10 rows from the publisher preview, 78 Annex A controls corroborated by three public sources), not checked against the purchased standard; the 2019 correspondence is single-source. Never run on real evidence. |
 | `iso_27017` | experimental | `frameworks/management/iso_27017` | Not validated: the control identifiers were read from the publishers' public contents pages, not checked against the purchased standard; 4 cloud controls of the 2026 second edition; which role each control addresses is unverified; the 2015 edition is not covered. Attestation-only delta on ISO/IEC 27001; never run on real evidence. |
 | `iso_27018` | experimental | `frameworks/privacy/iso_27018` | Not validated: the control identifiers were read from the publishers' public contents pages, not checked against the purchased standard; 25 Annex A controls of the 2019 second edition; the 2025 third edition is the separate key iso_27018_2025. Attestation-only delta on ISO/IEC 27001; never run on real evidence. |
 | `iso_27018_2025` | experimental | `frameworks/privacy/iso_27018_2025` | Not validated: the 25 Annex A identifiers of the 2025 third edition were read from DIN's public contents page of the CEN draft adoption prEN ISO/IEC 27018:2026 (single source), not checked against the purchased standard; A.11.9 and A.11.10 are in the reverse order of 2019; the 2025-to-2019 correspondence is not public. Attestation-only delta on ISO/IEC 27001; never run on real evidence. |
@@ -244,9 +244,9 @@ took so two people do not write the same test.
 | `benchmarks/stig` | 20 |
 | `frameworks/federal` | 8 |
 | `benchmarks/sap` | 4 |
+| `frameworks/privacy` | 3 |
 | `frameworks/critical_infrastructure` | 2 |
 | `frameworks/management` | 2 |
-| `frameworks/privacy` | 2 |
 | `enforcement/ansible` | 1 |
 | `enforcement/dockerfile` | 1 |
 | `enforcement/kubernetes` | 1 |
@@ -647,6 +647,12 @@ took so two people do not write the same test.
 <details><summary><code>frameworks/management/iso_27017</code> — 1 file(s)</summary>
 
 - `iso_27017_index.rego`
+
+</details>
+
+<details><summary><code>frameworks/privacy/iso27701</code> — 1 file(s)</summary>
+
+- `iso27701_index.rego`
 
 </details>
 

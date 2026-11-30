@@ -240,7 +240,7 @@ Controls Framework maps, which ones this library covers, and the order we are wo
   the document's own identifiers, fail-closed, tested). The phase order in the gap document is a suggestion,
   not a queue.
 - **Source documents we cannot fetch.** Some rows need a licensed or login-gated document (PCI DSS SAQs,
-  CSA CCM 4.1.0, ISO/IEC 27701:2025, SWIFT CSCF). If you hold a licence that lets you contribute the control
+  CSA CCM 4.1.0, SWIFT CSCF; for ISO/IEC 27701:2025 the ids are in the library from public pages, a licence holder can check the requirement wording). If you hold a licence that lets you contribute the control
   list, say so in the issue.
 - **Collectors and mappings.** The library evaluates facts; it does not gather them. An Ansible or Graph API
   collector that produces the input a module declares (for example a Microsoft 365 tenant dump for the CIS

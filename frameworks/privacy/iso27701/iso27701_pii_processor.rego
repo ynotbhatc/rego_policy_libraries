@@ -18,7 +18,7 @@ package iso27701.pii_processor
 
 import rego.v1
 
-# View over data.iso27701.main: the per-control results of Annex B / clause 8: PII processors.
+# View over data.iso27701.main: the per-control results of ISO/IEC 27701:2025 Annex A Table A.2: PII processors.
 # Every control is evaluated once, in iso27701_main.rego; this package keeps its earlier name and its
 # violations / compliant / compliance_report rules for callers that read one area.
 

@@ -420147,1488 +420147,13 @@
       ],
       "implemented-requirements": [
        {
-        "uuid": "c0533516-8289-5c77-aef6-2a72a1e00522",
-        "control-id": "iso27701-5.2.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Organisational context covers privacy and the PII controller or processor role",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "d7b17173-a8e7-5c60-881b-1d254629778c",
-        "control-id": "iso27701-5.2.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Interested parties with a stake in PII processing and their requirements",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "b76ad516-c866-55b3-af59-cef508b78451",
-        "control-id": "iso27701-5.2.3",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Management system scope covers the processing of PII",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "10da3ccd-8ddf-55bf-b466-d3013aba4e10",
-        "control-id": "iso27701-5.2.4",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Management system run and improved as a privacy information management system",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.2.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "cf9b0e0d-c4c7-5a06-a199-f6a38aeb53d1",
-        "control-id": "iso27701-5.3.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Top management commitment extends to privacy",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.3.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "341fd83e-2fa9-5392-9134-841efe5dfee4",
-        "control-id": "iso27701-5.3.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Policy set covers privacy as well as security",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.3.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "9af04365-ba08-544d-895b-6badf91cf8cc",
-        "control-id": "iso27701-5.3.3",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Roles, responsibilities and authorities for privacy assigned",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.3.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "2b44d02a-4706-5048-8fa6-e9ce81a71c4e",
-        "control-id": "iso27701-5.4.1.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Risk assessment covers privacy risks, including risks to PII principals",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.4.1.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "d597cbf3-28bb-53b0-b819-bf7651dd3cf3",
-        "control-id": "iso27701-5.4.1.3",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Risk treatment and statement of applicability cover the PIMS controls",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.4.1.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "c58833d7-5422-57c0-80e8-a0180cf579f1",
-        "control-id": "iso27701-5.4.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Objectives and plans cover privacy",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.4.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "d2f21fc2-feb1-501f-bf22-c8bbd60cb1d2",
-        "control-id": "iso27701-5.5.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Resources for the PIMS provided",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.5.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "beb35a03-03ac-538d-94ad-7d474887f718",
-        "control-id": "iso27701-5.5.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Competence of people affecting privacy",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.5.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "7fdfa4fe-ca90-56b2-8f42-fdaa4cc496e0",
-        "control-id": "iso27701-5.5.3",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Awareness of the privacy policy and of one's part in it",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.5.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "5455925b-5fb5-500a-89e6-0c9cb6f9e0cc",
-        "control-id": "iso27701-5.5.4",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Internal and external communication on privacy",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.5.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "d8e3c183-7f08-5464-8fe0-a8f44782f667",
-        "control-id": "iso27701-5.5.5",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Documented information for the PIMS controlled",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.5.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "35b546df-45c6-5e90-bda6-743afacd6e1d",
-        "control-id": "iso27701-5.6.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Operational planning and control, including changes affecting PII",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.6.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "470e032f-670b-5d06-af82-6f58652d456c",
-        "control-id": "iso27701-5.6.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Privacy risk assessments carried out at planned intervals",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.6.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "fbd0e60b-9687-55d1-84f7-72ef2eddcdbc",
-        "control-id": "iso27701-5.6.3",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Privacy risk treatment plan carried out",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.6.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "148dd4a2-c02b-5e82-945b-fbe2bf6500f6",
-        "control-id": "iso27701-5.7.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Privacy performance monitored, measured and evaluated",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.7.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "48798e8c-6ea7-5e69-b65c-7458129d07f5",
-        "control-id": "iso27701-5.7.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Internal audits cover the PIMS",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.7.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "139d2c5e-f263-5593-8361-21a4b1f29984",
-        "control-id": "iso27701-5.7.3",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Management reviews cover the PIMS",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.7.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "44ed0d65-4ff8-567f-8874-0daf47ceba54",
-        "control-id": "iso27701-5.8.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Nonconformities corrected, including privacy ones",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.8.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "8dc3c3ef-5e26-5100-957a-e2b10baf21d0",
-        "control-id": "iso27701-5.8.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PIMS continually improved",
-        "props": [
-         {
-          "name": "label",
-          "value": "5.8.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "d6571db4-4678-536e-bb8d-8de78ba552c4",
-        "control-id": "iso27701-6.10.2.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Transfer rules cover PII",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.10.2.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "07e6facc-678b-53c7-a174-14215a40e89c",
-        "control-id": "iso27701-6.10.2.4",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): People with access to PII bound to confidentiality",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.10.2.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "07d44c28-d05f-5ea5-bc56-11674e19678f",
-        "control-id": "iso27701-6.11.1.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII sent over public networks protected",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.11.1.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "49cb6a18-d556-55a9-98e7-43ccba700848",
-        "control-id": "iso27701-6.11.2.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Secure development rules address privacy",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.11.2.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "7b07554a-eb3a-5b1f-9a2e-0044670f9795",
-        "control-id": "iso27701-6.11.2.5",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Systems engineered with privacy by design and by default",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.11.2.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "7339ed64-749e-5d6d-b620-f704aa6c978e",
-        "control-id": "iso27701-6.11.2.7",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Outsourced development held to the same privacy rules",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.11.2.7"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "2786fc08-c7de-544b-826d-e4b40bbd62a5",
-        "control-id": "iso27701-6.11.3.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII not used as test data without protection",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.11.3.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "93424ae7-7d82-5b37-8211-4fd829ef66aa",
-        "control-id": "iso27701-6.12.1.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Supplier security policy covers PII",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.12.1.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "9cf18630-40b1-5364-b8cf-17f74facd389",
-        "control-id": "iso27701-6.12.1.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Supplier agreements carry PII protection terms",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.12.1.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "1653d689-2fa5-5523-a6b5-f8beacb22979",
-        "control-id": "iso27701-6.13.1.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Incident responsibilities cover PII breaches",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.13.1.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "be05ebb1-6b72-50f7-9b6e-ce249817aa0c",
-        "control-id": "iso27701-6.13.1.5",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII breaches responded to, recorded and notified",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.13.1.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "5fcf0c88-0949-5717-b5b6-81006d3d7fa2",
-        "control-id": "iso27701-6.14.2.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Availability of facilities processing PII",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.14.2.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "3aabc470-85c6-580c-ac50-dfc78f7c93b0",
-        "control-id": "iso27701-6.15.1.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Privacy laws and contract terms that apply are identified",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.15.1.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "4b364866-d60f-58fe-95af-c6c45573763c",
-        "control-id": "iso27701-6.15.1.3",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Records of PII processing protected and retained",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.15.1.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "ba22d4ec-142d-5b37-882d-13178427c527",
-        "control-id": "iso27701-6.15.2.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Independent review covers privacy",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.15.2.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "058a05c2-1012-5e68-bc9e-6a1474576029",
-        "control-id": "iso27701-6.15.2.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Adherence to privacy policies reviewed",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.15.2.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "1dcefb92-d844-543a-8a26-46038d8db03c",
-        "control-id": "iso27701-6.15.2.3",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Technical compliance reviews cover PII processing",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.15.2.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "7a3e4c46-1d9d-559b-97bc-19194ae37a62",
-        "control-id": "iso27701-6.2.1.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Security policies address PII protection",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.2.1.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "84d194e1-f387-56da-bf00-a1aaf49ff15b",
-        "control-id": "iso27701-6.3.1.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Privacy roles and a privacy point of contact named",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.3.1.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "55ab4493-5ce1-51c7-8096-572c0b4dd84c",
-        "control-id": "iso27701-6.3.2.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Mobile device rules cover PII",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.3.2.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "162c64de-783d-5359-8e58-317ea968f10d",
-        "control-id": "iso27701-6.3.2.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Teleworking rules cover PII",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.3.2.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "67a4864e-b72d-55df-9d81-8c783bf63e16",
-        "control-id": "iso27701-6.4.2.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Awareness and training cover privacy and breach consequences",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.4.2.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "a032d8cf-c127-5232-8fb1-db0c1b12ef59",
-        "control-id": "iso27701-6.5.2.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Information classification takes PII into account",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.5.2.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "6c62b10a-f7b1-55b3-8ccf-f09ea9018699",
-        "control-id": "iso27701-6.5.2.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): People can recognise PII through labelling",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.5.2.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "bcab06c2-7dee-5443-9d7d-e31cc1b7ce21",
-        "control-id": "iso27701-6.5.3.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Removable media holding PII controlled",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.5.3.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "6889741c-0c15-570c-8b8e-70d8d721b778",
-        "control-id": "iso27701-6.5.3.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Media holding PII disposed of securely",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.5.3.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "8940a6c0-8190-5638-ab7e-104691d21ec3",
-        "control-id": "iso27701-6.5.3.3",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Physical transfer of media holding PII controlled",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.5.3.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "1519af89-906e-586c-8a9e-5d42c06488b1",
-        "control-id": "iso27701-6.6.2.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): User registration and removal on systems processing PII",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.6.2.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "e6b43910-7f93-5fdf-9f7e-e272c124a989",
-        "control-id": "iso27701-6.6.2.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Access to PII provisioned under control",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.6.2.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "274e8110-0530-59ef-afaa-48034c5eb980",
-        "control-id": "iso27701-6.6.4.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Secure log-on to systems processing PII",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.6.4.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "5bb3d5f5-6055-5461-b6ef-d6fc95d7ac6a",
-        "control-id": "iso27701-6.7.1.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Cryptography protects PII",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.7.1.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "b00c7811-80a1-536f-80c2-611d427dab76",
-        "control-id": "iso27701-6.8.2.7",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Equipment holding PII wiped before disposal or reuse",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.8.2.7"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "2564a6e9-3f66-5f1f-b8b3-d64b84938fa0",
-        "control-id": "iso27701-6.8.2.9",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Clear desk and clear screen extend to PII",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.8.2.9"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "42460112-85d9-547a-9844-6a1a1a0b8353",
-        "control-id": "iso27701-6.9.3.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Backups holding PII protected and restorable",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.9.3.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "0e513629-1e37-5db6-bfa1-e4a4eebeaf2f",
-        "control-id": "iso27701-6.9.4.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Processing of PII recorded in event logs",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.9.4.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "7fc0c646-4dd3-53c5-893c-57bc52500276",
-        "control-id": "iso27701-6.9.4.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Logs that hold PII protected",
-        "props": [
-         {
-          "name": "label",
-          "value": "6.9.4.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "c8c6f6f0-e8b3-5ff5-9925-c08104034e19",
-        "control-id": "iso27701-7.2.1",
+        "uuid": "5d059a5d-8f92-59f0-af75-14c2e52158e3",
+        "control-id": "iso27701-A.1.2.2",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Purposes of processing identified and documented",
         "props": [
          {
           "name": "label",
-          "value": "7.2.1"
+          "value": "A.1.2.2"
          },
          {
           "name": "rego-package",
@@ -421647,13 +420172,13 @@
         ]
        },
        {
-        "uuid": "4825c5bb-3297-5f7b-9c03-6d091c220f5c",
-        "control-id": "iso27701-7.2.2",
+        "uuid": "57a8c68e-953b-58a7-b0ab-13fe92ca20ad",
+        "control-id": "iso27701-A.1.2.3",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Lawful basis identified for each purpose",
         "props": [
          {
           "name": "label",
-          "value": "7.2.2"
+          "value": "A.1.2.3"
          },
          {
           "name": "rego-package",
@@ -421672,13 +420197,13 @@
         ]
        },
        {
-        "uuid": "5e5e8fc6-aa41-5a8e-8d10-fb33b27fdb04",
-        "control-id": "iso27701-7.2.3",
+        "uuid": "a5cb9e68-74b4-57f5-ae53-f01f43277bee",
+        "control-id": "iso27701-A.1.2.4",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): When and how consent is sought decided",
         "props": [
          {
           "name": "label",
-          "value": "7.2.3"
+          "value": "A.1.2.4"
          },
          {
           "name": "rego-package",
@@ -421697,13 +420222,13 @@
         ]
        },
        {
-        "uuid": "454e0270-70ef-5c96-9226-627573bbbb63",
-        "control-id": "iso27701-7.2.4",
+        "uuid": "2ef814c5-9672-5789-9260-41af7b673168",
+        "control-id": "iso27701-A.1.2.5",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Consent obtained and kept on record",
         "props": [
          {
           "name": "label",
-          "value": "7.2.4"
+          "value": "A.1.2.5"
          },
          {
           "name": "rego-package",
@@ -421722,13 +420247,13 @@
         ]
        },
        {
-        "uuid": "3d5df3e6-8df5-52a5-9a63-aec36e11c224",
-        "control-id": "iso27701-7.2.5",
+        "uuid": "95ca86ae-a915-5eab-a13f-b9c3ba3d2c8a",
+        "control-id": "iso27701-A.1.2.6",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Privacy impact assessment for new or changed processing",
         "props": [
          {
           "name": "label",
-          "value": "7.2.5"
+          "value": "A.1.2.6"
          },
          {
           "name": "rego-package",
@@ -421747,13 +420272,13 @@
         ]
        },
        {
-        "uuid": "2c3197db-fb77-51cf-8acc-b3d2f533bd59",
-        "control-id": "iso27701-7.2.6",
+        "uuid": "cb4de420-176a-51bb-bbc3-29f9852f5754",
+        "control-id": "iso27701-A.1.2.7",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Processor contracts carry the required terms",
         "props": [
          {
           "name": "label",
-          "value": "7.2.6"
+          "value": "A.1.2.7"
          },
          {
           "name": "rego-package",
@@ -421772,13 +420297,13 @@
         ]
        },
        {
-        "uuid": "7e901fe6-fc95-552a-8fc2-1eef8778313c",
-        "control-id": "iso27701-7.2.7",
+        "uuid": "73cc68cd-eeaa-56ff-aeaf-8eea0877b3a8",
+        "control-id": "iso27701-A.1.2.8",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Joint controller roles agreed",
         "props": [
          {
           "name": "label",
-          "value": "7.2.7"
+          "value": "A.1.2.8"
          },
          {
           "name": "rego-package",
@@ -421797,13 +420322,13 @@
         ]
        },
        {
-        "uuid": "4dc63056-36f5-5002-b93a-02108ed05c89",
-        "control-id": "iso27701-7.2.8",
+        "uuid": "afe021c3-e593-545e-bc53-90f2b5ecbbfb",
+        "control-id": "iso27701-A.1.2.9",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Records of PII processing kept",
         "props": [
          {
           "name": "label",
-          "value": "7.2.8"
+          "value": "A.1.2.9"
          },
          {
           "name": "rego-package",
@@ -421822,238 +420347,13 @@
         ]
        },
        {
-        "uuid": "88233a88-4563-5366-9721-b673f53389d6",
-        "control-id": "iso27701-7.3.1",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Obligations to PII principals determined and met",
-        "props": [
-         {
-          "name": "label",
-          "value": "7.3.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "e02af59c-0736-51a7-8f6d-0b797d0f0082",
-        "control-id": "iso27701-7.3.10",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Automated decisions about principals addressed",
-        "props": [
-         {
-          "name": "label",
-          "value": "7.3.10"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "1aa94e75-83b9-5120-9c4f-81a793847ed8",
-        "control-id": "iso27701-7.3.2",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Information owed to PII principals determined",
-        "props": [
-         {
-          "name": "label",
-          "value": "7.3.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "0d8671d3-74f2-5052-bc0d-ed8153d630af",
-        "control-id": "iso27701-7.3.3",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Clear information given to PII principals",
-        "props": [
-         {
-          "name": "label",
-          "value": "7.3.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "70671438-3a35-5380-b089-da6a5a0c92ba",
-        "control-id": "iso27701-7.3.4",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Way to change or withdraw consent provided",
-        "props": [
-         {
-          "name": "label",
-          "value": "7.3.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "f6dadf45-5d20-5386-bb33-36b6ff38e85a",
-        "control-id": "iso27701-7.3.5",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Way to object to processing provided",
-        "props": [
-         {
-          "name": "label",
-          "value": "7.3.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "201f0a40-f2bf-5f47-a1fe-dd8b0d896f38",
-        "control-id": "iso27701-7.3.6",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Access, correction and erasure handled",
-        "props": [
-         {
-          "name": "label",
-          "value": "7.3.6"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "9922ca1d-033a-5456-b738-813b3dcde35a",
-        "control-id": "iso27701-7.3.7",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Third parties told of corrections, erasures and objections",
-        "props": [
-         {
-          "name": "label",
-          "value": "7.3.7"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "e9e83808-432d-5644-9763-dd19f6136db2",
-        "control-id": "iso27701-7.3.8",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Copy of their PII given to principals on request",
-        "props": [
-         {
-          "name": "label",
-          "value": "7.3.8"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "a5fc8551-5188-58b8-8781-356a0d905264",
-        "control-id": "iso27701-7.3.9",
+        "uuid": "30a02520-a6ad-535a-b4d7-8398f2937544",
+        "control-id": "iso27701-A.1.3.10",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Requests from PII principals handled on time",
         "props": [
          {
           "name": "label",
-          "value": "7.3.9"
+          "value": "A.1.3.10"
          },
          {
           "name": "rego-package",
@@ -422072,13 +420372,263 @@
         ]
        },
        {
-        "uuid": "6eebd9d1-71cf-5640-a69c-901922ee711e",
-        "control-id": "iso27701-7.4.1",
+        "uuid": "208c56e6-5eca-5e60-97b5-e4b7c067df93",
+        "control-id": "iso27701-A.1.3.11",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Automated decisions about principals addressed",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.1.3.11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9644b563-012b-5244-b713-a9e03d9cd2f4",
+        "control-id": "iso27701-A.1.3.2",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Obligations to PII principals determined and met",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.1.3.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "683cff67-7f62-5fc5-b881-933d270d8275",
+        "control-id": "iso27701-A.1.3.3",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Information owed to PII principals determined",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.1.3.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3bc982c2-bb30-5a9f-b6ab-01288a8ae6d5",
+        "control-id": "iso27701-A.1.3.4",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Clear information given to PII principals",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.1.3.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b279a16f-7fb8-57e2-8074-ad59629f671c",
+        "control-id": "iso27701-A.1.3.5",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Way to change or withdraw consent provided",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.1.3.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "bf26bcbe-494c-54f1-9d89-596f8189f2ef",
+        "control-id": "iso27701-A.1.3.6",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Way to object to processing provided",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.1.3.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "237f4a71-faf6-5c4d-85ab-32057d945b7d",
+        "control-id": "iso27701-A.1.3.7",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Access, correction and erasure handled",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.1.3.7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1fbac929-e8f6-5e75-87c2-b7f3be8155c8",
+        "control-id": "iso27701-A.1.3.8",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Third parties told of corrections, erasures and objections",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.1.3.8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "df6645f2-1900-5848-8e2a-082a93502ed9",
+        "control-id": "iso27701-A.1.3.9",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Copy of their PII given to principals on request",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.1.3.9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f4db1499-1c5c-531c-ad0b-d9fc3cec1fce",
+        "control-id": "iso27701-A.1.4.10",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII protected in transmission",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.1.4.10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5dfe48a6-6cf0-5f1c-b59f-c6672421135d",
+        "control-id": "iso27701-A.1.4.2",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Collection limited to what the purpose needs",
         "props": [
          {
           "name": "label",
-          "value": "7.4.1"
+          "value": "A.1.4.2"
          },
          {
           "name": "rego-package",
@@ -422097,13 +420647,13 @@
         ]
        },
        {
-        "uuid": "60eb8356-d2f1-5dcf-a733-8411d2999c7b",
-        "control-id": "iso27701-7.4.2",
+        "uuid": "f3cf56fa-a7f9-55b1-ba4f-eca1be074bd0",
+        "control-id": "iso27701-A.1.4.3",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Processing limited to the stated purposes",
         "props": [
          {
           "name": "label",
-          "value": "7.4.2"
+          "value": "A.1.4.3"
          },
          {
           "name": "rego-package",
@@ -422122,13 +420672,13 @@
         ]
        },
        {
-        "uuid": "77a49b85-0191-5df5-9aa8-a3f15a9167de",
-        "control-id": "iso27701-7.4.3",
+        "uuid": "ca31f56f-8758-59fb-9fea-7f45f4e7779d",
+        "control-id": "iso27701-A.1.4.4",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII kept accurate and of adequate quality",
         "props": [
          {
           "name": "label",
-          "value": "7.4.3"
+          "value": "A.1.4.4"
          },
          {
           "name": "rego-package",
@@ -422147,13 +420697,13 @@
         ]
        },
        {
-        "uuid": "20b1aa0e-828c-593f-9810-b91c5c1737d6",
-        "control-id": "iso27701-7.4.4",
+        "uuid": "a6538005-73dd-5af6-8e37-309145640be7",
+        "control-id": "iso27701-A.1.4.5",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Minimisation objectives set and met",
         "props": [
          {
           "name": "label",
-          "value": "7.4.4"
+          "value": "A.1.4.5"
          },
          {
           "name": "rego-package",
@@ -422172,13 +420722,13 @@
         ]
        },
        {
-        "uuid": "386030f2-6a99-5fe3-8023-c684cf932795",
-        "control-id": "iso27701-7.4.5",
+        "uuid": "3ec6bb5b-a9cb-56bf-8bc8-fc3228251381",
+        "control-id": "iso27701-A.1.4.6",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII de-identified or deleted when processing ends",
         "props": [
          {
           "name": "label",
-          "value": "7.4.5"
+          "value": "A.1.4.6"
          },
          {
           "name": "rego-package",
@@ -422197,13 +420747,13 @@
         ]
        },
        {
-        "uuid": "93e592c2-a516-5529-844e-ab0d1d85dfe6",
-        "control-id": "iso27701-7.4.6",
+        "uuid": "f66d9ddd-f39d-5942-8e6e-2c4a09eb8adf",
+        "control-id": "iso27701-A.1.4.7",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Temporary files holding PII removed",
         "props": [
          {
           "name": "label",
-          "value": "7.4.6"
+          "value": "A.1.4.7"
          },
          {
           "name": "rego-package",
@@ -422222,13 +420772,13 @@
         ]
        },
        {
-        "uuid": "3e152ae2-de57-515e-b8a5-481be6002932",
-        "control-id": "iso27701-7.4.7",
+        "uuid": "5b81a053-3c39-5182-a2ab-d7d0e6d04a00",
+        "control-id": "iso27701-A.1.4.8",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII kept no longer than needed",
         "props": [
          {
           "name": "label",
-          "value": "7.4.7"
+          "value": "A.1.4.8"
          },
          {
           "name": "rego-package",
@@ -422247,13 +420797,13 @@
         ]
        },
        {
-        "uuid": "5f95f70f-9708-5437-875c-7ce73e918569",
-        "control-id": "iso27701-7.4.8",
+        "uuid": "dd02d46e-b7ac-503e-b3fd-5a2f6347506f",
+        "control-id": "iso27701-A.1.4.9",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII disposed of by documented means",
         "props": [
          {
           "name": "label",
-          "value": "7.4.8"
+          "value": "A.1.4.9"
          },
          {
           "name": "rego-package",
@@ -422272,38 +420822,13 @@
         ]
        },
        {
-        "uuid": "68867e22-2ef1-58fa-9571-e06e8ab92865",
-        "control-id": "iso27701-7.4.9",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII protected in transmission",
-        "props": [
-         {
-          "name": "label",
-          "value": "7.4.9"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27701.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "b7de1f28-2d21-5999-b01a-0c280aab8dd4",
-        "control-id": "iso27701-7.5.1",
+        "uuid": "21c6cce7-7c82-5d70-b093-4538e56e7378",
+        "control-id": "iso27701-A.1.5.2",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Basis for cross-border transfer identified",
         "props": [
          {
           "name": "label",
-          "value": "7.5.1"
+          "value": "A.1.5.2"
          },
          {
           "name": "rego-package",
@@ -422322,13 +420847,13 @@
         ]
        },
        {
-        "uuid": "0f592cd8-5f01-51f2-b511-96d086fc8f97",
-        "control-id": "iso27701-7.5.2",
+        "uuid": "3b47db1a-775d-530d-a749-53692069fa78",
+        "control-id": "iso27701-A.1.5.3",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Destinations of transfers listed",
         "props": [
          {
           "name": "label",
-          "value": "7.5.2"
+          "value": "A.1.5.3"
          },
          {
           "name": "rego-package",
@@ -422347,13 +420872,13 @@
         ]
        },
        {
-        "uuid": "b8d23fd0-3975-52d7-9f87-befb6b9c5e04",
-        "control-id": "iso27701-7.5.3",
+        "uuid": "ecfea3f0-8331-5ec3-b26a-62ec0daf7b9d",
+        "control-id": "iso27701-A.1.5.4",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Transfers of PII recorded",
         "props": [
          {
           "name": "label",
-          "value": "7.5.3"
+          "value": "A.1.5.4"
          },
          {
           "name": "rego-package",
@@ -422372,13 +420897,13 @@
         ]
        },
        {
-        "uuid": "cc46e6ca-165e-540d-87d1-0e00a6218bea",
-        "control-id": "iso27701-7.5.4",
+        "uuid": "fe2f3a1d-6924-5c77-96b1-9a6e8eefe30c",
+        "control-id": "iso27701-A.1.5.5",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Disclosures of PII to third parties recorded",
         "props": [
          {
           "name": "label",
-          "value": "7.5.4"
+          "value": "A.1.5.5"
          },
          {
           "name": "rego-package",
@@ -422397,13 +420922,13 @@
         ]
        },
        {
-        "uuid": "0387b681-f112-5357-863c-3cc901ca2922",
-        "control-id": "iso27701-8.2.1",
+        "uuid": "fbd96c7b-f8d4-50f2-ac0f-221a77198c19",
+        "control-id": "iso27701-A.2.2.2",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Customer contract covers the processor's support duties",
         "props": [
          {
           "name": "label",
-          "value": "8.2.1"
+          "value": "A.2.2.2"
          },
          {
           "name": "rego-package",
@@ -422422,13 +420947,13 @@
         ]
        },
        {
-        "uuid": "2d6bbf03-19ea-5278-bf2f-3a05b3c14cef",
-        "control-id": "iso27701-8.2.2",
+        "uuid": "8bfa72ee-6ec0-56ea-81fd-1d035c8f2b2b",
+        "control-id": "iso27701-A.2.2.3",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII processed only for the customer's purposes",
         "props": [
          {
           "name": "label",
-          "value": "8.2.2"
+          "value": "A.2.2.3"
          },
          {
           "name": "rego-package",
@@ -422447,13 +420972,13 @@
         ]
        },
        {
-        "uuid": "8816bdfa-88ad-5704-af45-b6555616dc25",
-        "control-id": "iso27701-8.2.3",
+        "uuid": "1d4cd0d9-e1ea-5820-93f1-c99eb028f17d",
+        "control-id": "iso27701-A.2.2.4",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): No marketing use without the principal's consent",
         "props": [
          {
           "name": "label",
-          "value": "8.2.3"
+          "value": "A.2.2.4"
          },
          {
           "name": "rego-package",
@@ -422472,13 +420997,13 @@
         ]
        },
        {
-        "uuid": "2c72910b-fc64-51a0-95fd-709ae1d0469c",
-        "control-id": "iso27701-8.2.4",
+        "uuid": "e10720f6-d3e9-51fb-84f7-ea9a2b023ad5",
+        "control-id": "iso27701-A.2.2.5",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Customer told when an instruction would break the law",
         "props": [
          {
           "name": "label",
-          "value": "8.2.4"
+          "value": "A.2.2.5"
          },
          {
           "name": "rego-package",
@@ -422497,13 +421022,13 @@
         ]
        },
        {
-        "uuid": "661f148a-30ec-5166-a23f-58a9392725c8",
-        "control-id": "iso27701-8.2.5",
+        "uuid": "08110bd6-24ee-50f2-b70c-f486b7222e33",
+        "control-id": "iso27701-A.2.2.6",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Customer given what it needs to show its own compliance",
         "props": [
          {
           "name": "label",
-          "value": "8.2.5"
+          "value": "A.2.2.6"
          },
          {
           "name": "rego-package",
@@ -422522,13 +421047,13 @@
         ]
        },
        {
-        "uuid": "28b1d223-35f7-51ea-af07-e7c707e8bea9",
-        "control-id": "iso27701-8.2.6",
+        "uuid": "bc50a3a5-5bed-58da-bce8-70fd316cf6d6",
+        "control-id": "iso27701-A.2.2.7",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Records of processing done for the customer kept",
         "props": [
          {
           "name": "label",
-          "value": "8.2.6"
+          "value": "A.2.2.7"
          },
          {
           "name": "rego-package",
@@ -422547,13 +421072,13 @@
         ]
        },
        {
-        "uuid": "4198995a-d995-55b0-889c-5280c7398589",
-        "control-id": "iso27701-8.3.1",
+        "uuid": "efc46e08-8f5c-545d-8257-e699327f4a5a",
+        "control-id": "iso27701-A.2.3.2",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Customer helped to meet its obligations to principals",
         "props": [
          {
           "name": "label",
-          "value": "8.3.1"
+          "value": "A.2.3.2"
          },
          {
           "name": "rego-package",
@@ -422572,13 +421097,13 @@
         ]
        },
        {
-        "uuid": "f748e01c-51f1-5e3e-9560-b238954a699e",
-        "control-id": "iso27701-8.4.1",
+        "uuid": "9f329530-bf20-56cb-9b0b-46cfa3453d98",
+        "control-id": "iso27701-A.2.4.2",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Temporary files holding PII removed",
         "props": [
          {
           "name": "label",
-          "value": "8.4.1"
+          "value": "A.2.4.2"
          },
          {
           "name": "rego-package",
@@ -422597,13 +421122,13 @@
         ]
        },
        {
-        "uuid": "7d73c317-0629-50c0-84cc-088d2a0fdba1",
-        "control-id": "iso27701-8.4.2",
+        "uuid": "464ff0c3-b848-5c02-84e5-46911029bf42",
+        "control-id": "iso27701-A.2.4.3",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII returned, transferred or disposed of at contract end",
         "props": [
          {
           "name": "label",
-          "value": "8.4.2"
+          "value": "A.2.4.3"
          },
          {
           "name": "rego-package",
@@ -422622,13 +421147,13 @@
         ]
        },
        {
-        "uuid": "577666d0-b4ac-5ead-b48c-c34cad866d20",
-        "control-id": "iso27701-8.4.3",
+        "uuid": "ce6f1a19-2de1-54be-9e61-f9d3c8e169ca",
+        "control-id": "iso27701-A.2.4.4",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII protected in transmission",
         "props": [
          {
           "name": "label",
-          "value": "8.4.3"
+          "value": "A.2.4.4"
          },
          {
           "name": "rego-package",
@@ -422647,13 +421172,13 @@
         ]
        },
        {
-        "uuid": "7df21c8d-e48e-5f9a-a514-9e6569113ebd",
-        "control-id": "iso27701-8.5.1",
+        "uuid": "dcd938e9-9cf4-5058-8064-33fc0b1e7e55",
+        "control-id": "iso27701-A.2.5.2",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Customer told of the basis for cross-border transfers",
         "props": [
          {
           "name": "label",
-          "value": "8.5.1"
+          "value": "A.2.5.2"
          },
          {
           "name": "rego-package",
@@ -422672,13 +421197,13 @@
         ]
        },
        {
-        "uuid": "cae69e22-7f6f-5c85-bf8c-18e9ed23b70b",
-        "control-id": "iso27701-8.5.2",
+        "uuid": "092f3861-12a9-5fd8-8ac0-40ed3004ad84",
+        "control-id": "iso27701-A.2.5.3",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Customer told of transfer destinations",
         "props": [
          {
           "name": "label",
-          "value": "8.5.2"
+          "value": "A.2.5.3"
          },
          {
           "name": "rego-package",
@@ -422697,13 +421222,13 @@
         ]
        },
        {
-        "uuid": "890cd6a6-646e-5888-b765-bc8c88b1fc4e",
-        "control-id": "iso27701-8.5.3",
+        "uuid": "072eadfc-b670-5e26-a994-6937023aa5ac",
+        "control-id": "iso27701-A.2.5.4",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Disclosures to third parties recorded",
         "props": [
          {
           "name": "label",
-          "value": "8.5.3"
+          "value": "A.2.5.4"
          },
          {
           "name": "rego-package",
@@ -422722,13 +421247,13 @@
         ]
        },
        {
-        "uuid": "df84e033-4ac4-54fe-9e49-86d1c783260c",
-        "control-id": "iso27701-8.5.4",
+        "uuid": "b8898d95-4fab-51ac-b3a6-63ba1e7dc643",
+        "control-id": "iso27701-A.2.5.5",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Customer told of disclosure requests",
         "props": [
          {
           "name": "label",
-          "value": "8.5.4"
+          "value": "A.2.5.5"
          },
          {
           "name": "rego-package",
@@ -422747,13 +421272,13 @@
         ]
        },
        {
-        "uuid": "461292bd-c272-5fb1-bc2b-d2750f90b136",
-        "control-id": "iso27701-8.5.5",
+        "uuid": "cb03d318-b110-5c10-989d-46e527373001",
+        "control-id": "iso27701-A.2.5.6",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Only legally binding disclosures made",
         "props": [
          {
           "name": "label",
-          "value": "8.5.5"
+          "value": "A.2.5.6"
          },
          {
           "name": "rego-package",
@@ -422772,13 +421297,13 @@
         ]
        },
        {
-        "uuid": "646287a6-ec16-5bd7-8480-2d2220ff399e",
-        "control-id": "iso27701-8.5.6",
+        "uuid": "8ee232b7-8c42-5567-b823-fd0ded7fefb5",
+        "control-id": "iso27701-A.2.5.7",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Subcontractors used disclosed to the customer",
         "props": [
          {
           "name": "label",
-          "value": "8.5.6"
+          "value": "A.2.5.7"
          },
          {
           "name": "rego-package",
@@ -422797,13 +421322,13 @@
         ]
        },
        {
-        "uuid": "b62bab62-fe37-5b95-a7d3-05854242e539",
-        "control-id": "iso27701-8.5.7",
+        "uuid": "7b93fb37-3bc9-5fa2-9576-a02d29049fbc",
+        "control-id": "iso27701-A.2.5.8",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Subcontractors engaged only as the contract allows",
         "props": [
          {
           "name": "label",
-          "value": "8.5.7"
+          "value": "A.2.5.8"
          },
          {
           "name": "rego-package",
@@ -422822,13 +421347,1488 @@
         ]
        },
        {
-        "uuid": "779bd965-f181-5a89-bc06-930712bad3f3",
-        "control-id": "iso27701-8.5.8",
+        "uuid": "99e4d7c3-92aa-572f-994c-7f4e6e401060",
+        "control-id": "iso27701-A.2.5.9",
         "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Customer told before a subcontractor changes",
         "props": [
          {
           "name": "label",
-          "value": "8.5.8"
+          "value": "A.2.5.9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "675be9ac-d500-5463-9bc8-05e32b368338",
+        "control-id": "iso27701-A.3.10",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Supplier agreements carry PII protection terms",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3b67a379-5b38-5dd4-b606-486a24c08ac3",
+        "control-id": "iso27701-A.3.11",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Incident responsibilities cover PII breaches",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9385ab34-b637-56bf-9e19-f2bf2dd905a1",
+        "control-id": "iso27701-A.3.12",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII breaches responded to, recorded and notified",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7d072849-ffc2-506c-b541-b60b9a40a377",
+        "control-id": "iso27701-A.3.13",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Privacy laws and contract terms that apply are identified",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ce9d4c16-225a-58ae-8071-5ae11f1e9f45",
+        "control-id": "iso27701-A.3.14",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Records of PII processing protected and retained",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.14"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1cd3ba56-5b16-5889-bc95-9609e86f0cf9",
+        "control-id": "iso27701-A.3.15",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Independent review covers privacy",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.15"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dcdd5af0-4cdb-56a0-8c97-2b7a3de17d1f",
+        "control-id": "iso27701-A.3.16",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Compliance with privacy and security policies, rules and standards reviewed, including technical review",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.16"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "bb64752d-9661-56c5-ab20-ae7c9e05a4cf",
+        "control-id": "iso27701-A.3.17",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Awareness and training cover privacy and breach consequences",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.17"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "68be3bc9-51ca-5fb3-b45e-17e80e6323a1",
+        "control-id": "iso27701-A.3.18",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): People with access to PII bound to confidentiality",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.18"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "51ee7669-d605-5ca9-be60-65394ba87de0",
+        "control-id": "iso27701-A.3.19",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Clear desk and clear screen extend to PII",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.19"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2b69c58b-6382-5853-a72d-ae333ac7b9f1",
+        "control-id": "iso27701-A.3.20",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Storage media holding PII controlled, disposed of and moved under control",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.20"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "bdbf7c14-159b-5517-843d-130345fccc44",
+        "control-id": "iso27701-A.3.21",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Equipment holding PII wiped before disposal or reuse",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.21"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e4e53d98-db52-5728-a3a8-5beae547110a",
+        "control-id": "iso27701-A.3.22",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Mobile device rules cover PII",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.22"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "79278f2e-7cb6-521c-9f73-a780e238e6b5",
+        "control-id": "iso27701-A.3.23",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Secure log-on to systems processing PII",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.23"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "26bf9363-3e22-576a-a1f9-4d5d6f2ecf9a",
+        "control-id": "iso27701-A.3.24",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Backups holding PII protected and restorable",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.24"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8ba2dd00-c81c-539a-a64d-f68cdcf970a2",
+        "control-id": "iso27701-A.3.25",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Processing of PII logged and the logs that hold PII protected",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.25"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ab137692-885a-5981-832b-c1ffdfd7e01e",
+        "control-id": "iso27701-A.3.26",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Cryptography protects PII",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.26"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6f85a19f-f73f-5c79-82a3-54afa6dd0559",
+        "control-id": "iso27701-A.3.27",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Secure development rules address privacy",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.27"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0433c9a6-d10c-5901-82fc-4a015df0d4cf",
+        "control-id": "iso27701-A.3.28",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII sent over public networks protected",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.28"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "24d14477-0e5d-5bbb-86bc-323225d05788",
+        "control-id": "iso27701-A.3.29",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Systems engineered with privacy by design and by default",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.29"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "25183942-3513-5a34-a57c-e546d31e5e48",
+        "control-id": "iso27701-A.3.3",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Security policies address PII protection",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "178e5df3-cf6f-5cf0-88ea-4e14040a2fc8",
+        "control-id": "iso27701-A.3.30",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Outsourced development held to the same privacy rules",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.30"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c951ce6b-e623-557f-876a-36cc994ee6f8",
+        "control-id": "iso27701-A.3.31",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PII not used as test data without protection",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.31"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8a39113c-3c39-5e77-901f-082cd8ea3de8",
+        "control-id": "iso27701-A.3.4",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Privacy roles and a privacy point of contact named",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2b568210-68c1-563b-8049-8a92ed04d52f",
+        "control-id": "iso27701-A.3.5",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Information classification takes PII into account",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6057f8f8-a4db-5da3-86f5-c56089c31e41",
+        "control-id": "iso27701-A.3.6",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): People can recognise PII through labelling",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "320b760a-57c4-57cb-aa50-fcf27b2660e3",
+        "control-id": "iso27701-A.3.7",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Transfer rules cover PII",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "909a9560-35b4-5670-a8dd-0d383d3bd364",
+        "control-id": "iso27701-A.3.8",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): User registration and removal on systems processing PII",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5eadec5e-f27d-5ac1-862f-285ffeb3ef88",
+        "control-id": "iso27701-A.3.9",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Access to PII provisioned under control",
+        "props": [
+         {
+          "name": "label",
+          "value": "A.3.9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f32077f3-8355-5a30-8e29-d5c0f9f3d61c",
+        "control-id": "iso27701-C.10.1",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): PIMS continually improved",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.10.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e2896d20-186b-5913-9842-880234737221",
+        "control-id": "iso27701-C.10.2",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Nonconformities corrected, including privacy ones",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.10.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3a932f3c-433b-561d-b640-908cd35221a7",
+        "control-id": "iso27701-C.4.1",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Organisational context covers privacy and the PII controller or processor role",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.4.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "65f0b63b-cb93-507b-8746-51ed28ce4b0d",
+        "control-id": "iso27701-C.4.2",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Interested parties with a stake in PII processing and their requirements",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.4.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ab6197b2-7ce7-50ce-a6ba-d39b00d61c4a",
+        "control-id": "iso27701-C.4.3",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Management system scope covers the processing of PII",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.4.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "03c540f7-731d-5e17-9c19-2fc85c533669",
+        "control-id": "iso27701-C.4.4",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Management system run and improved as a privacy information management system",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.4.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6d4c543c-8f3a-5a98-bc5d-85cc88a91551",
+        "control-id": "iso27701-C.5.1",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Top management commitment extends to privacy",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.5.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "120688b5-465e-5582-8658-da3a26e930e2",
+        "control-id": "iso27701-C.5.2",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Policy set covers privacy as well as security",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.5.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "de9c5552-2bf9-572c-a32b-bd545ca0f745",
+        "control-id": "iso27701-C.5.3",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Roles, responsibilities and authorities for privacy assigned",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.5.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "27d182c5-f3ab-5089-8a45-d09a6f04c10c",
+        "control-id": "iso27701-C.6.1.1",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Risks and opportunities for the PIMS identified and addressed",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.6.1.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b7c6f6af-ac79-52ab-9683-b49c041cf732",
+        "control-id": "iso27701-C.6.1.2",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Risk assessment covers privacy risks, including risks to PII principals",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.6.1.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a56b48f0-f7e3-51f4-9ca4-f36dab4f2b86",
+        "control-id": "iso27701-C.6.1.3",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Risk treatment and statement of applicability cover the PIMS controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.6.1.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6c56844b-ffa2-5743-9a21-56968b7112c6",
+        "control-id": "iso27701-C.6.2",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Privacy objectives set and planned",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.6.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ebab9c45-0d10-58cc-9db7-df1eedb0e9eb",
+        "control-id": "iso27701-C.6.3",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Changes to the PIMS planned before they are made",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.6.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f3177344-c1af-5547-87f7-5dfe4cbb0712",
+        "control-id": "iso27701-C.7.1",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Resources for the PIMS provided",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.7.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "67f764ea-1add-533d-9614-64285194171a",
+        "control-id": "iso27701-C.7.2",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Competence of people affecting privacy",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.7.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8c40e1a5-1d29-56b0-8c17-7619e8dc2511",
+        "control-id": "iso27701-C.7.3",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Awareness of the privacy policy and of one's part in it",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.7.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2ebe6484-bad6-5af4-a083-93145fa6d143",
+        "control-id": "iso27701-C.7.4",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Internal and external communication on privacy",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.7.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "03411413-3cb4-56c2-98a7-e3198dd31e21",
+        "control-id": "iso27701-C.7.5.1",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Documented information the PIMS needs is in place",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.7.5.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2a7f3b11-e59f-5981-b815-1d03f33a5785",
+        "control-id": "iso27701-C.7.5.2",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Documented information created and updated under control",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.7.5.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a88b0453-0992-5805-9d62-ad1626b1a464",
+        "control-id": "iso27701-C.7.5.3",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Documented information protected and its use controlled",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.7.5.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c4a6e892-6282-558c-b6b0-851cc1cb4caf",
+        "control-id": "iso27701-C.8.1",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Operational planning and control, including changes affecting PII",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.8.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "132e65b1-195a-5a66-ae36-fbbb76a8275d",
+        "control-id": "iso27701-C.8.2",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Privacy risk assessments carried out at planned intervals",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.8.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c3bea8c4-398b-5e19-b9b1-29fe2d2112e5",
+        "control-id": "iso27701-C.8.3",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Privacy risk treatment plan carried out",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.8.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "db891889-fd4f-52ca-a79e-aa0c8763b306",
+        "control-id": "iso27701-C.9.1",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Privacy performance monitored, measured and evaluated",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.9.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a91f9de1-b540-52c1-afce-a64dc120e74f",
+        "control-id": "iso27701-C.9.2.1",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Internal audits of the PIMS carried out at planned intervals",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.9.2.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c1f47700-56f8-5178-96a4-56f74f205781",
+        "control-id": "iso27701-C.9.2.2",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Internal audit programme defined and followed",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.9.2.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "980338b2-4aac-5c47-970f-f33746ad9a8e",
+        "control-id": "iso27701-C.9.3.1",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Management reviews of the PIMS held at planned intervals",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.9.3.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0aa4cec3-571c-54d4-9a3b-b385db38636c",
+        "control-id": "iso27701-C.9.3.2",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Management review takes the required inputs into account",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.9.3.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27701.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/iso27701/iso27701_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ff2f32c0-ff3a-5644-9180-7362d2f3b198",
+        "control-id": "iso27701-C.9.3.3",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Management review results recorded and acted on",
+        "props": [
+         {
+          "name": "label",
+          "value": "C.9.3.3"
          },
          {
           "name": "rego-package",

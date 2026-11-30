@@ -21,3 +21,6 @@ converters/exports/oscal/profiles/cache/
 
 # scripts/check_standard_releases.py network report (make standards-releases)
 standards-report.json
+
+# Word files built by `make policy-documents-docx` (never committed)
+dist/policy_documents/

@@ -1,4 +1,4 @@
-# ISO/IEC 27701:2019 privacy information management
+# ISO/IEC 27701:2025 privacy information management
 
 **Coverage label: experimental — not validated** (see
 [`scripts/coverage_labels.json`](../../../scripts/coverage_labels.json) and the label table in
@@ -6,45 +6,73 @@
 
 ## Read this before relying on it
 
-- The control list was compiled from public secondary sources: the publisher-distributed preview of the
-  standard's table of contents, two NQA control analyses and the NIST Privacy Framework crosswalk. The sources
-  and the inclusion rule are listed in the header of `iso27701_main.rego`.
-- It has not been checked against the purchased standard. It should be verified against the purchased standard
-  when one is bought. No ISO text is carried: ids are numbers, titles are the library's own paraphrases.
-- Five clause 6 ids are marked `unconfirmed` because the sources disagree on them: 6.3.2.2, 6.12.1.1,
-  6.14.2.1, 6.15.2.2 and 6.15.2.3 (`unconfirmed_ids` in the report, `id_source` per control).
+- This is the **2025 second edition** (published October 2025), a **standalone** management system standard: it
+  no longer extends ISO/IEC 27001 and 27002, and certification does not need a 27001 certificate. The 2019
+  edition (an extension) is what this module covered until 2026-11-27.
+- Nobody working on this library has bought the standard, and the project does not buy paid standards before
+  there is revenue: **bring your own licence**. The ids come from public pages only. No ISO text is carried;
+  titles are the library's own short labels. A holder of the standard can check or supply what is listed under
+  `unverified` in the report and in the header of `iso27701_main.rego`.
+- Every id has a source grade (`source_grade` in each result, `source_grade_counts` in the report; full list
+  with URLs and fetch dates in `scripts/iso27701_2025_index.json`):
+  - `publisher_preview` (30): the clause 4 to 10 rows, shown in the publisher-distributed free preview of the
+    2025 edition (table of contents, foreword).
+  - `corroborated` (78): the Annex A controls, shown identically by three independent public sources (an
+    accreditation body's transition template, two vendor pages), not by the publisher's preview.
 - It has never been run on real evidence.
+- The 2019 id each row corresponds to is kept as `legacy_id_2019` with its own grade (`legacy_grade`). The
+  correspondence rests on one accreditation-body template plus title matching; three 2019 ids have no 2025
+  counterpart and are dropped (`iso27701.index.legacy_2019_dropped`).
 
 ## What it evaluates
 
-One result per control, 108 in all, edition 2019:
+One result per item, 108 in all, edition 2025 (`edition`, `current_edition`, `edition_current: true`):
 
-| group | ids | controls | how decided |
+| group | ids | items | how decided |
 |---|---|---|---|
-| clause 5, requirements extending ISO/IEC 27001 | 5.2.1 to 5.8.2 | 23 | attestation |
-| clause 6, guidance extending ISO/IEC 27002 | 6.2.1.1 to 6.15.2.3 | 36 | 6 from system facts, 30 attestation |
-| Annex A, PII controllers | 7.2.1 to 7.5.4 | 31 | 7.4.9 from system facts, 30 attestation |
-| Annex B, PII processors | 8.2.1 to 8.5.8 | 18 | 8.4.3 from system facts, 17 attestation |
+| clauses 4 to 10, PIMS requirements | `C.4.1` to `C.10.2` | 30 | attestation |
+| Annex A Table A.1, PII controllers | `A.1.2.2` to `A.1.5.5` | 31 | `A.1.4.10` from system facts, 30 attestation |
+| Annex A Table A.2, PII processors | `A.2.2.2` to `A.2.5.9` | 18 | `A.2.4.4` from system facts, 17 attestation |
+| Annex A Table A.3, shared security controls | `A.3.3` to `A.3.31` | 29 | 5 from system facts, 24 attestation |
 
-Each control reports `pass`, `fail`, `evidence_missing` or `not_attested`, the same status values as NIST
-SP 800-53 and TISAX. Missing or mistyped evidence is never a pass. Annex A and Annex B apply unless
-`input.iso27701.scope.pii_controller` / `pii_processor` is the boolean `false`.
+Clause rows carry a `C.` prefix so that no 2025 key can equal a 2019 id.
 
-Input: `input.iso27701.evidence.<area>.<fact>` for the technical controls (see `evidence_spec`),
-`input.iso27701.attestations["<id>"] = {attested: true, by, date}` for the rest. The boolean fields the module
-read before the rebuild (`pims_requirements.*`, `pii_controller.*`, `pii_processor.*`, `data_subject_rights.*`)
-are still read for the control each one evidences (`legacy_inputs`).
+Each item reports `pass`, `fail`, `evidence_missing` or `not_attested`, the same status values as NIST
+SP 800-53 and TISAX. Missing or mistyped evidence is never a pass.
+
+### Input
+
+- `input.iso27701.role`: `"controller"`, `"processor"` or `"both"` (required). Table A.1 applies to controller
+  and both, Table A.2 to processor and both; clause rows and Table A.3 always apply. Missing or invalid: a
+  finding names the field, both roles are assessed and the result is never compliant.
+  `scope.pii_controller` / `scope.pii_processor` are no longer read (a finding names them if present).
+- `input.iso27701.evidence.<area>.<fact>` for the technical controls (see `evidence_spec`).
+- `input.iso27701.attestations["<2025 id>"] = {attested: true, by, date}` for the rest. 2019 ids are not
+  accepted (one 2019 id can map to several 2025 rows and several to one); a finding names the 2025 id(s) that
+  replace an old key.
+- The boolean fields the module read before the 2019 rebuild (`pims_requirements.*`, `pii_controller.*`,
+  `pii_processor.*`, `data_subject_rights.*`) are still read for the control each one evidences
+  (`legacy_inputs`, now keyed by 2025 id; report field `legacy_fact_paths_accepted`).
+
+### Transition
+
+2019 certificates stay valid until the transition ends in October 2028 (certification bodies must have moved
+their clients by 31 October 2028; UKAS and SAC require accredited bodies to have transitioned by 31 October
+2027). Sources differ on the exact day; the module asserts no date. See
+[STANDARDS_UPDATE_REGISTRY.md](../../../STANDARDS_UPDATE_REGISTRY.md).
 
 ## Layout
 
 | file | package | area |
 |---|---|---|
-| `iso27701_main.rego` | `iso27701.main` | control list, evaluation, `compliance_report` |
-| `iso27701_pims_requirements.rego` | `iso27701.pims_requirements` | view: clauses 5 and 6 |
-| `iso27701_pii_controller.rego` | `iso27701.pii_controller` | view: Annex A |
-| `iso27701_pii_processor.rego` | `iso27701.pii_processor` | view: Annex B |
-| `iso27701_data_subject_rights.rego` | `iso27701.data_subject_rights` | view: 7.3.1 to 7.3.10 and 8.3.1 |
+| `iso27701_main.rego` | `iso27701.main` | control list (titles), evaluation, `compliance_report` |
+| `iso27701_index.rego` | `iso27701.index` | generated by `scripts/gen_iso27701_index.py` from `scripts/iso27701_2025_index.json`: ids, roles, grades, 2019 correspondence |
+| `iso27701_pims_requirements.rego` | `iso27701.pims_requirements` | view: clauses 4 to 10 and Table A.3 |
+| `iso27701_pii_controller.rego` | `iso27701.pii_controller` | view: Table A.1 |
+| `iso27701_pii_processor.rego` | `iso27701.pii_processor` | view: Table A.2 |
+| `iso27701_data_subject_rights.rego` | `iso27701.data_subject_rights` | view: A.1.3.2 to A.1.3.11 and A.2.3.2 |
 
 ```bash
 opa eval -d frameworks/privacy/iso27701 -f pretty 'data.iso27701.main.compliance_report.control_result_counts'
+python3 scripts/gen_iso27701_index.py --check
 ```
