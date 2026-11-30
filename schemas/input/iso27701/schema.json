@@ -21,7 +21,7 @@
      "description": "Read in iso27701_main.rego.",
      "type": "object",
      "properties": {
-      "5.2.1": {
+      "A.1.2.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -51,7 +51,7 @@
         }
        }
       },
-      "5.2.2": {
+      "A.1.2.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -81,7 +81,7 @@
         }
        }
       },
-      "5.2.3": {
+      "A.1.2.4": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -111,7 +111,7 @@
         }
        }
       },
-      "5.2.4": {
+      "A.1.2.5": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -141,7 +141,7 @@
         }
        }
       },
-      "5.3.1": {
+      "A.1.2.6": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -171,7 +171,7 @@
         }
        }
       },
-      "5.3.2": {
+      "A.1.2.7": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -201,7 +201,7 @@
         }
        }
       },
-      "5.3.3": {
+      "A.1.2.8": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -231,7 +231,7 @@
         }
        }
       },
-      "5.4.1.2": {
+      "A.1.2.9": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -261,7 +261,7 @@
         }
        }
       },
-      "5.4.1.3": {
+      "A.1.3.10": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -291,7 +291,7 @@
         }
        }
       },
-      "5.4.2": {
+      "A.1.3.11": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -321,7 +321,7 @@
         }
        }
       },
-      "5.5.1": {
+      "A.1.3.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -351,7 +351,7 @@
         }
        }
       },
-      "5.5.2": {
+      "A.1.3.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -381,7 +381,7 @@
         }
        }
       },
-      "5.5.3": {
+      "A.1.3.4": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -411,7 +411,7 @@
         }
        }
       },
-      "5.5.4": {
+      "A.1.3.5": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -441,7 +441,7 @@
         }
        }
       },
-      "5.5.5": {
+      "A.1.3.6": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -471,7 +471,7 @@
         }
        }
       },
-      "5.6.1": {
+      "A.1.3.7": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -501,7 +501,7 @@
         }
        }
       },
-      "5.6.2": {
+      "A.1.3.8": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -531,7 +531,7 @@
         }
        }
       },
-      "5.6.3": {
+      "A.1.3.9": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -561,7 +561,7 @@
         }
        }
       },
-      "5.7.1": {
+      "A.1.4.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -591,7 +591,7 @@
         }
        }
       },
-      "5.7.2": {
+      "A.1.4.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -621,7 +621,7 @@
         }
        }
       },
-      "5.7.3": {
+      "A.1.4.4": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -651,7 +651,7 @@
         }
        }
       },
-      "5.8.1": {
+      "A.1.4.5": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -681,7 +681,7 @@
         }
        }
       },
-      "5.8.2": {
+      "A.1.4.6": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -711,7 +711,7 @@
         }
        }
       },
-      "6.10.2.1": {
+      "A.1.4.7": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -741,7 +741,7 @@
         }
        }
       },
-      "6.10.2.4": {
+      "A.1.4.8": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -771,7 +771,7 @@
         }
        }
       },
-      "6.11.1.2": {
+      "A.1.4.9": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -801,7 +801,7 @@
         }
        }
       },
-      "6.11.2.1": {
+      "A.1.5.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -831,7 +831,7 @@
         }
        }
       },
-      "6.11.2.5": {
+      "A.1.5.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -861,7 +861,7 @@
         }
        }
       },
-      "6.11.2.7": {
+      "A.1.5.4": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -891,7 +891,7 @@
         }
        }
       },
-      "6.11.3.1": {
+      "A.1.5.5": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -921,7 +921,7 @@
         }
        }
       },
-      "6.12.1.1": {
+      "A.2.2.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -951,7 +951,7 @@
         }
        }
       },
-      "6.12.1.2": {
+      "A.2.2.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -981,7 +981,7 @@
         }
        }
       },
-      "6.13.1.1": {
+      "A.2.2.4": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1011,7 +1011,7 @@
         }
        }
       },
-      "6.13.1.5": {
+      "A.2.2.5": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1041,7 +1041,7 @@
         }
        }
       },
-      "6.14.2.1": {
+      "A.2.2.6": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1071,7 +1071,7 @@
         }
        }
       },
-      "6.15.1.1": {
+      "A.2.2.7": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1101,7 +1101,7 @@
         }
        }
       },
-      "6.15.1.3": {
+      "A.2.3.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1131,7 +1131,7 @@
         }
        }
       },
-      "6.15.2.1": {
+      "A.2.4.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1161,7 +1161,7 @@
         }
        }
       },
-      "6.15.2.2": {
+      "A.2.4.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1191,7 +1191,7 @@
         }
        }
       },
-      "6.15.2.3": {
+      "A.2.5.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1221,7 +1221,7 @@
         }
        }
       },
-      "6.2.1.1": {
+      "A.2.5.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1251,7 +1251,7 @@
         }
        }
       },
-      "6.3.1.1": {
+      "A.2.5.4": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1281,7 +1281,7 @@
         }
        }
       },
-      "6.3.2.1": {
+      "A.2.5.5": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1311,7 +1311,7 @@
         }
        }
       },
-      "6.3.2.2": {
+      "A.2.5.6": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1341,7 +1341,7 @@
         }
        }
       },
-      "6.4.2.2": {
+      "A.2.5.7": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1371,7 +1371,7 @@
         }
        }
       },
-      "6.5.2.1": {
+      "A.2.5.8": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1401,7 +1401,7 @@
         }
        }
       },
-      "6.5.2.2": {
+      "A.2.5.9": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1431,7 +1431,7 @@
         }
        }
       },
-      "6.5.3.1": {
+      "A.3.10": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1461,7 +1461,7 @@
         }
        }
       },
-      "6.5.3.2": {
+      "A.3.11": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1491,7 +1491,7 @@
         }
        }
       },
-      "6.5.3.3": {
+      "A.3.12": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1521,7 +1521,7 @@
         }
        }
       },
-      "6.6.2.2": {
+      "A.3.13": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1551,7 +1551,7 @@
         }
        }
       },
-      "6.8.2.7": {
+      "A.3.14": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1581,7 +1581,7 @@
         }
        }
       },
-      "6.8.2.9": {
+      "A.3.15": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1611,7 +1611,7 @@
         }
        }
       },
-      "7.2.1": {
+      "A.3.16": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1641,7 +1641,7 @@
         }
        }
       },
-      "7.2.2": {
+      "A.3.17": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1671,7 +1671,7 @@
         }
        }
       },
-      "7.2.3": {
+      "A.3.18": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1701,7 +1701,7 @@
         }
        }
       },
-      "7.2.4": {
+      "A.3.19": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1731,7 +1731,7 @@
         }
        }
       },
-      "7.2.5": {
+      "A.3.20": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1761,7 +1761,7 @@
         }
        }
       },
-      "7.2.6": {
+      "A.3.21": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1791,7 +1791,7 @@
         }
        }
       },
-      "7.2.7": {
+      "A.3.22": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1821,7 +1821,7 @@
         }
        }
       },
-      "7.2.8": {
+      "A.3.27": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1851,7 +1851,7 @@
         }
        }
       },
-      "7.3.1": {
+      "A.3.28": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1881,7 +1881,7 @@
         }
        }
       },
-      "7.3.10": {
+      "A.3.29": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1911,7 +1911,7 @@
         }
        }
       },
-      "7.3.2": {
+      "A.3.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1941,7 +1941,7 @@
         }
        }
       },
-      "7.3.3": {
+      "A.3.30": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -1971,7 +1971,7 @@
         }
        }
       },
-      "7.3.4": {
+      "A.3.31": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2001,7 +2001,7 @@
         }
        }
       },
-      "7.3.5": {
+      "A.3.4": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2031,7 +2031,7 @@
         }
        }
       },
-      "7.3.6": {
+      "A.3.5": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2061,7 +2061,7 @@
         }
        }
       },
-      "7.3.7": {
+      "A.3.6": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2091,7 +2091,7 @@
         }
        }
       },
-      "7.3.8": {
+      "A.3.7": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2121,7 +2121,7 @@
         }
        }
       },
-      "7.3.9": {
+      "A.3.9": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2151,7 +2151,7 @@
         }
        }
       },
-      "7.4.1": {
+      "C.10.1": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2181,7 +2181,7 @@
         }
        }
       },
-      "7.4.2": {
+      "C.10.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2211,7 +2211,7 @@
         }
        }
       },
-      "7.4.3": {
+      "C.4.1": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2241,7 +2241,7 @@
         }
        }
       },
-      "7.4.4": {
+      "C.4.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2271,7 +2271,7 @@
         }
        }
       },
-      "7.4.5": {
+      "C.4.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2301,7 +2301,7 @@
         }
        }
       },
-      "7.4.6": {
+      "C.4.4": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2331,7 +2331,7 @@
         }
        }
       },
-      "7.4.7": {
+      "C.5.1": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2361,7 +2361,7 @@
         }
        }
       },
-      "7.4.8": {
+      "C.5.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2391,7 +2391,7 @@
         }
        }
       },
-      "7.5.1": {
+      "C.5.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2421,7 +2421,7 @@
         }
        }
       },
-      "7.5.2": {
+      "C.6.1.1": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2451,7 +2451,7 @@
         }
        }
       },
-      "7.5.3": {
+      "C.6.1.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2481,7 +2481,7 @@
         }
        }
       },
-      "7.5.4": {
+      "C.6.1.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2511,7 +2511,7 @@
         }
        }
       },
-      "8.2.1": {
+      "C.6.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2541,7 +2541,7 @@
         }
        }
       },
-      "8.2.2": {
+      "C.6.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2571,7 +2571,7 @@
         }
        }
       },
-      "8.2.3": {
+      "C.7.1": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2601,7 +2601,7 @@
         }
        }
       },
-      "8.2.4": {
+      "C.7.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2631,7 +2631,7 @@
         }
        }
       },
-      "8.2.5": {
+      "C.7.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2661,7 +2661,7 @@
         }
        }
       },
-      "8.2.6": {
+      "C.7.4": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2691,7 +2691,7 @@
         }
        }
       },
-      "8.3.1": {
+      "C.7.5.1": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2721,7 +2721,7 @@
         }
        }
       },
-      "8.4.1": {
+      "C.7.5.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2751,7 +2751,7 @@
         }
        }
       },
-      "8.4.2": {
+      "C.7.5.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2781,7 +2781,7 @@
         }
        }
       },
-      "8.5.1": {
+      "C.8.1": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2811,7 +2811,7 @@
         }
        }
       },
-      "8.5.2": {
+      "C.8.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2841,7 +2841,7 @@
         }
        }
       },
-      "8.5.3": {
+      "C.8.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2871,7 +2871,7 @@
         }
        }
       },
-      "8.5.4": {
+      "C.9.1": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2901,7 +2901,7 @@
         }
        }
       },
-      "8.5.5": {
+      "C.9.2.1": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2931,7 +2931,7 @@
         }
        }
       },
-      "8.5.6": {
+      "C.9.2.2": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2961,7 +2961,7 @@
         }
        }
       },
-      "8.5.7": {
+      "C.9.3.1": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -2991,7 +2991,37 @@
         }
        }
       },
-      "8.5.8": {
+      "C.9.3.2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "attested": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "by": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "Privacy officer"
+         ]
+        },
+        "date": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "2026-11-01"
+         ]
+        }
+       }
+      },
+      "C.9.3.3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
@@ -3184,10 +3214,27 @@
          "type": "number",
          "x-type-source": "fixture",
          "examples": [
-          1.2
+          1.3
          ]
         }
        }
+      }
+     }
+    },
+    "role": {
+     "description": "Read in iso27701_main.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "both"
+     ]
+    },
+    "scope": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "pii_controller": {
+       "description": "Read in iso27701_main.rego."
       }
      }
     }
@@ -3198,406 +3245,410 @@
  "x-known-paths": [
   "iso27701",
   "iso27701.attestations",
-  "iso27701.attestations[\"5.2.1\"]",
-  "iso27701.attestations[\"5.2.1\"].attested",
-  "iso27701.attestations[\"5.2.1\"].by",
-  "iso27701.attestations[\"5.2.1\"].date",
-  "iso27701.attestations[\"5.2.2\"]",
-  "iso27701.attestations[\"5.2.2\"].attested",
-  "iso27701.attestations[\"5.2.2\"].by",
-  "iso27701.attestations[\"5.2.2\"].date",
-  "iso27701.attestations[\"5.2.3\"]",
-  "iso27701.attestations[\"5.2.3\"].attested",
-  "iso27701.attestations[\"5.2.3\"].by",
-  "iso27701.attestations[\"5.2.3\"].date",
-  "iso27701.attestations[\"5.2.4\"]",
-  "iso27701.attestations[\"5.2.4\"].attested",
-  "iso27701.attestations[\"5.2.4\"].by",
-  "iso27701.attestations[\"5.2.4\"].date",
-  "iso27701.attestations[\"5.3.1\"]",
-  "iso27701.attestations[\"5.3.1\"].attested",
-  "iso27701.attestations[\"5.3.1\"].by",
-  "iso27701.attestations[\"5.3.1\"].date",
-  "iso27701.attestations[\"5.3.2\"]",
-  "iso27701.attestations[\"5.3.2\"].attested",
-  "iso27701.attestations[\"5.3.2\"].by",
-  "iso27701.attestations[\"5.3.2\"].date",
-  "iso27701.attestations[\"5.3.3\"]",
-  "iso27701.attestations[\"5.3.3\"].attested",
-  "iso27701.attestations[\"5.3.3\"].by",
-  "iso27701.attestations[\"5.3.3\"].date",
-  "iso27701.attestations[\"5.4.1.2\"]",
-  "iso27701.attestations[\"5.4.1.2\"].attested",
-  "iso27701.attestations[\"5.4.1.2\"].by",
-  "iso27701.attestations[\"5.4.1.2\"].date",
-  "iso27701.attestations[\"5.4.1.3\"]",
-  "iso27701.attestations[\"5.4.1.3\"].attested",
-  "iso27701.attestations[\"5.4.1.3\"].by",
-  "iso27701.attestations[\"5.4.1.3\"].date",
-  "iso27701.attestations[\"5.4.2\"]",
-  "iso27701.attestations[\"5.4.2\"].attested",
-  "iso27701.attestations[\"5.4.2\"].by",
-  "iso27701.attestations[\"5.4.2\"].date",
-  "iso27701.attestations[\"5.5.1\"]",
-  "iso27701.attestations[\"5.5.1\"].attested",
-  "iso27701.attestations[\"5.5.1\"].by",
-  "iso27701.attestations[\"5.5.1\"].date",
-  "iso27701.attestations[\"5.5.2\"]",
-  "iso27701.attestations[\"5.5.2\"].attested",
-  "iso27701.attestations[\"5.5.2\"].by",
-  "iso27701.attestations[\"5.5.2\"].date",
-  "iso27701.attestations[\"5.5.3\"]",
-  "iso27701.attestations[\"5.5.3\"].attested",
-  "iso27701.attestations[\"5.5.3\"].by",
-  "iso27701.attestations[\"5.5.3\"].date",
-  "iso27701.attestations[\"5.5.4\"]",
-  "iso27701.attestations[\"5.5.4\"].attested",
-  "iso27701.attestations[\"5.5.4\"].by",
-  "iso27701.attestations[\"5.5.4\"].date",
-  "iso27701.attestations[\"5.5.5\"]",
-  "iso27701.attestations[\"5.5.5\"].attested",
-  "iso27701.attestations[\"5.5.5\"].by",
-  "iso27701.attestations[\"5.5.5\"].date",
-  "iso27701.attestations[\"5.6.1\"]",
-  "iso27701.attestations[\"5.6.1\"].attested",
-  "iso27701.attestations[\"5.6.1\"].by",
-  "iso27701.attestations[\"5.6.1\"].date",
-  "iso27701.attestations[\"5.6.2\"]",
-  "iso27701.attestations[\"5.6.2\"].attested",
-  "iso27701.attestations[\"5.6.2\"].by",
-  "iso27701.attestations[\"5.6.2\"].date",
-  "iso27701.attestations[\"5.6.3\"]",
-  "iso27701.attestations[\"5.6.3\"].attested",
-  "iso27701.attestations[\"5.6.3\"].by",
-  "iso27701.attestations[\"5.6.3\"].date",
-  "iso27701.attestations[\"5.7.1\"]",
-  "iso27701.attestations[\"5.7.1\"].attested",
-  "iso27701.attestations[\"5.7.1\"].by",
-  "iso27701.attestations[\"5.7.1\"].date",
-  "iso27701.attestations[\"5.7.2\"]",
-  "iso27701.attestations[\"5.7.2\"].attested",
-  "iso27701.attestations[\"5.7.2\"].by",
-  "iso27701.attestations[\"5.7.2\"].date",
-  "iso27701.attestations[\"5.7.3\"]",
-  "iso27701.attestations[\"5.7.3\"].attested",
-  "iso27701.attestations[\"5.7.3\"].by",
-  "iso27701.attestations[\"5.7.3\"].date",
-  "iso27701.attestations[\"5.8.1\"]",
-  "iso27701.attestations[\"5.8.1\"].attested",
-  "iso27701.attestations[\"5.8.1\"].by",
-  "iso27701.attestations[\"5.8.1\"].date",
-  "iso27701.attestations[\"5.8.2\"]",
-  "iso27701.attestations[\"5.8.2\"].attested",
-  "iso27701.attestations[\"5.8.2\"].by",
-  "iso27701.attestations[\"5.8.2\"].date",
-  "iso27701.attestations[\"6.10.2.1\"]",
-  "iso27701.attestations[\"6.10.2.1\"].attested",
-  "iso27701.attestations[\"6.10.2.1\"].by",
-  "iso27701.attestations[\"6.10.2.1\"].date",
-  "iso27701.attestations[\"6.10.2.4\"]",
-  "iso27701.attestations[\"6.10.2.4\"].attested",
-  "iso27701.attestations[\"6.10.2.4\"].by",
-  "iso27701.attestations[\"6.10.2.4\"].date",
-  "iso27701.attestations[\"6.11.1.2\"]",
-  "iso27701.attestations[\"6.11.1.2\"].attested",
-  "iso27701.attestations[\"6.11.1.2\"].by",
-  "iso27701.attestations[\"6.11.1.2\"].date",
-  "iso27701.attestations[\"6.11.2.1\"]",
-  "iso27701.attestations[\"6.11.2.1\"].attested",
-  "iso27701.attestations[\"6.11.2.1\"].by",
-  "iso27701.attestations[\"6.11.2.1\"].date",
-  "iso27701.attestations[\"6.11.2.5\"]",
-  "iso27701.attestations[\"6.11.2.5\"].attested",
-  "iso27701.attestations[\"6.11.2.5\"].by",
-  "iso27701.attestations[\"6.11.2.5\"].date",
-  "iso27701.attestations[\"6.11.2.7\"]",
-  "iso27701.attestations[\"6.11.2.7\"].attested",
-  "iso27701.attestations[\"6.11.2.7\"].by",
-  "iso27701.attestations[\"6.11.2.7\"].date",
-  "iso27701.attestations[\"6.11.3.1\"]",
-  "iso27701.attestations[\"6.11.3.1\"].attested",
-  "iso27701.attestations[\"6.11.3.1\"].by",
-  "iso27701.attestations[\"6.11.3.1\"].date",
-  "iso27701.attestations[\"6.12.1.1\"]",
-  "iso27701.attestations[\"6.12.1.1\"].attested",
-  "iso27701.attestations[\"6.12.1.1\"].by",
-  "iso27701.attestations[\"6.12.1.1\"].date",
-  "iso27701.attestations[\"6.12.1.2\"]",
-  "iso27701.attestations[\"6.12.1.2\"].attested",
-  "iso27701.attestations[\"6.12.1.2\"].by",
-  "iso27701.attestations[\"6.12.1.2\"].date",
-  "iso27701.attestations[\"6.13.1.1\"]",
-  "iso27701.attestations[\"6.13.1.1\"].attested",
-  "iso27701.attestations[\"6.13.1.1\"].by",
-  "iso27701.attestations[\"6.13.1.1\"].date",
-  "iso27701.attestations[\"6.13.1.5\"]",
-  "iso27701.attestations[\"6.13.1.5\"].attested",
-  "iso27701.attestations[\"6.13.1.5\"].by",
-  "iso27701.attestations[\"6.13.1.5\"].date",
-  "iso27701.attestations[\"6.14.2.1\"]",
-  "iso27701.attestations[\"6.14.2.1\"].attested",
-  "iso27701.attestations[\"6.14.2.1\"].by",
-  "iso27701.attestations[\"6.14.2.1\"].date",
-  "iso27701.attestations[\"6.15.1.1\"]",
-  "iso27701.attestations[\"6.15.1.1\"].attested",
-  "iso27701.attestations[\"6.15.1.1\"].by",
-  "iso27701.attestations[\"6.15.1.1\"].date",
-  "iso27701.attestations[\"6.15.1.3\"]",
-  "iso27701.attestations[\"6.15.1.3\"].attested",
-  "iso27701.attestations[\"6.15.1.3\"].by",
-  "iso27701.attestations[\"6.15.1.3\"].date",
-  "iso27701.attestations[\"6.15.2.1\"]",
-  "iso27701.attestations[\"6.15.2.1\"].attested",
-  "iso27701.attestations[\"6.15.2.1\"].by",
-  "iso27701.attestations[\"6.15.2.1\"].date",
-  "iso27701.attestations[\"6.15.2.2\"]",
-  "iso27701.attestations[\"6.15.2.2\"].attested",
-  "iso27701.attestations[\"6.15.2.2\"].by",
-  "iso27701.attestations[\"6.15.2.2\"].date",
-  "iso27701.attestations[\"6.15.2.3\"]",
-  "iso27701.attestations[\"6.15.2.3\"].attested",
-  "iso27701.attestations[\"6.15.2.3\"].by",
-  "iso27701.attestations[\"6.15.2.3\"].date",
-  "iso27701.attestations[\"6.2.1.1\"]",
-  "iso27701.attestations[\"6.2.1.1\"].attested",
-  "iso27701.attestations[\"6.2.1.1\"].by",
-  "iso27701.attestations[\"6.2.1.1\"].date",
-  "iso27701.attestations[\"6.3.1.1\"]",
-  "iso27701.attestations[\"6.3.1.1\"].attested",
-  "iso27701.attestations[\"6.3.1.1\"].by",
-  "iso27701.attestations[\"6.3.1.1\"].date",
-  "iso27701.attestations[\"6.3.2.1\"]",
-  "iso27701.attestations[\"6.3.2.1\"].attested",
-  "iso27701.attestations[\"6.3.2.1\"].by",
-  "iso27701.attestations[\"6.3.2.1\"].date",
-  "iso27701.attestations[\"6.3.2.2\"]",
-  "iso27701.attestations[\"6.3.2.2\"].attested",
-  "iso27701.attestations[\"6.3.2.2\"].by",
-  "iso27701.attestations[\"6.3.2.2\"].date",
-  "iso27701.attestations[\"6.4.2.2\"]",
-  "iso27701.attestations[\"6.4.2.2\"].attested",
-  "iso27701.attestations[\"6.4.2.2\"].by",
-  "iso27701.attestations[\"6.4.2.2\"].date",
-  "iso27701.attestations[\"6.5.2.1\"]",
-  "iso27701.attestations[\"6.5.2.1\"].attested",
-  "iso27701.attestations[\"6.5.2.1\"].by",
-  "iso27701.attestations[\"6.5.2.1\"].date",
-  "iso27701.attestations[\"6.5.2.2\"]",
-  "iso27701.attestations[\"6.5.2.2\"].attested",
-  "iso27701.attestations[\"6.5.2.2\"].by",
-  "iso27701.attestations[\"6.5.2.2\"].date",
-  "iso27701.attestations[\"6.5.3.1\"]",
-  "iso27701.attestations[\"6.5.3.1\"].attested",
-  "iso27701.attestations[\"6.5.3.1\"].by",
-  "iso27701.attestations[\"6.5.3.1\"].date",
-  "iso27701.attestations[\"6.5.3.2\"]",
-  "iso27701.attestations[\"6.5.3.2\"].attested",
-  "iso27701.attestations[\"6.5.3.2\"].by",
-  "iso27701.attestations[\"6.5.3.2\"].date",
-  "iso27701.attestations[\"6.5.3.3\"]",
-  "iso27701.attestations[\"6.5.3.3\"].attested",
-  "iso27701.attestations[\"6.5.3.3\"].by",
-  "iso27701.attestations[\"6.5.3.3\"].date",
-  "iso27701.attestations[\"6.6.2.2\"]",
-  "iso27701.attestations[\"6.6.2.2\"].attested",
-  "iso27701.attestations[\"6.6.2.2\"].by",
-  "iso27701.attestations[\"6.6.2.2\"].date",
-  "iso27701.attestations[\"6.8.2.7\"]",
-  "iso27701.attestations[\"6.8.2.7\"].attested",
-  "iso27701.attestations[\"6.8.2.7\"].by",
-  "iso27701.attestations[\"6.8.2.7\"].date",
-  "iso27701.attestations[\"6.8.2.9\"]",
-  "iso27701.attestations[\"6.8.2.9\"].attested",
-  "iso27701.attestations[\"6.8.2.9\"].by",
-  "iso27701.attestations[\"6.8.2.9\"].date",
-  "iso27701.attestations[\"7.2.1\"]",
-  "iso27701.attestations[\"7.2.1\"].attested",
-  "iso27701.attestations[\"7.2.1\"].by",
-  "iso27701.attestations[\"7.2.1\"].date",
-  "iso27701.attestations[\"7.2.2\"]",
-  "iso27701.attestations[\"7.2.2\"].attested",
-  "iso27701.attestations[\"7.2.2\"].by",
-  "iso27701.attestations[\"7.2.2\"].date",
-  "iso27701.attestations[\"7.2.3\"]",
-  "iso27701.attestations[\"7.2.3\"].attested",
-  "iso27701.attestations[\"7.2.3\"].by",
-  "iso27701.attestations[\"7.2.3\"].date",
-  "iso27701.attestations[\"7.2.4\"]",
-  "iso27701.attestations[\"7.2.4\"].attested",
-  "iso27701.attestations[\"7.2.4\"].by",
-  "iso27701.attestations[\"7.2.4\"].date",
-  "iso27701.attestations[\"7.2.5\"]",
-  "iso27701.attestations[\"7.2.5\"].attested",
-  "iso27701.attestations[\"7.2.5\"].by",
-  "iso27701.attestations[\"7.2.5\"].date",
-  "iso27701.attestations[\"7.2.6\"]",
-  "iso27701.attestations[\"7.2.6\"].attested",
-  "iso27701.attestations[\"7.2.6\"].by",
-  "iso27701.attestations[\"7.2.6\"].date",
-  "iso27701.attestations[\"7.2.7\"]",
-  "iso27701.attestations[\"7.2.7\"].attested",
-  "iso27701.attestations[\"7.2.7\"].by",
-  "iso27701.attestations[\"7.2.7\"].date",
-  "iso27701.attestations[\"7.2.8\"]",
-  "iso27701.attestations[\"7.2.8\"].attested",
-  "iso27701.attestations[\"7.2.8\"].by",
-  "iso27701.attestations[\"7.2.8\"].date",
-  "iso27701.attestations[\"7.3.1\"]",
-  "iso27701.attestations[\"7.3.1\"].attested",
-  "iso27701.attestations[\"7.3.1\"].by",
-  "iso27701.attestations[\"7.3.1\"].date",
-  "iso27701.attestations[\"7.3.10\"]",
-  "iso27701.attestations[\"7.3.10\"].attested",
-  "iso27701.attestations[\"7.3.10\"].by",
-  "iso27701.attestations[\"7.3.10\"].date",
-  "iso27701.attestations[\"7.3.2\"]",
-  "iso27701.attestations[\"7.3.2\"].attested",
-  "iso27701.attestations[\"7.3.2\"].by",
-  "iso27701.attestations[\"7.3.2\"].date",
-  "iso27701.attestations[\"7.3.3\"]",
-  "iso27701.attestations[\"7.3.3\"].attested",
-  "iso27701.attestations[\"7.3.3\"].by",
-  "iso27701.attestations[\"7.3.3\"].date",
-  "iso27701.attestations[\"7.3.4\"]",
-  "iso27701.attestations[\"7.3.4\"].attested",
-  "iso27701.attestations[\"7.3.4\"].by",
-  "iso27701.attestations[\"7.3.4\"].date",
-  "iso27701.attestations[\"7.3.5\"]",
-  "iso27701.attestations[\"7.3.5\"].attested",
-  "iso27701.attestations[\"7.3.5\"].by",
-  "iso27701.attestations[\"7.3.5\"].date",
-  "iso27701.attestations[\"7.3.6\"]",
-  "iso27701.attestations[\"7.3.6\"].attested",
-  "iso27701.attestations[\"7.3.6\"].by",
-  "iso27701.attestations[\"7.3.6\"].date",
-  "iso27701.attestations[\"7.3.7\"]",
-  "iso27701.attestations[\"7.3.7\"].attested",
-  "iso27701.attestations[\"7.3.7\"].by",
-  "iso27701.attestations[\"7.3.7\"].date",
-  "iso27701.attestations[\"7.3.8\"]",
-  "iso27701.attestations[\"7.3.8\"].attested",
-  "iso27701.attestations[\"7.3.8\"].by",
-  "iso27701.attestations[\"7.3.8\"].date",
-  "iso27701.attestations[\"7.3.9\"]",
-  "iso27701.attestations[\"7.3.9\"].attested",
-  "iso27701.attestations[\"7.3.9\"].by",
-  "iso27701.attestations[\"7.3.9\"].date",
-  "iso27701.attestations[\"7.4.1\"]",
-  "iso27701.attestations[\"7.4.1\"].attested",
-  "iso27701.attestations[\"7.4.1\"].by",
-  "iso27701.attestations[\"7.4.1\"].date",
-  "iso27701.attestations[\"7.4.2\"]",
-  "iso27701.attestations[\"7.4.2\"].attested",
-  "iso27701.attestations[\"7.4.2\"].by",
-  "iso27701.attestations[\"7.4.2\"].date",
-  "iso27701.attestations[\"7.4.3\"]",
-  "iso27701.attestations[\"7.4.3\"].attested",
-  "iso27701.attestations[\"7.4.3\"].by",
-  "iso27701.attestations[\"7.4.3\"].date",
-  "iso27701.attestations[\"7.4.4\"]",
-  "iso27701.attestations[\"7.4.4\"].attested",
-  "iso27701.attestations[\"7.4.4\"].by",
-  "iso27701.attestations[\"7.4.4\"].date",
-  "iso27701.attestations[\"7.4.5\"]",
-  "iso27701.attestations[\"7.4.5\"].attested",
-  "iso27701.attestations[\"7.4.5\"].by",
-  "iso27701.attestations[\"7.4.5\"].date",
-  "iso27701.attestations[\"7.4.6\"]",
-  "iso27701.attestations[\"7.4.6\"].attested",
-  "iso27701.attestations[\"7.4.6\"].by",
-  "iso27701.attestations[\"7.4.6\"].date",
-  "iso27701.attestations[\"7.4.7\"]",
-  "iso27701.attestations[\"7.4.7\"].attested",
-  "iso27701.attestations[\"7.4.7\"].by",
-  "iso27701.attestations[\"7.4.7\"].date",
-  "iso27701.attestations[\"7.4.8\"]",
-  "iso27701.attestations[\"7.4.8\"].attested",
-  "iso27701.attestations[\"7.4.8\"].by",
-  "iso27701.attestations[\"7.4.8\"].date",
-  "iso27701.attestations[\"7.5.1\"]",
-  "iso27701.attestations[\"7.5.1\"].attested",
-  "iso27701.attestations[\"7.5.1\"].by",
-  "iso27701.attestations[\"7.5.1\"].date",
-  "iso27701.attestations[\"7.5.2\"]",
-  "iso27701.attestations[\"7.5.2\"].attested",
-  "iso27701.attestations[\"7.5.2\"].by",
-  "iso27701.attestations[\"7.5.2\"].date",
-  "iso27701.attestations[\"7.5.3\"]",
-  "iso27701.attestations[\"7.5.3\"].attested",
-  "iso27701.attestations[\"7.5.3\"].by",
-  "iso27701.attestations[\"7.5.3\"].date",
-  "iso27701.attestations[\"7.5.4\"]",
-  "iso27701.attestations[\"7.5.4\"].attested",
-  "iso27701.attestations[\"7.5.4\"].by",
-  "iso27701.attestations[\"7.5.4\"].date",
-  "iso27701.attestations[\"8.2.1\"]",
-  "iso27701.attestations[\"8.2.1\"].attested",
-  "iso27701.attestations[\"8.2.1\"].by",
-  "iso27701.attestations[\"8.2.1\"].date",
-  "iso27701.attestations[\"8.2.2\"]",
-  "iso27701.attestations[\"8.2.2\"].attested",
-  "iso27701.attestations[\"8.2.2\"].by",
-  "iso27701.attestations[\"8.2.2\"].date",
-  "iso27701.attestations[\"8.2.3\"]",
-  "iso27701.attestations[\"8.2.3\"].attested",
-  "iso27701.attestations[\"8.2.3\"].by",
-  "iso27701.attestations[\"8.2.3\"].date",
-  "iso27701.attestations[\"8.2.4\"]",
-  "iso27701.attestations[\"8.2.4\"].attested",
-  "iso27701.attestations[\"8.2.4\"].by",
-  "iso27701.attestations[\"8.2.4\"].date",
-  "iso27701.attestations[\"8.2.5\"]",
-  "iso27701.attestations[\"8.2.5\"].attested",
-  "iso27701.attestations[\"8.2.5\"].by",
-  "iso27701.attestations[\"8.2.5\"].date",
-  "iso27701.attestations[\"8.2.6\"]",
-  "iso27701.attestations[\"8.2.6\"].attested",
-  "iso27701.attestations[\"8.2.6\"].by",
-  "iso27701.attestations[\"8.2.6\"].date",
-  "iso27701.attestations[\"8.3.1\"]",
-  "iso27701.attestations[\"8.3.1\"].attested",
-  "iso27701.attestations[\"8.3.1\"].by",
-  "iso27701.attestations[\"8.3.1\"].date",
-  "iso27701.attestations[\"8.4.1\"]",
-  "iso27701.attestations[\"8.4.1\"].attested",
-  "iso27701.attestations[\"8.4.1\"].by",
-  "iso27701.attestations[\"8.4.1\"].date",
-  "iso27701.attestations[\"8.4.2\"]",
-  "iso27701.attestations[\"8.4.2\"].attested",
-  "iso27701.attestations[\"8.4.2\"].by",
-  "iso27701.attestations[\"8.4.2\"].date",
-  "iso27701.attestations[\"8.5.1\"]",
-  "iso27701.attestations[\"8.5.1\"].attested",
-  "iso27701.attestations[\"8.5.1\"].by",
-  "iso27701.attestations[\"8.5.1\"].date",
-  "iso27701.attestations[\"8.5.2\"]",
-  "iso27701.attestations[\"8.5.2\"].attested",
-  "iso27701.attestations[\"8.5.2\"].by",
-  "iso27701.attestations[\"8.5.2\"].date",
-  "iso27701.attestations[\"8.5.3\"]",
-  "iso27701.attestations[\"8.5.3\"].attested",
-  "iso27701.attestations[\"8.5.3\"].by",
-  "iso27701.attestations[\"8.5.3\"].date",
-  "iso27701.attestations[\"8.5.4\"]",
-  "iso27701.attestations[\"8.5.4\"].attested",
-  "iso27701.attestations[\"8.5.4\"].by",
-  "iso27701.attestations[\"8.5.4\"].date",
-  "iso27701.attestations[\"8.5.5\"]",
-  "iso27701.attestations[\"8.5.5\"].attested",
-  "iso27701.attestations[\"8.5.5\"].by",
-  "iso27701.attestations[\"8.5.5\"].date",
-  "iso27701.attestations[\"8.5.6\"]",
-  "iso27701.attestations[\"8.5.6\"].attested",
-  "iso27701.attestations[\"8.5.6\"].by",
-  "iso27701.attestations[\"8.5.6\"].date",
-  "iso27701.attestations[\"8.5.7\"]",
-  "iso27701.attestations[\"8.5.7\"].attested",
-  "iso27701.attestations[\"8.5.7\"].by",
-  "iso27701.attestations[\"8.5.7\"].date",
-  "iso27701.attestations[\"8.5.8\"]",
-  "iso27701.attestations[\"8.5.8\"].attested",
-  "iso27701.attestations[\"8.5.8\"].by",
-  "iso27701.attestations[\"8.5.8\"].date",
+  "iso27701.attestations[\"A.1.2.2\"]",
+  "iso27701.attestations[\"A.1.2.2\"].attested",
+  "iso27701.attestations[\"A.1.2.2\"].by",
+  "iso27701.attestations[\"A.1.2.2\"].date",
+  "iso27701.attestations[\"A.1.2.3\"]",
+  "iso27701.attestations[\"A.1.2.3\"].attested",
+  "iso27701.attestations[\"A.1.2.3\"].by",
+  "iso27701.attestations[\"A.1.2.3\"].date",
+  "iso27701.attestations[\"A.1.2.4\"]",
+  "iso27701.attestations[\"A.1.2.4\"].attested",
+  "iso27701.attestations[\"A.1.2.4\"].by",
+  "iso27701.attestations[\"A.1.2.4\"].date",
+  "iso27701.attestations[\"A.1.2.5\"]",
+  "iso27701.attestations[\"A.1.2.5\"].attested",
+  "iso27701.attestations[\"A.1.2.5\"].by",
+  "iso27701.attestations[\"A.1.2.5\"].date",
+  "iso27701.attestations[\"A.1.2.6\"]",
+  "iso27701.attestations[\"A.1.2.6\"].attested",
+  "iso27701.attestations[\"A.1.2.6\"].by",
+  "iso27701.attestations[\"A.1.2.6\"].date",
+  "iso27701.attestations[\"A.1.2.7\"]",
+  "iso27701.attestations[\"A.1.2.7\"].attested",
+  "iso27701.attestations[\"A.1.2.7\"].by",
+  "iso27701.attestations[\"A.1.2.7\"].date",
+  "iso27701.attestations[\"A.1.2.8\"]",
+  "iso27701.attestations[\"A.1.2.8\"].attested",
+  "iso27701.attestations[\"A.1.2.8\"].by",
+  "iso27701.attestations[\"A.1.2.8\"].date",
+  "iso27701.attestations[\"A.1.2.9\"]",
+  "iso27701.attestations[\"A.1.2.9\"].attested",
+  "iso27701.attestations[\"A.1.2.9\"].by",
+  "iso27701.attestations[\"A.1.2.9\"].date",
+  "iso27701.attestations[\"A.1.3.10\"]",
+  "iso27701.attestations[\"A.1.3.10\"].attested",
+  "iso27701.attestations[\"A.1.3.10\"].by",
+  "iso27701.attestations[\"A.1.3.10\"].date",
+  "iso27701.attestations[\"A.1.3.11\"]",
+  "iso27701.attestations[\"A.1.3.11\"].attested",
+  "iso27701.attestations[\"A.1.3.11\"].by",
+  "iso27701.attestations[\"A.1.3.11\"].date",
+  "iso27701.attestations[\"A.1.3.2\"]",
+  "iso27701.attestations[\"A.1.3.2\"].attested",
+  "iso27701.attestations[\"A.1.3.2\"].by",
+  "iso27701.attestations[\"A.1.3.2\"].date",
+  "iso27701.attestations[\"A.1.3.3\"]",
+  "iso27701.attestations[\"A.1.3.3\"].attested",
+  "iso27701.attestations[\"A.1.3.3\"].by",
+  "iso27701.attestations[\"A.1.3.3\"].date",
+  "iso27701.attestations[\"A.1.3.4\"]",
+  "iso27701.attestations[\"A.1.3.4\"].attested",
+  "iso27701.attestations[\"A.1.3.4\"].by",
+  "iso27701.attestations[\"A.1.3.4\"].date",
+  "iso27701.attestations[\"A.1.3.5\"]",
+  "iso27701.attestations[\"A.1.3.5\"].attested",
+  "iso27701.attestations[\"A.1.3.5\"].by",
+  "iso27701.attestations[\"A.1.3.5\"].date",
+  "iso27701.attestations[\"A.1.3.6\"]",
+  "iso27701.attestations[\"A.1.3.6\"].attested",
+  "iso27701.attestations[\"A.1.3.6\"].by",
+  "iso27701.attestations[\"A.1.3.6\"].date",
+  "iso27701.attestations[\"A.1.3.7\"]",
+  "iso27701.attestations[\"A.1.3.7\"].attested",
+  "iso27701.attestations[\"A.1.3.7\"].by",
+  "iso27701.attestations[\"A.1.3.7\"].date",
+  "iso27701.attestations[\"A.1.3.8\"]",
+  "iso27701.attestations[\"A.1.3.8\"].attested",
+  "iso27701.attestations[\"A.1.3.8\"].by",
+  "iso27701.attestations[\"A.1.3.8\"].date",
+  "iso27701.attestations[\"A.1.3.9\"]",
+  "iso27701.attestations[\"A.1.3.9\"].attested",
+  "iso27701.attestations[\"A.1.3.9\"].by",
+  "iso27701.attestations[\"A.1.3.9\"].date",
+  "iso27701.attestations[\"A.1.4.2\"]",
+  "iso27701.attestations[\"A.1.4.2\"].attested",
+  "iso27701.attestations[\"A.1.4.2\"].by",
+  "iso27701.attestations[\"A.1.4.2\"].date",
+  "iso27701.attestations[\"A.1.4.3\"]",
+  "iso27701.attestations[\"A.1.4.3\"].attested",
+  "iso27701.attestations[\"A.1.4.3\"].by",
+  "iso27701.attestations[\"A.1.4.3\"].date",
+  "iso27701.attestations[\"A.1.4.4\"]",
+  "iso27701.attestations[\"A.1.4.4\"].attested",
+  "iso27701.attestations[\"A.1.4.4\"].by",
+  "iso27701.attestations[\"A.1.4.4\"].date",
+  "iso27701.attestations[\"A.1.4.5\"]",
+  "iso27701.attestations[\"A.1.4.5\"].attested",
+  "iso27701.attestations[\"A.1.4.5\"].by",
+  "iso27701.attestations[\"A.1.4.5\"].date",
+  "iso27701.attestations[\"A.1.4.6\"]",
+  "iso27701.attestations[\"A.1.4.6\"].attested",
+  "iso27701.attestations[\"A.1.4.6\"].by",
+  "iso27701.attestations[\"A.1.4.6\"].date",
+  "iso27701.attestations[\"A.1.4.7\"]",
+  "iso27701.attestations[\"A.1.4.7\"].attested",
+  "iso27701.attestations[\"A.1.4.7\"].by",
+  "iso27701.attestations[\"A.1.4.7\"].date",
+  "iso27701.attestations[\"A.1.4.8\"]",
+  "iso27701.attestations[\"A.1.4.8\"].attested",
+  "iso27701.attestations[\"A.1.4.8\"].by",
+  "iso27701.attestations[\"A.1.4.8\"].date",
+  "iso27701.attestations[\"A.1.4.9\"]",
+  "iso27701.attestations[\"A.1.4.9\"].attested",
+  "iso27701.attestations[\"A.1.4.9\"].by",
+  "iso27701.attestations[\"A.1.4.9\"].date",
+  "iso27701.attestations[\"A.1.5.2\"]",
+  "iso27701.attestations[\"A.1.5.2\"].attested",
+  "iso27701.attestations[\"A.1.5.2\"].by",
+  "iso27701.attestations[\"A.1.5.2\"].date",
+  "iso27701.attestations[\"A.1.5.3\"]",
+  "iso27701.attestations[\"A.1.5.3\"].attested",
+  "iso27701.attestations[\"A.1.5.3\"].by",
+  "iso27701.attestations[\"A.1.5.3\"].date",
+  "iso27701.attestations[\"A.1.5.4\"]",
+  "iso27701.attestations[\"A.1.5.4\"].attested",
+  "iso27701.attestations[\"A.1.5.4\"].by",
+  "iso27701.attestations[\"A.1.5.4\"].date",
+  "iso27701.attestations[\"A.1.5.5\"]",
+  "iso27701.attestations[\"A.1.5.5\"].attested",
+  "iso27701.attestations[\"A.1.5.5\"].by",
+  "iso27701.attestations[\"A.1.5.5\"].date",
+  "iso27701.attestations[\"A.2.2.2\"]",
+  "iso27701.attestations[\"A.2.2.2\"].attested",
+  "iso27701.attestations[\"A.2.2.2\"].by",
+  "iso27701.attestations[\"A.2.2.2\"].date",
+  "iso27701.attestations[\"A.2.2.3\"]",
+  "iso27701.attestations[\"A.2.2.3\"].attested",
+  "iso27701.attestations[\"A.2.2.3\"].by",
+  "iso27701.attestations[\"A.2.2.3\"].date",
+  "iso27701.attestations[\"A.2.2.4\"]",
+  "iso27701.attestations[\"A.2.2.4\"].attested",
+  "iso27701.attestations[\"A.2.2.4\"].by",
+  "iso27701.attestations[\"A.2.2.4\"].date",
+  "iso27701.attestations[\"A.2.2.5\"]",
+  "iso27701.attestations[\"A.2.2.5\"].attested",
+  "iso27701.attestations[\"A.2.2.5\"].by",
+  "iso27701.attestations[\"A.2.2.5\"].date",
+  "iso27701.attestations[\"A.2.2.6\"]",
+  "iso27701.attestations[\"A.2.2.6\"].attested",
+  "iso27701.attestations[\"A.2.2.6\"].by",
+  "iso27701.attestations[\"A.2.2.6\"].date",
+  "iso27701.attestations[\"A.2.2.7\"]",
+  "iso27701.attestations[\"A.2.2.7\"].attested",
+  "iso27701.attestations[\"A.2.2.7\"].by",
+  "iso27701.attestations[\"A.2.2.7\"].date",
+  "iso27701.attestations[\"A.2.3.2\"]",
+  "iso27701.attestations[\"A.2.3.2\"].attested",
+  "iso27701.attestations[\"A.2.3.2\"].by",
+  "iso27701.attestations[\"A.2.3.2\"].date",
+  "iso27701.attestations[\"A.2.4.2\"]",
+  "iso27701.attestations[\"A.2.4.2\"].attested",
+  "iso27701.attestations[\"A.2.4.2\"].by",
+  "iso27701.attestations[\"A.2.4.2\"].date",
+  "iso27701.attestations[\"A.2.4.3\"]",
+  "iso27701.attestations[\"A.2.4.3\"].attested",
+  "iso27701.attestations[\"A.2.4.3\"].by",
+  "iso27701.attestations[\"A.2.4.3\"].date",
+  "iso27701.attestations[\"A.2.5.2\"]",
+  "iso27701.attestations[\"A.2.5.2\"].attested",
+  "iso27701.attestations[\"A.2.5.2\"].by",
+  "iso27701.attestations[\"A.2.5.2\"].date",
+  "iso27701.attestations[\"A.2.5.3\"]",
+  "iso27701.attestations[\"A.2.5.3\"].attested",
+  "iso27701.attestations[\"A.2.5.3\"].by",
+  "iso27701.attestations[\"A.2.5.3\"].date",
+  "iso27701.attestations[\"A.2.5.4\"]",
+  "iso27701.attestations[\"A.2.5.4\"].attested",
+  "iso27701.attestations[\"A.2.5.4\"].by",
+  "iso27701.attestations[\"A.2.5.4\"].date",
+  "iso27701.attestations[\"A.2.5.5\"]",
+  "iso27701.attestations[\"A.2.5.5\"].attested",
+  "iso27701.attestations[\"A.2.5.5\"].by",
+  "iso27701.attestations[\"A.2.5.5\"].date",
+  "iso27701.attestations[\"A.2.5.6\"]",
+  "iso27701.attestations[\"A.2.5.6\"].attested",
+  "iso27701.attestations[\"A.2.5.6\"].by",
+  "iso27701.attestations[\"A.2.5.6\"].date",
+  "iso27701.attestations[\"A.2.5.7\"]",
+  "iso27701.attestations[\"A.2.5.7\"].attested",
+  "iso27701.attestations[\"A.2.5.7\"].by",
+  "iso27701.attestations[\"A.2.5.7\"].date",
+  "iso27701.attestations[\"A.2.5.8\"]",
+  "iso27701.attestations[\"A.2.5.8\"].attested",
+  "iso27701.attestations[\"A.2.5.8\"].by",
+  "iso27701.attestations[\"A.2.5.8\"].date",
+  "iso27701.attestations[\"A.2.5.9\"]",
+  "iso27701.attestations[\"A.2.5.9\"].attested",
+  "iso27701.attestations[\"A.2.5.9\"].by",
+  "iso27701.attestations[\"A.2.5.9\"].date",
+  "iso27701.attestations[\"A.3.10\"]",
+  "iso27701.attestations[\"A.3.10\"].attested",
+  "iso27701.attestations[\"A.3.10\"].by",
+  "iso27701.attestations[\"A.3.10\"].date",
+  "iso27701.attestations[\"A.3.11\"]",
+  "iso27701.attestations[\"A.3.11\"].attested",
+  "iso27701.attestations[\"A.3.11\"].by",
+  "iso27701.attestations[\"A.3.11\"].date",
+  "iso27701.attestations[\"A.3.12\"]",
+  "iso27701.attestations[\"A.3.12\"].attested",
+  "iso27701.attestations[\"A.3.12\"].by",
+  "iso27701.attestations[\"A.3.12\"].date",
+  "iso27701.attestations[\"A.3.13\"]",
+  "iso27701.attestations[\"A.3.13\"].attested",
+  "iso27701.attestations[\"A.3.13\"].by",
+  "iso27701.attestations[\"A.3.13\"].date",
+  "iso27701.attestations[\"A.3.14\"]",
+  "iso27701.attestations[\"A.3.14\"].attested",
+  "iso27701.attestations[\"A.3.14\"].by",
+  "iso27701.attestations[\"A.3.14\"].date",
+  "iso27701.attestations[\"A.3.15\"]",
+  "iso27701.attestations[\"A.3.15\"].attested",
+  "iso27701.attestations[\"A.3.15\"].by",
+  "iso27701.attestations[\"A.3.15\"].date",
+  "iso27701.attestations[\"A.3.16\"]",
+  "iso27701.attestations[\"A.3.16\"].attested",
+  "iso27701.attestations[\"A.3.16\"].by",
+  "iso27701.attestations[\"A.3.16\"].date",
+  "iso27701.attestations[\"A.3.17\"]",
+  "iso27701.attestations[\"A.3.17\"].attested",
+  "iso27701.attestations[\"A.3.17\"].by",
+  "iso27701.attestations[\"A.3.17\"].date",
+  "iso27701.attestations[\"A.3.18\"]",
+  "iso27701.attestations[\"A.3.18\"].attested",
+  "iso27701.attestations[\"A.3.18\"].by",
+  "iso27701.attestations[\"A.3.18\"].date",
+  "iso27701.attestations[\"A.3.19\"]",
+  "iso27701.attestations[\"A.3.19\"].attested",
+  "iso27701.attestations[\"A.3.19\"].by",
+  "iso27701.attestations[\"A.3.19\"].date",
+  "iso27701.attestations[\"A.3.20\"]",
+  "iso27701.attestations[\"A.3.20\"].attested",
+  "iso27701.attestations[\"A.3.20\"].by",
+  "iso27701.attestations[\"A.3.20\"].date",
+  "iso27701.attestations[\"A.3.21\"]",
+  "iso27701.attestations[\"A.3.21\"].attested",
+  "iso27701.attestations[\"A.3.21\"].by",
+  "iso27701.attestations[\"A.3.21\"].date",
+  "iso27701.attestations[\"A.3.22\"]",
+  "iso27701.attestations[\"A.3.22\"].attested",
+  "iso27701.attestations[\"A.3.22\"].by",
+  "iso27701.attestations[\"A.3.22\"].date",
+  "iso27701.attestations[\"A.3.27\"]",
+  "iso27701.attestations[\"A.3.27\"].attested",
+  "iso27701.attestations[\"A.3.27\"].by",
+  "iso27701.attestations[\"A.3.27\"].date",
+  "iso27701.attestations[\"A.3.28\"]",
+  "iso27701.attestations[\"A.3.28\"].attested",
+  "iso27701.attestations[\"A.3.28\"].by",
+  "iso27701.attestations[\"A.3.28\"].date",
+  "iso27701.attestations[\"A.3.29\"]",
+  "iso27701.attestations[\"A.3.29\"].attested",
+  "iso27701.attestations[\"A.3.29\"].by",
+  "iso27701.attestations[\"A.3.29\"].date",
+  "iso27701.attestations[\"A.3.3\"]",
+  "iso27701.attestations[\"A.3.3\"].attested",
+  "iso27701.attestations[\"A.3.3\"].by",
+  "iso27701.attestations[\"A.3.3\"].date",
+  "iso27701.attestations[\"A.3.30\"]",
+  "iso27701.attestations[\"A.3.30\"].attested",
+  "iso27701.attestations[\"A.3.30\"].by",
+  "iso27701.attestations[\"A.3.30\"].date",
+  "iso27701.attestations[\"A.3.31\"]",
+  "iso27701.attestations[\"A.3.31\"].attested",
+  "iso27701.attestations[\"A.3.31\"].by",
+  "iso27701.attestations[\"A.3.31\"].date",
+  "iso27701.attestations[\"A.3.4\"]",
+  "iso27701.attestations[\"A.3.4\"].attested",
+  "iso27701.attestations[\"A.3.4\"].by",
+  "iso27701.attestations[\"A.3.4\"].date",
+  "iso27701.attestations[\"A.3.5\"]",
+  "iso27701.attestations[\"A.3.5\"].attested",
+  "iso27701.attestations[\"A.3.5\"].by",
+  "iso27701.attestations[\"A.3.5\"].date",
+  "iso27701.attestations[\"A.3.6\"]",
+  "iso27701.attestations[\"A.3.6\"].attested",
+  "iso27701.attestations[\"A.3.6\"].by",
+  "iso27701.attestations[\"A.3.6\"].date",
+  "iso27701.attestations[\"A.3.7\"]",
+  "iso27701.attestations[\"A.3.7\"].attested",
+  "iso27701.attestations[\"A.3.7\"].by",
+  "iso27701.attestations[\"A.3.7\"].date",
+  "iso27701.attestations[\"A.3.9\"]",
+  "iso27701.attestations[\"A.3.9\"].attested",
+  "iso27701.attestations[\"A.3.9\"].by",
+  "iso27701.attestations[\"A.3.9\"].date",
+  "iso27701.attestations[\"C.10.1\"]",
+  "iso27701.attestations[\"C.10.1\"].attested",
+  "iso27701.attestations[\"C.10.1\"].by",
+  "iso27701.attestations[\"C.10.1\"].date",
+  "iso27701.attestations[\"C.10.2\"]",
+  "iso27701.attestations[\"C.10.2\"].attested",
+  "iso27701.attestations[\"C.10.2\"].by",
+  "iso27701.attestations[\"C.10.2\"].date",
+  "iso27701.attestations[\"C.4.1\"]",
+  "iso27701.attestations[\"C.4.1\"].attested",
+  "iso27701.attestations[\"C.4.1\"].by",
+  "iso27701.attestations[\"C.4.1\"].date",
+  "iso27701.attestations[\"C.4.2\"]",
+  "iso27701.attestations[\"C.4.2\"].attested",
+  "iso27701.attestations[\"C.4.2\"].by",
+  "iso27701.attestations[\"C.4.2\"].date",
+  "iso27701.attestations[\"C.4.3\"]",
+  "iso27701.attestations[\"C.4.3\"].attested",
+  "iso27701.attestations[\"C.4.3\"].by",
+  "iso27701.attestations[\"C.4.3\"].date",
+  "iso27701.attestations[\"C.4.4\"]",
+  "iso27701.attestations[\"C.4.4\"].attested",
+  "iso27701.attestations[\"C.4.4\"].by",
+  "iso27701.attestations[\"C.4.4\"].date",
+  "iso27701.attestations[\"C.5.1\"]",
+  "iso27701.attestations[\"C.5.1\"].attested",
+  "iso27701.attestations[\"C.5.1\"].by",
+  "iso27701.attestations[\"C.5.1\"].date",
+  "iso27701.attestations[\"C.5.2\"]",
+  "iso27701.attestations[\"C.5.2\"].attested",
+  "iso27701.attestations[\"C.5.2\"].by",
+  "iso27701.attestations[\"C.5.2\"].date",
+  "iso27701.attestations[\"C.5.3\"]",
+  "iso27701.attestations[\"C.5.3\"].attested",
+  "iso27701.attestations[\"C.5.3\"].by",
+  "iso27701.attestations[\"C.5.3\"].date",
+  "iso27701.attestations[\"C.6.1.1\"]",
+  "iso27701.attestations[\"C.6.1.1\"].attested",
+  "iso27701.attestations[\"C.6.1.1\"].by",
+  "iso27701.attestations[\"C.6.1.1\"].date",
+  "iso27701.attestations[\"C.6.1.2\"]",
+  "iso27701.attestations[\"C.6.1.2\"].attested",
+  "iso27701.attestations[\"C.6.1.2\"].by",
+  "iso27701.attestations[\"C.6.1.2\"].date",
+  "iso27701.attestations[\"C.6.1.3\"]",
+  "iso27701.attestations[\"C.6.1.3\"].attested",
+  "iso27701.attestations[\"C.6.1.3\"].by",
+  "iso27701.attestations[\"C.6.1.3\"].date",
+  "iso27701.attestations[\"C.6.2\"]",
+  "iso27701.attestations[\"C.6.2\"].attested",
+  "iso27701.attestations[\"C.6.2\"].by",
+  "iso27701.attestations[\"C.6.2\"].date",
+  "iso27701.attestations[\"C.6.3\"]",
+  "iso27701.attestations[\"C.6.3\"].attested",
+  "iso27701.attestations[\"C.6.3\"].by",
+  "iso27701.attestations[\"C.6.3\"].date",
+  "iso27701.attestations[\"C.7.1\"]",
+  "iso27701.attestations[\"C.7.1\"].attested",
+  "iso27701.attestations[\"C.7.1\"].by",
+  "iso27701.attestations[\"C.7.1\"].date",
+  "iso27701.attestations[\"C.7.2\"]",
+  "iso27701.attestations[\"C.7.2\"].attested",
+  "iso27701.attestations[\"C.7.2\"].by",
+  "iso27701.attestations[\"C.7.2\"].date",
+  "iso27701.attestations[\"C.7.3\"]",
+  "iso27701.attestations[\"C.7.3\"].attested",
+  "iso27701.attestations[\"C.7.3\"].by",
+  "iso27701.attestations[\"C.7.3\"].date",
+  "iso27701.attestations[\"C.7.4\"]",
+  "iso27701.attestations[\"C.7.4\"].attested",
+  "iso27701.attestations[\"C.7.4\"].by",
+  "iso27701.attestations[\"C.7.4\"].date",
+  "iso27701.attestations[\"C.7.5.1\"]",
+  "iso27701.attestations[\"C.7.5.1\"].attested",
+  "iso27701.attestations[\"C.7.5.1\"].by",
+  "iso27701.attestations[\"C.7.5.1\"].date",
+  "iso27701.attestations[\"C.7.5.2\"]",
+  "iso27701.attestations[\"C.7.5.2\"].attested",
+  "iso27701.attestations[\"C.7.5.2\"].by",
+  "iso27701.attestations[\"C.7.5.2\"].date",
+  "iso27701.attestations[\"C.7.5.3\"]",
+  "iso27701.attestations[\"C.7.5.3\"].attested",
+  "iso27701.attestations[\"C.7.5.3\"].by",
+  "iso27701.attestations[\"C.7.5.3\"].date",
+  "iso27701.attestations[\"C.8.1\"]",
+  "iso27701.attestations[\"C.8.1\"].attested",
+  "iso27701.attestations[\"C.8.1\"].by",
+  "iso27701.attestations[\"C.8.1\"].date",
+  "iso27701.attestations[\"C.8.2\"]",
+  "iso27701.attestations[\"C.8.2\"].attested",
+  "iso27701.attestations[\"C.8.2\"].by",
+  "iso27701.attestations[\"C.8.2\"].date",
+  "iso27701.attestations[\"C.8.3\"]",
+  "iso27701.attestations[\"C.8.3\"].attested",
+  "iso27701.attestations[\"C.8.3\"].by",
+  "iso27701.attestations[\"C.8.3\"].date",
+  "iso27701.attestations[\"C.9.1\"]",
+  "iso27701.attestations[\"C.9.1\"].attested",
+  "iso27701.attestations[\"C.9.1\"].by",
+  "iso27701.attestations[\"C.9.1\"].date",
+  "iso27701.attestations[\"C.9.2.1\"]",
+  "iso27701.attestations[\"C.9.2.1\"].attested",
+  "iso27701.attestations[\"C.9.2.1\"].by",
+  "iso27701.attestations[\"C.9.2.1\"].date",
+  "iso27701.attestations[\"C.9.2.2\"]",
+  "iso27701.attestations[\"C.9.2.2\"].attested",
+  "iso27701.attestations[\"C.9.2.2\"].by",
+  "iso27701.attestations[\"C.9.2.2\"].date",
+  "iso27701.attestations[\"C.9.3.1\"]",
+  "iso27701.attestations[\"C.9.3.1\"].attested",
+  "iso27701.attestations[\"C.9.3.1\"].by",
+  "iso27701.attestations[\"C.9.3.1\"].date",
+  "iso27701.attestations[\"C.9.3.2\"]",
+  "iso27701.attestations[\"C.9.3.2\"].attested",
+  "iso27701.attestations[\"C.9.3.2\"].by",
+  "iso27701.attestations[\"C.9.3.2\"].date",
+  "iso27701.attestations[\"C.9.3.3\"]",
+  "iso27701.attestations[\"C.9.3.3\"].attested",
+  "iso27701.attestations[\"C.9.3.3\"].by",
+  "iso27701.attestations[\"C.9.3.3\"].date",
   "iso27701.evidence",
   "iso27701.evidence.accounts",
   "iso27701.evidence.accounts.dormant_enabled_accounts",
@@ -3620,6 +3671,9 @@
   "iso27701.evidence.logging.pii_access_logged",
   "iso27701.evidence.transport",
   "iso27701.evidence.transport.cleartext_services_enabled",
-  "iso27701.evidence.transport.tls_min_version"
+  "iso27701.evidence.transport.tls_min_version",
+  "iso27701.role",
+  "iso27701.scope",
+  "iso27701.scope.pii_controller"
  ]
 }

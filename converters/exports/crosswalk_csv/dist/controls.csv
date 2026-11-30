@@ -17990,114 +17990,114 @@ iso27001,devsecops,iso27001-devsecops,,compliance,iso,isms,iso27001.system_acqui
 iso27001,information_systems_security,iso27001-information_systems_security,,compliance,iso,isms,iso27001.system_acquisition_maintenance,frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego
 iso27001,security_in_development,iso27001-security_in_development,,compliance,iso,isms,iso27001.system_acquisition_maintenance,frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego
 iso27001,test_data,iso27001-test_data,,compliance,iso,isms,iso27001.system_acquisition_maintenance,frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego
-iso27701,5.2.1,iso27701-5.2.1,Organisational context covers privacy and the PII controller or processor role,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.2.2,iso27701-5.2.2,Interested parties with a stake in PII processing and their requirements,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.2.3,iso27701-5.2.3,Management system scope covers the processing of PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.2.4,iso27701-5.2.4,Management system run and improved as a privacy information management system,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.3.1,iso27701-5.3.1,Top management commitment extends to privacy,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.3.2,iso27701-5.3.2,Policy set covers privacy as well as security,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.3.3,iso27701-5.3.3,"Roles, responsibilities and authorities for privacy assigned",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.4.1.2,iso27701-5.4.1.2,"Risk assessment covers privacy risks, including risks to PII principals",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.4.1.3,iso27701-5.4.1.3,Risk treatment and statement of applicability cover the PIMS controls,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.4.2,iso27701-5.4.2,Objectives and plans cover privacy,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.5.1,iso27701-5.5.1,Resources for the PIMS provided,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.5.2,iso27701-5.5.2,Competence of people affecting privacy,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.5.3,iso27701-5.5.3,Awareness of the privacy policy and of one's part in it,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.5.4,iso27701-5.5.4,Internal and external communication on privacy,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.5.5,iso27701-5.5.5,Documented information for the PIMS controlled,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.6.1,iso27701-5.6.1,"Operational planning and control, including changes affecting PII",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.6.2,iso27701-5.6.2,Privacy risk assessments carried out at planned intervals,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.6.3,iso27701-5.6.3,Privacy risk treatment plan carried out,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.7.1,iso27701-5.7.1,"Privacy performance monitored, measured and evaluated",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.7.2,iso27701-5.7.2,Internal audits cover the PIMS,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.7.3,iso27701-5.7.3,Management reviews cover the PIMS,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.8.1,iso27701-5.8.1,"Nonconformities corrected, including privacy ones",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,5.8.2,iso27701-5.8.2,PIMS continually improved,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.10.2.1,iso27701-6.10.2.1,Transfer rules cover PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.10.2.4,iso27701-6.10.2.4,People with access to PII bound to confidentiality,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.11.1.2,iso27701-6.11.1.2,PII sent over public networks protected,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.11.2.1,iso27701-6.11.2.1,Secure development rules address privacy,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.11.2.5,iso27701-6.11.2.5,Systems engineered with privacy by design and by default,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.11.2.7,iso27701-6.11.2.7,Outsourced development held to the same privacy rules,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.11.3.1,iso27701-6.11.3.1,PII not used as test data without protection,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.12.1.1,iso27701-6.12.1.1,Supplier security policy covers PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.12.1.2,iso27701-6.12.1.2,Supplier agreements carry PII protection terms,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.13.1.1,iso27701-6.13.1.1,Incident responsibilities cover PII breaches,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.13.1.5,iso27701-6.13.1.5,"PII breaches responded to, recorded and notified",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.14.2.1,iso27701-6.14.2.1,Availability of facilities processing PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.15.1.1,iso27701-6.15.1.1,Privacy laws and contract terms that apply are identified,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.15.1.3,iso27701-6.15.1.3,Records of PII processing protected and retained,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.15.2.1,iso27701-6.15.2.1,Independent review covers privacy,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.15.2.2,iso27701-6.15.2.2,Adherence to privacy policies reviewed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.15.2.3,iso27701-6.15.2.3,Technical compliance reviews cover PII processing,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.2.1.1,iso27701-6.2.1.1,Security policies address PII protection,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.3.1.1,iso27701-6.3.1.1,Privacy roles and a privacy point of contact named,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.3.2.1,iso27701-6.3.2.1,Mobile device rules cover PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.3.2.2,iso27701-6.3.2.2,Teleworking rules cover PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.4.2.2,iso27701-6.4.2.2,Awareness and training cover privacy and breach consequences,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.5.2.1,iso27701-6.5.2.1,Information classification takes PII into account,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.5.2.2,iso27701-6.5.2.2,People can recognise PII through labelling,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.5.3.1,iso27701-6.5.3.1,Removable media holding PII controlled,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.5.3.2,iso27701-6.5.3.2,Media holding PII disposed of securely,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.5.3.3,iso27701-6.5.3.3,Physical transfer of media holding PII controlled,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.6.2.1,iso27701-6.6.2.1,User registration and removal on systems processing PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.6.2.2,iso27701-6.6.2.2,Access to PII provisioned under control,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.6.4.2,iso27701-6.6.4.2,Secure log-on to systems processing PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.7.1.1,iso27701-6.7.1.1,Cryptography protects PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.8.2.7,iso27701-6.8.2.7,Equipment holding PII wiped before disposal or reuse,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.8.2.9,iso27701-6.8.2.9,Clear desk and clear screen extend to PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.9.3.1,iso27701-6.9.3.1,Backups holding PII protected and restorable,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.9.4.1,iso27701-6.9.4.1,Processing of PII recorded in event logs,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,6.9.4.2,iso27701-6.9.4.2,Logs that hold PII protected,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.2.1,iso27701-7.2.1,Purposes of processing identified and documented,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.2.2,iso27701-7.2.2,Lawful basis identified for each purpose,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.2.3,iso27701-7.2.3,When and how consent is sought decided,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.2.4,iso27701-7.2.4,Consent obtained and kept on record,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.2.5,iso27701-7.2.5,Privacy impact assessment for new or changed processing,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.2.6,iso27701-7.2.6,Processor contracts carry the required terms,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.2.7,iso27701-7.2.7,Joint controller roles agreed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.2.8,iso27701-7.2.8,Records of PII processing kept,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.3.1,iso27701-7.3.1,Obligations to PII principals determined and met,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.3.10,iso27701-7.3.10,Automated decisions about principals addressed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.3.2,iso27701-7.3.2,Information owed to PII principals determined,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.3.3,iso27701-7.3.3,Clear information given to PII principals,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.3.4,iso27701-7.3.4,Way to change or withdraw consent provided,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.3.5,iso27701-7.3.5,Way to object to processing provided,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.3.6,iso27701-7.3.6,"Access, correction and erasure handled",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.3.7,iso27701-7.3.7,"Third parties told of corrections, erasures and objections",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.3.8,iso27701-7.3.8,Copy of their PII given to principals on request,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.3.9,iso27701-7.3.9,Requests from PII principals handled on time,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.4.1,iso27701-7.4.1,Collection limited to what the purpose needs,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.4.2,iso27701-7.4.2,Processing limited to the stated purposes,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.4.3,iso27701-7.4.3,PII kept accurate and of adequate quality,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.4.4,iso27701-7.4.4,Minimisation objectives set and met,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.4.5,iso27701-7.4.5,PII de-identified or deleted when processing ends,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.4.6,iso27701-7.4.6,Temporary files holding PII removed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.4.7,iso27701-7.4.7,PII kept no longer than needed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.4.8,iso27701-7.4.8,PII disposed of by documented means,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.4.9,iso27701-7.4.9,PII protected in transmission,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.5.1,iso27701-7.5.1,Basis for cross-border transfer identified,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.5.2,iso27701-7.5.2,Destinations of transfers listed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.5.3,iso27701-7.5.3,Transfers of PII recorded,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,7.5.4,iso27701-7.5.4,Disclosures of PII to third parties recorded,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.2.1,iso27701-8.2.1,Customer contract covers the processor's support duties,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.2.2,iso27701-8.2.2,PII processed only for the customer's purposes,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.2.3,iso27701-8.2.3,No marketing use without the principal's consent,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.2.4,iso27701-8.2.4,Customer told when an instruction would break the law,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.2.5,iso27701-8.2.5,Customer given what it needs to show its own compliance,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.2.6,iso27701-8.2.6,Records of processing done for the customer kept,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.3.1,iso27701-8.3.1,Customer helped to meet its obligations to principals,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.4.1,iso27701-8.4.1,Temporary files holding PII removed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.4.2,iso27701-8.4.2,"PII returned, transferred or disposed of at contract end",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.4.3,iso27701-8.4.3,PII protected in transmission,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.5.1,iso27701-8.5.1,Customer told of the basis for cross-border transfers,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.5.2,iso27701-8.5.2,Customer told of transfer destinations,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.5.3,iso27701-8.5.3,Disclosures to third parties recorded,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.5.4,iso27701-8.5.4,Customer told of disclosure requests,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.5.5,iso27701-8.5.5,Only legally binding disclosures made,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.5.6,iso27701-8.5.6,Subcontractors used disclosed to the customer,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.5.7,iso27701-8.5.7,Subcontractors engaged only as the contract allows,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
-iso27701,8.5.8,iso27701-8.5.8,Customer told before a subcontractor changes,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.2.2,iso27701-A.1.2.2,Purposes of processing identified and documented,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.2.3,iso27701-A.1.2.3,Lawful basis identified for each purpose,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.2.4,iso27701-A.1.2.4,When and how consent is sought decided,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.2.5,iso27701-A.1.2.5,Consent obtained and kept on record,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.2.6,iso27701-A.1.2.6,Privacy impact assessment for new or changed processing,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.2.7,iso27701-A.1.2.7,Processor contracts carry the required terms,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.2.8,iso27701-A.1.2.8,Joint controller roles agreed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.2.9,iso27701-A.1.2.9,Records of PII processing kept,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.3.10,iso27701-A.1.3.10,Requests from PII principals handled on time,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.3.11,iso27701-A.1.3.11,Automated decisions about principals addressed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.3.2,iso27701-A.1.3.2,Obligations to PII principals determined and met,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.3.3,iso27701-A.1.3.3,Information owed to PII principals determined,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.3.4,iso27701-A.1.3.4,Clear information given to PII principals,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.3.5,iso27701-A.1.3.5,Way to change or withdraw consent provided,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.3.6,iso27701-A.1.3.6,Way to object to processing provided,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.3.7,iso27701-A.1.3.7,"Access, correction and erasure handled",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.3.8,iso27701-A.1.3.8,"Third parties told of corrections, erasures and objections",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.3.9,iso27701-A.1.3.9,Copy of their PII given to principals on request,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.4.10,iso27701-A.1.4.10,PII protected in transmission,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.4.2,iso27701-A.1.4.2,Collection limited to what the purpose needs,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.4.3,iso27701-A.1.4.3,Processing limited to the stated purposes,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.4.4,iso27701-A.1.4.4,PII kept accurate and of adequate quality,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.4.5,iso27701-A.1.4.5,Minimisation objectives set and met,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.4.6,iso27701-A.1.4.6,PII de-identified or deleted when processing ends,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.4.7,iso27701-A.1.4.7,Temporary files holding PII removed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.4.8,iso27701-A.1.4.8,PII kept no longer than needed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.4.9,iso27701-A.1.4.9,PII disposed of by documented means,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.5.2,iso27701-A.1.5.2,Basis for cross-border transfer identified,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.5.3,iso27701-A.1.5.3,Destinations of transfers listed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.5.4,iso27701-A.1.5.4,Transfers of PII recorded,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.1.5.5,iso27701-A.1.5.5,Disclosures of PII to third parties recorded,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.2.2,iso27701-A.2.2.2,Customer contract covers the processor's support duties,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.2.3,iso27701-A.2.2.3,PII processed only for the customer's purposes,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.2.4,iso27701-A.2.2.4,No marketing use without the principal's consent,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.2.5,iso27701-A.2.2.5,Customer told when an instruction would break the law,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.2.6,iso27701-A.2.2.6,Customer given what it needs to show its own compliance,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.2.7,iso27701-A.2.2.7,Records of processing done for the customer kept,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.3.2,iso27701-A.2.3.2,Customer helped to meet its obligations to principals,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.4.2,iso27701-A.2.4.2,Temporary files holding PII removed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.4.3,iso27701-A.2.4.3,"PII returned, transferred or disposed of at contract end",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.4.4,iso27701-A.2.4.4,PII protected in transmission,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.5.2,iso27701-A.2.5.2,Customer told of the basis for cross-border transfers,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.5.3,iso27701-A.2.5.3,Customer told of transfer destinations,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.5.4,iso27701-A.2.5.4,Disclosures to third parties recorded,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.5.5,iso27701-A.2.5.5,Customer told of disclosure requests,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.5.6,iso27701-A.2.5.6,Only legally binding disclosures made,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.5.7,iso27701-A.2.5.7,Subcontractors used disclosed to the customer,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.5.8,iso27701-A.2.5.8,Subcontractors engaged only as the contract allows,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.2.5.9,iso27701-A.2.5.9,Customer told before a subcontractor changes,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.10,iso27701-A.3.10,Supplier agreements carry PII protection terms,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.11,iso27701-A.3.11,Incident responsibilities cover PII breaches,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.12,iso27701-A.3.12,"PII breaches responded to, recorded and notified",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.13,iso27701-A.3.13,Privacy laws and contract terms that apply are identified,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.14,iso27701-A.3.14,Records of PII processing protected and retained,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.15,iso27701-A.3.15,Independent review covers privacy,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.16,iso27701-A.3.16,"Compliance with privacy and security policies, rules and standards reviewed, including technical review",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.17,iso27701-A.3.17,Awareness and training cover privacy and breach consequences,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.18,iso27701-A.3.18,People with access to PII bound to confidentiality,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.19,iso27701-A.3.19,Clear desk and clear screen extend to PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.20,iso27701-A.3.20,"Storage media holding PII controlled, disposed of and moved under control",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.21,iso27701-A.3.21,Equipment holding PII wiped before disposal or reuse,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.22,iso27701-A.3.22,Mobile device rules cover PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.23,iso27701-A.3.23,Secure log-on to systems processing PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.24,iso27701-A.3.24,Backups holding PII protected and restorable,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.25,iso27701-A.3.25,Processing of PII logged and the logs that hold PII protected,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.26,iso27701-A.3.26,Cryptography protects PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.27,iso27701-A.3.27,Secure development rules address privacy,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.28,iso27701-A.3.28,PII sent over public networks protected,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.29,iso27701-A.3.29,Systems engineered with privacy by design and by default,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.3,iso27701-A.3.3,Security policies address PII protection,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.30,iso27701-A.3.30,Outsourced development held to the same privacy rules,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.31,iso27701-A.3.31,PII not used as test data without protection,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.4,iso27701-A.3.4,Privacy roles and a privacy point of contact named,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.5,iso27701-A.3.5,Information classification takes PII into account,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.6,iso27701-A.3.6,People can recognise PII through labelling,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.7,iso27701-A.3.7,Transfer rules cover PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.8,iso27701-A.3.8,User registration and removal on systems processing PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,A.3.9,iso27701-A.3.9,Access to PII provisioned under control,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.10.1,iso27701-C.10.1,PIMS continually improved,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.10.2,iso27701-C.10.2,"Nonconformities corrected, including privacy ones",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.4.1,iso27701-C.4.1,Organisational context covers privacy and the PII controller or processor role,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.4.2,iso27701-C.4.2,Interested parties with a stake in PII processing and their requirements,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.4.3,iso27701-C.4.3,Management system scope covers the processing of PII,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.4.4,iso27701-C.4.4,Management system run and improved as a privacy information management system,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.5.1,iso27701-C.5.1,Top management commitment extends to privacy,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.5.2,iso27701-C.5.2,Policy set covers privacy as well as security,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.5.3,iso27701-C.5.3,"Roles, responsibilities and authorities for privacy assigned",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.6.1.1,iso27701-C.6.1.1,Risks and opportunities for the PIMS identified and addressed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.6.1.2,iso27701-C.6.1.2,"Risk assessment covers privacy risks, including risks to PII principals",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.6.1.3,iso27701-C.6.1.3,Risk treatment and statement of applicability cover the PIMS controls,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.6.2,iso27701-C.6.2,Privacy objectives set and planned,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.6.3,iso27701-C.6.3,Changes to the PIMS planned before they are made,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.7.1,iso27701-C.7.1,Resources for the PIMS provided,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.7.2,iso27701-C.7.2,Competence of people affecting privacy,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.7.3,iso27701-C.7.3,Awareness of the privacy policy and of one's part in it,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.7.4,iso27701-C.7.4,Internal and external communication on privacy,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.7.5.1,iso27701-C.7.5.1,Documented information the PIMS needs is in place,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.7.5.2,iso27701-C.7.5.2,Documented information created and updated under control,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.7.5.3,iso27701-C.7.5.3,Documented information protected and its use controlled,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.8.1,iso27701-C.8.1,"Operational planning and control, including changes affecting PII",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.8.2,iso27701-C.8.2,Privacy risk assessments carried out at planned intervals,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.8.3,iso27701-C.8.3,Privacy risk treatment plan carried out,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.9.1,iso27701-C.9.1,"Privacy performance monitored, measured and evaluated",compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.9.2.1,iso27701-C.9.2.1,Internal audits of the PIMS carried out at planned intervals,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.9.2.2,iso27701-C.9.2.2,Internal audit programme defined and followed,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.9.3.1,iso27701-C.9.3.1,Management reviews of the PIMS held at planned intervals,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.9.3.2,iso27701-C.9.3.2,Management review takes the required inputs into account,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
+iso27701,C.9.3.3,iso27701-C.9.3.3,Management review results recorded and acted on,compliance,iso,privacy isms,iso27701.main,frameworks/privacy/iso27701/iso27701_main.rego
 iso_27017,ISO/IEC 27017 5.38,iso_27017-ISO-IEC-27017-5.38,evaluated in frameworks/management/iso_27017/iso_27017_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,iso,cloud isms,iso_27017.index,frameworks/management/iso_27017/iso_27017_index.rego
 iso_27017,ISO/IEC 27017 5.39,iso_27017-ISO-IEC-27017-5.39,evaluated in frameworks/management/iso_27017/iso_27017_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,iso,cloud isms,iso_27017.index,frameworks/management/iso_27017/iso_27017_index.rego
 iso_27017,ISO/IEC 27017 8.35,iso_27017-ISO-IEC-27017-8.35,evaluated in frameworks/management/iso_27017/iso_27017_index.rego by a table-driven rule (id from the module's CONTROL_INDEX),compliance,iso,cloud isms,iso_27017.index,frameworks/management/iso_27017/iso_27017_index.rego
