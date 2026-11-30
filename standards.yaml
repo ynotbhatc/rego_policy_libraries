@@ -576,6 +576,9 @@ frameworks:
   bsi_c5:
     standards:
       - {standard: BSI C5 Cloud Computing Compliance Criteria Catalogue, version: "2026", publisher: BSI, literal: "BSI C5:2026", check: {method: page_regex, url: "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Angriffszielen/Cloud-Computing/Kriterienkatalog-C5/kriterienkatalog-c5_node.html", pattern: 'C5:?(20\d\d)'}}
+  ens:
+    standards:
+      - {standard: Esquema Nacional de Seguridad (ENS), Real Decreto 311/2022 Anexo II, version: "311/2022", publisher: Spain, Agencia Estatal Boletin Oficial del Estado, literal: "Real Decreto 311/2022, de 3 de mayo", check: {method: manual, url: "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191", note: "check the Referencias posteriores list of the consolidated text for amendments to Anexo II; ids, applicability table and sha256 of the BOE document are in scripts/ens_measures.json"}}
   essential_eight:
     standards:
       - {standard: ACSC Essential Eight Maturity Model, version: Nov 2023, publisher: ASD ACSC, literal: "Essential Eight Maturity Model (Nov 2023)", check: {method: manual, url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight/essential-eight-maturity-model"}}
@@ -723,6 +726,7 @@ registry_rows:
   "OWASP LLM Top 10": ["owasp_llm:OWASP"]
   "MITRE ATLAS (crosswalk)": ["owasp_llm:MITRE ATLAS"]
   "OWASP ASVS": [owasp_asvs]
+  "Spain ENS (Esquema Nacional de Seguridad)": [ens]
   "FedRAMP 20x KSI": [fedramp_20x]
   "GovRAMP (formerly StateRAMP)": [govramp]
   "TX-RAMP": [txramp]

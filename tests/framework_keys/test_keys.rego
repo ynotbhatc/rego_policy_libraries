@@ -13,6 +13,8 @@ keys := {
 	"cis_rhel9", "cis_rocky_linux_8", "cis_rocky_linux_9", "cis_ubuntu_2004", "cis_ubuntu_2204",
 	"cis_ubuntu_2404", "cis_vmware_esxi", "cis_vmware_esxi_9", "cis_vyos", "cis_windows_2019", "cis_windows_2022",
 	"cis_windows_server_2025", "cisa_cpg", "cmmc", "cobit", "coppa", "cra", "crypto_miner_detection", "csa_ccm",
+	"digital_sovereignty", "dora", "ens", "eu_ai_act", "fedramp", "ferpa", "fisma", "gdpr", "glba", "govramp", "hipaa", "hitrust",
+	"iec_62443", "iso27001", "iso27701", "iso_42001", "itar", "k8s_pss", "ncsc_caf", "nerc_cip", "nis2",
 	"digital_sovereignty", "dora", "eu_ai_act", "fedramp", "ferpa", "fisma", "gdpr", "glba", "govramp", "hipaa", "hitrust",
 	"iec_62443", "iso27001", "iso27701", "iso_27017", "iso_27018", "iso_27018_2025", "iso_42001", "itar", "k8s_pss", "ncsc_caf", "nerc_cip", "nis2",
 	"nist_800_171", "nist_800_53", "nist_800_82", "nist_ai_rmf", "nist_csf", "nsa_cisa_k8s", "ny_dfs", "owasp_asvs", "pci_dss",
@@ -325,6 +327,13 @@ test_key_digital_sovereignty if {
 
 test_key_dora if {
 	r := data.dora.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_ens if {
+	r := data.ens.main.compliance_report with input as {}
 	is_object(r)
 	r.compliant == false
 	_contract(r)

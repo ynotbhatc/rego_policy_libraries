@@ -1,8 +1,8 @@
 {
  "version": "2.5.0",
  "oscal-version": "1.2.3",
- "frameworks": 196,
- "controls": 25144,
+ "frameworks": 197,
+ "controls": 25264,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -661,6 +661,13 @@
    "controls": 18,
    "modules": 2,
    "uuid": "c04c3d67-fd1c-5666-8c49-c6eb91c2d1bf"
+  },
+  {
+   "framework": "ens",
+   "file": "catalogs/ens.json",
+   "controls": 120,
+   "modules": 2,
+   "uuid": "ecdc5b3c-56ab-51ba-9ffa-9f635cdddedc"
   },
   {
    "framework": "eo_14028",
