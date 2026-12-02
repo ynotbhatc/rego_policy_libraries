@@ -6,7 +6,7 @@
 #   source: hhs
 #   domains: [privacy, healthcare]
 #   coverage:
-#     checks: 10
+#     checks: 12
 #     cited: 6
 #     density: sized
 #     basis: size

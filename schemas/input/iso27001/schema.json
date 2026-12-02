@@ -10,7 +10,7 @@
   "frameworks/management/iso27001/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.iso27001_advisory_evidence_test.green",
+ "x-fixture": "data.iso27001_system_acquisition_maintenance_report_test.green_outsourced",
  "type": "object",
  "properties": {
   "acceptance_testing": {
@@ -4324,7 +4324,12 @@
      "type": "object",
      "properties": {
       "developers": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
@@ -4333,10 +4338,20 @@
      "type": "object",
      "properties": {
       "performed": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "security_focused": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
@@ -4345,28 +4360,53 @@
      "type": "object",
      "properties": {
       "audit_rights": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "code_ownership_defined": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "escrow_arrangements": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "security_requirements": {
-       "description": "Read in system_acquisition_maintenance.rego."
+       "description": "Read in system_acquisition_maintenance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "ip_protection": {
-     "description": "Read in system_acquisition_maintenance.rego."
+     "description": "Read in system_acquisition_maintenance.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "used": {
      "description": "Read in system_acquisition_maintenance.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
-      false
+      true
      ]
     }
    }

@@ -903,7 +903,7 @@
   "hipaa": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/hipaa/schema.json",
-   "known_paths": 659,
+   "known_paths": 660,
    "required_paths": 0,
    "source": [
     "frameworks/privacy/hipaa/"

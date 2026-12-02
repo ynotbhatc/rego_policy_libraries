@@ -6,13 +6,13 @@
 #   source: iso
 #   domains: [isms]
 #   coverage:
-#     checks: 22
-#     cited: 5
+#     checks: 41
+#     cited: 10
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: none
-#     guard: n/a
+#     entrypoint: compliance_report
+#     guard: self
 #     as_of: v2.5.0
 package iso27001.cryptography
 

@@ -1103,6 +1103,16 @@
        {
         "id": "hipaa-HIPAA-164.312-d_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence missing — input.users not collected (or empty). That no account uses a default password cannot be verified without the account list."
+       },
+       {
+        "id": "hipaa-HIPAA-164.312-d_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — input.users[%d].using_default_password not collected for account '%v'."
+       },
+       {
+        "id": "hipaa-HIPAA-164.312-d_obj.3",
+        "name": "assessment-objective",
         "prose": "User '%v' is using a default password. Default passwords must be changed before ePHI system access."
        }
       ],
@@ -2002,7 +2012,7 @@
      },
      {
       "id": "hipaa-hipaa.hitech-1",
-      "title": "HIPAA Breach Notification Rule Input Contract: evidence invalid — input.hitech.%v is not a boolean (got %v)",
+      "title": "HIPAA Breach Notification Rule Input Contract: evidence invalid — input.%v is not a boolean (got %v)",
       "props": [
        {
         "name": "label",
@@ -2028,7 +2038,7 @@
        {
         "id": "hipaa-hipaa.hitech-1_stmt",
         "name": "statement",
-        "prose": "HIPAA Breach Notification Rule Input Contract: evidence invalid — input.hitech.%v is not a boolean (got %v)"
+        "prose": "HIPAA Breach Notification Rule Input Contract: evidence invalid — input.%v is not a boolean (got %v)"
        }
       ],
       "class": "compliance"
@@ -10756,7 +10766,7 @@
      },
      {
       "id": "hipaa-hipaa.security_rule-1",
-      "title": "HIPAA Security Rule Input Contract: evidence invalid — input.hipaa.%v.%v is not a boolean (got %v)",
+      "title": "HIPAA Security Rule Input Contract: evidence invalid — input.%v is not a boolean (got %v)",
       "props": [
        {
         "name": "label",
@@ -10782,7 +10792,7 @@
        {
         "id": "hipaa-hipaa.security_rule-1_stmt",
         "name": "statement",
-        "prose": "HIPAA Security Rule Input Contract: evidence invalid — input.hipaa.%v.%v is not a boolean (got %v)"
+        "prose": "HIPAA Security Rule Input Contract: evidence invalid — input.%v is not a boolean (got %v)"
        }
       ],
       "class": "compliance"

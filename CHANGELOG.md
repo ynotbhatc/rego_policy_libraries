@@ -8,13 +8,43 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed — bad-input backlog, first batch: CIS section reports, HIPAA, ISO 27001 (2026-12-02)
+`scripts/bad_input_section_known_failures.txt` goes from 2,809 entries to 703 in this change (1,517 by the checker
+change below, 589 by the fixes and reviewed cases here).
+- **CIS RHEL 8/9, Rocky Linux 8/9, Amazon Linux 2023 and two Oracle legacy modules (72 section modules).** The
+  section `report` was undefined when OPA was queried with no input document, because it read
+  `collection_timestamp` through `object.get(input, ...)`. It is now defined and not compliant. Both generators
+  (`tools/cis_generators/gen_rhel_9.py`, `gen_amazon_linux_2023.py`) emit the same; the change was applied to the
+  generated files directly, the generators were not re-run (they need the CIS workbook).
+- **HIPAA (`frameworks/privacy/hipaa`). Stricter, breaking for collectors that omit these facts:**
+  - `hipaa.authentication` requires `input.users`; a missing or empty list is a 164.312(d) "evidence missing"
+    finding (before, the default-password check had nothing to read and passed). Every `users[]` entry must state
+    `using_default_password`. This also fails `hipaa.security_rule` and `hipaa.main` when it is absent.
+  - `phi_systems` that is not a list raises the "no ePHI systems in scope" finding; in `hipaa.security_rule` a null
+    `phi_systems`, null top-level keys and no input now give a defined, not compliant report (it was undefined).
+  - `phi_systems[].protocols_in_use`, `phi_systems[].audited_events`, `tls.enabled_ciphers` and
+    `mfa.methods_allowed` must be lists when sent. `phi_systems[].api_endpoint` is boolean `true` or a non-empty
+    address string; the request-signing advisory now fires for the string form the fixtures always used.
+  - `hipaa.hitech` and `hipaa.security_rule` list their advisory fact paths as literals (they were assembled at
+    evaluation time, which hid from the check which facts each module reads). Findings and wording unchanged.
+  - New `tests/test_hipaa_conditional_facts.rego`: 27 tests on facts read only under a condition. The directory
+    README lists the contract points.
+- **ISO/IEC 27001 (`frameworks/management/iso27001`). Additive, the verdict is unchanged:**
+  `iso27001.compliance_report` (and `iso27001.main`) carry `advisory_checks` and `advisory_checks_not_met`: the
+  fact checks that are read and not scored (owner decision 2026-11-17) are now visible in the report.
+  `iso27001.cryptography` and `iso27001.system_acquisition_maintenance` gain a `compliance_report` with one
+  violation per scored check that is not met and the advisory checks listed apart. The three other section
+  packages do not have one yet.
+- 117 cases are recorded in `scripts/bad_input_accepted.txt` with reasons (either-or controls, advisory-only
+  sections, generator helper code a section does not call); 44 `iso27001.main` lines that no longer apply are removed.
+
 ### Changed — bad-input check: a fact the module never reads is not a failure (2026-12-02)
 - `scripts/check_bad_input_fails.py`: a fixture case on a section's primary fixture is now `unread`, not a
   failure, when both hold: the honestly bad value changes nothing in the report, and the module's parsed sources
   (its files and every package they reference) read no input path at, above or under the fact. A directory's tests
   often share one input document across its section packages, so a section's fixture carried its siblings' facts.
   A module with no parsed references, or one that reads the fact through an iterated element, gets no excuse.
-- `scripts/bad_input_section_known_failures.txt` goes from 2,810 to 1,292 entries (1,517 were such facts). The
+- `scripts/bad_input_section_known_failures.txt` goes from 2,809 to 1,292 entries (1,517 were such facts). The
   1,292 that remain are facts the module does read, or cases with no fixture at all; they are the list to fix.
 - `scripts/input_refs.py` gains `rule_graph` and `reachable_paths`: the input paths read by the entrypoint rule and
   the rules it reaches. A listed failure whose fact is read only by a rule the entrypoint does not depend on now

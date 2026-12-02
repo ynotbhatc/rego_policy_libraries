@@ -6,14 +6,14 @@
 #   source: iso
 #   domains: [isms]
 #   coverage:
-#     checks: 16
-#     cited: 4
+#     checks: 33
+#     cited: 17
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.4.2
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package iso27001.system_acquisition_maintenance
 
 import rego.v1
