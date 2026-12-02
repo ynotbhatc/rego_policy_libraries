@@ -18,6 +18,12 @@ package nist.sp800_53.physical_environmental
 
 import rego.v1
 
+# The input document, or an empty object when the query carries no input document at all: `input` is then
+# undefined, every object.get on it is undefined too, and the findings built on it would not be written.
+default _input := {}
+
+_input := input
+
 # NIST SP 800-53 Rev 5 — Physical and Environmental Protection (PE) Family, base controls PE-1 to PE-23 (PE-7
 # withdrawn), the NIST SP 800-53B Moderate-baseline enhancements PE-6(1) and PE-13(1), and the High-baseline
 # enhancements PE-3(1), PE-6(4), PE-8(1), PE-11(1), PE-13(2), PE-14(2) and PE-15(1), and the Privacy-baseline
@@ -32,7 +38,7 @@ default compliant := false
 # Helpers. Paths are dotted and relative to input.pe_controls.
 # ---------------------------------------------------------------------------------------------------------------
 
-_get(path) := object.get(input, array.concat(["pe_controls"], split(path, ".")), null)
+_get(path) := object.get(_input, array.concat(["pe_controls"], split(path, ".")), null)
 
 _path(p) := concat("", ["input.pe_controls.", p])
 

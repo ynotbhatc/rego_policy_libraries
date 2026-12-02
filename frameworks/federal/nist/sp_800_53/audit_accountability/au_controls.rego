@@ -18,6 +18,12 @@ package nist.sp800_53.audit_accountability
 
 import rego.v1
 
+# The input document, or an empty object when the query carries no input document at all: `input` is then
+# undefined, every object.get on it is undefined too, and the findings built on it would not be written.
+default _input := {}
+
+_input := input
+
 # NIST SP 800-53 Rev 5 — Audit and Accountability (AU) Family
 # Generation, protection, review, and analysis of audit records.
 # Evaluated: AU-1..AU-14 and AU-16, the NIST SP 800-53B Moderate enhancements AU-3(1), AU-6(1), AU-6(3), AU-7(1),
@@ -30,7 +36,7 @@ default compliant := false
 # ── Evidence helpers ─────────────────────────────────────────────────────
 # A fact path is dotted below input.au_controls. A fact that is absent, null or of the wrong type is missing
 # evidence, never a pass.
-_au_get(p) := object.get(input, array.concat(["au_controls"], split(p, ".")), null)
+_au_get(p) := object.get(_input, array.concat(["au_controls"], split(p, ".")), null)
 
 _au_path(p) := concat(".", ["input.au_controls", p])
 
@@ -105,9 +111,9 @@ violation contains msg if {
 # AU-11 Audit Record Retention: "Retain audit records for [ODP time period] ...". NIST fixes no period;
 # the organisation supplies it as input.au_controls.odp.retention_period_days. Either value missing is
 # reported as missing evidence.
-_au11_retained := object.get(input, ["au_controls", "retention_period_days"], null)
+_au11_retained := object.get(_input, ["au_controls", "retention_period_days"], null)
 
-_au11_odp := object.get(input, ["au_controls", "odp", "retention_period_days"], null)
+_au11_odp := object.get(_input, ["au_controls", "odp", "retention_period_days"], null)
 
 _au11_missing contains "input.au_controls.retention_period_days" if not is_number(_au11_retained)
 

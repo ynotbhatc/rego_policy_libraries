@@ -18,6 +18,22 @@ package digital_sovereignty.ai_sovereignty
 
 import rego.v1
 
+# The input document, or an empty object when the query carries no input document at all (`input` is then
+# undefined and every read of it would leave the report undefined).
+default _input := {}
+
+_input := input if is_object(input)
+
+# A section that must be a list reads as [] when it is absent or is not a list (null, a string): count() and
+# iteration stay defined. section_declared() says whether the list was supplied at all (an empty list is a
+# declaration of none); an absent section is not read as "zero offenders".
+_list(name) := v if {
+	v := object.get(_input, name, [])
+	is_array(v)
+} else := []
+
+section_declared(name) if is_array(object.get(_input, name, null))
+
 # Digital Sovereignty — AI/ML Sovereignty
 # Ensures AI/ML workloads do not expose regulated data to foreign-controlled
 # models, training pipelines, or inference infrastructure.
@@ -69,15 +85,16 @@ import rego.v1
 # object.get() (absent -> "", which is never an approved jurisdiction) and
 # compared against `approved`, which is [] when input.approved_jurisdictions is
 # missing (fail closed).
-approved := object.get(input, "approved_jurisdictions", [])
+approved := _list("approved_jurisdictions")
 
 regulated_classes := {"sensitive", "restricted", "sovereign"}
 
-# ai_services / ml_models are inventories of in-scope items: an absent
-# inventory means nothing is in scope for these per-item checks.
-ai_services := object.get(input, "ai_services", [])
+# ai_services / ml_models are inventories of in-scope items. Each must be supplied as a list: an empty list
+# declares that nothing is in scope, an absent or null inventory is evidence missing (AI-001 / AI-005) and the
+# per-item controls that read it do not pass.
+ai_services := _list("ai_services")
 
-ml_models := object.get(input, "ml_models", [])
+ml_models := _list("ml_models")
 
 # Regulated data must not be sent to foreign-controlled SaaS AI services
 foreign_ai_offenders contains svc if {
@@ -90,19 +107,25 @@ foreign_ai_offenders contains svc if {
 
 default no_regulated_data_to_foreign_ai := false
 
-no_regulated_data_to_foreign_ai if count(foreign_ai_offenders) == 0
+no_regulated_data_to_foreign_ai if {
+	section_declared("ai_services")
+	count(foreign_ai_offenders) == 0
+}
 
 # Any AI service processing regulated data must be opt-out of training
 training_offenders contains svc if {
 	some svc in ai_services
 	object.get(svc, "data_classification_processed", "") in regulated_classes
 	svc.data_used_for_training == true
-	not object.get(object.get(svc, "opt_out_of_training", {}), "enabled", false) == true
+	not object.get(svc, ["opt_out_of_training", "enabled"], false) == true
 }
 
 default training_opt_out_enabled := false
 
-training_opt_out_enabled if count(training_offenders) == 0
+training_opt_out_enabled if {
+	section_declared("ai_services")
+	count(training_offenders) == 0
+}
 
 # Provider must not retain regulated data beyond session
 retention_offenders contains svc if {
@@ -122,6 +145,7 @@ retention_unverified contains svc if {
 default no_long_term_ai_data_retention := false
 
 no_long_term_ai_data_retention if {
+	section_declared("ai_services")
 	count(retention_offenders) == 0
 	count(retention_unverified) == 0
 }
@@ -135,7 +159,10 @@ inference_offenders contains svc if {
 
 default inference_in_approved_jurisdiction := false
 
-inference_in_approved_jurisdiction if count(inference_offenders) == 0
+inference_in_approved_jurisdiction if {
+	section_declared("ai_services")
+	count(inference_offenders) == 0
+}
 
 # =============================================================================
 # ML TRAINING DATA SOVEREIGNTY
@@ -163,7 +190,7 @@ sovereign_data_not_centralised_for_training if {
 	violations := [v |
 		input.ml_training.training_data_classification in ["sovereign", "restricted"]
 		not input.ml_training.federated_learning_used == true
-		not object.get(input, ["ml_training", "training_infrastructure_country"], "") in approved
+		not object.get(_input, ["ml_training", "training_infrastructure_country"], "") in approved
 		v := true
 	]
 	count(violations) == 0
@@ -181,7 +208,10 @@ foreign_govt_offenders contains m if {
 
 default no_foreign_govt_models := false
 
-no_foreign_govt_models if count(foreign_govt_offenders) == 0
+no_foreign_govt_models if {
+	section_declared("ml_models")
+	count(foreign_govt_offenders) == 0
+}
 
 # Models from unapproved (or unknown) countries must be audited
 unaudited_foreign_offenders contains m if {
@@ -192,7 +222,10 @@ unaudited_foreign_offenders contains m if {
 
 default foreign_models_audited := false
 
-foreign_models_audited if count(unaudited_foreign_offenders) == 0
+foreign_models_audited if {
+	section_declared("ml_models")
+	count(unaudited_foreign_offenders) == 0
+}
 
 # Model weights must be stored in approved jurisdiction
 weights_offenders contains m if {
@@ -202,7 +235,10 @@ weights_offenders contains m if {
 
 default model_weights_in_jurisdiction := false
 
-model_weights_in_jurisdiction if count(weights_offenders) == 0
+model_weights_in_jurisdiction if {
+	section_declared("ml_models")
+	count(weights_offenders) == 0
+}
 
 # =============================================================================
 # AI GOVERNANCE
@@ -317,6 +353,18 @@ violations contains v if {
 		"service_id": object.get(svc, "service_id", "unknown"),
 		"description": concat("", ["AI inference on regulated data occurring outside approved jurisdiction: ", object.get(svc, "inference_location_country", "unknown")]),
 		"remediation": "Deploy AI inference infrastructure in approved jurisdiction",
+	}
+}
+
+violations contains v if {
+	some section, control in {"ai_services": "AI-001", "ml_models": "AI-005"}
+	not section_declared(section)
+	v := {
+		"domain": "ai_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: evidence missing — %s not declared", [control, section]),
+		"remediation": sprintf("Provide %s (an empty list when there is none) so the per-item controls can be assessed", [section]),
 	}
 }
 

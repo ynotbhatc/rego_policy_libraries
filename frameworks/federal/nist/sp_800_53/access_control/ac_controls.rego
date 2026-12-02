@@ -18,6 +18,18 @@ package nist.sp800_53.access_control
 
 import rego.v1
 
+# The input document, or an empty object when the query carries no input document at all: `input` is then
+# undefined, every object.get on it is undefined too, and the findings built on it would not be written.
+default _input := {}
+
+_input := input
+
+# A fact group that must be an object. null, a string or a list in its place reads as an empty group, so every
+# fact in it is reported as evidence missing (object.get on a non-object is an error, and the finding vanished).
+_obj(x) := x if is_object(x)
+
+_obj(x) := {} if not is_object(x)
+
 # NIST SP 800-53 Rev 5 - Access Control (AC) Family
 # Security controls for managing access to information systems.
 #
@@ -68,7 +80,7 @@ _ac3_model_fields := [
 
 ac3_enforced_models contains m if {
 	some m in _ac3_model_fields
-	object.get(input, ["ac_controls", "access_enforcement", m], false) == true
+	object.get(_input, ["ac_controls", "access_enforcement", m], false) == true
 }
 
 access_enforcement if count(ac3_enforced_models) > 0
@@ -103,7 +115,7 @@ non_privileged_access_for_nonsecurity if input.ac_controls.least_privilege.non_p
 # The limit and the lockout period are organization-defined, not fixed by NIST. The organisation supplies
 # them under input.ac_controls.logon_attempts.odp: max_attempts (required) and lockout_duration in minutes
 # (only when the chosen action is a timed lock).
-_ac7 := object.get(input, ["ac_controls", "logon_attempts"], {})
+_ac7 := _obj(object.get(_input, ["ac_controls", "logon_attempts"], {}))
 
 _ac7_odp_max := object.get(_ac7, ["odp", "max_attempts"], null)
 
@@ -165,7 +177,7 @@ concurrent_session_control if {
 # period of inactivity and retain the lock until the user re-authenticates. The period is an ODP supplied
 # as input.ac_controls.session_lock.odp.inactivity_timeout (seconds, same unit as inactivity_timeout).
 # Pattern hiding is the enhancement AC-11(1), evaluated separately.
-_ac11 := object.get(input, ["ac_controls", "session_lock"], {})
+_ac11 := _obj(object.get(_input, ["ac_controls", "session_lock"], {}))
 
 _ac11_odp := object.get(_ac11, ["odp", "inactivity_timeout"], null)
 
@@ -199,7 +211,7 @@ user_initiated_logout if input.ac_controls.session_termination.user_initiated ==
 # AC-14: Permitted Actions Without Identification or Authentication — the organisation identifies the
 # permitted user actions (ODP) and documents the rationale in the security plan. The approved list is
 # supplied as organization_approved_functions; every observed unauthenticated function must be on it.
-_ac14 := object.get(input, ["ac_controls", "permitted_actions"], {})
+_ac14 := _obj(object.get(_input, ["ac_controls", "permitted_actions"], {}))
 
 ac14_evidence_missing contains "input.ac_controls.permitted_actions.unauthenticated_functions" if {
 	not is_array(object.get(_ac14, "unauthenticated_functions", null))
@@ -361,7 +373,7 @@ violation contains msg if {
 
 _ac3_any_collected if {
 	some m in _ac3_model_fields
-	is_boolean(object.get(input, ["ac_controls", "access_enforcement", m], null))
+	is_boolean(object.get(_input, ["ac_controls", "access_enforcement", m], null))
 }
 
 violation contains msg if {
@@ -561,7 +573,7 @@ violation contains msg if {
 # ── Evidence helpers ─────────────────────────────────────────────────────
 # A fact path is dotted below input.ac_controls. A fact that is absent, null or of the wrong type is missing
 # evidence, never a pass.
-_ac_get(p) := object.get(input, array.concat(["ac_controls"], split(p, ".")), null)
+_ac_get(p) := object.get(_input, array.concat(["ac_controls"], split(p, ".")), null)
 
 _ac_path(p) := concat(".", ["input.ac_controls", p])
 

@@ -18,6 +18,12 @@ package nist.sp800_53.maintenance
 
 import rego.v1
 
+# The input document, or an empty object when the query carries no input document at all: `input` is then
+# undefined, every object.get on it is undefined too, and the findings built on it would not be written.
+default _input := {}
+
+_input := input
+
 # NIST SP 800-53 Rev 5 — Maintenance (MA) Family, base controls MA-1 to MA-7, the NIST SP 800-53B
 # Moderate-baseline enhancements MA-3(1), MA-3(2), MA-3(3), and the High-baseline enhancements MA-2(2), MA-4(3)
 # and MA-5(1). An enhancement is its own requirement with its own finding; a base control never fails for an
@@ -31,7 +37,7 @@ default compliant := false
 # Helpers. Paths are dotted and relative to input.ma_controls.
 # ---------------------------------------------------------------------------------------------------------------
 
-_get(path) := object.get(input, array.concat(["ma_controls"], split(path, ".")), null)
+_get(path) := object.get(_input, array.concat(["ma_controls"], split(path, ".")), null)
 
 _path(p) := concat("", ["input.ma_controls.", p])
 

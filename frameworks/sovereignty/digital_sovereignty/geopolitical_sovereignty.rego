@@ -18,6 +18,17 @@ package digital_sovereignty.geopolitical_sovereignty
 
 import rego.v1
 
+# The input document, or an empty object when the query carries no input document at all (`input` is then
+# undefined and every read of it would leave the report undefined).
+default _input := {}
+
+_input := input if is_object(input)
+
+# count() of a recorded list; null or a string where the list belongs counts as none instead of an error.
+_arr(x) := x if is_array(x)
+
+_arr(x) := [] if not is_array(x)
+
 # Digital Sovereignty — Geopolitical Event Triggers
 # Ensures the organisation maintains a current geopolitical risk register
 # and documented response procedures for events that could alter its
@@ -246,9 +257,9 @@ report := {
 		"GT-005_regulatory_monitoring": regulatory_change_monitoring_active,
 	},
 	"trigger_summary": {
-		"total_triggers": count(object.get(input, ["geopolitical_risk", "geopolitical_event_triggers"], [])),
+		"total_triggers": count(_arr(object.get(_input, ["geopolitical_risk", "geopolitical_event_triggers"], []))),
 		"triggers_documented": count([t | t := input.geopolitical_risk.geopolitical_event_triggers[_]; t.response_procedure_documented == true]),
-		"country_exit_plans": count(object.get(input, ["geopolitical_risk", "country_exit_procedures"], [])),
+		"country_exit_plans": count(_arr(object.get(_input, ["geopolitical_risk", "country_exit_procedures"], []))),
 	},
 	"violations": violations,
 	"violation_count": count(violations),

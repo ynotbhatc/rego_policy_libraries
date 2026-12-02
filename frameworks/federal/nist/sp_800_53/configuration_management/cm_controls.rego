@@ -35,7 +35,13 @@ default compliant := false
 # Helpers. Paths are dotted and relative to input.cm_controls.
 # ---------------------------------------------------------------------------------------------------------------
 
-_get(path) := object.get(input, array.concat(["cm_controls"], split(path, ".")), null)
+# The input document, or an empty object when the query carries no input document at all: `input` is then
+# undefined, every object.get on it is undefined too, and no finding would be written (the report passed).
+default _input := {}
+
+_input := input
+
+_get(path) := object.get(_input, array.concat(["cm_controls"], split(path, ".")), null)
 
 _path(p) := concat("", ["input.cm_controls.", p])
 

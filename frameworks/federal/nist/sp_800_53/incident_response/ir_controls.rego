@@ -18,6 +18,12 @@ package nist.sp800_53.incident_response
 
 import rego.v1
 
+# The input document, or an empty object when the query carries no input document at all: `input` is then
+# undefined, every object.get on it is undefined too, and the findings built on it would not be written.
+default _input := {}
+
+_input := input
+
 # NIST SP 800-53 Rev 5 — Incident Response (IR) Family
 # Detect, analyze, contain, eradicate, and recover from incidents. Base controls IR-1 to IR-9 and the
 # enhancements the NIST SP 800-53B Moderate, High and Privacy baselines (and FedRAMP High) select. An enhancement is its own requirement with its own finding; a
@@ -30,7 +36,7 @@ import rego.v1
 
 default compliant := false
 
-_get(path) := object.get(input, array.concat(["ir_controls"], split(path, ".")), null)
+_get(path) := object.get(_input, array.concat(["ir_controls"], split(path, ".")), null)
 
 _path(p) := concat("", ["input.ir_controls.", p])
 
@@ -97,7 +103,7 @@ _freq_missing(path, obs, odp) := {m |
 	m := concat("", ["input.ir_controls.", path, ".", pair[1]])
 }
 
-_ir2 := object.get(input, ["ir_controls", "training"], {})
+_ir2 := object.get(_input, ["ir_controls", "training"], {})
 
 _ir2_missing := _freq_missing("training", object.get(_ir2, "days_since_last", null), object.get(_ir2, ["odp", "frequency_days"], null))
 
@@ -112,7 +118,7 @@ violation contains msg if {
 	msg := sprintf("NIST IR-2: Incident response training last provided %v days ago; the organization-defined frequency is %v days", [_ir2.days_since_last, _ir2.odp.frequency_days])
 }
 
-_ir3 := object.get(input, ["ir_controls", "testing"], {})
+_ir3 := object.get(_input, ["ir_controls", "testing"], {})
 
 _ir3_missing := _freq_missing("testing", object.get(_ir3, "days_since_last", null), object.get(_ir3, ["odp", "frequency_days"], null))
 
