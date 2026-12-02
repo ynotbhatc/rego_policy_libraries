@@ -148,6 +148,28 @@ violation_procedure contains msg if {
 	msg := "HIPAA 164.312(d): evidence missing — no procedure verifying that a person or entity seeking ePHI access is the one claimed (authentication.ephi_access_requires_authentication or mfa.enabled_for_phi_access not true)."
 }
 
+# The account list is the evidence that no account is left on a default password: without it the check below
+# has nothing to read, and an account that does not state the fact has not been checked.
+violation_credentials contains msg if {
+	count(_users) == 0
+	msg := "HIPAA 164.312(d): evidence missing — input.users not collected (or empty). That no account uses a default password cannot be verified without the account list."
+}
+
+violation_credentials contains msg if {
+	some i, user in _users
+	is_object(user)
+	not "using_default_password" in object.keys(user)
+	msg := sprintf(
+		"HIPAA 164.312(d): evidence missing — input.users[%d].using_default_password not collected for account '%v'.",
+		[i, object.get(user, "username", "unknown")],
+	)
+}
+
+_users := us if {
+	us := input.users
+	is_array(us)
+} else := []
+
 violation_credentials contains msg if {
 	some user in input.users
 	user.using_default_password == true
@@ -299,6 +321,19 @@ evidence_invalid contains msg if {
 	v := item[f]
 	not is_number(v)
 	msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d].%s is not a number (got %s)", [_std, s, i, f, type_name(v)])
+}
+
+# section -> the list facts this module reads from it
+_typed_section_lists := {"mfa": {"methods_allowed"}}
+
+# A list fact is a list: a string or a number in its place cannot be searched and would read as "nothing found".
+evidence_invalid contains msg if {
+	some s, fs in _typed_section_lists
+	some f in fs
+	v := object.get(input, [s, f], "__absent__")
+	v != "__absent__"
+	not is_array(v)
+	msg := sprintf("HIPAA %s: evidence invalid — input.%s.%s is not a list (got %s)", [_std, s, f, type_name(v)])
 }
 
 violations contains msg if some msg in evidence_invalid

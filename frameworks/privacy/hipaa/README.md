@@ -59,6 +59,19 @@ Some checks use a period, frequency or mechanism that this library chose and the
 **HITECH**
 - Advisories: corrective-action-plan readiness (42 U.S.C. §17939 sets penalties, not this duty), and the CMS EHR-incentive security and meaningful-use measures. Those measures are not HIPAA obligations, and they made addressable specifications mandatory.
 
+## Input facts of the technical safeguards (164.312)
+
+Yes/no facts are the booleans `true` and `false`, counts and periods are numbers, and lists are lists. Any other type is reported as "evidence invalid" and the module is not compliant. Contract points that changed on 2026-12-02 (bad input never passes, issue #301):
+
+- `users` is required by `hipaa.authentication` as well as `hipaa.access_control`. A missing or empty list is "evidence missing" under 164.312(d).
+- Every `users[]` entry states `using_default_password` (`true` or `false`). An entry without it is "evidence missing" under 164.312(d).
+- `phi_systems` that is absent, null or not a list declares no ePHI system in every 164.312 module and in `hipaa.security_rule`. The reports stay defined and are not compliant, also with no input document.
+- `phi_systems[].protocols_in_use`, `phi_systems[].audited_events`, `tls.enabled_ciphers` and `mfa.methods_allowed` are lists when sent.
+- `phi_systems[].api_endpoint` is the boolean `true` or the address of the endpoint (a non-empty string). `false`, an empty string or no value means the system is not an API endpoint. The request-signing advisory applies to an API endpoint.
+- `network.remote_phi_access_enabled` left out is reported as an advisory ("not collected"). It does not change `compliant`.
+
+`tests/test_hipaa_conditional_facts.rego` holds the all-pass inputs for the facts that are read only under a condition (ePHI sent by email, remote ePHI access, SMS as an MFA factor, a generic account, an API endpoint, one of the two 164.312(c)(2) mechanisms).
+
 ## Proposed Security Rule update (NPRM)
 
 HHS published a proposed rule, "HIPAA Security Rule To Strengthen the Cybersecurity of Electronic Protected Health Information", on 6 January 2025 (90 FR 898, Federal Register document 2024-30983). It would remove the required/addressable distinction and make most specifications mandatory. When checked on 2026-11-17:

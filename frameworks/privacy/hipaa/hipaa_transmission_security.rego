@@ -199,6 +199,13 @@ advisories contains msg if {
 	)
 }
 
+# An absent remote-access answer is not "no remote access": the advisory above fires only on true, so an
+# uncollected fact left no trace in the report. It is stated as not collected (still advisory only).
+advisories contains msg if {
+	object.get(input, ["network", "remote_phi_access_enabled"], null) == null
+	msg := "Advisory (library practice, not a 45 CFR requirement): evidence missing — network.remote_phi_access_enabled not collected; the VPN requirement for remote ePHI access was not reviewed."
+}
+
 advisories contains msg if {
 	input.vpn.split_tunneling_enabled == true
 	msg := "Advisory (library practice, not a 45 CFR requirement): VPN split tunneling is enabled. ePHI traffic must route entirely through the encrypted VPN tunnel."
@@ -224,9 +231,19 @@ violation_transmission_integrity contains msg if {
 	msg := "HIPAA 164.312(e)(2)(i): no measure ensuring transmitted ePHI is not improperly modified without detection is evidenced (network.message_authentication_enabled or network.transmission_integrity_controls_implemented not true)."
 }
 
+# phi_systems[].api_endpoint marks a system that serves ePHI over an API: the boolean true, or the address of
+# the endpoint (a non-empty string). The boolean false, or the fact left out, is a system without one. Any
+# other type is an evidence-invalid finding (below).
+_is_api_endpoint(phi_system) if phi_system.api_endpoint == true
+
+_is_api_endpoint(phi_system) if {
+	is_string(phi_system.api_endpoint)
+	trim_space(phi_system.api_endpoint) != ""
+}
+
 advisories contains msg if {
 	some phi_system in input.phi_systems
-	phi_system.api_endpoint == true
+	_is_api_endpoint(phi_system)
 	not phi_system.request_signing_enabled == true
 	msg := sprintf(
 		"Advisory (library practice, not a 45 CFR requirement): API endpoint '%v' transmitting ePHI does not use request signing. Implement HMAC or digital signatures.",
@@ -276,8 +293,15 @@ violations contains msg if {
 }
 
 # Fail-closed: no ePHI systems in scope → cannot certify this safeguard
+# input.phi_systems is a list. Absent, null or any other type declares no ePHI system (the wrong type is also
+# an evidence-invalid finding below), so the fail-closed rule holds on every input, including no input at all.
+_phi_systems := ps if {
+	ps := input.phi_systems
+	is_array(ps)
+} else := []
+
 violations contains msg if {
-	count(object.get(input, "phi_systems", [])) == 0
+	count(_phi_systems) == 0
 	msg := "HIPAA 164.312(e): no ePHI systems in scope (input.phi_systems is empty) — cannot certify Transmission Security. Declare the ePHI systems to be evaluated."
 }
 
@@ -361,6 +385,43 @@ evidence_invalid contains msg if {
 	v := item[f]
 	not is_number(v)
 	msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d].%s is not a number (got %s)", [_std, s, i, f, type_name(v)])
+}
+
+# section -> the list facts this module reads from it; list -> the list facts read from each entry
+_typed_section_lists := {"tls": {"enabled_ciphers"}}
+
+_typed_item_lists := {"phi_systems": {"protocols_in_use"}}
+
+# A list fact is a list: a string or a number in its place cannot be searched and would read as "nothing found".
+evidence_invalid contains msg if {
+	some s, fs in _typed_section_lists
+	some f in fs
+	v := object.get(input, [s, f], "__absent__")
+	v != "__absent__"
+	not is_array(v)
+	msg := sprintf("HIPAA %s: evidence invalid — input.%s.%s is not a list (got %s)", [_std, s, f, type_name(v)])
+}
+
+# A list fact is a list: a string or a number in its place cannot be searched and would read as "nothing found".
+evidence_invalid contains msg if {
+	some s, fs in _typed_item_lists
+	is_array(input[s])
+	some i, item in input[s]
+	some f in fs
+	v := object.get(item, f, "__absent__")
+	v != "__absent__"
+	not is_array(v)
+	msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d].%s is not a list (got %s)", [_std, s, i, f, type_name(v)])
+}
+
+evidence_invalid contains msg if {
+	is_array(input.phi_systems)
+	some i, phi_system in input.phi_systems
+	v := object.get(phi_system, "api_endpoint", "__absent__")
+	v != "__absent__"
+	not is_boolean(v)
+	not is_string(v)
+	msg := sprintf("HIPAA %s: evidence invalid — input.phi_systems[%d].api_endpoint is not a boolean or an address string (got %s)", [_std, i, type_name(v)])
 }
 
 violations contains msg if some msg in evidence_invalid

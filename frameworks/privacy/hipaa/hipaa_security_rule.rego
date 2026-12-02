@@ -439,30 +439,27 @@ advisories contains msg if {
 # Evidence typing (bad input never passes, issue #301): an advisory fact never decides `compliant` by its
 # value, but a value of the wrong type (the string "true", "12", null) is a collection error and is reported
 # as an input-contract finding. An advisory fact that is simply absent stays an advisory.
+# Each path is written in full from the input root, so that the facts this module reads can be listed from its
+# source (scripts/input_refs.py): a path assembled at evaluation time reads as "any input".
 _advisory_bool_paths := {
-	"administrative": {
-		["incident_response", "forensic_capability", "available"],
-		["business_associates", "inventory", "maintained"],
-		["business_associates", "compliance", "monitored"],
-	},
-	"physical": {
-		["workstation_use", "physical_access", "restricted"],
-		["workstation_use", "screen_lock", "configured"],
-	},
+	["hipaa", "administrative", "incident_response", "forensic_capability", "available"],
+	["hipaa", "administrative", "business_associates", "inventory", "maintained"],
+	["hipaa", "administrative", "business_associates", "compliance", "monitored"],
+	["hipaa", "physical", "workstation_use", "physical_access", "restricted"],
+	["hipaa", "physical", "workstation_use", "screen_lock", "configured"],
 }
 
 violations contains msg if {
-	some part, paths in _advisory_bool_paths
-	some path in paths
-	v := object.get(input, array.concat(["hipaa", part], path), "__absent__")
+	some path in _advisory_bool_paths
+	v := object.get(input, path, "__absent__")
 	v != "__absent__"
 	not is_boolean(v)
-	msg := sprintf("HIPAA Security Rule Input Contract: evidence invalid — input.hipaa.%v.%v is not a boolean (got %v)", [part, concat(".", path), type_name(v)])
+	msg := sprintf("HIPAA Security Rule Input Contract: evidence invalid — input.%v is not a boolean (got %v)", [concat(".", path), type_name(v)])
 }
 
 violations contains msg if {
 	some _, path in _annual_paths
-	v := object.get(input, array.concat(["hipaa", "administrative"], path), "__absent__")
+	v := object.get(_adm, path, "__absent__")
 	v != "__absent__"
 	not is_number(v)
 	msg := sprintf("HIPAA Security Rule Input Contract: evidence invalid — input.hipaa.administrative.%v is not a number (got %v)", [concat(".", path), type_name(v)])
@@ -507,7 +504,16 @@ technical_attribution[id] := fs if {
 	fs := {msg | some msg in _tech_findings[m]; _owns(id, _cited(msg))}
 }
 
-_ephi_scope_declared if count(object.get(input, "phi_systems", [])) > 0
+# input.phi_systems is a list. Absent, null or any other type declares no ePHI scope, so the report is defined
+# (and not compliant) on every input, including no input at all.
+_phi_systems := ps if {
+	ps := input.phi_systems
+	is_array(ps)
+} else := []
+
+default _ephi_scope_declared := false
+
+_ephi_scope_declared if count(_phi_systems) > 0
 
 _fact_pass contains id if {
 	some id, _ in technical_rows
@@ -848,7 +854,7 @@ report := {
 	"administrative_safeguards_compliant": administrative_safeguards_compliant,
 	"physical_safeguards_compliant": physical_safeguards_compliant,
 	"technical_safeguards_compliant": technical_safeguards_compliant,
-	"ephi_scope_declared": count(object.get(input, "phi_systems", [])) > 0,
+	"ephi_scope_declared": _ephi_scope_declared,
 	"technical_modules": technical_module_reports,
 	"violation_count": count(violations),
 	"violations": violations,
