@@ -16,6 +16,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   A module with no parsed references, or one that reads the fact through an iterated element, gets no excuse.
 - `scripts/bad_input_section_known_failures.txt` goes from 2,810 to 1,292 entries (1,517 were such facts). The
   1,292 that remain are facts the module does read, or cases with no fixture at all; they are the list to fix.
+- `scripts/input_refs.py` gains `rule_graph` and `reachable_paths`: the input paths read by the entrypoint rule and
+  the rules it reaches. A listed failure whose fact is read only by a rule the entrypoint does not depend on now
+  says so ("unreached"): 176 of the 1,292, among them every entry of `iso27001.cryptography` and
+  `iso27001.system_acquisition_maintenance`, whose `compliant` leaves out controls the file defines. These stay
+  failures: an orphan control is a defect, not noise.
 
 ### Fixed — breaking for consumers keyed on CCM ids: CSA CCM control ids and IEC 62443-3-2 ZCR numbering (audit 2026-11-30)
 **CSA CCM (`csa_ccm.main`, 16 domain modules).** The control ids in the finding messages did not follow CCM v4.0
