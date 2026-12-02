@@ -26,6 +26,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 violations := array.concat(
 	array.concat([v | some v in pwquality_violations], [v | some v in faillock_violations]),
 	array.concat([v | some v in password_aging_violations], [v | some v in account_violations]),
@@ -64,14 +71,9 @@ pwq_value(name) := vals[count(vals) - 1] if {
 	count(vals) > 0
 }
 
+# the file is text: absent, null, a boolean or a number is not it
 pwquality_violations contains msg if {
-	not input.pam.pwquality_conf_raw
-	msg := "CIS 5.4.1: evidence missing — pam.pwquality_conf_raw not collected"
-}
-
-# `not input.x` is true for a missing or false value, not for null: a null is a value
-pwquality_violations contains msg if {
-	is_null(object.get(input, ["pam", "pwquality_conf_raw"], null))
+	not is_string(object.get(input_doc, ["pam", "pwquality_conf_raw"], null))
 	msg := "CIS 5.4.1: evidence missing — pam.pwquality_conf_raw not collected"
 }
 
@@ -118,7 +120,7 @@ faillock_violations contains msg if {
 
 faillock_violations contains msg if {
 	input.pam.faillock_configured == true
-	not is_number(object.get(input, ["pam", "faillock_deny"], 0))
+	not is_number(object.get(input_doc, ["pam", "faillock_deny"], 0))
 	msg := "CIS 5.4.2: evidence missing — pam.faillock_deny is not a number"
 }
 
@@ -132,7 +134,7 @@ faillock_violations contains msg if {
 
 faillock_violations contains msg if {
 	input.pam.faillock_configured == true
-	not is_number(object.get(input, ["pam", "faillock_unlock_time"], 0))
+	not is_number(object.get(input_doc, ["pam", "faillock_unlock_time"], 0))
 	msg := "CIS 5.4.2: evidence missing — pam.faillock_unlock_time is not a number"
 }
 
@@ -151,13 +153,13 @@ faillock_violations contains msg if {
 
 faillock_violations contains msg if {
 	input.pam.remember_configured == true
-	not is_number(object.get(input, ["pam", "remember_count"], 0))
+	not is_number(object.get(input_doc, ["pam", "remember_count"], 0))
 	msg := "CIS 5.4.3: evidence missing — pam.remember_count is not a number"
 }
 
 # CIS 5.4.4: password hashing algorithm must be SHA-512 or yescrypt
 pwquality_violations contains msg if {
-	not input.pam.common_password_raw
+	not is_string(object.get(input_doc, ["pam", "common_password_raw"], null))
 	msg := "CIS 5.4.4: evidence missing — pam.common_password_raw not collected"
 }
 
@@ -176,7 +178,7 @@ password_aging_violations contains msg if {
 }
 
 password_aging_violations contains msg if {
-	not is_number(object.get(input, ["pam", "pass_min_days"], 0))
+	not is_number(object.get(input_doc, ["pam", "pass_min_days"], 0))
 	msg := "CIS 5.5.1: evidence missing — pam.pass_min_days is not a number"
 }
 
@@ -188,7 +190,7 @@ password_aging_violations contains msg if {
 }
 
 password_aging_violations contains msg if {
-	not is_number(object.get(input, ["pam", "pass_max_days"], 0))
+	not is_number(object.get(input_doc, ["pam", "pass_max_days"], 0))
 	msg := "CIS 5.5.2: evidence missing — pam.pass_max_days is not a number"
 }
 
@@ -200,7 +202,7 @@ password_aging_violations contains msg if {
 }
 
 password_aging_violations contains msg if {
-	not is_number(object.get(input, ["pam", "pass_warn_age"], 0))
+	not is_number(object.get(input_doc, ["pam", "pass_warn_age"], 0))
 	msg := "CIS 5.5.3: evidence missing — pam.pass_warn_age is not a number"
 }
 
@@ -218,7 +220,7 @@ account_violations contains msg if {
 }
 
 account_violations contains msg if {
-	not is_number(object.get(input, ["pam", "inactive_days"], 0))
+	not is_number(object.get(input_doc, ["pam", "inactive_days"], 0))
 	msg := "CIS 5.5.4: evidence missing — pam.inactive_days is not a number"
 }
 
@@ -249,18 +251,14 @@ account_violations contains msg if {
 
 account_violations contains msg if {
 	input.pam.tmout_configured == true
-	not is_number(object.get(input, ["pam", "tmout_value"], 0))
+	not is_number(object.get(input_doc, ["pam", "tmout_value"], 0))
 	msg := "CIS 5.5.x: evidence missing — pam.tmout_value is not a number"
 }
 
 # Default umask
+# absent or null is "not collected"; any other value that is not an octal mode is reported by the rule below
 account_violations contains msg if {
-	not input.pam.default_umask
-	msg := "CIS 5.5.x: evidence missing — pam.default_umask not collected"
-}
-
-account_violations contains msg if {
-	is_null(object.get(input, ["pam", "default_umask"], null))
+	is_null(object.get(input_doc, ["pam", "default_umask"], null))
 	msg := "CIS 5.5.x: evidence missing — pam.default_umask not collected"
 }
 
@@ -281,10 +279,10 @@ account_violations contains msg if {
 # Evidence rule: a yes/no fact is answered only by a JSON boolean. A missing fact, null, a string
 # ("true", "false", "no") or a number is an evidence problem: the control fails and the finding names it.
 # ---------------------------------------------------------------------------
-flag_problem(path) := "not collected" if is_null(object.get(input, path, null))
+flag_problem(path) := "not collected" if is_null(object.get(input_doc, path, null))
 
 flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
-	v := object.get(input, path, null)
+	v := object.get(input_doc, path, null)
 	not is_null(v)
 	not is_boolean(v)
 }
@@ -292,7 +290,7 @@ flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
 flag_evidence(prefix, path) := sprintf("%s: evidence missing — %s %s", [prefix, concat(".", path), flag_problem(path)])
 
 # a number that must be collected: missing and null are "not collected" (a wrong type is reported by the rule that reads it)
-number_missing(path) if is_null(object.get(input, path, null))
+number_missing(path) if is_null(object.get(input_doc, path, null))
 
 # yes/no facts read unconditionally: [finding prefix, input path]
 required_flags_faillock_violations := [
@@ -366,7 +364,7 @@ required_lists := {
 
 account_violations contains msg if {
 	some key, ctl in required_lists
-	not is_array(object.get(input, ["pam", key], null))
+	not is_array(object.get(input_doc, ["pam", key], null))
 	msg := sprintf("CIS %s: evidence missing — pam.%s not collected", [ctl, key])
 }
 

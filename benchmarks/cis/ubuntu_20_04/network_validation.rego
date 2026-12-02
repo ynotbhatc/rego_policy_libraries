@@ -26,6 +26,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 violations := array.concat(
 	array.concat([v | some v in sysctl_violations], [v | some v in ip_forwarding_violations]),
 	array.concat([v | some v in ipv6_violations], [v | some v in network_interface_violations]),
@@ -33,22 +40,22 @@ violations := array.concat(
 
 # Missing evidence must not pass: absent collector sections are violations.
 sysctl_violations contains msg if {
-	not is_array(object.get(input, ["sysctl_parameters", "analysis"], null))
+	not is_array(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 	msg := "CIS 3.x: evidence missing — sysctl_parameters.analysis not collected"
 }
 
 ip_forwarding_violations contains msg if {
-	is_null(object.get(input, ["ip_forwarding", "ipv4_forwarding"], null))
+	is_null(object.get(input_doc, ["ip_forwarding", "ipv4_forwarding"], null))
 	msg := "CIS 3.1.1: evidence missing — ip_forwarding.ipv4_forwarding not collected"
 }
 
 network_interface_violations contains msg if {
-	not is_object(object.get(input, "wireless_interfaces", null))
+	not is_object(object.get(input_doc, "wireless_interfaces", null))
 	msg := "CIS 3.3.2: evidence missing — wireless_interfaces not collected"
 }
 
 network_interface_violations contains msg if {
-	not is_object(object.get(input, "firewall", null))
+	not is_object(object.get(input_doc, "firewall", null))
 	msg := "CIS 3.5.x: evidence missing — firewall not collected"
 }
 
@@ -90,14 +97,12 @@ sysctl_violations contains msg if {
 ip_forwarding_violations contains msg if {
 	is_number(input.ip_forwarding.ipv4_forwarding)
 	input.ip_forwarding.ipv4_forwarding != 0
-	not input.ip_forwarding.ipv4_compliant == true
 	msg := sprintf("CIS 3.1.1: IPv4 forwarding is enabled (value: %v, expected: 0)", [input.ip_forwarding.ipv4_forwarding])
 }
 
 ip_forwarding_violations contains msg if {
 	is_number(input.ip_forwarding.ipv6_forwarding)
 	input.ip_forwarding.ipv6_forwarding != 0
-	not input.ip_forwarding.ipv6_compliant == true
 	msg := sprintf("CIS 3.1.1: IPv6 forwarding is enabled (value: %v, expected: 0)", [input.ip_forwarding.ipv6_forwarding])
 }
 
@@ -153,7 +158,7 @@ ipv6_violations contains msg if {
 ipv6_violations contains msg if {
 	input.require_ipv6_disabled == true
 	input.ipv6.disabled == false
-	not is_number(object.get(input, ["ipv6", "address_count"], 0))
+	not is_number(object.get(input_doc, ["ipv6", "address_count"], 0))
 	msg := "CIS 3.3.1: evidence missing — ipv6.address_count is not a number"
 }
 
@@ -183,13 +188,13 @@ network_interface_violations contains msg if {
 
 network_interface_violations contains msg if {
 	input.wireless_interfaces.compliant == false
-	msg := sprintf("CIS 3.3.2: %v wireless interfaces found on server (should have 0)", [object.get(input, ["wireless_interfaces", "count"], "unknown number of")])
+	msg := sprintf("CIS 3.3.2: %v wireless interfaces found on server (should have 0)", [object.get(input_doc, ["wireless_interfaces", "count"], "unknown number of")])
 }
 
 # CIS 3.5.x: Firewall (Ubuntu uses ufw or nftables)
 network_interface_violations contains msg if {
 	input.firewall.active == false
-	msg := sprintf("CIS 3.5.x: No active firewall detected (type: %s)", [object.get(input, ["firewall", "type"], "unknown")])
+	msg := sprintf("CIS 3.5.x: No active firewall detected (type: %s)", [object.get(input_doc, ["firewall", "type"], "unknown")])
 }
 
 network_interface_violations contains msg if {
@@ -223,10 +228,10 @@ risk_level := "critical" if {
 # Evidence rule: a yes/no fact is answered only by a JSON boolean. A missing fact, null, a string
 # ("true", "false", "no") or a number is an evidence problem: the control fails and the finding names it.
 # ---------------------------------------------------------------------------
-flag_problem(path) := "not collected" if is_null(object.get(input, path, null))
+flag_problem(path) := "not collected" if is_null(object.get(input_doc, path, null))
 
 flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
-	v := object.get(input, path, null)
+	v := object.get(input_doc, path, null)
 	not is_null(v)
 	not is_boolean(v)
 }
@@ -234,7 +239,7 @@ flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
 flag_evidence(prefix, path) := sprintf("%s: evidence missing — %s %s", [prefix, concat(".", path), flag_problem(path)])
 
 # a number that must be collected: missing and null are "not collected" (a wrong type is reported by the rule that reads it)
-number_missing(path) if is_null(object.get(input, path, null))
+number_missing(path) if is_null(object.get(input_doc, path, null))
 
 # yes/no facts read unconditionally. require_ipv6_disabled is the site's switch for 3.3.1 and must say
 # so either way; ipv6.disabled decides whether the IPv6 checks apply, so it must be an answer too.
@@ -261,10 +266,11 @@ network_interface_violations contains msg if {
 	msg := flag_evidence(prefix, path)
 }
 
-# forwarding values are numbers (0 or 1); the collector's own verdict is optional, but a boolean when sent
+# forwarding values are numbers (0 or 1); the collector's own verdict is optional, but a boolean when sent. It
+# does not decide the control: a forwarding value other than 0 is a finding whatever the verdict says.
 ip_forwarding_violations contains msg if {
 	some key in ["ipv4_forwarding", "ipv6_forwarding"]
-	v := object.get(input, ["ip_forwarding", key], null)
+	v := object.get(input_doc, ["ip_forwarding", key], null)
 	not is_null(v)
 	not is_number(v)
 	msg := sprintf("CIS 3.1.1: evidence missing — ip_forwarding.%s is not a number (got %s)", [key, type_name(v)])
@@ -272,7 +278,7 @@ ip_forwarding_violations contains msg if {
 
 ip_forwarding_violations contains msg if {
 	some key in ["ipv4_compliant", "ipv6_compliant"]
-	v := object.get(input, ["ip_forwarding", key], null)
+	v := object.get(input_doc, ["ip_forwarding", key], null)
 	not is_null(v)
 	not is_boolean(v)
 	msg := sprintf("CIS 3.1.1: evidence missing — ip_forwarding.%s is not a boolean (got %s)", [key, type_name(v)])
@@ -281,13 +287,39 @@ ip_forwarding_violations contains msg if {
 # the IPv6 forwarding value may be left out (the key absent, not null) only on a host that states IPv6 is disabled
 ipv6_forwarding_exempt if {
 	input.ipv6.disabled == true
-	not "ipv6_forwarding" in object.keys(object.get(input, "ip_forwarding", {}))
+	not "ipv6_forwarding" in object.keys(object.get(input_doc, "ip_forwarding", {}))
 }
 
 ip_forwarding_violations contains msg if {
 	number_missing(["ip_forwarding", "ipv6_forwarding"])
 	not ipv6_forwarding_exempt
 	msg := "CIS 3.1.1: evidence missing — ip_forwarding.ipv6_forwarding not collected"
+}
+
+# collector tallies: sysctl_parameters.non_compliant_count feeds risk_level and wireless_interfaces.count is
+# quoted in the 3.3.2 finding. Both are optional (the analysis rows and the has_wireless / compliant flags are
+# what is judged), but a number when sent
+optional_counts := [
+	["CIS 3.x", ["sysctl_parameters", "non_compliant_count"]],
+	["CIS 3.3.2", ["wireless_interfaces", "count"]],
+]
+
+count_violations contains msg if {
+	some [prefix, path] in optional_counts
+	v := object.get(input_doc, path, null)
+	not is_null(v)
+	not is_number(v)
+	msg := sprintf("%s: evidence missing — %s is not a number (got %s)", [prefix, concat(".", path), type_name(v)])
+}
+
+sysctl_violations contains msg if {
+	some msg in count_violations
+	startswith(msg, "CIS 3.x:")
+}
+
+network_interface_violations contains msg if {
+	some msg in count_violations
+	startswith(msg, "CIS 3.3.2:")
 }
 
 # ---------------------------------------------------------------------------
@@ -337,7 +369,7 @@ report := {
 	"ip_forwarding_violations": count(ip_forwarding_violations),
 	"ipv6_violations": count(ipv6_violations),
 	"network_interface_violations": count(network_interface_violations),
-	"firewall": {"type": object.get(input, ["firewall", "type"], null), "active": object.get(input, ["firewall", "active"], null)},
+	"firewall": {"type": object.get(input_doc, ["firewall", "type"], null), "active": object.get(input_doc, ["firewall", "active"], null)},
 	"section": "3.1-3.3 Network Configuration",
 	"benchmark": "CIS Ubuntu 20.04 v3.0.0",
 }

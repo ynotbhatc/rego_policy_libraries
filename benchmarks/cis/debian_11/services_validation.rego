@@ -26,6 +26,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 violations := array.concat(
 	array.concat(
 		[v | some v in autofs_violations],
@@ -190,10 +197,10 @@ package_violations contains violation if {
 # Evidence rule: a yes/no fact is answered only by a JSON boolean. A missing fact, null, a string
 # ("true", "false", "no") or a number is an evidence problem: the control fails and the finding names it.
 # ---------------------------------------------------------------------------
-flag_problem(path) := "not collected" if is_null(object.get(input, path, null))
+flag_problem(path) := "not collected" if is_null(object.get(input_doc, path, null))
 
 flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
-	v := object.get(input, path, null)
+	v := object.get(input_doc, path, null)
 	not is_null(v)
 	not is_boolean(v)
 }
@@ -288,12 +295,12 @@ package_violations contains msg if {
 # the service lists and the name of the selected time service are what 2.2.x and 2.1.1 judge
 unnecessary_service_violations contains msg if {
 	some key in ["analysis", "non_compliant"]
-	not is_array(object.get(input, ["unnecessary_services", key], null))
+	not is_array(object.get(input_doc, ["unnecessary_services", key], null))
 	msg := sprintf("CIS 2.2.x: evidence missing — unnecessary_services.%s not collected", [key])
 }
 
 time_sync_violations contains msg if {
-	not is_string(object.get(input, ["time_synchronization", "active_service"], null))
+	not is_string(object.get(input_doc, ["time_synchronization", "active_service"], null))
 	msg := "CIS 2.1.1: evidence missing — time_synchronization.active_service not collected"
 }
 

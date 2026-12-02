@@ -220,10 +220,12 @@ loopback_zone(z) if every i in object.get(z, "interfaces", []) { virtual_iface(i
 
 zone_target_ok(z) if loopback_zone(z)
 
+# a target is one of firewalld's own (default, ACCEPT, DROP, %%REJECT%%, which firewall-cmd also prints as
+# REJECT); ACCEPT is the one the recommendation rules out, and any other word is not a target
 zone_target_ok(z) if {
 	not loopback_zone(z)
 	is_string(z.target)
-	upper(z.target) != "ACCEPT"
+	lower(z.target) in {"default", "drop", "%%reject%%", "reject"}
 	lower(z.target) == lower(z.permanent_target)
 }
 

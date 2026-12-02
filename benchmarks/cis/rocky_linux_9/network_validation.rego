@@ -220,10 +220,12 @@ loopback_zone(z) if every i in object.get(z, "interfaces", []) { virtual_iface(i
 
 zone_target_ok(z) if loopback_zone(z)
 
+# a target is one of firewalld's own (default, ACCEPT, DROP, %%REJECT%%, which firewall-cmd also prints as
+# REJECT); ACCEPT is the one the recommendation rules out, and any other word is not a target
 zone_target_ok(z) if {
 	not loopback_zone(z)
 	is_string(z.target)
-	upper(z.target) != "ACCEPT"
+	lower(z.target) in {"default", "drop", "%%reject%%", "reject"}
 	lower(z.target) == lower(z.permanent_target)
 }
 
@@ -1246,7 +1248,7 @@ e_4_1_2 if {
 default p_4_1_2 := false
 
 p_4_1_2 if {
-	lower(input.firewall.backend) != "iptables"
+	lower(input.firewall.backend) == "nftables"
 }
 
 violations contains "4.1.2: evidence missing — firewall.backend not collected" if not e_4_1_2
@@ -1377,7 +1379,7 @@ e_4_1_10 if {
 default p_4_1_10 := false
 
 p_4_1_10 if {
-	lower(input.firewall.log_denied) != "off"
+	lower(input.firewall.log_denied) in {"all", "unicast", "broadcast", "multicast"}
 }
 
 violations contains "4.1.10: evidence missing — firewall.log_denied not collected" if not e_4_1_10

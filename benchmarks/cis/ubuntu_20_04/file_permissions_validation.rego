@@ -26,6 +26,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 violations := array.concat(
 	array.concat([v | some v in critical_file_violations], [v | some v in world_writable_violations]),
 	array.concat([v | some v in ownership_violations], [v | some v in suid_sgid_violations]),
@@ -33,7 +40,7 @@ violations := array.concat(
 
 # Missing evidence must not pass: every section the checks below judge has to be collected.
 # A section is "present" when it is a non-empty object ({} is not evidence).
-section_present(key) if count(object.get(input, key, {})) > 0
+section_present(key) if count(object.get(input_doc, key, {})) > 0
 
 critical_file_violations contains msg if {
 	not section_present("critical_files")
@@ -120,58 +127,55 @@ critical_file_violations contains msg if {
 
 # CIS 6.1.10: World-writable files
 world_writable_violations contains msg if {
-	count(object.get(input, ["world_writable", "files"], [])) > 0
+	count(object.get(input_doc, ["world_writable", "files"], [])) > 0
 	some file in input.world_writable.files
 	msg := sprintf("CIS 6.1.10: World-writable file found: %s (mode: %s, owner: %s)", [object.get(file, "path", "not collected"), object.get(file, "mode", "not collected"), object.get(file, "owner", "not collected")])
 }
 
 world_writable_violations contains msg if {
-	not input.world_writable.compliant == true
 	is_number(input.world_writable.count)
 	input.world_writable.count > 0
 	msg := sprintf("CIS 6.1.10: %d world-writable files found on system", [input.world_writable.count])
 }
 
 world_writable_violations contains msg if {
-	not is_number(object.get(input, ["world_writable", "count"], 0))
+	not is_number(object.get(input_doc, ["world_writable", "count"], 0))
 	msg := "CIS 6.1.10: evidence missing — world_writable.count is not a number"
 }
 
 # CIS 6.1.11: Unowned files
 ownership_violations contains msg if {
-	count(object.get(input, ["unowned_files", "files"], [])) > 0
+	count(object.get(input_doc, ["unowned_files", "files"], [])) > 0
 	some file in input.unowned_files.files
 	msg := sprintf("CIS 6.1.11: Unowned file found: %s (UID: %d, mode: %s)", [object.get(file, "path", "not collected"), object.get(file, "uid", "not collected"), object.get(file, "mode", "not collected")])
 }
 
 ownership_violations contains msg if {
-	not input.unowned_files.compliant == true
 	is_number(input.unowned_files.count)
 	input.unowned_files.count > 0
 	msg := sprintf("CIS 6.1.11: %d unowned files found on system", [input.unowned_files.count])
 }
 
 ownership_violations contains msg if {
-	not is_number(object.get(input, ["unowned_files", "count"], 0))
+	not is_number(object.get(input_doc, ["unowned_files", "count"], 0))
 	msg := "CIS 6.1.11: evidence missing — unowned_files.count is not a number"
 }
 
 # CIS 6.1.12: Ungrouped files
 ownership_violations contains msg if {
-	count(object.get(input, ["ungrouped_files", "files"], [])) > 0
+	count(object.get(input_doc, ["ungrouped_files", "files"], [])) > 0
 	some file in input.ungrouped_files.files
 	msg := sprintf("CIS 6.1.12: Ungrouped file found: %s (GID: %d, mode: %s)", [object.get(file, "path", "not collected"), object.get(file, "gid", "not collected"), object.get(file, "mode", "not collected")])
 }
 
 ownership_violations contains msg if {
-	not input.ungrouped_files.compliant == true
 	is_number(input.ungrouped_files.count)
 	input.ungrouped_files.count > 0
 	msg := sprintf("CIS 6.1.12: %d ungrouped files found on system", [input.ungrouped_files.count])
 }
 
 ownership_violations contains msg if {
-	not is_number(object.get(input, ["ungrouped_files", "count"], 0))
+	not is_number(object.get(input_doc, ["ungrouped_files", "count"], 0))
 	msg := "CIS 6.1.12: evidence missing — ungrouped_files.count is not a number"
 }
 
@@ -191,12 +195,12 @@ suid_sgid_violations contains msg if {
 }
 
 suid_sgid_violations contains msg if {
-	not is_number(object.get(input, ["suid_files", "unknown_count"], 0))
+	not is_number(object.get(input_doc, ["suid_files", "unknown_count"], 0))
 	msg := "CIS 6.1.13: evidence missing — suid_files.unknown_count is not a number"
 }
 
 suid_sgid_violations contains msg if {
-	not is_number(object.get(input, ["suid_files", "total_count"], 0))
+	not is_number(object.get(input_doc, ["suid_files", "total_count"], 0))
 	msg := "CIS 6.1.13: evidence missing — suid_files.total_count is not a number"
 }
 
@@ -208,7 +212,7 @@ suid_sgid_violations contains msg if {
 }
 
 suid_sgid_violations contains msg if {
-	not is_number(object.get(input, ["sgid_files", "count"], 0))
+	not is_number(object.get(input_doc, ["sgid_files", "count"], 0))
 	msg := "CIS 6.1.14: evidence missing — sgid_files.count is not a number"
 }
 
@@ -242,12 +246,22 @@ suid_sgid_violations contains msg if {
 	msg := sprintf("CIS 6.1.13: evidence missing — suid_files.unknown_binaries[%d].%s %s", [i, key, row_flag_problem(row, key)])
 }
 
-# <section>.compliant is the collector's own summary: optional, but a boolean when sent
+# critical_files.non_compliant_count is the collector's own tally of the analysis rows: optional (the rows are
+# judged one by one above), but a number when sent
+critical_file_violations contains msg if {
+	v := object.get(input_doc, ["critical_files", "non_compliant_count"], null)
+	not is_null(v)
+	not is_number(v)
+	msg := sprintf("CIS 6.1.x: evidence missing — critical_files.non_compliant_count is not a number (got %s)", [type_name(v)])
+}
+
+# <section>.compliant is the collector's own summary: optional, but a boolean when sent. It does not decide the
+# control: a sweep that found files (count above 0, or a file list) is a finding whatever the summary says.
 sweep_sections := {"world_writable": "6.1.10", "unowned_files": "6.1.11", "ungrouped_files": "6.1.12"}
 
 sweep_violations contains msg if {
 	some section, ctl in sweep_sections
-	v := object.get(input, [section, "compliant"], null)
+	v := object.get(input_doc, [section, "compliant"], null)
 	not is_null(v)
 	not is_boolean(v)
 	msg := sprintf("CIS %s: evidence missing — %s.compliant is not a boolean (got %s)", [ctl, section, type_name(v)])
@@ -258,7 +272,7 @@ sweep_violations contains msg if {
 	some section, ctl in sweep_sections
 	section_present(section)
 	number_missing([section, "count"])
-	not is_array(object.get(input, [section, "files"], null))
+	not is_array(object.get(input_doc, [section, "files"], null))
 	msg := sprintf("CIS %s: evidence missing — %s.count (or %s.files) not collected", [ctl, section, section])
 }
 
@@ -308,10 +322,10 @@ risk_level := "critical" if {
 # Evidence rule: a yes/no fact is answered only by a JSON boolean. A missing fact, null, a string
 # ("true", "false", "no") or a number is an evidence problem: the control fails and the finding names it.
 # ---------------------------------------------------------------------------
-flag_problem(path) := "not collected" if is_null(object.get(input, path, null))
+flag_problem(path) := "not collected" if is_null(object.get(input_doc, path, null))
 
 flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
-	v := object.get(input, path, null)
+	v := object.get(input_doc, path, null)
 	not is_null(v)
 	not is_boolean(v)
 }
@@ -328,7 +342,7 @@ row_flag_problem(row, key) := sprintf("is not a boolean (got %s)", [type_name(v)
 }
 
 # a number that must be collected: missing and null are "not collected" (a wrong type is reported by the rule that reads it)
-number_missing(path) if is_null(object.get(input, path, null))
+number_missing(path) if is_null(object.get(input_doc, path, null))
 
 # yes/no facts read unconditionally: [finding prefix, input path]
 required_flags := [
@@ -366,12 +380,12 @@ report := {
 	"total_violations": count(violations),
 	"violations": violations,
 	"security_risks": {
-		"world_writable_files": object.get(input, ["world_writable", "count"], null),
-		"unowned_files": object.get(input, ["unowned_files", "count"], null),
-		"ungrouped_files": object.get(input, ["ungrouped_files", "count"], null),
-		"unknown_suid_binaries": object.get(input, ["suid_files", "unknown_count"], null),
-		"sgid_binaries": object.get(input, ["sgid_files", "count"], null),
-		"non_compliant_critical_files": object.get(input, ["critical_files", "non_compliant_count"], null),
+		"world_writable_files": object.get(input_doc, ["world_writable", "count"], null),
+		"unowned_files": object.get(input_doc, ["unowned_files", "count"], null),
+		"ungrouped_files": object.get(input_doc, ["ungrouped_files", "count"], null),
+		"unknown_suid_binaries": object.get(input_doc, ["suid_files", "unknown_count"], null),
+		"sgid_binaries": object.get(input_doc, ["sgid_files", "count"], null),
+		"non_compliant_critical_files": object.get(input_doc, ["critical_files", "non_compliant_count"], null),
 	},
 	"section": "6.1 System File Permissions",
 	"benchmark": "CIS Ubuntu 20.04 v3.0.0",

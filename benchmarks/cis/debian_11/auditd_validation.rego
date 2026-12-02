@@ -26,6 +26,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 violations := array.concat(
 	array.concat([v | some v in service_violations], [v | some v in config_violations]),
 	array.concat([v | some v in rules_violations], [v | some v in permission_violations]),
@@ -50,14 +57,14 @@ audit_package_answered if {
 service_violations contains msg if {
 	not audit_package_answered
 	every name in audit_package_names {
-		is_null(object.get(input, ["packages", name], null))
+		is_null(object.get(input_doc, ["packages", name], null))
 	}
 	msg := "CIS 4.1.1.1: evidence missing — packages.auditd not collected"
 }
 
 service_violations contains msg if {
 	some name in audit_package_names
-	v := object.get(input, ["packages", name], null)
+	v := object.get(input_doc, ["packages", name], null)
 	not is_null(v)
 	not is_boolean(v)
 	msg := sprintf("CIS 4.1.1.1: evidence missing — packages.%s is not a boolean (got %s)", [name, type_name(v)])
@@ -65,7 +72,7 @@ service_violations contains msg if {
 
 # CIS 4.1.1.2: auditd service must be turned on and running
 service_violations contains msg if {
-	not input.services["auditd.service"]
+	not is_object(object.get(input_doc, ["services", "auditd.service"], null))
 	msg := "CIS 4.1.1.2: evidence missing — services['auditd.service'] not collected"
 }
 
@@ -84,7 +91,7 @@ service_violations contains msg if {
 # --- config helpers: only non-comment lines, whole-key match, last occurrence wins ---
 
 conf_lines := [t |
-	some l in split(object.get(object.get(input, "auditd", {}), "config", ""), "\n")
+	some l in split(object.get(object.get(input_doc, "auditd", {}), "config", ""), "\n")
 	t := trim_space(l)
 	t != ""
 	not startswith(t, "#")
@@ -249,7 +256,7 @@ rules_violations contains msg if {
 
 # CIS 4.1.4.1: Audit log file permissions
 permission_violations contains msg if {
-	not input.auditd.log_permissions
+	not is_object(object.get(input_doc, ["auditd", "log_permissions"], null))
 	msg := "CIS 4.1.4.1: evidence missing — auditd.log_permissions not collected"
 }
 

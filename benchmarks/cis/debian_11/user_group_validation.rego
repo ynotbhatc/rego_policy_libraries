@@ -26,6 +26,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 has_key(obj, k) if {
 	_ = obj[k]
 }
@@ -42,7 +49,7 @@ required_facts := [
 
 violations contains msg if {
 	some k in required_facts
-	is_null(object.get(input, ["user_group", k], null))
+	is_null(object.get(input_doc, ["user_group", k], null))
 	msg := sprintf("CIS 6.2: evidence missing — user_group.%s not collected", [k])
 }
 

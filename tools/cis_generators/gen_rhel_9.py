@@ -1092,7 +1092,7 @@ FW = "input.firewall."
 put("4.1.1", "firewalld is installed", alt(pkg_present("firewalld"),
                                            [f'{FW}type == "firewalld"', f'{FW}active == true'], ['true'],
                                            [["firewall", "type"], ["firewall", "active"]], "firewall.type=firewalld (active)"))
-put("4.1.2", "backend", custom([f'is_string({FW}backend)'], [[f'lower({FW}backend) != "iptables"']], "firewall.backend",
+put("4.1.2", "backend", custom([f'text_collected({FW}backend)'], [[f'lower({FW}backend) == "nftables"']], "firewall.backend",
                                {"firewall": {"backend": "nftables"}}, {"firewall": {"backend": "iptables"}},
                                reads=[["firewall", "backend"]]))
 put("4.1.3", "firewalld.service", unit_running("firewalld.service"))
@@ -1118,7 +1118,7 @@ put("4.1.9", "conflicting firewall", custom(
     merge(_c.tp, {"packages": {"iptables-services": True, "ufw": False}}),
     {"packages": {"iptables-services": False, "ufw": False}},
     reads=[["services"], ["packages", "iptables-services"], ["packages", "ufw"]]))
-put("4.1.10", "logs denied packets", custom([f'text_collected({FW}log_denied)'], [[f'lower({FW}log_denied) != "off"']],
+put("4.1.10", "logs denied packets", custom([f'text_collected({FW}log_denied)'], [[f'lower({FW}log_denied) in {{"all", "unicast", "broadcast", "multicast"}}']],
                                             "firewall.log_denied", {"firewall": {"log_denied": "unicast"}},
                                             {"firewall": {"log_denied": "off"}}, reads=[["firewall", "log_denied"]]))
 put("4.1.11", "ICMP timestamp", custom(
@@ -1905,10 +1905,12 @@ loopback_zone(z) if every i in object.get(z, "interfaces", []) { virtual_iface(i
 
 zone_target_ok(z) if loopback_zone(z)
 
+# a target is one of firewalld's own (default, ACCEPT, DROP, %%REJECT%%, which firewall-cmd also prints as
+# REJECT); ACCEPT is the one the recommendation rules out, and any other word is not a target
 zone_target_ok(z) if {
 	not loopback_zone(z)
 	is_string(z.target)
-	upper(z.target) != "ACCEPT"
+	lower(z.target) in {"default", "drop", "%%reject%%", "reject"}
 	lower(z.target) == lower(z.permanent_target)
 }
 

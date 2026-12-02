@@ -26,6 +26,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 # Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
 octal(s) := n if {
 	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
@@ -70,6 +77,17 @@ violations contains msg if {
 }
 
 # CIS 1.2: Configure Software Updates (Ubuntu uses apt)
+
+# the repository and key lists are lists. A value that is sent and is not one (null, a boolean, a string: count()
+# of a string is its length, so a string used to read as a configured list) is not an answer.
+list_facts := {"enabled_repos": "1.2.1", "gpg_keys": "1.2.2"}
+
+violations contains msg if {
+	some key, ctl in list_facts
+	v := input.initial_setup[key]
+	not is_array(v)
+	msg := sprintf("CIS %s: evidence missing — initial_setup.%s is not a list (got %s)", [ctl, key, type_name(v)])
+}
 
 # CIS 1.2.1: package manager repositories must be explicitly configured
 violations contains msg if {
@@ -231,7 +249,7 @@ violations contains msg if {
 	input.initial_setup.gdm_installed == true
 	input.initial_setup.gui_required == true
 	input.initial_setup.gdm_screen_lock_enabled == true
-	not is_number(object.get(input, ["initial_setup", "gdm_idle_delay"], 0))
+	not is_number(object.get(input_doc, ["initial_setup", "gdm_idle_delay"], 0))
 	msg := "CIS 1.8.4: evidence missing — initial_setup.gdm_idle_delay is not a number"
 }
 
@@ -247,10 +265,10 @@ violations contains msg if {
 # Evidence rule: a yes/no fact is answered only by a JSON boolean. A missing fact, null, a string
 # ("true", "false", "no") or a number is an evidence problem: the control fails and the finding names it.
 # ---------------------------------------------------------------------------
-flag_problem(path) := "not collected" if is_null(object.get(input, path, null))
+flag_problem(path) := "not collected" if is_null(object.get(input_doc, path, null))
 
 flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
-	v := object.get(input, path, null)
+	v := object.get(input_doc, path, null)
 	not is_null(v)
 	not is_boolean(v)
 }
@@ -258,7 +276,7 @@ flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
 flag_evidence(prefix, path) := sprintf("%s: evidence missing — %s %s", [prefix, concat(".", path), flag_problem(path)])
 
 # a number that must be collected: missing and null are "not collected" (a wrong type is reported by the rule that reads it)
-number_missing(path) if is_null(object.get(input, path, null))
+number_missing(path) if is_null(object.get(input_doc, path, null))
 
 # yes/no facts read unconditionally: [finding prefix, input path]
 required_flags := [
@@ -297,7 +315,7 @@ gated_flags := [
 violations contains msg if {
 	some [prefix, path, gates] in gated_flags
 	every gate in gates {
-		object.get(input, gate, null) == true
+		object.get(input_doc, gate, null) == true
 	}
 	msg := flag_evidence(prefix, path)
 }
