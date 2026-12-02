@@ -30,6 +30,12 @@ package supply_chain.slsa
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 default compliant := false
 
 compliant if count(violations) == 0
@@ -47,7 +53,7 @@ required_slsa_level := input.policy.required_slsa_level if {
 # the configuration itself is reported.
 violations contains "SLSA Level: evidence missing - input.policy.required_slsa_level is not a number" if {
 	_slsa_has(["policy", "required_slsa_level"])
-	not is_number(object.get(input, ["policy", "required_slsa_level"], 0))
+	not is_number(object.get(_input, ["policy", "required_slsa_level"], 0))
 }
 
 # -----------------------------------------------------------------------------
@@ -78,20 +84,20 @@ _slsa_bool_facts := [
 
 # true when the leaf at path is present in the input (any value, null included)
 _slsa_has(path) if {
-	parent := object.get(input, array.slice(path, 0, count(path) - 1), null)
+	parent := object.get(_input, array.slice(path, 0, count(path) - 1), null)
 	is_object(parent)
 	path[count(path) - 1] in object.keys(parent)
 }
 
-_slsa_true(path) if object.get(input, path, null) == true
+_slsa_true(path) if object.get(_input, path, null) == true
 
 # the same test as a value that is always defined (true or false), for report fields
-_slsa_is_true(path) := object.get(input, path, null) == true
+_slsa_is_true(path) := object.get(_input, path, null) == true
 
-violations contains sprintf("SLSA: evidence invalid - input.%s is not a boolean (got %s)", [concat(".", path), type_name(object.get(input, path, null))]) if {
+violations contains sprintf("SLSA: evidence invalid - input.%s is not a boolean (got %s)", [concat(".", path), type_name(object.get(_input, path, null))]) if {
 	some path in _slsa_bool_facts
 	_slsa_has(path)
-	not is_boolean(object.get(input, path, null))
+	not is_boolean(object.get(_input, path, null))
 }
 
 violations contains sprintf("License: evidence invalid - input.sbom.components[%d].license_exemption_approved is not a boolean (got %s)", [i, type_name(dep.license_exemption_approved)]) if {
@@ -188,7 +194,7 @@ violations contains "Signing: Artifact signature verification failed" if {
 violations contains "Signing: Signing identity not from an approved OIDC provider" if {
 	_slsa_true(["artifact", "signed"])
 	_slsa_true(["artifact", "signature_verified"])
-	not approved_signing_identity(object.get(input, ["artifact", "signing_identity"], ""))
+	not approved_signing_identity(object.get(_input, ["artifact", "signing_identity"], ""))
 }
 
 approved_oidc_providers := {
@@ -213,12 +219,12 @@ violations contains "SBOM: No SBOM attached to artifact (SPDX or CycloneDX requi
 
 violations contains "SBOM: SBOM format not recognized (expected SPDX-2.x or CycloneDX-1.x)" if {
 	_slsa_true(["sbom", "present"])
-	not object.get(input, ["sbom", "format"], "") in {"SPDX-2.2", "SPDX-2.3", "CycloneDX-1.4", "CycloneDX-1.5", "CycloneDX-1.6"}
+	not object.get(_input, ["sbom", "format"], "") in {"SPDX-2.2", "SPDX-2.3", "CycloneDX-1.4", "CycloneDX-1.5", "CycloneDX-1.6"}
 }
 
 violations contains "SBOM: SBOM contains no components (empty bill of materials)" if {
 	_slsa_true(["sbom", "present"])
-	count(object.get(input, ["sbom", "components"], [])) == 0
+	count(object.get(_input, ["sbom", "components"], [])) == 0
 }
 
 violations contains "SBOM: SBOM missing required field 'document_namespace'" if {
@@ -350,12 +356,12 @@ violations contains "Provenance: Build triggered from unprotected ref (branch bu
 
 violations contains "Provenance: Provenance predicate type not SLSA v1.0" if {
 	_slsa_true(["provenance", "exists"])
-	object.get(input, ["provenance", "predicate_type"], "") != "https://slsa.dev/provenance/v1"
+	object.get(_input, ["provenance", "predicate_type"], "") != "https://slsa.dev/provenance/v1"
 }
 
 violations contains "Provenance: Builder identity not in approved builder registry" if {
 	_slsa_true(["provenance", "exists"])
-	not approved_builder(object.get(input, ["provenance", "run_details", "builder", "id"], ""))
+	not approved_builder(object.get(_input, ["provenance", "run_details", "builder", "id"], ""))
 }
 
 approved_builders := {
@@ -403,10 +409,10 @@ compliance_report := {
 	"compliant": compliant,
 	"assessment": slsa_assessment,
 	"controls_checked": {
-		"provenance": is_object(object.get(input, "provenance", null)),
-		"signing": is_object(object.get(input, "artifact", null)),
-		"sbom": is_object(object.get(input, "sbom", null)),
-		"dependencies": is_array(object.get(input, "dependencies", null)),
+		"provenance": is_object(object.get(_input, "provenance", null)),
+		"signing": is_object(object.get(_input, "artifact", null)),
+		"sbom": is_object(object.get(_input, "sbom", null)),
+		"dependencies": is_array(object.get(_input, "dependencies", null)),
 		"licenses": _slsa_is_true(["policy", "enforce_license_compliance"]),
 	},
 }

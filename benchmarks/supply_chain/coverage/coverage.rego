@@ -63,8 +63,14 @@ evaluation_depth := "standard" if {
 
 evaluation_depth := "light" if score < 3
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and
+# object.get(input, ...) inside the report left the whole report undefined.
+default _input := {}
+
+_input := input if is_object(input)
+
 report := {
-	"artifact": object.get(input, ["artifact", "name"], "(unnamed)"),
+	"artifact": object.get(_input, ["artifact", "name"], "(unnamed)"),
 	"touched_families": touched_families,
 	"coverage_score": score,
 	"evaluation_depth": evaluation_depth,

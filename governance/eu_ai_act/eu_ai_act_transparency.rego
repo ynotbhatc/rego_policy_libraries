@@ -35,7 +35,27 @@ compliant if {
 # apply; a missing section is "applicability not determined". An assessment that is
 # itself absent or empty is not evidence either: without it nothing was evaluated.
 violations contains "Article 50: evidence missing — eu_ai_act.transparency assessment not provided" if {
-	count(object.get(object.get(input, "eu_ai_act", {}), "transparency", {})) == 0
+	count(_transparency) == 0
+}
+
+# The assessment as an object, or {} when it is absent, is not an object, or there is no input document. The
+# nested object.get(input, ...) this replaces was undefined in each of those cases (object.get on null or on a
+# string is an error; `input` is undefined without a document), which removed the finding above and left the
+# module compliant with nothing evaluated.
+default _transparency := {}
+
+_transparency := input.eu_ai_act.transparency if is_object(input.eu_ai_act.transparency)
+
+violations contains msg if {
+	v := input.eu_ai_act
+	not is_object(v)
+	msg := sprintf("Article 50: evidence invalid — eu_ai_act is not an object (got %s)", [type_name(v)])
+}
+
+violations contains msg if {
+	v := input.eu_ai_act.transparency
+	not is_object(v)
+	msg := sprintf("Article 50: evidence invalid — eu_ai_act.transparency is not an object (got %s)", [type_name(v)])
 }
 
 required_sections := {
@@ -47,10 +67,22 @@ required_sections := {
 	"deployment": "Article 50.5",
 }
 
-section_declared(name) if count(object.get(object.get(object.get(input, "eu_ai_act", {}), "transparency", {}), name, {})) > 0
+# A section is declared when it is an object that holds at least one flag (count("true") is 4: a string in place
+# of the section used to count as declared, and none of its flags could then be read).
+section_declared(name) if {
+	is_object(_transparency[name])
+	count(_transparency[name]) > 0
+}
 
 violations contains msg if {
-	count(object.get(object.get(input, "eu_ai_act", {}), "transparency", {})) > 0
+	some name, article in required_sections
+	v := _transparency[name]
+	not is_object(v)
+	msg := sprintf("%s: evidence invalid — eu_ai_act.transparency.%s is not an object (got %s)", [article, name, type_name(v)])
+}
+
+violations contains msg if {
+	count(_transparency) > 0
 	some name, article in required_sections
 	not section_declared(name)
 	msg := sprintf("%s: applicability not determined — transparency.%s not declared (use explicit false flags where not applicable)", [article, name])
@@ -100,7 +132,7 @@ _boolean_facts := {
 
 violations contains msg if {
 	some path in _boolean_facts
-	value := object.get(input, array.concat(["eu_ai_act", "transparency"], path), "__absent__")
+	value := object.get(_transparency, path, "__absent__")
 	value != "__absent__"
 	not is_boolean(value)
 	msg := sprintf("%s: evidence invalid — eu_ai_act.transparency.%s is not a boolean (got %s)", [required_sections[path[0]], concat(".", path), type_name(value)])
