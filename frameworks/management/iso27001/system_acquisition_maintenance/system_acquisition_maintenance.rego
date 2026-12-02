@@ -387,3 +387,53 @@ compliance_details := {
 	},
 	"overall_compliant": compliant,
 }
+
+# -----------------------------------------------------------------------------
+# Section report — /v1/data/iso27001/system_acquisition_maintenance/compliance_report
+# -----------------------------------------------------------------------------
+# Always defined. `compliant` is this module's verdict (the scored checks below, each keyed to the 2022
+# Annex A control it decides in data.iso27001.fact_checks); every scored check that is not true is a
+# violation naming the control and the check. The three checks that gate no Annex A control (test data
+# generation, CI/CD pipeline security, software composition analysis: listed in
+# data.iso27001.unmapped_fact_rules) are reported under `advisory_checks` and never change the verdict.
+scored_checks := {
+	"security_requirements_defined": {"ok": security_requirements_defined, "annex_a": "A.5.8", "iso2013": "A.14.1.1"},
+	"public_network_services_secure": {"ok": public_network_services_secure, "annex_a": "A.8.26", "iso2013": "A.14.1.2"},
+	"transaction_protection": {"ok": transaction_protection, "annex_a": "A.8.26", "iso2013": "A.14.1.3"},
+	"secure_development_policy": {"ok": secure_development_policy, "annex_a": "A.8.25", "iso2013": "A.14.2.1"},
+	"change_control_procedures": {"ok": change_control_procedures, "annex_a": "A.8.32", "iso2013": "A.14.2.2"},
+	"os_change_review": {"ok": os_change_review, "annex_a": "A.8.32", "iso2013": "A.14.2.3"},
+	"software_package_control": {"ok": software_package_control, "annex_a": "A.8.32", "iso2013": "A.14.2.4"},
+	"secure_engineering_principles": {"ok": secure_engineering_principles, "annex_a": "A.8.27", "iso2013": "A.14.2.5"},
+	"secure_development_environment": {"ok": secure_development_environment, "annex_a": "A.8.31", "iso2013": "A.14.2.6"},
+	"outsourced_development": {"ok": outsourced_development, "annex_a": "A.8.30", "iso2013": "A.14.2.7"},
+	"security_testing": {"ok": security_testing, "annex_a": "A.8.29", "iso2013": "A.14.2.8"},
+	"acceptance_testing": {"ok": acceptance_testing, "annex_a": "A.8.29", "iso2013": "A.14.2.9"},
+	"data_protection_control": {"ok": data_protection_control, "annex_a": "A.8.33", "iso2013": "A.14.3.1"},
+}
+
+advisory_checks := {
+	"data_generation_control": data_generation_control,
+	"cicd_security": cicd_security,
+	"sca_controls": sca_controls,
+}
+
+violations contains msg if {
+	some name, c in scored_checks
+	c.ok == false
+	msg := sprintf("ISO/IEC 27001:2022 %v: fact check failed — data.iso27001.system_acquisition_maintenance.%v (2013 %v)", [c.annex_a, name, c.iso2013])
+}
+
+compliance_report := {
+	"framework": "ISO/IEC 27001:2022",
+	"section": "system_acquisition_maintenance",
+	"annex_a": sort({c.annex_a | some _, c in scored_checks}),
+	"compliant": compliant,
+	"checks": {name: c.ok | some name, c in scored_checks},
+	"total_controls": count(scored_checks),
+	"failed_controls": count(violations),
+	"violation_count": count(violations),
+	"violations": sort(violations),
+	"advisory_checks": advisory_checks,
+	"advisory_checks_not_met": sort([name | some name, ok in advisory_checks; ok == false]),
+}

@@ -88,7 +88,10 @@
 #                A.6.8, A.7.1, A.7.2, A.7.3, A.7.4, A.7.5, A.7.6, A.7.7, A.7.8, A.7.9, A.7.10, A.7.11, A.7.12,
 #                A.7.13, A.7.14, A.8.1, A.8.9, A.8.10, A.8.11, A.8.12, A.8.14, A.8.23, A.8.28
 #   unmapped      module checks that gate neither their own module nor a control here (listed in
-#                 unmapped_fact_rules; they still appear in each module's compliance_details).
+#                 unmapped_fact_rules; they still appear in each module's compliance_details). The report
+#                 states what each one found, without scoring it: advisory_checks (one boolean per
+#                 check) and advisory_checks_not_met. A wrong-typed advisory fact is also named in
+#                 advisory_evidence_findings.
 # Organisation-defined values: periods, counts and percentages the fact modules compare against
 # (password length and history, review intervals, session and idle timeouts, failed-logon limit, log and
 # backup retention, backup-test interval, antivirus coverage and signature age, clock drift, scan
@@ -1482,6 +1485,25 @@ advisory_evidence_findings contains msg if {
 	msg := sprintf("ISO/IEC 27001 Input Contract (advisory, not scored): input.%v is not an object (got %v) — the facts under it feed only checks listed in unmapped_fact_rules", [section, type_name(value)])
 }
 
+# What each advisory check found: one boolean per entry of unmapped_fact_rules, true only when the
+# sub-module rule is true. Reported as `advisory_checks`; never scored. A missing, false or wrong-typed
+# advisory fact turns its check false here (and a wrong-typed one is also named in
+# advisory_evidence_findings), so the report shows the fact was read and what it showed.
+_advisory_check_ok("communications_security", rule) if communications_security[rule] == true
+
+_advisory_check_ok("cryptography", rule) if cryptography[rule] == true
+
+_advisory_check_ok("system_acquisition_maintenance", rule) if system_acquisition_maintenance[rule] == true
+
+_advisory_check_bool(pkg, rule) if _advisory_check_ok(pkg, rule)
+
+else := false
+
+advisory_checks[name] := _advisory_check_bool(parts[0], parts[1]) if {
+	some name in unmapped_fact_rules
+	parts := split(name, ".")
+}
+
 # -----------------------------------------------------------------------------
 # Report
 # -----------------------------------------------------------------------------
@@ -1554,6 +1576,8 @@ compliance_report := {
 	"iso27002": iso27002_status,
 	"isms_domains": iso27001_assessment.isms_results,
 	"unmapped_fact_rules": unmapped_fact_rules,
+	"advisory_checks": advisory_checks,
+	"advisory_checks_not_met": sort([name | some name, ok in advisory_checks; ok == false]),
 	"advisory_evidence_findings": sort(advisory_evidence_findings),
 	"advisory_evidence_finding_count": count(advisory_evidence_findings),
 	"violation_count": count(violations),
