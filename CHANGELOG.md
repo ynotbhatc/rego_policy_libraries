@@ -8,6 +8,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — bad-input check: a fact the module never reads is not a failure (2026-12-02)
+- `scripts/check_bad_input_fails.py`: a fixture case on a section's primary fixture is now `unread`, not a
+  failure, when both hold: the honestly bad value changes nothing in the report, and the module's parsed sources
+  (its files and every package they reference) read no input path at, above or under the fact. A directory's tests
+  often share one input document across its section packages, so a section's fixture carried its siblings' facts.
+  A module with no parsed references, or one that reads the fact through an iterated element, gets no excuse.
+- `scripts/bad_input_section_known_failures.txt` goes from 2,810 to 1,292 entries (1,517 were such facts). The
+  1,292 that remain are facts the module does read, or cases with no fixture at all; they are the list to fix.
+
 ### Fixed — breaking for consumers keyed on CCM ids: CSA CCM control ids and IEC 62443-3-2 ZCR numbering (audit 2026-11-30)
 **CSA CCM (`csa_ccm.main`, 16 domain modules).** The control ids in the finding messages did not follow CCM v4.0
 from IAM-02 on: password checks were filed under IAM-11, MFA under IAM-03, the logging section was shifted, and ids

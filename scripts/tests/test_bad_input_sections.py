@@ -106,5 +106,31 @@ class StaleKnownEntryTest(unittest.TestCase):
         self.assertIn("NEW a.main empty", out)
 
 
+class SourceReadsTest(unittest.TestCase):
+    """A primary-fixture case is excused as unread only when no parsed input path covers the fact."""
+    REFS = [("ssh", "permit_root_login"), ("users", bad.input_refs.ANY, "locked"), ("pam",)]
+
+    def test_exact_under_and_above(self):
+        self.assertTrue(bad.source_reads(self.REFS, ("ssh", "permit_root_login")))
+        self.assertTrue(bad.source_reads(self.REFS, ("pam", "faillock", "deny")))       # under a path read whole
+        self.assertTrue(bad.source_reads(self.REFS, ("ssh",)))                          # above a path read
+
+    def test_list_index_and_iterated_element(self):
+        self.assertTrue(bad.source_reads(self.REFS, ("users", 0, "locked")))
+        self.assertTrue(bad.source_reads(self.REFS, ("users", "alice", "locked")))
+        self.assertFalse(bad.source_reads(self.REFS, ("users", 0, "shell")))
+
+    def test_a_sibling_sections_fact_is_not_read(self):
+        self.assertFalse(bad.source_reads(self.REFS, ("disabled_filesystem_modules", "modules", 0, "loaded")))
+        self.assertFalse(bad.source_reads(self.REFS, ("ssh", "banner")))
+
+    def test_no_parsed_references_is_never_an_excuse(self):
+        self.assertTrue(bad.source_reads([], ("anything",)))
+        self.assertTrue(bad.source_reads(None, ("anything",)))
+
+    def test_a_dynamic_top_level_read_covers_everything(self):
+        self.assertTrue(bad.source_reads([(bad.input_refs.ANY, "enabled")], ("x", "enabled")))
+
+
 if __name__ == "__main__":
     unittest.main()

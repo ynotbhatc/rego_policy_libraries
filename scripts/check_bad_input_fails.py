@@ -108,6 +108,12 @@ Per entrypoint:
                 secondary the same finding is `unread` and is not a failure: a secondary is extra coverage,
                 often an input written for another purpose (a not-applicable input, another module's green
                 input that this entrypoint also passes), and only what it positively shows counts.
+                A primary-fixture case is `unread` as well when the parse agrees with the probe: the module's
+                sources (its files and every package they reference, per scripts/input_refs.py) read no input
+                path at, above or under the fact (source_reads). A directory's tests often share one input
+                document across its section packages, so a section's primary fixture carries the facts of its
+                siblings; those are not this module's evidence. A module with no parsed references, or one that
+                reads a path through an iterated element (ANY) covering the fact, gets no such excuse.
     This is sound for what the check asserts (bad evidence must not pass where good evidence is required). It
     does not judge whether a control should be scored or should apply at a level: that is the module's design,
     stated by its own output. A report with per-control results but no advisory key is not treated specially:
@@ -981,7 +987,7 @@ def run(args):
             elif cid.startswith("refs_") and control.get(e, ("", None))[0] == "ok" and fewer(r, control[e][1]):
                 failures[(pkg, cid)] = f"fewer-findings: {fewer(r, control[e][1])}"
         # 6. a fixture case that passes: does this fixture depend on the fact at all?
-        excused = excuse(spec, failures, fixtures, passing, evaluate)
+        excused = excuse(spec, failures, fixtures, passing, evaluate, refs)
     finally:
         ev.stop()
     for k in excused:
@@ -1000,7 +1006,20 @@ NO_INPUT = object()
 Run = collections.namedtuple("Run", "eps fixtures failures stats refs cases excused section_pkgs")
 
 
-def excuse(spec, failures, fixtures, passing, evaluate):
+def source_reads(refs, path):
+    """True when the parsed sources of the module read `path`, a part of it, or something under it. `refs` is
+    the module's leaf input paths (input_refs); a list index in `path` and an iterated element in a reference
+    (ANY) match anything. No references at all (nothing could be parsed out) counts as read: absence of evidence
+    is not evidence here."""
+    if not refs:
+        return True
+    for r in refs:
+        if all(a == b or b == input_refs.ANY or isinstance(a, int) for a, b in zip(path, r)):
+            return True
+    return False
+
+
+def excuse(spec, failures, fixtures, passing, evaluate, refs=None):
     """{(package, case): why} for the passing fixture cases that are not passes on bad evidence.
 
     A badly typed fact that still passes is a hole only if the fixture depends on the fact. Each such case gets
@@ -1069,6 +1088,8 @@ def excuse(spec, failures, fixtures, passing, evaluate):
         else:
             if spec[k][1]:
                 excused[k] = "unread: nothing reads the fact on this secondary fixture or on any other"
+            elif refs is not None and not source_reads(refs.get(spec[k][0]), spec[k][3]):
+                excused[k] = "unread: the module's sources read no input path at, above or under this fact, and the honestly bad value changes nothing"
             else:
                 failures[k] += " (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)"
     return excused
@@ -1176,7 +1197,7 @@ def main():
     print("  by kind: " + (", ".join(f"{k} {n}" for k, n in sorted(kinds.items())) or "none"))
     print(f"  not failures: {len(accepted)} accepted with a reason ({ACCEPTED.name}); {len(r.excused)} passing fixture "
           f"cases where the fixture does not depend on the fact ({why['unscored']} unscored, {why['scoped']} scoped, "
-          f"{why['unread']} unread on a secondary fixture)")
+          f"{why['unread']} unread: on a secondary fixture, or no input path of the module's sources covers the fact)")
     for (p, c), v in sorted(new.items()):
         print(f"  NEW {p} {c} {v}")
     for msg in acc_errors:
