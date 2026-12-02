@@ -360,8 +360,15 @@ violations contains msg if {
 }
 
 # Fail-closed: no ePHI systems in scope → cannot certify this safeguard
+# input.phi_systems is a list. Absent, null or any other type declares no ePHI system (the wrong type is also
+# an evidence-invalid finding below), so the fail-closed rule holds on every input, including no input at all.
+_phi_systems := ps if {
+	ps := input.phi_systems
+	is_array(ps)
+} else := []
+
 violations contains msg if {
-	count(object.get(input, "phi_systems", [])) == 0
+	count(_phi_systems) == 0
 	msg := "HIPAA 164.312(a): no ePHI systems in scope (input.phi_systems is empty) — cannot certify Access Control. Declare the ePHI systems to be evaluated."
 }
 

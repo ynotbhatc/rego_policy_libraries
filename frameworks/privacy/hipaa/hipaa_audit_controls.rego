@@ -191,8 +191,15 @@ violations contains msg if some msg in violation_audit_enabled
 violations contains msg if some msg in violation_audit_review
 
 # Fail-closed: no ePHI systems in scope → cannot certify this safeguard
+# input.phi_systems is a list. Absent, null or any other type declares no ePHI system (the wrong type is also
+# an evidence-invalid finding below), so the fail-closed rule holds on every input, including no input at all.
+_phi_systems := ps if {
+	ps := input.phi_systems
+	is_array(ps)
+} else := []
+
 violations contains msg if {
-	count(object.get(input, "phi_systems", [])) == 0
+	count(_phi_systems) == 0
 	msg := "HIPAA 164.312(b): no ePHI systems in scope (input.phi_systems is empty) — cannot certify Audit Controls. Declare the ePHI systems to be evaluated."
 }
 
@@ -274,6 +281,21 @@ evidence_invalid contains msg if {
 	v := item[f]
 	not is_number(v)
 	msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d].%s is not a number (got %s)", [_std, s, i, f, type_name(v)])
+}
+
+# list -> the list facts this module reads from each entry
+_typed_item_lists := {"phi_systems": {"audited_events"}}
+
+# A list fact is a list: a string or a number in its place cannot be searched and would read as "nothing found".
+evidence_invalid contains msg if {
+	some s, fs in _typed_item_lists
+	is_array(input[s])
+	some i, item in input[s]
+	some f in fs
+	v := object.get(item, f, "__absent__")
+	v != "__absent__"
+	not is_array(v)
+	msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d].%s is not a list (got %s)", [_std, s, i, f, type_name(v)])
 }
 
 violations contains msg if some msg in evidence_invalid
