@@ -33,7 +33,19 @@ import rego.v1
 # organization-defined parameter and the mechanism is the organisation's choice. Cryptography is the
 # enhancement SC-8(1) / SC-28(1), evaluated as its own control.
 
-_sc := object.get(input, "sc_controls", {})
+# The input document, or an empty object when the query carries no input document at all: `input` is then
+# undefined, every object.get on it is undefined too, and the findings built on it would not be written.
+default _input := {}
+
+_input := input
+
+# A fact group that must be an object. null, a string or a list in its place reads as an empty group, so every
+# fact in it is reported as evidence missing (object.get on a non-object is an error, and the finding vanished).
+_obj(x) := x if is_object(x)
+
+_obj(x) := {} if not is_object(x)
+
+_sc := _obj(object.get(_input, "sc_controls", {}))
 
 _root := "sc_controls"
 
@@ -41,7 +53,7 @@ _root := "sc_controls"
 # Evidence helpers. Every value is read with object.get(..., null).
 # ---------------------------------------------------------------------------------------------------------
 
-_val(path) := object.get(input, array.concat([_root], path), null)
+_val(path) := object.get(_input, array.concat([_root], path), null)
 
 _p(path) := concat(".", array.concat(["input", _root], path))
 
@@ -152,7 +164,23 @@ _sc8_missing := {_p(f) | some prop in sc8_unprotected; _none_boolean(_sc8_facts[
 
 _sc8_1_missing := {_p(f) | some prop in sc8_1_uncovered; _none_boolean(_sc8_1_facts[prop]); some f in _sc8_1_facts[prop]}
 
-_sc28 := object.get(_sc, "protection_of_info_at_rest", {})
+# SC-8 is either-or per property: `protected` (the organisation's mechanism) or the cryptographic fact SC-8(1)
+# reads. Where the cryptographic fact already protects a required property, a `protected` fact that is present
+# and not a boolean ("true", 1, null) is still not evidence: it is reported as invalid, under SC-8, and only when
+# SC-8 has no other finding (one finding per id). An absent `protected` is not a finding there.
+_sc8_protected_fact := {
+	"confidentiality": ["transmission_confidentiality", "protected"],
+	"integrity": ["transmission_integrity", "protected"],
+}
+
+_sc8_invalid contains sprintf("%s is not a boolean (got %s)", [_p(f), type_name(v)]) if {
+	some prop in sc8_required_properties
+	f := _sc8_protected_fact[prop]
+	v := object.get(_sc, f, false)
+	not is_boolean(v)
+}
+
+_sc28 := _obj(object.get(_sc, "protection_of_info_at_rest", {}))
 
 # SC-28 base: protection by the organisation's chosen mechanism (protected) or by encryption (encrypted).
 sc28_protected if object.get(_sc28, "protected", false) == true
@@ -195,6 +223,12 @@ violation contains msg if {
 }
 
 violation contains msg if {
+	count(sc8_unprotected) == 0
+	count(_sc8_invalid) > 0
+	msg := sprintf("NIST SC-8: evidence invalid — %s", [concat("; ", sort(_sc8_invalid))])
+}
+
+violation contains msg if {
 	count(sc8_1_uncovered) > 0
 	msg := sprintf(
 		"NIST SC-8(1): %sCryptographic protection — cryptographic mechanisms not evidenced for transmitted-information properties %v (confidentiality: input.sc_controls.transmission_confidentiality.encrypted; integrity: input.sc_controls.transmission_integrity.cryptographic)",
@@ -215,7 +249,7 @@ violation contains msg if {
 # SC-13: the organisation determines the cryptographic uses and the types of cryptography required for
 # each (ODP). NIST does not fix FIPS validation in the catalog text; FedRAMP's parameter does, and that
 # lives in the FedRAMP module. Here every organization-required standard must be evidenced as implemented.
-_sc13 := object.get(_sc, "cryptographic_protection", {})
+_sc13 := _obj(object.get(_sc, "cryptographic_protection", {}))
 
 _sc13_missing contains "input.sc_controls.cryptographic_protection.odp.required_standards (organization-defined types of cryptography)" if {
 	not _nonempty_array(object.get(_sc13, ["odp", "required_standards"], null))
@@ -290,6 +324,15 @@ violation contains msg if {
 	not sc28_protected
 	not _sc28_collected
 	msg := "NIST SC-28: evidence missing — protection of information at rest not evidenced by the organization-chosen mechanism (input.sc_controls.protection_of_info_at_rest.protected) or by encryption (.encrypted)"
+}
+
+# Same either-or as SC-8: with `encrypted` true, a `protected` fact that is present and not a boolean is reported
+# as invalid evidence (an absent one is not a finding there).
+violation contains msg if {
+	sc28_protected
+	v := object.get(_sc28, "protected", false)
+	not is_boolean(v)
+	msg := sprintf("NIST SC-28: evidence invalid — input.sc_controls.protection_of_info_at_rest.protected is not a boolean (got %s)", [type_name(v)])
 }
 
 violation contains msg if {

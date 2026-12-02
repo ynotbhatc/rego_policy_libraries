@@ -18,6 +18,12 @@ package nist.sp800_53.assessment_authorization
 
 import rego.v1
 
+# The input document, or an empty object when the query carries no input document at all: `input` is then
+# undefined, every object.get on it is undefined too, and the findings built on it would not be written.
+default _input := {}
+
+_input := input
+
 # NIST SP 800-53 Rev 5 — Assessment, Authorization, and Monitoring (CA) Family. Every active base control (CA-1,
 # CA-2, CA-3, CA-5, CA-6, CA-7, CA-8, CA-9; CA-4 is withdrawn), the NIST SP 800-53B Moderate-baseline
 # enhancements (CA-2(1), CA-7(1), CA-7(4)) and the enhancements the NIST and FedRAMP High baselines add (CA-2(2),
@@ -36,7 +42,7 @@ _root := "ca_controls"
 _path_str(path) := concat(".", array.concat(["input", _root], path))
 
 _obj(path) := v if {
-	v := object.get(input, array.concat([_root], path), {})
+	v := object.get(_input, array.concat([_root], path), {})
 	is_object(v)
 } else := {}
 
@@ -124,7 +130,7 @@ _detail(missing, failed) := sprintf("%s; evidence missing — %s not collected",
 # Organizational controls with no machine-checkable evidence pass only on an attestation object
 # {"attested": true, "by": <non-empty string>, "date": <non-empty string>} at <path>.attestation. An attestation
 # that is absent or of the wrong shape is missing evidence; one that is present but false or unsigned is a finding.
-_att(path) := object.get(input, array.concat(array.concat([_root], path), ["attestation"]), null)
+_att(path) := object.get(_input, array.concat(array.concat([_root], path), ["attestation"]), null)
 
 _att_shaped(a) if {
 	is_object(a)
