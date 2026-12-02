@@ -49,23 +49,31 @@ import rego.v1
 
 # ReplicaSet and ReplicationController carry a pod template and are judged like the controllers that normally
 # create them (2026-11-24, in line with kubernetes.admission).
+# The input document, or {} when there is none or it is not an object. With no input document at all `input` is
+# undefined, every rule that reads it (object.get(input, ...), object.keys(input)) is undefined with it, and a
+# gate with no findings reported compliant: an empty request was allowed. Every rule reads _input, so a missing
+# document is denied by SENTINEL-K8S-000 like an empty one.
+default _input := {}
+
+_input := input if is_object(input)
+
 workload_kinds := {"Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "ReplicationController", "Job", "CronJob", "Pod"}
 
 # Pod spec location differs by kind:
 #   Pod      -> spec
 #   CronJob  -> spec.jobTemplate.spec.template.spec
 #   others   -> spec.template.spec
-pod_spec := input.manifest.spec if {
-	input.kind == "Pod"
+pod_spec := _input.manifest.spec if {
+	_input.kind == "Pod"
 }
 
-pod_spec := input.manifest.spec.jobTemplate.spec.template.spec if {
-	input.kind == "CronJob"
+pod_spec := _input.manifest.spec.jobTemplate.spec.template.spec if {
+	_input.kind == "CronJob"
 }
 
-pod_spec := input.manifest.spec.template.spec if {
-	input.kind in workload_kinds
-	not input.kind in {"Pod", "CronJob"}
+pod_spec := _input.manifest.spec.template.spec if {
+	_input.kind in workload_kinds
+	not _input.kind in {"Pod", "CronJob"}
 }
 
 # Extract containers from any workload kind
@@ -77,7 +85,7 @@ _name(o) := n if {
 	is_string(n)
 } else := "<unnamed>"
 
-_manifest_name := _name(object.get(input, ["manifest", "metadata"], {}))
+_manifest_name := _name(object.get(_input, ["manifest", "metadata"], {}))
 
 # A switch that must stay off is off only as the boolean false or when unset: true, and also "true",
 # "false" and numbers (which the API server would reject), turn the finding on.
@@ -105,13 +113,13 @@ _quantity(v) if is_number(v)
 # ---------------------------------------------------------------------------
 
 violation_k8s_000 contains "SENTINEL-K8S-000: Malformed input: input.manifest is missing or is not an object; nothing was evaluated." if {
-	not is_object(object.get(input, "manifest", null))
+	not is_object(object.get(_input, "manifest", null))
 }
 
 violation_k8s_000 contains msg if {
-	"kind" in object.keys(input)
-	not is_string(input.kind)
-	msg := sprintf("SENTINEL-K8S-000: Malformed input: input.kind must be a string, got %v.", [type_name(input.kind)])
+	"kind" in object.keys(_input)
+	not is_string(_input.kind)
+	msg := sprintf("SENTINEL-K8S-000: Malformed input: input.kind must be a string, got %v.", [type_name(_input.kind)])
 }
 
 # The kinds the gate judges: the workloads (pod rules, K8S-001 to 009 and 012 to 014) and the resources named by
@@ -152,11 +160,11 @@ builtin_kinds := {
 # input.policy.additional_kinds: an operator's list of extra kinds (custom resources) the gate should recognise but not
 # judge. It must be a list of non-empty strings; anything else is an evidence finding and none of it is honoured.
 _additional_kinds_present if {
-	is_object(input.policy)
-	"additional_kinds" in object.keys(input.policy)
+	is_object(_input.policy)
+	"additional_kinds" in object.keys(_input.policy)
 }
 
-_additional_kinds_value := input.policy.additional_kinds
+_additional_kinds_value := _input.policy.additional_kinds
 
 _additional_kinds_valid if {
 	is_array(_additional_kinds_value)
@@ -169,50 +177,50 @@ _additional_kinds_valid if {
 additional_kinds := {k | some k in _additional_kinds_value; _additional_kinds_valid}
 
 _kind_judged if {
-	is_string(input.kind)
-	input.kind in judged_kinds
+	is_string(_input.kind)
+	_input.kind in judged_kinds
 }
 
 _kind_recognised if _kind_judged
 
 _kind_recognised if {
-	is_string(input.kind)
-	input.kind in builtin_kinds
+	is_string(_input.kind)
+	_input.kind in builtin_kinds
 }
 
 _kind_recognised if {
-	is_string(input.kind)
-	input.kind in additional_kinds
+	is_string(_input.kind)
+	_input.kind in additional_kinds
 }
 
 violation_k8s_000 contains msg if {
-	is_object(object.get(input, "policy", null))
+	is_object(object.get(_input, "policy", null))
 	_additional_kinds_present
 	not _additional_kinds_valid
 	msg := sprintf("SENTINEL-K8S-000: Malformed input: input.policy.additional_kinds must be a list of non-empty strings, got %v; it was ignored.", [type_name(_additional_kinds_value)])
 }
 
 violation_k8s_000 contains "SENTINEL-K8S-000: Malformed input: input.kind is missing; the gate cannot tell what kind of resource this is, so nothing was judged." if {
-	not "kind" in object.keys(input)
+	not "kind" in object.keys(_input)
 }
 
 violation_k8s_000 contains "SENTINEL-K8S-000: Malformed input: input.kind is empty; the gate cannot tell what kind of resource this is, so nothing was judged." if {
-	is_string(input.kind)
-	trim_space(input.kind) == ""
+	is_string(_input.kind)
+	trim_space(_input.kind) == ""
 }
 
 violation_k8s_000 contains msg if {
-	is_string(input.kind)
-	trim_space(input.kind) != ""
+	is_string(_input.kind)
+	trim_space(_input.kind) != ""
 	not _kind_recognised
-	msg := sprintf("SENTINEL-K8S-000: Unrecognised kind: input.kind %q is not a standard built-in Kubernetes kind or a kind this gate judges, so nothing was judged. If it is a custom resource you accept, list it in input.policy.additional_kinds (a list of strings).", [input.kind])
+	msg := sprintf("SENTINEL-K8S-000: Unrecognised kind: input.kind %q is not a standard built-in Kubernetes kind or a kind this gate judges, so nothing was judged. If it is a custom resource you accept, list it in input.policy.additional_kinds (a list of strings).", [_input.kind])
 }
 
 violation_k8s_000 contains msg if {
-	input.kind in workload_kinds
-	is_object(object.get(input, "manifest", null))
+	_input.kind in workload_kinds
+	is_object(object.get(_input, "manifest", null))
 	not _containers_readable
-	msg := sprintf("SENTINEL-K8S-000: Malformed manifest: %v '%v' has no pod spec with a non-empty containers list of objects.", [input.kind, _manifest_name])
+	msg := sprintf("SENTINEL-K8S-000: Malformed manifest: %v '%v' has no pod spec with a non-empty containers list of objects.", [_input.kind, _manifest_name])
 }
 
 _containers_readable if {
@@ -392,7 +400,7 @@ violation_k8s_007 contains msg if {
 # ---------------------------------------------------------------------------
 
 violation_k8s_008 contains msg if {
-	input.kind in {"Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "ReplicationController"}
+	_input.kind in {"Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "ReplicationController"}
 	some container in containers
 	not is_object(object.get(container, "livenessProbe", null))
 	msg := sprintf(
@@ -402,7 +410,7 @@ violation_k8s_008 contains msg if {
 }
 
 violation_k8s_008 contains msg if {
-	input.kind in {"Deployment", "StatefulSet", "ReplicaSet", "ReplicationController"}
+	_input.kind in {"Deployment", "StatefulSet", "ReplicaSet", "ReplicationController"}
 	some container in containers
 	not is_object(object.get(container, "readinessProbe", null))
 	msg := sprintf(
@@ -429,15 +437,15 @@ violation_k8s_009 contains msg if {
 # ---------------------------------------------------------------------------
 
 # kinds that live outside a namespace
-_not_namespaced if input.kind in {"Namespace", "ClusterRole", "ClusterRoleBinding"}
+_not_namespaced if _input.kind in {"Namespace", "ClusterRole", "ClusterRoleBinding"}
 
 violation_k8s_010 contains msg if {
-	not _nonempty_string(object.get(input, ["manifest", "metadata", "namespace"], null))
+	not _nonempty_string(object.get(_input, ["manifest", "metadata", "namespace"], null))
 	_kind_judged
 	not _not_namespaced
 	msg := sprintf(
 		"SENTINEL-K8S-010: %v '%v' does not specify a namespace. All namespaced resources must explicitly set metadata.namespace.",
-		[input.kind, _manifest_name],
+		[_input.kind, _manifest_name],
 	)
 }
 
@@ -450,10 +458,10 @@ required_labels := {"app", "version", "team"}
 violation_k8s_011 contains msg if {
 	_kind_judged
 	some label in required_labels
-	not _nonempty_string(object.get(input, ["manifest", "metadata", "labels", label], null))
+	not _nonempty_string(object.get(_input, ["manifest", "metadata", "labels", label], null))
 	msg := sprintf(
 		"SENTINEL-K8S-011: Required label '%v' is missing from %v '%v'. Labels are required for observability and incident response.",
-		[label, input.kind, _manifest_name],
+		[label, _input.kind, _manifest_name],
 	)
 }
 
@@ -481,9 +489,9 @@ violation_k8s_012 contains msg if {
 # ---------------------------------------------------------------------------
 
 violation_k8s_013 contains msg if {
-	ns := input.manifest.metadata.namespace
+	ns := _input.manifest.metadata.namespace
 	ns != "kube-system"
-	count([p | some p in input.existing_policies; p.namespace == ns]) == 0
+	count([p | some p in _input.existing_policies; p.namespace == ns]) == 0
 	msg := sprintf(
 		"SENTINEL-K8S-013: Namespace '%v' has no NetworkPolicy. All application namespaces must have at least one NetworkPolicy for network segmentation.",
 		[ns],
@@ -495,11 +503,11 @@ violation_k8s_013 contains msg if {
 # ---------------------------------------------------------------------------
 
 violation_k8s_014 contains msg if {
-	input.kind in {"Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "ReplicationController"}
+	_input.kind in {"Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "ReplicationController"}
 	not pod_spec.automountServiceAccountToken == false
 	msg := sprintf(
 		"SENTINEL-K8S-014: %v '%v' does not set automountServiceAccountToken: false. Disable auto-mounting of service account tokens unless required.",
-		[input.kind, _manifest_name],
+		[_input.kind, _manifest_name],
 	)
 }
 
@@ -563,7 +571,7 @@ result := {
 	"compliant": compliant,
 	"violation_count": count(all_violations),
 	"violations": all_violations,
-	"resource": object.get(input, ["manifest", "metadata", "name"], null),
-	"kind": object.get(input, ["kind"], null),
-	"namespace": object.get(input, ["manifest", "metadata", "namespace"], null),
+	"resource": object.get(_input, ["manifest", "metadata", "name"], null),
+	"kind": object.get(_input, ["kind"], null),
+	"namespace": object.get(_input, ["manifest", "metadata", "namespace"], null),
 }
