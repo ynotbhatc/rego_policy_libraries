@@ -440,3 +440,60 @@ compliance_details := {
 	"hsm_usage": hsm_usage,
 	"overall_compliant": compliant,
 }
+
+# -----------------------------------------------------------------------------
+# Section report — /v1/data/iso27001/cryptography/compliance_report
+# -----------------------------------------------------------------------------
+# Always defined. `compliant` is the A.8.24 verdict of this module (the scored checks below); every scored
+# check that is not true is a violation naming the check. The advisory checks are reported under
+# `advisory` and `advisory_checks_not_met` and never change the verdict (see the header: only the rules
+# for the use of cryptography, key management and the organisation's approved-algorithm list are scored).
+scored_checks := {
+	"cryptographic_policy": {"ok": cryptographic_policy, "iso2013": "A.10.1.1"},
+	"key_generation_secure": {"ok": key_generation_secure, "iso2013": "A.10.1.2"},
+	"key_distribution_secure": {"ok": key_distribution_secure, "iso2013": "A.10.1.2"},
+	"key_usage_controlled": {"ok": key_usage_controlled, "iso2013": "A.10.1.2"},
+	"key_destruction_secure": {"ok": key_destruction_secure, "iso2013": "A.10.1.2"},
+	"algorithm_compliance": {"ok": algorithm_compliance, "iso2013": ""},
+}
+
+advisory_checks := {
+	"quantum_resistance_planned": quantum_resistance_planned,
+	"key_management_mechanisms": key_management_mechanisms,
+	"data_at_rest_encrypted": data_at_rest_encrypted,
+	"data_in_transit_encrypted": data_in_transit_encrypted,
+	"network_protocols_secure": network_protocols_secure,
+	"api_encryption_enforced": api_encryption_enforced,
+	"database_encryption_enabled": database_encryption_enabled,
+	"backup_encryption_enabled": backup_encryption_enabled,
+	"certificate_management_secure": certificate_management_secure,
+	"digital_signature_implementation": digital_signature_implementation,
+	"pki_implementation": pki_implementation,
+	"weak_algorithms_disabled": weak_algorithms_disabled,
+	"hsm_usage": hsm_usage,
+}
+
+violations contains msg if {
+	some name, c in scored_checks
+	c.ok == false
+	msg := sprintf("ISO/IEC 27001:2022 A.8.24: fact check failed — data.iso27001.cryptography.%v%v", [name, _iso2013_note(c.iso2013)])
+}
+
+_iso2013_note(id) := sprintf(" (2013 %v)", [id]) if id != ""
+
+else := ""
+
+compliance_report := {
+	"framework": "ISO/IEC 27001:2022",
+	"section": "cryptography",
+	"annex_a": ["A.8.24"],
+	"compliant": compliant,
+	"checks": {name: c.ok | some name, c in scored_checks},
+	"total_controls": count(scored_checks),
+	"failed_controls": count(violations),
+	"violation_count": count(violations),
+	"violations": sort(violations),
+	"advisory": compliance_details.advisory,
+	"advisory_checks": advisory_checks,
+	"advisory_checks_not_met": sort([name | some name, ok in advisory_checks; ok == false]),
+}
