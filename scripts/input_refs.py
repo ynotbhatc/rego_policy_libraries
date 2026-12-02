@@ -101,6 +101,7 @@ class Scan:
         self.templ = {}         # (pkg, fname) -> set of paths (symbolic) the function reads
         self.fret = {}          # (pkg, fname) -> set of paths (symbolic) the function returns
         self.paths = {f: set() for f in asts}
+        self.rule_paths = {}    # (pkg, rule name) -> concrete input paths read in that rule's own bodies
         self.deps = {f: set() for f in asts}   # file -> packages it references
         self.uses = {f: {} for f in asts}      # file -> {(table, (pkg, name)): smallest size a lookup saw}
         self._f = None
@@ -167,7 +168,7 @@ class Scan:
         h = rule["head"]
         pkg = self.pkg[f]
         name = _rule_name(rule)
-        ctx = {"f": f, "pkg": pkg, "fn": None, "env": {}, "kenv": {}, "cenv": {}}
+        ctx = {"f": f, "pkg": pkg, "fn": None, "env": {}, "kenv": {}, "cenv": {}, "rule": (pkg, name)}
         args = h.get("args") or []
         if args:
             ctx["fn"] = (pkg, name)
@@ -508,6 +509,7 @@ class Scan:
                     self.templ.setdefault(ctx["fn"], set()).add(p)
             elif p:
                 self.paths[ctx["f"]].add(p)
+                self.rule_paths.setdefault(ctx["rule"], set()).add(p)
 
     def _expr(self, e, ctx):
         t = e.get("terms")
@@ -589,6 +591,74 @@ def closure(scan, start_files):
         for p in scan.deps[f]:
             todo += [g for g in by_pkg.get(p, ()) if g not in seen]
     return seen
+
+
+def rule_graph(scan):
+    """{(pkg, rule): {(pkg, rule) it names}} over every scanned file. Built by a plain walk of each rule's AST,
+    so it over-approximates: a local variable that shares a rule's name counts as a use of the rule, and a
+    reference to a whole package (`data.a.b`, `data.a.b[x]`) counts as a use of every rule in it."""
+    rules = {}
+    for f, a in scan.asts.items():
+        for r in a.get("rules") or []:
+            n = _rule_name(r)
+            if n is not None:
+                rules.setdefault(scan.pkg[f], set()).add(n)
+    graph = {}
+
+    def walk(node, f, out):
+        if isinstance(node, list):
+            for x in node:
+                walk(x, f, out)
+            return
+        if not isinstance(node, dict):
+            return
+        t, v = node.get("type"), node.get("value")
+        pkg = scan.pkg[f]
+        if t == "var" and isinstance(v, str):
+            if v in rules.get(pkg, ()):
+                out.add((pkg, v))
+        elif t == "ref" and isinstance(v, list) and v and v[0].get("type") == "var":
+            n = v[0]["value"]
+            imp = scan.imports[f].get(n)
+            if n == "data" or (imp and imp[:1] != ("$input",)):
+                strs = []
+                for x in v[1:]:
+                    if x.get("type") != "string":
+                        break
+                    strs.append(x["value"])
+                full = tuple(imp or ()) + tuple(strs)
+                for cut in range(len(full), 0, -1):
+                    if full[:cut] in rules:
+                        if cut < len(full) and full[cut] in rules[full[:cut]]:
+                            out.add((full[:cut], full[cut]))
+                        else:
+                            out.update((full[:cut], m) for m in rules[full[:cut]])
+                        break
+                else:                               # a parent of packages: data.a  ->  every rule under a
+                    for q in rules:
+                        if q[:len(full)] == full:
+                            out.update((q, m) for m in rules[q])
+        for x in node.values():
+            walk(x, f, out)
+
+    for f, a in scan.asts.items():
+        for r in a.get("rules") or []:
+            n = _rule_name(r)
+            if n is not None:
+                walk(r, f, graph.setdefault((scan.pkg[f], n), set()))
+    return graph
+
+
+def reachable_paths(scan, graph, start):
+    """The concrete input paths read by `start` (pkg, rule) and by every rule it reaches through `graph`."""
+    seen, todo = set(), [start]
+    while todo:
+        k = todo.pop()
+        if k in seen:
+            continue
+        seen.add(k)
+        todo += [d for d in graph.get(k, ()) if d not in seen]
+    return maximal(set().union(*(scan.rule_paths.get(k, set()) for k in seen)))
 
 
 def maximal(paths):

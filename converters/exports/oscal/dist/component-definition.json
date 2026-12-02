@@ -399615,7 +399615,7 @@
        {
         "uuid": "24c1a665-32b5-5bb0-ad5c-4b37611e8791",
         "control-id": "hipaa-hipaa.hitech-1",
-        "description": "Evaluated by Rego package hipaa.hitech (frameworks/privacy/hipaa/hipaa_hitech.rego): HIPAA Breach Notification Rule Input Contract: evidence invalid — input.hitech.%v is not a boolean (got %v)",
+        "description": "Evaluated by Rego package hipaa.hitech (frameworks/privacy/hipaa/hipaa_hitech.rego): HIPAA Breach Notification Rule Input Contract: evidence invalid — input.%v is not a boolean (got %v)",
         "props": [
          {
           "name": "label",
@@ -406115,7 +406115,7 @@
        {
         "uuid": "a9a2464e-56c0-581b-90ce-806fc6583614",
         "control-id": "hipaa-hipaa.security_rule-1",
-        "description": "Evaluated by Rego package hipaa.security_rule (frameworks/privacy/hipaa/hipaa_security_rule.rego): HIPAA Security Rule Input Contract: evidence invalid — input.hipaa.%v.%v is not a boolean (got %v)",
+        "description": "Evaluated by Rego package hipaa.security_rule (frameworks/privacy/hipaa/hipaa_security_rule.rego): HIPAA Security Rule Input Contract: evidence invalid — input.%v is not a boolean (got %v)",
         "props": [
          {
           "name": "label",
@@ -415448,7 +415448,7 @@
      {
       "uuid": "be8de80c-eda9-52ae-bf9a-771918010347",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/iso27001.json",
-      "description": "Controls of iso27001 evaluated by the Rego Policy Libraries (187 controls, 6 Rego modules).",
+      "description": "Controls of iso27001 evaluated by the Rego Policy Libraries (223 controls, 6 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -416590,6 +416590,481 @@
          {
           "name": "label",
           "value": "key_management"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "20d4898d-04c2-570e-b2cd-c058cd4959af",
+        "control-id": "iso27001-cryptographic_policy",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): Implemented by a Rego rule in frameworks/management/iso27001/cryptography/cryptography.rego (package iso27001.cryptography); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cryptographic_policy"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3bdb408b-ce46-5f82-92a8-764623ecad04",
+        "control-id": "iso27001-key_destruction_secure",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): Implemented by a Rego rule in frameworks/management/iso27001/cryptography/cryptography.rego (package iso27001.cryptography); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "key_destruction_secure"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f169b4fa-e594-5a0a-b704-46bde6577ca6",
+        "control-id": "iso27001-key_distribution_secure",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): Implemented by a Rego rule in frameworks/management/iso27001/cryptography/cryptography.rego (package iso27001.cryptography); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "key_distribution_secure"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4240b2ff-6b77-532c-9090-d26938a07a1f",
+        "control-id": "iso27001-key_generation_secure",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): Implemented by a Rego rule in frameworks/management/iso27001/cryptography/cryptography.rego (package iso27001.cryptography); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "key_generation_secure"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f927b3a8-6834-52a4-8d98-0b2669d4ce3b",
+        "control-id": "iso27001-key_usage_controlled",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): Implemented by a Rego rule in frameworks/management/iso27001/cryptography/cryptography.rego (package iso27001.cryptography); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "key_usage_controlled"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6524a566-97fa-5be1-b936-fd73c097d949",
+        "control-id": "iso27001-iso27001.cryptography-18",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): api encryption enforced",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.cryptography#18"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "80bed186-c54d-5e4a-878f-eb982f3f5aee",
+        "control-id": "iso27001-iso27001.cryptography-19",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): backup encryption enabled",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.cryptography#19"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2224ec8b-7b6e-5c6a-ba8c-a77ed8e0efb2",
+        "control-id": "iso27001-iso27001.cryptography-20",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): certificate management secure",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.cryptography#20"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5cf1880b-96ed-548b-8ce7-ac8b27c3ce23",
+        "control-id": "iso27001-iso27001.cryptography-21",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): data at rest encrypted",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.cryptography#21"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "25e6fa81-eba0-5894-838f-73a7ac2c5ca0",
+        "control-id": "iso27001-iso27001.cryptography-22",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): data in transit encrypted",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.cryptography#22"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ef62bb78-3cc9-542c-ba09-56023723bb8b",
+        "control-id": "iso27001-iso27001.cryptography-23",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): database encryption enabled",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.cryptography#23"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a9238ab1-6003-50f9-b5bc-acd5dff4fc59",
+        "control-id": "iso27001-iso27001.cryptography-24",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): digital signature implementation",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.cryptography#24"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d18aeef2-d21a-59ba-8147-d9e70ad6a241",
+        "control-id": "iso27001-iso27001.cryptography-25",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): hsm usage",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.cryptography#25"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ad0ac804-5af0-5c45-b188-dee651e47977",
+        "control-id": "iso27001-iso27001.cryptography-26",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): key management mechanisms",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.cryptography#26"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f6a4cdaf-2122-5d3a-b53f-85a22349b2f0",
+        "control-id": "iso27001-iso27001.cryptography-27",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): network protocols secure",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.cryptography#27"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a2ce2ab9-b6e4-50a4-8b50-5d904c3940f7",
+        "control-id": "iso27001-iso27001.cryptography-28",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): pki implementation",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.cryptography#28"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "37e7334d-4072-5893-bd9f-7a542293c68b",
+        "control-id": "iso27001-iso27001.cryptography-29",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): quantum resistance planned",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.cryptography#29"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a505f05c-5c57-5a57-bcee-59800e290b74",
+        "control-id": "iso27001-iso27001.cryptography-30",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): weak algorithms disabled",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.cryptography#30"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.cryptography"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/cryptography/cryptography.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "da9d0fcd-8266-5e49-8b0c-d049b0b323e4",
+        "control-id": "iso27001-iso27001.cryptography-31",
+        "description": "Evaluated by Rego package iso27001.cryptography (frameworks/management/iso27001/cryptography/cryptography.rego): ISO/IEC 27001:2022 A.8.24: fact check failed — data.iso27001.cryptography.%v%v",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.cryptography#31"
          },
          {
           "name": "rego-package",
@@ -420115,6 +420590,431 @@
          {
           "name": "label",
           "value": "test_data"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ee450387-2d1c-539b-bb29-f1e12c1ef82c",
+        "control-id": "iso27001-acceptance_testing",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): Implemented by a Rego rule in frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego (package iso27001.system_acquisition_maintenance); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "acceptance_testing"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ea377c40-2140-5702-b6f1-0af6bf78871b",
+        "control-id": "iso27001-change_control_procedures",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): Implemented by a Rego rule in frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego (package iso27001.system_acquisition_maintenance); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "change_control_procedures"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "098d5be0-c9f5-5230-85eb-11a4a9405cba",
+        "control-id": "iso27001-data_protection_control",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): Implemented by a Rego rule in frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego (package iso27001.system_acquisition_maintenance); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "data_protection_control"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0818d42e-6000-5d3b-b59e-67c8df9e6658",
+        "control-id": "iso27001-os_change_review",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): Implemented by a Rego rule in frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego (package iso27001.system_acquisition_maintenance); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "os_change_review"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "09f4ea4a-7d96-524e-a1a3-621793cbecb7",
+        "control-id": "iso27001-outsourced_development",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): Implemented by a Rego rule in frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego (package iso27001.system_acquisition_maintenance); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "outsourced_development"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "07e1fc7c-0a90-5400-8304-a8faac4cfe38",
+        "control-id": "iso27001-public_network_services_secure",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): Implemented by a Rego rule in frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego (package iso27001.system_acquisition_maintenance); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "public_network_services_secure"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "511a742a-15b7-5d3d-92da-1208803d9e0c",
+        "control-id": "iso27001-secure_development_environment",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): Implemented by a Rego rule in frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego (package iso27001.system_acquisition_maintenance); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "secure_development_environment"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a2cae66e-144e-5e96-a4dc-697dd3d5abcb",
+        "control-id": "iso27001-secure_development_policy",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): Implemented by a Rego rule in frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego (package iso27001.system_acquisition_maintenance); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "secure_development_policy"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "25ee4f78-f9a3-5e8a-90ea-5f9527536e55",
+        "control-id": "iso27001-secure_engineering_principles",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): Implemented by a Rego rule in frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego (package iso27001.system_acquisition_maintenance); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "secure_engineering_principles"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "073a4683-862a-5c85-bee1-feb9c41153f8",
+        "control-id": "iso27001-security_requirements_defined",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): Implemented by a Rego rule in frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego (package iso27001.system_acquisition_maintenance); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "security_requirements_defined"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "302d7b5e-d814-5d4d-87ab-1ede4879a141",
+        "control-id": "iso27001-security_testing",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): Implemented by a Rego rule in frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego (package iso27001.system_acquisition_maintenance); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "security_testing"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "87e2f6f8-37c3-59e6-a7bf-b2418d5a78fa",
+        "control-id": "iso27001-software_package_control",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): Implemented by a Rego rule in frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego (package iso27001.system_acquisition_maintenance); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "software_package_control"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8841da28-7c7a-5ee9-9b3d-782de0a6a36d",
+        "control-id": "iso27001-transaction_protection",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): Implemented by a Rego rule in frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego (package iso27001.system_acquisition_maintenance); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "transaction_protection"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a0fecb7a-e7de-5025-b498-4c65547981b5",
+        "control-id": "iso27001-iso27001.system_acquisition_maintenance-13",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): cicd security",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.system_acquisition_maintenance#13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5462df62-276f-5b90-a2c2-1716ac89b0d5",
+        "control-id": "iso27001-iso27001.system_acquisition_maintenance-14",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): data generation control",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.system_acquisition_maintenance#14"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0ef7c6a3-5c7f-541e-a982-acfc8db88b95",
+        "control-id": "iso27001-iso27001.system_acquisition_maintenance-15",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): sca controls",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.system_acquisition_maintenance#15"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iso27001.system_acquisition_maintenance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5fd7d932-bc1f-5338-97e9-97a425e2037c",
+        "control-id": "iso27001-iso27001.system_acquisition_maintenance-16",
+        "description": "Evaluated by Rego package iso27001.system_acquisition_maintenance (frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego): ISO/IEC 27001:2022 %v: fact check failed — data.iso27001.system_acquisition_maintenance.%v (2013 %v)",
+        "props": [
+         {
+          "name": "label",
+          "value": "iso27001.system_acquisition_maintenance#16"
          },
          {
           "name": "rego-package",

@@ -920,8 +920,11 @@ def emit_module(name, ids, recs):
              '\t"violations": violations,',
              '\t"controls": controls,',
              '\t"compliance_summary": {"overall_compliant": compliant, "controls_evaluated": count(controls)},',
-             '\t"collection_timestamp": object.get(input, ["collection_timestamp"], null),',
-             "}", ""]
+             '\t"collection_timestamp": collection_timestamp,',
+             "}", "",
+             "# null when it was not sent, and when there is no input document at all: the report stays defined",
+             "default collection_timestamp := null", "",
+             "collection_timestamp := input.collection_timestamp", ""]
     lines += R.HELPERS.strip("\n").split("\n") + [""]
     for sec in sorted({getattr(L[r], "rhel_section", None) for r in ids} - {None}):
         t = rhel_extra(sec)

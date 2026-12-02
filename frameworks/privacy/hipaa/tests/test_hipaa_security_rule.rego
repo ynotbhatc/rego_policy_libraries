@@ -106,7 +106,7 @@ _compliant_technical_input := {
 		"after_hours_access_alerts": true, "audit_review_frequency_days": 7,
 		"automated_alerting_enabled": true, "unauthorized_access_alerts": true,
 	},
-	"users": [{"username": "alice", "shared_account": false, "phi_access_disabled": false}],
+	"users": [{"username": "alice", "shared_account": false, "phi_access_disabled": false, "using_default_password": false}],
 	"access_controls": {
 		"emergency_access_procedure_documented": true, "emergency_access_tested": true,
 		"emergency_accounts_reviewed_days": 30, "role_based_access_implemented": true,

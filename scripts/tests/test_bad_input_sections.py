@@ -106,5 +106,52 @@ class StaleKnownEntryTest(unittest.TestCase):
         self.assertIn("NEW a.main empty", out)
 
 
+class SourceReadsTest(unittest.TestCase):
+    """A primary-fixture case is excused as unread only when no parsed input path covers the fact."""
+    REFS = [("ssh", "permit_root_login"), ("users", bad.input_refs.ANY, "locked"), ("pam",)]
+
+    def test_exact_under_and_above(self):
+        self.assertTrue(bad.source_reads(self.REFS, ("ssh", "permit_root_login")))
+        self.assertTrue(bad.source_reads(self.REFS, ("pam", "faillock", "deny")))       # under a path read whole
+        self.assertTrue(bad.source_reads(self.REFS, ("ssh",)))                          # above a path read
+
+    def test_list_index_and_iterated_element(self):
+        self.assertTrue(bad.source_reads(self.REFS, ("users", 0, "locked")))
+        self.assertTrue(bad.source_reads(self.REFS, ("users", "alice", "locked")))
+        self.assertFalse(bad.source_reads(self.REFS, ("users", 0, "shell")))
+
+    def test_a_sibling_sections_fact_is_not_read(self):
+        self.assertFalse(bad.source_reads(self.REFS, ("disabled_filesystem_modules", "modules", 0, "loaded")))
+        self.assertFalse(bad.source_reads(self.REFS, ("ssh", "banner")))
+
+    def test_no_parsed_references_is_never_an_excuse(self):
+        self.assertTrue(bad.source_reads([], ("anything",)))
+        self.assertTrue(bad.source_reads(None, ("anything",)))
+
+    def test_a_dynamic_top_level_read_covers_everything(self):
+        self.assertTrue(bad.source_reads([(bad.input_refs.ANY, "enabled")], ("x", "enabled")))
+
+
+class RuleReachTest(unittest.TestCase):
+    """input_refs.rule_graph / reachable_paths: what the entrypoint rule can reach, not what the file holds."""
+    SRC = ("package p\n\nimport rego.v1\n\ndefault compliant := false\n\ncompliant if used\n\n"
+           "used if input.a.flag == true\n\norphan if input.b.flag == true\n\n"
+           "helper(u) if input.c[u].on == true\n")
+
+    def test_orphan_rule_and_unused_helper_are_not_reached(self):
+        import shutil
+        if not (bad.input_refs.os.environ.get("OPA") or shutil.which("opa")):
+            self.skipTest("opa not found")
+        asts = bad.input_refs.parse_sources({"p.rego": self.SRC})
+        scan = bad.input_refs.Scan(asts).run()
+        graph = bad.input_refs.rule_graph(scan)
+        reach = bad.input_refs.reachable_paths(scan, graph, (("p",), "compliant"))
+        self.assertEqual(reach, [("a", "flag")])
+        self.assertTrue(bad.source_reads(reach, ("a", "flag")))
+        self.assertFalse(bad.source_reads(reach, ("b", "flag")))
+        self.assertFalse(bad.source_reads(reach, ("c", "x", "on")))
+        self.assertIn(("b", "flag"), scan.paths["p.rego"])
+
+
 if __name__ == "__main__":
     unittest.main()

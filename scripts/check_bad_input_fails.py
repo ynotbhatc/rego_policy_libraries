@@ -108,6 +108,17 @@ Per entrypoint:
                 secondary the same finding is `unread` and is not a failure: a secondary is extra coverage,
                 often an input written for another purpose (a not-applicable input, another module's green
                 input that this entrypoint also passes), and only what it positively shows counts.
+                A primary-fixture case is `unread` as well when the parse agrees with the probe: the module's
+                sources (its files and every package they reference, per scripts/input_refs.py) read no input
+                path at, above or under the fact (source_reads). A directory's tests often share one input
+                document across its section packages, so a section's primary fixture carries the facts of its
+                siblings; those are not this module's evidence. A module with no parsed references, or one that
+                reads a path through an iterated element (ANY) covering the fact, gets no such excuse.
+                What is left is tagged by cause. "unreached": a rule of the module reads the fact, and the
+                entrypoint rule depends on no rule that does (input_refs.rule_graph, which over-approximates
+                the rules reached). That is a control the verdict leaves out, or dead helper code: wire it in
+                or remove it. "inert" without that tag: the entrypoint can reach the fact, and no fixture shows
+                it scored.
     This is sound for what the check asserts (bad evidence must not pass where good evidence is required). It
     does not judge whether a control should be scored or should apply at a level: that is the module's design,
     stated by its own output. A report with per-control results but no advisory key is not treated specially:
@@ -760,13 +771,16 @@ def module_refs(eps, layout, ev):
             for f in chunk:
                 asts[f] = res[str(f)]
     scan = input_refs.Scan(asts).run()
-    out = {}
+    graph = input_refs.rule_graph(scan)
+    out, reach = {}, {}
     for e in eps:
         if e not in layout:
             continue
         cl = input_refs.closure(scan, layout[e][3])
         out[e] = input_refs.maximal(set().union(*(scan.paths[f] for f in cl)) if cl else set())
-    return out
+        *pkg, rule = e.split("/")
+        reach[e] = input_refs.reachable_paths(scan, graph, (tuple(pkg), rule))
+    return out, reach
 
 
 def base_cases(keys):
@@ -938,7 +952,7 @@ def run(args):
         fixtures = {e: select_fixtures(p, SECTION_FIXTURE_CAP if e in sections else None) for e, p in passing.items()}
         t_fix = time.time()
         # 3. the input paths each module reads (parsed by the same server)
-        refs = module_refs(eps, layout, ev)
+        refs, reach = module_refs(eps, layout, ev)
         t_refs = time.time()
         # 4. cases. A job is (entrypoint, case id, input, fixture score, fixture label, family, path)
         jobs = []
@@ -960,7 +974,7 @@ def run(args):
         out = evaluate([(j[0], j[2]) for j in jobs])
         t_cases = time.time()
         # 5. verdicts
-        failures, spec = {}, {}
+        failures, spec, passed = {}, {}, {}
         control = {e: (kind, r) for (e, cid, *_), (kind, r) in zip(jobs, out) if cid == CONTROL}
         for (e, cid, inp, base, label, family, path), (kind, r) in zip(jobs, out):
             pkg = pkg_of(e)
@@ -976,12 +990,13 @@ def run(args):
                     failures[(pkg, cid)] += " (every fact boolean false passes too)"
                 elif family is not None:
                     spec[(pkg, cid)] = (e, label, family, path)
+                    passed[(pkg, cid)] = r
             elif base is not None and score(r) is not None and score(r) > base:
                 failures[(pkg, cid)] = f"score-rise: {score(r)} > fixture {base}"
             elif cid.startswith("refs_") and control.get(e, ("", None))[0] == "ok" and fewer(r, control[e][1]):
                 failures[(pkg, cid)] = f"fewer-findings: {fewer(r, control[e][1])}"
         # 6. a fixture case that passes: does this fixture depend on the fact at all?
-        excused = excuse(spec, failures, fixtures, passing, evaluate)
+        excused = excuse(spec, failures, fixtures, passing, evaluate, refs, reach, passed)
     finally:
         ev.stop()
     for k in excused:
@@ -1000,7 +1015,25 @@ NO_INPUT = object()
 Run = collections.namedtuple("Run", "eps fixtures failures stats refs cases excused section_pkgs")
 
 
-def excuse(spec, failures, fixtures, passing, evaluate):
+# Still a failure, with the cause named: a rule of the module reads the fact, and the entrypoint does not depend
+# on that rule (input_refs.rule_graph). Either a control the verdict leaves out, or dead helper code to remove.
+UNREACHED = " (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)"
+
+
+def source_reads(refs, path):
+    """True when the parsed sources of the module read `path`, a part of it, or something under it. `refs` is
+    the module's leaf input paths (input_refs); a list index in `path` and an iterated element in a reference
+    (ANY) match anything. No references at all (nothing could be parsed out) counts as read: absence of evidence
+    is not evidence here."""
+    if not refs:
+        return True
+    for r in refs:
+        if all(a == b or b == input_refs.ANY or isinstance(a, int) for a, b in zip(path, r)):
+            return True
+    return False
+
+
+def excuse(spec, failures, fixtures, passing, evaluate, refs=None, reach=None, passed=None):
     """{(package, case): why} for the passing fixture cases that are not passes on bad evidence.
 
     A badly typed fact that still passes is a hole only if the fixture depends on the fact. Each such case gets
@@ -1027,7 +1060,7 @@ def excuse(spec, failures, fixtures, passing, evaluate):
         if docs is not None:
             want[(e, label, path)] = docs
     keys = sorted(want, key=lambda t: (t[0], t[1], fmt(t[2])))
-    again = sorted({(e, label) for e, label, _ in keys})
+    again = sorted({(e, label) for e, label, _ in keys} | {(e, label) for e, label, _, _ in spec.values() if not label})
     res = evaluate([(e, by_label[e][label][2]) for e, label in again] + [(e, d) for (e, l, p) in keys for d in want[(e, l, p)]])
     volatile = {}
     for (e, label), (kind, r) in zip(again, res):
@@ -1044,6 +1077,10 @@ def excuse(spec, failures, fixtures, passing, evaluate):
             excused[k] = "unscored: the honestly bad value changes advisory output only"
         elif v == "inert":
             inert.append(k)
+        elif (v is None and not label and reach is not None and passed is not None and reach.get(e)
+              and not source_reads(reach[e], path)
+              and not [d for d in diff_paths(by_label[e][label][5], passed[k]) if tuple(d) not in volatile[(e, label)]]):
+            failures[k] += UNREACHED
     # inert here: is the fact read, and the mutation caught, on another all-pass fixture?
     others, trial = {}, []
     for k in inert:
@@ -1069,6 +1106,10 @@ def excuse(spec, failures, fixtures, passing, evaluate):
         else:
             if spec[k][1]:
                 excused[k] = "unread: nothing reads the fact on this secondary fixture or on any other"
+            elif refs is not None and not source_reads(refs.get(spec[k][0]), spec[k][3]):
+                excused[k] = "unread: the module's sources read no input path at, above or under this fact, and the honestly bad value changes nothing"
+            elif reach is not None and reach.get(spec[k][0]) and not source_reads(reach[spec[k][0]], spec[k][3]):
+                failures[k] += UNREACHED
             else:
                 failures[k] += " (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)"
     return excused
@@ -1176,7 +1217,7 @@ def main():
     print("  by kind: " + (", ".join(f"{k} {n}" for k, n in sorted(kinds.items())) or "none"))
     print(f"  not failures: {len(accepted)} accepted with a reason ({ACCEPTED.name}); {len(r.excused)} passing fixture "
           f"cases where the fixture does not depend on the fact ({why['unscored']} unscored, {why['scoped']} scoped, "
-          f"{why['unread']} unread on a secondary fixture)")
+          f"{why['unread']} unread: on a secondary fixture, or no input path of the module's sources covers the fact)")
     for (p, c), v in sorted(new.items()):
         print(f"  NEW {p} {c} {v}")
     for msg in acc_errors:

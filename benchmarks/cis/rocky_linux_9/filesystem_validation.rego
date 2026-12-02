@@ -38,8 +38,13 @@ report := {
 	"violations": violations,
 	"controls": controls,
 	"compliance_summary": {"overall_compliant": compliant, "controls_evaluated": count(controls)},
-	"collection_timestamp": object.get(input, ["collection_timestamp"], null),
+	"collection_timestamp": collection_timestamp,
 }
+
+# null when it was not sent, and when there is no input document at all: the report stays defined
+default collection_timestamp := null
+
+collection_timestamp := input.collection_timestamp
 
 # Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
 octal(s) := n if {

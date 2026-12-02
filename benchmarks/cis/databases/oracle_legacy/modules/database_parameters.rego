@@ -278,8 +278,13 @@ report := {
 		"case_sensitive_logon": object.get(input, ["parameters", "SEC_CASE_SENSITIVE_LOGON"], null),
 	},
 	"risk_level": risk_level,
-	"collection_timestamp": object.get(input, ["collection_timestamp"], null),
+	"collection_timestamp": collection_timestamp,
 }
+
+# null when it was not sent, and when there is no input document at all: the report stays defined
+default collection_timestamp := null
+
+collection_timestamp := input.collection_timestamp
 
 critical_parameter_summary := {
 	"remote_os_authent_disabled": object.get(input, ["parameters", "REMOTE_OS_AUTHENT"], null) == "FALSE",

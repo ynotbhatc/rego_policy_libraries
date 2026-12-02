@@ -206,3 +206,87 @@ test_a514_attestation_does_not_decide_a_fact_evaluated_control if {
 	bad := json.patch(green, [{"op": "replace", "path": "/iso27001/annex_a/A.5.14", "value": "true"}])
 	not iso27001.compliant with input as bad
 }
+
+# advisory_checks: what each check in unmapped_fact_rules found. The report shows that an advisory fact was
+# read and what it showed; the Annex A verdict does not move.
+test_advisory_checks_cover_unmapped_fact_rules_and_are_true_on_green if {
+	r := iso27001.compliance_report with input as green
+	object.keys(r.advisory_checks) == {name | some name in iso27001.unmapped_fact_rules}
+	every _, ok in r.advisory_checks {
+		ok == true
+	}
+	r.advisory_checks_not_met == []
+}
+
+test_advisory_checks_are_all_false_and_defined_without_facts if {
+	every doc in [{}, {"hsm": null, "api": null, "cicd": null, "iso27001": null}] {
+		r := iso27001.compliance_report with input as doc
+		r.compliant == false
+		count(r.advisory_checks) == count(iso27001.unmapped_fact_rules)
+		count(r.advisory_checks_not_met) == count(iso27001.unmapped_fact_rules)
+	}
+}
+
+# one fact per advisory check: absent, false, wrong-typed and null each turn that check false, and only that
+_one_fact_per_check := {
+	"communications_security.dns_security": "dns_security.dnssec_enabled",
+	"cryptography.hsm_usage": "hsm.key_storage",
+	"cryptography.quantum_resistance_planned": "cryptography.quantum_resistance.migration_plan",
+	"cryptography.data_encryption": "backup.encryption.key_escrow",
+	"cryptography.digital_signatures": "pki.certificate_revocation.ocsp_enabled",
+	"cryptography.key_management_mechanisms": "key_management.usage.audit_logged",
+	"system_acquisition_maintenance.data_generation_control": "test_data.generators.approved_tools",
+	"system_acquisition_maintenance.cicd_security": "cicd.gates.security_scan_required",
+	"system_acquisition_maintenance.sca_controls": "sca.sbom_generated",
+}
+
+_bad_fact_moves_only_its_check(check, path) if {
+	every doc in array.concat([json.remove(green, [_ptr(path)])], [_set(path, v) | some v in [false, "false", "true", 1, null]]) {
+		r := iso27001.compliance_report with input as doc
+		r.compliant == true
+		r.violation_count == 0
+		r.controls_satisfied == 93
+		r.advisory_checks_not_met == [check]
+	}
+}
+
+# in three slices (sorted check name modulo 3), for the same reason as the type slices above
+_check_slice(i) := {check: _one_fact_per_check[check] | some j, check in sort(object.keys(_one_fact_per_check)); j % 3 == i}
+
+test_a_bad_advisory_fact_turns_its_check_false_and_nothing_else_slice_0 if {
+	count(_check_slice(0)) == 3
+	every check, path in _check_slice(0) {
+		_bad_fact_moves_only_its_check(check, path)
+	}
+}
+
+test_a_bad_advisory_fact_turns_its_check_false_and_nothing_else_slice_1 if {
+	count(_check_slice(1)) == 3
+	every check, path in _check_slice(1) {
+		_bad_fact_moves_only_its_check(check, path)
+	}
+}
+
+test_a_bad_advisory_fact_turns_its_check_false_and_nothing_else_slice_2 if {
+	count(_check_slice(2)) == 3
+	every check, path in _check_slice(2) {
+		_bad_fact_moves_only_its_check(check, path)
+	}
+}
+
+test_weak_algorithm_advisory_check_follows_the_librarys_list if {
+	doc := json.patch(green, [
+		{"op": "replace", "path": "/cryptography/algorithms_in_use", "value": ["AES", "MD5"]},
+		{"op": "replace", "path": "/cryptography/approved_algorithms", "value": ["AES", "MD5"]},
+	])
+	r := iso27001.compliance_report with input as doc
+	r.compliant == true
+	r.advisory_checks_not_met == ["cryptography.weak_algorithms_disabled"]
+}
+
+test_main_report_carries_the_advisory_checks if {
+	r := data.iso27001.main.compliance_report with input as _set("hsm.fips_140_2_level", 1)
+	r.compliant == true
+	r.advisory_checks["cryptography.hsm_usage"] == false
+	r.advisory_checks_not_met == ["cryptography.hsm_usage"]
+}

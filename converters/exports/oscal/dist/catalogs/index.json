@@ -2,7 +2,7 @@
  "version": "2.5.0",
  "oscal-version": "1.2.3",
  "frameworks": 197,
- "controls": 25267,
+ "controls": 25303,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -819,7 +819,7 @@
   {
    "framework": "iso27001",
    "file": "catalogs/iso27001.json",
-   "controls": 187,
+   "controls": 223,
    "modules": 6,
    "uuid": "98ec66bd-a428-5486-af43-1b9ade6989ff"
   },

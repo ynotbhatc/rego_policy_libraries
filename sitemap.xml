@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/largest-policy-library.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/coverage-labels.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/coverage-labels.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/kubescape-regolibrary.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/kyverno-policies.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/gatekeeper-library.html</loc><lastmod>2026-11-30</lastmod></url>
@@ -14,8 +14,8 @@
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/complianceascode.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/azure-policy.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/compare/secure-controls-framework.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-amazon-linux-2023.html</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-databases.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-amazon-linux-2023.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-databases.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-debian-11.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-debian-12.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-debian-13.html</loc><lastmod>2026-11-25</lastmod></url>
@@ -23,10 +23,10 @@
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-network-devices.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-os.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-postgresql.html</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-rhel-8.html</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-rhel-9.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-rocky-linux-8.html</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-rocky-linux-9.html</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-rhel-8.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-rhel-9.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-rocky-linux-8.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-rocky-linux-9.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-saas.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-suse-16.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-ubuntu-20-04.html</loc><lastmod>2026-11-25</lastmod></url>
@@ -84,12 +84,12 @@
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-management-cis-controls-v8.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-management-corporate.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-management-csa-ccm.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-management-iso27001.html</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-management-iso27001.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-management-soc2.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-privacy-ccpa.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-privacy-gdpr.html</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-privacy-hipaa.html</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-privacy-iso27701.html</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-privacy-hipaa.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-privacy-iso27701.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-regional-bsi-c5.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-regional-cyber-essentials.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-regional-essential-eight.html</loc><lastmod>2026-11-19</lastmod></url>
