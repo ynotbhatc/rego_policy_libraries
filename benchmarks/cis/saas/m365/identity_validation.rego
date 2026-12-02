@@ -39,6 +39,29 @@ import rego.v1
 
 default compliant := false
 
+# Yes/no facts: only the boolean true passes (or the boolean false where false is the good answer). Boolean
+# false keeps the plain finding; a missing or non-boolean value says why it did not count (same rule as
+# exchange_validation.rego).
+_bool_problem(obj, field) := "" if {
+	obj[field] == false
+} else := sprintf(" [evidence invalid: %s is not a boolean (got %s)]", [field, type_name(obj[field])]) if {
+	obj[field] != null
+} else := sprintf(" [evidence missing: %s not collected]", [field])
+
+default _pim_collected := false
+
+_pim_collected if input.pim_available != null
+
+_pim_problem := "" if {
+	input.pim_available == false
+} else := sprintf(" [evidence invalid: pim_available is not a boolean (got %s)]", [type_name(input.pim_available)]) if {
+	_pim_collected
+} else := " [evidence missing: pim_available not collected]"
+
+default _security_defaults_collected := false
+
+_security_defaults_collected if input.security_defaults_enabled != null
+
 # ── 1.1.1 — Security Defaults disabled when Conditional Access in use ──
 #
 # CIS prefers Conditional Access over Security Defaults for any tenant
@@ -55,6 +78,18 @@ violation_1_1_1 contains msg if {
 	input.security_defaults_enabled == true
 	has_active_ca_policies
 	msg := "CIS 1.1.1: Security Defaults is enabled AND active Conditional Access policies exist; disable Security Defaults to let CA take effect"
+}
+
+# security_defaults_enabled is read as a boolean: the string "true" is not "disabled"
+violation_1_1_1 contains msg if {
+	not _security_defaults_collected
+	msg := "CIS 1.1.1: evidence missing — security_defaults_enabled not collected"
+}
+
+violation_1_1_1 contains msg if {
+	_security_defaults_collected
+	not is_boolean(input.security_defaults_enabled)
+	msg := sprintf("CIS 1.1.1: evidence invalid — security_defaults_enabled is not a boolean (got %s)", [type_name(input.security_defaults_enabled)])
 }
 
 # ── 1.1.2 — Two-to-four Global Administrators designated ────────────────
@@ -78,8 +113,12 @@ violation_1_1_2 contains msg if {
 
 global_admins_without_strong_mfa contains admin if {
 	some admin in input.global_admins
-	admin.has_strong_mfa == false
+	not admin.has_strong_mfa == true
 }
+
+_admin_name(admin) := admin.display_name if {
+	is_string(admin.display_name)
+} else := "unknown"
 
 violation_1_1_3 contains msg if {
 	not is_array(object.get(input, "global_admins", null))
@@ -88,7 +127,14 @@ violation_1_1_3 contains msg if {
 
 violation_1_1_3 contains msg if {
 	some admin in global_admins_without_strong_mfa
-	msg := sprintf("CIS 1.1.3: Global Administrator %q lacks a strong MFA method", [admin.display_name])
+	is_object(admin)
+	msg := sprintf("CIS 1.1.3: Global Administrator %q lacks a strong MFA method%s", [_admin_name(admin), _bool_problem(admin, "has_strong_mfa")])
+}
+
+violation_1_1_3 contains msg if {
+	some admin in global_admins_without_strong_mfa
+	not is_object(admin)
+	msg := sprintf("CIS 1.1.3: evidence invalid — a global_admins entry is not an object (got %s)", [type_name(admin)])
 }
 
 # ── 1.1.4 — User MFA enforced via Conditional Access ─────────────────
@@ -116,8 +162,8 @@ any_ca_enforces_mfa if {
 # ── 1.1.5 — Privileged Identity Management configured ────────────────
 
 violation_1_1_5 contains msg if {
-	input.pim_available == false
-	msg := "CIS 1.1.5: Privileged Identity Management not detected; eligible-not-assigned roles aren't being used to limit standing privilege"
+	not input.pim_available == true
+	msg := sprintf("CIS 1.1.5: Privileged Identity Management not detected; eligible-not-assigned roles aren't being used to limit standing privilege%s", [_pim_problem])
 }
 
 # ── Roll-up ─────────────────────────────────────────────────────────
