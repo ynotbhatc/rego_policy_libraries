@@ -70,3 +70,14 @@ test_enabled_extension_without_a_name_is_unapproved if {
 test_enabled_approved_extension_still_passes if {
 	data.cis.postgresql_13.unnecessary_extensions_disabled with input as {"postgresql": {"extensions": [{"enabled": true, "name": "pgaudit"}]}}
 }
+
+# Bad-input backlog (issue #301): 5.12 reads pg_database.datconnlimit, a number. A string compares greater than
+# any number in Rego, so "false" or "-1" used to count as a limit.
+test_connection_limit_must_be_a_number if {
+	data.cis.postgresql_13.database_connection_restricted with input as {"postgresql": {"databases": [{"connection_limit": 100}]}}
+	every bad in ["false", "true", "100", "-1", true, null, -1, 0] {
+		not data.cis.postgresql_13.database_connection_restricted with input as {"postgresql": {"databases": [{"connection_limit": bad}]}}
+	}
+	not data.cis.postgresql_13.database_connection_restricted with input as {"postgresql": {"databases": "true"}}
+	not data.cis.postgresql_13.database_connection_restricted with input as {"postgresql": {"databases": null}}
+}

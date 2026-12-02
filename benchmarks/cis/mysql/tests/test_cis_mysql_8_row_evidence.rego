@@ -60,3 +60,21 @@ test_a_row_without_a_user_name_in_the_mysql_db_check_is_a_finding if {
 	vs := data.cis.mysql_8.mysql_row_evidence_violations with input as i
 	"1.7: evidence missing — mysql.database_privileges.mysql_db[0].user not collected" in vs
 }
+
+# Bad-input backlog (issue #301): a privilege column is enum('N','Y'). The checks look for "Y", so "false",
+# "yes" or "" used to read as "not granted".
+test_a_privilege_flag_must_be_y_or_n if {
+	every bad in ["false", "true", "no", "yes", "y", ""] {
+		u := object.union(_user, {"privileges": {"file_priv": bad}})
+		vs := data.cis.mysql_8.mysql_row_evidence_violations with input as _input(u)
+		sprintf("5.2: evidence invalid — mysql.users[0].privileges.file_priv must be \"Y\" or \"N\" (got %s)", [json.marshal(bad)]) in vs
+	}
+	granted := data.cis.mysql_8.mysql_row_evidence_violations with input as _input(object.union(_user, {"privileges": {"file_priv": "Y"}}))
+	count(granted) == 0
+}
+
+test_a_replication_privilege_flag_must_be_y_or_n if {
+	i := json.patch(_input(_user), [{"op": "replace", "path": "/mysql/replication/users/0/privileges/super_priv", "value": "false"}])
+	vs := data.cis.mysql_8.violations with input as i
+	"9.10: evidence invalid — mysql.replication.users[0].privileges.super_priv must be \"Y\" or \"N\" (got \"false\")" in vs
+}
