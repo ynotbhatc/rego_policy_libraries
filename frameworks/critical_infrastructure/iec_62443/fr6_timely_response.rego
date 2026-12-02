@@ -18,6 +18,12 @@ package iec_62443.fr6
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # =============================================================================
 # IEC 62443-3-3:2013 FR 6 — Timely Response to Events (TRE)
 #
@@ -79,7 +85,7 @@ violations contains msg if {
 	not monitoring_at_most_or_least("ics_log_retention_days", "min", 90)
 	msg := sprintf(
 		"IEC 62443 SR 6.1 (TRE): IACS audit logs are retained for only %v days. Minimum 90-day retention is required to support incident investigations (1 year recommended for regulatory environments).",
-		[object.get(object.get(input, "monitoring", {}), "ics_log_retention_days", "not set")],
+		[object.get(object.get(_input, "monitoring", {}), "ics_log_retention_days", "not set")],
 	)
 }
 
@@ -146,7 +152,7 @@ violations contains msg if {
 	not monitoring_at_most_or_least("mean_time_to_detect_hours", "max", 24)
 	msg := sprintf(
 		"IEC 62443 SR 6.2 RE 1 SL%v (TRE): Mean time to detect IACS security incidents is %v hours. Target is less than 24 hours at Security Level 2+; real-time detection recommended.",
-		[input.target_sl, object.get(object.get(input, "monitoring", {}), "mean_time_to_detect_hours", "not set")],
+		[input.target_sl, object.get(object.get(_input, "monitoring", {}), "mean_time_to_detect_hours", "not set")],
 	)
 }
 
@@ -156,7 +162,7 @@ violations contains msg if {
 	not monitoring_at_most_or_least("mean_time_to_respond_hours", "max", 4)
 	msg := sprintf(
 		"IEC 62443 SR 6.2 RE 1 SL%v (TRE): Mean time to respond to IACS security incidents is %v hours. Target is less than 4 hours at Security Level 2+.",
-		[input.target_sl, object.get(object.get(input, "monitoring", {}), "mean_time_to_respond_hours", "not set")],
+		[input.target_sl, object.get(object.get(_input, "monitoring", {}), "mean_time_to_respond_hours", "not set")],
 	)
 }
 
@@ -202,7 +208,7 @@ violations contains msg if {
 # SL-dependent requirements are gated on target_sl. Without a number they
 # silently never run, so its absence is itself a violation.
 violations contains "IEC 62443 FR 6 (TRE): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(input, "target_sl", null))
+	not is_number(object.get(_input, "target_sl", null))
 }
 
 compliant if count(violations) == 0
@@ -219,7 +225,7 @@ compliance_report := {
 	"foundational_requirement": "FR 6",
 	"title": "Timely Response to Events (TRE)",
 	"standard": "IEC 62443-3-3",
-	"target_sl": object.get(input, ["target_sl"], 0),
+	"target_sl": object.get(_input, ["target_sl"], 0),
 	"total_srs": 2,
 	"passing_srs": fr6_passing_srs,
 	"compliant": compliant,
@@ -234,7 +240,7 @@ compliance_report := {
 
 default _facts := {}
 
-_facts := input
+_facts := _input
 
 _evidence_note(value, name) := "" if {
 	is_boolean(value)

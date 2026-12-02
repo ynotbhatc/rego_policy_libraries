@@ -25,12 +25,17 @@ import rego.v1
 # manifest does not declare VEE usage, no violations are raised.
 #
 # Input schema:
-#   input.discovery_response.pillars.vee  — boolean: server declares VEE support
+#   input.discovery_response.pillars.vee  — boolean, REQUIRED: server declares VEE support (false = not required)
 #   input.container.runtime               — must be a VEE-capable runtime if vee=true
 #   input.container.vee_type              — optional: "hypervisor", "tee", "unikernel"
 #
 # Authors: Tim Coulter, Claude (Anthropic)
 # ─────────────────────────────────────────────────────────────────────────────
+
+# The input document, or {} when there is none (with no input document `input` itself is undefined).
+default _input := {}
+
+_input := input if is_object(input)
 
 default compliant := false
 
@@ -65,7 +70,7 @@ violations contains "VEE: discovery_response.pillars.vee is true but evidence mi
 
 violations contains "VEE: discovery_response.pillars.vee is true but container input is missing" if {
 	_vee_required
-	not is_object(object.get(input, "container", null))
+	not is_object(object.get(_input, "container", null))
 }
 
 # ─── Output ──────────────────────────────────────────────────────────────────
@@ -76,10 +81,21 @@ violations contains "GEISA: FAIL-CLOSED - facts 'input.container' were not suppl
 	not input.container
 }
 
+# "VEE not required" is knowable only from a discovery response that says so with the boolean false. A missing
+# flag, or one that is not a boolean ("false", "true", "no", 1, null), is not an answer: the pillar is not
+# compliant and the finding names the fact.
+violations contains "VEE: evidence missing - discovery_response.pillars.vee not collected" if {
+	object.get(_input, ["discovery_response", "pillars", "vee"], null) == null
+}
+
+violations contains sprintf("VEE: evidence invalid - discovery_response.pillars.vee is not a boolean (got %s)", [type_name(v)]) if {
+	v := object.get(_input, ["discovery_response", "pillars", "vee"], null)
+	v != null
+	not is_boolean(v)
+}
+
 compliant if {
-	# "VEE not required" is only knowable from a discovery response; without one the module cannot be evaluated
-	input.discovery_response
-	not _vee_required
+	object.get(_input, ["discovery_response", "pillars", "vee"], null) == false
 }
 
 compliant if {
@@ -87,7 +103,13 @@ compliant if {
 	count(violations) == 0
 }
 
-_vee_status := "not_required" if not _vee_required
+_vee_status := "not_required" if {
+	object.get(_input, ["discovery_response", "pillars", "vee"], null) == false
+}
+
+_vee_status := "not_determined" if {
+	not is_boolean(object.get(_input, ["discovery_response", "pillars", "vee"], null))
+}
 
 _vee_status := "required_and_compliant" if {
 	_vee_required

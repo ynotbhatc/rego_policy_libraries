@@ -43,7 +43,97 @@ compliant if count(violations) == 0
 # Evidence gate: a pipeline with no jobs is not evidence of anything. An empty or
 # mis-keyed input (parser failure, wrong top-level key) must not report compliant.
 violations contains "Evidence: no jobs found in pipeline input — nothing was evaluated" if {
-	count(object.get(input, "jobs", {})) == 0
+	count(_jobs) == 0
+}
+
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
+# The jobs to evaluate: input.jobs when it is a mapping of job name to job, else none. count() of a string is its
+# length and count(null) is an error, so `jobs: "true"` and `jobs: null` both got past the gate above.
+default _jobs := {}
+
+_jobs := input.jobs if is_object(input.jobs)
+
+violations contains sprintf("Evidence: input.jobs is not a mapping of job name to job (got %s) — nothing was evaluated", [type_name(jobs)]) if {
+	some key, jobs in _input
+	key == "jobs"
+	not is_object(jobs)
+}
+
+# A malformed job is refused by name: every rule below reads job.steps and job["runs-on"], and a rule that
+# iterates a missing or mistyped field is silently skipped, which the gate would report as a clean job.
+#   - a job is a mapping
+#   - it runs steps (a non-empty list of mappings), or calls a reusable workflow (`uses: <string>`)
+#   - a GitHub Actions job that runs steps names its runner: runs-on is a string, a list of strings, or a mapping
+#   - a step's `uses` and `run`, when present, are strings
+violations contains sprintf("Evidence: job '%s' is not a mapping (got %s) — it was not evaluated", [job_name, type_name(job)]) if {
+	some job_name, job in _jobs
+	not is_object(job)
+}
+
+_calls_reusable_workflow(job) if {
+	is_string(job.uses)
+	trim_space(job.uses) != ""
+}
+
+violations contains sprintf("Evidence: job '%s' has no steps — steps is missing, not a list, or empty, so nothing in the job was evaluated", [job_name]) if {
+	some job_name, job in _jobs
+	is_object(job)
+	not _calls_reusable_workflow(job)
+	not _has_steps(job)
+}
+
+_has_steps(job) if {
+	is_array(job.steps)
+	count(job.steps) > 0
+}
+
+violations contains sprintf("Evidence: job '%s' step %d is not a mapping (got %s) — it was not evaluated", [job_name, i, type_name(step)]) if {
+	some job_name, job in _jobs
+	is_array(job.steps)
+	some i, step in job.steps
+	not is_object(step)
+}
+
+violations contains sprintf("Evidence: job '%s' step %d: %s is not a string (got %s) — the step was not evaluated", [job_name, i, key, type_name(step[key])]) if {
+	some job_name, job in _jobs
+	is_array(job.steps)
+	some i, step in job.steps
+	some key in ["uses", "run"]
+	key in object.keys(step)
+	not is_string(step[key])
+}
+
+_github_actions if object.get(_input, ["_metadata", "pipeline_type"], "github_actions") == "github_actions"
+
+violations contains sprintf("Evidence: job '%s' has no runs-on — the runner is missing or is not a string, a list of labels or a {group, labels} mapping, so runner governance was not evaluated", [job_name]) if {
+	_github_actions
+	some job_name, job in _jobs
+	is_object(job)
+	not _calls_reusable_workflow(job)
+	not _runs_on_valid(job)
+}
+
+_runs_on_valid(job) if {
+	is_string(job["runs-on"])
+	trim_space(job["runs-on"]) != ""
+}
+
+_runs_on_valid(job) if {
+	is_array(job["runs-on"])
+	count(job["runs-on"]) > 0
+	every label in job["runs-on"] {
+		is_string(label)
+	}
+}
+
+_runs_on_valid(job) if {
+	is_object(job["runs-on"])
+	count(job["runs-on"]) > 0
 }
 
 # =============================================================================
@@ -83,14 +173,14 @@ violations contains "Permissions: Workflow grants 'contents: write' at workflow 
 
 violations contains "Permissions: Workflow grants 'packages: write' without attestation workflow justification" if {
 	input.permissions.packages == "write"
-	not input._metadata.is_attestation_workflow
+	not input._metadata.is_attestation_workflow == true
 }
 
 violations contains sprintf("Permissions: Job '%s' does not define explicit permissions (inherits workflow-level — should be explicit)", [job_name]) if {
 	input.permissions
 	some job_name, job in input.jobs
 	not job.permissions
-	not input._metadata.permissions_set_at_workflow_level_intentionally
+	not input._metadata.permissions_set_at_workflow_level_intentionally == true
 }
 
 # =============================================================================
@@ -383,5 +473,5 @@ compliance_report := {
 	"violation_count": count(violations),
 	"violations": [v | some v in violations],
 	"violations_by_category": violations_by_category,
-	"pipeline_type": object.get(input, ["_metadata", "pipeline_type"], "github_actions"),
+	"pipeline_type": object.get(_input, ["_metadata", "pipeline_type"], "github_actions"),
 }

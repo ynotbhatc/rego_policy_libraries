@@ -18,6 +18,12 @@ package governance.geisa.adm
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # ─── GEISA ADM Pillar — Application/Device Management via LwM2M ───────────────
 # Validates that a GEISA application was properly deployed and managed via
 # OMA LwM2M (Object 9 — Software Management). Checks registration, version,
@@ -62,7 +68,7 @@ _lwm2m_version_ok if {
 # ─── Violations ──────────────────────────────────────────────────────────────
 
 violations contains "ADM: lwm2m input missing or not an object" if {
-	not is_object(object.get(input, "lwm2m", null))
+	not is_object(object.get(_input, "lwm2m", null))
 }
 
 violations contains "ADM: device is not registered with LwM2M server" if {
@@ -83,7 +89,7 @@ violations contains sprintf("ADM: LwM2M version must be >= 1.1, got '%s'", [_lwm
 
 violations contains "ADM: lwm2m.registered_objects missing or not an array" if {
 	is_object(_lwm2m)
-	not is_array(object.get(input, ["lwm2m", "registered_objects"], null))
+	not is_array(object.get(_input, ["lwm2m", "registered_objects"], null))
 }
 
 violations contains "ADM: Object /9 (Software Management) must be registered" if {
@@ -94,7 +100,7 @@ violations contains "ADM: Object /9 (Software Management) must be registered" if
 
 violations contains "ADM: lwm2m.object9 missing or not an object" if {
 	is_object(_lwm2m)
-	not is_object(object.get(input, ["lwm2m", "object9"], null))
+	not is_object(object.get(_input, ["lwm2m", "object9"], null))
 }
 
 violations contains sprintf("ADM: update_result must be 1 (Success), got %v", [object.get(_obj9, "update_result", "missing")]) if {
@@ -118,6 +124,18 @@ violations contains sprintf("ADM: Object9 pkg_name '%s' does not match manifest 
 	not _obj9.pkg_name == input.manifest.applicationId
 }
 
+# The package-name check above needs the manifest's applicationId. Without it (manifest absent, null, or the id
+# not a string) the comparison cannot be made, which is a finding and not a pass.
+violations contains "ADM: evidence missing - manifest.applicationId not collected; Object9 pkg_name cannot be matched to the manifest" if {
+	object.get(_input, ["manifest", "applicationId"], null) == null
+}
+
+violations contains sprintf("ADM: evidence invalid - manifest.applicationId is not a string (got %s)", [type_name(v)]) if {
+	v := object.get(_input, ["manifest", "applicationId"], null)
+	v != null
+	not is_string(v)
+}
+
 # ─── Output ──────────────────────────────────────────────────────────────────
 
 # Fail-closed: without the facts this module keys on, it reports a violation rather than silence.
@@ -132,8 +150,8 @@ compliance_report := {
 	"compliant": compliant,
 	"violation_count": count(violations),
 	"violations": violations,
-	"lwm2m_version": object.get(input, ["lwm2m", "version"], "unknown"),
-	"registered": object.get(input, ["lwm2m", "registered"], false),
-	"registered_objects": object.get(input, ["lwm2m", "registered_objects"], []),
-	"object9": object.get(input, ["lwm2m", "object9"], {}),
+	"lwm2m_version": object.get(_input, ["lwm2m", "version"], "unknown"),
+	"registered": object.get(_input, ["lwm2m", "registered"], false),
+	"registered_objects": object.get(_input, ["lwm2m", "registered_objects"], []),
+	"object9": object.get(_input, ["lwm2m", "object9"], {}),
 }

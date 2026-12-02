@@ -45,10 +45,76 @@ approved_regions := {"us-east-1", "us-east-2", "us-west-2", "eu-west-1"}
 # Every managed resource whose change is not a pure delete/no-op, with its
 # proposed post-apply state.
 _changes contains c if {
-	some c in input.resource_changes
+	some c in _resource_changes
 	actions := object.get(c.change, "actions", [])
 	not actions == ["delete"]
 	not actions == ["no-op"]
+}
+
+# The input document, or {} when there is none (with no input document `input` itself is undefined).
+default _input := {}
+
+_input := input if is_object(input)
+
+# The resource changes to evaluate: input.resource_changes when it is an array, else none.
+default _resource_changes := []
+
+_resource_changes := input.resource_changes if is_array(input.resource_changes)
+
+_nonempty_string(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+# What makes a resource change unreadable, as [index, problem]. A change without `change`, `type` or `address`
+# was dropped by every rule here (object.get on a missing object is an error, an undefined c.address leaves the
+# finding undefined), which let the resource through the gate unexamined. AAC-TF-000 refuses it by position.
+_change_problems contains [i, sprintf("is not an object (got %s)", [type_name(c)])] if {
+	some i, c in _resource_changes
+	not is_object(c)
+}
+
+_change_problems contains [i, "has no type (a non-empty string)"] if {
+	some i, c in _resource_changes
+	is_object(c)
+	not _nonempty_string(object.get(c, "type", null))
+}
+
+_change_problems contains [i, "has no address (a non-empty string)"] if {
+	some i, c in _resource_changes
+	is_object(c)
+	not _nonempty_string(object.get(c, "address", null))
+}
+
+_change_problems contains [i, "has no change object"] if {
+	some i, c in _resource_changes
+	is_object(c)
+	not is_object(object.get(c, "change", null))
+}
+
+_change_problems contains [i, "has a change.actions that is not a non-empty list of strings"] if {
+	some i, c in _resource_changes
+	is_object(c.change)
+	not _actions_valid(object.get(c.change, "actions", null))
+}
+
+_actions_valid(actions) if {
+	is_array(actions)
+	count(actions) > 0
+	every a in actions {
+		is_string(a)
+	}
+}
+
+# the proposed state is an object for every action except a pure delete or no-op (where it is null or the prior state)
+_change_problems contains [i, "has a change.after that is not an object"] if {
+	some i, c in _resource_changes
+	is_object(c.change)
+	actions := object.get(c.change, "actions", null)
+	_actions_valid(actions)
+	not actions == ["delete"]
+	not actions == ["no-op"]
+	not is_object(object.get(c.change, "after", null))
 }
 
 _after(c) := object.get(c.change, "after", {})
@@ -59,7 +125,7 @@ findings contains f if {
 	some c in _changes
 	c.type == "aws_s3_bucket"
 	after := _after(c)
-	not after.server_side_encryption_configuration
+	not _configured(object.get(after, "server_side_encryption_configuration", null))
 	f := _finding("AAC-TF-001", "high", c.address, sprintf("S3 bucket %q has no server_side_encryption_configuration", [c.address]))
 }
 
@@ -76,7 +142,7 @@ findings contains f if {
 findings contains f if {
 	some c in _changes
 	c.type == "aws_ebs_volume"
-	object.get(_after(c), "encrypted", false) == false
+	object.get(_after(c), "encrypted", false) != true
 	f := _finding("AAC-TF-003", "high", c.address, sprintf("EBS volume %q is not encrypted", [c.address]))
 }
 
@@ -84,7 +150,7 @@ findings contains f if {
 findings contains f if {
 	some c in _changes
 	c.type == "aws_db_instance"
-	object.get(_after(c), "storage_encrypted", false) == false
+	object.get(_after(c), "storage_encrypted", false) != true
 	f := _finding("AAC-TF-004", "high", c.address, sprintf("RDS instance %q has storage_encrypted=false", [c.address]))
 }
 
@@ -96,12 +162,22 @@ findings contains f if {
 	f := _finding("AAC-TF-005", "critical", c.address, sprintf("RDS instance %q is publicly_accessible", [c.address]))
 }
 
+findings contains f if {
+	some c in _changes
+	c.type == "aws_db_instance"
+	some key, v in _after(c)
+	key == "publicly_accessible"
+	v != null
+	not is_boolean(v)
+	f := _finding("AAC-TF-005", "critical", c.address, sprintf("RDS instance %q: evidence invalid, publicly_accessible is not a boolean (got %s)", [c.address, type_name(v)]))
+}
+
 # AAC-TF-006 — no 0.0.0.0/0 ingress to a sensitive port (inline SG rules).
 findings contains f if {
 	some c in _changes
 	c.type == "aws_security_group"
 	some rule in object.get(_after(c), "ingress", [])
-	"0.0.0.0/0" in object.get(rule, "cidr_blocks", [])
+	"0.0.0.0/0" in _cidrs(rule)
 	some port in sensitive_ports
 	_rule_covers_port(rule, port)
 	f := _finding("AAC-TF-006", "critical", c.address, sprintf("Security group %q exposes port %v to 0.0.0.0/0", [c.address, port]))
@@ -113,7 +189,7 @@ findings contains f if {
 	c.type == "aws_security_group_rule"
 	after := _after(c)
 	object.get(after, "type", "") == "ingress"
-	"0.0.0.0/0" in object.get(after, "cidr_blocks", [])
+	"0.0.0.0/0" in _cidrs(after)
 	some port in sensitive_ports
 	_rule_covers_port(after, port)
 	f := _finding("AAC-TF-006", "critical", c.address, sprintf("Security group rule %q exposes port %v to 0.0.0.0/0", [c.address, port]))
@@ -136,6 +212,16 @@ findings contains f if {
 	f := _finding("AAC-TF-008", "medium", c.address, sprintf("EC2 instance %q auto-assigns a public IP", [c.address]))
 }
 
+findings contains f if {
+	some c in _changes
+	c.type == "aws_instance"
+	some key, v in _after(c)
+	key == "associate_public_ip_address"
+	v != null
+	not is_boolean(v)
+	f := _finding("AAC-TF-008", "medium", c.address, sprintf("EC2 instance %q: evidence invalid, associate_public_ip_address is not a boolean (got %s)", [c.address, type_name(v)]))
+}
+
 # AAC-TF-009 — IAM policies must not grant Action:* on Resource:*.
 findings contains f if {
 	some c in _changes
@@ -152,9 +238,8 @@ findings contains f if {
 findings contains f if {
 	some c in _changes
 	tags := object.get(_after(c), "tags", {})
-	is_object(tags)
 	some t in required_tags
-	not tags[t]
+	not _tag_present(tags, t)
 	f := _finding("AAC-TF-010", "low", c.address, sprintf("Resource %q (%v) is missing required tag %q", [c.address, c.type, t]))
 }
 
@@ -176,9 +261,49 @@ findings contains f if {
 	f := _finding("AAC-TF-000", "high", "plan", "evidence missing: input has neither resource_changes nor format_version, not a Terraform plan")
 }
 
-_plan_recognised if is_array(object.get(input, "resource_changes", null))
+_plan_recognised if is_array(object.get(_input, "resource_changes", null))
 
-_plan_recognised if is_string(object.get(input, "format_version", null))
+_plan_recognised if is_string(object.get(_input, "format_version", null))
+
+# AAC-TF-000 — a plan that cannot be read is not allowed either: resource_changes that is present and is not an
+# array (null included; a string iterates as nothing), or an entry the rules above cannot examine.
+findings contains f if {
+	"resource_changes" in object.keys(_input)
+	rc := _input.resource_changes
+	not is_array(rc)
+	f := _finding("AAC-TF-000", "high", "plan", sprintf("evidence invalid: resource_changes is not an array (got %s), no resource was evaluated", [type_name(rc)]))
+}
+
+findings contains f if {
+	some [i, problem] in _change_problems
+	f := _finding("AAC-TF-000", "high", sprintf("resource_changes[%d]", [i]), sprintf("evidence invalid: resource_changes[%d] %s, the resource was not evaluated", [i, problem]))
+}
+
+# a block or nested configuration is declared when it holds something: a non-empty list or object (the plan
+# shows an undeclared block as null or [])
+_configured(v) if {
+	is_array(v)
+	count(v) > 0
+}
+
+_configured(v) if {
+	is_object(v)
+	count(v) > 0
+}
+
+# cidr_blocks as a list (a single CIDR written as a string is read as a list of one)
+_cidrs(rule) := rule.cidr_blocks if is_array(rule.cidr_blocks)
+
+_cidrs(rule) := [rule.cidr_blocks] if is_string(rule.cidr_blocks)
+
+default _cidrs(_) := []
+
+# a required tag is present when the tags are a map and the tag holds a string (tags: null, the plan's rendering
+# of an untagged resource, has none)
+_tag_present(tags, t) if {
+	is_object(tags)
+	is_string(tags[t])
+}
 
 # protocol "-1" is all traffic and ignores from/to (which are 0); otherwise the
 # rule covers a port when it lies inside [from_port, to_port].

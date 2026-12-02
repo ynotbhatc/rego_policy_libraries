@@ -31,17 +31,22 @@ service_disabled(svc) if input.services[svc] == "masked"
 
 # A service or package missing from the collected inventory counts as disabled / not
 # installed only when an inventory was actually collected. An absent or empty
-# inventory is missing evidence, not a pass.
+# inventory is missing evidence, not a pass, and neither is one that is not an object:
+# count("true") is 4 and "true"["autofs"] is undefined, so a string in place of the
+# inventory read as "collected, and the unit is not in it". A unit that is listed with
+# a state other than inactive / masked (false, null, a number) is not disabled either.
 service_disabled(svc) if {
+	is_object(input.services)
 	count(input.services) > 0
-	not input.services[svc]
+	not svc in object.keys(input.services)
 }
 
 pkg_absent(pkg) if input.packages[pkg] == false
 
 pkg_absent(pkg) if {
+	is_object(input.packages)
 	count(input.packages) > 0
-	not input.packages[pkg]
+	not pkg in object.keys(input.packages)
 }
 
 # =============================================================================

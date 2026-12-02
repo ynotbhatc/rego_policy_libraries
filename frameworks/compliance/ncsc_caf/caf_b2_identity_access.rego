@@ -18,6 +18,12 @@ package ncsc_caf.b2_identity_access
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # NCSC Cyber Assessment Framework 4.0
 # Objective B — Protecting Against Cyber Attack
 # Principle B2 — Identity and Access Control
@@ -98,7 +104,7 @@ co_b2a_achievement := "partially_achieved" if {
 co_b2a_details := {
 	"mfa_all_users": _b2a_mfa_all_users,
 	"access_review_current": _b2a_access_review_current,
-	"last_review_days": object.get(input, ["identity_access", "account_review", "last_review_days"], 9999),
+	"last_review_days": object.get(_input, ["identity_access", "account_review", "last_review_days"], 9999),
 	"modern_auth_protocols": _b2a_modern_auth,
 	"min_access_enforced": _b2a_min_access,
 	"achievement": co_b2a_achievement,
@@ -176,7 +182,7 @@ co_b2b_achievement := "partially_achieved" if {
 
 co_b2b_details := {
 	"mdm_deployed": _b2b_mdm_deployed,
-	"mdm_enrollment_coverage_pct": object.get(input, ["device_management", "mdm_enrollment_coverage_pct"], 0),
+	"mdm_enrollment_coverage_pct": object.get(_input, ["device_management", "mdm_enrollment_coverage_pct"], 0),
 	"certificate_auth": _b2b_cert_auth,
 	"paw_enforced": _b2b_paw_enforced,
 	"unknown_device_scanning": _b2b_unknown_device_scan,

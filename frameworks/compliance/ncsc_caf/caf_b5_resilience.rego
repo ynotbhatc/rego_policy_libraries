@@ -18,6 +18,12 @@ package ncsc_caf.b5_resilience
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # NCSC Cyber Assessment Framework 4.0
 # Objective B — Protecting Against Cyber Attack
 # Principle B5 — Resilient Networks and Systems
@@ -104,10 +110,10 @@ co_b5a_achievement := "partially_achieved" if {
 
 co_b5a_details := {
 	"plan_exists": _b5a_plan_exists,
-	"last_review_days": object.get(input, ["resilience", "bc_dr_plan", "last_review_days"], 9999),
+	"last_review_days": object.get(_input, ["resilience", "bc_dr_plan", "last_review_days"], 9999),
 	"plan_current": _b5a_plan_current,
 	"covers_essential_functions": _b5a_covers_essential_functions,
-	"tested_days": object.get(input, ["resilience", "bc_dr_plan", "tested_days"], 9999),
+	"tested_days": object.get(_input, ["resilience", "bc_dr_plan", "tested_days"], 9999),
 	"tested_annually": _b5a_tested,
 	"rto_rpo_defined": _b5a_rto_rpo_defined,
 	"achievement": co_b5a_achievement,
@@ -278,11 +284,11 @@ co_b5c_achievement := "partially_achieved" if {
 co_b5c_details := {
 	"comprehensive_coverage": _b5c_comprehensive_coverage,
 	"automated": _b5c_automated,
-	"backup_age_hours": object.get(input, ["resilience", "backups", "backup_age_hours"], 9999),
+	"backup_age_hours": object.get(_input, ["resilience", "backups", "backup_age_hours"], 9999),
 	"backup_recent": _b5c_backup_recent,
 	"offline_backup_exists": _b5c_offline_backup,
 	"ransomware_resilient": _b5c_ransomware_resilient,
-	"restore_test_age_days": object.get(input, ["resilience", "backups", "restore_test_age_days"], 9999),
+	"restore_test_age_days": object.get(_input, ["resilience", "backups", "restore_test_age_days"], 9999),
 	"restore_tested_recently": _b5c_restore_tested,
 	"achievement": co_b5c_achievement,
 }

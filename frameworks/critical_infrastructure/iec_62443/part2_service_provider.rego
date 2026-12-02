@@ -18,6 +18,12 @@ package iec_62443.part2_4
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # =============================================================================
 # IEC 62443-2-4 — Security Program Requirements for IACS Service Providers
 #
@@ -210,7 +216,7 @@ violations contains msg if {
 violations contains "IEC 62443-2-4 SP.09: evidence missing - input.service_provider.incident_notification_sla_hours is not a number" if {
 	input.is_iacs_service_provider == true
 	input.service_provider.security_event_notification == true
-	not is_number(object.get(input, ["service_provider", "incident_notification_sla_hours"], null))
+	not is_number(object.get(_input, ["service_provider", "incident_notification_sla_hours"], null))
 }
 
 # ---------------------------------------------------------------------------
@@ -227,7 +233,7 @@ violations contains "IEC 62443-2-4 SP.01: FAIL-CLOSED - facts 'input.service_pro
 # applicability, nothing to judge). An ABSENT flag is unknown applicability and
 # must not read as "not a service provider": fail closed.
 violations contains "IEC 62443-2-4 SP.01: evidence missing - input.is_iacs_service_provider not provided; applicability of the service provider requirements cannot be determined" if {
-	not is_boolean(object.get(input, "is_iacs_service_provider", null))
+	not is_boolean(object.get(_input, "is_iacs_service_provider", null))
 }
 
 compliant if count(violations) == 0
@@ -236,7 +242,7 @@ compliance_report := {
 	"part": "IEC 62443-2-4",
 	"title": "Security Program Requirements for IACS Service Providers",
 	"standard": "IEC 62443-2-4",
-	"is_iacs_service_provider": object.get(input, "is_iacs_service_provider", false),
+	"is_iacs_service_provider": object.get(_input, "is_iacs_service_provider", false),
 	"compliant": compliant,
 	"violations": violations,
 }
@@ -249,7 +255,7 @@ compliance_report := {
 
 default _facts := {}
 
-_facts := input
+_facts := _input
 
 _evidence_note(value, name) := "" if {
 	is_boolean(value)

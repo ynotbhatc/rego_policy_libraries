@@ -86,13 +86,39 @@ date_problem(v) := "missing" if not date_ns(v)
 
 # R1 - Each BES Cyber System must be identified (Parts 1.1 high impact, 1.2 medium
 # impact, 1.3 assets containing low impact BES Cyber Systems)
+# The inventory as a list, or [] when it is absent or not a list (null, a string): count() of anything else is
+# an error, which left the whole report undefined.
+default _systems := []
+
+_systems := input.bes_cyber_systems if is_array(input.bes_cyber_systems)
+
+# A descriptive attribute of an inventory row is evidence only when it holds something: a non-empty string, a
+# number, or a non-empty list or object. Absent, null, a boolean, "" and an empty collection are not an
+# identifier, a name or a reference (a bare `row.attr` is true for null and for any string).
+_attr_present(row, key) if {
+	is_string(row[key])
+	trim_space(row[key]) != ""
+}
+
+_attr_present(row, key) if is_number(row[key])
+
+_attr_present(row, key) if {
+	is_array(row[key])
+	count(row[key]) > 0
+}
+
+_attr_present(row, key) if {
+	is_object(row[key])
+	count(row[key]) > 0
+}
+
 all_bes_cyber_systems_identified if {
-	count(object.get(input, ["bes_cyber_systems"], [])) > 0
-	every system in input.bes_cyber_systems {
-		system.system_id
-		system.system_name
-		system.functional_obligations
-		system.cyber_assets
+	count(_systems) > 0
+	every system in _systems {
+		_attr_present(system, "system_id")
+		_attr_present(system, "system_name")
+		_attr_present(system, "functional_obligations")
+		_attr_present(system, "cyber_assets")
 	}
 }
 
@@ -209,10 +235,9 @@ eacms_classified if {
 
 eacms_classified if {
 	every eacm in input.electronic_access_control_systems {
-		eacm.associated_bes_system_id
-		eacm.impact_categorization
+		_attr_present(eacm, "associated_bes_system_id")
 		valid_impact_categorization(eacm.impact_categorization)
-		eacm.classification_rationale
+		_attr_present(eacm, "classification_rationale")
 	}
 }
 
@@ -222,8 +247,7 @@ pacs_classified if {
 
 pacs_classified if {
 	every pac in input.physical_access_control_systems {
-		pac.associated_bes_system_id
-		pac.impact_categorization
+		_attr_present(pac, "associated_bes_system_id")
 		valid_impact_categorization(pac.impact_categorization)
 	}
 }
@@ -426,10 +450,10 @@ report := {
 		"R2_1_changes_assessed": review_triggered_by_changes,
 	},
 	"systems": {
-		"total": count(object.get(input, ["bes_cyber_systems"], [])),
-		"high_impact": count([s | s := input.bes_cyber_systems[_]; s.impact_categorization == "high"]),
-		"medium_impact": count([s | s := input.bes_cyber_systems[_]; s.impact_categorization == "medium"]),
-		"low_impact": count([s | s := input.bes_cyber_systems[_]; s.impact_categorization == "low"]),
+		"total": count(_systems),
+		"high_impact": count([s | some s in _systems; s.impact_categorization == "high"]),
+		"medium_impact": count([s | some s in _systems; s.impact_categorization == "medium"]),
+		"low_impact": count([s | some s in _systems; s.impact_categorization == "low"]),
 	},
 	"violations": violations,
 	"violation_count": count(violations),
