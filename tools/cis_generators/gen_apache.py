@@ -662,12 +662,52 @@ _rewrite_on if {
 # a RewriteRule whose flags include F (forbidden)
 _rule_forbids(r) if regex.match(`\[[^\]]*\bF\b[^\]]*\]`, r)
 
+# The <VirtualHost> list is evidence: a list, empty when the server has none. Absent, null or of another type
+# it is undefined here, so 5.9 (which must see every virtual host) does not pass, and the finding below says why.
 _vhosts := input.apache.vhosts if is_array(input.apache.vhosts)
 
-# built with a builtin, not a literal `[]`: OPA >= 1.22 types a literal empty array as having no members
-_vhosts := array.concat([], []) if not is_array(input.apache.vhosts)
-
 _ssl_vhosts := [v | some v in _vhosts; v.ssl == true]
+
+_v_features contains "5.9: evidence missing — apache.vhosts not collected" if {
+	_applies("5.9")
+	e_5_9
+	object.get(input.apache, "vhosts", null) == null
+}
+
+_v_features contains sprintf("5.9: evidence invalid — apache.vhosts is not a list (got %s)", [type_name(input.apache.vhosts)]) if {
+	_applies("5.9")
+	e_5_9
+	object.get(input.apache, "vhosts", null) != null
+	not is_array(input.apache.vhosts)
+}
+
+# Typed evidence. is_root, is_docroot and ssl are booleans: a value of another type is reported under the
+# recommendation that reads the flag, whichever fact decides (a root block is also known by its path, and a
+# TLS setting may be met at the server level).
+_v_access_control contains sprintf("4.1: evidence invalid — apache.directories[%d].is_root is not a boolean (got %s)", [i, type_name(x.is_root)]) if {
+	_applies("4.1")
+	some i, x in input.apache.directories
+	is_object(x)
+	object.get(x, "is_root", null) != null
+	not is_boolean(x.is_root)
+}
+
+_v_features contains sprintf("5.2: evidence invalid — apache.directories[%d].is_docroot is not a boolean (got %s)", [i, type_name(x.is_docroot)]) if {
+	_applies("5.2")
+	some i, x in input.apache.directories
+	is_object(x)
+	object.get(x, "is_docroot", null) != null
+	not is_boolean(x.is_docroot)
+}
+
+_v_tls contains sprintf("%s: evidence invalid — apache.vhosts[%d].ssl is not a boolean (got %s)", [id, i, type_name(v.ssl)]) if {
+	some id in ["7.10", "7.11"]
+	_applies(id)
+	some i, v in _vhosts
+	is_object(v)
+	object.get(v, "ssl", null) != null
+	not is_boolean(v.ssl)
+}
 
 _vd(v, name) := [trim_space(sprintf("%v", [x])) |
 	some k, vs in object.get(v, "directives", {})

@@ -1303,6 +1303,27 @@ mysql_row_evidence_violations contains sprintf("%s: evidence missing — mysql.u
 	_row_problem(object.get(u.privileges, flag, null), "string")
 }
 
+# A privilege column of mysql.user is enum('N','Y'): the checks above look for "Y", so any other string
+# ("false", "yes", "") used to read as "not granted". Only "Y" and "N" are values.
+mysql_row_evidence_violations contains sprintf("%s: evidence invalid — mysql.users[%d].privileges.%s must be \"Y\" or \"N\" (got %s)", [id, i, flag, json.marshal(v)]) if {
+	some i, u in _rows(["mysql", "users"])
+	is_object(u)
+	is_object(object.get(u, "privileges", null))
+	some [flag, id] in _priv_flags
+	v := object.get(u.privileges, flag, null)
+	is_string(v)
+	not v in {"Y", "N"}
+}
+
+mysql_row_evidence_violations contains sprintf("9.10: evidence invalid — mysql.replication.users[%d].privileges.%s must be \"Y\" or \"N\" (got %s)", [i, flag, json.marshal(v)]) if {
+	some i, r in _rows(["mysql", "replication", "users"])
+	is_object(r)
+	some flag in ["super_priv", "file_priv", "process_priv"]
+	v := object.get(object.get(r, "privileges", {}), flag, null)
+	is_string(v)
+	not v in {"Y", "N"}
+}
+
 mysql_row_evidence_violations contains sprintf("1.7: evidence missing — mysql.database_privileges.mysql_db[%d].user %s", [i, _row_problem(object.get(r, "user", null), "string")]) if {
 	some i, r in _rows(["mysql", "database_privileges", "mysql_db"])
 	is_object(r)

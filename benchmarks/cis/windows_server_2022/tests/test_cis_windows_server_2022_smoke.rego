@@ -64,3 +64,12 @@ test_no_one_right_needs_a_collected_empty_list if {
 	missing := data.cis_windows_server_2022_legacy.user_rights_violations with input as {"user_rights": {}}
 	count(missing) == 1
 }
+
+# Bad-input backlog (issue #301): the verdict is defined and false with findings, on empty input, on null
+# sections and with no input document at all (it used to be undefined, and the product drops such a row).
+test_compliant_is_false_not_undefined_on_bad_input if {
+	data.cis_windows_server_2022_legacy.compliant == false
+	data.cis_windows_server_2022_legacy.compliant == false with input as {}
+	data.cis_windows_server_2022_legacy.compliant == false with input as {"password_policy": null, "restricted_groups": null}
+	data.cis_windows_server_2022_legacy.compliant == false with input as {"password_policy": "true", "restricted_groups": "1"}
+}
