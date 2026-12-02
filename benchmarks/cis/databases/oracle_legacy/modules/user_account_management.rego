@@ -313,8 +313,13 @@ report := {
 		"profiles_total": count(object.get(input, ["password_profiles"], [])),
 	},
 	"risk_level": risk_level,
-	"collection_timestamp": object.get(input, ["collection_timestamp"], null),
+	"collection_timestamp": collection_timestamp,
 }
+
+# null when it was not sent, and when there is no input document at all: the report stays defined
+default collection_timestamp := null
+
+collection_timestamp := input.collection_timestamp
 
 default_profile_secure if {
 	some profile in input.password_profiles

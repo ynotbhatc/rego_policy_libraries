@@ -5,7 +5,7 @@
 # This is the list TO FIX. Behaviour that was reviewed and is right is in bad_input_accepted.txt
 # (written by hand, one reason per line) and is never written here.
 # Format: <package> <case> <kind>: <detail>. Kinds: pass, fewer-findings, score-rise, undefined, error.
-# 775 entrypoints, 333 with an all-pass fixture, 1292 failures in 228 packages (fewer-findings 129, pass 1017, undefined 146).
+# 775 entrypoints, 333 with an all-pass fixture, 1142 failures in 170 packages (fewer-findings 129, pass 937, undefined 76).
 # Entrypoints without an all-pass fixture (base and reference cases only): 442
 
 aac.repo.hygiene keys_null undefined: compliance_report is undefined
@@ -84,26 +84,12 @@ cis_aks_automatic drop:aks.cluster.agentPoolProfiles[0].enableNodePublicIP pass:
 cis_aks_automatic drop:aks.cluster.securityProfile.azureKeyVaultKms.enabled pass: compliant=true score=100 (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cis_aks_automatic null:aks.cluster.agentPoolProfiles[0].enableNodePublicIP pass: compliant=true score=100
 cis_aks_automatic null:aks.cluster.securityProfile.azureKeyVaultKms.enabled pass: compliant=true score=100 (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_amazon_linux_2023.auditd no_input undefined: report is undefined
-cis_amazon_linux_2023.boot_security no_input undefined: report is undefined
-cis_amazon_linux_2023.cron no_input undefined: report is undefined
-cis_amazon_linux_2023.file_permissions no_input undefined: report is undefined
-cis_amazon_linux_2023.filesystem no_input undefined: report is undefined
-cis_amazon_linux_2023.initial_setup no_input undefined: report is undefined
-cis_amazon_linux_2023.logging no_input undefined: report is undefined
-cis_amazon_linux_2023.network no_input undefined: report is undefined
-cis_amazon_linux_2023.pam no_input undefined: report is undefined
-cis_amazon_linux_2023.selinux no_input undefined: report is undefined
-cis_amazon_linux_2023.services no_input undefined: report is undefined
-cis_amazon_linux_2023.ssh no_input undefined: report is undefined
 cis_amazon_linux_2023.ssh refs_str_false fewer-findings: 19 violations, 20 with every fact boolean false
 cis_amazon_linux_2023.ssh refs_str_no fewer-findings: 19 violations, 20 with every fact boolean false
 cis_amazon_linux_2023.ssh refs_str_true fewer-findings: 19 violations, 20 with every fact boolean false
-cis_amazon_linux_2023.sudo no_input undefined: report is undefined
 cis_amazon_linux_2023.sudo refs_str_false fewer-findings: 4 violations, 6 with every fact boolean false
 cis_amazon_linux_2023.sudo refs_str_no fewer-findings: 4 violations, 6 with every fact boolean false
 cis_amazon_linux_2023.sudo refs_str_true fewer-findings: 4 violations, 6 with every fact boolean false
-cis_amazon_linux_2023.user_group no_input undefined: report is undefined
 cis_arista_eos drop:eos_config.aaa pass: compliant=true score=null
 cis_arista_eos drop:eos_config.aaa.allow_nopassword_remote_login pass: compliant=true score=null
 cis_arista_eos drop:eos_config.aaa.root_enabled pass: compliant=true score=null
@@ -313,47 +299,12 @@ cis_palo_alto_panos drop:panos_config.user_id.setting.enable_probing@_as_boolean
 cis_palo_alto_panos refs_str_no fewer-findings: 96 violations, 101 with every fact boolean false
 cis_rhel8 drop:mta.has_mta pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cis_rhel8 null:mta.has_mta pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel8.auditd no_input undefined: report is undefined
-cis_rhel8.boot_security no_input undefined: report is undefined
-cis_rhel8.cron no_input undefined: report is undefined
-cis_rhel8.file_permissions no_input undefined: report is undefined
-cis_rhel8.filesystem no_input undefined: report is undefined
-cis_rhel8.initial_setup no_input undefined: report is undefined
-cis_rhel8.logging no_input undefined: report is undefined
-cis_rhel8.network no_input undefined: report is undefined
-cis_rhel8.pam no_input undefined: report is undefined
 cis_rhel8.pam refs_str_false fewer-findings: 37 violations, 39 with every fact boolean false
 cis_rhel8.pam refs_str_no fewer-findings: 37 violations, 39 with every fact boolean false
 cis_rhel8.pam refs_str_true fewer-findings: 37 violations, 39 with every fact boolean false
-cis_rhel8.selinux no_input undefined: report is undefined
-cis_rhel8.services no_input undefined: report is undefined
-cis_rhel8.ssh boolno:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel8.ssh boolno:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel8.ssh boolopp:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel8.ssh boolopp:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel8.ssh boolstr:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel8.ssh boolstr:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel8.ssh drop:ansible_facts pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rhel8.ssh drop:initial_setup pass: compliant=true score=null
-cis_rhel8.ssh drop:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel8.ssh drop:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel8.ssh drop:services pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rhel8.ssh drop:ssh.banner_contains_sensitive_info pass: compliant=true score=null
-cis_rhel8.ssh drop:sysctl_parameters pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rhel8.ssh no_input undefined: report is undefined
-cis_rhel8.ssh null:ansible_facts pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rhel8.ssh null:initial_setup pass: compliant=true score=null
-cis_rhel8.ssh null:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel8.ssh null:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel8.ssh null:services pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rhel8.ssh null:ssh.banner_contains_sensitive_info pass: compliant=true score=null
-cis_rhel8.ssh null:sysctl_parameters pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rhel8.sudo no_input undefined: report is undefined
 cis_rhel8.sudo refs_str_false fewer-findings: 4 violations, 7 with every fact boolean false
 cis_rhel8.sudo refs_str_no fewer-findings: 4 violations, 7 with every fact boolean false
 cis_rhel8.sudo refs_str_true fewer-findings: 4 violations, 7 with every fact boolean false
-cis_rhel8.user_group no_input undefined: report is undefined
-cis_rhel9.auditd no_input undefined: report is undefined
 cis_rhel9.authorized_keys keys_null pass: compliant=true score=null
 cis_rhel9.authorized_keys keys_str_num pass: compliant=true score=null
 cis_rhel9.authorized_keys keys_str_true pass: compliant=true score=null
@@ -361,143 +312,42 @@ cis_rhel9.authorized_keys no_input undefined: compliance_report is undefined
 cis_rhel9.authorized_keys null:authorized_keys.files undefined: compliance_report is undefined
 cis_rhel9.authorized_keys numstr:authorized_keys.files[0].keys[0].age_minutes pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cis_rhel9.authorized_keys numstr:authorized_keys.files[0].keys[0].bits pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel9.boot_security no_input undefined: report is undefined
 cis_rhel9.certificate_validation drop:certificates.crypto_policy pass: compliant=true score=null
 cis_rhel9.certificate_validation drop:certificates.system_certs pass: compliant=true score=null
 cis_rhel9.certificate_validation no_input undefined: compliance_report is undefined
 cis_rhel9.certificate_validation null:certificates.crypto_policy pass: compliant=true score=null
 cis_rhel9.certificate_validation null:certificates.system_certs undefined: compliance_report is undefined
-cis_rhel9.cron no_input undefined: report is undefined
-cis_rhel9.file_permissions no_input undefined: report is undefined
-cis_rhel9.filesystem no_input undefined: report is undefined
-cis_rhel9.initial_setup no_input undefined: report is undefined
-cis_rhel9.logging no_input undefined: report is undefined
 cis_rhel9.network boolno:firewall.zones[1].icmp_block_inversion pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cis_rhel9.network boolopp:firewall.zones[1].icmp_block_inversion pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cis_rhel9.network boolstr:firewall.zones[1].icmp_block_inversion pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cis_rhel9.network drop:firewall.zones[1].icmp_block_inversion pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel9.network no_input undefined: report is undefined
 cis_rhel9.network null:firewall.zones[1].icmp_block_inversion pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cis_rhel9.network refs_str_false fewer-findings: 45 violations, 46 with every fact boolean false
 cis_rhel9.network refs_str_no fewer-findings: 45 violations, 46 with every fact boolean false
 cis_rhel9.network refs_str_true fewer-findings: 45 violations, 46 with every fact boolean false
-cis_rhel9.pam no_input undefined: report is undefined
 cis_rhel9.pam refs_str_false fewer-findings: 40 violations, 42 with every fact boolean false
 cis_rhel9.pam refs_str_no fewer-findings: 40 violations, 42 with every fact boolean false
 cis_rhel9.pam refs_str_true fewer-findings: 40 violations, 42 with every fact boolean false
-cis_rhel9.selinux no_input undefined: report is undefined
-cis_rhel9.services no_input undefined: report is undefined
-cis_rhel9.ssh boolno:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel9.ssh boolno:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel9.ssh boolopp:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel9.ssh boolopp:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel9.ssh boolstr:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel9.ssh boolstr:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel9.ssh drop:ansible_facts pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rhel9.ssh drop:initial_setup pass: compliant=true score=null
-cis_rhel9.ssh drop:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel9.ssh drop:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel9.ssh drop:services pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rhel9.ssh drop:ssh.banner_contains_sensitive_info pass: compliant=true score=null
-cis_rhel9.ssh drop:sysctl_parameters pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rhel9.ssh no_input undefined: report is undefined
-cis_rhel9.ssh null:ansible_facts pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rhel9.ssh null:initial_setup pass: compliant=true score=null
-cis_rhel9.ssh null:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel9.ssh null:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rhel9.ssh null:services pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rhel9.ssh null:ssh.banner_contains_sensitive_info pass: compliant=true score=null
-cis_rhel9.ssh null:sysctl_parameters pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rhel9.sudo no_input undefined: report is undefined
 cis_rhel9.sudo refs_str_false fewer-findings: 6 violations, 12 with every fact boolean false
 cis_rhel9.sudo refs_str_no fewer-findings: 6 violations, 12 with every fact boolean false
 cis_rhel9.sudo refs_str_true fewer-findings: 6 violations, 12 with every fact boolean false
-cis_rhel9.user_group no_input undefined: report is undefined
 cis_rocky_linux_8 drop:mta.has_mta pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cis_rocky_linux_8 null:mta.has_mta pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_8.auditd no_input undefined: report is undefined
-cis_rocky_linux_8.boot_security no_input undefined: report is undefined
-cis_rocky_linux_8.cron no_input undefined: report is undefined
-cis_rocky_linux_8.file_permissions no_input undefined: report is undefined
-cis_rocky_linux_8.filesystem no_input undefined: report is undefined
-cis_rocky_linux_8.initial_setup no_input undefined: report is undefined
-cis_rocky_linux_8.logging no_input undefined: report is undefined
-cis_rocky_linux_8.network no_input undefined: report is undefined
-cis_rocky_linux_8.pam no_input undefined: report is undefined
 cis_rocky_linux_8.pam refs_str_false fewer-findings: 37 violations, 39 with every fact boolean false
 cis_rocky_linux_8.pam refs_str_no fewer-findings: 37 violations, 39 with every fact boolean false
 cis_rocky_linux_8.pam refs_str_true fewer-findings: 37 violations, 39 with every fact boolean false
-cis_rocky_linux_8.selinux no_input undefined: report is undefined
-cis_rocky_linux_8.services no_input undefined: report is undefined
-cis_rocky_linux_8.ssh boolno:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_8.ssh boolno:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_8.ssh boolopp:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_8.ssh boolopp:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_8.ssh boolstr:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_8.ssh boolstr:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_8.ssh drop:ansible_facts pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rocky_linux_8.ssh drop:initial_setup pass: compliant=true score=null
-cis_rocky_linux_8.ssh drop:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_8.ssh drop:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_8.ssh drop:services pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rocky_linux_8.ssh drop:ssh.banner_contains_sensitive_info pass: compliant=true score=null
-cis_rocky_linux_8.ssh drop:sysctl_parameters pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rocky_linux_8.ssh no_input undefined: report is undefined
-cis_rocky_linux_8.ssh null:ansible_facts pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rocky_linux_8.ssh null:initial_setup pass: compliant=true score=null
-cis_rocky_linux_8.ssh null:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_8.ssh null:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_8.ssh null:services pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rocky_linux_8.ssh null:ssh.banner_contains_sensitive_info pass: compliant=true score=null
-cis_rocky_linux_8.ssh null:sysctl_parameters pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rocky_linux_8.sudo no_input undefined: report is undefined
 cis_rocky_linux_8.sudo refs_str_false fewer-findings: 4 violations, 7 with every fact boolean false
 cis_rocky_linux_8.sudo refs_str_no fewer-findings: 4 violations, 7 with every fact boolean false
 cis_rocky_linux_8.sudo refs_str_true fewer-findings: 4 violations, 7 with every fact boolean false
-cis_rocky_linux_8.user_group no_input undefined: report is undefined
-cis_rocky_linux_9.auditd no_input undefined: report is undefined
-cis_rocky_linux_9.boot_security no_input undefined: report is undefined
-cis_rocky_linux_9.cron no_input undefined: report is undefined
-cis_rocky_linux_9.file_permissions no_input undefined: report is undefined
-cis_rocky_linux_9.filesystem no_input undefined: report is undefined
-cis_rocky_linux_9.initial_setup no_input undefined: report is undefined
-cis_rocky_linux_9.logging no_input undefined: report is undefined
-cis_rocky_linux_9.network no_input undefined: report is undefined
 cis_rocky_linux_9.network refs_str_false fewer-findings: 45 violations, 46 with every fact boolean false
 cis_rocky_linux_9.network refs_str_no fewer-findings: 45 violations, 46 with every fact boolean false
 cis_rocky_linux_9.network refs_str_true fewer-findings: 45 violations, 46 with every fact boolean false
-cis_rocky_linux_9.pam no_input undefined: report is undefined
 cis_rocky_linux_9.pam refs_str_false fewer-findings: 40 violations, 42 with every fact boolean false
 cis_rocky_linux_9.pam refs_str_no fewer-findings: 40 violations, 42 with every fact boolean false
 cis_rocky_linux_9.pam refs_str_true fewer-findings: 40 violations, 42 with every fact boolean false
-cis_rocky_linux_9.selinux no_input undefined: report is undefined
-cis_rocky_linux_9.services no_input undefined: report is undefined
-cis_rocky_linux_9.ssh boolno:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_9.ssh boolno:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_9.ssh boolopp:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_9.ssh boolopp:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_9.ssh boolstr:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_9.ssh boolstr:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_9.ssh drop:ansible_facts pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rocky_linux_9.ssh drop:initial_setup pass: compliant=true score=null
-cis_rocky_linux_9.ssh drop:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_9.ssh drop:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_9.ssh drop:services pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rocky_linux_9.ssh drop:ssh.banner_contains_sensitive_info pass: compliant=true score=null
-cis_rocky_linux_9.ssh drop:sysctl_parameters pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rocky_linux_9.ssh no_input undefined: report is undefined
-cis_rocky_linux_9.ssh null:ansible_facts pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rocky_linux_9.ssh null:initial_setup pass: compliant=true score=null
-cis_rocky_linux_9.ssh null:initial_setup.issue_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_9.ssh null:initial_setup.issue_net_contains_sensitive_info pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_rocky_linux_9.ssh null:services pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rocky_linux_9.ssh null:ssh.banner_contains_sensitive_info pass: compliant=true score=null
-cis_rocky_linux_9.ssh null:sysctl_parameters pass: compliant=true score=null (unreached: a rule of the module reads the fact, but the entrypoint depends on no rule that does)
-cis_rocky_linux_9.sudo no_input undefined: report is undefined
 cis_rocky_linux_9.sudo refs_str_false fewer-findings: 6 violations, 12 with every fact boolean false
 cis_rocky_linux_9.sudo refs_str_no fewer-findings: 6 violations, 12 with every fact boolean false
 cis_rocky_linux_9.sudo refs_str_true fewer-findings: 6 violations, 12 with every fact boolean false
-cis_rocky_linux_9.user_group no_input undefined: report is undefined
 cis_ubuntu_20_04.apparmor no_input undefined: report is undefined
 cis_ubuntu_20_04.apparmor refs_str_false fewer-findings: 7 violations, 8 with every fact boolean false
 cis_ubuntu_20_04.apparmor refs_str_no fewer-findings: 7 violations, 8 with every fact boolean false
