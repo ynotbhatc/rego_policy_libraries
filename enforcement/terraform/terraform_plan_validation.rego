@@ -142,7 +142,7 @@ findings contains f if {
 findings contains f if {
 	some c in _changes
 	c.type == "aws_ebs_volume"
-	not object.get(_after(c), "encrypted", false) == true
+	object.get(_after(c), "encrypted", false) != true
 	f := _finding("AAC-TF-003", "high", c.address, sprintf("EBS volume %q is not encrypted", [c.address]))
 }
 
@@ -150,7 +150,7 @@ findings contains f if {
 findings contains f if {
 	some c in _changes
 	c.type == "aws_db_instance"
-	not object.get(_after(c), "storage_encrypted", false) == true
+	object.get(_after(c), "storage_encrypted", false) != true
 	f := _finding("AAC-TF-004", "high", c.address, sprintf("RDS instance %q has storage_encrypted=false", [c.address]))
 }
 
@@ -165,7 +165,8 @@ findings contains f if {
 findings contains f if {
 	some c in _changes
 	c.type == "aws_db_instance"
-	v := object.get(_after(c), "publicly_accessible", null)
+	some key, v in _after(c)
+	key == "publicly_accessible"
 	v != null
 	not is_boolean(v)
 	f := _finding("AAC-TF-005", "critical", c.address, sprintf("RDS instance %q: evidence invalid, publicly_accessible is not a boolean (got %s)", [c.address, type_name(v)]))
@@ -214,7 +215,8 @@ findings contains f if {
 findings contains f if {
 	some c in _changes
 	c.type == "aws_instance"
-	v := object.get(_after(c), "associate_public_ip_address", null)
+	some key, v in _after(c)
+	key == "associate_public_ip_address"
 	v != null
 	not is_boolean(v)
 	f := _finding("AAC-TF-008", "medium", c.address, sprintf("EC2 instance %q: evidence invalid, associate_public_ip_address is not a boolean (got %s)", [c.address, type_name(v)]))

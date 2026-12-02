@@ -73,7 +73,7 @@ pod_spec := _input.manifest.spec.jobTemplate.spec.template.spec if {
 
 pod_spec := _input.manifest.spec.template.spec if {
 	_input.kind in workload_kinds
-	not _input.kind in {"Pod", "CronJob"}
+	not input.kind in {"Pod", "CronJob"}
 }
 
 # Extract containers from any workload kind

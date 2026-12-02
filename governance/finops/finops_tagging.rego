@@ -115,12 +115,13 @@ violations contains sprintf("Tagging: Resource '%s' (%s) has empty value for req
 
 # a tag value is text: null, a boolean or a number in its place is not a value (`not null` is false, so a null
 # tag used to count as present)
-violations contains sprintf("Tagging: Resource '%s' (%s) required tag '%s' is not a string (evidence invalid, got %s)", [resource.id, resource.type, tag, type_name(resource.tags[tag])]) if {
+violations contains sprintf("Tagging: Resource '%s' (%s) required tag '%s' is not a string (evidence invalid, got %s)", [resource.id, resource.type, tag, type_name(value)]) if {
 	some resource in _resources
 	object.get(resource, "billable", true) != false
-	some tag in required_tags
-	_has_tag(resource, tag)
-	not is_string(resource.tags[tag])
+	is_object(resource.tags)
+	some tag, value in resource.tags
+	tag in required_tags
+	not is_string(value)
 }
 
 # =============================================================================
@@ -309,10 +310,12 @@ violations contains sprintf("Classification: Data-bearing resource '%s' (%s) mis
 }
 
 # a classification is text: lower() of null or a number is an error, which silently skipped the rule below
-violations contains sprintf("Classification: Resource '%s' (%s) 'data-classification' tag is not a string (evidence invalid, got %s)", [resource.id, resource.type, type_name(resource.tags["data-classification"])]) if {
+violations contains sprintf("Classification: Resource '%s' (%s) 'data-classification' tag is not a string (evidence invalid, got %s)", [resource.id, resource.type, type_name(value)]) if {
 	some resource in _resources
-	_has_tag(resource, "data-classification")
-	not is_string(resource.tags["data-classification"])
+	is_object(resource.tags)
+	some tag, value in resource.tags
+	tag == "data-classification"
+	not is_string(value)
 }
 
 violations contains sprintf("Classification: Resource '%s' has invalid data-classification '%s' — must be one of: %s", [resource.id, resource.tags["data-classification"], concat(", ", valid_data_classifications)]) if {

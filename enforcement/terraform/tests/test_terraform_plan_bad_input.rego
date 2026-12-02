@@ -9,8 +9,8 @@ import data.enforcement.terraform.plan
 
 _tags := {"Environment": "prod", "Owner": "team", "CostCenter": "cc-1"}
 
+# (No format_version: the plan is recognised by resource_changes alone, so removing the list is "not a plan".)
 plan_pass := {
-	"format_version": "1.2",
 	"resource_changes": [
 		{
 			"address": "aws_s3_bucket.logs", "type": "aws_s3_bucket",

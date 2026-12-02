@@ -47,13 +47,15 @@ default _transparency := {}
 _transparency := input.eu_ai_act.transparency if is_object(input.eu_ai_act.transparency)
 
 violations contains msg if {
-	v := input.eu_ai_act
+	some key, v in input
+	key == "eu_ai_act"
 	not is_object(v)
 	msg := sprintf("Article 50: evidence invalid — eu_ai_act is not an object (got %s)", [type_name(v)])
 }
 
 violations contains msg if {
-	v := input.eu_ai_act.transparency
+	some key, v in input.eu_ai_act
+	key == "transparency"
 	not is_object(v)
 	msg := sprintf("Article 50: evidence invalid — eu_ai_act.transparency is not an object (got %s)", [type_name(v)])
 }
@@ -75,8 +77,8 @@ section_declared(name) if {
 }
 
 violations contains msg if {
-	some name, article in required_sections
-	v := _transparency[name]
+	some name, v in _transparency
+	article := required_sections[name]
 	not is_object(v)
 	msg := sprintf("%s: evidence invalid — eu_ai_act.transparency.%s is not an object (got %s)", [article, name, type_name(v)])
 }

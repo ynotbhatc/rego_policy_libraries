@@ -58,8 +58,10 @@ default _jobs := {}
 
 _jobs := input.jobs if is_object(input.jobs)
 
-violations contains sprintf("Evidence: input.jobs is not a mapping of job name to job (got %s) — nothing was evaluated", [type_name(input.jobs)]) if {
-	not is_object(input.jobs)
+violations contains sprintf("Evidence: input.jobs is not a mapping of job name to job (got %s) — nothing was evaluated", [type_name(jobs)]) if {
+	some key, jobs in _input
+	key == "jobs"
+	not is_object(jobs)
 }
 
 # A malformed job is refused by name: every rule below reads job.steps and job["runs-on"], and a rule that
