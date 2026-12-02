@@ -56,6 +56,12 @@ import data.governance.geisa.api
 import data.governance.geisa.lee
 import data.governance.geisa.vee
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 default compliant := false
 
 # ─── Aggregate violations ─────────────────────────────────────────────────────
@@ -97,8 +103,8 @@ _pillars := [
 
 compliance_report := {
 	"compliant": compliant,
-	"app_id": object.get(input, ["manifest", "applicationId"], "unknown"),
-	"app_version": object.get(input, ["manifest", "version"], "unknown"),
+	"app_id": object.get(_input, ["manifest", "applicationId"], "unknown"),
+	"app_version": object.get(_input, ["manifest", "version"], "unknown"),
 	"total_violations": count(all_violations),
 	"pillars": _pillars,
 	"violations": all_violations,

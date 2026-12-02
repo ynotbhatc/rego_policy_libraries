@@ -110,9 +110,14 @@ date_problem(v) := "missing" if not date_ns(v)
 # Part 1.2 and R2 to assets containing low impact BES Cyber Systems "if any".
 # Only a collected inventory can show that a class is absent: without one, every
 # part applies.
+# An inventory row whose impact_categorization is absent or not one of high / medium / low shows neither class
+# absent (CIP-002 reports the row); with such a row every part applies, as with no inventory.
 inventory_present if {
 	is_array(input.bes_cyber_systems)
 	count(input.bes_cyber_systems) > 0
+	every s in input.bes_cyber_systems {
+		object.get(s, "impact_categorization", null) in {"high", "medium", "low"}
+	}
 }
 
 low_impact_systems_absent if {

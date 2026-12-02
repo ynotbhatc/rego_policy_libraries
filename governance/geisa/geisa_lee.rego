@@ -18,6 +18,12 @@ package governance.geisa.lee
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # ─── GEISA LEE Pillar — Lightweight Execution Environment ─────────────────────
 # Validates that the GEISA application runs inside a recognized container/LEE
 # runtime. GEISA-LEE ensures applications execute in an isolated environment
@@ -42,7 +48,7 @@ _recognized_runtimes := {"lxc", "docker", "podman", "containerd", "wasm", "kata"
 # ─── Violations ──────────────────────────────────────────────────────────────
 
 violations contains "LEE: container input missing or not an object" if {
-	not is_object(object.get(input, "container", null))
+	not is_object(object.get(_input, "container", null))
 }
 
 violations contains "LEE: container.runtime must be set" if {
@@ -88,8 +94,8 @@ compliance_report := {
 	"compliant": compliant,
 	"violation_count": count(violations),
 	"violations": violations,
-	"runtime": object.get(input, ["container", "runtime"], "unknown"),
-	"runtime_version": object.get(input, ["container", "runtime_version"], "unknown"),
-	"isolated": object.get(input, ["container", "isolated"], false),
-	"network_mode": object.get(input, ["container", "network_mode"], "unknown"),
+	"runtime": object.get(_input, ["container", "runtime"], "unknown"),
+	"runtime_version": object.get(_input, ["container", "runtime_version"], "unknown"),
+	"isolated": object.get(_input, ["container", "isolated"], false),
+	"network_mode": object.get(_input, ["container", "network_mode"], "unknown"),
 }

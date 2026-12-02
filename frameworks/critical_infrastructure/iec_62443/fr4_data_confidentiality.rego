@@ -18,6 +18,12 @@ package iec_62443.fr4
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # =============================================================================
 # IEC 62443-3-3:2013 FR 4 — Data Confidentiality (DC)
 #
@@ -208,7 +214,7 @@ violations contains "IEC 62443 SR 4.1 (DC): FAIL-CLOSED - facts 'input.ics_syste
 
 # SL-dependent requirements are gated on target_sl; without it they never run.
 violations contains "IEC 62443 SR 4.1 (DC): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(input, "target_sl", null))
+	not is_number(object.get(_input, "target_sl", null))
 }
 
 # ---------------------------------------------------------------------------
@@ -239,7 +245,7 @@ compliance_report := {
 	"foundational_requirement": "FR 4",
 	"title": "Data Confidentiality (DC)",
 	"standard": "IEC 62443-3-3",
-	"target_sl": object.get(input, ["target_sl"], 0),
+	"target_sl": object.get(_input, ["target_sl"], 0),
 	"total_srs": 3,
 	"passing_srs": fr4_passing_srs,
 	"compliant": compliant,
@@ -290,7 +296,7 @@ _ics_systems_collected if {
 
 default _facts := {}
 
-_facts := input
+_facts := _input
 
 _evidence_note(value, name) := "" if {
 	is_boolean(value)

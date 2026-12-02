@@ -18,6 +18,12 @@ package ncsc_caf.b4_system_security
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # NCSC Cyber Assessment Framework 4.0
 # Objective B — Protecting Against Cyber Attack
 # Principle B4 — System Security
@@ -164,7 +170,7 @@ co_b4b_achievement := "partially_achieved" if {
 }
 
 co_b4b_details := {
-	"cis_baseline_compliance_pct": object.get(input, ["system_security", "secure_configuration", "baseline_compliance_pct"], 0),
+	"cis_baseline_compliance_pct": object.get(_input, ["system_security", "secure_configuration", "baseline_compliance_pct"], 0),
 	"cis_score_strong": _b4b_cis_score_strong,
 	"default_accounts_disabled": _b4b_default_accounts_disabled,
 	"software_allowlisting": _b4b_software_allowlisting,
@@ -240,9 +246,9 @@ co_b4c_achievement := "partially_achieved" if {
 co_b4c_details := {
 	"admin_from_paw_only": _b4c_admin_from_paw,
 	"malware_protection_deployed": _b4c_malware_deployed,
-	"malware_signatures_days": object.get(input, ["system_security", "secure_management", "malware_signatures_days"], 9999),
+	"malware_signatures_days": object.get(_input, ["system_security", "secure_management", "malware_signatures_days"], 9999),
 	"malware_signatures_current": _b4c_malware_signatures_current,
-	"unauthorised_software_count": object.get(input, ["system_security", "secure_management", "unauthorised_software_count"], -1),
+	"unauthorised_software_count": object.get(_input, ["system_security", "secure_management", "unauthorised_software_count"], -1),
 	"achievement": co_b4c_achievement,
 }
 
@@ -328,13 +334,13 @@ co_b4d_achievement := "partially_achieved" if {
 }
 
 co_b4d_details := {
-	"critical_patch_age_days": object.get(input, ["system_security", "vulnerability_management", "critical_patch_age_days"], 9999),
+	"critical_patch_age_days": object.get(_input, ["system_security", "vulnerability_management", "critical_patch_age_days"], 9999),
 	"patches_current": _b4d_critical_patches_current,
-	"vuln_scan_age_days": object.get(input, ["system_security", "vulnerability_management", "vuln_scan_age_days"], 9999),
+	"vuln_scan_age_days": object.get(_input, ["system_security", "vulnerability_management", "vuln_scan_age_days"], 9999),
 	"vuln_scan_recent": _b4d_vuln_scan_recent,
-	"eol_software_count": object.get(input, ["system_security", "vulnerability_management", "eol_software_count"], -1),
+	"eol_software_count": object.get(_input, ["system_security", "vulnerability_management", "eol_software_count"], -1),
 	"no_eol_software": _b4d_no_eol_software,
-	"pentest_age_days": object.get(input, ["system_security", "vulnerability_management", "pentest_age_days"], 9999),
+	"pentest_age_days": object.get(_input, ["system_security", "vulnerability_management", "pentest_age_days"], 9999),
 	"pentest_recent": _b4d_pentest_recent,
 	"achievement": co_b4d_achievement,
 }

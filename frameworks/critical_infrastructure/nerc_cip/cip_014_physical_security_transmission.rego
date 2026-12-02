@@ -190,12 +190,38 @@ rc_notified_of_verification if {
 applicable_stations_identified if {
 	count(object.get(input, ["applicable_transmission_stations"], [])) > 0
 	every station in input.applicable_transmission_stations {
-		station.station_id
-		station.station_name
-		station.risk_assessment_reference
-		station.impact_level
+		_attr_present(station, "station_id")
+		_attr_present(station, "station_name")
+		_attr_present(station, "risk_assessment_reference")
+		_attr_present(station, "impact_level")
 	}
 }
+
+# A descriptive attribute of an inventory row is evidence only when it holds something: a non-empty string, a
+# number, or a non-empty list or object. Absent, null, a boolean, "" and an empty collection are not an
+# identifier, a name or a reference (a bare `row.attr` is true for null and for any string).
+_attr_present(row, key) if {
+	is_string(row[key])
+	trim_space(row[key]) != ""
+}
+
+_attr_present(row, key) if is_number(row[key])
+
+_attr_present(row, key) if {
+	is_array(row[key])
+	count(row[key]) > 0
+}
+
+_attr_present(row, key) if {
+	is_object(row[key])
+	count(row[key]) > 0
+}
+
+# The station list as a list, or [] when it is absent or not a list: count() of null is an error, which left the
+# whole report undefined (as did object.get(input, ...) with no input document at all).
+default _stations := []
+
+_stations := input.applicable_transmission_stations if is_array(input.applicable_transmission_stations)
 
 # No applicable stations means no further requirements under CIP-014
 no_applicable_stations if {
@@ -575,8 +601,8 @@ report := {
 		"R6_third_party_review": physical_security_plan_third_party_reviewed,
 	},
 	"station_summary": {
-		"total_applicable_stations": count(object.get(input, ["applicable_transmission_stations"], [])),
-		"stations_with_plans": count([s | s := input.applicable_transmission_stations[_]; input.station_security_plans[s.station_id].documented == true]),
+		"total_applicable_stations": count(_stations),
+		"stations_with_plans": count([s | some s in _stations; input.station_security_plans[s.station_id].documented == true]),
 	},
 	"violations": violations,
 	"violation_count": count(violations),

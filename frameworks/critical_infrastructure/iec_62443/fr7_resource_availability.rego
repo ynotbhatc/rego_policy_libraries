@@ -18,6 +18,12 @@ package iec_62443.fr7
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # =============================================================================
 # IEC 62443-3-3:2013 FR 7 — Resource Availability (RA)
 #
@@ -171,7 +177,7 @@ violations contains msg if {
 	not backup_frequency_within(7)
 	msg := sprintf(
 		"IEC 62443 SR 7.3 (RA): IACS backups are performed every %v days. Backups must be performed at least weekly; daily backups are recommended for critical systems.",
-		[object.get(object.get(input, "backups", {}), "backup_frequency_days", "not set")],
+		[object.get(object.get(_input, "backups", {}), "backup_frequency_days", "not set")],
 	)
 }
 
@@ -414,7 +420,7 @@ violations contains "IEC 62443 SR 7.7 (RA): evidence missing — input.ics_syste
 # SL-dependent requirements are gated on target_sl. Without a number they
 # silently never run, so its absence is itself a violation.
 violations contains "IEC 62443 FR 7 (RA): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(input, "target_sl", null))
+	not is_number(object.get(_input, "target_sl", null))
 }
 
 compliant if count(violations) == 0
@@ -437,7 +443,7 @@ compliance_report := {
 	"foundational_requirement": "FR 7",
 	"title": "Resource Availability (RA)",
 	"standard": "IEC 62443-3-3",
-	"target_sl": object.get(input, ["target_sl"], 0),
+	"target_sl": object.get(_input, ["target_sl"], 0),
 	"total_srs": 8,
 	"passing_srs": fr7_passing_srs,
 	"compliant": compliant,
@@ -458,7 +464,7 @@ _ics_systems_collected if {
 
 default _facts := {}
 
-_facts := input
+_facts := _input
 
 _evidence_note(value, name) := "" if {
 	is_boolean(value)
