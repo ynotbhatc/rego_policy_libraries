@@ -10,14 +10,14 @@
 #   source: cis
 #   domains: [saas, m365]
 #   coverage:
-#     checks: 15
+#     checks: 16
 #     cited: 6
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.5.0
 package cis_m365.purview
 
 import rego.v1

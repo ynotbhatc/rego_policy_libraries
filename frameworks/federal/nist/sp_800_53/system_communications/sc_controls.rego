@@ -6,7 +6,7 @@
 #   source: nist
 #   domains: [us-federal, security-controls]
 #   coverage:
-#     checks: 64
+#     checks: 66
 #     cited: 62
 #     density: sized
 #     basis: size

@@ -8,6 +8,32 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed — bad-input backlog, second batch: NIST 800-53, CRA, digital sovereignty, CIS M365 (deprecated tree), SCuBA (2026-12-02)
+`scripts/bad_input_section_known_failures.txt` goes from 703 entries to 442.
+- **NIST SP 800-53 (15 family modules).** A query with no input document returned `compliant: true` in CM, PT, RA,
+  SR and SI and fewer findings than `{}` in nine others; all now return what `{}` returns. A null or non-object fact
+  group (AC-7, AC-11, AC-14, SC-13, SC-28) made the finding disappear; it is now "evidence missing". SC-8 / SC-28: a
+  `protected` fact that is present and not a boolean is "evidence invalid".
+- **Digital sovereignty. Stricter, breaking for inputs that omit these:** `data_flows` (data residency),
+  `ai_services` and `ml_models` (AI sovereignty), `encrypted_resources` and `encrypted_resources_in_transit`
+  (cryptographic sovereignty) must be declared; `[]` declares none. Absent or null is "evidence missing" (AI
+  sovereignty treated an absent inventory as nothing in scope). `stores_regulated_data` must be a boolean on every
+  resource. Six section reports are defined and not compliant with no input document or null sections.
+- **CRA.** `cra.incident_reporting` lists its Art. 14 fact paths as literals (findings unchanged, pinned);
+  `expected_use_years: null` is a finding under Art. 13(8). Six entries of `cra.conformity_assessment` and
+  `cra.technical_documentation` stay listed: `product_class`, `procedure_used` and `product.classification` accept
+  any non-empty string, and the closed vocabulary needs the Art. 32 text checked first.
+- **CIS M365, deprecated tree (`benchmarks/cis/saas/m365`). Stricter:** identity requires `security_defaults_enabled`
+  (boolean), `pim_available` and each admin's `has_strong_mfa` as boolean `true`; purview requires
+  `audit_log_accessible` as boolean `true`; sharepoint requires `settings_reachable` (an input with only
+  `controls_by_id` no longer passes); fabric requires `controls_evaluable`; exchange requires `mailbox_audit_summary`
+  as an object with `evaluable` and `sampled`. No control renumbered. Use `m365_v7/`.
+- **SCuBA M365.** `_collected` in seven product modules reads a literal path (behaviour unchanged, pinned by
+  `tests/test_scuba_m365_collected_paths.rego`).
+- Reviewed and recorded in `scripts/bad_input_accepted.txt`: NIST SP 800-171 system communications (45 cases on
+  facts of the four retired Rev 2 checks, which gate nothing), `stig.openshift_4.core` and `cis_docker` (on the
+  reasons already recorded for their framework entrypoints), SC-8 / SC-28 either-or.
+
 ### Fixed — bad-input backlog, first batch: CIS section reports, HIPAA, ISO 27001 (2026-12-02)
 `scripts/bad_input_section_known_failures.txt` goes from 2,809 entries to 703 in this change (1,517 by the checker
 change below, 589 by the fixes and reviewed cases here).

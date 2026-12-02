@@ -750,7 +750,7 @@
   "digital_sovereignty": {
    "derivation": "paths-only",
    "schema": "schemas/input/digital_sovereignty/schema.json",
-   "known_paths": 263,
+   "known_paths": 249,
    "required_paths": 0,
    "source": [
     "frameworks/sovereignty/digital_sovereignty/"

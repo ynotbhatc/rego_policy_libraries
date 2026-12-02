@@ -5,7 +5,7 @@
 # This is the list TO FIX. Behaviour that was reviewed and is right is in bad_input_accepted.txt
 # (written by hand, one reason per line) and is never written here.
 # Format: <package> <case> <kind>: <detail>. Kinds: pass, fewer-findings, score-rise, undefined, error.
-# 775 entrypoints, 333 with an all-pass fixture, 703 failures in 160 packages (fewer-findings 129, pass 501, undefined 73).
+# 775 entrypoints, 333 with an all-pass fixture, 442 failures in 134 packages (fewer-findings 119, pass 260, undefined 63).
 # Entrypoints without an all-pass fixture (base and reference cases only): 442
 
 aac.repo.hygiene keys_null undefined: compliance_report is undefined
@@ -150,27 +150,6 @@ cis_debian_11.sudo drop:sudo.su_allowed_group pass: compliant=true score=null
 cis_debian_11.sudo drop:sudo.timestamp_timeout pass: compliant=true score=null
 cis_debian_11.sudo no_input pass: compliant=true score=null
 cis_debian_11.user_group no_input pass: compliant=true score=null
-cis_docker boolno:docker.containers[0].Mounts[0].RW pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker boolno:docker.containers[0].State.Running pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker boolno:docker.containers[1].Mounts[0].RW pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker boolno:docker.info.Swarm.ControlAvailable pass: compliant=true score=null
-cis_docker boolopp:docker.containers[0].Mounts[0].RW pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker boolopp:docker.containers[0].State.Running pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker boolopp:docker.containers[1].Mounts[0].RW pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker boolopp:docker.info.Swarm.ControlAvailable pass: compliant=true score=null
-cis_docker boolstr:docker.containers[0].Mounts[0].RW pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker boolstr:docker.containers[0].State.Running pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker boolstr:docker.containers[1].Mounts[0].RW pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker boolstr:docker.info.Swarm.ControlAvailable pass: compliant=true score=null
-cis_docker drop:docker.containers[0].Mounts[0].RW pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker drop:docker.containers[0].State.Running pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker drop:docker.containers[1].Mounts[0].RW pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker drop:docker.daemon.iptables pass: compliant=true score=null
-cis_docker drop:docker.info.Swarm.ControlAvailable pass: compliant=true score=null
-cis_docker null:docker.containers[0].Mounts[0].RW pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker null:docker.containers[0].State.Running pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker null:docker.containers[1].Mounts[0].RW pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_docker null:docker.info.Swarm.ControlAvailable pass: compliant=true score=null
 cis_fortinet_fortigate numstr:fortigate_config.application.list[0].entries[0].category[0] pass: compliant=true score=null
 cis_fortinet_fortigate numstr:fortigate_config.application.list[0].entries[0].category[1] pass: compliant=true score=null
 cis_fortinet_fortigate numstr:fortigate_config.application.list[0].entries[1].category[0] pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
@@ -192,59 +171,6 @@ cis_kubernetes drop:kubelet.config.makeIPTablesUtilChains pass: compliant=true s
 cis_kubernetes drop:kubelet.config.rotateCertificates pass: compliant=true score=100
 cis_kubernetes null:kubelet.config.makeIPTablesUtilChains pass: compliant=true score=100
 cis_kubernetes null:kubelet.config.rotateCertificates pass: compliant=true score=100
-cis_m365.exchange drop:verified_domains[1].is_initial pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_m365.exchange null:mailbox_audit_summary pass: compliant=true score=null
-cis_m365.fabric drop:controls_evaluable pass: compliant=true score=null
-cis_m365.identity boolno:global_admins[0].has_strong_mfa pass: compliant=true score=null
-cis_m365.identity boolno:global_admins[1].has_strong_mfa pass: compliant=true score=null
-cis_m365.identity boolno:pim_available pass: compliant=true score=null
-cis_m365.identity boolno:security_defaults_enabled pass: compliant=true score=null
-cis_m365.identity boolopp:global_admins[0].has_strong_mfa pass: compliant=true score=null
-cis_m365.identity boolopp:global_admins[1].has_strong_mfa pass: compliant=true score=null
-cis_m365.identity boolopp:pim_available pass: compliant=true score=null
-cis_m365.identity boolopp:security_defaults_enabled pass: compliant=true score=null
-cis_m365.identity boolstr:global_admins[0].has_strong_mfa pass: compliant=true score=null
-cis_m365.identity boolstr:global_admins[1].has_strong_mfa pass: compliant=true score=null
-cis_m365.identity boolstr:pim_available pass: compliant=true score=null
-cis_m365.identity boolstr:security_defaults_enabled pass: compliant=true score=null
-cis_m365.identity drop:global_admins[0].has_strong_mfa pass: compliant=true score=null
-cis_m365.identity drop:global_admins[1].has_strong_mfa pass: compliant=true score=null
-cis_m365.identity drop:pim_available pass: compliant=true score=null
-cis_m365.identity drop:security_defaults_enabled pass: compliant=true score=null
-cis_m365.identity null:global_admins[0].has_strong_mfa pass: compliant=true score=null
-cis_m365.identity null:global_admins[1].has_strong_mfa pass: compliant=true score=null
-cis_m365.identity null:pim_available pass: compliant=true score=null
-cis_m365.identity null:security_defaults_enabled pass: compliant=true score=null
-cis_m365.identity refs_null fewer-findings: 2 violations, 3 with every fact boolean false
-cis_m365.identity refs_str_false fewer-findings: 2 violations, 3 with every fact boolean false
-cis_m365.identity refs_str_no fewer-findings: 2 violations, 3 with every fact boolean false
-cis_m365.identity refs_str_true fewer-findings: 2 violations, 3 with every fact boolean false
-cis_m365.purview boolno:audit_log_accessible pass: compliant=true score=null
-cis_m365.purview boolopp:audit_log_accessible pass: compliant=true score=null
-cis_m365.purview boolstr:audit_log_accessible pass: compliant=true score=null
-cis_m365.purview drop:audit_log_accessible pass: compliant=true score=null
-cis_m365.purview drop:ediscovery_cases_count pass: compliant=true score=null
-cis_m365.purview null:audit_log_accessible pass: compliant=true score=null
-cis_m365.purview null:ediscovery_cases_count pass: compliant=true score=null
-cis_m365.purview numstr:ediscovery_cases_count pass: compliant=true score=null
-cis_m365.purview refs_null fewer-findings: 6 violations, 7 with every fact boolean false
-cis_m365.purview refs_str_false fewer-findings: 6 violations, 7 with every fact boolean false
-cis_m365.purview refs_str_no fewer-findings: 6 violations, 7 with every fact boolean false
-cis_m365.purview refs_str_true fewer-findings: 6 violations, 7 with every fact boolean false
-cis_m365.sharepoint boolno:legacy_auth_protocols_enabled pass: compliant=true score=null
-cis_m365.sharepoint boolno:settings_reachable pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_m365.sharepoint boolopp:legacy_auth_protocols_enabled pass: compliant=true score=null
-cis_m365.sharepoint boolopp:settings_reachable pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_m365.sharepoint boolstr:legacy_auth_protocols_enabled pass: compliant=true score=null
-cis_m365.sharepoint boolstr:settings_reachable pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_m365.sharepoint drop:default_sharing_link_type pass: compliant=true score=null
-cis_m365.sharepoint drop:legacy_auth_protocols_enabled pass: compliant=true score=null
-cis_m365.sharepoint drop:settings_reachable pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_m365.sharepoint drop:sharing_capability pass: compliant=true score=null
-cis_m365.sharepoint null:default_sharing_link_type pass: compliant=true score=null
-cis_m365.sharepoint null:legacy_auth_protocols_enabled pass: compliant=true score=null
-cis_m365.sharepoint null:settings_reachable pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cis_m365.sharepoint null:sharing_capability pass: compliant=true score=null
 cis_mcp_server.authn_authz refs_str_false fewer-findings: 14 violations, 15 with every fact boolean false
 cis_mcp_server.authn_authz refs_str_no fewer-findings: 14 violations, 15 with every fact boolean false
 cis_mcp_server.authn_authz refs_str_true fewer-findings: 14 violations, 15 with every fact boolean false
@@ -419,65 +345,9 @@ cis_windows_server_2025.account_policies numstr:registry.HKLM\System\CurrentCont
 cra.conformity_assessment refs_str_false fewer-findings: 4 violations, 5 with every fact boolean false
 cra.conformity_assessment refs_str_no fewer-findings: 4 violations, 5 with every fact boolean false
 cra.conformity_assessment refs_str_true fewer-findings: 4 violations, 5 with every fact boolean false
-cra.incident_reporting boolno:declaration_of_conformity.authorised_representative.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolno:declaration_of_conformity.manufacturer.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolno:declaration_of_conformity.notified_body.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolno:oss_steward.actively_exploited_vuln_known pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolno:oss_steward.csirt_coordinator_identified pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolno:vulnerability_handling.remediation.process_documented pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolopp:declaration_of_conformity.authorised_representative.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolopp:declaration_of_conformity.manufacturer.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolopp:declaration_of_conformity.notified_body.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolopp:oss_steward.actively_exploited_vuln_known pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolopp:oss_steward.csirt_coordinator_identified pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolopp:vulnerability_handling.remediation.process_documented pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolstr:declaration_of_conformity.authorised_representative.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolstr:declaration_of_conformity.manufacturer.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolstr:declaration_of_conformity.notified_body.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolstr:oss_steward.actively_exploited_vuln_known pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolstr:oss_steward.csirt_coordinator_identified pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting boolstr:vulnerability_handling.remediation.process_documented pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting drop:declaration_of_conformity.authorised_representative.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting drop:declaration_of_conformity.manufacturer.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting drop:declaration_of_conformity.notified_body.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting drop:oss_steward.actively_exploited_vuln_known pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting drop:oss_steward.csirt_coordinator_identified pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting drop:vulnerability_handling.remediation.process_documented pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting null:declaration_of_conformity.authorised_representative.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting null:declaration_of_conformity.manufacturer.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting null:declaration_of_conformity.notified_body.name pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting null:oss_steward.actively_exploited_vuln_known pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting null:oss_steward.csirt_coordinator_identified pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-cra.incident_reporting null:vulnerability_handling.remediation.process_documented pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 cra.technical_documentation refs_str_false fewer-findings: 14 violations, 15 with every fact boolean false
 cra.technical_documentation refs_str_no fewer-findings: 14 violations, 15 with every fact boolean false
 cra.technical_documentation refs_str_true fewer-findings: 14 violations, 15 with every fact boolean false
-cra.vulnerability_handling refs_null fewer-findings: 16 violations, 17 with every fact boolean false
-digital_sovereignty.ai_sovereignty drop:ai_services pass: compliant=true score=null
-digital_sovereignty.ai_sovereignty drop:ml_models pass: compliant=true score=null
-digital_sovereignty.ai_sovereignty keys_null undefined: report is undefined
-digital_sovereignty.ai_sovereignty no_input undefined: report is undefined
-digital_sovereignty.ai_sovereignty null:ai_services undefined: report is undefined
-digital_sovereignty.ai_sovereignty null:ml_models pass: compliant=true score=null
-digital_sovereignty.cryptographic_sovereignty drop:encrypted_resources pass: compliant=true score=null
-digital_sovereignty.cryptographic_sovereignty drop:encrypted_resources_in_transit pass: compliant=true score=null
-digital_sovereignty.cryptographic_sovereignty null:encrypted_resources pass: compliant=true score=null
-digital_sovereignty.cryptographic_sovereignty null:encrypted_resources_in_transit pass: compliant=true score=null
-digital_sovereignty.data_residency boolno:cloud_resources[0].stores_regulated_data pass: compliant=true score=null
-digital_sovereignty.data_residency boolopp:cloud_resources[0].stores_regulated_data pass: compliant=true score=null
-digital_sovereignty.data_residency boolstr:cloud_resources[0].stores_regulated_data pass: compliant=true score=null
-digital_sovereignty.data_residency drop:cloud_resources[0].stores_regulated_data pass: compliant=true score=null
-digital_sovereignty.data_residency drop:data_flows pass: compliant=true score=null
-digital_sovereignty.data_residency keys_null undefined: report is undefined
-digital_sovereignty.data_residency no_input undefined: report is undefined
-digital_sovereignty.data_residency null:cloud_resources undefined: report is undefined
-digital_sovereignty.data_residency null:cloud_resources[0].stores_regulated_data pass: compliant=true score=null
-digital_sovereignty.data_residency null:data_flows pass: compliant=true score=null
-digital_sovereignty.data_residency refs_null fewer-findings: 2 violations, 3 with every fact boolean false
-digital_sovereignty.geopolitical_sovereignty no_input undefined: report is undefined
-digital_sovereignty.infrastructure_sovereignty keys_null undefined: report is undefined
-digital_sovereignty.infrastructure_sovereignty no_input undefined: report is undefined
-digital_sovereignty.software_sovereignty no_input undefined: report is undefined
 enforcement.terraform.plan keys_str_num pass: compliant=true score=null
 enforcement.terraform.plan keys_str_true pass: compliant=true score=null
 enforcement.terraform.plan refs_null pass: compliant=true score=null (every fact boolean false passes too)
@@ -535,94 +405,6 @@ nerc_cip.cip_003 drop:bes_cyber_systems pass: compliant=true score=null
 nerc_cip.cip_003 null:bes_cyber_systems pass: compliant=true score=null
 nerc_cip.cip_014 keys_null undefined: report is undefined
 nerc_cip.cip_014 no_input undefined: report is undefined
-nist.sp800_171.system_communications boolno:nist_800_171.system_communications.engineering.secure_sdlc pass: compliant=true score=null
-nist.sp800_171.system_communications boolno:nist_800_171.system_communications.engineering.security_by_design pass: compliant=true score=null
-nist.sp800_171.system_communications boolno:nist_800_171.system_communications.separation.technical_controls_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications boolno:nist_800_171.system_communications.separation.user_mgmt_separated pass: compliant=true score=null
-nist.sp800_171.system_communications boolno:nist_800_171.system_communications.split_tunneling.policy_enforced pass: compliant=true score=null
-nist.sp800_171.system_communications boolno:nist_800_171.system_communications.split_tunneling.prevention_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications boolno:nist_800_171.system_communications.voip.monitoring_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications boolno:nist_800_171.system_communications.voip.technical_controls pass: compliant=true score=null
-nist.sp800_171.system_communications boolno:nist_800_171.system_communications.voip.usage_policy_defined pass: compliant=true score=null
-nist.sp800_171.system_communications boolopp:nist_800_171.system_communications.engineering.secure_sdlc pass: compliant=true score=null
-nist.sp800_171.system_communications boolopp:nist_800_171.system_communications.engineering.security_by_design pass: compliant=true score=null
-nist.sp800_171.system_communications boolopp:nist_800_171.system_communications.separation.technical_controls_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications boolopp:nist_800_171.system_communications.separation.user_mgmt_separated pass: compliant=true score=null
-nist.sp800_171.system_communications boolopp:nist_800_171.system_communications.split_tunneling.policy_enforced pass: compliant=true score=null
-nist.sp800_171.system_communications boolopp:nist_800_171.system_communications.split_tunneling.prevention_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications boolopp:nist_800_171.system_communications.voip.monitoring_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications boolopp:nist_800_171.system_communications.voip.technical_controls pass: compliant=true score=null
-nist.sp800_171.system_communications boolopp:nist_800_171.system_communications.voip.usage_policy_defined pass: compliant=true score=null
-nist.sp800_171.system_communications boolstr:nist_800_171.system_communications.engineering.secure_sdlc pass: compliant=true score=null
-nist.sp800_171.system_communications boolstr:nist_800_171.system_communications.engineering.security_by_design pass: compliant=true score=null
-nist.sp800_171.system_communications boolstr:nist_800_171.system_communications.separation.technical_controls_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications boolstr:nist_800_171.system_communications.separation.user_mgmt_separated pass: compliant=true score=null
-nist.sp800_171.system_communications boolstr:nist_800_171.system_communications.split_tunneling.policy_enforced pass: compliant=true score=null
-nist.sp800_171.system_communications boolstr:nist_800_171.system_communications.split_tunneling.prevention_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications boolstr:nist_800_171.system_communications.voip.monitoring_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications boolstr:nist_800_171.system_communications.voip.technical_controls pass: compliant=true score=null
-nist.sp800_171.system_communications boolstr:nist_800_171.system_communications.voip.usage_policy_defined pass: compliant=true score=null
-nist.sp800_171.system_communications drop:nist_800_171.system_communications.engineering.secure_sdlc pass: compliant=true score=null
-nist.sp800_171.system_communications drop:nist_800_171.system_communications.engineering.security_by_design pass: compliant=true score=null
-nist.sp800_171.system_communications drop:nist_800_171.system_communications.separation.technical_controls_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications drop:nist_800_171.system_communications.separation.user_mgmt_separated pass: compliant=true score=null
-nist.sp800_171.system_communications drop:nist_800_171.system_communications.split_tunneling.policy_enforced pass: compliant=true score=null
-nist.sp800_171.system_communications drop:nist_800_171.system_communications.split_tunneling.prevention_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications drop:nist_800_171.system_communications.voip.monitoring_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications drop:nist_800_171.system_communications.voip.technical_controls pass: compliant=true score=null
-nist.sp800_171.system_communications drop:nist_800_171.system_communications.voip.usage_policy_defined pass: compliant=true score=null
-nist.sp800_171.system_communications null:nist_800_171.system_communications.engineering.secure_sdlc pass: compliant=true score=null
-nist.sp800_171.system_communications null:nist_800_171.system_communications.engineering.security_by_design pass: compliant=true score=null
-nist.sp800_171.system_communications null:nist_800_171.system_communications.separation.technical_controls_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications null:nist_800_171.system_communications.separation.user_mgmt_separated pass: compliant=true score=null
-nist.sp800_171.system_communications null:nist_800_171.system_communications.split_tunneling.policy_enforced pass: compliant=true score=null
-nist.sp800_171.system_communications null:nist_800_171.system_communications.split_tunneling.prevention_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications null:nist_800_171.system_communications.voip.monitoring_implemented pass: compliant=true score=null
-nist.sp800_171.system_communications null:nist_800_171.system_communications.voip.technical_controls pass: compliant=true score=null
-nist.sp800_171.system_communications null:nist_800_171.system_communications.voip.usage_policy_defined pass: compliant=true score=null
-nist.sp800_53.access_control null:ac_controls.logon_attempts pass: compliant=true score=null
-nist.sp800_53.access_control null:ac_controls.permitted_actions pass: compliant=true score=null
-nist.sp800_53.configuration_management no_input pass: compliant=true score=null
-nist.sp800_53.pii_processing_transparency no_input pass: compliant=true score=null
-nist.sp800_53.risk_assessment no_input pass: compliant=true score=null
-nist.sp800_53.supply_chain_risk no_input pass: compliant=true score=null
-nist.sp800_53.system_communications boolno:sc_controls.protection_of_info_at_rest.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_communications boolno:sc_controls.transmission_confidentiality.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_communications boolno:sc_controls.transmission_integrity.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_communications boolopp:sc_controls.protection_of_info_at_rest.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_communications boolopp:sc_controls.transmission_confidentiality.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_communications boolopp:sc_controls.transmission_integrity.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_communications boolstr:sc_controls.protection_of_info_at_rest.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_communications boolstr:sc_controls.transmission_confidentiality.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_communications boolstr:sc_controls.transmission_integrity.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_communications drop:sc_controls.protection_of_info_at_rest.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_communications drop:sc_controls.transmission_confidentiality.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_communications drop:sc_controls.transmission_integrity.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_communications null:sc_controls.cryptographic_protection pass: compliant=true score=null
-nist.sp800_53.system_communications null:sc_controls.protection_of_info_at_rest.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_communications null:sc_controls.transmission_confidentiality.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_communications null:sc_controls.transmission_integrity.protected pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-nist.sp800_53.system_information_integrity no_input pass: compliant=true score=null
-scuba_m365.aad boolno:scuba.powerplatform.tenant_isolation.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.aad boolopp:scuba.powerplatform.tenant_isolation.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.aad boolstr:scuba.powerplatform.tenant_isolation.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.aad drop:scuba.powerplatform.tenant_isolation.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.aad null:scuba.powerplatform.tenant_isolation.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.powerplatform boolno:scuba.aad.auth.authenticator.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.powerplatform boolopp:scuba.aad.auth.authenticator.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.powerplatform boolstr:scuba.aad.auth.authenticator.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.powerplatform drop:scuba.aad.auth.authenticator.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.powerplatform null:scuba.aad.auth.authenticator.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.securitysuite boolno:scuba.aad.auth.authenticator.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.securitysuite boolno:scuba.powerplatform.tenant_isolation.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.securitysuite boolopp:scuba.aad.auth.authenticator.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.securitysuite boolopp:scuba.powerplatform.tenant_isolation.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.securitysuite boolstr:scuba.aad.auth.authenticator.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.securitysuite boolstr:scuba.powerplatform.tenant_isolation.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.securitysuite drop:scuba.aad.auth.authenticator.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.securitysuite drop:scuba.powerplatform.tenant_isolation.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.securitysuite null:scuba.aad.auth.authenticator.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-scuba_m365.securitysuite null:scuba.powerplatform.tenant_isolation.enabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 sentinel.kubernetes drop:manifest.spec.template.spec.containers[0].securityContext.privileged pass: compliant=true score=null
 sentinel.kubernetes drop:manifest.spec.template.spec.containers[0].securityContext.runAsNonRoot pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 sentinel.kubernetes drop:manifest.spec.template.spec.hostNetwork pass: compliant=true score=null
@@ -634,49 +416,6 @@ sentinel.kubernetes refs_str_false pass: compliant=true score=null
 sentinel.kubernetes refs_str_no pass: compliant=true score=null
 sentinel.kubernetes refs_str_true pass: compliant=true score=null
 stig.amazon_linux_2023 refs_str_no fewer-findings: 20 failed controls, 21 with every fact boolean false
-stig.openshift_4.core boolno:scc.items[1].allowHostDirVolumePlugin pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolno:scc.items[1].allowHostIPC pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolno:scc.items[1].allowHostNetwork pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolno:scc.items[1].allowHostPID pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolno:scc.items[1].allowHostPorts pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolno:scc.items[1].allowPrivilegedContainer pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolopp:scc.items[1].allowHostDirVolumePlugin pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolopp:scc.items[1].allowHostIPC pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolopp:scc.items[1].allowHostNetwork pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolopp:scc.items[1].allowHostPID pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolopp:scc.items[1].allowHostPorts pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolopp:scc.items[1].allowPrivilegedContainer pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolstr:scc.items[1].allowHostDirVolumePlugin pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolstr:scc.items[1].allowHostIPC pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolstr:scc.items[1].allowHostNetwork pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolstr:scc.items[1].allowHostPID pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolstr:scc.items[1].allowHostPorts pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core boolstr:scc.items[1].allowPrivilegedContainer pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core drop:openshift.image_config.spec.allowedRegistriesForImport[0].insecure pass: compliant=true score=null
-stig.openshift_4.core drop:scc.items[0].allowHostDirVolumePlugin pass: compliant=true score=null
-stig.openshift_4.core drop:scc.items[0].allowHostIPC pass: compliant=true score=null
-stig.openshift_4.core drop:scc.items[0].allowHostNetwork pass: compliant=true score=null
-stig.openshift_4.core drop:scc.items[0].allowHostPID pass: compliant=true score=null
-stig.openshift_4.core drop:scc.items[0].allowHostPorts pass: compliant=true score=null
-stig.openshift_4.core drop:scc.items[0].allowPrivilegedContainer pass: compliant=true score=null
-stig.openshift_4.core drop:scc.items[1].allowHostDirVolumePlugin pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core drop:scc.items[1].allowHostIPC pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core drop:scc.items[1].allowHostNetwork pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core drop:scc.items[1].allowHostPID pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core drop:scc.items[1].allowHostPorts pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core drop:scc.items[1].allowPrivilegedContainer pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core null:scc.items[0].allowHostDirVolumePlugin pass: compliant=true score=null
-stig.openshift_4.core null:scc.items[0].allowHostIPC pass: compliant=true score=null
-stig.openshift_4.core null:scc.items[0].allowHostNetwork pass: compliant=true score=null
-stig.openshift_4.core null:scc.items[0].allowHostPID pass: compliant=true score=null
-stig.openshift_4.core null:scc.items[0].allowHostPorts pass: compliant=true score=null
-stig.openshift_4.core null:scc.items[0].allowPrivilegedContainer pass: compliant=true score=null
-stig.openshift_4.core null:scc.items[1].allowHostDirVolumePlugin pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core null:scc.items[1].allowHostIPC pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core null:scc.items[1].allowHostNetwork pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core null:scc.items[1].allowHostPID pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core null:scc.items[1].allowHostPorts pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
-stig.openshift_4.core null:scc.items[1].allowPrivilegedContainer pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 stig.oracle_linux_8.network boolno:ipv6_disabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 stig.oracle_linux_8.network boolopp:ipv6_disabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)
 stig.oracle_linux_8.network boolstr:ipv6_disabled pass: compliant=true score=null (inert: the honestly bad value passes too, and no all-pass fixture depends on the fact)

@@ -2,7 +2,7 @@
  "version": "2.5.0",
  "oscal-version": "1.2.3",
  "frameworks": 197,
- "controls": 25303,
+ "controls": 25308,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -350,7 +350,7 @@
   {
    "framework": "cis_saas",
    "file": "catalogs/cis_saas.json",
-   "controls": 255,
+   "controls": 257,
    "modules": 17,
    "uuid": "e153f820-0b16-5c9a-91e0-02027b2cb5ea"
   },
@@ -532,7 +532,7 @@
   {
    "framework": "cra",
    "file": "catalogs/cra.json",
-   "controls": 201,
+   "controls": 202,
    "modules": 17,
    "uuid": "e28f2559-4b74-57b5-96c3-d4535e0646ee"
   },
@@ -574,7 +574,7 @@
   {
    "framework": "digital_sovereignty",
    "file": "catalogs/digital_sovereignty.json",
-   "controls": 298,
+   "controls": 300,
    "modules": 12,
    "uuid": "9e92a4b2-ea54-5a06-832c-419cadfaf482"
   },
