@@ -18,11 +18,22 @@ package digital_sovereignty.infrastructure_sovereignty
 
 import rego.v1
 
+# The input document, or an empty object when the query carries no input document at all (`input` is then
+# undefined and every read of it would leave the report undefined).
+default _input := {}
+
+_input := input if is_object(input)
+
+# count() of a recorded list; null or a string where the list belongs counts as none instead of an error.
+_arr(x) := x if is_array(x)
+
+_arr(x) := [] if not is_array(x)
+
 # `not x.field in list` and `x.pct > limit` are undefined when the field is absent (the reference is hoisted outside
 # the negation), so a row without the field used to drop out of the check. Fields are read with object.get() (absent
 # -> "", never an approved value), the list defaults to [] when missing, and a percentage or limit that is not a
 # number counts as over the limit: absence counts against the row (fail closed).
-approved := object.get(input, "approved_jurisdictions", [])
+approved := object.get(_input, "approved_jurisdictions", [])
 
 _foreign(p) if not object.get(p, "hq_country", "") in approved
 
@@ -36,9 +47,9 @@ _exceeds(value, limit) if {
 	value > limit
 }
 
-_single_limit := object.get(input, ["concentration_limits", "max_single_provider_pct"], null)
+_single_limit := object.get(_input, ["concentration_limits", "max_single_provider_pct"], null)
 
-_foreign_limit := object.get(input, ["concentration_limits", "max_foreign_provider_pct"], null)
+_foreign_limit := object.get(_input, ["concentration_limits", "max_foreign_provider_pct"], null)
 
 _pct(p) := object.get(p, "data_processed_pct", null)
 
@@ -92,7 +103,7 @@ _pct(p) := object.get(p, "data_processed_pct", null)
 # Fail closed: a component handling regulated data is exposed unless the
 # surveillance-law flag is explicitly false; an unrecorded flag is not "no exposure".
 cloud_act_offenders contains c if {
-	some c in object.get(input, "infrastructure_components", [])
+	some c in object.get(_input, "infrastructure_components", [])
 	c.data_classification in ["sensitive", "restricted", "sovereign"]
 	not c.subject_to_foreign_surveillance_law == false
 	not c.mitigation.encryption_before_upload == true
@@ -107,7 +118,7 @@ cloud_act_risk_mitigated if count(cloud_act_offenders) == 0
 # Fail closed: the risk rating must be recorded as none/low. (`not x.f in list`
 # is undefined when f is absent, so the rating is read with object.get.)
 foreign_access_offenders contains c if {
-	some c in object.get(input, "infrastructure_components", [])
+	some c in object.get(_input, "infrastructure_components", [])
 	c.data_classification in ["sovereign", "restricted"]
 	not object.get(c, "foreign_government_access_risk", "") in ["none", "low"]
 }
@@ -351,7 +362,7 @@ violations contains v if {
 		"severity": "high",
 		"provider": object.get(p, "provider_name", "unknown"),
 		"description": sprintf("Single foreign provider concentration exceeds the limit (or the share, or the limit, is not recorded as a number): %v processes %v%% of data", [object.get(p, "provider_name", "unknown"), object.get(p, "data_processed_pct", "not recorded")]),
-		"remediation": sprintf("Reduce dependency on %v to below %v%% and record data_processed_pct and concentration_limits.max_single_provider_pct as numbers", [object.get(p, "provider_name", "unknown"), object.get(input, ["concentration_limits", "max_single_provider_pct"], "the limit")]),
+		"remediation": sprintf("Reduce dependency on %v to below %v%% and record data_processed_pct and concentration_limits.max_single_provider_pct as numbers", [object.get(p, "provider_name", "unknown"), object.get(_input, ["concentration_limits", "max_single_provider_pct"], "the limit")]),
 	}
 }
 
@@ -601,7 +612,7 @@ report := {
 		"IS-019_migration_timeline": migration_timeline_acceptable,
 	},
 	"provider_summary": {
-		"total_providers": count(object.get(input, ["cloud_providers"], [])),
+		"total_providers": count(_arr(object.get(_input, ["cloud_providers"], []))),
 		"foreign_providers": count([p | p := input.cloud_providers[_]; not object.get(p, "hq_country", "") in approved]),
 		"cloud_act_exposed": count([p | p := input.cloud_providers[_]; p.subject_to_cloud_act == true]),
 	},

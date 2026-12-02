@@ -18,6 +18,12 @@ package digital_sovereignty.software_sovereignty
 
 import rego.v1
 
+# The input document, or an empty object when the query carries no input document at all (`input` is then
+# undefined and every read of it would leave the report undefined).
+default _input := {}
+
+_input := input if is_object(input)
+
 # Digital Sovereignty — Software Sovereignty
 # Ensures the organisation controls its software stack: auditable source,
 # known provenance, no hidden update mechanisms, and SBOM coverage.
@@ -102,7 +108,7 @@ critical_software_provenance_acceptable if {
 	violations := [c |
 		c := input.software_components[_]
 		c.component_type in ["os", "middleware", "firmware"]
-		not object.get(c, "vendor_country", "") in object.get(input, "approved_jurisdictions", [])
+		not object.get(c, "vendor_country", "") in object.get(_input, "approved_jurisdictions", [])
 		not c.source_available == true
 		not c.audited == true
 	]
@@ -173,7 +179,7 @@ vendor_telemetry_controlled if {
 	violations := [c |
 		c := input.software_components[_]
 		c.telemetry_to_vendor == true
-		not object.get(c, "vendor_country", "") in object.get(input, "approved_jurisdictions", [])
+		not object.get(c, "vendor_country", "") in object.get(_input, "approved_jurisdictions", [])
 		not c.telemetry_can_be_disabled == true
 		not c.telemetry_scoped_to_non_regulated == true
 	]
@@ -233,8 +239,8 @@ default code_repos_in_jurisdiction := false
 code_repos_in_jurisdiction if {
 	violations := [r |
 		r := input.code_repositories[_]
-		not object.get(r, "location_country", "") in object.get(input, "approved_jurisdictions", [])
-		not object.get(r, "hosting_provider_jurisdiction", "") in object.get(input, "approved_jurisdictions", [])
+		not object.get(r, "location_country", "") in object.get(_input, "approved_jurisdictions", [])
+		not object.get(r, "hosting_provider_jurisdiction", "") in object.get(_input, "approved_jurisdictions", [])
 	]
 	count(violations) == 0
 }
@@ -298,7 +304,7 @@ violations contains v if {
 		"domain": "software_sovereignty",
 		"control": "SS-003",
 		"severity": "medium",
-		"description": concat("", ["SBOM coverage insufficient (or not recorded): ", sprintf("%v", [object.get(object.get(input, "sbom", {}), "coverage_pct", "not recorded")]), "% (requires 95%)"]),
+		"description": concat("", ["SBOM coverage insufficient (or not recorded): ", sprintf("%v", [object.get(_input, ["sbom", "coverage_pct"], "not recorded")]), "% (requires 95%)"]),
 		"remediation": "Expand SBOM tooling to cover all components including transitive dependencies",
 	}
 }
@@ -307,7 +313,7 @@ violations contains v if {
 	not critical_software_provenance_acceptable
 	c := input.software_components[_]
 	c.component_type in ["os", "middleware", "firmware"]
-	not object.get(c, "vendor_country", "") in object.get(input, "approved_jurisdictions", [])
+	not object.get(c, "vendor_country", "") in object.get(_input, "approved_jurisdictions", [])
 	not c.source_available == true
 	not c.audited == true
 	v := {
@@ -339,7 +345,7 @@ violations contains v if {
 	not vendor_telemetry_controlled
 	c := input.software_components[_]
 	c.telemetry_to_vendor == true
-	not object.get(c, "vendor_country", "") in object.get(input, "approved_jurisdictions", [])
+	not object.get(c, "vendor_country", "") in object.get(_input, "approved_jurisdictions", [])
 	not c.telemetry_can_be_disabled == true
 	v := {
 		"domain": "software_sovereignty",
@@ -387,8 +393,8 @@ violations contains v if {
 violations contains v if {
 	not code_repos_in_jurisdiction
 	r := input.code_repositories[_]
-	not object.get(r, "location_country", "") in object.get(input, "approved_jurisdictions", [])
-	not object.get(r, "hosting_provider_jurisdiction", "") in object.get(input, "approved_jurisdictions", [])
+	not object.get(r, "location_country", "") in object.get(_input, "approved_jurisdictions", [])
+	not object.get(r, "hosting_provider_jurisdiction", "") in object.get(_input, "approved_jurisdictions", [])
 	v := {
 		"domain": "software_sovereignty",
 		"control": "SS-010",
@@ -540,9 +546,9 @@ report := {
 		"SS-018_open_source_license_reviewed": open_source_license_reviewed,
 	},
 	"sbom_summary": {
-		"maintained": object.get(input, ["sbom", "maintained"], false),
-		"coverage_pct": object.get(input, ["sbom", "coverage_pct"], 0),
-		"format": object.get(input, ["sbom", "format"], "none"),
+		"maintained": object.get(_input, ["sbom", "maintained"], false),
+		"coverage_pct": object.get(_input, ["sbom", "coverage_pct"], 0),
+		"format": object.get(_input, ["sbom", "format"], "none"),
 	},
 	"violations": violations,
 	"violation_count": count(violations),
