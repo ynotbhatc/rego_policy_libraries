@@ -13,7 +13,18 @@ good_profile := {
 	"PASSWORD_VERIFY_FUNCTION": "ORA12C_VERIFY_FUNCTION",
 }
 
-inp(p) := {"password_profiles": [p]}
+# The other collections are collected and empty: every collection is required evidence (bad-input backlog,
+# issue #301), and these tests are about the profile rules.
+inp(p) := {
+	"password_profiles": [p],
+	"default_accounts": [],
+	"all_accounts": [],
+	"privileged_accounts": [],
+	"dba_users": [],
+	"locked_accounts": [],
+	"inactive_accounts": [],
+	"public_privileges": {"granted_privileges": []},
+}
 
 viol(p) := v if v := data.cis_oracle.user_account_management.violations with input as inp(p)
 

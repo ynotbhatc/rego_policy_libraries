@@ -33,27 +33,158 @@ default compliant := false
 
 compliant if {
 	# fail-closed: no facts, no compliance
-	input.password_profiles
+	count(_list("password_profiles")) > 0
 	count(violations) == 0
 }
 
 violations := array.concat(
 	array.concat(
-		[v | some v in default_account_violations],
-		[v | some v in password_policy_violations],
+		array.concat(
+			[v | some v in default_account_violations],
+			[v | some v in password_policy_violations],
+		),
+		array.concat(
+			[v | some v in privilege_violations],
+			[v | some v in account_lockout_violations],
+		),
 	),
-	array.concat(
-		[v | some v in privilege_violations],
-		[v | some v in account_lockout_violations],
-	),
+	[v | some v in evidence_violations],
 )
+
+# =============================================================================
+# EVIDENCE: a collection is a list of objects; anything else is reported, never iterated as nothing
+# =============================================================================
+
+# The whole input, or {} when there is none, so the report is defined on any input.
+default _doc := {}
+
+_doc := input if is_object(input)
+
+# [input key, the section that reads it]
+_collections := [
+	["default_accounts", "3.1"],
+	["all_accounts", "3.1"],
+	["password_profiles", "3.2"],
+	["privileged_accounts", "3.3"],
+	["dba_users", "3.3"],
+	["locked_accounts", "3.4"],
+	["inactive_accounts", "3.4"],
+]
+
+# The rows of a collection: its objects when it is a list, nothing otherwise (the finding is below).
+_list(key) := [row | some row in v; is_object(row)] if {
+	v := object.get(_doc, key, null)
+	is_array(v)
+} else := []
+
+evidence_violations contains violation if {
+	some [key, id] in _collections
+	v := object.get(_doc, key, null)
+	v != null
+	not is_array(v)
+	violation := sprintf("CIS %s: evidence invalid — %s is not a list (got %s)", [id, key, type_name(v)])
+}
+
+evidence_violations contains violation if {
+	some [key, id] in _collections
+	some i, row in object.get(_doc, key, null)
+	is_array(object.get(_doc, key, null))
+	not is_object(row)
+	violation := sprintf("CIS %s: evidence invalid — %s[%d] is not an object (got %s)", [id, key, i, type_name(row)])
+}
+
+# Every collection is required: a section whose rows were not collected cannot pass. An empty list is a
+# collected answer (no locked accounts), except for password_profiles: a database always has DEFAULT.
+evidence_violations contains violation if {
+	some [key, id] in _collections
+	object.get(_doc, key, null) == null
+	violation := sprintf("CIS %s: evidence missing — %s not collected", [id, key])
+}
+
+evidence_violations contains "CIS 3.2: evidence missing — password_profiles not collected" if {
+	object.get(_doc, "password_profiles", null) == []
+}
+
+evidence_violations contains "CIS 3.6: evidence missing — public_privileges not collected" if {
+	object.get(_doc, "public_privileges", null) == null
+}
+
+evidence_violations contains "CIS 3.6: evidence missing — public_privileges.granted_privileges / dangerous_privileges not collected" if {
+	is_object(object.get(_doc, "public_privileges", null))
+	object.get(_doc, ["public_privileges", "granted_privileges"], null) == null
+	object.get(_doc, ["public_privileges", "dangerous_privileges"], null) == null
+}
+
+evidence_violations contains violation if {
+	v := object.get(_doc, "public_privileges", null)
+	v != null
+	not is_object(v)
+	violation := sprintf("CIS 3.6: evidence invalid — public_privileges is not an object (got %s)", [type_name(v)])
+}
+
+evidence_violations contains violation if {
+	some key in ["dangerous_privileges", "granted_privileges"]
+	v := object.get(_doc, ["public_privileges", key], null)
+	v != null
+	not is_array(v)
+	violation := sprintf("CIS 3.6: evidence invalid — public_privileges.%s is not a list (got %s)", [key, type_name(v)])
+}
+
+# A yes/no fact passes only as a boolean. "" for a boolean or an absent value (the plain finding), a note
+# for a value of another type.
+_bool_note(obj, field) := sprintf(" [evidence invalid: %s is not a boolean (got %s)]", [field, type_name(obj[field])]) if {
+	object.get(obj, field, null) != null
+	not is_boolean(obj[field])
+} else := ""
+
+# A profile limit Oracle reports as a number of days or attempts, UNLIMITED or DEFAULT.
+_limit_ok(v) if is_number(v)
+
+_limit_ok(v) if {
+	is_string(v)
+	regex.match(`^([0-9]+(\.[0-9]+)?|UNLIMITED|DEFAULT)$`, upper(v))
+}
+
+_required_limits := ["PASSWORD_LIFE_TIME", "PASSWORD_GRACE_TIME", "FAILED_LOGIN_ATTEMPTS"]
+
+_checked_limits := ["PASSWORD_LIFE_TIME", "PASSWORD_GRACE_TIME", "FAILED_LOGIN_ATTEMPTS", "PASSWORD_LOCK_TIME", "PASSWORD_REUSE_TIME", "PASSWORD_REUSE_MAX"]
+
+evidence_violations contains violation if {
+	some profile in _list("password_profiles")
+	some limit in _required_limits
+	object.get(profile, limit, null) == null
+	violation := sprintf("CIS 3.2: evidence missing — %s of profile '%s' not collected", [limit, object.get(profile, "profile_name", "not collected")])
+}
+
+evidence_violations contains violation if {
+	some profile in _list("password_profiles")
+	some limit in _checked_limits
+	v := object.get(profile, limit, null)
+	v != null
+	not _limit_ok(v)
+	violation := sprintf("CIS 3.2: evidence invalid — %s of profile '%s' is not a number, UNLIMITED or DEFAULT (got %s)", [limit, object.get(profile, "profile_name", "not collected"), json.marshal(v)])
+}
+
+evidence_violations contains violation if {
+	some account in _list("all_accounts")
+	object.get(account, "sysdba_privilege", null) == null
+	violation := sprintf("CIS 3.3: evidence missing — sysdba_privilege of account '%s' not collected", [object.get(account, "account_name", "not collected")])
+}
+
+evidence_violations contains violation if {
+	some account in _list("all_accounts")
+	v := object.get(account, "sysdba_privilege", null)
+	v != null
+	not is_boolean(v)
+	violation := sprintf("CIS 3.3: evidence invalid — sysdba_privilege of account '%s' is not a boolean (got %s)", [object.get(account, "account_name", "not collected"), type_name(v)])
+}
 
 # =============================================================================
 # CIS 3.1 - DEFAULT ACCOUNTS
 # =============================================================================
 
 default_account_violations contains violation if {
-	some account in input.default_accounts
+	some account in _list("default_accounts")
 	account.status == "OPEN"
 	not account.account_name == "SYS"
 	not account.account_name == "SYSTEM"
@@ -61,10 +192,10 @@ default_account_violations contains violation if {
 }
 
 default_account_violations contains violation if {
-	some account in input.default_accounts
+	some account in _list("default_accounts")
 	account.status == "OPEN"
-	not account.password_changed
-	violation := sprintf("CIS 3.1: Default account '%s' has never changed password (CRITICAL: using default password)", [object.get(account, "account_name", "not collected")])
+	object.get(account, "password_changed", null) != true
+	violation := sprintf("CIS 3.1: Default account '%s' has never changed password (CRITICAL: using default password)%s", [object.get(account, "account_name", "not collected"), _bool_note(account, "password_changed")])
 }
 
 # Common default accounts that should be locked/dropped
@@ -93,7 +224,7 @@ default_accounts_to_lock := [
 
 default_account_violations contains violation if {
 	some default_account in default_accounts_to_lock
-	some account in input.all_accounts
+	some account in _list("all_accounts")
 	account.account_name == default_account
 	account.status == "OPEN"
 	violation := sprintf("CIS 3.1: Default Oracle account '%s' is OPEN (should be LOCKED)", [default_account])
@@ -104,14 +235,14 @@ default_account_violations contains violation if {
 # =============================================================================
 
 password_policy_violations contains violation if {
-	some profile in input.password_profiles
+	some profile in _list("password_profiles")
 	profile.profile_name == "DEFAULT"
 	profile.PASSWORD_LIFE_TIME == "UNLIMITED"
 	violation := "CIS 3.2: DEFAULT profile has PASSWORD_LIFE_TIME=UNLIMITED (passwords never expire)"
 }
 
 password_policy_violations contains violation if {
-	some profile in input.password_profiles
+	some profile in _list("password_profiles")
 	profile.PASSWORD_REUSE_TIME == "UNLIMITED"
 	profile.PASSWORD_REUSE_MAX == "UNLIMITED"
 	violation := sprintf("CIS 3.2: Profile '%s' allows unlimited password reuse", [object.get(profile, "profile_name", "not collected")])
@@ -129,7 +260,7 @@ exceeds(value, _) if upper(sprintf("%v", [value])) == "UNLIMITED"
 exceeds(value, max) if to_number(sprintf("%v", [value])) > max
 
 password_policy_violations contains violation if {
-	some profile in input.password_profiles
+	some profile in _list("password_profiles")
 	profile.PASSWORD_LIFE_TIME
 	exceeds(profile.PASSWORD_LIFE_TIME, 90)
 	not default_unlimited_life(profile) # reported by the DEFAULT-profile rule above
@@ -141,7 +272,7 @@ password_policy_violations contains violation if {
 }
 
 password_policy_violations contains violation if {
-	some profile in input.password_profiles
+	some profile in _list("password_profiles")
 	profile.PASSWORD_GRACE_TIME
 	exceeds(profile.PASSWORD_GRACE_TIME, 5)
 	violation := sprintf("CIS 3.2: Profile '%s' has PASSWORD_GRACE_TIME=%s days (should be 5 or less)", [
@@ -151,7 +282,7 @@ password_policy_violations contains violation if {
 }
 
 password_policy_violations contains violation if {
-	some profile in input.password_profiles
+	some profile in _list("password_profiles")
 	profile.FAILED_LOGIN_ATTEMPTS
 	exceeds(profile.FAILED_LOGIN_ATTEMPTS, 5)
 	violation := sprintf("CIS 3.2: Profile '%s' has FAILED_LOGIN_ATTEMPTS=%s (should be 5 or less)", [
@@ -161,7 +292,7 @@ password_policy_violations contains violation if {
 }
 
 password_policy_violations contains violation if {
-	some profile in input.password_profiles
+	some profile in _list("password_profiles")
 	profile.PASSWORD_LOCK_TIME
 	to_number(profile.PASSWORD_LOCK_TIME) < 1
 	profile.PASSWORD_LOCK_TIME != "UNLIMITED"
@@ -178,7 +309,7 @@ verify_function_set(profile) if {
 }
 
 password_policy_violations contains violation if {
-	some profile in input.password_profiles
+	some profile in _list("password_profiles")
 	not verify_function_set(profile)
 	violation := sprintf("CIS 3.2: Profile '%s' has no password complexity function (PASSWORD_VERIFY_FUNCTION=NULL)", [object.get(profile, "profile_name", "not collected")])
 }
@@ -188,26 +319,27 @@ password_policy_violations contains violation if {
 # =============================================================================
 
 privilege_violations contains violation if {
-	some account in input.privileged_accounts
+	some account in _list("privileged_accounts")
 	account.account_status == "OPEN"
 	account.authentication_type == "PASSWORD"
-	not account.password_recently_changed
-	violation := sprintf("CIS 3.3: Privileged account '%s' has old password (last changed: %s)", [
+	object.get(account, "password_recently_changed", null) != true
+	violation := sprintf("CIS 3.3: Privileged account '%s' has old password (last changed: %s)%s", [
 		object.get(account, "account_name", "not collected"),
-		account.password_last_changed,
+		object.get(account, "password_last_changed", "not collected"),
+		_bool_note(account, "password_recently_changed"),
 	])
 }
 
 privilege_violations contains violation if {
-	some account in input.dba_users
+	some account in _list("dba_users")
 	not object.get(account, "account_name", null) in ["SYS", "SYSTEM"]
 	account.granted_role == "DBA"
 	violation := sprintf("CIS 3.3: Account '%s' has DBA role granted directly (should use custom roles)", [object.get(account, "account_name", "not collected")])
 }
 
 privilege_violations contains violation if {
-	some account in input.all_accounts
-	account.sysdba_privilege
+	some account in _list("all_accounts")
+	account.sysdba_privilege == true
 	account.authentication_type == "PASSWORD"
 	violation := sprintf("CIS 3.3: Account '%s' has SYSDBA using password authentication (should use OS or certificate auth)", [object.get(account, "account_name", "not collected")])
 }
@@ -217,7 +349,7 @@ privilege_violations contains violation if {
 # =============================================================================
 
 account_lockout_violations contains violation if {
-	some account in input.locked_accounts
+	some account in _list("locked_accounts")
 	account.lock_reason == "FAILED_LOGIN_ATTEMPTS"
 	is_number(account.locked_days)
 	account.locked_days > 30
@@ -228,14 +360,14 @@ account_lockout_violations contains violation if {
 }
 
 account_lockout_violations contains violation if {
-	some account in input.locked_accounts
+	some account in _list("locked_accounts")
 	account.lock_reason == "FAILED_LOGIN_ATTEMPTS"
 	not is_number(object.get(account, "locked_days", 0))
 	violation := sprintf("CIS 3.4: evidence missing — locked_days for account '%s' is not a number", [object.get(account, "account_name", "not collected")])
 }
 
 account_lockout_violations contains violation if {
-	some account in input.inactive_accounts
+	some account in _list("inactive_accounts")
 	is_number(account.last_login_days)
 	account.last_login_days > 90
 	account.status == "OPEN"
@@ -246,7 +378,7 @@ account_lockout_violations contains violation if {
 }
 
 account_lockout_violations contains violation if {
-	some account in input.inactive_accounts
+	some account in _list("inactive_accounts")
 	account.status == "OPEN"
 	not is_number(object.get(account, "last_login_days", 0))
 	violation := sprintf("CIS 3.4: evidence missing — last_login_days for account '%s' is not a number", [object.get(account, "account_name", "not collected")])
@@ -257,7 +389,7 @@ account_lockout_violations contains violation if {
 # =============================================================================
 
 privilege_violations contains violation if {
-	some account in input.all_accounts
+	some account in _list("all_accounts")
 	account.account_name == "ANONYMOUS"
 	account.status == "OPEN"
 	violation := "CIS 3.5: ANONYMOUS account is OPEN (should be LOCKED - allows anonymous HTTP access)"
@@ -268,9 +400,14 @@ privilege_violations contains violation if {
 # =============================================================================
 
 privilege_violations contains violation if {
-	some priv in input.public_privileges.dangerous_privileges
+	some priv in _priv_list("dangerous_privileges")
 	violation := sprintf("CIS 3.6: Dangerous privilege '%s' is granted to PUBLIC (should be revoked)", [priv])
 }
+
+_priv_list(key) := v if {
+	v := object.get(_doc, ["public_privileges", key], null)
+	is_array(v)
+} else := []
 
 dangerous_public_privileges := [
 	"CREATE ANY TABLE",
@@ -284,7 +421,7 @@ dangerous_public_privileges := [
 
 privilege_violations contains violation if {
 	some dangerous_priv in dangerous_public_privileges
-	some granted_priv in input.public_privileges.granted_privileges
+	some granted_priv in _priv_list("granted_privileges")
 	granted_priv == dangerous_priv
 	violation := sprintf("CIS 3.6: CRITICAL: '%s' is granted to PUBLIC", [dangerous_priv])
 }
@@ -298,19 +435,19 @@ report := {
 	"total_violations": count(violations),
 	"violations": violations,
 	"account_summary": {
-		"total_accounts": count(object.get(input, ["all_accounts"], [])),
-		"open_accounts": count([a | some a in object.get(input, ["all_accounts"], []); a.status == "OPEN"]),
-		"locked_accounts": count([a | some a in object.get(input, ["all_accounts"], []); a.status == "LOCKED"]),
-		"expired_accounts": count([a | some a in object.get(input, ["all_accounts"], []); a.status == "EXPIRED"]),
-		"default_accounts_open": count([a | some a in object.get(input, ["default_accounts"], []); a.status == "OPEN"]),
-		"privileged_accounts": count(object.get(input, ["privileged_accounts"], [])),
-		"dba_users": count(object.get(input, ["dba_users"], [])),
-		"inactive_accounts": count([a | some a in object.get(input, ["inactive_accounts"], []); a.last_login_days > 90]),
+		"total_accounts": count(_list("all_accounts")),
+		"open_accounts": count([a | some a in _list("all_accounts"); a.status == "OPEN"]),
+		"locked_accounts": count([a | some a in _list("all_accounts"); a.status == "LOCKED"]),
+		"expired_accounts": count([a | some a in _list("all_accounts"); a.status == "EXPIRED"]),
+		"default_accounts_open": count([a | some a in _list("default_accounts"); a.status == "OPEN"]),
+		"privileged_accounts": count(_list("privileged_accounts")),
+		"dba_users": count(_list("dba_users")),
+		"inactive_accounts": count([a | some a in _list("inactive_accounts"); is_number(a.last_login_days); a.last_login_days > 90]),
 	},
 	"password_policy_status": {
 		"default_profile_secure": default_profile_secure,
-		"profiles_with_complexity": count([p | some p in object.get(input, ["password_profiles"], []); p.PASSWORD_VERIFY_FUNCTION; p.PASSWORD_VERIFY_FUNCTION != "NULL"]),
-		"profiles_total": count(object.get(input, ["password_profiles"], [])),
+		"profiles_with_complexity": count([p | some p in _list("password_profiles"); p.PASSWORD_VERIFY_FUNCTION; p.PASSWORD_VERIFY_FUNCTION != "NULL"]),
+		"profiles_total": count(_list("password_profiles")),
 	},
 	"risk_level": risk_level,
 	"collection_timestamp": collection_timestamp,
@@ -322,7 +459,7 @@ default collection_timestamp := null
 collection_timestamp := input.collection_timestamp
 
 default_profile_secure if {
-	some profile in input.password_profiles
+	some profile in _list("password_profiles")
 	profile.profile_name == "DEFAULT"
 	profile.PASSWORD_LIFE_TIME != "UNLIMITED"
 	to_number(profile.PASSWORD_LIFE_TIME) <= 90
@@ -330,19 +467,19 @@ default_profile_secure if {
 }
 
 risk_level := "critical" if {
-	some account in input.default_accounts
+	some account in _list("default_accounts")
 	account.status == "OPEN"
-	not account.password_changed
+	object.get(account, "password_changed", null) != true
 } else := "critical" if {
 	input.parameters.REMOTE_OS_AUTHENT != "FALSE"
 } else := "critical" if {
-	some account in input.all_accounts
+	some account in _list("all_accounts")
 	account.account_name == "ANONYMOUS"
 	account.status == "OPEN"
 } else := "high" if {
-	count([a | some a in input.default_accounts; a.status == "OPEN"]) > 2
+	count([a | some a in _list("default_accounts"); a.status == "OPEN"]) > 2
 } else := "high" if {
-	count(object.get(input, ["public_privileges", "dangerous_privileges"], [])) > 0
+	count(_priv_list("dangerous_privileges")) > 0
 } else := "medium" if {
 	count(violations) > 0
 } else := "low"

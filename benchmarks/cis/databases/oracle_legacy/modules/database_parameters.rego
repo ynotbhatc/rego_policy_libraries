@@ -34,6 +34,27 @@ compliant if {
 
 violations := [v | some v in parameter_violations]
 
+# The whole input, or {} when there is none, so the report is defined on any input.
+default _doc := {}
+
+_doc := input if is_object(input)
+
+default _unified := {}
+
+_unified := input.unified_auditing if is_object(input.unified_auditing)
+
+default _netenc := {}
+
+_netenc := input.network_encryption if is_object(input.network_encryption)
+
+# A yes/no fact passes only as the boolean true. "" for the boolean false (the plain finding), a note
+# naming the evidence problem for a missing or badly typed value.
+_bool_problem(obj, field) := "" if {
+	object.get(obj, field, null) == false
+} else := sprintf(" [evidence missing: %s not collected]", [field]) if {
+	object.get(obj, field, null) == null
+} else := sprintf(" [evidence invalid: %s is not a boolean (got %s)]", [field, type_name(obj[field])])
+
 # =============================================================================
 # EVIDENCE: fail closed when the parameter collection (or a required key) is absent
 # =============================================================================
@@ -182,6 +203,23 @@ parameter_violations contains violation if {
 	violation := "CIS 2.2.10: SEC_MAX_FAILED_LOGIN_ATTEMPTS is 0 (unlimited login attempts allowed)"
 }
 
+# A value that is present and not a whole number cannot be compared: evidence invalid, not a pass.
+_whole_number(v) if {
+	is_number(v)
+}
+
+_whole_number(v) if {
+	is_string(v)
+	regex.match(`^[0-9]+$`, v)
+}
+
+parameter_violations contains violation if {
+	v := object.get(_doc, ["parameters", "SEC_MAX_FAILED_LOGIN_ATTEMPTS"], null)
+	v != null
+	not _whole_number(v)
+	violation := sprintf("CIS 2.2.10: evidence invalid — SEC_MAX_FAILED_LOGIN_ATTEMPTS is not a number (got %s)", [json.marshal(v)])
+}
+
 # =============================================================================
 # CIS 2.2.11 - SEC_RETURN_SERVER_RELEASE_BANNER
 # =============================================================================
@@ -216,12 +254,12 @@ parameter_violations contains violation if {
 parameter_violations contains violation if {
 	is_number(input.oracle_version.major)
 	input.oracle_version.major >= 12
-	not input.unified_auditing.enabled
-	violation := "CIS 2.2: Unified Auditing is not enabled (recommended for Oracle 12c+)"
+	object.get(_unified, "enabled", null) != true
+	violation := sprintf("CIS 2.2: Unified Auditing is not enabled (recommended for Oracle 12c+)%s", [_bool_problem(_unified, "enabled")])
 }
 
 parameter_violations contains violation if {
-	not is_number(object.get(input, ["oracle_version", "major"], 0))
+	not is_number(object.get(_doc, ["oracle_version", "major"], 0))
 	violation := "CIS 2.2: evidence missing — oracle_version.major is not a number"
 }
 
@@ -240,19 +278,19 @@ parameter_violations contains violation if {
 # =============================================================================
 
 parameter_violations contains violation if {
-	not input.network_encryption.enabled
-	violation := "CIS 2.2: Network encryption is not enabled (sqlnet.ora SQLNET.ENCRYPTION_SERVER)"
+	object.get(_netenc, "enabled", null) != true
+	violation := sprintf("CIS 2.2: Network encryption is not enabled (sqlnet.ora SQLNET.ENCRYPTION_SERVER)%s", [_bool_problem(_netenc, "enabled")])
 }
 
 parameter_violations contains violation if {
-	input.network_encryption.enabled
+	input.network_encryption.enabled == true
 	input.network_encryption.crypto_checksumming != "REQUIRED"
 	input.network_encryption.crypto_checksumming != "REQUESTED"
 	violation := sprintf("CIS 2.2: Network crypto checksumming is '%s' (should be 'REQUIRED' or 'REQUESTED')", [input.network_encryption.crypto_checksumming])
 }
 
 parameter_violations contains violation if {
-	input.network_encryption.enabled
+	input.network_encryption.enabled == true
 	not is_string(object.get(input.network_encryption, "crypto_checksumming", null))
 	violation := "CIS 2.2: evidence missing — network_encryption.crypto_checksumming not collected"
 }
@@ -267,15 +305,15 @@ report := {
 	"violations": violations,
 	"critical_parameters": critical_parameter_summary,
 	"audit_configuration": {
-		"audit_sys_operations": object.get(input, ["parameters", "AUDIT_SYS_OPERATIONS"], null),
-		"audit_trail": object.get(input, ["parameters", "AUDIT_TRAIL"], null),
-		"unified_auditing_enabled": object.get(input, ["unified_auditing", "enabled"], null),
+		"audit_sys_operations": object.get(_doc, ["parameters", "AUDIT_SYS_OPERATIONS"], null),
+		"audit_trail": object.get(_doc, ["parameters", "AUDIT_TRAIL"], null),
+		"unified_auditing_enabled": object.get(_doc, ["unified_auditing", "enabled"], null),
 	},
 	"security_parameters": {
-		"remote_os_authent": object.get(input, ["parameters", "REMOTE_OS_AUTHENT"], null),
-		"remote_os_roles": object.get(input, ["parameters", "REMOTE_OS_ROLES"], null),
-		"os_roles": object.get(input, ["parameters", "OS_ROLES"], null),
-		"case_sensitive_logon": object.get(input, ["parameters", "SEC_CASE_SENSITIVE_LOGON"], null),
+		"remote_os_authent": object.get(_doc, ["parameters", "REMOTE_OS_AUTHENT"], null),
+		"remote_os_roles": object.get(_doc, ["parameters", "REMOTE_OS_ROLES"], null),
+		"os_roles": object.get(_doc, ["parameters", "OS_ROLES"], null),
+		"case_sensitive_logon": object.get(_doc, ["parameters", "SEC_CASE_SENSITIVE_LOGON"], null),
 	},
 	"risk_level": risk_level,
 	"collection_timestamp": collection_timestamp,
@@ -287,10 +325,10 @@ default collection_timestamp := null
 collection_timestamp := input.collection_timestamp
 
 critical_parameter_summary := {
-	"remote_os_authent_disabled": object.get(input, ["parameters", "REMOTE_OS_AUTHENT"], null) == "FALSE",
-	"remote_os_roles_disabled": object.get(input, ["parameters", "REMOTE_OS_ROLES"], null) == "FALSE",
-	"auditing_enabled": object.get(input, ["parameters", "AUDIT_TRAIL"], null) != "NONE",
-	"o7_dictionary_protected": object.get(input, ["parameters", "O7_DICTIONARY_ACCESSIBILITY"], null) == "FALSE",
+	"remote_os_authent_disabled": object.get(_doc, ["parameters", "REMOTE_OS_AUTHENT"], null) == "FALSE",
+	"remote_os_roles_disabled": object.get(_doc, ["parameters", "REMOTE_OS_ROLES"], null) == "FALSE",
+	"auditing_enabled": object.get(_doc, ["parameters", "AUDIT_TRAIL"], null) != "NONE",
+	"o7_dictionary_protected": object.get(_doc, ["parameters", "O7_DICTIONARY_ACCESSIBILITY"], null) == "FALSE",
 }
 
 risk_level := "critical" if {
