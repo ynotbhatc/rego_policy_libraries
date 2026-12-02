@@ -26,6 +26,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 # Missing evidence must not pass: every check below judges a collected list/map/string,
 # and an absent key would otherwise yield no violation. An empty list IS valid evidence
 # ("no offenders") but the key must be present.
@@ -55,7 +62,7 @@ required_evidence := {
 
 violations contains msg if {
 	some key, ctl in required_evidence
-	is_null(object.get(input, ["user_group", key], null))
+	is_null(object.get(input_doc, ["user_group", key], null))
 	msg := sprintf("CIS %s: evidence missing — user_group.%s not collected", [ctl, key])
 }
 

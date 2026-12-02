@@ -35,6 +35,17 @@ import rego.v1
 
 default compliant := false
 
+# The input document, or an empty object when OPA is queried with no input document at all: object.get(input, ...)
+# is undefined then, and the report with it.
+default input_doc := {}
+
+input_doc := input
+
+# the certificate rows when they are a list (a missing or wrongly typed list is reported below)
+default cert_rows := []
+
+cert_rows := input.certificates.system_certs if is_array(input.certificates.system_certs)
+
 expiry_warning_days := 30
 
 expiry_critical_days := 7
@@ -161,11 +172,36 @@ violations contains msg if {
 violations contains msg if {
 	some cert in input.certificates.trust_store_certs
 	cert.self_signed
-	not cert.explicitly_trusted
+	not cert.explicitly_trusted == true
 	msg := sprintf(
 		"NIST SC-17: Self-signed certificate '%v' in trust store has not been explicitly approved",
 		[cert.subject],
 	)
+}
+
+# the two flags of a trust store row are booleans when they are sent ("true" approves nothing)
+violations contains msg if {
+	some i, cert in input.certificates.trust_store_certs
+	some key in ["self_signed", "explicitly_trusted"]
+	v := cert[key]
+	not is_boolean(v)
+	msg := sprintf("NIST SC-17: evidence missing — certificates.trust_store_certs[%d].%s is not a boolean (got %s)", [i, key, type_name(v)])
+}
+
+# the certificate inventory is required: an empty list is an answer ("no certificates"), a missing one is not.
+# The two trust store lists are optional, but lists when they are sent.
+violations contains msg if {
+	v := object.get(input_doc, ["certificates", "system_certs"], null)
+	is_null(v)
+	msg := "NIST IA-5: evidence missing — certificates.system_certs not collected"
+}
+
+violations contains msg if {
+	some key, ctl in {"system_certs": "IA-5", "trust_store_certs": "SC-17", "unexpected_cas": "SC-17"}
+	v := input.certificates[key]
+	not is_null(v)
+	not is_array(v)
+	msg := sprintf("NIST %s: evidence missing — certificates.%s is not a list (got %s)", [ctl, key, type_name(v)])
 }
 
 # CA added to trust store outside of package management (possible MitM staging)
@@ -195,8 +231,29 @@ violations contains msg if {
 
 # CIS 1.8.1: LEGACY policy allows MD5, RC4, DES, SHA-1 — all cryptographically broken
 violations contains msg if {
-	input.certificates.crypto_policy == "LEGACY"
+	legacy_policy(input.certificates.crypto_policy)
 	msg := "CIS 1.8.1: System crypto policy is LEGACY — permits MD5, RC4, and DES. Upgrade to DEFAULT or FUTURE."
+}
+
+# `update-crypto-policies --show` prints the policy name, with any subpolicies after a colon (LEGACY:AD-SUPPORT)
+legacy_policy(p) if upper(trim_space(split(p, ":")[0])) == "LEGACY"
+
+# the policy name is required text: without it 1.8.1 cannot be judged
+violations contains msg if {
+	is_null(object.get(input_doc, ["certificates", "crypto_policy"], null))
+	msg := "CIS 1.8.1: evidence missing — certificates.crypto_policy not collected"
+}
+
+violations contains msg if {
+	v := input.certificates.crypto_policy
+	not is_null(v)
+	not is_string(v)
+	msg := sprintf("CIS 1.8.1: evidence missing — certificates.crypto_policy is not a string (got %s)", [type_name(v)])
+}
+
+violations contains msg if {
+	trim_space(input.certificates.crypto_policy) == ""
+	msg := "CIS 1.8.1: evidence missing — certificates.crypto_policy is empty"
 }
 
 # ── Compliance ────────────────────────────────────────────────────────────────
@@ -210,20 +267,20 @@ compliance_report := {
 	"standards": ["NIST SP 800-53 SC-17", "NIST SP 800-53 IA-5", "NIST SP 800-53 SC-13", "CIS 1.8"],
 	"violations": violations,
 	"compliant": compliant,
-	"total_certs": count(object.get(input, ["certificates", "system_certs"], [])),
+	"total_certs": count(cert_rows),
 	"expired": count([c |
-		some c in object.get(input, ["certificates", "system_certs"], [])
+		some c in cert_rows
 		is_number(c.days_until_expiry)
 		c.days_until_expiry < 0
 	]),
 	"expiring_critical": count([c |
-		some c in object.get(input, ["certificates", "system_certs"], [])
+		some c in cert_rows
 		is_number(c.days_until_expiry)
 		c.days_until_expiry >= 0
 		c.days_until_expiry <= expiry_critical_days
 	]),
 	"expiring_warning": count([c |
-		some c in object.get(input, ["certificates", "system_certs"], [])
+		some c in cert_rows
 		c.days_until_expiry > expiry_critical_days
 		c.days_until_expiry <= expiry_warning_days
 	]),

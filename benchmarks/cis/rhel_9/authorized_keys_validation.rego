@@ -46,6 +46,28 @@ import rego.v1
 
 default compliant := false
 
+# The input document, or an empty object when OPA is queried with no input document at all: object.get(input, ...)
+# is undefined then, and the report with it.
+default input_doc := {}
+
+input_doc := input
+
+# the collected section when it is an object; anything else (absent, null, a string, a list) is reported below
+# and read as an empty section, so the report stays defined
+default section := {}
+
+section := input.authorized_keys if is_object(input.authorized_keys)
+
+# the file rows when they are a list (a missing or wrongly typed list is reported below)
+default key_files := []
+
+key_files := section.files if is_array(section.files)
+
+# the approved-fingerprint baseline when it is a list; empty or absent means no baseline is enforced
+default approved_list := []
+
+approved_list := section.approved_fingerprints if is_array(section.approved_fingerprints)
+
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
 # Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
@@ -204,19 +226,52 @@ violations contains msg if {
 # ── Compliance ────────────────────────────────────────────────────────────────
 
 # Fail-closed: without the facts this module keys on, it reports a violation rather than silence.
+# (absent and null are both "not supplied"; the boolean false keeps the same finding it always had)
 violations contains "CIS: FAIL-CLOSED - facts 'input.authorized_keys' were not supplied; this module cannot be evaluated and is reported non-compliant" if {
-	not input.authorized_keys
+	object.get(input_doc, "authorized_keys", null) in {null, false}
+}
+
+# the section is an object: a string, a number, true or a list is not the collected section
+violations contains msg if {
+	v := object.get(input_doc, "authorized_keys", null)
+	not v in {null, false}
+	not is_object(v)
+	msg := sprintf("CIS 5.2: evidence missing — authorized_keys is not an object (got %s)", [type_name(v)])
 }
 
 # An empty object is not evidence: require the collected sections themselves.
 violations contains "CIS 5.2: evidence missing — authorized_keys.files not collected" if {
-	input.authorized_keys
-	not is_array(object.get(input.authorized_keys, "files", null))
+	is_object(input.authorized_keys)
+	not is_array(object.get(section, "files", null))
 }
 
 violations contains "CIS 5.2: evidence missing — authorized_keys.ssh_dirs not collected" if {
-	input.authorized_keys
-	not is_array(object.get(input.authorized_keys, "ssh_dirs", null))
+	is_object(input.authorized_keys)
+	not is_array(object.get(section, "ssh_dirs", null))
+}
+
+# the baseline is a list of fingerprints when it is sent (count() of a string is its length, and null would
+# switch the baseline off)
+violations contains msg if {
+	v := input.authorized_keys.approved_fingerprints
+	not is_array(v)
+	msg := sprintf("STIG RHEL-09-255060: evidence missing — authorized_keys.approved_fingerprints is not a list (got %s)", [type_name(v)])
+}
+
+# a key's age is a number of minutes when it is sent: a string never compares below the threshold
+violations contains msg if {
+	some entry in input.authorized_keys.files
+	some key in entry.keys
+	v := key.age_minutes
+	not is_number(v)
+	msg := sprintf("NIST IA-3: evidence missing — key age_minutes in %v is not a number (got %s) (user: %v)", [entry.path, type_name(v), entry.user])
+}
+
+# the alert threshold is a number of minutes when it is sent
+violations contains msg if {
+	v := input.authorized_keys.recent_key_threshold_minutes
+	not is_number(v)
+	msg := sprintf("NIST IA-3: evidence missing — authorized_keys.recent_key_threshold_minutes is not a number (got %s)", [type_name(v)])
 }
 
 compliant if {
@@ -228,11 +283,11 @@ compliance_report := {
 	"standards": ["CIS RHEL 9 5.2", "STIG RHEL-09-255xxx", "NIST SP 800-53 IA-3", "NIST SP 800-53 SC-13"],
 	"violations": violations,
 	"compliant": compliant,
-	"files_checked": count(object.get(input, ["authorized_keys", "files"], [])),
-	"total_keys": count([k | some e in object.get(input, ["authorized_keys", "files"], []); some k in e.keys]),
+	"files_checked": count(key_files),
+	"total_keys": count([k | some e in key_files; some k in e.keys]),
 	"unapproved_keys": count([k |
-		count(object.get(input, ["authorized_keys", "approved_fingerprints"], [])) > 0
-		some e in object.get(input, ["authorized_keys", "files"], [])
+		count(approved_list) > 0
+		some e in key_files
 		some k in e.keys
 		not approved_fingerprint(object.get(k, "fingerprint", null))
 	]),

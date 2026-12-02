@@ -26,6 +26,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 violations := array.concat(
 	array.concat([v | some v in aide_violations], [v | some v in grub_violations]),
 	array.concat([v | some v in process_hardening_violations], [v | some v in apparmor_boot_violations]),
@@ -72,7 +79,7 @@ grub_violations contains msg if {
 
 # CIS 1.4.2: GRUB config file permissions
 grub_violations contains msg if {
-	not has_key(object.get(input, "grub", {}), "config_mode")
+	not has_key(object.get(input_doc, "grub", {}), "config_mode")
 	msg := "CIS 1.4.2: evidence missing — grub.config_mode not collected"
 }
 
@@ -83,7 +90,7 @@ grub_violations contains msg if {
 }
 
 grub_violations contains msg if {
-	not has_key(object.get(input, "grub", {}), "config_owner")
+	not has_key(object.get(input_doc, "grub", {}), "config_owner")
 	msg := "CIS 1.4.2: evidence missing — grub.config_owner not collected"
 }
 
@@ -105,7 +112,7 @@ has_key(obj, k) if {
 # CIS 1.5: evidence for each process-hardening fact must be collected
 process_hardening_violations contains msg if {
 	some k in ["fs_suid_dumpable"]
-	not has_key(object.get(input, "process_hardening", {}), k)
+	not has_key(object.get(input_doc, "process_hardening", {}), k)
 	msg := sprintf("CIS 1.5: evidence missing — process_hardening.%s not collected", [k])
 }
 
@@ -155,10 +162,10 @@ apparmor_boot_violations contains msg if {
 # Evidence rule: a yes/no fact is answered only by a JSON boolean. A missing fact, null, a string
 # ("true", "false", "no") or a number is an evidence problem: the control fails and the finding names it.
 # ---------------------------------------------------------------------------
-flag_problem(path) := "not collected" if is_null(object.get(input, path, null))
+flag_problem(path) := "not collected" if is_null(object.get(input_doc, path, null))
 
 flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
-	v := object.get(input, path, null)
+	v := object.get(input_doc, path, null)
 	not is_null(v)
 	not is_boolean(v)
 }
@@ -225,7 +232,7 @@ aide_scheduled if {
 aide_violations contains msg if {
 	input.aide.installed == true
 	some key in aide_schedule_facts
-	v := object.get(input, ["aide", key], null)
+	v := object.get(input_doc, ["aide", key], null)
 	not is_null(v)
 	not is_boolean(v)
 	msg := flag_evidence("CIS 1.3.2", ["aide", key])
@@ -235,7 +242,7 @@ aide_violations contains msg if {
 	input.aide.installed == true
 	not aide_scheduled
 	some key in aide_schedule_facts
-	is_null(object.get(input, ["aide", key], null))
+	is_null(object.get(input_doc, ["aide", key], null))
 	msg := flag_evidence("CIS 1.3.2", ["aide", key])
 }
 
@@ -243,7 +250,7 @@ aide_violations contains msg if {
 aide_violations contains msg if {
 	some [prefix, path, gates] in gated_flags
 	every gate in gates {
-		object.get(input, gate, null) == true
+		object.get(input_doc, gate, null) == true
 	}
 	msg := flag_evidence(prefix, path)
 }
@@ -251,7 +258,7 @@ aide_violations contains msg if {
 # the kernel command line is what 1.6.1.2 reads once the bootloader flag says AppArmor is on
 apparmor_boot_violations contains msg if {
 	input.apparmor.bootloader_enabled == true
-	not is_string(object.get(input, ["apparmor", "grub_cmdline"], null))
+	not is_string(object.get(input_doc, ["apparmor", "grub_cmdline"], null))
 	msg := "CIS 1.6.1.2: evidence missing — apparmor.grub_cmdline not collected"
 }
 

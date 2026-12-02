@@ -26,6 +26,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 violations := array.concat(
 	array.concat([v | some v in rsyslog_violations], [v | some v in journald_violations]),
 	[v | some v in log_file_violations],
@@ -50,13 +57,13 @@ has_key(obj, k) if {
 # Missing evidence fails closed.
 rsyslog_violations contains msg if {
 	some k in ["file_create_mode", "logging_rules_count"]
-	not has_key(object.get(input, "rsyslog", {}), k)
+	not has_key(object.get(input_doc, "rsyslog", {}), k)
 	msg := sprintf("CIS 4.2.1.x: evidence missing — rsyslog.%s not collected", [k])
 }
 
 journald_violations contains msg if {
 	some k in ["forward_to_syslog", "compress_enabled", "storage_mode"]
-	not has_key(object.get(input, "journald", {}), k)
+	not has_key(object.get(input_doc, "journald", {}), k)
 	msg := sprintf("CIS 4.2.x: evidence missing — journald.%s not collected", [k])
 }
 
@@ -92,8 +99,8 @@ journald_violations contains msg if {
 
 # CIS 4.2.1.4: rsyslog default file permissions
 rsyslog_violations contains msg if {
-	not mode_within(object.get(input, ["rsyslog", "file_create_mode"], ""), "0640")
-	msg := sprintf("CIS 4.2.1.4: rsyslog FileCreateMode not secure (current: %s, expected: 0640 or 0600)", [object.get(input, ["rsyslog", "file_create_mode"], "not collected")])
+	not mode_within(object.get(input_doc, ["rsyslog", "file_create_mode"], ""), "0640")
+	msg := sprintf("CIS 4.2.1.4: rsyslog FileCreateMode not secure (current: %s, expected: 0640 or 0600)", [object.get(input_doc, ["rsyslog", "file_create_mode"], "not collected")])
 }
 
 # CIS 4.2.1.5: Logging configured
@@ -110,7 +117,7 @@ rsyslog_violations contains msg if {
 }
 
 rsyslog_violations contains msg if {
-	not is_number(object.get(input, ["rsyslog", "logging_rules_count"], 0))
+	not is_number(object.get(input_doc, ["rsyslog", "logging_rules_count"], 0))
 	msg := "CIS 4.2.1.5: evidence missing — rsyslog.logging_rules_count is not a number"
 }
 
@@ -153,7 +160,7 @@ log_file_violations contains msg if {
 }
 
 log_file_violations contains msg if {
-	count(object.get(input, ["excessive_permissions", "files"], [])) > 0
+	count(object.get(input_doc, ["excessive_permissions", "files"], [])) > 0
 	some file in input.excessive_permissions.files
 	msg := sprintf("CIS 4.2.3: Log file '%s' has excessive permissions (mode: %s, issue: %s)", [object.get(file, "file", "not collected"), object.get(file, "mode", "not collected"), object.get(file, "issue", "not collected")])
 }
@@ -168,10 +175,10 @@ rsyslog_violations contains msg if {
 # Evidence rule: a yes/no fact is answered only by a JSON boolean. A missing fact, null, a string
 # ("true", "false", "no") or a number is an evidence problem: the control fails and the finding names it.
 # ---------------------------------------------------------------------------
-flag_problem(path) := "not collected" if is_null(object.get(input, path, null))
+flag_problem(path) := "not collected" if is_null(object.get(input_doc, path, null))
 
 flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
-	v := object.get(input, path, null)
+	v := object.get(input_doc, path, null)
 	not is_null(v)
 	not is_boolean(v)
 }
@@ -220,7 +227,7 @@ gated_flags := [
 rsyslog_violations contains msg if {
 	some [prefix, path, gates] in gated_flags
 	every gate in gates {
-		object.get(input, gate, null) == true
+		object.get(input_doc, gate, null) == true
 	}
 	msg := flag_evidence(prefix, path)
 }
@@ -244,17 +251,17 @@ report := {
 	"journald_violations": count(journald_violations),
 	"log_file_violations": count(log_file_violations),
 	"rsyslog": {
-		"installed": object.get(input, ["rsyslog", "installed"], null),
-		"service_active": object.get(input, ["rsyslog", "service_active"], null),
-		"service_enabled": object.get(input, ["rsyslog", "service_enabled"], null),
-		"file_create_mode": object.get(input, ["rsyslog", "file_create_mode"], null),
-		"logging_rules_count": object.get(input, ["rsyslog", "logging_rules_count"], null),
+		"installed": object.get(input_doc, ["rsyslog", "installed"], null),
+		"service_active": object.get(input_doc, ["rsyslog", "service_active"], null),
+		"service_enabled": object.get(input_doc, ["rsyslog", "service_enabled"], null),
+		"file_create_mode": object.get(input_doc, ["rsyslog", "file_create_mode"], null),
+		"logging_rules_count": object.get(input_doc, ["rsyslog", "logging_rules_count"], null),
 	},
 	"journald": {
-		"service_active": object.get(input, ["journald", "service_active"], null),
-		"storage_mode": object.get(input, ["journald", "storage_mode"], null),
-		"compress_enabled": object.get(input, ["journald", "compress_enabled"], null),
-		"forward_to_syslog": object.get(input, ["journald", "forward_to_syslog"], null),
+		"service_active": object.get(input_doc, ["journald", "service_active"], null),
+		"storage_mode": object.get(input_doc, ["journald", "storage_mode"], null),
+		"compress_enabled": object.get(input_doc, ["journald", "compress_enabled"], null),
+		"forward_to_syslog": object.get(input_doc, ["journald", "forward_to_syslog"], null),
 	},
 	"section": "4.2 Logging Configuration",
 	"benchmark": "DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 (applied to Debian 11)",

@@ -26,6 +26,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 # Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
 octal(s) := n if {
 	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
@@ -45,7 +52,7 @@ has_key(obj, k) if {
 # Missing evidence fails closed. timestamp_timeout is exempt: sudo's default (5 minutes) passes CIS 5.3.6 (decision 2026-10-19).
 violations contains msg if {
 	some k in ["sudoers_mode"]
-	not has_key(object.get(input, "sudo", {}), k)
+	not has_key(object.get(input_doc, "sudo", {}), k)
 	msg := sprintf("CIS 5.3.x: evidence missing — sudo.%s not collected", [k])
 }
 
@@ -95,7 +102,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	not is_number(object.get(input, ["sudo", "timestamp_timeout"], 0))
+	not is_number(object.get(input_doc, ["sudo", "timestamp_timeout"], 0))
 	msg := "CIS 5.3.6: evidence missing — sudo.timestamp_timeout is not a number"
 }
 
@@ -119,18 +126,18 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	not mode_within(object.get(input, ["sudo", "sudoers_mode"], ""), "0440")
-	msg := sprintf("CIS 5.3.8: /etc/sudoers has mode %s, should be 0440", [object.get(input, ["sudo", "sudoers_mode"], "not collected")])
+	not mode_within(object.get(input_doc, ["sudo", "sudoers_mode"], ""), "0440")
+	msg := sprintf("CIS 5.3.8: /etc/sudoers has mode %s, should be 0440", [object.get(input_doc, ["sudo", "sudoers_mode"], "not collected")])
 }
 
 # ---------------------------------------------------------------------------
 # Evidence rule: a yes/no fact is answered only by a JSON boolean. A missing fact, null, a string
 # ("true", "false", "no") or a number is an evidence problem: the control fails and the finding names it.
 # ---------------------------------------------------------------------------
-flag_problem(path) := "not collected" if is_null(object.get(input, path, null))
+flag_problem(path) := "not collected" if is_null(object.get(input_doc, path, null))
 
 flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
-	v := object.get(input, path, null)
+	v := object.get(input_doc, path, null)
 	not is_null(v)
 	not is_boolean(v)
 }
@@ -159,7 +166,7 @@ required_lists := {
 
 violations contains msg if {
 	some key, ctl in required_lists
-	not is_array(object.get(input, ["sudo", key], null))
+	not is_array(object.get(input_doc, ["sudo", key], null))
 	msg := sprintf("CIS %s: evidence missing — sudo.%s not collected", [ctl, key])
 }
 
