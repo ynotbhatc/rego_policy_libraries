@@ -73,11 +73,11 @@ C = [
          [f'{N}.pid_file.owner == "root"', f'{N}.pid_file.group == "root"', f'mode_within({N}.pid_file.mode, "644")'],
          rep("/nginx/pid_file/mode", "664"), rm("/nginx/pid_file")),
     fact("2.4.1", [f"is_array({N}.listen_ports)", f"count({N}.listen_ports) > 0"], "nginx.listen_ports",
-         [f"every p in {N}.listen_ports {{ to_number(p) in _authorized_ports }}"],
+         [f"every p in {N}.listen_ports {{ is_number(p); p in _authorized_ports }}"],
          rep("/nginx/listen_ports", [80, 443, 8080]), rm("/nginx/listen_ports")),
     fact("2.4.2", [f"is_object({N}.default_server)", f"is_boolean({N}.default_server.present)"],
          "nginx.default_server",
-         [f"{N}.default_server.present == true", f"rc := to_number({N}.default_server.return_code)", "rc >= 400",
+         [f"{N}.default_server.present == true", f"rc := {N}.default_server.return_code", "is_number(rc)", "rc >= 400",
           "rc <= 499", f"{N}.default_server.ssl_reject_handshake == true"],
          rep("/nginx/default_server/ssl_reject_handshake", False), rm("/nginx/default_server")),
     cfg("2.4.3", ['_all_secs_within("keepalive_timeout", 10)'], d("keepalive_timeout", ["75"])),
@@ -392,7 +392,7 @@ _nologin_shells := {"/sbin/nologin", "/usr/sbin/nologin", "/bin/nologin", "/bin/
 
 default _authorized_ports := {80, 443}
 
-_authorized_ports := {to_number(p) | some p in input.nginx.authorized_ports} if is_array(input.nginx.authorized_ports)
+_authorized_ports := {p | some p in input.nginx.authorized_ports; is_number(p)} if is_array(input.nginx.authorized_ports)
 
 # 3.1: a log format carrying who/what/when; nginx's built-in "combined" format qualifies
 _detailed_format(f) if {
@@ -424,6 +424,36 @@ _error_log_level_too_high(toks) if {
 _https_or_redirect(s) if s.ssl == true
 
 _https_or_redirect(s) if s.redirects_to_https == true
+
+# Typed evidence. A yes/no fact of a server block is a boolean and a port or a status code is a number: a value
+# of another type ("true", "443") is reported under the recommendation that reads it, whichever fact decides.
+_v_ssl_tls contains sprintf("4.1.1: evidence invalid — nginx.servers[%d].%s is not a boolean (got %s)", [i, k, type_name(s[k])]) if {
+	_applies("4.1.1")
+	some i, s in input.nginx.servers
+	is_object(s)
+	some k in ["ssl", "redirects_to_https"]
+	object.get(s, k, null) != null
+	not is_boolean(s[k])
+}
+
+_v_ssl_tls contains sprintf("4.1.1: evidence invalid — nginx.servers[%d] is not an object (got %s)", [i, type_name(s)]) if {
+	_applies("4.1.1")
+	some i, s in input.nginx.servers
+	not is_object(s)
+}
+
+_v_configuration contains sprintf("2.4.1: evidence invalid — nginx.listen_ports[%d] is not a number (got %s)", [i, type_name(p)]) if {
+	_applies("2.4.1")
+	some i, p in input.nginx.listen_ports
+	not is_number(p)
+}
+
+_v_configuration contains sprintf("2.4.2: evidence invalid — nginx.default_server.return_code is not a number (got %s)", [type_name(rc)]) if {
+	_applies("2.4.2")
+	rc := input.nginx.default_server.return_code
+	rc != null
+	not is_number(rc)
+}
 
 _header_name(h) := lower(_first(h))
 
