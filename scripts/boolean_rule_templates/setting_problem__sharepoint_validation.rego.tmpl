@@ -1,0 +1,11 @@
+# Variant setting_problem__sharepoint_validation: first registered from benchmarks/cis/saas/m365/sharepoint_validation.rego (root rule _setting_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.setting_problem__sharepoint_validation
+
+import rego.v1
+
+_setting_problem(field, kind) := sprintf("evidence invalid — %s is not a %s (got %s)", [field, kind, type_name(v)]) if {
+	v := object.get(input, field, null)
+	v != null
+} else := sprintf("evidence missing — %s not collected", [field])

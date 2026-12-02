@@ -84,6 +84,28 @@
     "variant": "bool_problem__storage_encryption_validation"
    }
   ],
+  "benchmarks/cis/saas/m365/identity_validation.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__identity_validation"
+   },
+   {
+    "root": "_pim_problem",
+    "variant": "pim_problem__identity_validation"
+   }
+  ],
+  "benchmarks/cis/saas/m365/purview_validation.rego": [
+   {
+    "root": "_audit_log_problem",
+    "variant": "pim_problem__identity_validation"
+   }
+  ],
+  "benchmarks/cis/saas/m365/sharepoint_validation.rego": [
+   {
+    "root": "_setting_problem",
+    "variant": "setting_problem__sharepoint_validation"
+   }
+  ],
   "benchmarks/cis/saas/m365_v7/admin_center_validation.rego": [
    {
     "root": "_sign_in_readable",
@@ -243,43 +265,43 @@
   "benchmarks/scuba/m365/aad_validation.rego": [
    {
     "root": "_finding",
-    "variant": "finding__aad_validation"
+    "variant": "finding__aad_validation_0213ce"
    }
   ],
   "benchmarks/scuba/m365/exo_validation.rego": [
    {
     "root": "_finding",
-    "variant": "finding__aad_validation"
+    "variant": "finding__aad_validation_0213ce"
    }
   ],
   "benchmarks/scuba/m365/powerbi_validation.rego": [
    {
     "root": "_finding",
-    "variant": "finding__aad_validation"
+    "variant": "finding__aad_validation_0213ce"
    }
   ],
   "benchmarks/scuba/m365/powerplatform_validation.rego": [
    {
     "root": "_finding",
-    "variant": "finding__aad_validation"
+    "variant": "finding__aad_validation_0213ce"
    }
   ],
   "benchmarks/scuba/m365/securitysuite_validation.rego": [
    {
     "root": "_finding",
-    "variant": "finding__aad_validation"
+    "variant": "finding__aad_validation_0213ce"
    }
   ],
   "benchmarks/scuba/m365/sharepoint_validation.rego": [
    {
     "root": "_finding",
-    "variant": "finding__aad_validation"
+    "variant": "finding__aad_validation_0213ce"
    }
   ],
   "benchmarks/scuba/m365/teams_validation.rego": [
    {
     "root": "_finding",
-    "variant": "finding__aad_validation"
+    "variant": "finding__aad_validation_0213ce"
    }
   ],
   "benchmarks/stig/openshift_4/core.rego": [
@@ -1758,6 +1780,12 @@
     "variant": "problem__glba_main"
    }
   ],
+  "frameworks/sovereignty/digital_sovereignty/data_residency.rego": [
+   {
+    "root": "_regulated_flag_problem",
+    "variant": "regulated_flag_problem__data_residency"
+   }
+  ],
   "governance/iso_42001/iso_42001_main.rego": [
    {
     "root": "_finding",
@@ -1935,6 +1963,11 @@
    "root": "_bool_problem",
    "template": "bool_problem__fedramp_main.rego.tmpl"
   },
+  "bool_problem__identity_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365/identity_validation.rego",
+   "root": "_bool_problem",
+   "template": "bool_problem__identity_validation.rego.tmpl"
+  },
   "bool_problem__installation_patches": {
    "description": "first registered from benchmarks/cis/databases/oracle_legacy/modules/installation_patches.rego",
    "root": "_bool_problem",
@@ -1984,6 +2017,11 @@
    "description": "_finding(text, path) for the CISA SCuBA M365 modules: false / not collected / must be true or false",
    "root": "_finding",
    "template": "finding__aad_validation.rego.tmpl"
+  },
+  "finding__aad_validation_0213ce": {
+   "description": "first registered from benchmarks/scuba/m365/aad_validation.rego",
+   "root": "_finding",
+   "template": "finding__aad_validation_0213ce.rego.tmpl"
   },
   "finding__csa_ccm_application_security": {
    "description": "_finding(text, path) + _fact: the plain finding for false, evidence missing for null, evidence invalid (not a boolean) otherwise (CSA CCM, HITRUST)",
@@ -2035,6 +2073,11 @@
    "root": "_none_boolean",
    "template": "none_boolean__sc_controls.rego.tmpl"
   },
+  "pim_problem__identity_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365/identity_validation.rego",
+   "root": "_pim_problem",
+   "template": "pim_problem__identity_validation.rego.tmpl"
+  },
   "problem__financial_application_controls": {
    "description": "first registered from frameworks/financial/sox/application_controls/financial_application_controls.rego",
    "root": "_problem",
@@ -2050,6 +2093,11 @@
    "root": "_profile_problem",
    "template": "profile_problem__cis_amazon_linux_2023_complete.rego.tmpl"
   },
+  "regulated_flag_problem__data_residency": {
+   "description": "first registered from frameworks/sovereignty/digital_sovereignty/data_residency.rego",
+   "root": "_regulated_flag_problem",
+   "template": "regulated_flag_problem__data_residency.rego.tmpl"
+  },
   "role_problem__iso_42001_main": {
    "description": "first registered from governance/iso_42001/iso_42001_main.rego",
    "root": "_role_problem",
@@ -2064,6 +2112,11 @@
    "description": "first registered from benchmarks/cis/windows_10_modular/lib.rego",
    "root": "_selector_problem",
    "template": "selector_problem__lib.rego.tmpl"
+  },
+  "setting_problem__sharepoint_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365/sharepoint_validation.rego",
+   "root": "_setting_problem",
+   "template": "setting_problem__sharepoint_validation.rego.tmpl"
   },
   "setting_readable__entra_validation": {
    "description": "first registered from benchmarks/cis/saas/m365_v7/entra_validation.rego | _flag reads the strings \"True\"/\"False\" as booleans because Entra directory settings arrive as strings (entra_validation.rego documents it at _flag). A string \"true\" therefore reads as true here; the harness reports no failure for this module, so there is no accepted-list line. Left as is by decision 2026-11-27.",
