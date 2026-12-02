@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [linux, rhel]
 #   coverage:
-#     checks: 14
+#     checks: 20
 #     cited: 4
 #     density: sized
 #     basis: size

@@ -50,14 +50,14 @@
 #   source: aac
 #   domains: [git]
 #   coverage:
-#     checks: 4
-#     cited: 3
+#     checks: 9
+#     cited: 4
 #     density: gate
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.5.0
 package aac.repo.install_hygiene
 
 import rego.v1

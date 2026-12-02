@@ -264,7 +264,7 @@
        {
         "id": "cis_databases-CIS-2.2_obj.3",
         "name": "assessment-objective",
-        "prose": "Unified Auditing is not enabled (recommended for Oracle 12c+)"
+        "prose": "Unified Auditing is not enabled (recommended for Oracle 12c+)%s"
        },
        {
         "id": "cis_databases-CIS-2.2_obj.4",
@@ -279,7 +279,7 @@
        {
         "id": "cis_databases-CIS-2.2_obj.6",
         "name": "assessment-objective",
-        "prose": "Network encryption is not enabled (sqlnet.ora SQLNET.ENCRYPTION_SERVER)"
+        "prose": "Network encryption is not enabled (sqlnet.ora SQLNET.ENCRYPTION_SERVER)%s"
        },
        {
         "id": "cis_databases-CIS-2.2_obj.7",
@@ -630,6 +630,11 @@
         "id": "cis_databases-CIS-2.2.10_obj.1",
         "name": "assessment-objective",
         "prose": "SEC_MAX_FAILED_LOGIN_ATTEMPTS is 0 (unlimited login attempts allowed)"
+       },
+       {
+        "id": "cis_databases-CIS-2.2.10_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — SEC_MAX_FAILED_LOGIN_ATTEMPTS is not a number (got %s)"
        }
       ],
       "class": "security"
@@ -1345,6 +1350,294 @@
     ],
     "controls": [
      {
+      "id": "cis_databases-cis_oracle.user_account_management-1",
+      "title": "CIS %s: evidence invalid — %s is not a list (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_oracle.user_account_management#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_oracle.user_account_management#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.user_account_management"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-cis_oracle.user_account_management-1_stmt",
+        "name": "statement",
+        "prose": "CIS %s: evidence invalid — %s is not a list (got %s)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-cis_oracle.user_account_management-2",
+      "title": "CIS %s: evidence invalid — %s[%d] is not an object (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_oracle.user_account_management#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_oracle.user_account_management#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.user_account_management"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-cis_oracle.user_account_management-2_stmt",
+        "name": "statement",
+        "prose": "CIS %s: evidence invalid — %s[%d] is not an object (got %s)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-cis_oracle.user_account_management-3",
+      "title": "CIS %s: evidence missing — %s not collected",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_oracle.user_account_management#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_oracle.user_account_management#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.user_account_management"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-cis_oracle.user_account_management-3_stmt",
+        "name": "statement",
+        "prose": "CIS %s: evidence missing — %s not collected"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-CIS-3.2",
+      "title": "evidence missing — password_profiles not collected",
+      "props": [
+       {
+        "name": "label",
+        "value": "CIS 3.2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CIS 3.2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.user_account_management"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-CIS-3.2_stmt",
+        "name": "statement",
+        "prose": "evidence missing — password_profiles not collected"
+       },
+       {
+        "id": "cis_databases-CIS-3.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — %s of profile '%s' not collected"
+       },
+       {
+        "id": "cis_databases-CIS-3.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — %s of profile '%s' is not a number, UNLIMITED or DEFAULT (got %s)"
+       },
+       {
+        "id": "cis_databases-CIS-3.2_obj.3",
+        "name": "assessment-objective",
+        "prose": "DEFAULT profile has PASSWORD_LIFE_TIME=UNLIMITED (passwords never expire)"
+       },
+       {
+        "id": "cis_databases-CIS-3.2_obj.4",
+        "name": "assessment-objective",
+        "prose": "Profile '%s' allows unlimited password reuse"
+       },
+       {
+        "id": "cis_databases-CIS-3.2_obj.5",
+        "name": "assessment-objective",
+        "prose": "Profile '%s' has PASSWORD_LIFE_TIME=%s days (should be 90 or less)"
+       },
+       {
+        "id": "cis_databases-CIS-3.2_obj.6",
+        "name": "assessment-objective",
+        "prose": "Profile '%s' has PASSWORD_GRACE_TIME=%s days (should be 5 or less)"
+       },
+       {
+        "id": "cis_databases-CIS-3.2_obj.7",
+        "name": "assessment-objective",
+        "prose": "Profile '%s' has FAILED_LOGIN_ATTEMPTS=%s (should be 5 or less)"
+       },
+       {
+        "id": "cis_databases-CIS-3.2_obj.8",
+        "name": "assessment-objective",
+        "prose": "Profile '%s' has PASSWORD_LOCK_TIME=%s (should be 1 day or UNLIMITED)"
+       },
+       {
+        "id": "cis_databases-CIS-3.2_obj.9",
+        "name": "assessment-objective",
+        "prose": "Profile '%s' has no password complexity function (PASSWORD_VERIFY_FUNCTION=NULL)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-CIS-3.6",
+      "title": "evidence missing — public_privileges not collected",
+      "props": [
+       {
+        "name": "label",
+        "value": "CIS 3.6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CIS 3.6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.user_account_management"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-CIS-3.6_stmt",
+        "name": "statement",
+        "prose": "evidence missing — public_privileges not collected"
+       },
+       {
+        "id": "cis_databases-CIS-3.6_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — public_privileges.granted_privileges / dangerous_privileges not collected"
+       },
+       {
+        "id": "cis_databases-CIS-3.6_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — public_privileges is not an object (got %s)"
+       },
+       {
+        "id": "cis_databases-CIS-3.6_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — public_privileges.%s is not a list (got %s)"
+       },
+       {
+        "id": "cis_databases-CIS-3.6_obj.4",
+        "name": "assessment-objective",
+        "prose": "Dangerous privilege '%s' is granted to PUBLIC (should be revoked)"
+       },
+       {
+        "id": "cis_databases-CIS-3.6_obj.5",
+        "name": "assessment-objective",
+        "prose": "CRITICAL: '%s' is granted to PUBLIC"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-CIS-3.3",
+      "title": "evidence missing — sysdba_privilege of account '%s' not collected",
+      "props": [
+       {
+        "name": "label",
+        "value": "CIS 3.3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CIS 3.3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.user_account_management"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-CIS-3.3_stmt",
+        "name": "statement",
+        "prose": "evidence missing — sysdba_privilege of account '%s' not collected"
+       },
+       {
+        "id": "cis_databases-CIS-3.3_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — sysdba_privilege of account '%s' is not a boolean (got %s)"
+       },
+       {
+        "id": "cis_databases-CIS-3.3_obj.2",
+        "name": "assessment-objective",
+        "prose": "Privileged account '%s' has old password (last changed: %s)%s"
+       },
+       {
+        "id": "cis_databases-CIS-3.3_obj.3",
+        "name": "assessment-objective",
+        "prose": "Account '%s' has DBA role granted directly (should use custom roles)"
+       },
+       {
+        "id": "cis_databases-CIS-3.3_obj.4",
+        "name": "assessment-objective",
+        "prose": "Account '%s' has SYSDBA using password authentication (should use OS or certificate auth)"
+       }
+      ],
+      "class": "security"
+     },
+     {
       "id": "cis_databases-CIS-3.1",
       "title": "Default account '%s' is OPEN (should be LOCKED or DROPPED)",
       "props": [
@@ -1377,118 +1670,12 @@
        {
         "id": "cis_databases-CIS-3.1_obj.1",
         "name": "assessment-objective",
-        "prose": "Default account '%s' has never changed password (CRITICAL: using default password)"
+        "prose": "Default account '%s' has never changed password (CRITICAL: using default password)%s"
        },
        {
         "id": "cis_databases-CIS-3.1_obj.2",
         "name": "assessment-objective",
         "prose": "Default Oracle account '%s' is OPEN (should be LOCKED)"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_databases-CIS-3.2",
-      "title": "DEFAULT profile has PASSWORD_LIFE_TIME=UNLIMITED (passwords never expire)",
-      "props": [
-       {
-        "name": "label",
-        "value": "CIS 3.2"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "CIS 3.2"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_oracle.user_account_management"
-       }
-      ],
-      "links": [
-       {
-        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_databases-CIS-3.2_stmt",
-        "name": "statement",
-        "prose": "DEFAULT profile has PASSWORD_LIFE_TIME=UNLIMITED (passwords never expire)"
-       },
-       {
-        "id": "cis_databases-CIS-3.2_obj.1",
-        "name": "assessment-objective",
-        "prose": "Profile '%s' allows unlimited password reuse"
-       },
-       {
-        "id": "cis_databases-CIS-3.2_obj.2",
-        "name": "assessment-objective",
-        "prose": "Profile '%s' has PASSWORD_LIFE_TIME=%s days (should be 90 or less)"
-       },
-       {
-        "id": "cis_databases-CIS-3.2_obj.3",
-        "name": "assessment-objective",
-        "prose": "Profile '%s' has PASSWORD_GRACE_TIME=%s days (should be 5 or less)"
-       },
-       {
-        "id": "cis_databases-CIS-3.2_obj.4",
-        "name": "assessment-objective",
-        "prose": "Profile '%s' has FAILED_LOGIN_ATTEMPTS=%s (should be 5 or less)"
-       },
-       {
-        "id": "cis_databases-CIS-3.2_obj.5",
-        "name": "assessment-objective",
-        "prose": "Profile '%s' has PASSWORD_LOCK_TIME=%s (should be 1 day or UNLIMITED)"
-       },
-       {
-        "id": "cis_databases-CIS-3.2_obj.6",
-        "name": "assessment-objective",
-        "prose": "Profile '%s' has no password complexity function (PASSWORD_VERIFY_FUNCTION=NULL)"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_databases-CIS-3.3",
-      "title": "Privileged account '%s' has old password (last changed: %s)",
-      "props": [
-       {
-        "name": "label",
-        "value": "CIS 3.3"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "CIS 3.3"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_oracle.user_account_management"
-       }
-      ],
-      "links": [
-       {
-        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_databases-CIS-3.3_stmt",
-        "name": "statement",
-        "prose": "Privileged account '%s' has old password (last changed: %s)"
-       },
-       {
-        "id": "cis_databases-CIS-3.3_obj.1",
-        "name": "assessment-objective",
-        "prose": "Account '%s' has DBA role granted directly (should use custom roles)"
-       },
-       {
-        "id": "cis_databases-CIS-3.3_obj.2",
-        "name": "assessment-objective",
-        "prose": "Account '%s' has SYSDBA using password authentication (should use OS or certificate auth)"
        }
       ],
       "class": "security"
@@ -1570,44 +1757,6 @@
         "id": "cis_databases-CIS-3.5_stmt",
         "name": "statement",
         "prose": "ANONYMOUS account is OPEN (should be LOCKED - allows anonymous HTTP access)"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_databases-CIS-3.6",
-      "title": "Dangerous privilege '%s' is granted to PUBLIC (should be revoked)",
-      "props": [
-       {
-        "name": "label",
-        "value": "CIS 3.6"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "CIS 3.6"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_oracle.user_account_management"
-       }
-      ],
-      "links": [
-       {
-        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_databases-CIS-3.6_stmt",
-        "name": "statement",
-        "prose": "Dangerous privilege '%s' is granted to PUBLIC (should be revoked)"
-       },
-       {
-        "id": "cis_databases-CIS-3.6_obj.1",
-        "name": "assessment-objective",
-        "prose": "CRITICAL: '%s' is granted to PUBLIC"
        }
       ],
       "class": "security"

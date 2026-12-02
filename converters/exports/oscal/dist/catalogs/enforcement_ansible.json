@@ -131,7 +131,60 @@
        {
         "id": "enforcement_ansible-AAC-ANS-002_obj.1",
         "name": "assessment-objective",
+        "prose": "%s: play %d has a name that is not a string (got %s)"
+       },
+       {
+        "id": "enforcement_ansible-AAC-ANS-002_obj.2",
+        "name": "assessment-objective",
         "prose": "%s: play %d has no name"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_ansible-AAC-ANS-000",
+      "title": "%s: play %d is not a mapping (got %s) — it was not evaluated",
+      "props": [
+       {
+        "name": "label",
+        "value": "AAC-ANS-000"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AAC-ANS-000"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "aac.repo.hygiene"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bce142b5-f7a7-5806-8229-c57a77f50a56",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_ansible-AAC-ANS-000_stmt",
+        "name": "statement",
+        "prose": "%s: play %d is not a mapping (got %s) — it was not evaluated"
+       },
+       {
+        "id": "enforcement_ansible-AAC-ANS-000_obj.1",
+        "name": "assessment-objective",
+        "prose": "%s: play %d: %s is not a list (got %s) — its tasks were not evaluated"
+       },
+       {
+        "id": "enforcement_ansible-AAC-ANS-000_obj.2",
+        "name": "assessment-objective",
+        "prose": "%s: play %d: %s[%d] is not a mapping (got %s) — it was not evaluated"
+       },
+       {
+        "id": "enforcement_ansible-AAC-ANS-000_obj.3",
+        "name": "assessment-objective",
+        "prose": "%s: no plays evaluated — input.plays is missing, not an array, or empty"
        }
       ],
       "class": "enforcement"
@@ -169,6 +222,11 @@
        {
         "id": "enforcement_ansible-AAC-ANS-003_obj.1",
         "name": "assessment-objective",
+        "prose": "%s: evidence invalid — address denylist entry %d is not a non-empty string (got %s), so it was not checked"
+       },
+       {
+        "id": "enforcement_ansible-AAC-ANS-003_obj.2",
+        "name": "assessment-objective",
         "prose": "%s: evidence missing — no address denylist supplied (input.lab_addresses or data.aac.hygiene.lab_addresses), so lab addresses were not checked"
        }
       ],
@@ -203,39 +261,6 @@
         "id": "enforcement_ansible-AAC-ANS-004_stmt",
         "name": "statement",
         "prose": "%s: task '%s' writes to compliance_results without naming a framework — evidence that cannot say which standard it is for is not evidence"
-       }
-      ],
-      "class": "enforcement"
-     },
-     {
-      "id": "enforcement_ansible-AAC-ANS-000",
-      "title": "%s: no plays evaluated — input.plays is missing, not an array, or empty",
-      "props": [
-       {
-        "name": "label",
-        "value": "AAC-ANS-000"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "AAC-ANS-000"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "aac.repo.hygiene"
-       }
-      ],
-      "links": [
-       {
-        "href": "#bce142b5-f7a7-5806-8229-c57a77f50a56",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "enforcement_ansible-AAC-ANS-000_stmt",
-        "name": "statement",
-        "prose": "%s: no plays evaluated — input.plays is missing, not an array, or empty"
        }
       ],
       "class": "enforcement"

@@ -8,6 +8,38 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed — bad-input backlog, third batch: the long tail (CIS, STIG, gates, NERC CIP, GEISA and others) (2026-12-02)
+`scripts/bad_input_section_known_failures.txt` goes from 442 entries to 9: six CRA entries that wait on the Art. 32
+vocabulary, and three of `git_audit.playbook_documentation` under `enforcement/git/` (protected path, not edited).
+- **Reports defined with no input document** (they were undefined, or `compliant: true`): 28 Ubuntu 20.04 / Debian 11
+  section modules, IEC 62443 (9), NCSC CAF (7), GEISA (3), NERC CIP-002 / CIP-014, Oracle legacy, `supply_chain.slsa`,
+  `supply_chain.coverage`, `ami.device.compliance`, `eu_ai_act.transparency`. `sentinel.kubernetes` denies a request
+  with no input document.
+- **CIS Ubuntu 20.04 / Debian 11. Stricter:** a collector's own summary flag no longer outvotes its count
+  (`world_writable.compliant: true` with `count > 0`, `ip_forwarding.ipv4_compliant: true` with forwarding on); a
+  filesystem row with `loaded: true` or `disabled: false` fails whatever its `compliant` says; tallies must be
+  numbers, repository and key lists must be lists, an AppArmor profile mode outside the known set is a finding.
+- **CIS RHEL 8/9, Rocky 8/9:** firewalld backend, LogDenied and zone target pass only on their valid values
+  (generator changed to match). `cis_rhel9.certificate_validation` requires `certificates.system_certs` and
+  `crypto_policy`; `cis_rhel9.authorized_keys` fails closed on a null or mistyped section.
+- **CIS databases and web servers. Stricter:** `cis_oracle.user_account_management` requires every account
+  collection (lists; empty is accepted except `password_profiles`) and types its flags and limits;
+  `cis_oracle.database_parameters` passes its two flags only as boolean `true`; NGINX 1.20 ports and return code
+  must be JSON numbers; Apache 2.4 `vhosts` must be a list; FortiGate admin ports must be numbers and 2.4.8 exempts
+  only `deny`; MySQL 8 privilege columns must be "Y" or "N"; PostgreSQL 13 to 15 `connection_limit` must be a number.
+  `cis_windows_server_2022_legacy.compliant` is `false`, not undefined, on a host with findings. NGINX, Apache and
+  FortiGate generators changed to match; not re-run (CIS workbook).
+- **Gating policies. Malformed requests are refused:** `enforcement.terraform.plan` (a resource change without
+  `type`, `address`, `change`, `actions` or `after` is AAC-TF-000; `resource_changes: null` is refused; `encrypted`
+  passes only as `true`), `cicd.pipeline` (jobs need steps or a reusable `uses`), `aac.repo.hygiene`,
+  `aac.repo.install_hygiene` (AAC-CFG-000 on malformed input), `finops.tagging` (a resource without `id` or `type`
+  is reported by position; it used to pass).
+- **GEISA:** `discovery_response.pillars.vee` and `manifest.applicationId` are required. **NERC CIP-002 / -003 /
+  -014:** inventory attributes must hold something; a row without a valid impact categorization makes every part
+  of CIP-003 apply. **STIG RHEL 8 services:** `services.<unit>: false` is Open.
+- 258 lines added to `scripts/bad_input_accepted.txt` (reviewed cases with reasons; some are patterns); two `sentinel_kubernetes.main`
+  lines removed because a new fixture shows the fact scored.
+
 ### Fixed — bad-input backlog, second batch: NIST 800-53, CRA, digital sovereignty, CIS M365 (deprecated tree), SCuBA (2026-12-02)
 `scripts/bad_input_section_known_failures.txt` goes from 703 entries to 442.
 - **NIST SP 800-53 (15 family modules).** A query with no input document returned `compliant: true` in CM, PT, RA,

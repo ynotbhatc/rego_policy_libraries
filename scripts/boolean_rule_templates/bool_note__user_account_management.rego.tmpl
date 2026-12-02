@@ -1,0 +1,11 @@
+# Variant bool_note__user_account_management: first registered from benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego (root rule _bool_note).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.bool_note__user_account_management
+
+import rego.v1
+
+_bool_note(obj, field) := sprintf(" [evidence invalid: %s is not a boolean (got %s)]", [field, type_name(obj[field])]) if {
+	object.get(obj, field, null) != null
+	not is_boolean(obj[field])
+} else := ""

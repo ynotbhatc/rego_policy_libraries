@@ -778,7 +778,7 @@
      }
     },
     "transparency": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in eu_ai_act_transparency.rego.",
      "type": "object",
      "properties": {
       "biometric_categorization": {

@@ -10,14 +10,14 @@
 #   source: nist
 #   domains: [supply-chain, us-federal]
 #   coverage:
-#     checks: 1
+#     checks: 2
 #     cited: 1
 #     density: overlay
 #     basis: role
 #     tested: true
 #     entrypoint: report
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.5.0
 package supply_chain.scrm_800_161
 
 import rego.v1

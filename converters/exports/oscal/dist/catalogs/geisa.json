@@ -430,7 +430,7 @@
      },
      {
       "id": "geisa-governance.geisa.adm-12",
-      "title": "GEISA: FAIL-CLOSED - facts 'input.lwm2m' were not supplied; this module cannot be evaluated and is reported non-compliant",
+      "title": "ADM: evidence missing - manifest.applicationId not collected; Object9 pkg_name cannot be matched to the manifest",
       "props": [
        {
         "name": "label",
@@ -455,6 +455,72 @@
       "parts": [
        {
         "id": "geisa-governance.geisa.adm-12_stmt",
+        "name": "statement",
+        "prose": "ADM: evidence missing - manifest.applicationId not collected; Object9 pkg_name cannot be matched to the manifest"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "geisa-governance.geisa.adm-13",
+      "title": "ADM: evidence invalid - manifest.applicationId is not a string (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "governance.geisa.adm#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "governance.geisa.adm#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "governance.geisa.adm"
+       }
+      ],
+      "links": [
+       {
+        "href": "#37b68fc1-111a-56f0-aa17-d59b05bd33f8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "geisa-governance.geisa.adm-13_stmt",
+        "name": "statement",
+        "prose": "ADM: evidence invalid - manifest.applicationId is not a string (got %s)"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "geisa-governance.geisa.adm-14",
+      "title": "GEISA: FAIL-CLOSED - facts 'input.lwm2m' were not supplied; this module cannot be evaluated and is reported non-compliant",
+      "props": [
+       {
+        "name": "label",
+        "value": "governance.geisa.adm#14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "governance.geisa.adm#14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "governance.geisa.adm"
+       }
+      ],
+      "links": [
+       {
+        "href": "#37b68fc1-111a-56f0-aa17-d59b05bd33f8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "geisa-governance.geisa.adm-14_stmt",
         "name": "statement",
         "prose": "GEISA: FAIL-CLOSED - facts 'input.lwm2m' were not supplied; this module cannot be evaluated and is reported non-compliant"
        }
@@ -3490,6 +3556,72 @@
         "id": "geisa-governance.geisa.vee-4_stmt",
         "name": "statement",
         "prose": "GEISA: FAIL-CLOSED - facts 'input.container' were not supplied; this module cannot be evaluated and is reported non-compliant"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "geisa-governance.geisa.vee-5",
+      "title": "VEE: evidence missing - discovery_response.pillars.vee not collected",
+      "props": [
+       {
+        "name": "label",
+        "value": "governance.geisa.vee#5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "governance.geisa.vee#5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "governance.geisa.vee"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ae39e3b-f843-5cb7-923f-3878d50851a0",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "geisa-governance.geisa.vee-5_stmt",
+        "name": "statement",
+        "prose": "VEE: evidence missing - discovery_response.pillars.vee not collected"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "geisa-governance.geisa.vee-6",
+      "title": "VEE: evidence invalid - discovery_response.pillars.vee is not a boolean (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "governance.geisa.vee#6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "governance.geisa.vee#6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "governance.geisa.vee"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ae39e3b-f843-5cb7-923f-3878d50851a0",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "geisa-governance.geisa.vee-6_stmt",
+        "name": "statement",
+        "prose": "VEE: evidence invalid - discovery_response.pillars.vee is not a boolean (got %s)"
        }
       ],
       "class": "governance"

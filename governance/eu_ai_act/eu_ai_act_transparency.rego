@@ -6,7 +6,7 @@
 #   source: eu
 #   domains: [ai, eu]
 #   coverage:
-#     checks: 22
+#     checks: 25
 #     cited: 7
 #     density: sized
 #     basis: size

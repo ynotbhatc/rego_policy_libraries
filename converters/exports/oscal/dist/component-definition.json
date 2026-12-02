@@ -57493,7 +57493,7 @@
      {
       "uuid": "fb6e1451-97c4-5819-8d32-6cec1efca4e9",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cis_databases.json",
-      "description": "Controls of cis_databases evaluated by the Rego Policy Libraries (39 controls, 5 Rego modules).",
+      "description": "Controls of cis_databases evaluated by the Rego Policy Libraries (42 controls, 5 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -58278,13 +58278,63 @@
         ]
        },
        {
-        "uuid": "dded4309-0c60-5423-a516-7e2e8334866f",
-        "control-id": "cis_databases-CIS-3.1",
-        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): Default account '%s' is OPEN (should be LOCKED or DROPPED)",
+        "uuid": "f15d4975-118c-51a1-ae89-c9e05edb3109",
+        "control-id": "cis_databases-cis_oracle.user_account_management-1",
+        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): CIS %s: evidence invalid — %s is not a list (got %s)",
         "props": [
          {
           "name": "label",
-          "value": "CIS 3.1"
+          "value": "cis_oracle.user_account_management#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_oracle.user_account_management"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d3c53643-caba-5b2c-aa16-95bd7ffb64c0",
+        "control-id": "cis_databases-cis_oracle.user_account_management-2",
+        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): CIS %s: evidence invalid — %s[%d] is not an object (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_oracle.user_account_management#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_oracle.user_account_management"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9db8de9e-1eb5-5670-b817-b83b2ea75bdc",
+        "control-id": "cis_databases-cis_oracle.user_account_management-3",
+        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): CIS %s: evidence missing — %s not collected",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_oracle.user_account_management#3"
          },
          {
           "name": "rego-package",
@@ -58305,7 +58355,7 @@
        {
         "uuid": "4792ee76-05b8-5691-982e-7bbb9464e750",
         "control-id": "cis_databases-CIS-3.2",
-        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): DEFAULT profile has PASSWORD_LIFE_TIME=UNLIMITED (passwords never expire)",
+        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): evidence missing — password_profiles not collected",
         "props": [
          {
           "name": "label",
@@ -58328,13 +58378,63 @@
         ]
        },
        {
+        "uuid": "594a3feb-51c8-5e4c-aca0-7933b6ae104a",
+        "control-id": "cis_databases-CIS-3.6",
+        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): evidence missing — public_privileges not collected",
+        "props": [
+         {
+          "name": "label",
+          "value": "CIS 3.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_oracle.user_account_management"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "ef54b129-a1df-520d-8942-c5b9b919d8ad",
         "control-id": "cis_databases-CIS-3.3",
-        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): Privileged account '%s' has old password (last changed: %s)",
+        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): evidence missing — sysdba_privilege of account '%s' not collected",
         "props": [
          {
           "name": "label",
           "value": "CIS 3.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_oracle.user_account_management"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dded4309-0c60-5423-a516-7e2e8334866f",
+        "control-id": "cis_databases-CIS-3.1",
+        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): Default account '%s' is OPEN (should be LOCKED or DROPPED)",
+        "props": [
+         {
+          "name": "label",
+          "value": "CIS 3.1"
          },
          {
           "name": "rego-package",
@@ -58385,31 +58485,6 @@
          {
           "name": "label",
           "value": "CIS 3.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_oracle.user_account_management"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "594a3feb-51c8-5e4c-aca0-7933b6ae104a",
-        "control-id": "cis_databases-CIS-3.6",
-        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): Dangerous privilege '%s' is granted to PUBLIC (should be revoked)",
-        "props": [
-         {
-          "name": "label",
-          "value": "CIS 3.6"
          },
          {
           "name": "rego-package",
@@ -58482,7 +58557,7 @@
      {
       "uuid": "3d6a1216-cbcc-5ab8-8b37-ccf0f4626d0e",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cis_debian_11.json",
-      "description": "Controls of cis_debian_11 evaluated by the Rego Policy Libraries (218 controls, 15 Rego modules).",
+      "description": "Controls of cis_debian_11 evaluated by the Rego Policy Libraries (223 controls, 15 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -60492,6 +60567,31 @@
         ]
        },
        {
+        "uuid": "5e2863c9-59ae-5821-b50c-5dee651d6f98",
+        "control-id": "cis_debian_11-cis_debian_11.initial_setup-1",
+        "description": "Evaluated by Rego package cis_debian_11.initial_setup (benchmarks/cis/debian_11/initial_setup_validation.rego): CIS %s: evidence missing — initial_setup.%s is not a list (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.initial_setup#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.initial_setup"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/initial_setup_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "fbd25699-dc5d-51cc-a706-e80b307e30da",
         "control-id": "cis_debian_11-CIS-1.2.1",
         "description": "Evaluated by Rego package cis_debian_11.initial_setup (benchmarks/cis/debian_11/initial_setup_validation.rego): No apt package repositories are enabled",
@@ -60767,31 +60867,6 @@
         ]
        },
        {
-        "uuid": "5e2863c9-59ae-5821-b50c-5dee651d6f98",
-        "control-id": "cis_debian_11-cis_debian_11.initial_setup-1",
-        "description": "Evaluated by Rego package cis_debian_11.initial_setup (benchmarks/cis/debian_11/initial_setup_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/initial_setup_validation.rego (package cis_debian_11.initial_setup); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_debian_11.initial_setup#1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_debian_11.initial_setup"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/debian_11/initial_setup_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "e65dce0b-0e04-5770-bf4d-23b6cf050b68",
         "control-id": "cis_debian_11-cis_debian_11.initial_setup-2",
         "description": "Evaluated by Rego package cis_debian_11.initial_setup (benchmarks/cis/debian_11/initial_setup_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/initial_setup_validation.rego (package cis_debian_11.initial_setup); see the rule body.",
@@ -60824,6 +60899,31 @@
          {
           "name": "label",
           "value": "cis_debian_11.initial_setup#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.initial_setup"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/initial_setup_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "878b77e1-0e65-5be9-aa3e-5a4a46b42b1a",
+        "control-id": "cis_debian_11-cis_debian_11.initial_setup-4",
+        "description": "Evaluated by Rego package cis_debian_11.initial_setup (benchmarks/cis/debian_11/initial_setup_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/initial_setup_validation.rego (package cis_debian_11.initial_setup); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.initial_setup#4"
          },
          {
           "name": "rego-package",
@@ -61699,6 +61799,81 @@
          {
           "name": "label",
           "value": "cis_debian_11.network#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c4447556-af02-5056-9083-1ffb8ec02b47",
+        "control-id": "cis_debian_11-cis_debian_11.network-3",
+        "description": "Evaluated by Rego package cis_debian_11.network (benchmarks/cis/debian_11/network_validation.rego): %s: evidence missing — %s is not a number (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.network#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ba42a41a-4b55-562f-b4e1-ab3c0e920776",
+        "control-id": "cis_debian_11-cis_debian_11.network-4",
+        "description": "Evaluated by Rego package cis_debian_11.network (benchmarks/cis/debian_11/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/network_validation.rego (package cis_debian_11.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.network#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6cc450f5-89d9-57ab-b176-e05c18d905d8",
+        "control-id": "cis_debian_11-cis_debian_11.network-5",
+        "description": "Evaluated by Rego package cis_debian_11.network (benchmarks/cis/debian_11/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/network_validation.rego (package cis_debian_11.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.network#5"
          },
          {
           "name": "rego-package",
@@ -63224,6 +63399,31 @@
          {
           "name": "label",
           "value": "cis_debian_11.ssh#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.ssh"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/ssh_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5eeaed69-5e68-5431-b89d-e60956d5bcb7",
+        "control-id": "cis_debian_11-cis_debian_11.ssh-2",
+        "description": "Evaluated by Rego package cis_debian_11.ssh (benchmarks/cis/debian_11/ssh_validation.rego): CIS %s: evidence missing — ssh.%s[%d] is not an object (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.ssh#2"
          },
          {
           "name": "rego-package",
@@ -101511,7 +101711,7 @@
      {
       "uuid": "dc840460-3cf4-5c82-ad43-65d9f9df7cbb",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cis_mysql.json",
-      "description": "Controls of cis_mysql evaluated by the Rego Policy Libraries (163 controls, 1 Rego modules).",
+      "description": "Controls of cis_mysql evaluated by the Rego Policy Libraries (164 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -105523,7 +105723,7 @@
        {
         "uuid": "f8fe76f3-d46a-5698-808b-1177890a8c68",
         "control-id": "cis_mysql-cis.mysql_8-5",
-        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence missing — mysql.%s.%s not collected",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence invalid — mysql.users[%d].privileges.%s must be \"Y\" or \"N\" (got %s)",
         "props": [
          {
           "name": "label",
@@ -105548,7 +105748,7 @@
        {
         "uuid": "676d99d2-f791-5b4a-baf6-160ae5132a0d",
         "control-id": "cis_mysql-cis.mysql_8-6",
-        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence invalid — mysql.%s.%s is not a boolean (got %s)",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence missing — mysql.%s.%s not collected",
         "props": [
          {
           "name": "label",
@@ -105573,11 +105773,36 @@
        {
         "uuid": "60543af6-d9ad-584f-90a1-080f64d6f2e4",
         "control-id": "cis_mysql-cis.mysql_8-7",
-        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence invalid — mysql.%s.%s must be the server value \"ON\" or \"OFF\" (got %s)",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence invalid — mysql.%s.%s is not a boolean (got %s)",
         "props": [
          {
           "name": "label",
           "value": "cis.mysql_8#7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis.mysql_8"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/mysql/cis_mysql_8.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c77907f9-b40f-582e-8a72-143f832cbd60",
+        "control-id": "cis_mysql-cis.mysql_8-8",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence invalid — mysql.%s.%s must be the server value \"ON\" or \"OFF\" (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis.mysql_8#8"
          },
          {
           "name": "rego-package",
@@ -148993,7 +149218,7 @@
      {
       "uuid": "fcc9d18e-2059-53c3-9531-e953b9d8284c",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cis_rhel_9.json",
-      "description": "Controls of cis_rhel_9 evaluated by the Rego Policy Libraries (394 controls, 20 Rego modules).",
+      "description": "Controls of cis_rhel_9 evaluated by the Rego Policy Libraries (395 controls, 20 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -151060,6 +151285,31 @@
          {
           "name": "label",
           "value": "NIST SC-17"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_rhel9.certificate_validation"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/rhel_9/certificate_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0e3d6df0-bee3-5805-b714-c4962adb84fb",
+        "control-id": "cis_rhel_9-cis_rhel9.certificate_validation-1",
+        "description": "Evaluated by Rego package cis_rhel9.certificate_validation (benchmarks/cis/rhel_9/certificate_validation.rego): NIST %s: evidence missing — certificates.%s is not a list (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_rhel9.certificate_validation#1"
          },
          {
           "name": "rego-package",
@@ -194341,7 +194591,7 @@
      {
       "uuid": "469eee73-bb9f-5119-b806-b2fbf2d7702e",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cis_ubuntu_20_04.json",
-      "description": "Controls of cis_ubuntu_20_04 evaluated by the Rego Policy Libraries (219 controls, 15 Rego modules).",
+      "description": "Controls of cis_ubuntu_20_04 evaluated by the Rego Policy Libraries (224 controls, 15 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -196301,6 +196551,31 @@
         ]
        },
        {
+        "uuid": "03e5de40-8f0f-57c5-b50c-0f8e08285a01",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-3",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.initial_setup (benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego): CIS %s: evidence missing — initial_setup.%s is not a list (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.initial_setup#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.initial_setup"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "d574f67d-3826-53ea-9a3d-6bac72edca96",
         "control-id": "cis_ubuntu_20_04-CIS-1.2.1",
         "description": "Evaluated by Rego package cis_ubuntu_20_04.initial_setup (benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego): No apt package repositories are enabled",
@@ -196601,31 +196876,6 @@
         ]
        },
        {
-        "uuid": "03e5de40-8f0f-57c5-b50c-0f8e08285a01",
-        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-3",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.initial_setup (benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_ubuntu_20_04.initial_setup#3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_ubuntu_20_04.initial_setup"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "46f9d3c1-d158-5b97-a197-81cfb9d3beff",
         "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-4",
         "description": "Evaluated by Rego package cis_ubuntu_20_04.initial_setup (benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body.",
@@ -196658,6 +196908,31 @@
          {
           "name": "label",
           "value": "cis_ubuntu_20_04.initial_setup#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.initial_setup"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3000515f-7617-5a38-a75c-dc5da0a055a3",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-6",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.initial_setup (benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.initial_setup#6"
          },
          {
           "name": "rego-package",
@@ -197558,6 +197833,81 @@
          {
           "name": "label",
           "value": "cis_ubuntu_20_04.network#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0bbc6bd3-ebda-58ed-ac19-8c9c39050e2b",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.network-3",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.network (benchmarks/cis/ubuntu_20_04/network_validation.rego): %s: evidence missing — %s is not a number (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.network#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f317cc90-6793-551f-9dce-4f51c15f6f9a",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.network-4",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.network (benchmarks/cis/ubuntu_20_04/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/network_validation.rego (package cis_ubuntu_20_04.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.network#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ed4fae9e-4ee0-5e27-9062-7c830fec51b4",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.network-5",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.network (benchmarks/cis/ubuntu_20_04/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/network_validation.rego (package cis_ubuntu_20_04.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.network#5"
          },
          {
           "name": "rego-package",
@@ -199108,6 +199458,31 @@
          {
           "name": "label",
           "value": "cis_ubuntu_20_04.ssh#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.ssh"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/ssh_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ce476de9-9a1c-5129-9ee1-9a1c365870a1",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.ssh-3",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.ssh (benchmarks/cis/ubuntu_20_04/ssh_validation.rego): CIS %s: evidence missing — ssh.%s[%d] is not an object (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.ssh#3"
          },
          {
           "name": "rego-package",
@@ -365499,6 +365874,31 @@
         ]
        },
        {
+        "uuid": "1df33230-8ffb-565f-abcd-4b5de083a1cc",
+        "control-id": "enforcement_ansible-AAC-ANS-000",
+        "description": "Evaluated by Rego package aac.repo.hygiene (enforcement/ansible/repo_hygiene.rego): %s: play %d is not a mapping (got %s) — it was not evaluated",
+        "props": [
+         {
+          "name": "label",
+          "value": "AAC-ANS-000"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "aac.repo.hygiene"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/ansible/repo_hygiene.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "94accda5-836e-5a02-af5f-0d00380a5649",
         "control-id": "enforcement_ansible-AAC-ANS-003",
         "description": "Evaluated by Rego package aac.repo.hygiene (enforcement/ansible/repo_hygiene.rego): %s: lab address %s at %v — resolve through site_config (opa_*_url, pg_host, grafana_url, aac_host)",
@@ -365531,31 +365931,6 @@
          {
           "name": "label",
           "value": "AAC-ANS-004"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "aac.repo.hygiene"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "enforcement/ansible/repo_hygiene.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "1df33230-8ffb-565f-abcd-4b5de083a1cc",
-        "control-id": "enforcement_ansible-AAC-ANS-000",
-        "description": "Evaluated by Rego package aac.repo.hygiene (enforcement/ansible/repo_hygiene.rego): %s: no plays evaluated — input.plays is missing, not an array, or empty",
-        "props": [
-         {
-          "name": "label",
-          "value": "AAC-ANS-000"
          },
          {
           "name": "rego-package",
@@ -365703,7 +366078,7 @@
      {
       "uuid": "b71a8409-fed4-53f7-b36e-b15a8c7d1b6f",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/enforcement_cicd.json",
-      "description": "Controls of enforcement_cicd evaluated by the Rego Policy Libraries (21 controls, 1 Rego modules).",
+      "description": "Controls of enforcement_cicd evaluated by the Rego Policy Libraries (27 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -365740,7 +366115,7 @@
        {
         "uuid": "e34e13da-cfdf-5566-9e1e-223183a77e4f",
         "control-id": "enforcement_cicd-cicd.pipeline-2",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Pinning: Action '%s' in job '%s' uses mutable ref '%s' — pin to full SHA (e.g. uses: %s@<sha>)",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Evidence: input.jobs is not a mapping of job name to job (got %s) — nothing was evaluated",
         "props": [
          {
           "name": "label",
@@ -365765,7 +366140,7 @@
        {
         "uuid": "cf5896a6-9a39-5851-9835-07bde644537b",
         "control-id": "enforcement_cicd-cicd.pipeline-3",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Workflow uses 'permissions: write-all' — minimize to least privilege",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Evidence: job '%s' is not a mapping (got %s) — it was not evaluated",
         "props": [
          {
           "name": "label",
@@ -365790,7 +366165,7 @@
        {
         "uuid": "982f4460-bdb8-50b2-88ff-fd8c6e20447e",
         "control-id": "enforcement_cicd-cicd.pipeline-4",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Workflow grants 'contents: write' at workflow level — restrict to job level",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Evidence: job '%s' has no steps — steps is missing, not a list, or empty, so nothing in the job was evaluated",
         "props": [
          {
           "name": "label",
@@ -365815,7 +366190,7 @@
        {
         "uuid": "811a7494-891b-5f16-a9a5-c886b98e6a9b",
         "control-id": "enforcement_cicd-cicd.pipeline-5",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Workflow grants 'packages: write' without attestation workflow justification",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Evidence: job '%s' step %d is not a mapping (got %s) — it was not evaluated",
         "props": [
          {
           "name": "label",
@@ -365840,7 +366215,7 @@
        {
         "uuid": "3e6dcbd5-41a9-5308-9c57-7b5cce55c3b4",
         "control-id": "enforcement_cicd-cicd.pipeline-6",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Job '%s' does not define explicit permissions (inherits workflow-level — should be explicit)",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Evidence: job '%s' step %d: %s is not a string (got %s) — the step was not evaluated",
         "props": [
          {
           "name": "label",
@@ -365865,7 +366240,7 @@
        {
         "uuid": "f4814034-4e0c-5239-be93-26945c7da84f",
         "control-id": "enforcement_cicd-cicd.pipeline-7",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Secrets: Potential hardcoded secret found in job '%s' step '%s' env var '%s'",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Evidence: job '%s' has no runs-on — the runner is missing or is not a string, a list of labels or a {group, labels} mapping, so runner governance was not evaluated",
         "props": [
          {
           "name": "label",
@@ -365890,7 +366265,7 @@
        {
         "uuid": "afe4a5ea-b89e-529f-b329-a4192d80bdf1",
         "control-id": "enforcement_cicd-cicd.pipeline-8",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Secrets: Job '%s' passes secret '%s' as a positional argument — use env var instead",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Pinning: Action '%s' in job '%s' uses mutable ref '%s' — pin to full SHA (e.g. uses: %s@<sha>)",
         "props": [
          {
           "name": "label",
@@ -365915,7 +366290,7 @@
        {
         "uuid": "86600fd8-c20d-58ad-8a4b-204cde4528a5",
         "control-id": "enforcement_cicd-cicd.pipeline-9",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Injection: Job '%s' step '%s' uses curl|bash/wget|sh pattern — download and verify before executing",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Workflow uses 'permissions: write-all' — minimize to least privilege",
         "props": [
          {
           "name": "label",
@@ -365940,7 +366315,7 @@
        {
         "uuid": "4a26e89c-2dba-5acc-ad4f-e36da0695948",
         "control-id": "enforcement_cicd-cicd.pipeline-10",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Injection: Job '%s' step '%s' interpolates GitHub context expression into shell run — use env var to avoid script injection",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Workflow grants 'contents: write' at workflow level — restrict to job level",
         "props": [
          {
           "name": "label",
@@ -365965,7 +366340,7 @@
        {
         "uuid": "c9dff97b-7c21-585e-ba13-d32a5ceab0f6",
         "control-id": "enforcement_cicd-cicd.pipeline-11",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Credentials: Job '%s' uses long-lived AWS access key — migrate to OIDC federation (aws-actions/configure-aws-credentials with role-to-assume)",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Workflow grants 'packages: write' without attestation workflow justification",
         "props": [
          {
           "name": "label",
@@ -365990,7 +366365,7 @@
        {
         "uuid": "f2fffea7-88ea-5367-aa8c-88c1e8670eac",
         "control-id": "enforcement_cicd-cicd.pipeline-12",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Credentials: Job '%s' uses long-lived GCP service account key JSON — migrate to Workload Identity Federation",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Job '%s' does not define explicit permissions (inherits workflow-level — should be explicit)",
         "props": [
          {
           "name": "label",
@@ -366015,7 +366390,7 @@
        {
         "uuid": "9e4ce5f8-9afa-5674-8ebb-9dab3fb90759",
         "control-id": "enforcement_cicd-cicd.pipeline-13",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Credentials: Job '%s' uses long-lived Azure service principal secret — migrate to federated identity credentials",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Secrets: Potential hardcoded secret found in job '%s' step '%s' env var '%s'",
         "props": [
          {
           "name": "label",
@@ -366040,7 +366415,7 @@
        {
         "uuid": "62d50599-28f5-5e6a-9879-c5b9f64cd446",
         "control-id": "enforcement_cicd-cicd.pipeline-14",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Deployment: Job '%s' deploys to production environment without required reviewer approval (environment.reviewers must be configured)",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Secrets: Job '%s' passes secret '%s' as a positional argument — use env var instead",
         "props": [
          {
           "name": "label",
@@ -366065,7 +366440,7 @@
        {
         "uuid": "5bddfe0a-fcc6-5a37-8f68-2c388a34acee",
         "control-id": "enforcement_cicd-cicd.pipeline-15",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Deployment: Job '%s' targets production environment but no required reviewers configured",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Injection: Job '%s' step '%s' uses curl|bash/wget|sh pattern — download and verify before executing",
         "props": [
          {
           "name": "label",
@@ -366090,7 +366465,7 @@
        {
         "uuid": "e716ddc4-b0b0-547c-9ad5-05215ac69720",
         "control-id": "enforcement_cicd-cicd.pipeline-16",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Runners: Job '%s' uses self-hosted runner without runner group restriction — specify runs-on with a named group",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Injection: Job '%s' step '%s' interpolates GitHub context expression into shell run — use env var to avoid script injection",
         "props": [
          {
           "name": "label",
@@ -366115,7 +366490,7 @@
        {
         "uuid": "2bd5b701-5ae6-5f52-9221-6acda6bd4b29",
         "control-id": "enforcement_cicd-cicd.pipeline-17",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Runners: Job '%s' uses self-hosted runner for PR from fork — potential privilege escalation (restrict to github-hosted or require approval)",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Credentials: Job '%s' uses long-lived AWS access key — migrate to OIDC federation (aws-actions/configure-aws-credentials with role-to-assume)",
         "props": [
          {
           "name": "label",
@@ -366140,7 +366515,7 @@
        {
         "uuid": "ab344031-8bc0-5b0b-9faa-e1cceca118b2",
         "control-id": "enforcement_cicd-cicd.pipeline-18",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Images: Job '%s' container '%s' uses 'latest' tag — pin to digest for reproducibility",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Credentials: Job '%s' uses long-lived GCP service account key JSON — migrate to Workload Identity Federation",
         "props": [
          {
           "name": "label",
@@ -366165,7 +366540,7 @@
        {
         "uuid": "2799c5f1-6514-5cf3-be90-7653312a0025",
         "control-id": "enforcement_cicd-cicd.pipeline-19",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Images: Job '%s' service '%s' uses 'latest' tag — pin to digest",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Credentials: Job '%s' uses long-lived Azure service principal secret — migrate to federated identity credentials",
         "props": [
          {
           "name": "label",
@@ -366190,7 +366565,7 @@
        {
         "uuid": "87e63566-e4e0-5c2a-a266-87f0b0f593fe",
         "control-id": "enforcement_cicd-cicd.pipeline-20",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Images: Job '%s' container image '%s' is from unapproved registry",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Deployment: Job '%s' deploys to production environment without required reviewer approval (environment.reviewers must be configured)",
         "props": [
          {
           "name": "label",
@@ -366215,11 +366590,161 @@
        {
         "uuid": "ed20aaea-78f1-5e6d-8d1a-eb18a009f7dd",
         "control-id": "enforcement_cicd-cicd.pipeline-21",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Dependencies: No dependency-review or SBOM generation step found in CI workflow",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Deployment: Job '%s' targets production environment but no required reviewers configured",
         "props": [
          {
           "name": "label",
           "value": "cicd.pipeline#21"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cicd.pipeline"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/cicd/cicd_pipeline.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6003a927-8960-55cd-ac1e-7a5d65f926cd",
+        "control-id": "enforcement_cicd-cicd.pipeline-22",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Runners: Job '%s' uses self-hosted runner without runner group restriction — specify runs-on with a named group",
+        "props": [
+         {
+          "name": "label",
+          "value": "cicd.pipeline#22"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cicd.pipeline"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/cicd/cicd_pipeline.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8f563567-1766-58fc-9b43-f432e2e38f9c",
+        "control-id": "enforcement_cicd-cicd.pipeline-23",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Runners: Job '%s' uses self-hosted runner for PR from fork — potential privilege escalation (restrict to github-hosted or require approval)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cicd.pipeline#23"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cicd.pipeline"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/cicd/cicd_pipeline.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "577cd671-c2cd-5ea9-83f4-b7b1c1ffb3cd",
+        "control-id": "enforcement_cicd-cicd.pipeline-24",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Images: Job '%s' container '%s' uses 'latest' tag — pin to digest for reproducibility",
+        "props": [
+         {
+          "name": "label",
+          "value": "cicd.pipeline#24"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cicd.pipeline"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/cicd/cicd_pipeline.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "03811d7f-5ae7-52f7-84dc-388f02734e6f",
+        "control-id": "enforcement_cicd-cicd.pipeline-25",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Images: Job '%s' service '%s' uses 'latest' tag — pin to digest",
+        "props": [
+         {
+          "name": "label",
+          "value": "cicd.pipeline#25"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cicd.pipeline"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/cicd/cicd_pipeline.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "20308703-a124-5324-a202-01c62b4f4555",
+        "control-id": "enforcement_cicd-cicd.pipeline-26",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Images: Job '%s' container image '%s' is from unapproved registry",
+        "props": [
+         {
+          "name": "label",
+          "value": "cicd.pipeline#26"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cicd.pipeline"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/cicd/cicd_pipeline.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3b4d9de1-b9ca-5257-a596-df174ed1531d",
+        "control-id": "enforcement_cicd-cicd.pipeline-27",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Dependencies: No dependency-review or SBOM generation step found in CI workflow",
+        "props": [
+         {
+          "name": "label",
+          "value": "cicd.pipeline#27"
          },
          {
           "name": "rego-package",
@@ -367948,7 +368473,7 @@
      {
       "uuid": "dc53a3b3-42b5-582b-882a-3900341f1f57",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/enforcement_repo.json",
-      "description": "Controls of enforcement_repo evaluated by the Rego Policy Libraries (3 controls, 1 Rego modules).",
+      "description": "Controls of enforcement_repo evaluated by the Rego Policy Libraries (4 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -367957,6 +368482,31 @@
        }
       ],
       "implemented-requirements": [
+       {
+        "uuid": "1b9aa8ee-e4df-5f71-9413-e16bdd64e4e9",
+        "control-id": "enforcement_repo-AAC-CFG-000",
+        "description": "Evaluated by Rego package aac.repo.install_hygiene (enforcement/repo/install_hygiene.rego): %s: evidence invalid — %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "AAC-CFG-000"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "aac.repo.install_hygiene"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/repo/install_hygiene.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
        {
         "uuid": "0f54eb96-0b1e-55bb-92c5-88993c3ae3d5",
         "control-id": "enforcement_repo-AAC-CFG-001",
@@ -368801,7 +369351,7 @@
      {
       "uuid": "b4bc909c-db60-56ec-922c-95f88d657a3e",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/enforcement_terraform.json",
-      "description": "Controls of enforcement_terraform evaluated by the Rego Policy Libraries (18 controls, 2 Rego modules).",
+      "description": "Controls of enforcement_terraform evaluated by the Rego Policy Libraries (22 controls, 2 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -369243,6 +369793,106 @@
          {
           "name": "label",
           "value": "enforcement.terraform.plan#14"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3a971076-3238-55df-8e2a-d5ccd40041fe",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-15",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#15"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a2a4736e-e1fd-5a7c-839f-eb81b0606cee",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-16",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#16"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "de43ad06-3417-590f-82f2-1701e4cb5304",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-17",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#17"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5cb0c457-e1b7-5f87-950d-0914dda3be11",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-18",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#18"
          },
          {
           "name": "rego-package",
@@ -376396,7 +377046,7 @@
      {
       "uuid": "31c1e4ba-be38-5223-8fa9-46d84294ae60",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/eu_ai_act.json",
-      "description": "Controls of eu_ai_act evaluated by the Rego Policy Libraries (66 controls, 6 Rego modules).",
+      "description": "Controls of eu_ai_act evaluated by the Rego Policy Libraries (67 controls, 6 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -377858,7 +378508,7 @@
        {
         "uuid": "8d2454f7-7d92-5264-b30f-8e709a0d304b",
         "control-id": "eu_ai_act-eu_ai_act.transparency-1",
-        "description": "Evaluated by Rego package eu_ai_act.transparency (governance/eu_ai_act/eu_ai_act_transparency.rego): %s: applicability not determined — transparency.%s not declared (use explicit false flags where not applicable)",
+        "description": "Evaluated by Rego package eu_ai_act.transparency (governance/eu_ai_act/eu_ai_act_transparency.rego): %s: evidence invalid — eu_ai_act.transparency.%s is not an object (got %s)",
         "props": [
          {
           "name": "label",
@@ -377883,11 +378533,36 @@
        {
         "uuid": "f7df165a-a4b1-5cf3-87bd-bf379ec92fdd",
         "control-id": "eu_ai_act-eu_ai_act.transparency-2",
-        "description": "Evaluated by Rego package eu_ai_act.transparency (governance/eu_ai_act/eu_ai_act_transparency.rego): %s: evidence invalid — eu_ai_act.transparency.%s is not a boolean (got %s)",
+        "description": "Evaluated by Rego package eu_ai_act.transparency (governance/eu_ai_act/eu_ai_act_transparency.rego): %s: applicability not determined — transparency.%s not declared (use explicit false flags where not applicable)",
         "props": [
          {
           "name": "label",
           "value": "eu_ai_act.transparency#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.transparency"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_transparency.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "783b4f28-813a-525d-a458-18b7ac8657a4",
+        "control-id": "eu_ai_act-eu_ai_act.transparency-3",
+        "description": "Evaluated by Rego package eu_ai_act.transparency (governance/eu_ai_act/eu_ai_act_transparency.rego): %s: evidence invalid — eu_ai_act.transparency.%s is not a boolean (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "eu_ai_act.transparency#3"
          },
          {
           "name": "rego-package",
@@ -381530,7 +382205,7 @@
      {
       "uuid": "f89fab19-fdef-5043-a983-70d59e32122a",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/finops.json",
-      "description": "Controls of finops evaluated by the Rego Policy Libraries (21 controls, 1 Rego modules).",
+      "description": "Controls of finops evaluated by the Rego Policy Libraries (27 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -381567,7 +382242,7 @@
        {
         "uuid": "be93aed0-1ee9-57a9-b6b8-b87ea10a1484",
         "control-id": "finops-finops.tagging-2",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Tagging: Resource '%s' (%s) is missing required tag '%s'",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): FINOPS: evidence invalid - input.resources is not an array (got %s); no resource was evaluated",
         "props": [
          {
           "name": "label",
@@ -381592,7 +382267,7 @@
        {
         "uuid": "7160a632-37de-5b98-8537-fd022b04adfb",
         "control-id": "finops-finops.tagging-3",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Tagging: Resource '%s' (%s) has empty value for required tag '%s'",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): FINOPS: evidence invalid - input.resources[%d] is not an object (got %s); it was not evaluated",
         "props": [
          {
           "name": "label",
@@ -381617,7 +382292,7 @@
        {
         "uuid": "862378e1-cfe3-597a-9c9d-8555dc635bc5",
         "control-id": "finops-finops.tagging-4",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Tagging: Resource '%s' has invalid 'environment' tag value '%s' — must be one of: %s",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): FINOPS: evidence invalid - input.resources[%d] has no %s (a non-empty string); its findings cannot be attributed",
         "props": [
          {
           "name": "label",
@@ -381642,7 +382317,7 @@
        {
         "uuid": "9ba62d3a-a93d-558e-a000-6b2d2f06a702",
         "control-id": "finops-finops.tagging-5",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Tagging: Resource '%s' has malformed 'cost-center' tag '%s' — expected format CC-NNNN or DEPT-NNNN",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Tagging: Resource '%s' (%s) is missing required tag '%s'",
         "props": [
          {
           "name": "label",
@@ -381667,7 +382342,7 @@
        {
         "uuid": "4dbb981d-a2d3-52cf-bd96-9f9a6771ec95",
         "control-id": "finops-finops.tagging-6",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Tagging: Resource '%s' 'owner' tag '%s' is not a valid email address",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Tagging: Resource '%s' (%s) has empty value for required tag '%s'",
         "props": [
          {
           "name": "label",
@@ -381692,7 +382367,7 @@
        {
         "uuid": "adbdf8da-f2a4-523e-a1ec-e0cbff6bc3e0",
         "control-id": "finops-finops.tagging-7",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Tagging: Resource '%s' 'team' tag '%s' contains invalid characters — use lowercase alphanumeric and hyphens only",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Tagging: Resource '%s' (%s) required tag '%s' is not a string (evidence invalid, got %s)",
         "props": [
          {
           "name": "label",
@@ -381717,7 +382392,7 @@
        {
         "uuid": "eede6b0e-53d3-5261-a1fa-b220ef92eccf",
         "control-id": "finops-finops.tagging-8",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Naming: Resource '%s' of type '%s' does not match naming convention pattern '%s'",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Tagging: Resource '%s' has invalid 'environment' tag value '%s' — must be one of: %s",
         "props": [
          {
           "name": "label",
@@ -381742,7 +382417,7 @@
        {
         "uuid": "b429d38b-8380-5ea3-9712-b3c1f46aca67",
         "control-id": "finops-finops.tagging-9",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Naming: Resource '%s' name does not include environment prefix/suffix for type '%s' — include env in name for disambiguation",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Tagging: Resource '%s' has malformed 'cost-center' tag '%s' — expected format CC-NNNN or DEPT-NNNN",
         "props": [
          {
           "name": "label",
@@ -381767,7 +382442,7 @@
        {
         "uuid": "f5544697-832a-5c0a-bda4-11fdcf691e47",
         "control-id": "finops-finops.tagging-10",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Expiry: Resource '%s' is tagged as temporary but has no 'expiry-date' tag — all sandbox/temporary resources must declare an expiry",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Tagging: Resource '%s' 'owner' tag '%s' is not a valid email address",
         "props": [
          {
           "name": "label",
@@ -381792,7 +382467,7 @@
        {
         "uuid": "efbe7abe-6779-5f2f-a719-6fcf33497a93",
         "control-id": "finops-finops.tagging-11",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Expiry: Resource '%s' expiry date '%s' is in the past — resource should be decommissioned",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Tagging: Resource '%s' 'team' tag '%s' contains invalid characters — use lowercase alphanumeric and hyphens only",
         "props": [
          {
           "name": "label",
@@ -381817,7 +382492,7 @@
        {
         "uuid": "e3f38d62-6101-5eed-90a3-dcb53438eb32",
         "control-id": "finops-finops.tagging-12",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Expiry: Resource '%s' expiry date '%s' is invalid — use ISO 8601 format (YYYY-MM-DD)",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Naming: Resource '%s' of type '%s' does not match naming convention pattern '%s'",
         "props": [
          {
           "name": "label",
@@ -381842,7 +382517,7 @@
        {
         "uuid": "79c82acb-0c87-5d4d-8752-9a186628b372",
         "control-id": "finops-finops.tagging-13",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Untagged: Resource '%s' (%s) has no tags at all — add required tags for cost attribution",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Naming: Resource '%s' name does not include environment prefix/suffix for type '%s' — include env in name for disambiguation",
         "props": [
          {
           "name": "label",
@@ -381867,7 +382542,7 @@
        {
         "uuid": "6e8ae851-d7a6-5f3e-bfe1-75f6ef8cda4b",
         "control-id": "finops-finops.tagging-14",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Untagged: Resource '%s' was created more than 7 days ago and is still missing required tags — auto-remediation may apply",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Expiry: Resource '%s' is tagged as temporary but has no 'expiry-date' tag — all sandbox/temporary resources must declare an expiry",
         "props": [
          {
           "name": "label",
@@ -381892,7 +382567,7 @@
        {
         "uuid": "085dbe66-c510-5f36-a211-2006eca86fe7",
         "control-id": "finops-finops.tagging-15",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Untagged: Resource '%s' is missing required tags and its age_days is not a number (evidence missing) — treat as past the 7-day grace period",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Expiry: Resource '%s' expiry date '%s' is in the past — resource should be decommissioned",
         "props": [
          {
           "name": "label",
@@ -381917,7 +382592,7 @@
        {
         "uuid": "3b4e75ca-9cc7-5749-b313-938336c7f969",
         "control-id": "finops-finops.tagging-16",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Classification: Data-bearing resource '%s' (%s) missing 'data-classification' tag — required for compliance and security controls",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Expiry: Resource '%s' expiry date '%s' is invalid — use ISO 8601 format (YYYY-MM-DD)",
         "props": [
          {
           "name": "label",
@@ -381942,7 +382617,7 @@
        {
         "uuid": "a164ca6c-a57f-5f77-9553-6349a6114ca8",
         "control-id": "finops-finops.tagging-17",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Classification: Resource '%s' has invalid data-classification '%s' — must be one of: %s",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Untagged: Resource '%s' (%s) has no tags at all — add required tags for cost attribution",
         "props": [
          {
           "name": "label",
@@ -381967,7 +382642,7 @@
        {
         "uuid": "094cc745-8d00-5405-a8be-e694d2ad1d5f",
         "control-id": "finops-finops.tagging-18",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Budget: Cost center '%s' has no budget defined in policy — add to budget registry before provisioning resources",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Untagged: Resource '%s' (%s) tags is not a map of tag name to value (evidence invalid, got %s)",
         "props": [
          {
           "name": "label",
@@ -381992,7 +382667,7 @@
        {
         "uuid": "14dc6285-3514-5377-85dd-b76d22a1f181",
         "control-id": "finops-finops.tagging-19",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Budget: Cost center '%s' current spend $%v exceeds budget $%v (%v%% over)",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Untagged: Resource '%s' was created more than 7 days ago and is still missing required tags — auto-remediation may apply",
         "props": [
          {
           "name": "label",
@@ -382017,7 +382692,7 @@
        {
         "uuid": "eb6a93e9-4a87-50e2-bc01-64d4cdb9c407",
         "control-id": "finops-finops.tagging-20",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Budget: Cost center '%s' budget %v or current spend %v is not a number",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Untagged: Resource '%s' is missing required tags and its age_days is not a number (evidence missing) — treat as past the 7-day grace period",
         "props": [
          {
           "name": "label",
@@ -382042,11 +382717,161 @@
        {
         "uuid": "14038217-d3a1-5d51-9cb8-d2f7cf8de137",
         "control-id": "finops-finops.tagging-21",
-        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Budget: Cost center '%s' current spend $%v exceeds budget $%v (no budget allocated)",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Classification: Data-bearing resource '%s' (%s) missing 'data-classification' tag — required for compliance and security controls",
         "props": [
          {
           "name": "label",
           "value": "finops.tagging#21"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "finops.tagging"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/finops/finops_tagging.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "25eec73f-b84d-546e-b6e5-e6b3557c0ca2",
+        "control-id": "finops-finops.tagging-22",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Classification: Resource '%s' (%s) 'data-classification' tag is not a string (evidence invalid, got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "finops.tagging#22"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "finops.tagging"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/finops/finops_tagging.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5299e861-db69-5edc-aea6-6fa43d5878e9",
+        "control-id": "finops-finops.tagging-23",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Classification: Resource '%s' has invalid data-classification '%s' — must be one of: %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "finops.tagging#23"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "finops.tagging"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/finops/finops_tagging.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5e4efa88-7af0-5de3-966d-98c2cbe7de5b",
+        "control-id": "finops-finops.tagging-24",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Budget: Cost center '%s' has no budget defined in policy — add to budget registry before provisioning resources",
+        "props": [
+         {
+          "name": "label",
+          "value": "finops.tagging#24"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "finops.tagging"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/finops/finops_tagging.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fa39e4e9-55d4-5f69-a285-a80d195d88c7",
+        "control-id": "finops-finops.tagging-25",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Budget: Cost center '%s' current spend $%v exceeds budget $%v (%v%% over)",
+        "props": [
+         {
+          "name": "label",
+          "value": "finops.tagging#25"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "finops.tagging"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/finops/finops_tagging.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ac2ccf3d-e7e6-5e4c-82c8-ba0963fdda4e",
+        "control-id": "finops-finops.tagging-26",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Budget: Cost center '%s' budget %v or current spend %v is not a number",
+        "props": [
+         {
+          "name": "label",
+          "value": "finops.tagging#26"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "finops.tagging"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/finops/finops_tagging.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f1468dff-b1b3-5b6a-9b14-50aeb48d91dc",
+        "control-id": "finops-finops.tagging-27",
+        "description": "Evaluated by Rego package finops.tagging (governance/finops/finops_tagging.rego): Budget: Cost center '%s' current spend $%v exceeds budget $%v (no budget allocated)",
+        "props": [
+         {
+          "name": "label",
+          "value": "finops.tagging#27"
          },
          {
           "name": "rego-package",
@@ -384636,7 +385461,7 @@
      {
       "uuid": "cea3dc94-d702-5db7-933a-be98bc84da80",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/geisa.json",
-      "description": "Controls of geisa evaluated by the Rego Policy Libraries (101 controls, 5 Rego modules).",
+      "description": "Controls of geisa evaluated by the Rego Policy Libraries (105 controls, 5 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -384923,11 +385748,61 @@
        {
         "uuid": "4e38669f-5fde-574b-a625-eea796b2484c",
         "control-id": "geisa-governance.geisa.adm-12",
-        "description": "Evaluated by Rego package governance.geisa.adm (governance/geisa/geisa_adm.rego): GEISA: FAIL-CLOSED - facts 'input.lwm2m' were not supplied; this module cannot be evaluated and is reported non-compliant",
+        "description": "Evaluated by Rego package governance.geisa.adm (governance/geisa/geisa_adm.rego): ADM: evidence missing - manifest.applicationId not collected; Object9 pkg_name cannot be matched to the manifest",
         "props": [
          {
           "name": "label",
           "value": "governance.geisa.adm#12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance.geisa.adm"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/geisa/geisa_adm.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "efa13250-3c10-51bb-b279-153ac9e10315",
+        "control-id": "geisa-governance.geisa.adm-13",
+        "description": "Evaluated by Rego package governance.geisa.adm (governance/geisa/geisa_adm.rego): ADM: evidence invalid - manifest.applicationId is not a string (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "governance.geisa.adm#13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance.geisa.adm"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/geisa/geisa_adm.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9a68ea8e-8888-5bf9-ae81-77a335a1ded9",
+        "control-id": "geisa-governance.geisa.adm-14",
+        "description": "Evaluated by Rego package governance.geisa.adm (governance/geisa/geisa_adm.rego): GEISA: FAIL-CLOSED - facts 'input.lwm2m' were not supplied; this module cannot be evaluated and is reported non-compliant",
+        "props": [
+         {
+          "name": "label",
+          "value": "governance.geisa.adm#14"
          },
          {
           "name": "rego-package",
@@ -387153,6 +388028,56 @@
          {
           "name": "label",
           "value": "governance.geisa.vee#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance.geisa.vee"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/geisa/geisa_vee.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "438ab8ad-8b13-54f2-9d58-31c2a4f4865d",
+        "control-id": "geisa-governance.geisa.vee-5",
+        "description": "Evaluated by Rego package governance.geisa.vee (governance/geisa/geisa_vee.rego): VEE: evidence missing - discovery_response.pillars.vee not collected",
+        "props": [
+         {
+          "name": "label",
+          "value": "governance.geisa.vee#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance.geisa.vee"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/geisa/geisa_vee.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6536ac8a-9c2c-57c8-ac2e-385d4396b152",
+        "control-id": "geisa-governance.geisa.vee-6",
+        "description": "Evaluated by Rego package governance.geisa.vee (governance/geisa/geisa_vee.rego): VEE: evidence invalid - discovery_response.pillars.vee is not a boolean (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "governance.geisa.vee#6"
          },
          {
           "name": "rego-package",

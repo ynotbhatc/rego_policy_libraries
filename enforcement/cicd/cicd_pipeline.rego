@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [cicd]
 #   coverage:
-#     checks: 21
+#     checks: 27
 #     cited: 0
 #     density: gate
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.5.0
 package cicd.pipeline
 
 # CI/CD Pipeline Security Governance

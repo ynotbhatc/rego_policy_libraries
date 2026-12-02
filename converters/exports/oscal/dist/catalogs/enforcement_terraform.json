@@ -707,6 +707,138 @@
        }
       ],
       "class": "enforcement"
+     },
+     {
+      "id": "enforcement_terraform-enforcement.terraform.plan-15",
+      "title": "Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "enforcement.terraform.plan#15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "enforcement.terraform.plan#15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "enforcement.terraform.plan"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_terraform-enforcement.terraform.plan-15_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_terraform-enforcement.terraform.plan-16",
+      "title": "Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "enforcement.terraform.plan#16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "enforcement.terraform.plan#16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "enforcement.terraform.plan"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_terraform-enforcement.terraform.plan-16_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_terraform-enforcement.terraform.plan-17",
+      "title": "Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "enforcement.terraform.plan#17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "enforcement.terraform.plan#17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "enforcement.terraform.plan"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_terraform-enforcement.terraform.plan-17_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_terraform-enforcement.terraform.plan-18",
+      "title": "Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "enforcement.terraform.plan#18"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "enforcement.terraform.plan#18"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "enforcement.terraform.plan"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_terraform-enforcement.terraform.plan-18_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body."
+       }
+      ],
+      "class": "enforcement"
      }
     ]
    }

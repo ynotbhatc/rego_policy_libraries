@@ -42,7 +42,7 @@
 #   source: aac
 #   domains: [ansible]
 #   coverage:
-#     checks: 7
+#     checks: 12
 #     cited: 5
 #     density: gate
 #     basis: role

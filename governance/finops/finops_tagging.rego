@@ -6,7 +6,7 @@
 #   source: finops-foundation
 #   domains: [finops, cost]
 #   coverage:
-#     checks: 21
+#     checks: 27
 #     cited: 0
 #     density: sized
 #     basis: size
