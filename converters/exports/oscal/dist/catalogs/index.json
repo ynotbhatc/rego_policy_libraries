@@ -2,7 +2,7 @@
  "version": "2.5.0",
  "oscal-version": "1.2.3",
  "frameworks": 197,
- "controls": 25345,
+ "controls": 25346,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -532,7 +532,7 @@
   {
    "framework": "cra",
    "file": "catalogs/cra.json",
-   "controls": 202,
+   "controls": 203,
    "modules": 17,
    "uuid": "e28f2559-4b74-57b5-96c3-d4535e0646ee"
   },

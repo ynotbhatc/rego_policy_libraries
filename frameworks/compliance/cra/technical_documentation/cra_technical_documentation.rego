@@ -125,18 +125,28 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-_text_conditions contains ["CRA Annex VII.6(b)", ["technical_documentation", "product", "classification"]]
+# The product class decides whether the third-party documentation applies. It must be one of the classes the
+# regulation gives (Art.7, Art.8, Annex III, Annex IV); anything else leaves the obligation undecided and is
+# reported, never read as "the lighter case".
+_product_classes := {"default", "important_class_1", "important_class_2", "critical"}
 
-# A text fact that selects which obligations apply must be supplied as a non-empty string.
+_text_conditions contains ["CRA Art.7 / Art.8 / Annex III / Annex IV", ["technical_documentation", "product", "classification"], _product_classes]
+
 violation contains msg if {
-	some [cite, path] in _text_conditions
-	not _is_text(_fact(_root, path))
-	msg := sprintf("%s: applicability not determined — evidence missing: %s not collected as text", [cite, concat(".", path)])
+	some [cite, path, allowed] in _text_conditions
+	msg := sprintf("%s: applicability not determined — %s", [cite, _text_problem(_root, path, allowed)])
 }
 
-_is_text(value) if {
-	is_string(value)
-	value != ""
+_text_problem(root, path, _) := sprintf("evidence missing: %s not collected", [concat(".", path)]) if _fact(root, path) == null
+
+_text_problem(root, path, _) := sprintf("evidence invalid: %s is not a string (got %s)", [concat(".", path), type_name(_fact(root, path))]) if {
+	_fact(root, path) != null
+	not is_string(_fact(root, path))
+}
+
+_text_problem(root, path, allowed) := sprintf("evidence invalid: %s is %s, not one of %s", [concat(".", path), json.marshal(_fact(root, path)), concat(", ", sort(allowed))]) if {
+	is_string(_fact(root, path))
+	not _fact(root, path) in allowed
 }
 
 compliant if count(violation) == 0

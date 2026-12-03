@@ -2,6 +2,16 @@ package git_audit.playbook_documentation
 
 import rego.v1
 
+# The input document may be absent or not an object, and `playbooks` may be absent or not a list: the
+# report is then still defined, with no playbooks and `audit_passed: false`.
+default _input := {}
+
+_input := input if is_object(input)
+
+default _playbooks := []
+
+_playbooks := input.playbooks if is_array(input.playbooks)
+
 # =============================================================================
 # Git Repository Audit — Ansible Playbook Documentation Quality
 #
@@ -289,8 +299,8 @@ staleness_violations(playbook) := violations if {
 
 	# Approximate days since modified (compare against audit date in input)
 	now := time.date(time.now_ns())
-	audit_year := object.get(input, "audit_year", now[0])
-	audit_month := object.get(input, "audit_month", now[1])
+	audit_year := object.get(_input, "audit_year", now[0])
+	audit_month := object.get(_input, "audit_month", now[1])
 
 	age_months := ((audit_year - year) * 12) + (audit_month - month)
 	age_days := age_months * 30
@@ -350,25 +360,25 @@ default audit_passed := false
 # Fail closed: an empty or missing playbook list is not evidence of compliance, and the
 # verdict must agree with the per-playbook reports (including DOC-021 and DOC-030).
 audit_passed if {
-	count(input.playbooks) > 0
-	count(compliant_playbooks) == count(input.playbooks)
+	count(_playbooks) > 0
+	count(compliant_playbooks) == count(_playbooks)
 }
 
 # Playbooks that are fully compliant
 compliant_playbooks := [p.path |
-	some p in input.playbooks
+	some p in _playbooks
 	playbook_report(p).compliant == true
 ]
 
 # Playbooks that have violations
 non_compliant_playbooks := [p.path |
-	some p in input.playbooks
+	some p in _playbooks
 	playbook_report(p).compliant == false
 ]
 
 # All violations across the entire repo, annotated with playbook path
 all_violations := [entry |
-	some playbook in input.playbooks
+	some playbook in _playbooks
 	some v in playbook_report(playbook).violations
 	entry := {"playbook": playbook.path, "violation": v}
 ]
@@ -385,24 +395,24 @@ violations_by_category := {category: msgs |
 
 # Average metadata completeness score across all playbooks
 average_metadata_score := score if {
-	count(input.playbooks) > 0
-	total := sum([playbook_report(p).metadata_score | some p in input.playbooks])
-	score := total / count(input.playbooks)
+	count(_playbooks) > 0
+	total := sum([playbook_report(p).metadata_score | some p in _playbooks])
+	score := total / count(_playbooks)
 } else := 0
 
 report := {
-	"repository": object.get(input, "repository", "unknown"),
-	"branch": object.get(input, "branch", "unknown"),
-	"commit": object.get(input, "commit", "unknown"),
+	"repository": object.get(_input, "repository", "unknown"),
+	"branch": object.get(_input, "branch", "unknown"),
+	"commit": object.get(_input, "commit", "unknown"),
 	"audit_passed": audit_passed,
 	"summary": {
-		"total_playbooks": count(input.playbooks),
+		"total_playbooks": count(_playbooks),
 		"compliant": count(compliant_playbooks),
 		"non_compliant": count(non_compliant_playbooks),
 		"total_violations": count(all_violations),
 		"average_metadata_score_pct": average_metadata_score,
 	},
-	"playbooks": [playbook_report(p) | some p in input.playbooks],
+	"playbooks": [playbook_report(p) | some p in _playbooks],
 	"violations_by_category": violations_by_category,
 	"compliant_playbooks": compliant_playbooks,
 	"non_compliant_playbooks": non_compliant_playbooks,

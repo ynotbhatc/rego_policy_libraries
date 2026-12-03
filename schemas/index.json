@@ -696,7 +696,7 @@
   "cra": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cra/schema.json",
-   "known_paths": 536,
+   "known_paths": 534,
    "required_paths": 0,
    "source": [
     "frameworks/compliance/cra/"

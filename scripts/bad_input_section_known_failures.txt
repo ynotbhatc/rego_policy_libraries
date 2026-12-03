@@ -5,15 +5,6 @@
 # This is the list TO FIX. Behaviour that was reviewed and is right is in bad_input_accepted.txt
 # (written by hand, one reason per line) and is never written here.
 # Format: <package> <case> <kind>: <detail>. Kinds: pass, fewer-findings, score-rise, undefined, error.
-# 775 entrypoints, 344 with an all-pass fixture, 9 failures in 3 packages (fewer-findings 6, undefined 3).
+# 775 entrypoints, 344 with an all-pass fixture, 0 failures in 0 packages.
 # Entrypoints without an all-pass fixture (base and reference cases only): 431
 
-cra.conformity_assessment refs_str_false fewer-findings: 4 violations, 5 with every fact boolean false
-cra.conformity_assessment refs_str_no fewer-findings: 4 violations, 5 with every fact boolean false
-cra.conformity_assessment refs_str_true fewer-findings: 4 violations, 5 with every fact boolean false
-cra.technical_documentation refs_str_false fewer-findings: 14 violations, 15 with every fact boolean false
-cra.technical_documentation refs_str_no fewer-findings: 14 violations, 15 with every fact boolean false
-cra.technical_documentation refs_str_true fewer-findings: 14 violations, 15 with every fact boolean false
-git_audit.playbook_documentation empty undefined: report is undefined
-git_audit.playbook_documentation keys_null undefined: report is undefined
-git_audit.playbook_documentation no_input undefined: report is undefined

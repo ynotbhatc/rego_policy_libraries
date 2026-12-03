@@ -1,0 +1,23 @@
+# Variant text_problem__cra_conformity_assessment: first registered from frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego (root rule _text_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.text_problem__cra_conformity_assessment
+
+import rego.v1
+
+_text_problem(root, path, _) := sprintf("evidence missing: %s not collected", [concat(".", path)]) if _fact(root, path) == null
+
+_text_problem(root, path, _) := sprintf("evidence invalid: %s is not a string (got %s)", [concat(".", path), type_name(_fact(root, path))]) if {
+	_fact(root, path) != null
+	not is_string(_fact(root, path))
+}
+
+_text_problem(root, path, allowed) := sprintf("evidence invalid: %s is %s, not one of %s", [concat(".", path), json.marshal(_fact(root, path)), concat(", ", sort(allowed))]) if {
+	is_string(_fact(root, path))
+	not _fact(root, path) in allowed
+}
+
+_fact(root, path) := value if {
+	is_object(root)
+	value := object.get(root, path, null)
+} else := null

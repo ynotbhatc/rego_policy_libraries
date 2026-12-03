@@ -554,6 +554,10 @@
   ],
   "frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego": [
    {
+    "root": "_text_problem",
+    "variant": "text_problem__cra_conformity_assessment"
+   },
+   {
     "root": "_unmet",
     "variant": "unmet__cra_authorised_representative"
    }
@@ -625,6 +629,10 @@
    }
   ],
   "frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego": [
+   {
+    "root": "_text_problem",
+    "variant": "text_problem__cra_conformity_assessment"
+   },
    {
     "root": "_unmet",
     "variant": "unmet__cra_authorised_representative"
@@ -2149,6 +2157,11 @@
    "description": "first registered from frameworks/critical_infrastructure/ami/device_compliance/ami_device_compliance.rego",
    "root": "_tamper_status_problem",
    "template": "tamper_status_problem__ami_device_compliance.rego.tmpl"
+  },
+  "text_problem__cra_conformity_assessment": {
+   "description": "first registered from frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego",
+   "root": "_text_problem",
+   "template": "text_problem__cra_conformity_assessment.rego.tmpl"
   },
   "timeout_readable__admin_center_validation": {
    "description": "first registered from benchmarks/cis/saas/m365_v7/admin_center_validation.rego",
