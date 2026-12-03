@@ -60,12 +60,11 @@ _finding(text, path) := sprintf("%s evidence invalid — input.%s must be true o
 	not is_boolean(v)
 }
 
-# present, including present as null
-_collected(path) if {
-	parent := object.get(input, array.slice(path, 0, count(path) - 1), null)
-	is_object(parent)
-	path[count(path) - 1] in object.keys(parent)
-}
+# present, including present as null. Read at the literal path (no path arithmetic), against a default that no
+# collector sends, so the module reads exactly the facts it names.
+_not_collected := {"__scuba_fact_not_collected__": true}
+
+_collected(path) if object.get(input, path, _not_collected) != _not_collected
 
 # "SCuBA MS.X.1.1v1 (SHALL):" from the finding text
 _policy(text) := concat("", [split(text, "): ")[0], "):"])

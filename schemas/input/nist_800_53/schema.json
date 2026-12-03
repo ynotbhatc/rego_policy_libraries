@@ -88,11 +88,7 @@
         true
        ]
       }
-     },
-     "additionalProperties": {
-      "description": "Read in ac_controls.rego."
-     },
-     "x-variable-key": "<m>"
+     }
     },
     "account_management": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
@@ -1086,7 +1082,7 @@
      }
     },
     "logon_attempts": {
-     "description": "Read in ac_controls.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "lockout_configured": {
@@ -1226,7 +1222,7 @@
      }
     },
     "permitted_actions": {
-     "description": "Read in ac_controls.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "organization_approved_functions": {
@@ -1584,7 +1580,7 @@
      }
     },
     "session_lock": {
-     "description": "Read in ac_controls.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "authentication_required": {
@@ -7999,7 +7995,7 @@
      }
     },
     "testing": {
-     "description": "Read in ir_controls.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "coordinated_with_related_plans": {
@@ -8035,7 +8031,7 @@
      }
     },
     "training": {
-     "description": "Read in ir_controls.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
       "automated_environment": {

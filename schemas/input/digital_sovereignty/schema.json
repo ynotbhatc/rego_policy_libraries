@@ -83,17 +83,8 @@
     }
    }
   },
-  "ai_services": {
-   "description": "Read in ai_sovereignty.rego."
-  },
-  "approved_cloud_regions": {
-   "description": "Read in data_residency.rego."
-  },
   "approved_jurisdictions": {
-   "description": "Read in ai_sovereignty.rego, breach_notification_sovereignty.rego, cryptographic_sovereignty.rego, data_residency.rego and 4 more."
-  },
-  "backup_configurations": {
-   "description": "Read in data_residency.rego."
+   "description": "Read in breach_notification_sovereignty.rego, infrastructure_sovereignty.rego, network_sovereignty.rego, operational_sovereignty.rego."
   },
   "bgp_configuration": {
    "description": "Read in network_sovereignty.rego.",
@@ -166,13 +157,6 @@
    },
    "x-variable-key": "<_>"
   },
-  "cloud_resources": {
-   "description": "Read in data_residency.rego.",
-   "additionalProperties": {
-    "description": "Read in data_residency.rego."
-   },
-   "x-variable-key": "<_>"
-  },
   "code_repositories": {
    "description": "Read in software_sovereignty.rego.",
    "additionalProperties": {
@@ -191,17 +175,6 @@
     },
     "private_key_in_approved_jurisdiction": {
      "description": "Read in cryptographic_sovereignty.rego."
-    }
-   }
-  },
-  "concentration_limits": {
-   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-   "properties": {
-    "max_foreign_provider_pct": {
-     "description": "Read in infrastructure_sovereignty.rego."
-    },
-    "max_single_provider_pct": {
-     "description": "Read in infrastructure_sovereignty.rego."
     }
    }
   },
@@ -351,9 +324,6 @@
     }
    }
   },
-  "data_flows": {
-   "description": "Read in data_residency.rego."
-  },
   "dependency_management": {
    "description": "Read in software_sovereignty.rego.",
    "properties": {
@@ -473,31 +443,6 @@
     }
    }
   },
-  "dr_configurations": {
-   "description": "Read in data_residency.rego."
-  },
-  "encrypted_resources": {
-   "description": "Read in cryptographic_sovereignty.rego.",
-   "additionalProperties": {
-    "description": "Read in cryptographic_sovereignty.rego."
-   },
-   "x-variable-key": "<_>"
-  },
-  "encrypted_resources_in_transit": {
-   "description": "Read in cryptographic_sovereignty.rego.",
-   "additionalProperties": {
-    "description": "Read in cryptographic_sovereignty.rego."
-   },
-   "x-variable-key": "<_>"
-  },
-  "encryption_standards": {
-   "description": "Read in cryptographic_sovereignty.rego.",
-   "properties": {
-    "algorithms_approved": {
-     "description": "Read in cryptographic_sovereignty.rego."
-    }
-   }
-  },
   "exit_strategy": {
    "description": "Read in infrastructure_sovereignty.rego.",
    "properties": {
@@ -536,7 +481,7 @@
    "description": "Read in geopolitical_sovereignty.rego.",
    "properties": {
     "country_exit_procedures": {
-     "description": "Read in geopolitical_sovereignty.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "additionalProperties": {
       "description": "Read in geopolitical_sovereignty.rego."
      },
@@ -546,7 +491,7 @@
      "description": "Read in geopolitical_sovereignty.rego."
     },
     "geopolitical_event_triggers": {
-     "description": "Read in geopolitical_sovereignty.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "additionalProperties": {
       "description": "Read in geopolitical_sovereignty.rego."
      },
@@ -686,9 +631,6 @@
      "description": "Read in data_residency.rego."
     }
    }
-  },
-  "ml_models": {
-   "description": "Read in ai_sovereignty.rego."
   },
   "ml_training": {
    "description": "Read in ai_sovereignty.rego.",
@@ -989,10 +931,7 @@
   "ai_output_controls",
   "ai_output_controls.output_jurisdiction",
   "ai_output_controls.output_logging_enabled",
-  "ai_services",
-  "approved_cloud_regions",
   "approved_jurisdictions",
-  "backup_configurations",
   "bgp_configuration",
   "bgp_configuration.peer_list_reviewed_date",
   "bgp_configuration.route_filtering_enabled",
@@ -1014,15 +953,11 @@
   "breach_notification.procedure_tested_date",
   "breach_notification.supervisory_authority_contact_in_jurisdiction",
   "cloud_providers",
-  "cloud_resources",
   "code_repositories",
   "code_signing",
   "code_signing.implemented",
   "code_signing.key_location_country",
   "code_signing.private_key_in_approved_jurisdiction",
-  "concentration_limits",
-  "concentration_limits.max_foreign_provider_pct",
-  "concentration_limits.max_single_provider_pct",
   "cyber_resilience",
   "cyber_resilience.adversarial_testing",
   "cyber_resilience.adversarial_testing.red_team_conducted",
@@ -1065,7 +1000,6 @@
   "data_flow_inventory",
   "data_flow_inventory.last_review_date",
   "data_flow_inventory.maintained",
-  "data_flows",
   "dependency_management",
   "dependency_management.dependency_pinning_enforced",
   "dependency_management.private_registry_used",
@@ -1103,11 +1037,6 @@
   "dora.tlpt_date",
   "dora.tlpt_frequency_years",
   "dora.tlpt_required",
-  "dr_configurations",
-  "encrypted_resources",
-  "encrypted_resources_in_transit",
-  "encryption_standards",
-  "encryption_standards.algorithms_approved",
   "exit_strategy",
   "exit_strategy.data_portability_format_open",
   "exit_strategy.documented",
@@ -1159,7 +1088,6 @@
   "metadata_storage",
   "metadata_storage.in_approved_jurisdiction",
   "metadata_storage.location_country",
-  "ml_models",
   "ml_training",
   "ml_training.data_leaves_jurisdiction_for_training",
   "ml_training.federated_learning_used",

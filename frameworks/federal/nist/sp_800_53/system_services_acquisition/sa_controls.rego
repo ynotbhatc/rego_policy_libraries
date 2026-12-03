@@ -18,6 +18,12 @@ package nist.sp800_53.system_services_acquisition
 
 import rego.v1
 
+# The input document, or an empty object when the query carries no input document at all: `input` is then
+# undefined, every object.get on it is undefined too, and the findings built on it would not be written.
+default _input := {}
+
+_input := input
+
 # NIST SP 800-53 Rev 5 — System and Services Acquisition (SA) Family: the seventeen active base controls
 # (SA-1 to SA-5, SA-8 to SA-11, SA-15 to SA-17, SA-20 to SA-24; SA-6, SA-7, SA-12, SA-13, SA-14, SA-18 and
 # SA-19 are withdrawn), the Moderate-baseline enhancements SA-4(1), SA-4(2), SA-4(9), SA-4(10), SA-9(2) and
@@ -38,7 +44,7 @@ _root := "sa_controls"
 # most one finding.
 # ---------------------------------------------------------------------------------------------------------
 
-_val(path) := object.get(input, array.concat([_root], path), null)
+_val(path) := object.get(_input, array.concat([_root], path), null)
 
 _p(path) := concat(".", array.concat(["input", _root], path))
 

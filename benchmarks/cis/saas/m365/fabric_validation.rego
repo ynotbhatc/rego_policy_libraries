@@ -68,7 +68,7 @@ violation_coverage contains msg if {
 }
 
 violation_coverage contains msg if {
-	not is_number(object.get(input, ["controls_evaluable"], 0))
+	not is_number(object.get(input, ["controls_evaluable"], null))
 	msg := "CIS Section 5: evidence missing — controls_evaluable is not a number"
 }
 

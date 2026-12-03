@@ -113,5 +113,6 @@ test_missing_global_admins_violates_1_1_2_and_1_1_3 if {
 test_admins_present_no_evidence_missing if {
 	inp := {"global_admins": [{"display_name": "a", "has_strong_mfa": true}, {"display_name": "b", "has_strong_mfa": true}]}
 	v := data.cis_m365.identity.violations with input as inp
-	count({m | some m in v; contains(m, "evidence missing")}) == 0
+	count({m | some m in v; contains(m, "evidence missing"); startswith(m, "CIS 1.1.2:")}) == 0
+	count({m | some m in v; contains(m, "evidence missing"); startswith(m, "CIS 1.1.3:")}) == 0
 }

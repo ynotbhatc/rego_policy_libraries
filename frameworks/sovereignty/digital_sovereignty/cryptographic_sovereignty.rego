@@ -6,17 +6,33 @@
 #   source: aac
 #   domains: [sovereignty, data-residency]
 #   coverage:
-#     checks: 23
+#     checks: 24
 #     cited: 12
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.5.0
 package digital_sovereignty.cryptographic_sovereignty
 
 import rego.v1
+
+# The input document, or an empty object when the query carries no input document at all (`input` is then
+# undefined and every read of it would leave the report undefined).
+default _input := {}
+
+_input := input if is_object(input)
+
+# A section that must be a list reads as [] when it is absent or is not a list (null, a string): count() and
+# iteration stay defined. section_declared() says whether the list was supplied at all (an empty list is a
+# declaration of none); an absent section is not read as "zero offenders".
+_list(name) := v if {
+	v := object.get(_input, name, [])
+	is_array(v)
+} else := []
+
+section_declared(name) if is_array(object.get(_input, name, null))
 
 # Digital Sovereignty — Cryptographic Sovereignty
 # Ensures the organisation holds exclusive control over encryption keys,
@@ -65,11 +81,16 @@ import rego.v1
 # offender with missing evidence used to be skipped. Fields are read with
 # object.get() so absence counts against the resource, and `approved` is []
 # when input.approved_jurisdictions is missing (fail closed).
-approved := object.get(input, "approved_jurisdictions", [])
+approved := _list("approved_jurisdictions")
 
 regulated_classes := {"sensitive", "restricted", "sovereign"}
 
-resources := object.get(input, "encrypted_resources", [])
+# encrypted_resources / encrypted_resources_in_transit are inventories. Each must be supplied as a list: an empty
+# list declares none, an absent or null inventory is evidence missing (CS-001 / CS-010) and the controls that
+# read it do not pass.
+resources := _list("encrypted_resources")
+
+transit := _list("encrypted_resources_in_transit")
 
 # All resources containing sensitive or higher data must use customer-managed keys
 cmk_offenders contains r if {
@@ -80,7 +101,10 @@ cmk_offenders contains r if {
 
 default sensitive_data_uses_customer_managed_keys := false
 
-sensitive_data_uses_customer_managed_keys if count(cmk_offenders) == 0
+sensitive_data_uses_customer_managed_keys if {
+	section_declared("encrypted_resources")
+	count(cmk_offenders) == 0
+}
 
 # Sovereign/restricted data must use HYOK (Hold Your Own Key — on-prem root)
 hyok_offenders contains r if {
@@ -91,7 +115,10 @@ hyok_offenders contains r if {
 
 default sovereign_data_uses_hyok := false
 
-sovereign_data_uses_hyok if count(hyok_offenders) == 0
+sovereign_data_uses_hyok if {
+	section_declared("encrypted_resources")
+	count(hyok_offenders) == 0
+}
 
 # No resource containing regulated data should be unencrypted. A resource with
 # no recorded classification is not assumed to be public.
@@ -103,7 +130,10 @@ unencrypted_offenders contains r if {
 
 default no_unencrypted_regulated_data := false
 
-no_unencrypted_regulated_data if count(unencrypted_offenders) == 0
+no_unencrypted_regulated_data if {
+	section_declared("encrypted_resources")
+	count(unencrypted_offenders) == 0
+}
 
 # Encryption keys for regulated data must be physically located in approved jurisdiction
 key_location_offenders contains r if {
@@ -115,7 +145,10 @@ key_location_offenders contains r if {
 
 default keys_in_approved_jurisdiction := false
 
-keys_in_approved_jurisdiction if count(key_location_offenders) == 0
+keys_in_approved_jurisdiction if {
+	section_declared("encrypted_resources")
+	count(key_location_offenders) == 0
+}
 
 # =============================================================================
 # HSM CONTROLS
@@ -133,7 +166,7 @@ hsm_assurance_adequate if {
 
 # HSM must be located in approved jurisdiction
 hsm_in_approved_jurisdiction if {
-	input.hsm_configuration.location_country in input.approved_jurisdictions
+	input.hsm_configuration.location_country in approved
 }
 
 # HSM vendor must not have access to key material
@@ -187,9 +220,10 @@ no_foreign_key_escrow if {
 
 # Only approved algorithms may be used
 only_approved_algorithms_in_use if {
+	section_declared("encrypted_resources")
 	violations := [r |
-		r := input.encrypted_resources[_]
-		not object.get(r, "algorithm", "") in object.get(input, ["encryption_standards", "algorithms_approved"], [])
+		r := resources[_]
+		not object.get(r, "algorithm", "") in object.get(_input, ["encryption_standards", "algorithms_approved"], [])
 	]
 	count(violations) == 0
 }
@@ -199,7 +233,7 @@ only_approved_algorithms_in_use if {
 # still fails (CS-009) until the list is configured.
 baseline_prohibited := {"DES", "3DES", "RC4", "MD5", "SHA-1"}
 
-configured_prohibited := object.get(object.get(input, "encryption_standards", {}), "prohibited_algorithms", null)
+configured_prohibited := object.get(_input, ["encryption_standards", "prohibited_algorithms"], null)
 
 prohibited_algorithms := baseline_prohibited | {a | some a in configured_prohibited}
 
@@ -212,6 +246,7 @@ prohibited_offenders contains r if {
 default no_prohibited_algorithms := false
 
 no_prohibited_algorithms if {
+	section_declared("encrypted_resources")
 	is_array(configured_prohibited)
 	count(prohibited_offenders) == 0
 }
@@ -220,8 +255,9 @@ no_prohibited_algorithms if {
 default tls_minimum_version_enforced := false
 
 tls_minimum_version_enforced if {
+	section_declared("encrypted_resources_in_transit")
 	violations := [conn |
-		conn := input.encrypted_resources_in_transit[_]
+		conn := transit[_]
 		conn.involves_regulated_data == true
 		not tls_version_acceptable(object.get(conn, "tls_version", ""))
 	]
@@ -234,8 +270,9 @@ tls_version_acceptable(version) if version == "1.2"
 # No weak cipher suites
 no_weak_cipher_suites if {
 	weak_ciphers := {"RC4", "NULL", "EXPORT", "DES", "3DES", "anon", "MD5"}
+	section_declared("encrypted_resources_in_transit")
 	violations := [conn |
-		conn := input.encrypted_resources_in_transit[_]
+		conn := transit[_]
 		conn.involves_regulated_data == true
 		some weak in weak_ciphers
 		contains(conn.cipher_suite, weak)
@@ -251,7 +288,7 @@ no_weak_cipher_suites if {
 code_signing_implemented if {
 	input.code_signing.implemented == true
 	input.code_signing.private_key_in_approved_jurisdiction == true
-	input.code_signing.key_location_country in input.approved_jurisdictions
+	input.code_signing.key_location_country in approved
 }
 
 # =============================================================================
@@ -374,8 +411,20 @@ violations contains v if {
 }
 
 violations contains v if {
+	some section, control in {"encrypted_resources": "CS-001", "encrypted_resources_in_transit": "CS-010"}
+	not section_declared(section)
+	v := {
+		"domain": "cryptographic_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: evidence missing — %s not declared", [control, section]),
+		"remediation": sprintf("Provide %s (an empty list when there is none) so the controls that read it can be assessed", [section]),
+	}
+}
+
+violations contains v if {
 	not tls_minimum_version_enforced
-	conn := input.encrypted_resources_in_transit[_]
+	conn := transit[_]
 	conn.involves_regulated_data == true
 	not tls_version_acceptable(object.get(conn, "tls_version", ""))
 	v := {

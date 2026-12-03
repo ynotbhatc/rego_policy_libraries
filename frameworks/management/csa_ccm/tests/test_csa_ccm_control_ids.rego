@@ -791,7 +791,12 @@ _entries := [{"id": id, "domain": p[0], "group": p[1], "fact": p[2]} |
 ]
 
 # The fixture: every fact of the table, boolean true.
-_all_true := {"csa_ccm": {d: {g: {f: true |
+_all_true := object.union_n([{"csa_ccm": {e.domain: {e.group: {e.fact: true}}}} | some e in _entries])
+
+# The same fixture built the slow way (three nested comprehensions over the table). It is kept only to prove the
+# merge above builds the same document: on OPA 1.10.0 it took about 30 s per test that read it, which crossed the
+# CI test timeout.
+_all_true_nested := {"csa_ccm": {d: {g: {f: true |
 	some e in _entries
 	e.domain == d
 	e.group == g
@@ -804,6 +809,8 @@ _all_true := {"csa_ccm": {d: {g: {f: true |
 	some e in _entries
 	d := e.domain
 }}
+
+test_the_fixture_is_the_nested_table if _all_true == _all_true_nested
 
 _slice(xs, i, n) := [x | some j, x in xs; j % n == i]
 

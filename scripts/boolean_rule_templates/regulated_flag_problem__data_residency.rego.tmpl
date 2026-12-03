@@ -1,0 +1,10 @@
+# Variant regulated_flag_problem__data_residency: first registered from frameworks/sovereignty/digital_sovereignty/data_residency.rego (root rule _regulated_flag_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.regulated_flag_problem__data_residency
+
+import rego.v1
+
+_regulated_flag_problem(keys, v) := "evidence missing — stores_regulated_data not collected" if {
+	not "stores_regulated_data" in keys
+} else := sprintf("evidence invalid — stores_regulated_data is not a boolean (got %s)", [type_name(v)])

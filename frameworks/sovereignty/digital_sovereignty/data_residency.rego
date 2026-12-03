@@ -29,13 +29,13 @@ import rego.v1
 #     .resource_id, .resource_type
 #     .provider, .region, .country
 #     .data_classification                — public | internal | sensitive | restricted | sovereign
-#     .stores_regulated_data              — bool
+#     .stores_regulated_data              — bool, required on every resource (absent or not a boolean: DR-001)
 #   input.backup_configurations[]
 #     .resource_id, .backup_region, .backup_country
 #     .offsite_country
 #   input.dr_configurations[]
 #     .resource_id, .dr_region, .dr_country
-#   input.data_flows[]
+#   input.data_flows[]                    — required as a list, [] when there are none (absent: DR-008)
 #     .flow_id, .source_country, .destination_country
 #     .data_classification, .transfer_mechanism_documented
 #   input.metadata_storage
@@ -53,24 +53,56 @@ import rego.v1
 # body undefined and the offender is silently skipped. Fields are read with
 # object.get() (absent -> "", never an approved value), and the approved lists
 # default to [] when missing (fail closed).
-approved := object.get(input, "approved_jurisdictions", [])
+#
+# The input document, or an empty object when the query carries no input document at all (`input` is then
+# undefined and every read of it would leave the report undefined).
+default _input := {}
 
-approved_regions := object.get(input, "approved_cloud_regions", [])
+_input := input if is_object(input)
 
-resources := object.get(input, "cloud_resources", [])
+# A section that must be a list reads as [] when it is absent or is not a list (null, a string): count() and
+# iteration stay defined, and section_declared() below reports the section as evidence missing.
+_list(name) := v if {
+	v := object.get(_input, name, [])
+	is_array(v)
+} else := []
 
-backups := object.get(input, "backup_configurations", [])
+approved := _list("approved_jurisdictions")
 
-dr_configs := object.get(input, "dr_configurations", [])
+approved_regions := _list("approved_cloud_regions")
 
-flows := object.get(input, "data_flows", [])
+resources := _list("cloud_resources")
+
+backups := _list("backup_configurations")
+
+dr_configs := _list("dr_configurations")
+
+flows := _list("data_flows")
 
 regulated_classes := {"sensitive", "restricted", "sovereign"}
 
 # Evidence sections (decisions 2026-10-19): a per-control boolean may only report
 # true when its input section was declared (an empty list is a declaration of none).
 # An absent section is not read as "zero offenders".
-section_declared(name) if is_array(object.get(input, name, null))
+section_declared(name) if is_array(object.get(_input, name, null))
+
+# Every resource states whether it stores regulated data, as a boolean. A resource whose stores_regulated_data
+# is absent or not a boolean ("true", "false", 1, null) cannot be read as "not regulated": it is reported under
+# DR-001 and neither DR-001 nor DR-011 passes while one exists.
+unclassified_resources contains r if {
+	some r in resources
+	not is_boolean(object.get(r, "stores_regulated_data", null))
+}
+
+_regulated_flag_problem(keys, v) := "evidence missing — stores_regulated_data not collected" if {
+	not "stores_regulated_data" in keys
+} else := sprintf("evidence invalid — stores_regulated_data is not a boolean (got %s)", [type_name(v)])
+
+# A recorded value as text for a finding: a number or null where a name belongs must not make the finding vanish
+# (concat on a non-string is an error).
+_txt(x) := x if is_string(x)
+
+_txt(x) := sprintf("%v", [x]) if not is_string(x)
 
 # All resources storing regulated or sensitive data must be in approved regions
 region_offenders contains r if {
@@ -83,6 +115,7 @@ default regulated_data_in_approved_regions := false
 
 regulated_data_in_approved_regions if {
 	section_declared("cloud_resources")
+	count(unclassified_resources) == 0
 	count(region_offenders) == 0
 }
 
@@ -97,6 +130,7 @@ default regulated_data_in_approved_jurisdictions := false
 
 regulated_data_in_approved_jurisdictions if {
 	section_declared("cloud_resources")
+	count(unclassified_resources) == 0
 	count(country_offenders) == 0
 }
 
@@ -188,13 +222,13 @@ dr_in_approved_jurisdictions if {
 # Metadata (indexes, manifests, tags) must stay in jurisdiction
 metadata_in_jurisdiction if {
 	input.metadata_storage.in_approved_jurisdiction == true
-	input.metadata_storage.location_country in input.approved_jurisdictions
+	input.metadata_storage.location_country in approved
 }
 
 # Logs and telemetry must stay in jurisdiction
 telemetry_in_jurisdiction if {
 	input.telemetry_and_logs.in_approved_jurisdiction == true
-	input.telemetry_and_logs.location_country in input.approved_jurisdictions
+	input.telemetry_and_logs.location_country in approved
 }
 
 # Vendor must not have access to logs containing regulated data
@@ -217,7 +251,10 @@ transfer_offenders contains f if {
 
 default cross_border_transfers_controlled := false
 
-cross_border_transfers_controlled if count(transfer_offenders) == 0
+cross_border_transfers_controlled if {
+	section_declared("data_flows")
+	count(transfer_offenders) == 0
+}
 
 # No regulated data flows to non-approved countries
 unapproved_flow_offenders contains f if {
@@ -228,7 +265,10 @@ unapproved_flow_offenders contains f if {
 
 default no_regulated_data_to_unapproved_countries := false
 
-no_regulated_data_to_unapproved_countries if count(unapproved_flow_offenders) == 0
+no_regulated_data_to_unapproved_countries if {
+	section_declared("data_flows")
+	count(unapproved_flow_offenders) == 0
+}
 
 # Data flows are inventoried
 data_flow_inventory_maintained if {
@@ -250,7 +290,7 @@ violations contains v if {
 		"control": "DR-001",
 		"severity": "critical",
 		"resource_id": object.get(r, "resource_id", "unknown"),
-		"description": concat("", ["Regulated data stored in unapproved region (or region not recorded): ", object.get(r, "region", "unknown"), " (", object.get(r, "country", "unknown"), ")"]),
+		"description": concat("", ["Regulated data stored in unapproved region (or region not recorded): ", _txt(object.get(r, "region", "unknown")), " (", _txt(object.get(r, "country", "unknown")), ")"]),
 		"remediation": "Migrate resource to an approved cloud region within the approved jurisdiction",
 	}
 }
@@ -262,7 +302,7 @@ violations contains v if {
 		"control": "DR-011",
 		"severity": "critical",
 		"resource_id": object.get(r, "resource_id", "unknown"),
-		"description": concat("", ["Regulated data stored in unapproved jurisdiction (or country not recorded): ", object.get(r, "country", "unknown")]),
+		"description": concat("", ["Regulated data stored in unapproved jurisdiction (or country not recorded): ", _txt(object.get(r, "country", "unknown"))]),
 		"remediation": "Migrate resource to an approved jurisdiction",
 	}
 }
@@ -285,7 +325,7 @@ violations contains v if {
 		"control": "DR-002",
 		"severity": "critical",
 		"resource_id": object.get(r, "resource_id", "unknown"),
-		"description": concat("", ["Sovereign/restricted data stored in public cloud: ", object.get(r, "resource_id", "unknown")]),
+		"description": concat("", ["Sovereign/restricted data stored in public cloud: ", _txt(object.get(r, "resource_id", "unknown"))]),
 		"remediation": "Move sovereign/restricted data to on-premises or sovereign cloud infrastructure",
 	}
 }
@@ -318,7 +358,7 @@ violations contains v if {
 		"domain": "data_residency",
 		"control": "DR-005",
 		"severity": "high",
-		"description": concat("", ["Metadata stored outside approved jurisdiction (or location not recorded): ", object.get(object.get(input, "metadata_storage", {}), "location_country", "unknown")]),
+		"description": concat("", ["Metadata stored outside approved jurisdiction (or location not recorded): ", _txt(object.get(_input, ["metadata_storage", "location_country"], "unknown"))]),
 		"remediation": "Move metadata storage (indexes, manifests, tags) to approved jurisdiction",
 	}
 }
@@ -329,7 +369,7 @@ violations contains v if {
 		"domain": "data_residency",
 		"control": "DR-006",
 		"severity": "high",
-		"description": concat("", ["Telemetry/logs stored outside approved jurisdiction (or location not recorded): ", object.get(object.get(input, "telemetry_and_logs", {}), "location_country", "unknown")]),
+		"description": concat("", ["Telemetry/logs stored outside approved jurisdiction (or location not recorded): ", _txt(object.get(_input, ["telemetry_and_logs", "location_country"], "unknown"))]),
 		"remediation": "Configure log forwarding to store logs within approved jurisdiction",
 	}
 }
@@ -352,7 +392,7 @@ violations contains v if {
 		"control": "DR-008",
 		"severity": "high",
 		"flow_id": object.get(f, "flow_id", "unknown"),
-		"description": concat("", ["Cross-border data transfer without documented legal mechanism: ", object.get(f, "source_country", "unknown"), " → ", object.get(f, "destination_country", "unknown")]),
+		"description": concat("", ["Cross-border data transfer without documented legal mechanism: ", _txt(object.get(f, "source_country", "unknown")), " → ", _txt(object.get(f, "destination_country", "unknown"))]),
 		"remediation": "Document legal transfer mechanism (SCCs, adequacy decision, BCRs) for this data flow",
 	}
 }
@@ -364,7 +404,7 @@ violations contains v if {
 		"control": "DR-009",
 		"severity": "critical",
 		"flow_id": object.get(f, "flow_id", "unknown"),
-		"description": concat("", ["Regulated data flowing to unapproved country: ", object.get(f, "destination_country", "unknown")]),
+		"description": concat("", ["Regulated data flowing to unapproved country: ", _txt(object.get(f, "destination_country", "unknown"))]),
 		"remediation": "Block or reroute data flow to prevent transfer to unapproved jurisdiction",
 	}
 }
@@ -381,7 +421,21 @@ violations contains v if {
 }
 
 violations contains v if {
-	some section, control in {"cloud_resources": "DR-001", "backup_configurations": "DR-003", "dr_configurations": "DR-004"}
+	some r in resources
+	flag := object.get(r, "stores_regulated_data", null)
+	not is_boolean(flag)
+	v := {
+		"domain": "data_residency",
+		"control": "DR-001",
+		"severity": "high",
+		"resource_id": object.get(r, "resource_id", "unknown"),
+		"description": sprintf("DR-001: %s for resource %v; whether it stores regulated data is not known", [_regulated_flag_problem(object.keys(r), flag), object.get(r, "resource_id", "unknown")]),
+		"remediation": "Record stores_regulated_data as true or false for every cloud resource",
+	}
+}
+
+violations contains v if {
+	some section, control in {"cloud_resources": "DR-001", "backup_configurations": "DR-003", "dr_configurations": "DR-004", "data_flows": "DR-008"}
 	not section_declared(section)
 	v := {
 		"domain": "data_residency",
@@ -431,9 +485,9 @@ report := {
 		"DR-012_offsite_backups_in_jurisdiction": offsite_backups_in_jurisdiction,
 	},
 	"resource_summary": {
-		"total_resources": count(object.get(input, ["cloud_resources"], [])),
-		"regulated_resources": count([r | r := input.cloud_resources[_]; r.stores_regulated_data == true]),
-		"in_approved_regions": count([r | r := input.cloud_resources[_]; r.stores_regulated_data == true; r.region in input.approved_cloud_regions]),
+		"total_resources": count(resources),
+		"regulated_resources": count([r | some r in resources; r.stores_regulated_data == true]),
+		"in_approved_regions": count([r | some r in resources; r.stores_regulated_data == true; r.region in approved_regions]),
 	},
 	"violations": violations,
 	"violation_count": count(violations),

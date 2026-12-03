@@ -18,6 +18,12 @@ package nist.sp800_53.media_protection
 
 import rego.v1
 
+# The input document, or an empty object when the query carries no input document at all: `input` is then
+# undefined, every object.get on it is undefined too, and the findings built on it would not be written.
+default _input := {}
+
+_input := input
+
 # NIST SP 800-53 Rev 5 — Media Protection (MP) Family, base controls MP-1 to MP-8 and the NIST / FedRAMP High
 # enhancements MP-6(1), MP-6(2), MP-6(3) (11 ids).
 # Facts live under input.mp_controls. Every control fails closed: a fact that is missing or of the wrong type is
@@ -29,7 +35,7 @@ default compliant := false
 # Helpers. Paths are dotted and relative to input.mp_controls.
 # ---------------------------------------------------------------------------------------------------------------
 
-_get(path) := object.get(input, array.concat(["mp_controls"], split(path, ".")), null)
+_get(path) := object.get(_input, array.concat(["mp_controls"], split(path, ".")), null)
 
 _path(p) := concat("", ["input.mp_controls.", p])
 

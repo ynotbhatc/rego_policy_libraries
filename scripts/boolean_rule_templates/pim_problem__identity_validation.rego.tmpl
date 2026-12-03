@@ -1,0 +1,12 @@
+# Variant pim_problem__identity_validation: first registered from benchmarks/cis/saas/m365/identity_validation.rego (root rule _pim_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _pim_collected
+package boolean_rule_templates.pim_problem__identity_validation
+
+import rego.v1
+
+_pim_problem := "" if {
+	input.pim_available == false
+} else := sprintf(" [evidence invalid: pim_available is not a boolean (got %s)]", [type_name(input.pim_available)]) if {
+	_pim_collected
+} else := " [evidence missing: pim_available not collected]"

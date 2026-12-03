@@ -37,7 +37,13 @@ _root := "si_controls"
 # Evidence helpers. Every value is read with object.get(..., null).
 # ---------------------------------------------------------------------------------------------------------
 
-_val(path) := object.get(input, array.concat([_root], path), null)
+# The input document, or an empty object when the query carries no input document at all: `input` is then
+# undefined, every object.get on it is undefined too, and no finding would be written (the report passed).
+default _input := {}
+
+_input := input
+
+_val(path) := object.get(_input, array.concat([_root], path), null)
 
 _p(path) := concat(".", array.concat(["input", _root], path))
 

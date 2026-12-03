@@ -165,6 +165,39 @@
       "class": "compliance"
      },
      {
+      "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-1",
+      "title": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego (package digital_sovereignty.ai_sovereignty); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "digital_sovereignty.ai_sovereignty#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "digital_sovereignty.ai_sovereignty#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "digital_sovereignty.ai_sovereignty"
+       }
+      ],
+      "links": [
+       {
+        "href": "#38b01b2f-5aa1-53e8-b116-957be8852164",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-1_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego (package digital_sovereignty.ai_sovereignty); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
       "id": "digital_sovereignty-AI-004",
       "title": "ML training data leaves approved jurisdiction for training",
       "props": [
@@ -594,41 +627,8 @@
       "class": "compliance"
      },
      {
-      "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-1",
-      "title": "AI-001 no regulated data to foreign ai",
-      "props": [
-       {
-        "name": "label",
-        "value": "digital_sovereignty.ai_sovereignty#1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "digital_sovereignty.ai_sovereignty#1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "digital_sovereignty.ai_sovereignty"
-       }
-      ],
-      "links": [
-       {
-        "href": "#38b01b2f-5aa1-53e8-b116-957be8852164",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-1_stmt",
-        "name": "statement",
-        "prose": "AI-001 no regulated data to foreign ai"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-2",
-      "title": "AI-002 training opt out",
+      "title": "AI-001 no regulated data to foreign ai",
       "props": [
        {
         "name": "label",
@@ -654,14 +654,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-2_stmt",
         "name": "statement",
-        "prose": "AI-002 training opt out"
+        "prose": "AI-001 no regulated data to foreign ai"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-3",
-      "title": "AI-003 inference in jurisdiction",
+      "title": "AI-002 training opt out",
       "props": [
        {
         "name": "label",
@@ -687,14 +687,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-3_stmt",
         "name": "statement",
-        "prose": "AI-003 inference in jurisdiction"
+        "prose": "AI-002 training opt out"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-4",
-      "title": "AI-004 training data in jurisdiction",
+      "title": "AI-003 inference in jurisdiction",
       "props": [
        {
         "name": "label",
@@ -720,14 +720,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-4_stmt",
         "name": "statement",
-        "prose": "AI-004 training data in jurisdiction"
+        "prose": "AI-003 inference in jurisdiction"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-5",
-      "title": "AI-005 no foreign govt models",
+      "title": "AI-004 training data in jurisdiction",
       "props": [
        {
         "name": "label",
@@ -753,14 +753,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-5_stmt",
         "name": "statement",
-        "prose": "AI-005 no foreign govt models"
+        "prose": "AI-004 training data in jurisdiction"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-6",
-      "title": "AI-006 foreign models audited",
+      "title": "AI-005 no foreign govt models",
       "props": [
        {
         "name": "label",
@@ -786,14 +786,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-6_stmt",
         "name": "statement",
-        "prose": "AI-006 foreign models audited"
+        "prose": "AI-005 no foreign govt models"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-7",
-      "title": "AI-007 governance policy",
+      "title": "AI-006 foreign models audited",
       "props": [
        {
         "name": "label",
@@ -819,14 +819,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-7_stmt",
         "name": "statement",
-        "prose": "AI-007 governance policy"
+        "prose": "AI-006 foreign models audited"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-8",
-      "title": "AI-008 shadow ai controlled",
+      "title": "AI-007 governance policy",
       "props": [
        {
         "name": "label",
@@ -852,14 +852,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-8_stmt",
         "name": "statement",
-        "prose": "AI-008 shadow ai controlled"
+        "prose": "AI-007 governance policy"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-9",
-      "title": "AI-009 bias audit conducted",
+      "title": "AI-008 shadow ai controlled",
       "props": [
        {
         "name": "label",
@@ -885,14 +885,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-9_stmt",
         "name": "statement",
-        "prose": "AI-009 bias audit conducted"
+        "prose": "AI-008 shadow ai controlled"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-10",
-      "title": "AI-010 fairness controls implemented",
+      "title": "AI-009 bias audit conducted",
       "props": [
        {
         "name": "label",
@@ -918,14 +918,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-10_stmt",
         "name": "statement",
-        "prose": "AI-010 fairness controls implemented"
+        "prose": "AI-009 bias audit conducted"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-11",
-      "title": "AI-011 no long term data retention",
+      "title": "AI-010 fairness controls implemented",
       "props": [
        {
         "name": "label",
@@ -951,14 +951,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-11_stmt",
         "name": "statement",
-        "prose": "AI-011 no long term data retention"
+        "prose": "AI-010 fairness controls implemented"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-12",
-      "title": "AI-012 training infra in jurisdiction",
+      "title": "AI-011 no long term data retention",
       "props": [
        {
         "name": "label",
@@ -984,14 +984,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-12_stmt",
         "name": "statement",
-        "prose": "AI-012 training infra in jurisdiction"
+        "prose": "AI-011 no long term data retention"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-13",
-      "title": "AI-013 model weights in jurisdiction",
+      "title": "AI-012 training infra in jurisdiction",
       "props": [
        {
         "name": "label",
@@ -1017,14 +1017,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-13_stmt",
         "name": "statement",
-        "prose": "AI-013 model weights in jurisdiction"
+        "prose": "AI-012 training infra in jurisdiction"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-14",
-      "title": "AI-014 human oversight",
+      "title": "AI-013 model weights in jurisdiction",
       "props": [
        {
         "name": "label",
@@ -1050,14 +1050,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-14_stmt",
         "name": "statement",
-        "prose": "AI-014 human oversight"
+        "prose": "AI-013 model weights in jurisdiction"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-15",
-      "title": "AI-015 outputs logged",
+      "title": "AI-014 human oversight",
       "props": [
        {
         "name": "label",
@@ -1083,14 +1083,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-15_stmt",
         "name": "statement",
-        "prose": "AI-015 outputs logged"
+        "prose": "AI-014 human oversight"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-16",
-      "title": "AI-016 output logs in jurisdiction",
+      "title": "AI-015 outputs logged",
       "props": [
        {
         "name": "label",
@@ -1115,6 +1115,39 @@
       "parts": [
        {
         "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-16_stmt",
+        "name": "statement",
+        "prose": "AI-015 outputs logged"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-17",
+      "title": "AI-016 output logs in jurisdiction",
+      "props": [
+       {
+        "name": "label",
+        "value": "digital_sovereignty.ai_sovereignty#17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "digital_sovereignty.ai_sovereignty#17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "digital_sovereignty.ai_sovereignty"
+       }
+      ],
+      "links": [
+       {
+        "href": "#38b01b2f-5aa1-53e8-b116-957be8852164",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-17_stmt",
         "name": "statement",
         "prose": "AI-016 output logs in jurisdiction"
        }
@@ -2283,6 +2316,39 @@
       "class": "compliance"
      },
      {
+      "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-1",
+      "title": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego (package digital_sovereignty.cryptographic_sovereignty); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "digital_sovereignty.cryptographic_sovereignty#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "digital_sovereignty.cryptographic_sovereignty#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "digital_sovereignty.cryptographic_sovereignty"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7518da45-8a80-5f9b-9517-be92fce6a607",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-1_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego (package digital_sovereignty.cryptographic_sovereignty); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
       "id": "digital_sovereignty-CS-010",
       "title": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego (package digital_sovereignty.cryptographic_sovereignty); see the rule body.",
       "props": [
@@ -2349,41 +2415,8 @@
       "class": "compliance"
      },
      {
-      "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-1",
-      "title": "CS-001 customer managed keys",
-      "props": [
-       {
-        "name": "label",
-        "value": "digital_sovereignty.cryptographic_sovereignty#1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "digital_sovereignty.cryptographic_sovereignty#1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "digital_sovereignty.cryptographic_sovereignty"
-       }
-      ],
-      "links": [
-       {
-        "href": "#7518da45-8a80-5f9b-9517-be92fce6a607",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-1_stmt",
-        "name": "statement",
-        "prose": "CS-001 customer managed keys"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-2",
-      "title": "CS-002 sovereign data hyok",
+      "title": "CS-001 customer managed keys",
       "props": [
        {
         "name": "label",
@@ -2409,14 +2442,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-2_stmt",
         "name": "statement",
-        "prose": "CS-002 sovereign data hyok"
+        "prose": "CS-001 customer managed keys"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-3",
-      "title": "CS-003 no unencrypted regulated",
+      "title": "CS-002 sovereign data hyok",
       "props": [
        {
         "name": "label",
@@ -2442,14 +2475,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-3_stmt",
         "name": "statement",
-        "prose": "CS-003 no unencrypted regulated"
+        "prose": "CS-002 sovereign data hyok"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-4",
-      "title": "CS-004 keys in jurisdiction",
+      "title": "CS-003 no unencrypted regulated",
       "props": [
        {
         "name": "label",
@@ -2475,14 +2508,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-4_stmt",
         "name": "statement",
-        "prose": "CS-004 keys in jurisdiction"
+        "prose": "CS-003 no unencrypted regulated"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-5",
-      "title": "CS-005 hsm deployed",
+      "title": "CS-004 keys in jurisdiction",
       "props": [
        {
         "name": "label",
@@ -2508,14 +2541,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-5_stmt",
         "name": "statement",
-        "prose": "CS-005 hsm deployed"
+        "prose": "CS-004 keys in jurisdiction"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-6",
-      "title": "CS-006 no hsm backdoor",
+      "title": "CS-005 hsm deployed",
       "props": [
        {
         "name": "label",
@@ -2541,14 +2574,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-6_stmt",
         "name": "statement",
-        "prose": "CS-006 no hsm backdoor"
+        "prose": "CS-005 hsm deployed"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-7",
-      "title": "CS-007 key rotation policy",
+      "title": "CS-006 no hsm backdoor",
       "props": [
        {
         "name": "label",
@@ -2574,14 +2607,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-7_stmt",
         "name": "statement",
-        "prose": "CS-007 key rotation policy"
+        "prose": "CS-006 no hsm backdoor"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-8",
-      "title": "CS-008 no foreign key escrow",
+      "title": "CS-007 key rotation policy",
       "props": [
        {
         "name": "label",
@@ -2607,14 +2640,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-8_stmt",
         "name": "statement",
-        "prose": "CS-008 no foreign key escrow"
+        "prose": "CS-007 key rotation policy"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-9",
-      "title": "CS-009 no prohibited algorithms",
+      "title": "CS-008 no foreign key escrow",
       "props": [
        {
         "name": "label",
@@ -2640,14 +2673,14 @@
        {
         "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-9_stmt",
         "name": "statement",
-        "prose": "CS-009 no prohibited algorithms"
+        "prose": "CS-008 no foreign key escrow"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-10",
-      "title": "CS-011 dual control",
+      "title": "CS-009 no prohibited algorithms",
       "props": [
        {
         "name": "label",
@@ -2672,6 +2705,39 @@
       "parts": [
        {
         "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-10_stmt",
+        "name": "statement",
+        "prose": "CS-009 no prohibited algorithms"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-11",
+      "title": "CS-011 dual control",
+      "props": [
+       {
+        "name": "label",
+        "value": "digital_sovereignty.cryptographic_sovereignty#11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "digital_sovereignty.cryptographic_sovereignty#11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "digital_sovereignty.cryptographic_sovereignty"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7518da45-8a80-5f9b-9517-be92fce6a607",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-11_stmt",
         "name": "statement",
         "prose": "CS-011 dual control"
        }

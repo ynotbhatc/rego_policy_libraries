@@ -16504,6 +16504,11 @@
         "id": "nist_sp_800_53-NIST-SC-8_stmt",
         "name": "statement",
         "prose": "%sTransmission confidentiality and integrity — selected properties %v not evidenced as protected (unprotected or not collected: %v; selection from input.sc_controls.transmission_protection.odp.properties, both when not supplied)"
+       },
+       {
+        "id": "nist_sp_800_53-NIST-SC-8_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — %s"
        }
       ],
       "class": "compliance"
@@ -16877,6 +16882,11 @@
         "id": "nist_sp_800_53-NIST-SC-28_obj.1",
         "name": "assessment-objective",
         "prose": "evidence missing — protection of information at rest not evidenced by the organization-chosen mechanism (input.sc_controls.protection_of_info_at_rest.protected) or by encryption (.encrypted)"
+       },
+       {
+        "id": "nist_sp_800_53-NIST-SC-28_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — input.sc_controls.protection_of_info_at_rest.protected is not a boolean (got %s)"
        }
       ],
       "class": "compliance"

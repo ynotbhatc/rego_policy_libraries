@@ -3613,6 +3613,11 @@
         "id": "cra-CRA-Art.14-2-c_obj.1",
         "name": "assessment-objective",
         "prose": "evidence missing — days_since_corrective_measure_available not collected; final report timeliness cannot be verified"
+       },
+       {
+        "id": "cra-CRA-Art.14-2-c_obj.2",
+        "name": "assessment-objective",
+        "prose": "applicability not determined — %s"
        }
       ],
       "class": "compliance"
@@ -3770,6 +3775,11 @@
         "id": "cra-CRA-Art.14-8_obj.2",
         "name": "assessment-objective",
         "prose": "user notification not provided in a structured, machine-readable format where appropriate (e.g. CSAF)"
+       },
+       {
+        "id": "cra-CRA-Art.14-8_obj.3",
+        "name": "assessment-objective",
+        "prose": "applicability not determined — %s"
        }
       ],
       "class": "compliance"
@@ -3883,16 +3893,16 @@
       "class": "compliance"
      },
      {
-      "id": "cra-cra.incident_reporting-2",
-      "title": "%s: applicability not determined — %s",
+      "id": "cra-CRA-Art.14-1",
+      "title": "applicability not determined — %s",
       "props": [
        {
         "name": "label",
-        "value": "cra.incident_reporting#2"
+        "value": "CRA Art.14(1)"
        },
        {
         "name": "alt-identifier",
-        "value": "cra.incident_reporting#2"
+        "value": "CRA Art.14(1)"
        },
        {
         "name": "rego-package",
@@ -3908,9 +3918,42 @@
       ],
       "parts": [
        {
-        "id": "cra-cra.incident_reporting-2_stmt",
+        "id": "cra-CRA-Art.14-1_stmt",
         "name": "statement",
-        "prose": "%s: applicability not determined — %s"
+        "prose": "applicability not determined — %s"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-CRA-Art.14-3",
+      "title": "applicability not determined — %s",
+      "props": [
+       {
+        "name": "label",
+        "value": "CRA Art.14(3)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CRA Art.14(3)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.incident_reporting"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5239910a-4e2a-5d3b-b493-d57687ab8b7e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-CRA-Art.14-3_stmt",
+        "name": "statement",
+        "prose": "applicability not determined — %s"
        }
       ],
       "class": "compliance"

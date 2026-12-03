@@ -677,6 +677,11 @@
        {
         "id": "cis_saas-CIS-4.1.1_obj.5",
         "name": "assessment-objective",
+        "prose": "evidence missing — mailbox_audit_summary.evaluable not collected"
+       },
+       {
+        "id": "cis_saas-CIS-4.1.1_obj.6",
+        "name": "assessment-objective",
         "prose": "evidence invalid — mailbox_audit_summary.evaluable is not a boolean (got %s)"
        }
       ],
@@ -1603,6 +1608,16 @@
        {
         "id": "cis_saas-CIS-1.1.1_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence missing — security_defaults_enabled not collected"
+       },
+       {
+        "id": "cis_saas-CIS-1.1.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — security_defaults_enabled is not a boolean (got %s)"
+       },
+       {
+        "id": "cis_saas-CIS-1.1.1_obj.3",
+        "name": "assessment-objective",
         "prose": "administrative account '%s' is synced from on-premises, not cloud-only -- an on-prem compromise reaches this privileged account"
        }
       ],
@@ -1697,15 +1712,20 @@
        {
         "id": "cis_saas-CIS-1.1.3_obj.1",
         "name": "assessment-objective",
-        "prose": "Global Administrator %q lacks a strong MFA method"
+        "prose": "Global Administrator %q lacks a strong MFA method%s"
        },
        {
         "id": "cis_saas-CIS-1.1.3_obj.2",
         "name": "assessment-objective",
-        "prose": "only %d global admin(s) designated; fewer than two risks lockout with no second administrator"
+        "prose": "evidence invalid — a global_admins entry is not an object (got %s)"
        },
        {
         "id": "cis_saas-CIS-1.1.3_obj.3",
+        "name": "assessment-objective",
+        "prose": "only %d global admin(s) designated; fewer than two risks lockout with no second administrator"
+       },
+       {
+        "id": "cis_saas-CIS-1.1.3_obj.4",
         "name": "assessment-objective",
         "prose": "%d global admins designated; more than four widens standing privilege beyond what the benchmark permits"
        }
@@ -1756,7 +1776,7 @@
      },
      {
       "id": "cis_saas-CIS-1.1.5",
-      "title": "Privileged Identity Management not detected; eligible-not-assigned roles aren't being used to limit standing privilege",
+      "title": "Privileged Identity Management not detected; eligible-not-assigned roles aren't being used to limit standing privilege%s",
       "props": [
        {
         "name": "label",
@@ -1782,7 +1802,7 @@
        {
         "id": "cis_saas-CIS-1.1.5_stmt",
         "name": "statement",
-        "prose": "Privileged Identity Management not detected; eligible-not-assigned roles aren't being used to limit standing privilege"
+        "prose": "Privileged Identity Management not detected; eligible-not-assigned roles aren't being used to limit standing privilege%s"
        }
       ],
       "class": "security"
@@ -2013,7 +2033,7 @@
        {
         "id": "cis_saas-CIS-3.1.1_obj.1",
         "name": "assessment-objective",
-        "prose": "audit log endpoint not reachable; verify app registration scope and unified audit log state"
+        "prose": "audit log endpoint not reachable; verify app registration scope and unified audit log state%s"
        },
        {
         "id": "cis_saas-CIS-3.1.1_obj.2",
@@ -2241,7 +2261,7 @@
      },
      {
       "id": "cis_saas-cis_m365.purview-2",
-      "title": "Implemented by a Rego rule in benchmarks/cis/saas/m365/purview_validation.rego (package cis_m365.purview); see the rule body.",
+      "title": "Purview inactive evidence: evidence missing — ediscovery_cases_count is not a number",
       "props": [
        {
         "name": "label",
@@ -2267,7 +2287,7 @@
        {
         "id": "cis_saas-cis_m365.purview-2_stmt",
         "name": "statement",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/saas/m365/purview_validation.rego (package cis_m365.purview); see the rule body."
+        "prose": "Purview inactive evidence: evidence missing — ediscovery_cases_count is not a number"
        }
       ],
       "class": "security"
@@ -2469,6 +2489,39 @@
        }
       ],
       "class": "security"
+     },
+     {
+      "id": "cis_saas-cis_m365.purview-9",
+      "title": "Implemented by a Rego rule in benchmarks/cis/saas/m365/purview_validation.rego (package cis_m365.purview); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_m365.purview#9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_m365.purview#9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_m365.purview"
+       }
+      ],
+      "links": [
+       {
+        "href": "#129beb73-180a-59ff-a106-8ad3c8fce583",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_saas-cis_m365.purview-9_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/saas/m365/purview_validation.rego (package cis_m365.purview); see the rule body."
+       }
+      ],
+      "class": "security"
      }
     ]
    },
@@ -2494,6 +2547,44 @@
      }
     ],
     "controls": [
+     {
+      "id": "cis_saas-6",
+      "title": "evidence missing — settings_reachable not collected; the tenant settings (6.1.1, 6.1.2, 6.4.1) are checked where present",
+      "props": [
+       {
+        "name": "label",
+        "value": "6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_m365.sharepoint"
+       }
+      ],
+      "links": [
+       {
+        "href": "#035d0c00-c8a9-59e6-b7d0-82063405b03c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_saas-6_stmt",
+        "name": "statement",
+        "prose": "evidence missing — settings_reachable not collected; the tenant settings (6.1.1, 6.1.2, 6.4.1) are checked where present"
+       },
+       {
+        "id": "cis_saas-6_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — settings_reachable is not a boolean (got %s); the tenant settings (6.1.1, 6.1.2, 6.4.1) are checked"
+       }
+      ],
+      "class": "security"
+     },
      {
       "id": "cis_saas-CIS-6.1.1",
       "title": "legacy authentication protocols enabled for SharePoint; modern-auth-only policy not enforced",
@@ -2535,6 +2626,16 @@
        },
        {
         "id": "cis_saas-CIS-6.1.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "%s"
+       },
+       {
+        "id": "cis_saas-CIS-6.1.1_obj.3",
+        "name": "assessment-objective",
+        "prose": "%s"
+       },
+       {
+        "id": "cis_saas-CIS-6.1.1_obj.4",
         "name": "assessment-objective",
         "prose": "AuditDisabled is True organizationally, so mailbox auditing is off tenant-wide and mailbox actions are not recorded"
        }
@@ -2582,6 +2683,16 @@
        },
        {
         "id": "cis_saas-CIS-6.1.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "%s"
+       },
+       {
+        "id": "cis_saas-CIS-6.1.2_obj.3",
+        "name": "assessment-objective",
+        "prose": "%s"
+       },
+       {
+        "id": "cis_saas-CIS-6.1.2_obj.4",
         "name": "assessment-objective",
         "prose": "mailbox audit actions are not configured for '%s' -- auditing is off for that mailbox"
        }
@@ -2711,6 +2822,16 @@
         "id": "cis_saas-CIS-6.4.1_obj.1",
         "name": "assessment-objective",
         "prose": "defaultSharingLinkType=AnonymousAccess; new links create world-readable URLs by default"
+       },
+       {
+        "id": "cis_saas-CIS-6.4.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "%s"
+       },
+       {
+        "id": "cis_saas-CIS-6.4.1_obj.3",
+        "name": "assessment-objective",
+        "prose": "%s"
        }
       ],
       "class": "security"

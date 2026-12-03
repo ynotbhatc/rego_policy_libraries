@@ -176835,7 +176835,7 @@
      {
       "uuid": "ca89850e-e999-56ce-a012-fb615ee468a7",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cis_saas.json",
-      "description": "Controls of cis_saas evaluated by the Rego Policy Libraries (255 controls, 17 Rego modules).",
+      "description": "Controls of cis_saas evaluated by the Rego Policy Libraries (257 controls, 17 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -177922,7 +177922,7 @@
        {
         "uuid": "07320e30-ef19-5c2f-a12d-82e4e72fc6bd",
         "control-id": "cis_saas-CIS-1.1.5",
-        "description": "Evaluated by Rego package cis_m365.identity (benchmarks/cis/saas/m365/identity_validation.rego): Privileged Identity Management not detected; eligible-not-assigned roles aren't being used to limit standing privilege",
+        "description": "Evaluated by Rego package cis_m365.identity (benchmarks/cis/saas/m365/identity_validation.rego): Privileged Identity Management not detected; eligible-not-assigned roles aren't being used to limit standing privilege%s",
         "props": [
          {
           "name": "label",
@@ -178247,7 +178247,7 @@
        {
         "uuid": "c51afd1c-b568-5991-b562-0898b1a5cb59",
         "control-id": "cis_saas-cis_m365.purview-2",
-        "description": "Evaluated by Rego package cis_m365.purview (benchmarks/cis/saas/m365/purview_validation.rego): Implemented by a Rego rule in benchmarks/cis/saas/m365/purview_validation.rego (package cis_m365.purview); see the rule body.",
+        "description": "Evaluated by Rego package cis_m365.purview (benchmarks/cis/saas/m365/purview_validation.rego): Purview inactive evidence: evidence missing — ediscovery_cases_count is not a number",
         "props": [
          {
           "name": "label",
@@ -178412,6 +178412,56 @@
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
           "value": "benchmarks/cis/saas/m365/purview_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "63bfa914-c2de-54d9-a65b-5dcac6137155",
+        "control-id": "cis_saas-cis_m365.purview-9",
+        "description": "Evaluated by Rego package cis_m365.purview (benchmarks/cis/saas/m365/purview_validation.rego): Implemented by a Rego rule in benchmarks/cis/saas/m365/purview_validation.rego (package cis_m365.purview); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_m365.purview#9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_m365.purview"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/saas/m365/purview_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f0eaf451-610f-5fc2-bc8d-5ff78927deef",
+        "control-id": "cis_saas-6",
+        "description": "Evaluated by Rego package cis_m365.sharepoint (benchmarks/cis/saas/m365/sharepoint_validation.rego): evidence missing — settings_reachable not collected; the tenant settings (6.1.1, 6.1.2, 6.4.1) are checked where present",
+        "props": [
+         {
+          "name": "label",
+          "value": "6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_m365.sharepoint"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/saas/m365/sharepoint_validation.rego"
          },
          {
           "name": "implementation-status",
@@ -320424,7 +320474,7 @@
      {
       "uuid": "efeb910b-1dab-5775-8b93-83195c0c60f2",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cra.json",
-      "description": "Controls of cra evaluated by the Rego Policy Libraries (201 controls, 17 Rego modules).",
+      "description": "Controls of cra evaluated by the Rego Policy Libraries (202 controls, 17 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -323009,13 +323059,38 @@
         ]
        },
        {
-        "uuid": "b0553412-7ebe-548a-8f55-c9bb49a836ab",
-        "control-id": "cra-cra.incident_reporting-2",
-        "description": "Evaluated by Rego package cra.incident_reporting (frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego): %s: applicability not determined — %s",
+        "uuid": "ed8382ca-a50e-5341-b931-00cda9036523",
+        "control-id": "cra-CRA-Art.14-1",
+        "description": "Evaluated by Rego package cra.incident_reporting (frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego): applicability not determined — %s",
         "props": [
          {
           "name": "label",
-          "value": "cra.incident_reporting#2"
+          "value": "CRA Art.14(1)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.incident_reporting"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c533bfb9-d97b-5d3e-b652-5392601332b0",
+        "control-id": "cra-CRA-Art.14-3",
+        "description": "Evaluated by Rego package cra.incident_reporting (frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego): applicability not determined — %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Art.14(3)"
          },
          {
           "name": "rego-package",
@@ -345733,7 +345808,7 @@
      {
       "uuid": "3383275a-76cc-5422-ac4c-c536b2b6cccf",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/digital_sovereignty.json",
-      "description": "Controls of digital_sovereignty evaluated by the Rego Policy Libraries (298 controls, 12 Rego modules).",
+      "description": "Controls of digital_sovereignty evaluated by the Rego Policy Libraries (300 controls, 12 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -345800,6 +345875,31 @@
          {
           "name": "label",
           "value": "AI-003"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "digital_sovereignty.ai_sovereignty"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ce8c66df-073b-5f0c-91a0-e8fa200065bf",
+        "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-1",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego (package digital_sovereignty.ai_sovereignty); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "digital_sovereignty.ai_sovereignty#1"
          },
          {
           "name": "rego-package",
@@ -346143,34 +346243,9 @@
         ]
        },
        {
-        "uuid": "ce8c66df-073b-5f0c-91a0-e8fa200065bf",
-        "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-1",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-001 no regulated data to foreign ai",
-        "props": [
-         {
-          "name": "label",
-          "value": "digital_sovereignty.ai_sovereignty#1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "digital_sovereignty.ai_sovereignty"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "23d4759c-927b-5f2a-ba1b-c4930560a324",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-2",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-002 training opt out",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-001 no regulated data to foreign ai",
         "props": [
          {
           "name": "label",
@@ -346195,7 +346270,7 @@
        {
         "uuid": "1bd6c718-df85-5fec-a47f-e848ce38495d",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-3",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-003 inference in jurisdiction",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-002 training opt out",
         "props": [
          {
           "name": "label",
@@ -346220,7 +346295,7 @@
        {
         "uuid": "f0b1ac8f-4daa-5428-932d-9c22c07fe8a3",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-4",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-004 training data in jurisdiction",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-003 inference in jurisdiction",
         "props": [
          {
           "name": "label",
@@ -346245,7 +346320,7 @@
        {
         "uuid": "fed2ff8f-7ca2-52cc-8275-ae1ffa2dab32",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-5",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-005 no foreign govt models",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-004 training data in jurisdiction",
         "props": [
          {
           "name": "label",
@@ -346270,7 +346345,7 @@
        {
         "uuid": "853195c3-fefd-5e68-9fc4-4ec3c51d4989",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-6",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-006 foreign models audited",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-005 no foreign govt models",
         "props": [
          {
           "name": "label",
@@ -346295,7 +346370,7 @@
        {
         "uuid": "ef1115b1-f519-5f3e-ae4f-870b7dc035a8",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-7",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-007 governance policy",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-006 foreign models audited",
         "props": [
          {
           "name": "label",
@@ -346320,7 +346395,7 @@
        {
         "uuid": "c9607aed-24a1-5471-9f06-0b44e595c4b8",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-8",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-008 shadow ai controlled",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-007 governance policy",
         "props": [
          {
           "name": "label",
@@ -346345,7 +346420,7 @@
        {
         "uuid": "579337ca-e570-5cdb-a5a4-f42a5283c7f4",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-9",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-009 bias audit conducted",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-008 shadow ai controlled",
         "props": [
          {
           "name": "label",
@@ -346370,7 +346445,7 @@
        {
         "uuid": "e9e79767-0ecb-5c91-804e-8379fdf8e25a",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-10",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-010 fairness controls implemented",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-009 bias audit conducted",
         "props": [
          {
           "name": "label",
@@ -346395,7 +346470,7 @@
        {
         "uuid": "95fdeeca-77fa-58de-a94a-6d707884f8c1",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-11",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-011 no long term data retention",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-010 fairness controls implemented",
         "props": [
          {
           "name": "label",
@@ -346420,7 +346495,7 @@
        {
         "uuid": "79514264-91ec-5e8a-a5e8-096bd3cc3a13",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-12",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-012 training infra in jurisdiction",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-011 no long term data retention",
         "props": [
          {
           "name": "label",
@@ -346445,7 +346520,7 @@
        {
         "uuid": "9144fe2b-359e-5eaa-b454-a6ae1c8c2ad8",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-13",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-013 model weights in jurisdiction",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-012 training infra in jurisdiction",
         "props": [
          {
           "name": "label",
@@ -346470,7 +346545,7 @@
        {
         "uuid": "d847a777-0c54-5f79-a44a-4a0c5965cd7c",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-14",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-014 human oversight",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-013 model weights in jurisdiction",
         "props": [
          {
           "name": "label",
@@ -346495,7 +346570,7 @@
        {
         "uuid": "1229ef2f-1bb1-5693-a75f-7e8b16288181",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-15",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-015 outputs logged",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-014 human oversight",
         "props": [
          {
           "name": "label",
@@ -346520,11 +346595,36 @@
        {
         "uuid": "0f64db5b-3d6b-59a4-84ba-801731b6e49e",
         "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-16",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-016 output logs in jurisdiction",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-015 outputs logged",
         "props": [
          {
           "name": "label",
           "value": "digital_sovereignty.ai_sovereignty#16"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "digital_sovereignty.ai_sovereignty"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7ebf1a48-6ba5-5fa9-8b33-a9b8b9296a46",
+        "control-id": "digital_sovereignty-digital_sovereignty.ai_sovereignty-17",
+        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): AI-016 output logs in jurisdiction",
+        "props": [
+         {
+          "name": "label",
+          "value": "digital_sovereignty.ai_sovereignty#17"
          },
          {
           "name": "rego-package",
@@ -347318,6 +347418,31 @@
         ]
        },
        {
+        "uuid": "88e56d03-d5b6-5873-a5bf-5bdfa97297df",
+        "control-id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-1",
+        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego (package digital_sovereignty.cryptographic_sovereignty); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "digital_sovereignty.cryptographic_sovereignty#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "digital_sovereignty.cryptographic_sovereignty"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "0e7ab790-9cbb-53b7-8a4e-6235a437ee7f",
         "control-id": "digital_sovereignty-CS-010",
         "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego (package digital_sovereignty.cryptographic_sovereignty); see the rule body.",
@@ -347368,34 +347493,9 @@
         ]
        },
        {
-        "uuid": "88e56d03-d5b6-5873-a5bf-5bdfa97297df",
-        "control-id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-1",
-        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-001 customer managed keys",
-        "props": [
-         {
-          "name": "label",
-          "value": "digital_sovereignty.cryptographic_sovereignty#1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "digital_sovereignty.cryptographic_sovereignty"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "d2afc2a9-34a3-5047-84a0-92ec8928913e",
         "control-id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-2",
-        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-002 sovereign data hyok",
+        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-001 customer managed keys",
         "props": [
          {
           "name": "label",
@@ -347420,7 +347520,7 @@
        {
         "uuid": "ef662341-084f-591e-8957-c81f96a1488d",
         "control-id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-3",
-        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-003 no unencrypted regulated",
+        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-002 sovereign data hyok",
         "props": [
          {
           "name": "label",
@@ -347445,7 +347545,7 @@
        {
         "uuid": "a667ab16-534c-5221-975a-625463da284d",
         "control-id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-4",
-        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-004 keys in jurisdiction",
+        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-003 no unencrypted regulated",
         "props": [
          {
           "name": "label",
@@ -347470,7 +347570,7 @@
        {
         "uuid": "911b659e-7fa5-50d4-800c-93128fca6aea",
         "control-id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-5",
-        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-005 hsm deployed",
+        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-004 keys in jurisdiction",
         "props": [
          {
           "name": "label",
@@ -347495,7 +347595,7 @@
        {
         "uuid": "a697f8ac-8260-51fb-876c-d0a5246e88f4",
         "control-id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-6",
-        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-006 no hsm backdoor",
+        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-005 hsm deployed",
         "props": [
          {
           "name": "label",
@@ -347520,7 +347620,7 @@
        {
         "uuid": "2f60363e-cbef-5ee0-99a7-348e66ed0a57",
         "control-id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-7",
-        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-007 key rotation policy",
+        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-006 no hsm backdoor",
         "props": [
          {
           "name": "label",
@@ -347545,7 +347645,7 @@
        {
         "uuid": "175fe6b8-b3e3-5969-acab-5fa47c50e75f",
         "control-id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-8",
-        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-008 no foreign key escrow",
+        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-007 key rotation policy",
         "props": [
          {
           "name": "label",
@@ -347570,7 +347670,7 @@
        {
         "uuid": "64e79246-efb1-51dc-8243-05cbbb1cafe1",
         "control-id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-9",
-        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-009 no prohibited algorithms",
+        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-008 no foreign key escrow",
         "props": [
          {
           "name": "label",
@@ -347595,11 +347695,36 @@
        {
         "uuid": "f0cd1b46-64cd-5e0d-980f-c1d89beddb06",
         "control-id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-10",
-        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-011 dual control",
+        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-009 no prohibited algorithms",
         "props": [
          {
           "name": "label",
           "value": "digital_sovereignty.cryptographic_sovereignty#10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "digital_sovereignty.cryptographic_sovereignty"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3bded2d7-c638-5f8d-83c0-ae2d8217274c",
+        "control-id": "digital_sovereignty-digital_sovereignty.cryptographic_sovereignty-11",
+        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): CS-011 dual control",
+        "props": [
+         {
+          "name": "label",
+          "value": "digital_sovereignty.cryptographic_sovereignty#11"
          },
          {
           "name": "rego-package",

@@ -6,8 +6,8 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 19
-#     cited: 9
+#     checks: 22
+#     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true
@@ -199,17 +199,23 @@ violation contains msg if {
 # ── Facts that switch an obligation on or off ───────────────────────────
 # Each must be stated as true or false wherever its own condition holds. A missing, null or
 # non-boolean value is an evidence problem and is reported; it is never read as "does not apply".
-_conditions contains ["CRA Art.14(1)", ["incident_reporting", "actively_exploited_vuln_known"]]
-
-_conditions contains ["CRA Art.14(2)(c)", ["incident_reporting", "corrective_measure_available"]] if input.incident_reporting.actively_exploited_vuln_known == true
-
-_conditions contains ["CRA Art.14(3)", ["incident_reporting", "severe_incident_occurred"]]
-
-_conditions contains ["CRA Art.14(8)", ["incident_reporting", "users_impacted"]]
+# Each path is written out where it is read (not taken from a table of paths), so the facts this module reads
+# can be listed from its source (scripts/input_refs.py).
+violation contains msg if {
+	msg := sprintf("CRA Art.14(1): applicability not determined — %s", [_problem(_root, ["incident_reporting", "actively_exploited_vuln_known"])])
+}
 
 violation contains msg if {
-	some [cite, path] in _conditions
-	msg := sprintf("%s: applicability not determined — %s", [cite, _problem(_root, path)])
+	input.incident_reporting.actively_exploited_vuln_known == true
+	msg := sprintf("CRA Art.14(2)(c): applicability not determined — %s", [_problem(_root, ["incident_reporting", "corrective_measure_available"])])
+}
+
+violation contains msg if {
+	msg := sprintf("CRA Art.14(3): applicability not determined — %s", [_problem(_root, ["incident_reporting", "severe_incident_occurred"])])
+}
+
+violation contains msg if {
+	msg := sprintf("CRA Art.14(8): applicability not determined — %s", [_problem(_root, ["incident_reporting", "users_impacted"])])
 }
 
 compliant if {

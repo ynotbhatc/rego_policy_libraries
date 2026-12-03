@@ -26,7 +26,7 @@
 #   source: cis
 #   domains: [saas, m365]
 #   coverage:
-#     checks: 24
+#     checks: 25
 #     cited: 7
 #     density: sized
 #     basis: size
@@ -65,9 +65,10 @@ violation_4_1_1 contains msg if {
 	])
 }
 
+# The summary's numbers are required once the summary is an object: a count that is absent is not zero.
 violation_4_1_1 contains msg if {
 	input.mailbox_audit_summary.evaluable == true
-	not is_number(object.get(input, ["mailbox_audit_summary", "audit_disabled"], 0))
+	not is_number(object.get(input, ["mailbox_audit_summary", "audit_disabled"], null))
 	msg := "CIS 4.1.1: evidence missing — mailbox_audit_summary.audit_disabled is not a number"
 }
 
@@ -81,13 +82,21 @@ violation_4_1_1 contains msg if {
 }
 
 violation_4_1_1 contains msg if {
-	not is_number(object.get(input, ["mailbox_audit_summary", "sampled"], 0))
+	is_object(input.mailbox_audit_summary)
+	not is_number(object.get(input, ["mailbox_audit_summary", "sampled"], null))
 	msg := "CIS 4.1.1: evidence missing — mailbox_audit_summary.sampled is not a number"
 }
 
+# absent, null, false or anything else that is not the summary object
 violation_4_1_1 contains msg if {
-	not input.mailbox_audit_summary
+	not is_object(object.get(input, "mailbox_audit_summary", null))
 	msg := "CIS 4.1.1: evidence missing — mailbox_audit_summary not collected"
+}
+
+violation_4_1_1 contains msg if {
+	is_object(input.mailbox_audit_summary)
+	not "evaluable" in object.keys(input.mailbox_audit_summary)
+	msg := "CIS 4.1.1: evidence missing — mailbox_audit_summary.evaluable not collected"
 }
 
 violation_4_1_1 contains msg if {

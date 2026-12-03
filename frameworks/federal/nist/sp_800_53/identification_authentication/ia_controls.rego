@@ -18,6 +18,12 @@ package nist.sp800_53.identification_authentication
 
 import rego.v1
 
+# The input document, or an empty object when the query carries no input document at all: `input` is then
+# undefined, every object.get on it is undefined too, and the findings built on it would not be written.
+default _input := {}
+
+_input := input
+
 # NIST SP 800-53 Rev 5 — Identification and Authentication (IA) Family
 # Identify and authenticate users, devices, processes acting on behalf of users. Every active base control (IA-1 to
 # IA-13) and the enhancements the SP 800-53B Moderate and High baselines (and FedRAMP High) select. Each enhancement is its own
@@ -35,7 +41,7 @@ _root := "ia_controls"
 _path_str(path) := concat(".", array.concat(["input", _root], path))
 
 _obj(path) := v if {
-	v := object.get(input, array.concat([_root], path), {})
+	v := object.get(_input, array.concat([_root], path), {})
 	is_object(v)
 } else := {}
 
@@ -117,7 +123,7 @@ _detail(missing, failed) := sprintf("%s; evidence missing — %s not collected",
 
 # One rule pair per id, each message with its literal "NIST <id>: " prefix (the OSCAL catalog and the coverage
 # stamp read the id from the message literal).
-_fact(path) := object.get(input, array.concat([_root], path), null)
+_fact(path) := object.get(_input, array.concat([_root], path), null)
 
 # IA-1: input.ia_controls.policy.documented
 violation contains msg if {
