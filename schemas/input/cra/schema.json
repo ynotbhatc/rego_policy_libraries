@@ -313,7 +313,7 @@
    }
   },
   "conformity_assessment": {
-   "description": "Read in cra_conformity_assessment.rego.",
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
    "type": "object",
    "properties": {
     "ce_marking": {
@@ -321,7 +321,7 @@
      "type": "object",
      "properties": {
       "affixed": {
-       "description": "Read in cra_conformity_assessment.rego.",
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
        "examples": [
@@ -359,7 +359,7 @@
        ]
       },
       "prepared": {
-       "description": "Read in cra_conformity_assessment.rego.",
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
        "examples": [
@@ -376,15 +376,6 @@
       true
      ]
     },
-    "notified_body": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
-     "properties": {
-      "engaged": {
-       "description": "Read in cra_conformity_assessment.rego."
-      }
-     }
-    },
     "procedure_selected": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
@@ -394,7 +385,7 @@
      ]
     },
     "procedure_used": {
-     "description": "Read in cra_conformity_assessment.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
@@ -402,7 +393,7 @@
      ]
     },
     "product_class": {
-     "description": "Read in cra_conformity_assessment.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
@@ -410,7 +401,7 @@
      ]
     },
     "product_placed_on_market": {
-     "description": "Read in cra_conformity_assessment.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
@@ -4020,8 +4011,6 @@
   "conformity_assessment.declaration_of_conformity.includes_required_elements",
   "conformity_assessment.declaration_of_conformity.prepared",
   "conformity_assessment.european_cyber_cert_scheme_used",
-  "conformity_assessment.notified_body",
-  "conformity_assessment.notified_body.engaged",
   "conformity_assessment.procedure_selected",
   "conformity_assessment.procedure_used",
   "conformity_assessment.product_class",

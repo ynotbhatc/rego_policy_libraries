@@ -8,6 +8,32 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed — bad-input backlog, last nine: CRA conformity assessment read against the Official Journal, `git_audit.playbook_documentation` (2026-12-02)
+`scripts/bad_input_section_known_failures.txt` goes from 9 entries to 0.
+- **CRA `cra.conformity_assessment`, checked against Regulation (EU) 2024/2847 (OJ L, 2024/2847, 20.11.2024).
+  Stricter, and control ids change:**
+  - `product_class` must be one of `default`, `important_class_1`, `important_class_2`, `critical`;
+    `procedure_used` one of `module_a`, `module_b_c`, `module_h`, `european_cybersecurity_certification_scheme`
+    (Art.32(1)). Any other string is "evidence invalid" and names the value. `module_b_d` is no longer accepted:
+    Annex VIII has modules A, B, C and H only.
+  - Citations corrected, so the exported control ids change: Class II is Art.32(3) (was 32(2)); critical products
+    Art.32(4) / Art.8(1) (was 32(3) / Art.8); notified body engaged is Annex VIII Parts II and IV (was Art.32(4));
+    notified body number recorded is Annex V(7); CE marking is Art.30(3) and Art.30(1) (was "Art.32/Annex VIII");
+    declaration contents are Art.28(2) / Annex V (was Annex IV, which is the list of critical products);
+    re-assessment after substantial modification is Art.3(30) / Art.22 (was Art.32(5), which is about free and
+    open-source software).
+  - The notified body number after the CE marking is asked for with Module H only, as Art.30(4) says (it was also
+    asked for with Module B+C).
+  - Not modelled, stated in the module: Art.32(2) (Class I without harmonised standards applied in full) and the
+    Art.32(4)(b) alternative for critical products.
+- **CRA `cra.technical_documentation`:** `product.classification` takes the same four classes.
+- **`git_audit.playbook_documentation` (`enforcement/git/`):** the report is defined, with `audit_passed: false`, when
+  there is no input document, the input is not an object, or `playbooks` is absent, null or not a list. It was
+  undefined.
+- Known and not fixed here: an audit of the other CRA modules against the same text found about 135 of 236 citations
+  pointing at the wrong paragraph or annex point (Annex I, II, V and VII numbering; Art.13, 18, 19, 20, 22). They are
+  corrected in a separate change.
+
 ### Fixed — bad-input backlog, third batch: the long tail (CIS, STIG, gates, NERC CIP, GEISA and others) (2026-12-02)
 `scripts/bad_input_section_known_failures.txt` goes from 442 entries to 9: six CRA entries that wait on the Art. 32
 vocabulary, and three of `git_audit.playbook_documentation` under `enforcement/git/` (protected path, not edited).

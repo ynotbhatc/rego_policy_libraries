@@ -478,16 +478,16 @@
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.32-2",
-      "title": "Important Class II products require Module B+C, B+D, or H — Module A is insufficient",
+      "id": "cra-CRA-Art.32-3",
+      "title": "Important Class II products require Module B+C, Module H, or a European cybersecurity certification scheme — Module A is insufficient",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.32(2)"
+        "value": "CRA Art.32(3)"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.32(2)"
+        "value": "CRA Art.32(3)"
        },
        {
         "name": "rego-package",
@@ -503,24 +503,24 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.32-2_stmt",
+        "id": "cra-CRA-Art.32-3_stmt",
         "name": "statement",
-        "prose": "Important Class II products require Module B+C, B+D, or H — Module A is insufficient"
+        "prose": "Important Class II products require Module B+C, Module H, or a European cybersecurity certification scheme — Module A is insufficient"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.32-3-Art.8",
+      "id": "cra-CRA-Art.32-4-Art.8-1",
       "title": "Critical products require certification under a European cybersecurity certification scheme",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.32(3) / Art.8"
+        "value": "CRA Art.32(4) / Art.8(1)"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.32(3) / Art.8"
+        "value": "CRA Art.32(4) / Art.8(1)"
        },
        {
         "name": "rego-package",
@@ -536,7 +536,7 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.32-3-Art.8_stmt",
+        "id": "cra-CRA-Art.32-4-Art.8-1_stmt",
         "name": "statement",
         "prose": "Critical products require certification under a European cybersecurity certification scheme"
        }
@@ -544,16 +544,16 @@
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.32-4",
-      "title": "Third-party conformity assessment selected but no notified body engaged",
+      "id": "cra-cra.conformity_assessment-1",
+      "title": "CRA Annex VIII Parts II and IV: Third-party conformity assessment selected but no notified body engaged",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.32(4)"
+        "value": "cra.conformity_assessment#1"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.32(4)"
+        "value": "cra.conformity_assessment#1"
        },
        {
         "name": "rego-package",
@@ -569,29 +569,57 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.32-4_stmt",
+        "id": "cra-cra.conformity_assessment-1_stmt",
         "name": "statement",
-        "prose": "Third-party conformity assessment selected but no notified body engaged"
+        "prose": "CRA Annex VIII Parts II and IV: Third-party conformity assessment selected but no notified body engaged"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-CRA-Annex-V-7",
+      "title": "Notified body ID number not recorded",
+      "props": [
+       {
+        "name": "label",
+        "value": "CRA Annex V(7)"
        },
        {
-        "id": "cra-CRA-Art.32-4_obj.1",
-        "name": "assessment-objective",
+        "name": "alt-identifier",
+        "value": "CRA Annex V(7)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.conformity_assessment"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6e4715ec-f899-59d4-a39c-dd31650e9578",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-CRA-Annex-V-7_stmt",
+        "name": "statement",
         "prose": "Notified body ID number not recorded"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.32-Annex-VIII-1",
+      "id": "cra-CRA-Art.30-3",
       "title": "CE marking not affixed to product before placement on EU market",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.32/Annex VIII(1)"
+        "value": "CRA Art.30(3)"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.32/Annex VIII(1)"
+        "value": "CRA Art.30(3)"
        },
        {
         "name": "rego-package",
@@ -607,7 +635,7 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.32-Annex-VIII-1_stmt",
+        "id": "cra-CRA-Art.30-3_stmt",
         "name": "statement",
         "prose": "CE marking not affixed to product before placement on EU market"
        }
@@ -615,16 +643,16 @@
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.32-Annex-VIII-2",
+      "id": "cra-CRA-Art.30-1",
       "title": "CE marking is not visible, legible, and indelible on the product",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.32/Annex VIII(2)"
+        "value": "CRA Art.30(1)"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.32/Annex VIII(2)"
+        "value": "CRA Art.30(1)"
        },
        {
         "name": "rego-package",
@@ -640,7 +668,7 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.32-Annex-VIII-2_stmt",
+        "id": "cra-CRA-Art.30-1_stmt",
         "name": "statement",
         "prose": "CE marking is not visible, legible, and indelible on the product"
        }
@@ -648,16 +676,16 @@
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.32-Annex-VIII-4",
-      "title": "Notified body identification number not included with CE marking (required when third-party assessment used)",
+      "id": "cra-CRA-Art.30-4",
+      "title": "Notified body identification number does not follow the CE marking (required with Module H)",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.32/Annex VIII(4)"
+        "value": "CRA Art.30(4)"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.32/Annex VIII(4)"
+        "value": "CRA Art.30(4)"
        },
        {
         "name": "rego-package",
@@ -673,9 +701,9 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.32-Annex-VIII-4_stmt",
+        "id": "cra-CRA-Art.30-4_stmt",
         "name": "statement",
-        "prose": "Notified body identification number not included with CE marking (required when third-party assessment used)"
+        "prose": "Notified body identification number does not follow the CE marking (required with Module H)"
        }
       ],
       "class": "compliance"
@@ -714,16 +742,16 @@
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.28-1-Annex-IV",
+      "id": "cra-CRA-Art.28-2-Annex-V",
       "title": "Declaration of Conformity missing required elements (product ID, manufacturer details, harmonised standards used, conformity statement)",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.28(1) / Annex IV"
+        "value": "CRA Art.28(2) / Annex V"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.28(1) / Annex IV"
+        "value": "CRA Art.28(2) / Annex V"
        },
        {
         "name": "rego-package",
@@ -739,7 +767,7 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.28-1-Annex-IV_stmt",
+        "id": "cra-CRA-Art.28-2-Annex-V_stmt",
         "name": "statement",
         "prose": "Declaration of Conformity missing required elements (product ID, manufacturer details, harmonised standards used, conformity statement)"
        }
@@ -747,16 +775,16 @@
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.32-5",
+      "id": "cra-CRA-Art.3-30-Art.22",
       "title": "Process not in place to re-assess conformity after substantial product modification",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.32(5)"
+        "value": "CRA Art.3(30) / Art.22"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.32(5)"
+        "value": "CRA Art.3(30) / Art.22"
        },
        {
         "name": "rego-package",
@@ -772,7 +800,7 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.32-5_stmt",
+        "id": "cra-CRA-Art.3-30-Art.22_stmt",
         "name": "statement",
         "prose": "Process not in place to re-assess conformity after substantial product modification"
        }
@@ -780,41 +808,8 @@
       "class": "compliance"
      },
      {
-      "id": "cra-cra.conformity_assessment-1",
-      "title": "%s: applicability not determined — %s",
-      "props": [
-       {
-        "name": "label",
-        "value": "cra.conformity_assessment#1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "cra.conformity_assessment#1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cra.conformity_assessment"
-       }
-      ],
-      "links": [
-       {
-        "href": "#6e4715ec-f899-59d4-a39c-dd31650e9578",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cra-cra.conformity_assessment-1_stmt",
-        "name": "statement",
-        "prose": "%s: applicability not determined — %s"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "cra-cra.conformity_assessment-2",
-      "title": "%s: applicability not determined — evidence missing: %s not collected as text",
+      "title": "%s: applicability not determined — %s",
       "props": [
        {
         "name": "label",
@@ -840,7 +835,40 @@
        {
         "id": "cra-cra.conformity_assessment-2_stmt",
         "name": "statement",
-        "prose": "%s: applicability not determined — evidence missing: %s not collected as text"
+        "prose": "%s: applicability not determined — %s"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-cra.conformity_assessment-3",
+      "title": "%s: applicability not determined — %s",
+      "props": [
+       {
+        "name": "label",
+        "value": "cra.conformity_assessment#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cra.conformity_assessment#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.conformity_assessment"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6e4715ec-f899-59d4-a39c-dd31650e9578",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-cra.conformity_assessment-3_stmt",
+        "name": "statement",
+        "prose": "%s: applicability not determined — %s"
        }
       ],
       "class": "compliance"
@@ -6660,7 +6688,7 @@
      },
      {
       "id": "cra-cra.technical_documentation-1",
-      "title": "%s: applicability not determined — evidence missing: %s not collected as text",
+      "title": "%s: applicability not determined — %s",
       "props": [
        {
         "name": "label",
@@ -6686,7 +6714,7 @@
        {
         "id": "cra-cra.technical_documentation-1_stmt",
         "name": "statement",
-        "prose": "%s: applicability not determined — evidence missing: %s not collected as text"
+        "prose": "%s: applicability not determined — %s"
        }
       ],
       "class": "compliance"

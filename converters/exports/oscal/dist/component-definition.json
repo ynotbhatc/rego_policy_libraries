@@ -320849,7 +320849,7 @@
      {
       "uuid": "efeb910b-1dab-5775-8b93-83195c0c60f2",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cra.json",
-      "description": "Controls of cra evaluated by the Rego Policy Libraries (202 controls, 17 Rego modules).",
+      "description": "Controls of cra evaluated by the Rego Policy Libraries (203 controls, 17 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -321134,13 +321134,13 @@
         ]
        },
        {
-        "uuid": "85e33463-ab53-55d1-baa1-753405d51afa",
-        "control-id": "cra-CRA-Art.32-2",
-        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): Important Class II products require Module B+C, B+D, or H — Module A is insufficient",
+        "uuid": "2556de26-60f8-5f3e-9baa-19dd5a32d9f7",
+        "control-id": "cra-CRA-Art.32-3",
+        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): Important Class II products require Module B+C, Module H, or a European cybersecurity certification scheme — Module A is insufficient",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.32(2)"
+          "value": "CRA Art.32(3)"
          },
          {
           "name": "rego-package",
@@ -321159,13 +321159,13 @@
         ]
        },
        {
-        "uuid": "aa416480-4363-5db6-895f-ab6d34fcc465",
-        "control-id": "cra-CRA-Art.32-3-Art.8",
+        "uuid": "536a557e-79ad-565f-8f57-56b657ccdb91",
+        "control-id": "cra-CRA-Art.32-4-Art.8-1",
         "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): Critical products require certification under a European cybersecurity certification scheme",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.32(3) / Art.8"
+          "value": "CRA Art.32(4) / Art.8(1)"
          },
          {
           "name": "rego-package",
@@ -321184,13 +321184,13 @@
         ]
        },
        {
-        "uuid": "daac0a1a-d685-5449-869e-fc2baac29f98",
-        "control-id": "cra-CRA-Art.32-4",
-        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): Third-party conformity assessment selected but no notified body engaged",
+        "uuid": "0e73dd7f-9a4d-5ded-91fb-ece287f0a93f",
+        "control-id": "cra-cra.conformity_assessment-1",
+        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): CRA Annex VIII Parts II and IV: Third-party conformity assessment selected but no notified body engaged",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.32(4)"
+          "value": "cra.conformity_assessment#1"
          },
          {
           "name": "rego-package",
@@ -321209,13 +321209,38 @@
         ]
        },
        {
-        "uuid": "d7cbe0c7-34e8-5c51-a283-249235216da5",
-        "control-id": "cra-CRA-Art.32-Annex-VIII-1",
+        "uuid": "1e365735-1197-55c9-a6b3-bd55b58f3f0c",
+        "control-id": "cra-CRA-Annex-V-7",
+        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): Notified body ID number not recorded",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Annex V(7)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.conformity_assessment"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "85821e67-353d-5b3d-9cfb-0a9946d390bc",
+        "control-id": "cra-CRA-Art.30-3",
         "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): CE marking not affixed to product before placement on EU market",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.32/Annex VIII(1)"
+          "value": "CRA Art.30(3)"
          },
          {
           "name": "rego-package",
@@ -321234,13 +321259,13 @@
         ]
        },
        {
-        "uuid": "de88bbc3-0e38-516e-a5a1-e84952ee269e",
-        "control-id": "cra-CRA-Art.32-Annex-VIII-2",
+        "uuid": "d4628f42-9a02-5ca8-b0c3-b34070b3c101",
+        "control-id": "cra-CRA-Art.30-1",
         "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): CE marking is not visible, legible, and indelible on the product",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.32/Annex VIII(2)"
+          "value": "CRA Art.30(1)"
          },
          {
           "name": "rego-package",
@@ -321259,13 +321284,13 @@
         ]
        },
        {
-        "uuid": "d9658939-796a-50dc-a23b-a1803d5abc04",
-        "control-id": "cra-CRA-Art.32-Annex-VIII-4",
-        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): Notified body identification number not included with CE marking (required when third-party assessment used)",
+        "uuid": "25688099-96b7-595b-b539-6f2de77b48b6",
+        "control-id": "cra-CRA-Art.30-4",
+        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): Notified body identification number does not follow the CE marking (required with Module H)",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.32/Annex VIII(4)"
+          "value": "CRA Art.30(4)"
          },
          {
           "name": "rego-package",
@@ -321309,13 +321334,13 @@
         ]
        },
        {
-        "uuid": "ae6faf15-72a6-5538-ad8e-1581831c8ad9",
-        "control-id": "cra-CRA-Art.28-1-Annex-IV",
+        "uuid": "7f6be590-e16b-5bad-b127-87cfb4b97520",
+        "control-id": "cra-CRA-Art.28-2-Annex-V",
         "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): Declaration of Conformity missing required elements (product ID, manufacturer details, harmonised standards used, conformity statement)",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.28(1) / Annex IV"
+          "value": "CRA Art.28(2) / Annex V"
          },
          {
           "name": "rego-package",
@@ -321334,38 +321359,13 @@
         ]
        },
        {
-        "uuid": "eaa40834-b20f-5085-a115-2713beb0a1c9",
-        "control-id": "cra-CRA-Art.32-5",
+        "uuid": "22de6ec9-724e-567d-a183-cf4322cc7485",
+        "control-id": "cra-CRA-Art.3-30-Art.22",
         "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): Process not in place to re-assess conformity after substantial product modification",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.32(5)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.conformity_assessment"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "0e73dd7f-9a4d-5ded-91fb-ece287f0a93f",
-        "control-id": "cra-cra.conformity_assessment-1",
-        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): %s: applicability not determined — %s",
-        "props": [
-         {
-          "name": "label",
-          "value": "cra.conformity_assessment#1"
+          "value": "CRA Art.3(30) / Art.22"
          },
          {
           "name": "rego-package",
@@ -321386,11 +321386,36 @@
        {
         "uuid": "58faaced-4412-5ad5-b59b-2fe1cadb9db0",
         "control-id": "cra-cra.conformity_assessment-2",
-        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): %s: applicability not determined — evidence missing: %s not collected as text",
+        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): %s: applicability not determined — %s",
         "props": [
          {
           "name": "label",
           "value": "cra.conformity_assessment#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.conformity_assessment"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "acb200b1-1435-547c-a8a3-4ff96cdd6929",
+        "control-id": "cra-cra.conformity_assessment-3",
+        "description": "Evaluated by Rego package cra.conformity_assessment (frameworks/compliance/cra/conformity_assessment/cra_conformity_assessment.rego): %s: applicability not determined — %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cra.conformity_assessment#3"
          },
          {
           "name": "rego-package",
@@ -325336,7 +325361,7 @@
        {
         "uuid": "2377aac8-a279-572a-93c0-5c456f346c7a",
         "control-id": "cra-cra.technical_documentation-1",
-        "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): %s: applicability not determined — evidence missing: %s not collected as text",
+        "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): %s: applicability not determined — %s",
         "props": [
          {
           "name": "label",

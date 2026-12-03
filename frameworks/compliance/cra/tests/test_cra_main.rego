@@ -83,14 +83,14 @@ test_24h_early_warning_clears_when_sent if {
 	count(hits) == 0
 }
 
-# Important Class II product using Module A is non-conformant per Art.32(2).
+# Important Class II product using Module A is non-conformant per Art.32(3).
 test_module_a_insufficient_for_class_2 if {
 	inp := {"conformity_assessment": {
 		"product_class": "important_class_2",
 		"procedure_used": "module_a",
 	}}
 	some v in main.violations with input as inp
-	contains(v, "Art.32(2)")
+	contains(v, "Art.32(3)")
 }
 
 # Support period below 5 years triggers the Art.13(8) floor rule — unless
@@ -108,22 +108,22 @@ test_short_support_period_triggers_floor_rule if {
 
 test_class_2_module_a_fails if {
 	inp := {"conformity_assessment": {"product_class": "important_class_2", "procedure_used": "module_a"}}
-	hits := [v | some v in main.violations with input as inp; contains(v, "Art.32(2)")]
+	hits := [v | some v in main.violations with input as inp; contains(v, "Art.32(3)")]
 	count(hits) > 0
 }
 
-test_class_2_module_h_clears_32_2 if {
+test_class_2_module_h_clears_32_3 if {
 	inp := {"conformity_assessment": {
 		"product_class": "important_class_2", "procedure_used": "module_h",
 		"notified_body": {"engaged": true, "id_number": "NB-9999"},
 	}}
-	hits := [v | some v in main.violations with input as inp; contains(v, "Art.32(2)")]
+	hits := [v | some v in main.violations with input as inp; contains(v, "Art.32(3)")]
 	count(hits) == 0
 }
 
 test_critical_product_requires_cyber_cert_scheme if {
 	inp := {"conformity_assessment": {"product_class": "critical", "european_cyber_cert_scheme_used": false}}
-	hits := [v | some v in main.violations with input as inp; contains(v, "Art.32(3) / Art.8")]
+	hits := [v | some v in main.violations with input as inp; contains(v, "Art.32(4) / Art.8(1)")]
 	count(hits) > 0
 }
 
@@ -132,7 +132,7 @@ test_third_party_assessment_requires_notified_body if {
 		"procedure_used": "module_b_c",
 		"notified_body": {"engaged": false},
 	}}
-	hits := [v | some v in main.violations with input as inp; contains(v, "Art.32(4): Third-party")]
+	hits := [v | some v in main.violations with input as inp; contains(v, "Annex VIII Parts II and IV: Third-party")]
 	count(hits) > 0
 }
 
