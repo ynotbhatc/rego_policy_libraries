@@ -468,7 +468,9 @@
     "label": "experimental"
    },
    "pqc": {
-    "label": "experimental"
+    "label": "partial",
+    "evidence": "Rules read against the source documents 2026-12-03 (NIST IR 8547 final, EO 14412, OMB M-26-15, NSA PP-26-4956, NSA CNSA 2.0 FAQ Ver. 2.2) and unit-tested, with a product collector for the inventory; no run on real host evidence is recorded in this repository.",
+    "modules": "frameworks/federal/pqc"
    },
    "provider_change": {
     "label": "experimental"

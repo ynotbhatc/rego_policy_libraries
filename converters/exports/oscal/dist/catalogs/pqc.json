@@ -2510,7 +2510,7 @@
     "controls": [
      {
       "id": "pqc-data.input_contract_and_inventory_evidence",
-      "title": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_main.rego (package pqc.main); see the rule body.",
+      "title": "PQC Evidence missing — input.pqc.profile not collected: state general, federal or nss (only the general checks were evaluated; the federal and CNSA 2.0 checks were NOT)",
       "props": [
        {
         "name": "label",
@@ -2536,7 +2536,7 @@
        {
         "id": "pqc-data.input_contract_and_inventory_evidence_stmt",
         "name": "statement",
-        "prose": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_main.rego (package pqc.main); see the rule body."
+        "prose": "PQC Evidence missing — input.pqc.profile not collected: state general, federal or nss (only the general checks were evaluated; the federal and CNSA 2.0 checks were NOT)"
        }
       ],
       "class": "compliance"
@@ -3070,6 +3070,39 @@
       "class": "compliance"
      },
      {
+      "id": "pqc-federal.tls_1_3_supported",
+      "title": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_main.rego (package pqc.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "federal.tls_1_3_supported"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "federal.tls_1_3_supported"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pqc.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aff00b5e-155d-5976-8dea-7ee12e8e44a7",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pqc-federal.tls_1_3_supported_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_main.rego (package pqc.main); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
       "id": "pqc-federal.contractor_fips_pqc_required",
       "title": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_main.rego (package pqc.main); see the rule body.",
       "props": [
@@ -3228,6 +3261,39 @@
       "parts": [
        {
         "id": "pqc-nss.symmetric_cnsa_compliant_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_main.rego (package pqc.main); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pqc-data.cnsa_suite_algorithms",
+      "title": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_main.rego (package pqc.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "data.cnsa_suite_algorithms"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "data.cnsa_suite_algorithms"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pqc.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aff00b5e-155d-5976-8dea-7ee12e8e44a7",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pqc-data.cnsa_suite_algorithms_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_main.rego (package pqc.main); see the rule body."
        }

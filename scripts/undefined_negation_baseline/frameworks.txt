@@ -30,7 +30,6 @@ frameworks/federal/fedramp_20x/fedramp_20x_main.rego	violations	neg-var	not cls 
 frameworks/federal/fedramp_20x/fedramp_20x_main.rego	violations	neg-var	not is_object(ks)
 frameworks/federal/nist/sp_800_171/nist_800_171_main.rego	retired_rev2_input_findings	cmp	type_name(value) != fact.type
 frameworks/federal/nist/sp_800_172/nist_800_172_main.rego	violations	neg-var	not is_object(x)
-frameworks/federal/pqc/pqc_main.rego	_findings	neg-var	not profile in {"general", "federal", "nss"}
 frameworks/regional/dcc/dcc_main.rego	violations	neg-var	not is_object(ctrls)
 frameworks/regional/dcc/dcc_main.rego	violations	neg-var	not lvl in {0, 1, 2, 3}
 

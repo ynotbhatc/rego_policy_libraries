@@ -8,6 +8,35 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed — PQC Readiness (`pqc.main`), readiness review against the source documents (2026-12-03)
+Sources re-read: NIST IR 8547 (final, 2026-10-27), EO 14412, OMB M-26-15 (2026-06-24), NSA advisory PP-26-4956
+(December 2026, CNSA 2.0 and 1.0 tables from CNSS Policy 15), NSA CNSA 2.0 FAQ Ver. 2.2 (October 2026).
+**Stricter; control counts change (general 13,
+federal 18 → 19, nss 22 → 24).**
+- **NSS profile passed inventories outside CNSA.** With the four attested facts true, an inventory of ML-KEM-512,
+  ML-DSA-44, AES-128, SHA-256 and RSA-2048 (migration planned) was compliant. New control
+  `data.cnsa_suite_algorithms`: every algorithm a row names must be in CNSA 2.0 (ML-KEM-1024, ML-DSA-87, AES-256,
+  SHA-384, SHA-512, LMS, XMSS) or CNSA 1.0 (RSA and DH of 3072 bits or more, ECDH and ECDSA on P-384; P-521
+  accepted), and a name that does not state its size, curve or parameter set is reported the same way.
+- **`profile` is required.** Absent or null was read as "general"; it is now a finding and the report shows
+  `profile: "not stated"`. Empty input gives 9 violations (was 8).
+- **New fact `federal.tls_1_3_supported`** (federal and nss): OMB M-26-15 §4, TLS 1.3 or a successor not later than
+  2030-01-02.
+- **A post-quantum scheme filed under the wrong usage** (ML-KEM as `signature`, ML-DSA as `key_establishment`) is
+  an input-contract finding.
+- **Vocabulary:** OpenSSH names as `sshd` prints them now classify (`ssh-ed25519`, `ssh-rsa`, `ssh-dss`,
+  `*-cert-v01@openssh.com`, `diffie-hellman-group*`, with the MODP size read from the group number); KMAC128/256
+  (SP 800-185) is recognised.
+- **Citations:** the hybrid allowance is IR 8547 §3.2 (was cited as §4.1.2); the inventory-refresh finding says
+  that M-26-15 asks for a continuously updated inventory and one year is this module's outer limit; the contractor
+  finding cites EO 14412 Sec. 6(c) and says the FAR rule is a proposed rule.
+- Unchanged after checking: HMAC-SHA-1 stays reported, because IR 8547 Table 8 note 4 deprecates SHA-1 "for all
+  remaining technical applications".
+- `pqc` moves from "experimental" to "partial" in `scripts/coverage_labels.json`.
+- **CNSA dates corrected to the NSA CNSA 2.0 FAQ Ver. 2.2 (PP-26-3194, October 2026):** new NSS acquisitions by
+  2027-01-01; equipment and services that cannot support CNSA 2.0 phased out by 2030-12-31; CNSA 2.0 algorithms
+  mandated for use by 2031-12-31. The module said "full migration 2033", from FAQ v2.1. Two nss messages reworded.
+
 ### Fixed — bad-input backlog, last nine: CRA conformity assessment read against the Official Journal, `git_audit.playbook_documentation` (2026-12-02)
 `scripts/bad_input_section_known_failures.txt` goes from 9 entries to 0.
 - **CRA `cra.conformity_assessment`, checked against Regulation (EU) 2024/2847 (OJ L, 2024/2847, 20.11.2024).
