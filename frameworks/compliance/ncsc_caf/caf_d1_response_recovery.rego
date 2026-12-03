@@ -18,6 +18,12 @@ package ncsc_caf.d1_response_recovery
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # NCSC Cyber Assessment Framework 4.0
 # Objective D — Minimising the Impact of Cyber Security Incidents
 # Principle D1 — Response and Recovery Planning
@@ -105,7 +111,7 @@ co_d1a_achievement := "partially_achieved" if {
 
 co_d1a_details := {
 	"plan_exists": _d1a_plan_exists,
-	"last_review_days": object.get(input, ["incident_response", "plan", "last_review_days"], 9999),
+	"last_review_days": object.get(_input, ["incident_response", "plan", "last_review_days"], 9999),
 	"plan_current": _d1a_plan_current,
 	"covers_nis_incidents": _d1a_covers_nis,
 	"communications_documented": _d1a_comms_documented,
@@ -187,9 +193,9 @@ co_d1b_achievement := "partially_achieved" if {
 
 co_d1b_details := {
 	"soc_available": _d1b_soc_available,
-	"soc_hours": object.get(input, ["incident_response", "capability", "soc_hours"], "unknown"),
+	"soc_hours": object.get(_input, ["incident_response", "capability", "soc_hours"], "unknown"),
 	"ir_retainer_exists": _d1b_ir_retainer,
-	"response_time_sla_hours": object.get(input, ["incident_response", "capability", "response_time_sla_hours"], 9999),
+	"response_time_sla_hours": object.get(_input, ["incident_response", "capability", "response_time_sla_hours"], 9999),
 	"sla_tight": _d1b_sla_tight,
 	"escalation_paths_defined": _d1b_escalation_defined,
 	"achievement": co_d1b_achievement,
@@ -254,10 +260,10 @@ co_d1c_achievement := "partially_achieved" if {
 }
 
 co_d1c_details := {
-	"last_exercise_days": object.get(input, ["incident_response", "exercises", "last_exercise_days"], 9999),
+	"last_exercise_days": object.get(_input, ["incident_response", "exercises", "last_exercise_days"], 9999),
 	"exercise_conducted_annually": _d1c_exercise_annual,
 	"tabletop_conducted": _d1c_tabletop_conducted,
-	"functional_exercise_days": object.get(input, ["incident_response", "exercises", "functional_exercise_days"], 9999),
+	"functional_exercise_days": object.get(_input, ["incident_response", "exercises", "functional_exercise_days"], 9999),
 	"functional_exercise_annual": _d1c_functional_exercise,
 	"post_exercise_actions_tracked": _d1c_lessons_tracked,
 	"achievement": co_d1c_achievement,

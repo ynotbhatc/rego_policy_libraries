@@ -101,7 +101,7 @@ C = [
          add("/system/interface/1/allowaccess", "https ssh http"), rm("/system/interface")),
     fact("2.4.6", [f"is_array({F}.firewall.local_in_policy)"], "firewall.local_in_policy",
          [f"count({F}.firewall.local_in_policy) > 0"], add("/firewall/local_in_policy", []), rm("/firewall/local_in_policy")),
-    glob("2.4.7", [f'object.get({G}, "admin_port", 80) != 80', f'object.get({G}, "admin_sport", 443) != 443',
+    glob("2.4.7", [f'is_number(object.get({G}, "admin_port", 80))', f'object.get({G}, "admin_port", 80) != 80', f'is_number(object.get({G}, "admin_sport", 443))', f'object.get({G}, "admin_sport", 443) != 443',
                    f'object.get({G}, "admin_https_redirect", "enable") == "disable"'], ("admin_sport", 443)),
     fact("2.4.8", [f"is_array({F}.firewall.local_in_policy)"], "firewall.local_in_policy",
          [f'every p in {F}.firewall.local_in_policy {{ _local_in_patched(p) }}'],
@@ -424,9 +424,19 @@ _restricted_trusthosts(a) if {
 	count(hs) > 0
 }
 
-_local_in_patched(p) if lower(object.get(p, "action", "deny")) != "accept"
+# A local-in policy that does not accept needs no virtual patching: action is the FortiOS value "deny" (the
+# default when unset). Any other value ("false", a number) is not a deny and must show virtual_patch enabled.
+_local_in_patched(p) if lower(object.get(p, "action", "deny")) == "deny"
 
 _local_in_patched(p) if object.get(p, "virtual_patch", "") == "enable"
+
+# 2.4.7: the admin ports are numbers; "8080" != 80 is true for a string too, so a string used to pass.
+_v_system_settings contains sprintf("2.4.7: evidence invalid — fortigate_config.system.global.%s is not a number (got %s)", [k, type_name(v)]) if {
+	some k in ["admin_port", "admin_sport"]
+	k in object.keys(input.fortigate_config.system.global)
+	v := input.fortigate_config.system.global[k]
+	not is_number(v)
+}
 
 default _ha_standalone := false
 

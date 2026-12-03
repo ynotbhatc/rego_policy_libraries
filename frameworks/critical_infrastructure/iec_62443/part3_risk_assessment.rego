@@ -18,6 +18,12 @@ package iec_62443.part3_2
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # =============================================================================
 # IEC 62443-3-2 — Security Risk Assessment for System Design
 #
@@ -241,7 +247,7 @@ violations contains msg if {
 
 violations contains "IEC 62443-3-2: evidence missing - input.risk_assessment.review_frequency_months is not a number" if {
 	input.risk_assessment.conducted == true
-	not is_number(object.get(input, ["risk_assessment", "review_frequency_months"], null))
+	not is_number(object.get(_input, ["risk_assessment", "review_frequency_months"], null))
 }
 
 # ---------------------------------------------------------------------------
@@ -266,7 +272,7 @@ violations contains msg if {
 # SL-dependent requirements are gated on target_sl. Without a number they
 # silently never run, so its absence is itself a violation.
 violations contains "IEC 62443-3-2: evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(input, "target_sl", null))
+	not is_number(object.get(_input, "target_sl", null))
 }
 
 compliant if count(violations) == 0
@@ -275,7 +281,7 @@ compliance_report := {
 	"part": "IEC 62443-3-2",
 	"title": "Security Risk Assessment for System Design",
 	"standard": "IEC 62443-3-2",
-	"target_sl": object.get(input, "target_sl", 0),
+	"target_sl": object.get(_input, "target_sl", 0),
 	"compliant": compliant,
 	"violations": violations,
 }
@@ -294,7 +300,7 @@ _zones_collected if {
 
 default _facts := {}
 
-_facts := input
+_facts := _input
 
 _evidence_note(value, name) := "" if {
 	is_boolean(value)

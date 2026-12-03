@@ -273,11 +273,11 @@ device_all_violations(device) := msgs if {
 # =============================================================================
 
 device_violations[device.device_id] := device_all_violations(device) if {
-	device := input.devices[_]
+	device := _device_list[_]
 }
 
 all_violations := [msg |
-	device := input.devices[_]
+	device := _device_list[_]
 	msg := device_all_violations(device)[_]
 ]
 
@@ -294,15 +294,21 @@ default compliant := false
 
 compliant if {
 	# fail-closed: no facts, no compliance
-	is_array(input.devices)
-	count(input.devices) > 0
+	count(_device_list) > 0
 	count(all_violations) == 0
 }
 
-total_devices := count(object.get(input, ["devices"], []))
+# The device list as a list, or [] when it is absent or not a list (null, a string) or there is no input document:
+# count() of null is an error and `input` is undefined without a document, either of which left the whole report
+# undefined instead of not compliant.
+default _device_list := []
+
+_device_list := input.devices if is_array(input.devices)
+
+total_devices := count(_device_list)
 
 compliant_devices := count([1 |
-	device := input.devices[_]
+	device := _device_list[_]
 	count(device_all_violations(device)) == 0
 ])
 

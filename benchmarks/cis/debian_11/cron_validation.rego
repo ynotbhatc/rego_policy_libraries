@@ -26,6 +26,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 # CIS 5.1.1: cron daemon must be turned on and running
 violations contains msg if {
 	input.cron.crond_enabled == false
@@ -56,17 +63,17 @@ has_key(obj, k) if {
 
 # CIS 5.1.2: /etc/crontab
 violations contains msg if {
-	not has_key(object.get(input, "cron", {}), "crontab_mode")
+	not has_key(object.get(input_doc, "cron", {}), "crontab_mode")
 	msg := "CIS 5.1.2: evidence missing — cron.crontab_mode not collected"
 }
 
 violations contains msg if {
-	not has_key(object.get(input, "cron", {}), "crontab_owner")
+	not has_key(object.get(input_doc, "cron", {}), "crontab_owner")
 	msg := "CIS 5.1.2: evidence missing — cron.crontab_owner not collected"
 }
 
 violations contains msg if {
-	not has_key(object.get(input, "cron", {}), "crontab_group")
+	not has_key(object.get(input_doc, "cron", {}), "crontab_group")
 	msg := "CIS 5.1.2: evidence missing — cron.crontab_group not collected"
 }
 
@@ -89,12 +96,12 @@ violations contains msg if {
 
 # CIS 5.1.3: /etc/cron.hourly
 violations contains msg if {
-	not has_key(object.get(input, "cron", {}), "cron_hourly_mode")
+	not has_key(object.get(input_doc, "cron", {}), "cron_hourly_mode")
 	msg := "CIS 5.1.3: evidence missing — cron.cron_hourly_mode not collected"
 }
 
 violations contains msg if {
-	not has_key(object.get(input, "cron", {}), "cron_hourly_owner")
+	not has_key(object.get(input_doc, "cron", {}), "cron_hourly_owner")
 	msg := "CIS 5.1.3: evidence missing — cron.cron_hourly_owner not collected"
 }
 
@@ -112,12 +119,12 @@ violations contains msg if {
 
 # CIS 5.1.4: /etc/cron.daily
 violations contains msg if {
-	not has_key(object.get(input, "cron", {}), "cron_daily_mode")
+	not has_key(object.get(input_doc, "cron", {}), "cron_daily_mode")
 	msg := "CIS 5.1.4: evidence missing — cron.cron_daily_mode not collected"
 }
 
 violations contains msg if {
-	not has_key(object.get(input, "cron", {}), "cron_daily_owner")
+	not has_key(object.get(input_doc, "cron", {}), "cron_daily_owner")
 	msg := "CIS 5.1.4: evidence missing — cron.cron_daily_owner not collected"
 }
 
@@ -135,12 +142,12 @@ violations contains msg if {
 
 # CIS 5.1.5: /etc/cron.weekly
 violations contains msg if {
-	not has_key(object.get(input, "cron", {}), "cron_weekly_mode")
+	not has_key(object.get(input_doc, "cron", {}), "cron_weekly_mode")
 	msg := "CIS 5.1.5: evidence missing — cron.cron_weekly_mode not collected"
 }
 
 violations contains msg if {
-	not has_key(object.get(input, "cron", {}), "cron_weekly_owner")
+	not has_key(object.get(input_doc, "cron", {}), "cron_weekly_owner")
 	msg := "CIS 5.1.5: evidence missing — cron.cron_weekly_owner not collected"
 }
 
@@ -158,12 +165,12 @@ violations contains msg if {
 
 # CIS 5.1.6: /etc/cron.monthly
 violations contains msg if {
-	not has_key(object.get(input, "cron", {}), "cron_monthly_mode")
+	not has_key(object.get(input_doc, "cron", {}), "cron_monthly_mode")
 	msg := "CIS 5.1.6: evidence missing — cron.cron_monthly_mode not collected"
 }
 
 violations contains msg if {
-	not has_key(object.get(input, "cron", {}), "cron_monthly_owner")
+	not has_key(object.get(input_doc, "cron", {}), "cron_monthly_owner")
 	msg := "CIS 5.1.6: evidence missing — cron.cron_monthly_owner not collected"
 }
 
@@ -181,12 +188,12 @@ violations contains msg if {
 
 # CIS 5.1.7: /etc/cron.d
 violations contains msg if {
-	not has_key(object.get(input, "cron", {}), "cron_d_mode")
+	not has_key(object.get(input_doc, "cron", {}), "cron_d_mode")
 	msg := "CIS 5.1.7: evidence missing — cron.cron_d_mode not collected"
 }
 
 violations contains msg if {
-	not has_key(object.get(input, "cron", {}), "cron_d_owner")
+	not has_key(object.get(input_doc, "cron", {}), "cron_d_owner")
 	msg := "CIS 5.1.7: evidence missing — cron.cron_d_owner not collected"
 }
 
@@ -252,10 +259,10 @@ violations contains msg if {
 # Evidence rule: a yes/no fact is answered only by a JSON boolean. A missing fact, null, a string
 # ("true", "false", "no") or a number is an evidence problem: the control fails and the finding names it.
 # ---------------------------------------------------------------------------
-flag_problem(path) := "not collected" if is_null(object.get(input, path, null))
+flag_problem(path) := "not collected" if is_null(object.get(input_doc, path, null))
 
 flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
-	v := object.get(input, path, null)
+	v := object.get(input_doc, path, null)
 	not is_null(v)
 	not is_boolean(v)
 }
@@ -283,7 +290,7 @@ gated_flags := [["CIS 5.1.1", ["cron", "crond_running"], [["cron", "crond_enable
 violations contains msg if {
 	some [prefix, path, gates] in gated_flags
 	every gate in gates {
-		object.get(input, gate, null) == true
+		object.get(input_doc, gate, null) == true
 	}
 	msg := flag_evidence(prefix, path)
 }

@@ -18,6 +18,12 @@ package ncsc_caf.a3_asset_management
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # NCSC Cyber Assessment Framework 4.0
 # Objective A — Managing Security Risk
 # Principle A3 — Asset Management
@@ -110,9 +116,9 @@ co_a3a_achievement := "partially_achieved" if {
 
 co_a3a_details := {
 	"cmdb_exists": _a3a_cmdb_exists,
-	"coverage_pct": object.get(input, ["asset_management", "coverage_pct"], 0),
+	"coverage_pct": object.get(_input, ["asset_management", "coverage_pct"], 0),
 	"coverage_strong": _a3a_coverage_strong,
-	"last_audit_days": object.get(input, ["asset_management", "last_audit_days"], 9999),
+	"last_audit_days": object.get(_input, ["asset_management", "last_audit_days"], 9999),
 	"audit_recent": _a3a_audit_recent,
 	"automated_discovery": _a3a_automated_discovery,
 	"critical_assets_classified": _a3a_critical_classified,

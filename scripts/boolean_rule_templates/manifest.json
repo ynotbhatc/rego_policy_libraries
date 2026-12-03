@@ -18,6 +18,12 @@
     "variant": "profile_problem__cis_amazon_linux_2023_complete"
    }
   ],
+  "benchmarks/cis/databases/oracle_legacy/modules/database_parameters.rego": [
+   {
+    "root": "_bool_problem",
+    "variant": "bool_problem__installation_patches"
+   }
+  ],
   "benchmarks/cis/databases/oracle_legacy/modules/installation_patches.rego": [
    {
     "root": "_bool_problem",
@@ -28,6 +34,12 @@
    {
     "root": "_bool_problem",
     "variant": "bool_problem__installation_patches"
+   }
+  ],
+  "benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego": [
+   {
+    "root": "_bool_note",
+    "variant": "bool_note__user_account_management"
    }
   ],
   "benchmarks/cis/debian_12/cis_debian_12.rego": [
@@ -1947,6 +1959,11 @@
    "description": "NIST SP 800-53 family helper: the set of facts that are not booleans (not is_boolean)",
    "root": "_bool_missing",
    "template": "bool_missing__pt_controls.rego.tmpl"
+  },
+  "bool_note__user_account_management": {
+   "description": "first registered from benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego",
+   "root": "_bool_note",
+   "template": "bool_note__user_account_management.rego.tmpl"
   },
   "bool_problem__backup_policy": {
    "description": "first registered from frameworks/management/corporate/backup_policy.rego",

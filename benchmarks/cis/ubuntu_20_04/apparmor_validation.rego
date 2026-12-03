@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 19
+#     checks: 20
 #     cited: 4
 #     density: sized
 #     basis: size
@@ -26,6 +26,13 @@ default compliant := false
 compliant if {
 	count(violations) == 0
 }
+
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
 
 violations := array.concat(
 	[v | some v in install_violations],
@@ -57,8 +64,8 @@ service_violations contains msg if {
 
 # CIS 1.6.1.3: all AppArmor Profiles must be in enforce or complain mode
 profile_violations contains "CIS 1.6.1.3: evidence missing - apparmor.unloaded_profiles (or apparmor.profiles) not collected" if {
-	object.get(input, ["apparmor", "unloaded_profiles"], null) == null
-	not is_array(object.get(input, ["apparmor", "profiles"], null))
+	object.get(input_doc, ["apparmor", "unloaded_profiles"], null) == null
+	not is_array(object.get(input_doc, ["apparmor", "profiles"], null))
 }
 
 profile_violations contains msg if {
@@ -68,7 +75,7 @@ profile_violations contains msg if {
 }
 
 profile_violations contains msg if {
-	not is_number(object.get(input, ["apparmor", "unloaded_profiles"], 0))
+	not is_number(object.get(input_doc, ["apparmor", "unloaded_profiles"], 0))
 	msg := "CIS 1.6.1.3: evidence missing — apparmor.unloaded_profiles is not a number"
 }
 
@@ -80,8 +87,8 @@ profile_violations contains msg if {
 
 # CIS 1.6.1.4: all AppArmor Profiles must be enforcing
 profile_violations contains "CIS 1.6.1.4: evidence missing - apparmor.complain_profiles (or apparmor.profiles) not collected" if {
-	object.get(input, ["apparmor", "complain_profiles"], null) == null
-	not is_array(object.get(input, ["apparmor", "profiles"], null))
+	object.get(input_doc, ["apparmor", "complain_profiles"], null) == null
+	not is_array(object.get(input_doc, ["apparmor", "profiles"], null))
 }
 
 profile_violations contains msg if {
@@ -91,7 +98,7 @@ profile_violations contains msg if {
 }
 
 profile_violations contains msg if {
-	not is_number(object.get(input, ["apparmor", "complain_profiles"], 0))
+	not is_number(object.get(input_doc, ["apparmor", "complain_profiles"], 0))
 	msg := "CIS 1.6.1.4: evidence missing — apparmor.complain_profiles is not a number"
 }
 
@@ -114,21 +121,21 @@ service_violations contains msg if {
 
 # AppArmor status
 apparmor_status := {
-	"installed": object.get(input, ["apparmor", "installed"], null),
-	"service_active": object.get(input, ["apparmor", "service_active"], null),
-	"enforce_profiles": object.get(input, ["apparmor", "enforce_profiles"], null),
-	"complain_profiles": object.get(input, ["apparmor", "complain_profiles"], null),
-	"unloaded_profiles": object.get(input, ["apparmor", "unloaded_profiles"], null),
+	"installed": object.get(input_doc, ["apparmor", "installed"], null),
+	"service_active": object.get(input_doc, ["apparmor", "service_active"], null),
+	"enforce_profiles": object.get(input_doc, ["apparmor", "enforce_profiles"], null),
+	"complain_profiles": object.get(input_doc, ["apparmor", "complain_profiles"], null),
+	"unloaded_profiles": object.get(input_doc, ["apparmor", "unloaded_profiles"], null),
 }
 
 # ---------------------------------------------------------------------------
 # Evidence rule: a yes/no fact is answered only by a JSON boolean. A missing fact, null, a string
 # ("true", "false", "no") or a number is an evidence problem: the control fails and the finding names it.
 # ---------------------------------------------------------------------------
-flag_problem(path) := "not collected" if is_null(object.get(input, path, null))
+flag_problem(path) := "not collected" if is_null(object.get(input_doc, path, null))
 
 flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
-	v := object.get(input, path, null)
+	v := object.get(input_doc, path, null)
 	not is_null(v)
 	not is_boolean(v)
 }
@@ -161,7 +168,7 @@ service_violations contains msg if {
 # the kernel command line is what 1.6.1.2 reads once the bootloader flag says AppArmor is on
 service_violations contains msg if {
 	input.apparmor.bootloader_enabled == true
-	not is_string(object.get(input, ["apparmor", "grub_cmdline"], null))
+	not is_string(object.get(input_doc, ["apparmor", "grub_cmdline"], null))
 	msg := "CIS 1.6.1.2: evidence missing — apparmor.grub_cmdline not collected"
 }
 
@@ -183,6 +190,19 @@ text_problem(obj, key) := "is empty" if trim_space(object.get(obj, key, null)) =
 profile_violations contains msg if {
 	some i, profile in input.apparmor.profiles
 	msg := sprintf("CIS 1.6.1.3: evidence missing — apparmor.profiles[%d].mode %s", [i, text_problem(profile, "mode")])
+}
+
+# a mode is one of the states aa-status reports for a profile (enforce, complain, kill, unconfined, prompt) or
+# "unloaded". Any other string is not an answer: it is neither "unloaded" (1.6.1.3) nor "complain" (1.6.1.4),
+# so it would read as a loaded, enforcing profile.
+known_profile_modes := {"enforce", "complain", "unloaded", "kill", "unconfined", "prompt"}
+
+profile_violations contains msg if {
+	some i, profile in input.apparmor.profiles
+	is_string(profile.mode)
+	trim_space(profile.mode) != ""
+	not profile.mode in known_profile_modes
+	msg := sprintf("CIS 1.6.1.3: evidence invalid — apparmor.profiles[%d].mode is not a profile mode (got %q)", [i, profile.mode])
 }
 
 profile_violations contains msg if {

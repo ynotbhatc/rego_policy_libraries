@@ -18,6 +18,12 @@ package ncsc_caf.c1_security_monitoring
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # NCSC Cyber Assessment Framework 4.0
 # Objective C — Detecting Cyber Security Events
 # Principle C1 — Security Monitoring
@@ -112,7 +118,7 @@ co_c1a_achievement := "partially_achieved" if {
 }
 
 co_c1a_details := {
-	"log_coverage_pct": object.get(input, ["security_monitoring", "log_sources", "coverage_pct"], 0),
+	"log_coverage_pct": object.get(_input, ["security_monitoring", "log_sources", "coverage_pct"], 0),
 	"all_assets_covered": _c1a_all_assets_covered,
 	"host_based_monitoring": _c1a_host_based_monitoring,
 	"network_monitoring": _c1a_network_monitoring,
@@ -188,7 +194,7 @@ co_c1b_achievement := "partially_achieved" if {
 co_c1b_details := {
 	"access_restricted": _c1b_access_restricted,
 	"worm_or_append_only": _c1b_worm_or_append_only,
-	"retention_days": object.get(input, ["security_monitoring", "log_integrity", "retention_days"], 0),
+	"retention_days": object.get(_input, ["security_monitoring", "log_integrity", "retention_days"], 0),
 	"retention_adequate": _c1b_retention_adequate,
 	"audit_trail_enabled": _c1b_audit_trail,
 	"achievement": co_c1b_achievement,
@@ -278,10 +284,10 @@ co_c1c_achievement := "partially_achieved" if {
 
 co_c1c_details := {
 	"ids_deployed": _c1c_ids_deployed,
-	"signature_age_hours": object.get(input, ["security_monitoring", "alerting", "signature_age_hours"], 9999),
+	"signature_age_hours": object.get(_input, ["security_monitoring", "alerting", "signature_age_hours"], 9999),
 	"signatures_current": _c1c_signatures_current,
 	"ioc_feeds_integrated": _c1c_ioc_feeds_integrated,
-	"ioc_feed_age_hours": object.get(input, ["security_monitoring", "alerting", "ioc_feed_age_hours"], 9999),
+	"ioc_feed_age_hours": object.get(_input, ["security_monitoring", "alerting", "ioc_feed_age_hours"], 9999),
 	"ioc_feeds_current": _c1c_ioc_feeds_current,
 	"continuous_monitoring": _c1c_continuous_monitoring,
 	"achievement": co_c1c_achievement,
@@ -354,7 +360,7 @@ co_c1d_achievement := "partially_achieved" if {
 
 co_c1d_details := {
 	"process_documented": _c1d_process_documented,
-	"mean_triage_hours": object.get(input, ["security_monitoring", "alert_triage", "mean_triage_hours"], 9999),
+	"mean_triage_hours": object.get(_input, ["security_monitoring", "alert_triage", "mean_triage_hours"], 9999),
 	"mean_triage_fast": _c1d_mean_triage_fast,
 	"ticketing_integrated": _c1d_ticketing_integrated,
 	"triage_sla_defined": _c1d_sla_defined,
@@ -436,9 +442,9 @@ co_c1f_achievement := "partially_achieved" if {
 
 co_c1f_details := {
 	"feeds_configured": _c1f_feeds_configured,
-	"feed_count": object.get(input, ["security_monitoring", "threat_intel", "feed_count"], 0),
+	"feed_count": object.get(_input, ["security_monitoring", "threat_intel", "feed_count"], 0),
 	"feed_count_sufficient": _c1f_feed_count_sufficient,
-	"last_update_hours": object.get(input, ["security_monitoring", "threat_intel", "last_update_hours"], 9999),
+	"last_update_hours": object.get(_input, ["security_monitoring", "threat_intel", "last_update_hours"], 9999),
 	"feeds_current": _c1f_feeds_current,
 	"analyst_reviewed": _c1f_analyst_reviewed,
 	"siem_integrated": _c1f_siem_integrated,

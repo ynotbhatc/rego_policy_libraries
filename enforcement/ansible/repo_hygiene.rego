@@ -42,7 +42,7 @@
 #   source: aac
 #   domains: [ansible]
 #   coverage:
-#     checks: 7
+#     checks: 12
 #     cited: 5
 #     density: gate
 #     basis: role
@@ -56,19 +56,33 @@ import rego.v1
 
 # The denylist is the caller's: input.lab_addresses, else data.aac.hygiene.lab_addresses. The addresses are
 # deployment-specific (the lab's) and are deliberately not written in this repository.
-lab_addresses := addrs if {
+#
+# Only non-empty strings are addresses: contains(value, 7) is an error, so a denylist of numbers or nulls would
+# silently look for nothing, and contains(value, "") is true for every string. A denylist that holds anything
+# else is reported under AAC-ANS-003 as evidence invalid, and one with no usable entry is no denylist.
+_denylist_source := input.lab_addresses if {
 	is_array(input.lab_addresses)
 	count(input.lab_addresses) > 0
-	addrs := input.lab_addresses
-} else := addrs if {
+} else := data.aac.hygiene.lab_addresses if {
 	is_array(data.aac.hygiene.lab_addresses)
 	count(data.aac.hygiene.lab_addresses) > 0
-	addrs := data.aac.hygiene.lab_addresses
 } else := []
 
-path_label := input.path
+lab_addresses := [a | some a in _denylist_source; _nonempty_string(a)]
+
+_nonempty_string(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+path_label := input.path if is_string(input.path)
 
 default path_label := "<playbook>"
+
+# the plays to evaluate: input.plays when it is an array, else none (and AAC-ANS-000 below)
+default _plays := []
+
+_plays := input.plays if is_array(input.plays)
 
 # Tasks in every block a play can carry. `tasks` alone misses handlers and
 # pre/post tasks, which is where a rule of this kind usually leaks.
@@ -92,9 +106,9 @@ task_name(task) := object.get(task, "name", "<unnamed>")
 # cip_008_incident_response.yml, which is AAP template 117 and documented in
 # CLAUDE.md — a named entry point that could not run.
 violation contains msg if {
-	some play in input.plays
+	some play in _plays
 	some task in all_tasks(play)
-	task.loop_var
+	"loop_var" in object.keys(task)
 	msg := sprintf(
 		"AAC-ANS-001: %s: task '%s' sets loop_var at task level — it belongs under loop_control, and Ansible refuses the play as written",
 		[path_label, task_name(task)],
@@ -113,23 +127,61 @@ is_import(entry) if {
 }
 
 violation contains msg if {
-	some i, play in input.plays
-	not play.name
+	some i, play in _plays
+	object.get(play, "name", null) == null
 	not is_import(play)
 	msg := sprintf("AAC-ANS-002: %s: play %d has no name", [path_label, i])
 }
 
 violation contains msg if {
-	some i, play in input.plays
-	play.name == ""
+	some i, play in _plays
+	is_string(play.name)
+	trim_space(play.name) == ""
 	msg := sprintf("AAC-ANS-002: %s: play %d has an empty name", [path_label, i])
+}
+
+# a name that is present and is not a string (true, 7, a list) attributes nothing either
+violation contains msg if {
+	some i, play in _plays
+	name := object.get(play, "name", null)
+	name != null
+	not is_string(name)
+	msg := sprintf("AAC-ANS-002: %s: play %d has a name that is not a string (got %s)", [path_label, i, type_name(name)])
+}
+
+# ── AAC-ANS-000 — the playbook itself must be well formed ────────────────────
+# A play that is not a mapping, or a task block that is not a list of mappings, was not evaluated by the rules
+# here (object.get on a string is an error and the rule is silently skipped), so it is refused by name.
+violation contains msg if {
+	some i, play in _plays
+	not is_object(play)
+	msg := sprintf("AAC-ANS-000: %s: play %d is not a mapping (got %s) — it was not evaluated", [path_label, i, type_name(play)])
+}
+
+_task_blocks := ["tasks", "pre_tasks", "post_tasks", "handlers"]
+
+violation contains msg if {
+	some i, play in _plays
+	some block in _task_blocks
+	b := object.get(play, block, null)
+	b != null
+	not is_array(b)
+	msg := sprintf("AAC-ANS-000: %s: play %d: %s is not a list (got %s) — its tasks were not evaluated", [path_label, i, block, type_name(b)])
+}
+
+violation contains msg if {
+	some i, play in _plays
+	some block in _task_blocks
+	some j, task in object.get(play, block, [])
+	not is_object(task)
+	msg := sprintf("AAC-ANS-000: %s: play %d: %s[%d] is not a mapping (got %s) — it was not evaluated", [path_label, i, block, j, type_name(task)])
 }
 
 # ── AAC-ANS-003 — no environment-specific addresses ──────────────────────────
 # The structural path is reported, not a line number, so the reader can see
 # whether it is a connection parameter or an incidental string.
 violation contains msg if {
-	some play in input.plays
+	some play in _plays
 	walk(play, [p, value])
 	is_string(value)
 	some addr in lab_addresses
@@ -141,6 +193,15 @@ violation contains msg if {
 }
 
 # Fail closed: with no denylist the check above looks for nothing and would pass every playbook.
+violation contains msg if {
+	some i, a in _denylist_source
+	not _nonempty_string(a)
+	msg := sprintf(
+		"AAC-ANS-003: %s: evidence invalid — address denylist entry %d is not a non-empty string (got %s), so it was not checked",
+		[path_label, i, type_name(a)],
+	)
+}
+
 violation contains msg if {
 	count(lab_addresses) == 0
 	msg := sprintf(
@@ -166,7 +227,7 @@ query_text(v) := v if is_string(v)
 query_text(v) := object.get(v, "query", "") if is_object(v)
 
 violation contains msg if {
-	some play in input.plays
+	some play in _plays
 	some task in all_tasks(play)
 	writes_evidence(task)
 	some k, v in task
@@ -198,10 +259,7 @@ violation contains msg if {
 	msg := sprintf("AAC-ANS-000: %s: no plays evaluated — input.plays is missing, not an array, or empty", [path_label])
 }
 
-has_plays if {
-	is_array(input.plays)
-	count(input.plays) > 0
-}
+has_plays if count(_plays) > 0
 
 # ── Report ───────────────────────────────────────────────────────────────────
 
@@ -212,7 +270,7 @@ compliant if count(violation) == 0
 compliance_report := {
 	"policy": "AAC repository hygiene",
 	"path": path_label,
-	"plays_evaluated": count(object.get(input, "plays", [])),
+	"plays_evaluated": count(_plays),
 	"violations": violation,
 	"violation_count": count(violation),
 	"compliant": compliant,

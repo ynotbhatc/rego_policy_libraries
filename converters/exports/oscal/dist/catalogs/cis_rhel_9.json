@@ -2400,10 +2400,15 @@
        {
         "id": "cis_rhel_9-CIS-5.2_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing — authorized_keys.files not collected"
+        "prose": "evidence missing — authorized_keys is not an object (got %s)"
        },
        {
         "id": "cis_rhel_9-CIS-5.2_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — authorized_keys.files not collected"
+       },
+       {
+        "id": "cis_rhel_9-CIS-5.2_obj.4",
         "name": "assessment-objective",
         "prose": "evidence missing — authorized_keys.ssh_dirs not collected"
        }
@@ -2525,6 +2530,16 @@
         "id": "cis_rhel_9-NIST-IA-3_obj.1",
         "name": "assessment-objective",
         "prose": "Key %v added to %v within last %v minutes and is not in the approved list (user: %v) — INVESTIGATE IMMEDIATELY"
+       },
+       {
+        "id": "cis_rhel_9-NIST-IA-3_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — key age_minutes in %v is not a number (got %s) (user: %v)"
+       },
+       {
+        "id": "cis_rhel_9-NIST-IA-3_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — authorized_keys.recent_key_threshold_minutes is not a number (got %s)"
        }
       ],
       "class": "security"
@@ -2558,6 +2573,11 @@
         "id": "cis_rhel_9-STIG-RHEL-09-255060_stmt",
         "name": "statement",
         "prose": "Key %v in %v (user: %v) is not in the approved fingerprint list"
+       },
+       {
+        "id": "cis_rhel_9-STIG-RHEL-09-255060_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — authorized_keys.approved_fingerprints is not a list (got %s)"
        }
       ],
       "class": "security"
@@ -3414,6 +3434,11 @@
         "id": "cis_rhel_9-NIST-IA-5_obj.4",
         "name": "assessment-objective",
         "prose": "evidence missing — Certificate '%v' has no days_until_expiry"
+       },
+       {
+        "id": "cis_rhel_9-NIST-IA-5_obj.5",
+        "name": "assessment-objective",
+        "prose": "evidence missing — certificates.system_certs not collected"
        }
       ],
       "class": "security"
@@ -3451,17 +3476,55 @@
        {
         "id": "cis_rhel_9-NIST-SC-17_obj.1",
         "name": "assessment-objective",
-        "prose": "Unexpected CA '%v' (issuer: %v) added to trust store — verify this is not a MitM intercept certificate"
+        "prose": "evidence missing — certificates.trust_store_certs[%d].%s is not a boolean (got %s)"
        },
        {
         "id": "cis_rhel_9-NIST-SC-17_obj.2",
         "name": "assessment-objective",
-        "prose": "System CA bundle (/etc/pki/ca-trust) has been modified outside of package management — audit for unauthorized CAs"
+        "prose": "Unexpected CA '%v' (issuer: %v) added to trust store — verify this is not a MitM intercept certificate"
        },
        {
         "id": "cis_rhel_9-NIST-SC-17_obj.3",
         "name": "assessment-objective",
+        "prose": "System CA bundle (/etc/pki/ca-trust) has been modified outside of package management — audit for unauthorized CAs"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-17_obj.4",
+        "name": "assessment-objective",
         "prose": "evidence missing — certificates.ca_bundle_intact not collected"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_rhel_9-cis_rhel9.certificate_validation-1",
+      "title": "NIST %s: evidence missing — certificates.%s is not a list (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_rhel9.certificate_validation#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_rhel9.certificate_validation#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_rhel9.certificate_validation"
+       }
+      ],
+      "links": [
+       {
+        "href": "#76609d46-ade4-5481-b820-8dfe39594c86",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_rhel_9-cis_rhel9.certificate_validation-1_stmt",
+        "name": "statement",
+        "prose": "NIST %s: evidence missing — certificates.%s is not a list (got %s)"
        }
       ],
       "class": "security"
@@ -3495,6 +3558,21 @@
         "id": "cis_rhel_9-CIS-1.8.1_stmt",
         "name": "statement",
         "prose": "System crypto policy is LEGACY — permits MD5, RC4, and DES. Upgrade to DEFAULT or FUTURE."
+       },
+       {
+        "id": "cis_rhel_9-CIS-1.8.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — certificates.crypto_policy not collected"
+       },
+       {
+        "id": "cis_rhel_9-CIS-1.8.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — certificates.crypto_policy is not a string (got %s)"
+       },
+       {
+        "id": "cis_rhel_9-CIS-1.8.1_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — certificates.crypto_policy is empty"
        }
       ],
       "class": "security"

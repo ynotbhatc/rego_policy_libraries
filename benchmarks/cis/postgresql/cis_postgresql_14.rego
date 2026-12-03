@@ -924,7 +924,10 @@ superuser_connection_restricted if {
 
 database_connection_restricted if {
 	databases := input.postgresql.databases
-	restricted_dbs := [db | db := databases[_]; db.connection_limit > 0]
+	is_array(databases)
+
+	# a limit is a number (pg_database.datconnlimit): a string compares greater than any number and used to pass
+	restricted_dbs := [db | db := databases[_]; is_number(db.connection_limit); db.connection_limit > 0]
 	count(restricted_dbs) == count(databases)
 }
 

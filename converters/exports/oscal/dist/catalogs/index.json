@@ -2,7 +2,7 @@
  "version": "2.5.0",
  "oscal-version": "1.2.3",
  "frameworks": 197,
- "controls": 25308,
+ "controls": 25345,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -154,14 +154,14 @@
   {
    "framework": "cis_databases",
    "file": "catalogs/cis_databases.json",
-   "controls": 39,
+   "controls": 42,
    "modules": 5,
    "uuid": "a5f4d623-96b3-53b0-95c6-51f216471f03"
   },
   {
    "framework": "cis_debian_11",
    "file": "catalogs/cis_debian_11.json",
-   "controls": 218,
+   "controls": 223,
    "modules": 15,
    "uuid": "20a9c08d-fec1-54a6-be36-4bff79e656e8"
   },
@@ -238,7 +238,7 @@
   {
    "framework": "cis_mysql",
    "file": "catalogs/cis_mysql.json",
-   "controls": 163,
+   "controls": 164,
    "modules": 1,
    "uuid": "66318515-e476-5507-92aa-c364b116dccb"
   },
@@ -329,7 +329,7 @@
   {
    "framework": "cis_rhel_9",
    "file": "catalogs/cis_rhel_9.json",
-   "controls": 394,
+   "controls": 395,
    "modules": 20,
    "uuid": "8dedac8f-d9bb-5e28-b536-aa8cdc254c63"
   },
@@ -378,7 +378,7 @@
   {
    "framework": "cis_ubuntu_20_04",
    "file": "catalogs/cis_ubuntu_20_04.json",
-   "controls": 219,
+   "controls": 224,
    "modules": 15,
    "uuid": "5a02c4bf-2ce7-5ac7-b086-f4714b38107b"
   },
@@ -609,7 +609,7 @@
   {
    "framework": "enforcement_cicd",
    "file": "catalogs/enforcement_cicd.json",
-   "controls": 21,
+   "controls": 27,
    "modules": 1,
    "uuid": "c15bee20-9743-517f-a94f-7188d656263f"
   },
@@ -644,7 +644,7 @@
   {
    "framework": "enforcement_repo",
    "file": "catalogs/enforcement_repo.json",
-   "controls": 3,
+   "controls": 4,
    "modules": 1,
    "uuid": "39574b73-b115-5d8f-9a0d-abb8baefa40c"
   },
@@ -658,7 +658,7 @@
   {
    "framework": "enforcement_terraform",
    "file": "catalogs/enforcement_terraform.json",
-   "controls": 18,
+   "controls": 22,
    "modules": 2,
    "uuid": "c04c3d67-fd1c-5666-8c49-c6eb91c2d1bf"
   },
@@ -693,7 +693,7 @@
   {
    "framework": "eu_ai_act",
    "file": "catalogs/eu_ai_act.json",
-   "controls": 66,
+   "controls": 67,
    "modules": 6,
    "uuid": "ef801d14-454e-5b14-bdf6-70f4d3e43743"
   },
@@ -735,7 +735,7 @@
   {
    "framework": "finops",
    "file": "catalogs/finops.json",
-   "controls": 21,
+   "controls": 27,
    "modules": 1,
    "uuid": "79de05f6-2c6e-5097-90b9-93826280057a"
   },
@@ -763,7 +763,7 @@
   {
    "framework": "geisa",
    "file": "catalogs/geisa.json",
-   "controls": 101,
+   "controls": 105,
    "modules": 5,
    "uuid": "9524f147-5ee8-553c-bc59-0c3d1e903dad"
   },

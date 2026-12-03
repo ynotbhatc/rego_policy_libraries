@@ -155,6 +155,19 @@ The policies expect JSON input with the following structure:
 }
 ```
 
+Evidence rules (sections 2.2 and 3):
+
+- Section 3 requires every collection: `default_accounts`, `all_accounts`, `password_profiles`,
+  `privileged_accounts`, `dba_users`, `locked_accounts`, `inactive_accounts` (lists of objects) and
+  `public_privileges` (an object with `granted_privileges` or `dangerous_privileges`). A missing or null
+  collection is "evidence missing"; a value of another type is "evidence invalid". An empty list is a
+  collected answer, except `password_profiles`, which always holds at least DEFAULT.
+- Yes/no facts (`unified_auditing.enabled`, `network_encryption.enabled`, `password_changed`,
+  `password_recently_changed`, `sysdba_privilege`) are JSON booleans. A string such as `"true"` is a
+  finding, not a pass. `sysdba_privilege` is required on every `all_accounts` row.
+- Each profile carries `PASSWORD_LIFE_TIME`, `PASSWORD_GRACE_TIME` and `FAILED_LOGIN_ATTEMPTS`; a profile
+  limit is a number, `UNLIMITED` or `DEFAULT`.
+
 ## Example Output
 
 ```json

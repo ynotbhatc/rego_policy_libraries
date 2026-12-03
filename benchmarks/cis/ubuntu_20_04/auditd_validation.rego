@@ -26,6 +26,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 violations := array.concat(
 	array.concat([v | some v in service_violations], [v | some v in config_violations]),
 	array.concat([v | some v in rules_violations], [v | some v in permission_violations]),
@@ -45,22 +52,22 @@ mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max))
 
 # Missing evidence must not pass: absent collector sections are violations.
 service_violations contains msg if {
-	not input.services["auditd.service"]
+	not is_object(object.get(input_doc, ["services", "auditd.service"], null))
 	msg := "CIS 4.1.1.2: evidence missing — services.auditd.service not collected"
 }
 
 config_violations contains msg if {
-	not input.bootloader.grub_config
+	not is_string(object.get(input_doc, ["bootloader", "grub_config"], null))
 	msg := "CIS 4.1.1.3: evidence missing — bootloader.grub_config not collected"
 }
 
 config_violations contains msg if {
-	not input.auditd.config
+	not is_string(object.get(input_doc, ["auditd", "config"], null))
 	msg := "CIS 4.1.2.1: evidence missing — auditd.config not collected"
 }
 
 permission_violations contains msg if {
-	not input.auditd.log_permissions
+	not is_object(object.get(input_doc, ["auditd", "log_permissions"], null))
 	msg := "CIS 4.1.4.1: evidence missing — auditd.log_permissions not collected"
 }
 
@@ -83,14 +90,14 @@ audit_package_answered if {
 service_violations contains msg if {
 	not audit_package_answered
 	every name in audit_package_names {
-		is_null(object.get(input, ["packages", name], null))
+		is_null(object.get(input_doc, ["packages", name], null))
 	}
 	msg := "CIS 4.1.1.1: evidence missing — packages.auditd not collected"
 }
 
 service_violations contains msg if {
 	some name in audit_package_names
-	v := object.get(input, ["packages", name], null)
+	v := object.get(input_doc, ["packages", name], null)
 	not is_null(v)
 	not is_boolean(v)
 	msg := sprintf("CIS 4.1.1.1: evidence missing — packages.%s is not a boolean (got %s)", [name, type_name(v)])
@@ -117,7 +124,7 @@ config_violations contains msg if {
 
 # CIS 4.1.1.4: audit_backlog_limit must be sufficient
 config_violations contains msg if {
-	not contains(object.get(input, ["bootloader", "grub_config"], ""), "audit_backlog_limit")
+	not contains(object.get(input_doc, ["bootloader", "grub_config"], ""), "audit_backlog_limit")
 	msg := "CIS 4.1.1.4: audit_backlog_limit not configured (should be 8192 or higher)"
 }
 
@@ -140,16 +147,16 @@ config_violations contains msg if {
 
 # CIS 4.1.2.3: system must be turned off when audit logs are full
 config_violations contains msg if {
-	not contains(object.get(input, ["auditd", "config"], ""), "space_left_action = email")
-	not contains(object.get(input, ["auditd", "config"], ""), "space_left_action = exec")
-	not contains(object.get(input, ["auditd", "config"], ""), "space_left_action = single")
-	not contains(object.get(input, ["auditd", "config"], ""), "space_left_action = halt")
+	not contains(object.get(input_doc, ["auditd", "config"], ""), "space_left_action = email")
+	not contains(object.get(input_doc, ["auditd", "config"], ""), "space_left_action = exec")
+	not contains(object.get(input_doc, ["auditd", "config"], ""), "space_left_action = single")
+	not contains(object.get(input_doc, ["auditd", "config"], ""), "space_left_action = halt")
 	msg := "CIS 4.1.2.3: space_left_action not appropriate (should be email, exec, single, or halt)"
 }
 
 config_violations contains msg if {
-	not contains(object.get(input, ["auditd", "config"], ""), "admin_space_left_action = single")
-	not contains(object.get(input, ["auditd", "config"], ""), "admin_space_left_action = halt")
+	not contains(object.get(input_doc, ["auditd", "config"], ""), "admin_space_left_action = single")
+	not contains(object.get(input_doc, ["auditd", "config"], ""), "admin_space_left_action = halt")
 	msg := "CIS 4.1.2.3: admin_space_left_action not appropriate (should be single or halt)"
 }
 

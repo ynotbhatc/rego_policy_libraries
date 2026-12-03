@@ -94,6 +94,11 @@
         "id": "supply_chain_scrm_800_161-SP-800-161r1-Appendix-B_stmt",
         "name": "statement",
         "prose": "unrecognized input.scrm_800_161.level %v, must be baseline, flow_down, level_1, level_2 or level_3 (evaluated at level_3)"
+       },
+       {
+        "id": "supply_chain_scrm_800_161-SP-800-161r1-Appendix-B_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid, input.scrm_800_161 is not an object (got %s); the level could not be read (evaluated at level_3)"
        }
       ],
       "class": "security"

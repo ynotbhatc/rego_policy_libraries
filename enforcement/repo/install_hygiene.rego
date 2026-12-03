@@ -50,27 +50,104 @@
 #   source: aac
 #   domains: [git]
 #   coverage:
-#     checks: 4
-#     cited: 3
+#     checks: 9
+#     cited: 4
 #     density: gate
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.5.0
 package aac.repo.install_hygiene
 
 import rego.v1
 
-path_label := input.path
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside a report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
+path_label := input.path if is_string(input.path)
 
 default path_label := "<file>"
 
-lab_addresses := object.get(input, "lab_addresses", [])
+# The caller's lists. Only non-empty strings are entries: contains(text, 7) is an error (the rule would silently
+# match nothing) and contains(text, "") is true for every line. An entry of another kind, or a list that is not
+# an array, is reported under AAC-CFG-000 below, so a malformed request is refused instead of scanning for nothing.
+# An absent (or null) list means the caller supplies none for this scan.
+_strings(v) := [e | some e in v; _nonempty_string(e)] if is_array(v)
 
-banned_credentials := object.get(input, "banned_credentials", [])
+_strings(v) := [] if not is_array(v)
 
-allowlist := object.get(input, "allowlist", [])
+_nonempty_string(v) if {
+	is_string(v)
+	v != ""
+}
+
+lab_addresses := _strings(object.get(_input, "lab_addresses", null))
+
+banned_credentials := _strings(object.get(_input, "banned_credentials", null))
+
+allowlist := _strings(object.get(_input, "allowlist", null))
+
+# what is wrong with a caller-supplied list of strings, as message fragments
+_list_problems(name, v) := {sprintf("input.%s is not an array (got %s)", [name, type_name(v)])} if {
+	v != null
+	not is_array(v)
+}
+
+_list_problems(name, v) := {sprintf("input.%s[%d] is not a non-empty string (got %s)", [name, i, _got(e)]) |
+	some i, e in v
+	not _nonempty_string(e)
+} if is_array(v)
+
+_list_problems(_, v) := set() if v == null
+
+_got(v) := "an empty string" if v == ""
+
+_got(v) := type_name(v) if v != ""
+
+# ── AAC-CFG-000 — the request itself must be well formed ───────────────────
+# A gate that was handed something it cannot scan must refuse, with the field named.
+violation contains msg if {
+	some problem in _list_problems("lab_addresses", object.get(_input, "lab_addresses", null))
+	msg := sprintf("AAC-CFG-000: %s: evidence invalid — %s", [path_label, problem])
+}
+
+violation contains msg if {
+	some problem in _list_problems("banned_credentials", object.get(_input, "banned_credentials", null))
+	msg := sprintf("AAC-CFG-000: %s: evidence invalid — %s", [path_label, problem])
+}
+
+violation contains msg if {
+	some problem in _list_problems("allowlist", object.get(_input, "allowlist", null))
+	msg := sprintf("AAC-CFG-000: %s: evidence invalid — %s", [path_label, problem])
+}
+
+violation contains msg if {
+	not is_array(object.get(_input, "lines", null))
+	msg := sprintf("AAC-CFG-000: %s: evidence missing — input.lines is missing or not an array, so nothing was scanned", [path_label])
+}
+
+violation contains msg if {
+	some i, line in lines
+	not is_string(object.get(line, "text", null))
+	msg := sprintf("AAC-CFG-000: %s: evidence invalid — input.lines[%d].text is not a string, so the line was not scanned", [path_label, i])
+}
+
+violation contains msg if {
+	some i, line in lines
+	is_object(line)
+	not is_number(object.get(line, "n", null))
+	msg := sprintf("AAC-CFG-000: %s: evidence invalid — input.lines[%d].n is not a number, so a finding on the line could not be located", [path_label, i])
+}
+
+violation contains msg if {
+	some i, line in lines
+	not is_object(line)
+	msg := sprintf("AAC-CFG-000: %s: evidence invalid — input.lines[%d] is not an object {n, text} (got %s)", [path_label, i, type_name(line)])
+}
 
 # A file is exempt when its path starts with an allowlisted prefix. Prefixes are
 # supplied explicitly rather than inferred: an allowlist that guesses is an
@@ -80,7 +157,10 @@ allowlisted if {
 	startswith(path_label, prefix)
 }
 
-lines := object.get(input, "lines", [])
+# the lines to scan: input.lines when it is an array, else none (and AAC-CFG-000 above)
+default lines := []
+
+lines := input.lines if is_array(input.lines)
 
 # ── AAC-CFG-001 — no site-specific address in a shipped file ────────────────
 violation contains msg if {
@@ -186,13 +266,37 @@ violation contains msg if {
 # ── AAC-CFG-003 — operator config must not be tracked ───────────────────────
 # The rule a content scan cannot express. Checked once for the repository.
 tracking_violation contains msg if {
-	some p in object.get(input, "must_be_untracked", [])
-	some tracked in object.get(input, "tracked_files", [])
+	some p in _must_be_untracked
+	some tracked in _tracked_files
 	tracked == p
 	msg := sprintf(
 		"AAC-CFG-003: %s is tracked by git but holds one environment's values. Untrack it (`git rm --cached %s`) and ship only the .example — a .gitignore entry has NO effect on an already-tracked file, which is exactly how this was missed before",
 		[p, p],
 	)
+}
+
+default _tracked_files := []
+
+_tracked_files := input.tracked_files if is_array(input.tracked_files)
+
+_must_be_untracked := _strings(object.get(_input, "must_be_untracked", null))
+
+# A malformed request is refused here too: a path list that is not an array of non-empty strings compares equal
+# to nothing.
+tracking_violation contains msg if {
+	some problem in _list_problems("must_be_untracked", object.get(_input, "must_be_untracked", null))
+	msg := sprintf("AAC-CFG-003: evidence invalid — %s", [problem])
+}
+
+tracking_violation contains msg if {
+	some i, tracked in _tracked_files
+	not is_string(tracked)
+	msg := sprintf("AAC-CFG-003: evidence invalid — input.tracked_files[%d] is not a string (got %s)", [i, type_name(tracked)])
+}
+
+tracking_violation contains msg if {
+	not is_array(object.get(_input, "tracked_files", null))
+	msg := "AAC-CFG-003: evidence missing — input.tracked_files is missing or not an array, so tracked files were not checked"
 }
 
 # ── Reports ─────────────────────────────────────────────────────────────────
@@ -225,7 +329,7 @@ tracking_compliant if {
 
 tracking_report := {
 	"policy": "Install configuration hygiene — tracked files",
-	"tracked_count": count(object.get(input, "tracked_files", [])),
+	"tracked_count": count(_tracked_files),
 	"violations": tracking_violation,
 	"violation_count": count(tracking_violation),
 	"compliant": tracking_compliant,

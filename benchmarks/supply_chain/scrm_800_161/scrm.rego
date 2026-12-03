@@ -10,14 +10,14 @@
 #   source: nist
 #   domains: [supply-chain, us-federal]
 #   coverage:
-#     checks: 1
+#     checks: 2
 #     cited: 1
 #     density: overlay
 #     basis: role
 #     tested: true
 #     entrypoint: report
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.5.0
 package supply_chain.scrm_800_161
 
 import rego.v1
@@ -59,6 +59,14 @@ violations contains msg if {
 	v := input.scrm_800_161.level
 	not v in _levels
 	msg := sprintf("SP 800-161r1 Appendix B: unrecognized input.scrm_800_161.level %v, must be baseline, flow_down, level_1, level_2 or level_3 (evaluated at level_3)", [v])
+}
+
+# The selector section itself must be an object when it is present: `"true".level` and `null.level` are undefined,
+# so a section of another type read as "level absent" and was evaluated at level_3 without a word.
+violations contains msg if {
+	"scrm_800_161" in object.keys(input)
+	not is_object(input.scrm_800_161)
+	msg := sprintf("SP 800-161r1 Appendix B: evidence invalid, input.scrm_800_161 is not an object (got %s); the level could not be read (evaluated at level_3)", [type_name(input.scrm_800_161)])
 }
 
 report := {

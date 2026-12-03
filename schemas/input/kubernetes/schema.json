@@ -13,72 +13,11 @@
  "x-fixture": "data.kubernetes.admission_malformed_test.good_review",
  "type": "object",
  "properties": {
-  "existing_policies": {
-   "description": "Read in sentinel_kubernetes.rego."
-  },
   "kind": {
    "description": "Read in sentinel_kubernetes.rego."
   },
   "manifest": {
-   "description": "Read in sentinel_kubernetes.rego.",
-   "type": "object",
-   "properties": {
-    "metadata": {
-     "description": "Read in sentinel_kubernetes.rego.",
-     "type": "object",
-     "properties": {
-      "labels": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "additionalProperties": {
-        "description": "Read in sentinel_kubernetes.rego."
-       },
-       "x-variable-key": "<label>"
-      },
-      "name": {
-       "description": "Read in sentinel_kubernetes.rego."
-      },
-      "namespace": {
-       "description": "Read in sentinel_kubernetes.rego."
-      }
-     }
-    },
-    "spec": {
-     "description": "Read in sentinel_kubernetes.rego.",
-     "type": "object",
-     "properties": {
-      "jobTemplate": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "object",
-       "properties": {
-        "spec": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "object",
-         "properties": {
-          "template": {
-           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-           "type": "object",
-           "properties": {
-            "spec": {
-             "description": "Read in sentinel_kubernetes.rego."
-            }
-           }
-          }
-         }
-        }
-       }
-      },
-      "template": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "object",
-       "properties": {
-        "spec": {
-         "description": "Read in sentinel_kubernetes.rego."
-        }
-       }
-      }
-     }
-    }
-   }
+   "description": "Read in sentinel_kubernetes.rego."
   },
   "policy": {
    "description": "Read in sentinel_kubernetes.rego.",
@@ -419,20 +358,8 @@
  },
  "additionalProperties": true,
  "x-known-paths": [
-  "existing_policies",
   "kind",
   "manifest",
-  "manifest.metadata",
-  "manifest.metadata.labels",
-  "manifest.metadata.name",
-  "manifest.metadata.namespace",
-  "manifest.spec",
-  "manifest.spec.jobTemplate",
-  "manifest.spec.jobTemplate.spec",
-  "manifest.spec.jobTemplate.spec.template",
-  "manifest.spec.jobTemplate.spec.template.spec",
-  "manifest.spec.template",
-  "manifest.spec.template.spec",
   "policy",
   "policy.additional_kinds",
   "request",

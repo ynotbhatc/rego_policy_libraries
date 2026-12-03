@@ -100,7 +100,7 @@
      },
      {
       "id": "finops-finops.tagging-2",
-      "title": "Tagging: Resource '%s' (%s) is missing required tag '%s'",
+      "title": "FINOPS: evidence invalid - input.resources is not an array (got %s); no resource was evaluated",
       "props": [
        {
         "name": "label",
@@ -126,14 +126,14 @@
        {
         "id": "finops-finops.tagging-2_stmt",
         "name": "statement",
-        "prose": "Tagging: Resource '%s' (%s) is missing required tag '%s'"
+        "prose": "FINOPS: evidence invalid - input.resources is not an array (got %s); no resource was evaluated"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-3",
-      "title": "Tagging: Resource '%s' (%s) has empty value for required tag '%s'",
+      "title": "FINOPS: evidence invalid - input.resources[%d] is not an object (got %s); it was not evaluated",
       "props": [
        {
         "name": "label",
@@ -159,14 +159,14 @@
        {
         "id": "finops-finops.tagging-3_stmt",
         "name": "statement",
-        "prose": "Tagging: Resource '%s' (%s) has empty value for required tag '%s'"
+        "prose": "FINOPS: evidence invalid - input.resources[%d] is not an object (got %s); it was not evaluated"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-4",
-      "title": "Tagging: Resource '%s' has invalid 'environment' tag value '%s' — must be one of: %s",
+      "title": "FINOPS: evidence invalid - input.resources[%d] has no %s (a non-empty string); its findings cannot be attributed",
       "props": [
        {
         "name": "label",
@@ -192,14 +192,14 @@
        {
         "id": "finops-finops.tagging-4_stmt",
         "name": "statement",
-        "prose": "Tagging: Resource '%s' has invalid 'environment' tag value '%s' — must be one of: %s"
+        "prose": "FINOPS: evidence invalid - input.resources[%d] has no %s (a non-empty string); its findings cannot be attributed"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-5",
-      "title": "Tagging: Resource '%s' has malformed 'cost-center' tag '%s' — expected format CC-NNNN or DEPT-NNNN",
+      "title": "Tagging: Resource '%s' (%s) is missing required tag '%s'",
       "props": [
        {
         "name": "label",
@@ -225,14 +225,14 @@
        {
         "id": "finops-finops.tagging-5_stmt",
         "name": "statement",
-        "prose": "Tagging: Resource '%s' has malformed 'cost-center' tag '%s' — expected format CC-NNNN or DEPT-NNNN"
+        "prose": "Tagging: Resource '%s' (%s) is missing required tag '%s'"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-6",
-      "title": "Tagging: Resource '%s' 'owner' tag '%s' is not a valid email address",
+      "title": "Tagging: Resource '%s' (%s) has empty value for required tag '%s'",
       "props": [
        {
         "name": "label",
@@ -258,14 +258,14 @@
        {
         "id": "finops-finops.tagging-6_stmt",
         "name": "statement",
-        "prose": "Tagging: Resource '%s' 'owner' tag '%s' is not a valid email address"
+        "prose": "Tagging: Resource '%s' (%s) has empty value for required tag '%s'"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-7",
-      "title": "Tagging: Resource '%s' 'team' tag '%s' contains invalid characters — use lowercase alphanumeric and hyphens only",
+      "title": "Tagging: Resource '%s' (%s) required tag '%s' is not a string (evidence invalid, got %s)",
       "props": [
        {
         "name": "label",
@@ -291,14 +291,14 @@
        {
         "id": "finops-finops.tagging-7_stmt",
         "name": "statement",
-        "prose": "Tagging: Resource '%s' 'team' tag '%s' contains invalid characters — use lowercase alphanumeric and hyphens only"
+        "prose": "Tagging: Resource '%s' (%s) required tag '%s' is not a string (evidence invalid, got %s)"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-8",
-      "title": "Naming: Resource '%s' of type '%s' does not match naming convention pattern '%s'",
+      "title": "Tagging: Resource '%s' has invalid 'environment' tag value '%s' — must be one of: %s",
       "props": [
        {
         "name": "label",
@@ -324,14 +324,14 @@
        {
         "id": "finops-finops.tagging-8_stmt",
         "name": "statement",
-        "prose": "Naming: Resource '%s' of type '%s' does not match naming convention pattern '%s'"
+        "prose": "Tagging: Resource '%s' has invalid 'environment' tag value '%s' — must be one of: %s"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-9",
-      "title": "Naming: Resource '%s' name does not include environment prefix/suffix for type '%s' — include env in name for disambiguation",
+      "title": "Tagging: Resource '%s' has malformed 'cost-center' tag '%s' — expected format CC-NNNN or DEPT-NNNN",
       "props": [
        {
         "name": "label",
@@ -357,14 +357,14 @@
        {
         "id": "finops-finops.tagging-9_stmt",
         "name": "statement",
-        "prose": "Naming: Resource '%s' name does not include environment prefix/suffix for type '%s' — include env in name for disambiguation"
+        "prose": "Tagging: Resource '%s' has malformed 'cost-center' tag '%s' — expected format CC-NNNN or DEPT-NNNN"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-10",
-      "title": "Expiry: Resource '%s' is tagged as temporary but has no 'expiry-date' tag — all sandbox/temporary resources must declare an expiry",
+      "title": "Tagging: Resource '%s' 'owner' tag '%s' is not a valid email address",
       "props": [
        {
         "name": "label",
@@ -390,14 +390,14 @@
        {
         "id": "finops-finops.tagging-10_stmt",
         "name": "statement",
-        "prose": "Expiry: Resource '%s' is tagged as temporary but has no 'expiry-date' tag — all sandbox/temporary resources must declare an expiry"
+        "prose": "Tagging: Resource '%s' 'owner' tag '%s' is not a valid email address"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-11",
-      "title": "Expiry: Resource '%s' expiry date '%s' is in the past — resource should be decommissioned",
+      "title": "Tagging: Resource '%s' 'team' tag '%s' contains invalid characters — use lowercase alphanumeric and hyphens only",
       "props": [
        {
         "name": "label",
@@ -423,14 +423,14 @@
        {
         "id": "finops-finops.tagging-11_stmt",
         "name": "statement",
-        "prose": "Expiry: Resource '%s' expiry date '%s' is in the past — resource should be decommissioned"
+        "prose": "Tagging: Resource '%s' 'team' tag '%s' contains invalid characters — use lowercase alphanumeric and hyphens only"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-12",
-      "title": "Expiry: Resource '%s' expiry date '%s' is invalid — use ISO 8601 format (YYYY-MM-DD)",
+      "title": "Naming: Resource '%s' of type '%s' does not match naming convention pattern '%s'",
       "props": [
        {
         "name": "label",
@@ -456,14 +456,14 @@
        {
         "id": "finops-finops.tagging-12_stmt",
         "name": "statement",
-        "prose": "Expiry: Resource '%s' expiry date '%s' is invalid — use ISO 8601 format (YYYY-MM-DD)"
+        "prose": "Naming: Resource '%s' of type '%s' does not match naming convention pattern '%s'"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-13",
-      "title": "Untagged: Resource '%s' (%s) has no tags at all — add required tags for cost attribution",
+      "title": "Naming: Resource '%s' name does not include environment prefix/suffix for type '%s' — include env in name for disambiguation",
       "props": [
        {
         "name": "label",
@@ -489,14 +489,14 @@
        {
         "id": "finops-finops.tagging-13_stmt",
         "name": "statement",
-        "prose": "Untagged: Resource '%s' (%s) has no tags at all — add required tags for cost attribution"
+        "prose": "Naming: Resource '%s' name does not include environment prefix/suffix for type '%s' — include env in name for disambiguation"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-14",
-      "title": "Untagged: Resource '%s' was created more than 7 days ago and is still missing required tags — auto-remediation may apply",
+      "title": "Expiry: Resource '%s' is tagged as temporary but has no 'expiry-date' tag — all sandbox/temporary resources must declare an expiry",
       "props": [
        {
         "name": "label",
@@ -522,14 +522,14 @@
        {
         "id": "finops-finops.tagging-14_stmt",
         "name": "statement",
-        "prose": "Untagged: Resource '%s' was created more than 7 days ago and is still missing required tags — auto-remediation may apply"
+        "prose": "Expiry: Resource '%s' is tagged as temporary but has no 'expiry-date' tag — all sandbox/temporary resources must declare an expiry"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-15",
-      "title": "Untagged: Resource '%s' is missing required tags and its age_days is not a number (evidence missing) — treat as past the 7-day grace period",
+      "title": "Expiry: Resource '%s' expiry date '%s' is in the past — resource should be decommissioned",
       "props": [
        {
         "name": "label",
@@ -555,14 +555,14 @@
        {
         "id": "finops-finops.tagging-15_stmt",
         "name": "statement",
-        "prose": "Untagged: Resource '%s' is missing required tags and its age_days is not a number (evidence missing) — treat as past the 7-day grace period"
+        "prose": "Expiry: Resource '%s' expiry date '%s' is in the past — resource should be decommissioned"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-16",
-      "title": "Classification: Data-bearing resource '%s' (%s) missing 'data-classification' tag — required for compliance and security controls",
+      "title": "Expiry: Resource '%s' expiry date '%s' is invalid — use ISO 8601 format (YYYY-MM-DD)",
       "props": [
        {
         "name": "label",
@@ -588,14 +588,14 @@
        {
         "id": "finops-finops.tagging-16_stmt",
         "name": "statement",
-        "prose": "Classification: Data-bearing resource '%s' (%s) missing 'data-classification' tag — required for compliance and security controls"
+        "prose": "Expiry: Resource '%s' expiry date '%s' is invalid — use ISO 8601 format (YYYY-MM-DD)"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-17",
-      "title": "Classification: Resource '%s' has invalid data-classification '%s' — must be one of: %s",
+      "title": "Untagged: Resource '%s' (%s) has no tags at all — add required tags for cost attribution",
       "props": [
        {
         "name": "label",
@@ -621,14 +621,14 @@
        {
         "id": "finops-finops.tagging-17_stmt",
         "name": "statement",
-        "prose": "Classification: Resource '%s' has invalid data-classification '%s' — must be one of: %s"
+        "prose": "Untagged: Resource '%s' (%s) has no tags at all — add required tags for cost attribution"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-18",
-      "title": "Budget: Cost center '%s' has no budget defined in policy — add to budget registry before provisioning resources",
+      "title": "Untagged: Resource '%s' (%s) tags is not a map of tag name to value (evidence invalid, got %s)",
       "props": [
        {
         "name": "label",
@@ -654,14 +654,14 @@
        {
         "id": "finops-finops.tagging-18_stmt",
         "name": "statement",
-        "prose": "Budget: Cost center '%s' has no budget defined in policy — add to budget registry before provisioning resources"
+        "prose": "Untagged: Resource '%s' (%s) tags is not a map of tag name to value (evidence invalid, got %s)"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-19",
-      "title": "Budget: Cost center '%s' current spend $%v exceeds budget $%v (%v%% over)",
+      "title": "Untagged: Resource '%s' was created more than 7 days ago and is still missing required tags — auto-remediation may apply",
       "props": [
        {
         "name": "label",
@@ -687,14 +687,14 @@
        {
         "id": "finops-finops.tagging-19_stmt",
         "name": "statement",
-        "prose": "Budget: Cost center '%s' current spend $%v exceeds budget $%v (%v%% over)"
+        "prose": "Untagged: Resource '%s' was created more than 7 days ago and is still missing required tags — auto-remediation may apply"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-20",
-      "title": "Budget: Cost center '%s' budget %v or current spend %v is not a number",
+      "title": "Untagged: Resource '%s' is missing required tags and its age_days is not a number (evidence missing) — treat as past the 7-day grace period",
       "props": [
        {
         "name": "label",
@@ -720,14 +720,14 @@
        {
         "id": "finops-finops.tagging-20_stmt",
         "name": "statement",
-        "prose": "Budget: Cost center '%s' budget %v or current spend %v is not a number"
+        "prose": "Untagged: Resource '%s' is missing required tags and its age_days is not a number (evidence missing) — treat as past the 7-day grace period"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-21",
-      "title": "Budget: Cost center '%s' current spend $%v exceeds budget $%v (no budget allocated)",
+      "title": "Classification: Data-bearing resource '%s' (%s) missing 'data-classification' tag — required for compliance and security controls",
       "props": [
        {
         "name": "label",
@@ -752,6 +752,204 @@
       "parts": [
        {
         "id": "finops-finops.tagging-21_stmt",
+        "name": "statement",
+        "prose": "Classification: Data-bearing resource '%s' (%s) missing 'data-classification' tag — required for compliance and security controls"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "finops-finops.tagging-22",
+      "title": "Classification: Resource '%s' (%s) 'data-classification' tag is not a string (evidence invalid, got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "finops.tagging#22"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "finops.tagging#22"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "finops.tagging"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e88dc6e6-9d1e-57c1-be8b-24c38bd5a0cc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "finops-finops.tagging-22_stmt",
+        "name": "statement",
+        "prose": "Classification: Resource '%s' (%s) 'data-classification' tag is not a string (evidence invalid, got %s)"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "finops-finops.tagging-23",
+      "title": "Classification: Resource '%s' has invalid data-classification '%s' — must be one of: %s",
+      "props": [
+       {
+        "name": "label",
+        "value": "finops.tagging#23"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "finops.tagging#23"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "finops.tagging"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e88dc6e6-9d1e-57c1-be8b-24c38bd5a0cc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "finops-finops.tagging-23_stmt",
+        "name": "statement",
+        "prose": "Classification: Resource '%s' has invalid data-classification '%s' — must be one of: %s"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "finops-finops.tagging-24",
+      "title": "Budget: Cost center '%s' has no budget defined in policy — add to budget registry before provisioning resources",
+      "props": [
+       {
+        "name": "label",
+        "value": "finops.tagging#24"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "finops.tagging#24"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "finops.tagging"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e88dc6e6-9d1e-57c1-be8b-24c38bd5a0cc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "finops-finops.tagging-24_stmt",
+        "name": "statement",
+        "prose": "Budget: Cost center '%s' has no budget defined in policy — add to budget registry before provisioning resources"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "finops-finops.tagging-25",
+      "title": "Budget: Cost center '%s' current spend $%v exceeds budget $%v (%v%% over)",
+      "props": [
+       {
+        "name": "label",
+        "value": "finops.tagging#25"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "finops.tagging#25"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "finops.tagging"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e88dc6e6-9d1e-57c1-be8b-24c38bd5a0cc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "finops-finops.tagging-25_stmt",
+        "name": "statement",
+        "prose": "Budget: Cost center '%s' current spend $%v exceeds budget $%v (%v%% over)"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "finops-finops.tagging-26",
+      "title": "Budget: Cost center '%s' budget %v or current spend %v is not a number",
+      "props": [
+       {
+        "name": "label",
+        "value": "finops.tagging#26"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "finops.tagging#26"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "finops.tagging"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e88dc6e6-9d1e-57c1-be8b-24c38bd5a0cc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "finops-finops.tagging-26_stmt",
+        "name": "statement",
+        "prose": "Budget: Cost center '%s' budget %v or current spend %v is not a number"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "finops-finops.tagging-27",
+      "title": "Budget: Cost center '%s' current spend $%v exceeds budget $%v (no budget allocated)",
+      "props": [
+       {
+        "name": "label",
+        "value": "finops.tagging#27"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "finops.tagging#27"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "finops.tagging"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e88dc6e6-9d1e-57c1-be8b-24c38bd5a0cc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "finops-finops.tagging-27_stmt",
         "name": "statement",
         "prose": "Budget: Cost center '%s' current spend $%v exceeds budget $%v (no budget allocated)"
        }

@@ -6,7 +6,7 @@
 #   source: finops-foundation
 #   domains: [finops, cost]
 #   coverage:
-#     checks: 21
+#     checks: 27
 #     cited: 0
 #     density: sized
 #     basis: size
@@ -38,7 +38,51 @@ default compliant := false
 
 # Fail-closed: without the facts this module keys on, it reports a violation rather than silence.
 violations contains "FINOPS: FAIL-CLOSED - facts 'input.resources' were not supplied; this module cannot be evaluated and is reported non-compliant" if {
-	not input.resources
+	object.get(_input, "resources", null) in {null, false}
+}
+
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
+# The inventory as a list, or [] when it is absent or not a list. `some r in "true"` iterates nothing and
+# count(null) is an error, so an inventory of another type was either reported clean or left the report undefined.
+default _resources := []
+
+_resources := input.resources if is_array(input.resources)
+
+violations contains sprintf("FINOPS: evidence invalid - input.resources is not an array (got %s); no resource was evaluated", [type_name(v)]) if {
+	v := object.get(_input, "resources", null)
+	not v in {null, false}
+	not is_array(v)
+}
+
+# A resource the rules cannot name is not evaluated: every finding below prints resource.id (and most
+# resource.type), and a finding whose message cannot be built is dropped, so a resource without an id used to
+# pass with no tags at all. It is reported by position instead.
+violations contains sprintf("FINOPS: evidence invalid - input.resources[%d] is not an object (got %s); it was not evaluated", [i, type_name(resource)]) if {
+	some i, resource in _resources
+	not is_object(resource)
+}
+
+violations contains sprintf("FINOPS: evidence invalid - input.resources[%d] has no %s (a non-empty string); its findings cannot be attributed", [i, field]) if {
+	some i, resource in _resources
+	is_object(resource)
+	some field in ["id", "type"]
+	not _nonempty_string(object.get(resource, field, null))
+}
+
+_nonempty_string(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+# A tag is on the resource when its tags are a map that holds the key (whatever the value).
+_has_tag(resource, tag) if {
+	is_object(resource.tags)
+	tag in object.keys(resource.tags)
 }
 
 compliant if count(violations) == 0
@@ -54,18 +98,30 @@ optional_tags := {"expiry-date", "budget-code", "data-classification", "backup-p
 valid_environments := {"dev", "development", "staging", "stage", "uat", "prod", "production", "sandbox", "shared"}
 
 violations contains sprintf("Tagging: Resource '%s' (%s) is missing required tag '%s'", [resource.id, resource.type, tag]) if {
-	some resource in input.resources
+	some resource in _resources
 	object.get(resource, "billable", true) != false
 	some tag in required_tags
-	not resource.tags[tag]
+	not _has_tag(resource, tag)
 }
 
 violations contains sprintf("Tagging: Resource '%s' (%s) has empty value for required tag '%s'", [resource.id, resource.type, tag]) if {
-	some resource in input.resources
+	some resource in _resources
 	object.get(resource, "billable", true) != false
 	some tag in required_tags
-	resource.tags[tag]
+	_has_tag(resource, tag)
+	is_string(resource.tags[tag])
 	trim_space(resource.tags[tag]) == ""
+}
+
+# a tag value is text: null, a boolean or a number in its place is not a value (`not null` is false, so a null
+# tag used to count as present)
+violations contains sprintf("Tagging: Resource '%s' (%s) required tag '%s' is not a string (evidence invalid, got %s)", [resource.id, resource.type, tag, type_name(value)]) if {
+	some resource in _resources
+	object.get(resource, "billable", true) != false
+	is_object(resource.tags)
+	some tag, value in resource.tags
+	tag in required_tags
+	not is_string(value)
 }
 
 # =============================================================================
@@ -73,13 +129,13 @@ violations contains sprintf("Tagging: Resource '%s' (%s) has empty value for req
 # =============================================================================
 
 violations contains sprintf("Tagging: Resource '%s' has invalid 'environment' tag value '%s' — must be one of: %s", [resource.id, resource.tags.environment, concat(", ", valid_environments)]) if {
-	some resource in input.resources
+	some resource in _resources
 	resource.tags.environment
 	not lower(resource.tags.environment) in valid_environments
 }
 
 violations contains sprintf("Tagging: Resource '%s' has malformed 'cost-center' tag '%s' — expected format CC-NNNN or DEPT-NNNN", [resource.id, resource.tags["cost-center"]]) if {
-	some resource in input.resources
+	some resource in _resources
 	resource.tags["cost-center"]
 	not valid_cost_center(resource.tags["cost-center"])
 }
@@ -88,13 +144,13 @@ valid_cost_center(value) if regex.match(`^[A-Z]{2,6}-[0-9]{3,6}$`, value)
 valid_cost_center(value) if regex.match(`^[0-9]{4,8}$`, value)
 
 violations contains sprintf("Tagging: Resource '%s' 'owner' tag '%s' is not a valid email address", [resource.id, resource.tags.owner]) if {
-	some resource in input.resources
+	some resource in _resources
 	resource.tags.owner
 	not regex.match(`^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$`, resource.tags.owner)
 }
 
 violations contains sprintf("Tagging: Resource '%s' 'team' tag '%s' contains invalid characters — use lowercase alphanumeric and hyphens only", [resource.id, resource.tags.team]) if {
-	some resource in input.resources
+	some resource in _resources
 	resource.tags.team
 	not regex.match(`^[a-z0-9][a-z0-9\-]{1,30}[a-z0-9]$`, resource.tags.team)
 }
@@ -115,7 +171,7 @@ naming_patterns := {
 }
 
 violations contains sprintf("Naming: Resource '%s' of type '%s' does not match naming convention pattern '%s'", [object.get(resource, "name", "(no name)"), resource.type, naming_patterns[resource.type]]) if {
-	some resource in input.resources
+	some resource in _resources
 	some resource_type, pattern in naming_patterns
 	resource.type == resource_type
 	not regex.match(pattern, object.get(resource, "name", ""))
@@ -123,7 +179,7 @@ violations contains sprintf("Naming: Resource '%s' of type '%s' does not match n
 
 violations contains sprintf("Naming: Resource '%s' name does not include environment prefix/suffix for type '%s' — include env in name for disambiguation", [object.get(resource, "name", "(no name)"), resource.type]) if {
 	input.policy.require_env_in_name
-	some resource in input.resources
+	some resource in _resources
 	resource.tags.environment
 	not name_contains_env(object.get(resource, "name", ""), resource.tags.environment)
 }
@@ -139,19 +195,19 @@ name_contains_env(name, "staging") if contains(name, "stage")
 # =============================================================================
 
 violations contains sprintf("Expiry: Resource '%s' is tagged as temporary but has no 'expiry-date' tag — all sandbox/temporary resources must declare an expiry", [resource.id]) if {
-	some resource in input.resources
+	some resource in _resources
 	lower(object.get(resource.tags, "environment", "")) in {"sandbox", "dev", "development"}
 	not resource.tags["expiry-date"]
 }
 
 violations contains sprintf("Expiry: Resource '%s' expiry date '%s' is in the past — resource should be decommissioned", [resource.id, resource.tags["expiry-date"]]) if {
-	some resource in input.resources
+	some resource in _resources
 	resource.tags["expiry-date"]
 	is_past_date(resource.tags["expiry-date"])
 }
 
 violations contains sprintf("Expiry: Resource '%s' expiry date '%s' is invalid — use ISO 8601 format (YYYY-MM-DD)", [resource.id, resource.tags["expiry-date"]]) if {
-	some resource in input.resources
+	some resource in _resources
 	resource.tags["expiry-date"]
 	not valid_date(resource.tags["expiry-date"])
 }
@@ -200,26 +256,39 @@ is_past_date(date_str) if {
 # =============================================================================
 
 violations contains sprintf("Untagged: Resource '%s' (%s) has no tags at all — add required tags for cost attribution", [resource.id, resource.type]) if {
-	some resource in input.resources
+	some resource in _resources
 	object.get(resource, "billable", true) != false
-	count(object.get(resource, "tags", {})) == 0
+	_no_tags(resource)
+}
+
+_no_tags(resource) if object.get(resource, "tags", null) == null
+
+_no_tags(resource) if {
+	is_object(resource.tags)
+	count(resource.tags) == 0
+}
+
+violations contains sprintf("Untagged: Resource '%s' (%s) tags is not a map of tag name to value (evidence invalid, got %s)", [resource.id, resource.type, type_name(resource.tags)]) if {
+	some resource in _resources
+	resource.tags != null
+	not is_object(resource.tags)
 }
 
 violations contains sprintf("Untagged: Resource '%s' was created more than 7 days ago and is still missing required tags — auto-remediation may apply", [resource.id]) if {
-	some resource in input.resources
+	some resource in _resources
 	is_number(resource.age_days)
 	resource.age_days > 7
 	some tag in required_tags
-	not resource.tags[tag]
+	not is_string(object.get(resource, ["tags", tag], null))
 }
 
 # An untagged resource whose age is not a number cannot be ruled inside the 7-day grace period.
 violations contains sprintf("Untagged: Resource '%s' is missing required tags and its age_days is not a number (evidence missing) — treat as past the 7-day grace period", [resource.id]) if {
-	some resource in input.resources
+	some resource in _resources
 	object.get(resource, "billable", true) != false
 	not is_number(object.get(resource, "age_days", null))
 	some tag in required_tags
-	not resource.tags[tag]
+	not is_string(object.get(resource, ["tags", tag], null))
 }
 
 # =============================================================================
@@ -235,13 +304,22 @@ data_bearing_types := {
 valid_data_classifications := {"public", "internal", "confidential", "restricted", "pii", "phi"}
 
 violations contains sprintf("Classification: Data-bearing resource '%s' (%s) missing 'data-classification' tag — required for compliance and security controls", [resource.id, resource.type]) if {
-	some resource in input.resources
+	some resource in _resources
 	resource.type in data_bearing_types
-	not resource.tags["data-classification"]
+	not _has_tag(resource, "data-classification")
+}
+
+# a classification is text: lower() of null or a number is an error, which silently skipped the rule below
+violations contains sprintf("Classification: Resource '%s' (%s) 'data-classification' tag is not a string (evidence invalid, got %s)", [resource.id, resource.type, type_name(value)]) if {
+	some resource in _resources
+	is_object(resource.tags)
+	some tag, value in resource.tags
+	tag == "data-classification"
+	not is_string(value)
 }
 
 violations contains sprintf("Classification: Resource '%s' has invalid data-classification '%s' — must be one of: %s", [resource.id, resource.tags["data-classification"], concat(", ", valid_data_classifications)]) if {
-	some resource in input.resources
+	some resource in _resources
 	resource.tags["data-classification"]
 	not lower(resource.tags["data-classification"]) in valid_data_classifications
 }
@@ -252,7 +330,7 @@ violations contains sprintf("Classification: Resource '%s' has invalid data-clas
 
 violations contains sprintf("Budget: Cost center '%s' has no budget defined in policy — add to budget registry before provisioning resources", [cost_center]) if {
 	input.policy.enforce_budget_registry
-	some resource in input.resources
+	some resource in _resources
 	cost_center := object.get(resource.tags, "cost-center", "")
 	cost_center != ""
 	not input.budget_registry[cost_center]
@@ -262,7 +340,7 @@ violations contains sprintf("Budget: Cost center '%s' current spend $%v exceeds 
 	some cost_center, budget in input.budget_registry
 	is_number(budget)
 	budget > 0
-	actual := object.get(input, ["current_spend", cost_center], 0)
+	actual := object.get(_input, ["current_spend", cost_center], 0)
 	actual > budget * 1.1
 }
 
@@ -270,7 +348,7 @@ violations contains sprintf("Budget: Cost center '%s' current spend $%v exceeds 
 # neither rule above or below would fire).
 violations contains sprintf("Budget: Cost center '%s' budget %v or current spend %v is not a number", [cost_center, budget, actual]) if {
 	some cost_center, budget in input.budget_registry
-	actual := object.get(input, ["current_spend", cost_center], 0)
+	actual := object.get(_input, ["current_spend", cost_center], 0)
 	not _both_numbers(budget, actual)
 }
 
@@ -284,7 +362,7 @@ violations contains sprintf("Budget: Cost center '%s' current spend $%v exceeds 
 	some cost_center, budget in input.budget_registry
 	is_number(budget)
 	budget <= 0
-	actual := object.get(input, ["current_spend", cost_center], 0)
+	actual := object.get(_input, ["current_spend", cost_center], 0)
 	actual > budget * 1.1
 }
 
@@ -292,9 +370,9 @@ violations contains sprintf("Budget: Cost center '%s' current spend $%v exceeds 
 # COMPLIANCE SUMMARY
 # =============================================================================
 
-total_resources := count(object.get(input, ["resources"], []))
+total_resources := count(_resources)
 
-compliant_resources := count([r | some r in input.resources; not resource_has_violation(r.id)])
+compliant_resources := count([r | some r in _resources; not resource_has_violation(r.id)])
 
 # Match the quoted id exactly: a bare substring made a violation on 'web-10'
 # mark 'web-1' as non-compliant.

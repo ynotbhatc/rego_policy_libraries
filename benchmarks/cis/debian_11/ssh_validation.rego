@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 37
+#     checks: 38
 #     cited: 23
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.5.0
 package cis_debian_11.ssh
 
 # DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 — applied to Debian 11 (provenance: see README) - Section 5.2: Configure SSH Server
@@ -25,6 +25,13 @@ default compliant := false
 compliant if {
 	count(violations) == 0
 }
+
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
 
 violations := array.concat(
 	array.concat([v | some v in config_violations], [v | some v in crypto_violations]),
@@ -50,7 +57,7 @@ has_key(obj, k) if {
 # --- sshd_config parsing: non-comment lines, global section only (before the first Match),
 # --- keywords case-insensitive, first occurrence wins (sshd semantics).
 
-raw_config := object.get(object.get(input, "ssh", {}), "sshd_config_raw", "")
+raw_config := object.get(object.get(input_doc, "ssh", {}), "sshd_config_raw", "")
 
 cfg_lines := [t |
 	some l in split(raw_config, "\n")
@@ -103,7 +110,7 @@ enabled_tokens(key) := [t |
 # CIS 5.2.1: owner, group, and mode of /etc/ssh/sshd_config must be tightened
 permission_violations contains msg if {
 	some k in ["sshd_config_mode", "sshd_config_owner", "sshd_config_group"]
-	not has_key(object.get(input, "ssh", {}), k)
+	not has_key(object.get(input_doc, "ssh", {}), k)
 	msg := sprintf("CIS 5.2.1: evidence missing — ssh.%s not collected", [k])
 }
 
@@ -124,7 +131,7 @@ permission_violations contains msg if {
 
 # CIS 5.2.2: checked condition — permissions on SSH private host key files
 permission_violations contains msg if {
-	not input.ssh.private_key_files
+	not is_array(object.get(input_doc, ["ssh", "private_key_files"], null))
 	msg := "CIS 5.2.2: evidence missing — ssh.private_key_files not collected"
 }
 
@@ -136,7 +143,7 @@ permission_violations contains msg if {
 
 # CIS 5.2.3: checked condition — permissions on SSH public host key files
 permission_violations contains msg if {
-	not input.ssh.public_key_files
+	not is_array(object.get(input_doc, ["ssh", "public_key_files"], null))
 	msg := "CIS 5.2.3: evidence missing — ssh.public_key_files not collected"
 }
 
@@ -146,9 +153,9 @@ permission_violations contains msg if {
 	msg := sprintf("CIS 5.2.3: SSH public host key %s has mode %s, should be 0644", [object.get(key, "path", "not collected"), object.get(key, "mode", "not collected")])
 }
 
-# Missing evidence fails closed
+# Missing evidence fails closed. The configuration is text: absent, null, a boolean or a number is not it.
 config_violations contains msg if {
-	not input.ssh.sshd_config_raw
+	not is_string(object.get(input_doc, ["ssh", "sshd_config_raw"], null))
 	msg := "CIS 5.2.x: evidence missing — ssh.sshd_config_raw not collected"
 }
 
@@ -341,6 +348,13 @@ permission_violations contains msg if {
 	some i, key in input.ssh[lst]
 	is_null(object.get(key, "mode", null))
 	msg := sprintf("CIS %s: evidence missing — ssh.%s[%d].mode not collected", [ctl, lst, i])
+}
+
+permission_violations contains msg if {
+	some lst, ctl in key_lists
+	some i, key in input.ssh[lst]
+	not is_object(key)
+	msg := sprintf("CIS %s: evidence missing — ssh.%s[%d] is not an object (got %s)", [ctl, lst, i, type_name(key)])
 }
 
 report := {

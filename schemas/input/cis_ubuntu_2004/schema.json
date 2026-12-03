@@ -67,9 +67,6 @@
       0
      ]
     },
-    "enforce_profiles": {
-     "description": "Read in apparmor_validation.rego."
-    },
     "grub_cmdline": {
      "description": "Read in apparmor_validation.rego, boot_security_validation.rego.",
      "type": "string",
@@ -931,9 +928,6 @@
    "description": "Read in network_validation.rego.",
    "type": "object",
    "properties": {
-    "ipv4_compliant": {
-     "description": "Read in network_validation.rego."
-    },
     "ipv4_forwarding": {
      "description": "Read in network_validation.rego.",
      "type": "number",
@@ -941,9 +935,6 @@
      "examples": [
       0
      ]
-    },
-    "ipv6_compliant": {
-     "description": "Read in network_validation.rego."
     },
     "ipv6_forwarding": {
      "description": "Read in network_validation.rego.",
@@ -953,11 +944,7 @@
       0
      ]
     }
-   },
-   "additionalProperties": {
-    "description": "Read in network_validation.rego."
-   },
-   "x-variable-key": "<key>"
+   }
   },
   "ipv6": {
    "description": "Read in network_validation.rego.",
@@ -1445,11 +1432,7 @@
       true
      ]
     }
-   },
-   "additionalProperties": {
-    "description": "Read in logging_validation.rego."
-   },
-   "x-variable-key": "<key>"
+   }
   },
   "services": {
    "description": "Read in auditd_validation.rego.",
@@ -1584,7 +1567,7 @@
    "additionalProperties": {
     "description": "Read in ssh_validation.rego."
    },
-   "x-variable-key": "<field>"
+   "x-variable-key": "<lst>"
   },
   "ssh_private_keys": {
    "description": "Read in file_permissions_validation.rego.",
@@ -1750,11 +1733,7 @@
       true
      ]
     }
-   },
-   "additionalProperties": {
-    "description": "Read in sudo_validation.rego."
-   },
-   "x-variable-key": "<key>"
+   }
   },
   "suid_files": {
    "description": "Read in file_permissions_validation.rego.",
@@ -1916,9 +1895,6 @@
    "description": "Read in file_permissions_validation.rego.",
    "type": "object",
    "properties": {
-    "compliant": {
-     "description": "Read in file_permissions_validation.rego."
-    },
     "count": {
      "description": "Read in file_permissions_validation.rego.",
      "type": "number",
@@ -1982,19 +1958,12 @@
       []
      ]
     }
-   },
-   "additionalProperties": {
-    "description": "Read in services_validation.rego."
-   },
-   "x-variable-key": "<key>"
+   }
   },
   "unowned_files": {
    "description": "Read in file_permissions_validation.rego.",
    "type": "object",
    "properties": {
-    "compliant": {
-     "description": "Read in file_permissions_validation.rego."
-    },
     "count": {
      "description": "Read in file_permissions_validation.rego.",
      "type": "number",
@@ -2036,11 +2005,7 @@
       false
      ]
     }
-   },
-   "additionalProperties": {
-    "description": "Read in filesystem_validation.rego."
-   },
-   "x-variable-key": "<other>"
+   }
   },
   "user_group": {
    "description": "Read in user_group_validation.rego.",
@@ -2253,11 +2218,7 @@
       []
      ]
     }
-   },
-   "additionalProperties": {
-    "description": "Read in user_group_validation.rego."
-   },
-   "x-variable-key": "<key>"
+   }
   },
   "webserver": {
    "description": "Read in services_validation.rego.",
@@ -2312,9 +2273,6 @@
       true
      ]
     },
-    "count": {
-     "description": "Read in network_validation.rego."
-    },
     "has_wireless": {
      "description": "Read in network_validation.rego.",
      "type": "boolean",
@@ -2340,9 +2298,6 @@
    "description": "Read in file_permissions_validation.rego.",
    "type": "object",
    "properties": {
-    "compliant": {
-     "description": "Read in file_permissions_validation.rego."
-    },
     "count": {
      "description": "Read in file_permissions_validation.rego.",
      "type": "number",
@@ -2415,7 +2370,6 @@
   "apparmor",
   "apparmor.bootloader_enabled",
   "apparmor.complain_profiles",
-  "apparmor.enforce_profiles",
   "apparmor.grub_cmdline",
   "apparmor.installed",
   "apparmor.profiles",
@@ -2522,9 +2476,7 @@
   "initial_setup.ptrace_scope_restricted",
   "initial_setup.server_environment",
   "ip_forwarding",
-  "ip_forwarding.ipv4_compliant",
   "ip_forwarding.ipv4_forwarding",
-  "ip_forwarding.ipv6_compliant",
   "ip_forwarding.ipv6_forwarding",
   "ipv6",
   "ipv6.address_count",
@@ -2649,7 +2601,6 @@
   "timesyncd",
   "timesyncd.service_active",
   "ungrouped_files",
-  "ungrouped_files.compliant",
   "ungrouped_files.count",
   "ungrouped_files.files",
   "unnecessary_services",
@@ -2658,7 +2609,6 @@
   "unnecessary_services.analysis[].service",
   "unnecessary_services.non_compliant",
   "unowned_files",
-  "unowned_files.compliant",
   "unowned_files.count",
   "unowned_files.files",
   "usb_storage_disabled",
@@ -2693,11 +2643,9 @@
   "webserver.packages[].package",
   "wireless_interfaces",
   "wireless_interfaces.compliant",
-  "wireless_interfaces.count",
   "wireless_interfaces.has_wireless",
   "wireless_interfaces.interfaces",
   "world_writable",
-  "world_writable.compliant",
   "world_writable.count",
   "world_writable.files",
   "x11",

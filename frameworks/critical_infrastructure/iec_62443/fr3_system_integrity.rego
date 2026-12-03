@@ -18,6 +18,12 @@ package iec_62443.fr3
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # =============================================================================
 # IEC 62443-3-3:2013 FR 3 — System Integrity (SI)
 #
@@ -371,7 +377,7 @@ violations contains "IEC 62443 SR 3.8 (SI): evidence missing — input.ics_syste
 # SL-dependent requirements are gated on target_sl. Without a number they
 # silently never run, so its absence is itself a violation.
 violations contains "IEC 62443 FR 3 (SI): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(input, "target_sl", null))
+	not is_number(object.get(_input, "target_sl", null))
 }
 
 compliant if count(violations) == 0
@@ -395,7 +401,7 @@ compliance_report := {
 	"foundational_requirement": "FR 3",
 	"title": "System Integrity (SI)",
 	"standard": "IEC 62443-3-3",
-	"target_sl": object.get(input, ["target_sl"], 0),
+	"target_sl": object.get(_input, ["target_sl"], 0),
 	"total_srs": 9,
 	"passing_srs": fr3_passing_srs,
 	"compliant": compliant,
@@ -447,7 +453,7 @@ _ics_systems_collected if {
 
 default _facts := {}
 
-_facts := input
+_facts := _input
 
 _evidence_note(value, name) := "" if {
 	is_boolean(value)

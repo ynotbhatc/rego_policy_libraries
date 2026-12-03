@@ -18,6 +18,12 @@ package ncsc_caf.b3_data_security
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # NCSC Cyber Assessment Framework 4.0
 # Objective B — Protecting Against Cyber Attack
 # Principle B3 — Data Security
@@ -99,11 +105,11 @@ co_b3b_achievement := "partially_achieved" if {
 
 co_b3b_details := {
 	"all_links_encrypted": _b3b_all_links_encrypted,
-	"tls_min_version": object.get(input, ["data_in_transit", "tls_min_version"], "unknown"),
+	"tls_min_version": object.get(_input, ["data_in_transit", "tls_min_version"], "unknown"),
 	"tls_version_adequate": _b3b_tls_min_version_strong,
-	"unencrypted_protocols_in_use": object.get(input, ["data_in_transit", "unencrypted_protocols_in_use"], []),
+	"unencrypted_protocols_in_use": object.get(_input, ["data_in_transit", "unencrypted_protocols_in_use"], []),
 	"certificate_valid": _b3b_cert_valid,
-	"cert_validity_days_remaining": object.get(input, ["data_in_transit", "cert_validity_days_remaining"], 0),
+	"cert_validity_days_remaining": object.get(_input, ["data_in_transit", "cert_validity_days_remaining"], 0),
 	"achievement": co_b3b_achievement,
 }
 
@@ -190,9 +196,9 @@ co_b3c_achievement := "partially_achieved" if {
 co_b3c_details := {
 	"encryption_at_rest": _b3c_encryption_at_rest,
 	"backup_exists": _b3c_backup_exists,
-	"backup_age_days": object.get(input, ["stored_data", "backup_age_days"], 9999),
+	"backup_age_days": object.get(_input, ["stored_data", "backup_age_days"], 9999),
 	"backup_segregated": _b3c_backup_segregated,
-	"restore_test_days": object.get(input, ["stored_data", "restore_test_days"], 9999),
+	"restore_test_days": object.get(_input, ["stored_data", "restore_test_days"], 9999),
 	"restore_tested_recently": _b3c_restore_tested,
 	"achievement": co_b3c_achievement,
 }

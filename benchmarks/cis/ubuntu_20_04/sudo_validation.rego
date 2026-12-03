@@ -26,6 +26,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 # Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
 octal(s) := n if {
 	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
@@ -70,7 +77,9 @@ violations contains msg if {
 	msg := sprintf("CIS 5.3.5: !authenticate found in sudoers: %s", [line])
 }
 
-# CIS 5.3.6: sudo authentication timeout must match the approved configuration
+# CIS 5.3.6: sudo authentication timeout must match the approved configuration.
+# An unset timestamp_timeout passes: sudo's default (5 minutes) is within the limit (decision 2026-10-19, as in
+# benchmarks/cis/debian_11/sudo_validation.rego). A value that is sent must be a number from 0 to 15.
 violations contains msg if {
 	is_number(input.sudo.timestamp_timeout)
 	input.sudo.timestamp_timeout > 15
@@ -84,7 +93,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	not is_number(object.get(input, ["sudo", "timestamp_timeout"], 0))
+	not is_number(object.get(input_doc, ["sudo", "timestamp_timeout"], 0))
 	msg := "CIS 5.3.6: evidence missing — sudo.timestamp_timeout is not a number"
 }
 
@@ -113,7 +122,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	not input.sudo.sudoers_mode
+	is_null(object.get(input_doc, ["sudo", "sudoers_mode"], null))
 	msg := "CIS 5.3.8: evidence missing — sudo.sudoers_mode not collected"
 }
 
@@ -121,10 +130,10 @@ violations contains msg if {
 # Evidence rule: a yes/no fact is answered only by a JSON boolean. A missing fact, null, a string
 # ("true", "false", "no") or a number is an evidence problem: the control fails and the finding names it.
 # ---------------------------------------------------------------------------
-flag_problem(path) := "not collected" if is_null(object.get(input, path, null))
+flag_problem(path) := "not collected" if is_null(object.get(input_doc, path, null))
 
 flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
-	v := object.get(input, path, null)
+	v := object.get(input_doc, path, null)
 	not is_null(v)
 	not is_boolean(v)
 }
@@ -153,7 +162,7 @@ required_lists := {
 
 violations contains msg if {
 	some key, ctl in required_lists
-	not is_array(object.get(input, ["sudo", key], null))
+	not is_array(object.get(input_doc, ["sudo", key], null))
 	msg := sprintf("CIS %s: evidence missing — sudo.%s not collected", [ctl, key])
 }
 

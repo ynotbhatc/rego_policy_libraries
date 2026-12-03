@@ -228,6 +228,11 @@
        {
         "id": "cis_ubuntu_20_04-CIS-1.6.1.3_obj.5",
         "name": "assessment-objective",
+        "prose": "evidence invalid — apparmor.profiles[%d].mode is not a profile mode (got %q)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.6.1.3_obj.6",
+        "name": "assessment-objective",
         "prose": "evidence missing — apparmor.profiles[%d] is not an object (got %s)"
        }
       ],
@@ -2254,6 +2259,11 @@
        {
         "id": "cis_ubuntu_20_04-CIS-6.1.x_obj.3",
         "name": "assessment-objective",
+        "prose": "evidence missing — critical_files.non_compliant_count is not a number (got %s)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-6.1.x_obj.4",
+        "name": "assessment-objective",
         "prose": "evidence missing — critical_files.analysis[%d].file %s"
        }
       ],
@@ -3038,10 +3048,25 @@
        {
         "id": "cis_ubuntu_20_04-CIS-1.1.1.x_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing — disabled_filesystem_modules.modules not collected"
+        "prose": "Filesystem module '%s' is not disabled (loaded: %v, disabled: %v)"
        },
        {
         "id": "cis_ubuntu_20_04-CIS-1.1.1.x_obj.2",
+        "name": "assessment-objective",
+        "prose": "Filesystem module '%s' is not disabled (loaded: %v, disabled: %v)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.1.1.x_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — disabled_filesystem_modules.modules[%d].%s is not a boolean (got %s)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.1.1.x_obj.4",
+        "name": "assessment-objective",
+        "prose": "evidence missing — disabled_filesystem_modules.modules not collected"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.1.1.x_obj.5",
         "name": "assessment-objective",
         "prose": "evidence missing — disabled_filesystem_modules.modules[%d].%s %s"
        }
@@ -3319,6 +3344,39 @@
         "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-2_stmt",
         "name": "statement",
         "prose": "CIS %s: evidence missing — initial_setup.%s_mode not collected"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-3",
+      "title": "CIS %s: evidence missing — initial_setup.%s is not a list (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_ubuntu_20_04.initial_setup#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_ubuntu_20_04.initial_setup#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_ubuntu_20_04.initial_setup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d814014e-0f2a-5933-95f0-812e2f31f106",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-3_stmt",
+        "name": "statement",
+        "prose": "CIS %s: evidence missing — initial_setup.%s is not a list (got %s)"
        }
       ],
       "class": "security"
@@ -3760,39 +3818,6 @@
       "class": "security"
      },
      {
-      "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-3",
-      "title": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body.",
-      "props": [
-       {
-        "name": "label",
-        "value": "cis_ubuntu_20_04.initial_setup#3"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "cis_ubuntu_20_04.initial_setup#3"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_ubuntu_20_04.initial_setup"
-       }
-      ],
-      "links": [
-       {
-        "href": "#d814014e-0f2a-5933-95f0-812e2f31f106",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-3_stmt",
-        "name": "statement",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body."
-       }
-      ],
-      "class": "security"
-     },
-     {
       "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-4",
       "title": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body.",
       "props": [
@@ -3852,6 +3877,39 @@
       "parts": [
        {
         "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-5_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-6",
+      "title": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_ubuntu_20_04.initial_setup#6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_ubuntu_20_04.initial_setup#6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_ubuntu_20_04.initial_setup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d814014e-0f2a-5933-95f0-812e2f31f106",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-6_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body."
        }
@@ -5210,6 +5268,105 @@
       "class": "security"
      },
      {
+      "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.network-3",
+      "title": "%s: evidence missing — %s is not a number (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_ubuntu_20_04.network#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_ubuntu_20_04.network#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_ubuntu_20_04.network"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9def3f1e-72f4-54b3-8670-81cdfa258332",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.network-3_stmt",
+        "name": "statement",
+        "prose": "%s: evidence missing — %s is not a number (got %s)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.network-4",
+      "title": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/network_validation.rego (package cis_ubuntu_20_04.network); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_ubuntu_20_04.network#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_ubuntu_20_04.network#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_ubuntu_20_04.network"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9def3f1e-72f4-54b3-8670-81cdfa258332",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.network-4_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/network_validation.rego (package cis_ubuntu_20_04.network); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.network-5",
+      "title": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/network_validation.rego (package cis_ubuntu_20_04.network); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_ubuntu_20_04.network#5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_ubuntu_20_04.network#5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_ubuntu_20_04.network"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9def3f1e-72f4-54b3-8670-81cdfa258332",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.network-5_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/network_validation.rego (package cis_ubuntu_20_04.network); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
       "id": "cis_ubuntu_20_04-firewall",
       "title": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/network_validation.rego (package cis_ubuntu_20_04.network); see the rule body.",
       "props": [
@@ -5294,11 +5451,6 @@
        {
         "id": "cis_ubuntu_20_04-CIS-5.4.1_stmt",
         "name": "statement",
-        "prose": "evidence missing — pam.pwquality_conf_raw not collected"
-       },
-       {
-        "id": "cis_ubuntu_20_04-CIS-5.4.1_obj.1",
-        "name": "assessment-objective",
         "prose": "evidence missing — pam.pwquality_conf_raw not collected"
        }
       ],
@@ -5790,15 +5942,10 @@
        {
         "id": "cis_ubuntu_20_04-CIS-5.5.x_obj.4",
         "name": "assessment-objective",
-        "prose": "evidence missing — pam.default_umask not collected"
-       },
-       {
-        "id": "cis_ubuntu_20_04-CIS-5.5.x_obj.5",
-        "name": "assessment-objective",
         "prose": "Default umask is %v, should be 027 or more restrictive"
        },
        {
-        "id": "cis_ubuntu_20_04-CIS-5.5.x_obj.6",
+        "id": "cis_ubuntu_20_04-CIS-5.5.x_obj.5",
         "name": "assessment-objective",
         "prose": "Default umask is %s, should be 027 or more restrictive"
        }
@@ -6721,11 +6868,6 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.x_stmt",
         "name": "statement",
         "prose": "evidence missing — ssh.sshd_config_raw not collected"
-       },
-       {
-        "id": "cis_ubuntu_20_04-CIS-5.2.x_obj.1",
-        "name": "assessment-objective",
-        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7583,6 +7725,39 @@
         "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.ssh-2_stmt",
         "name": "statement",
         "prose": "CIS %s: evidence missing — ssh.%s[%d].mode not collected"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.ssh-3",
+      "title": "CIS %s: evidence missing — ssh.%s[%d] is not an object (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_ubuntu_20_04.ssh#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_ubuntu_20_04.ssh#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_ubuntu_20_04.ssh"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f3608cd3-ecbd-5270-9f28-9f0cc12b6227",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.ssh-3_stmt",
+        "name": "statement",
+        "prose": "CIS %s: evidence missing — ssh.%s[%d] is not an object (got %s)"
        }
       ],
       "class": "security"

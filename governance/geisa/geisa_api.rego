@@ -18,6 +18,12 @@ package governance.geisa.api
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # ─── GEISA API Pillar — Platform Discovery Compliance ─────────────────────────
 # Validates that a deployed GEISA application successfully completed Platform
 # Discovery and that its MQTT topic naming follows the GEISA spec invariant:
@@ -58,7 +64,7 @@ _expected_sub_topic := sprintf("geisa/api/platform/discovery/rsp/%s", [_app_id])
 # ─── Violations ──────────────────────────────────────────────────────────────
 
 violations contains "API: platform discovery response missing or not an object" if {
-	not is_object(object.get(input, "discovery_response", null))
+	not is_object(object.get(_input, "discovery_response", null))
 }
 
 violations contains sprintf("API: platform discovery status_code must be 1 (OK), got %v", [_discovery.status_code]) if {
@@ -102,7 +108,7 @@ violations contains sprintf("API: manifest must declare subscribe topic '%s'", [
 }
 
 violations contains "API: manifest.applicationId must be set" if {
-	not is_string(object.get(input, ["manifest", "applicationId"], null))
+	not is_string(object.get(_input, ["manifest", "applicationId"], null))
 }
 
 violations contains "API: manifest.applicationId must be non-empty" if {
@@ -112,27 +118,27 @@ violations contains "API: manifest.applicationId must be non-empty" if {
 
 # Fail-closed: absent evidence must not pass.
 violations contains "API: evidence missing — discovery_response.status_code not collected (must be a number)" if {
-	not is_number(object.get(input, ["discovery_response", "status_code"], null))
+	not is_number(object.get(_input, ["discovery_response", "status_code"], null))
 }
 
 violations contains "API: evidence missing — discovery_response.geisa_version.major not collected (must be a number)" if {
-	not is_number(object.get(input, ["discovery_response", "geisa_version", "major"], null))
+	not is_number(object.get(_input, ["discovery_response", "geisa_version", "major"], null))
 }
 
 violations contains "API: evidence missing — discovery_response.pillars.api not collected (must be a boolean)" if {
-	not is_boolean(object.get(input, ["discovery_response", "pillars", "api"], null))
+	not is_boolean(object.get(_input, ["discovery_response", "pillars", "api"], null))
 }
 
 violations contains "API: evidence missing — manifest.geisa.uses not collected (must include 'platform-discovery')" if {
-	not is_array(object.get(input, ["manifest", "geisa", "uses"], null))
+	not is_array(object.get(_input, ["manifest", "geisa", "uses"], null))
 }
 
 violations contains "API: evidence missing — manifest.permissions.mqtt.publish not collected" if {
-	not is_array(object.get(input, ["manifest", "permissions", "mqtt", "publish"], null))
+	not is_array(object.get(_input, ["manifest", "permissions", "mqtt", "publish"], null))
 }
 
 violations contains "API: evidence missing — manifest.permissions.mqtt.subscribe not collected" if {
-	not is_array(object.get(input, ["manifest", "permissions", "mqtt", "subscribe"], null))
+	not is_array(object.get(_input, ["manifest", "permissions", "mqtt", "subscribe"], null))
 }
 
 # ─── Output ──────────────────────────────────────────────────────────────────
@@ -144,7 +150,7 @@ compliance_report := {
 	"compliant": compliant,
 	"violation_count": count(violations),
 	"violations": violations,
-	"app_id": object.get(input, ["manifest", "applicationId"], "unknown"),
-	"geisa_version": object.get(input, ["discovery_response", "geisa_version"], "unknown"),
-	"platform_discovery_status": object.get(input, ["discovery_response", "status_code"], 0),
+	"app_id": object.get(_input, ["manifest", "applicationId"], "unknown"),
+	"geisa_version": object.get(_input, ["discovery_response", "geisa_version"], "unknown"),
+	"platform_discovery_status": object.get(_input, ["discovery_response", "status_code"], 0),
 }

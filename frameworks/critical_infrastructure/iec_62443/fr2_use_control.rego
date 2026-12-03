@@ -18,6 +18,12 @@ package iec_62443.fr2
 
 import rego.v1
 
+# The input document, or {} when there is none: with no input document at all `input` is undefined, and an
+# object.get(input, ...) inside the report would leave the whole report undefined instead of not compliant.
+default _input := {}
+
+_input := input if is_object(input)
+
 # =============================================================================
 # IEC 62443-3-3:2013 FR 2 — Use Control (UC)
 #
@@ -358,7 +364,7 @@ violations contains msg if {
 	not log_retention_at_least(90)
 	msg := sprintf(
 		"IEC 62443 SR 2.9 (UC): IACS audit logs are retained for only %v days. Minimum 90-day retention is required (1 year recommended for regulatory compliance).",
-		[object.get(object.get(input, "monitoring", {}), "ics_log_retention_days", "not set")],
+		[object.get(object.get(_input, "monitoring", {}), "ics_log_retention_days", "not set")],
 	)
 }
 
@@ -462,7 +468,7 @@ violations contains "IEC 62443 SR 2.12 (UC): evidence missing — input.ics_syst
 # SL-dependent requirements are gated on target_sl. Without a number they
 # silently never run, so its absence is itself a violation.
 violations contains "IEC 62443 FR 2 (UC): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(input, "target_sl", null))
+	not is_number(object.get(_input, "target_sl", null))
 }
 
 compliant if count(violations) == 0
@@ -489,7 +495,7 @@ compliance_report := {
 	"foundational_requirement": "FR 2",
 	"title": "Use Control (UC)",
 	"standard": "IEC 62443-3-3",
-	"target_sl": object.get(input, ["target_sl"], 0),
+	"target_sl": object.get(_input, ["target_sl"], 0),
 	"total_srs": 12,
 	"passing_srs": fr2_passing_srs,
 	"compliant": compliant,
@@ -542,7 +548,7 @@ _ics_systems_collected if {
 
 default _facts := {}
 
-_facts := input
+_facts := _input
 
 _evidence_note(value, name) := "" if {
 	is_boolean(value)

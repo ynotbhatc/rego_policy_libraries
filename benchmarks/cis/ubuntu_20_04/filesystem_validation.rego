@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 12
+#     checks: 13
 #     cited: 4
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.5.0
 package cis_ubuntu_20_04.filesystem
 
 # CIS Ubuntu 20.04 - Section 1.1 Filesystem Configuration
@@ -31,6 +31,13 @@ compliant if {
 	count(violations) == 0
 }
 
+# The input document, or an empty object when OPA is queried with no input document at all. object.get(input, ...)
+# is undefined then, so every evidence finding built on it would vanish (and the report with it); reading the
+# facts through this rule makes "no input" the same as "empty input".
+default input_doc := {}
+
+input_doc := input
+
 # =============================================================================
 # FILESYSTEM MODULE VIOLATIONS (CIS 1.1.1.x)
 # =============================================================================
@@ -43,6 +50,38 @@ filesystem_module_violations contains violation if {
 		object.get(module, "loaded", "not collected"),
 		object.get(module, "disabled", "not collected"),
 	])
+}
+
+# loaded / disabled are the facts the row's verdict summarises. They are optional detail, but when a row sends
+# them they are read: a module that is loaded, or not disabled, is a finding whatever the row's compliant flag
+# says, and a value that is not a boolean is not an answer.
+filesystem_module_violations contains violation if {
+	some module in input.disabled_filesystem_modules.modules
+	module.loaded == true
+	violation := sprintf("CIS 1.1.1.x: Filesystem module '%s' is not disabled (loaded: %v, disabled: %v)", [
+		object.get(module, "module", "not collected"),
+		object.get(module, "loaded", "not collected"),
+		object.get(module, "disabled", "not collected"),
+	])
+}
+
+filesystem_module_violations contains violation if {
+	some module in input.disabled_filesystem_modules.modules
+	module.disabled == false
+	violation := sprintf("CIS 1.1.1.x: Filesystem module '%s' is not disabled (loaded: %v, disabled: %v)", [
+		object.get(module, "module", "not collected"),
+		object.get(module, "loaded", "not collected"),
+		object.get(module, "disabled", "not collected"),
+	])
+}
+
+filesystem_module_violations contains msg if {
+	some i, row in input.disabled_filesystem_modules.modules
+	some key in ["loaded", "disabled"]
+	v := object.get(row, key, null)
+	not is_null(v)
+	not is_boolean(v)
+	msg := sprintf("CIS 1.1.1.x: evidence missing — disabled_filesystem_modules.modules[%d].%s is not a boolean (got %s)", [i, key, type_name(v)])
 }
 
 # =============================================================================
@@ -102,9 +141,9 @@ usb_storage_violation contains violation if {
 # =============================================================================
 
 # evidence list at input[key][sub]; an empty list is accepted only by list_present ("no offenders")
-list_present(key, sub) if is_array(object.get(input, [key, sub], null))
+list_present(key, sub) if is_array(object.get(input_doc, [key, sub], null))
 
-list_nonempty(key, sub) if count(object.get(input, [key, sub], [])) > 0
+list_nonempty(key, sub) if count(object.get(input_doc, [key, sub], [])) > 0
 
 filesystem_module_violations contains violation if {
 	not list_nonempty("disabled_filesystem_modules", "modules")
@@ -127,8 +166,8 @@ sticky_bit_violations contains violation if {
 }
 
 usb_storage_violation contains violation if {
-	is_null(object.get(input, ["usb_storage_disabled", "loaded"], null))
-	is_null(object.get(input, ["usb_storage_disabled", "disabled"], null))
+	is_null(object.get(input_doc, ["usb_storage_disabled", "loaded"], null))
+	is_null(object.get(input_doc, ["usb_storage_disabled", "disabled"], null))
 	violation := "CIS 1.1.24: evidence missing — usb_storage_disabled not collected"
 }
 
@@ -164,7 +203,7 @@ sticky_bit_violations contains msg if {
 usb_storage_violation contains msg if {
 	some key in ["loaded", "disabled"]
 	some other in ["loaded", "disabled"]
-	not is_null(object.get(input, ["usb_storage_disabled", other], null))
+	not is_null(object.get(input_doc, ["usb_storage_disabled", other], null))
 	msg := flag_evidence("CIS 1.1.24", ["usb_storage_disabled", key])
 }
 
@@ -188,10 +227,10 @@ violations := array.concat(
 # Evidence rule: a yes/no fact is answered only by a JSON boolean. A missing fact, null, a string
 # ("true", "false", "no") or a number is an evidence problem: the control fails and the finding names it.
 # ---------------------------------------------------------------------------
-flag_problem(path) := "not collected" if is_null(object.get(input, path, null))
+flag_problem(path) := "not collected" if is_null(object.get(input_doc, path, null))
 
 flag_problem(path) := sprintf("is not a boolean (got %s)", [type_name(v)]) if {
-	v := object.get(input, path, null)
+	v := object.get(input_doc, path, null)
 	not is_null(v)
 	not is_boolean(v)
 }

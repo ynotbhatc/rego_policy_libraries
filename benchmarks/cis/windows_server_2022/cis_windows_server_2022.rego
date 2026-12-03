@@ -36,7 +36,10 @@ _nobody_holds(v) if {
 	count(v) == 0
 }
 
-# Main compliance rule - all controls must pass
+# Main compliance rule - all controls must pass. Defined on every input: without the default a host with
+# findings (and no input document at all) had no verdict, and the product drops a row without one.
+default compliant := false
+
 compliant if {
 	count(violations) == 0
 }

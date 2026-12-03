@@ -21,11 +21,7 @@
    }
   },
   "devices": {
-   "description": "Read in ami_device_compliance.rego.",
-   "additionalProperties": {
-    "description": "Read in ami_device_compliance.rego."
-   },
-   "x-variable-key": "<_>"
+   "description": "Read in ami_device_compliance.rego."
   }
  },
  "additionalProperties": true,

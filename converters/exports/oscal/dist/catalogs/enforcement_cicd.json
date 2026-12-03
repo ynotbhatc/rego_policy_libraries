@@ -100,7 +100,7 @@
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-2",
-      "title": "Pinning: Action '%s' in job '%s' uses mutable ref '%s' — pin to full SHA (e.g. uses: %s@<sha>)",
+      "title": "Evidence: input.jobs is not a mapping of job name to job (got %s) — nothing was evaluated",
       "props": [
        {
         "name": "label",
@@ -126,14 +126,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-2_stmt",
         "name": "statement",
-        "prose": "Pinning: Action '%s' in job '%s' uses mutable ref '%s' — pin to full SHA (e.g. uses: %s@<sha>)"
+        "prose": "Evidence: input.jobs is not a mapping of job name to job (got %s) — nothing was evaluated"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-3",
-      "title": "Permissions: Workflow uses 'permissions: write-all' — minimize to least privilege",
+      "title": "Evidence: job '%s' is not a mapping (got %s) — it was not evaluated",
       "props": [
        {
         "name": "label",
@@ -159,14 +159,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-3_stmt",
         "name": "statement",
-        "prose": "Permissions: Workflow uses 'permissions: write-all' — minimize to least privilege"
+        "prose": "Evidence: job '%s' is not a mapping (got %s) — it was not evaluated"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-4",
-      "title": "Permissions: Workflow grants 'contents: write' at workflow level — restrict to job level",
+      "title": "Evidence: job '%s' has no steps — steps is missing, not a list, or empty, so nothing in the job was evaluated",
       "props": [
        {
         "name": "label",
@@ -192,14 +192,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-4_stmt",
         "name": "statement",
-        "prose": "Permissions: Workflow grants 'contents: write' at workflow level — restrict to job level"
+        "prose": "Evidence: job '%s' has no steps — steps is missing, not a list, or empty, so nothing in the job was evaluated"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-5",
-      "title": "Permissions: Workflow grants 'packages: write' without attestation workflow justification",
+      "title": "Evidence: job '%s' step %d is not a mapping (got %s) — it was not evaluated",
       "props": [
        {
         "name": "label",
@@ -225,14 +225,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-5_stmt",
         "name": "statement",
-        "prose": "Permissions: Workflow grants 'packages: write' without attestation workflow justification"
+        "prose": "Evidence: job '%s' step %d is not a mapping (got %s) — it was not evaluated"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-6",
-      "title": "Permissions: Job '%s' does not define explicit permissions (inherits workflow-level — should be explicit)",
+      "title": "Evidence: job '%s' step %d: %s is not a string (got %s) — the step was not evaluated",
       "props": [
        {
         "name": "label",
@@ -258,14 +258,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-6_stmt",
         "name": "statement",
-        "prose": "Permissions: Job '%s' does not define explicit permissions (inherits workflow-level — should be explicit)"
+        "prose": "Evidence: job '%s' step %d: %s is not a string (got %s) — the step was not evaluated"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-7",
-      "title": "Secrets: Potential hardcoded secret found in job '%s' step '%s' env var '%s'",
+      "title": "Evidence: job '%s' has no runs-on — the runner is missing or is not a string, a list of labels or a {group, labels} mapping, so runner governance was not evaluated",
       "props": [
        {
         "name": "label",
@@ -291,14 +291,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-7_stmt",
         "name": "statement",
-        "prose": "Secrets: Potential hardcoded secret found in job '%s' step '%s' env var '%s'"
+        "prose": "Evidence: job '%s' has no runs-on — the runner is missing or is not a string, a list of labels or a {group, labels} mapping, so runner governance was not evaluated"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-8",
-      "title": "Secrets: Job '%s' passes secret '%s' as a positional argument — use env var instead",
+      "title": "Pinning: Action '%s' in job '%s' uses mutable ref '%s' — pin to full SHA (e.g. uses: %s@<sha>)",
       "props": [
        {
         "name": "label",
@@ -324,14 +324,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-8_stmt",
         "name": "statement",
-        "prose": "Secrets: Job '%s' passes secret '%s' as a positional argument — use env var instead"
+        "prose": "Pinning: Action '%s' in job '%s' uses mutable ref '%s' — pin to full SHA (e.g. uses: %s@<sha>)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-9",
-      "title": "Injection: Job '%s' step '%s' uses curl|bash/wget|sh pattern — download and verify before executing",
+      "title": "Permissions: Workflow uses 'permissions: write-all' — minimize to least privilege",
       "props": [
        {
         "name": "label",
@@ -357,14 +357,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-9_stmt",
         "name": "statement",
-        "prose": "Injection: Job '%s' step '%s' uses curl|bash/wget|sh pattern — download and verify before executing"
+        "prose": "Permissions: Workflow uses 'permissions: write-all' — minimize to least privilege"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-10",
-      "title": "Injection: Job '%s' step '%s' interpolates GitHub context expression into shell run — use env var to avoid script injection",
+      "title": "Permissions: Workflow grants 'contents: write' at workflow level — restrict to job level",
       "props": [
        {
         "name": "label",
@@ -390,14 +390,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-10_stmt",
         "name": "statement",
-        "prose": "Injection: Job '%s' step '%s' interpolates GitHub context expression into shell run — use env var to avoid script injection"
+        "prose": "Permissions: Workflow grants 'contents: write' at workflow level — restrict to job level"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-11",
-      "title": "Credentials: Job '%s' uses long-lived AWS access key — migrate to OIDC federation (aws-actions/configure-aws-credentials with role-to-assume)",
+      "title": "Permissions: Workflow grants 'packages: write' without attestation workflow justification",
       "props": [
        {
         "name": "label",
@@ -423,14 +423,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-11_stmt",
         "name": "statement",
-        "prose": "Credentials: Job '%s' uses long-lived AWS access key — migrate to OIDC federation (aws-actions/configure-aws-credentials with role-to-assume)"
+        "prose": "Permissions: Workflow grants 'packages: write' without attestation workflow justification"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-12",
-      "title": "Credentials: Job '%s' uses long-lived GCP service account key JSON — migrate to Workload Identity Federation",
+      "title": "Permissions: Job '%s' does not define explicit permissions (inherits workflow-level — should be explicit)",
       "props": [
        {
         "name": "label",
@@ -456,14 +456,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-12_stmt",
         "name": "statement",
-        "prose": "Credentials: Job '%s' uses long-lived GCP service account key JSON — migrate to Workload Identity Federation"
+        "prose": "Permissions: Job '%s' does not define explicit permissions (inherits workflow-level — should be explicit)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-13",
-      "title": "Credentials: Job '%s' uses long-lived Azure service principal secret — migrate to federated identity credentials",
+      "title": "Secrets: Potential hardcoded secret found in job '%s' step '%s' env var '%s'",
       "props": [
        {
         "name": "label",
@@ -489,14 +489,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-13_stmt",
         "name": "statement",
-        "prose": "Credentials: Job '%s' uses long-lived Azure service principal secret — migrate to federated identity credentials"
+        "prose": "Secrets: Potential hardcoded secret found in job '%s' step '%s' env var '%s'"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-14",
-      "title": "Deployment: Job '%s' deploys to production environment without required reviewer approval (environment.reviewers must be configured)",
+      "title": "Secrets: Job '%s' passes secret '%s' as a positional argument — use env var instead",
       "props": [
        {
         "name": "label",
@@ -522,14 +522,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-14_stmt",
         "name": "statement",
-        "prose": "Deployment: Job '%s' deploys to production environment without required reviewer approval (environment.reviewers must be configured)"
+        "prose": "Secrets: Job '%s' passes secret '%s' as a positional argument — use env var instead"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-15",
-      "title": "Deployment: Job '%s' targets production environment but no required reviewers configured",
+      "title": "Injection: Job '%s' step '%s' uses curl|bash/wget|sh pattern — download and verify before executing",
       "props": [
        {
         "name": "label",
@@ -555,14 +555,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-15_stmt",
         "name": "statement",
-        "prose": "Deployment: Job '%s' targets production environment but no required reviewers configured"
+        "prose": "Injection: Job '%s' step '%s' uses curl|bash/wget|sh pattern — download and verify before executing"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-16",
-      "title": "Runners: Job '%s' uses self-hosted runner without runner group restriction — specify runs-on with a named group",
+      "title": "Injection: Job '%s' step '%s' interpolates GitHub context expression into shell run — use env var to avoid script injection",
       "props": [
        {
         "name": "label",
@@ -588,14 +588,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-16_stmt",
         "name": "statement",
-        "prose": "Runners: Job '%s' uses self-hosted runner without runner group restriction — specify runs-on with a named group"
+        "prose": "Injection: Job '%s' step '%s' interpolates GitHub context expression into shell run — use env var to avoid script injection"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-17",
-      "title": "Runners: Job '%s' uses self-hosted runner for PR from fork — potential privilege escalation (restrict to github-hosted or require approval)",
+      "title": "Credentials: Job '%s' uses long-lived AWS access key — migrate to OIDC federation (aws-actions/configure-aws-credentials with role-to-assume)",
       "props": [
        {
         "name": "label",
@@ -621,14 +621,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-17_stmt",
         "name": "statement",
-        "prose": "Runners: Job '%s' uses self-hosted runner for PR from fork — potential privilege escalation (restrict to github-hosted or require approval)"
+        "prose": "Credentials: Job '%s' uses long-lived AWS access key — migrate to OIDC federation (aws-actions/configure-aws-credentials with role-to-assume)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-18",
-      "title": "Images: Job '%s' container '%s' uses 'latest' tag — pin to digest for reproducibility",
+      "title": "Credentials: Job '%s' uses long-lived GCP service account key JSON — migrate to Workload Identity Federation",
       "props": [
        {
         "name": "label",
@@ -654,14 +654,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-18_stmt",
         "name": "statement",
-        "prose": "Images: Job '%s' container '%s' uses 'latest' tag — pin to digest for reproducibility"
+        "prose": "Credentials: Job '%s' uses long-lived GCP service account key JSON — migrate to Workload Identity Federation"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-19",
-      "title": "Images: Job '%s' service '%s' uses 'latest' tag — pin to digest",
+      "title": "Credentials: Job '%s' uses long-lived Azure service principal secret — migrate to federated identity credentials",
       "props": [
        {
         "name": "label",
@@ -687,14 +687,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-19_stmt",
         "name": "statement",
-        "prose": "Images: Job '%s' service '%s' uses 'latest' tag — pin to digest"
+        "prose": "Credentials: Job '%s' uses long-lived Azure service principal secret — migrate to federated identity credentials"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-20",
-      "title": "Images: Job '%s' container image '%s' is from unapproved registry",
+      "title": "Deployment: Job '%s' deploys to production environment without required reviewer approval (environment.reviewers must be configured)",
       "props": [
        {
         "name": "label",
@@ -720,14 +720,14 @@
        {
         "id": "enforcement_cicd-cicd.pipeline-20_stmt",
         "name": "statement",
-        "prose": "Images: Job '%s' container image '%s' is from unapproved registry"
+        "prose": "Deployment: Job '%s' deploys to production environment without required reviewer approval (environment.reviewers must be configured)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_cicd-cicd.pipeline-21",
-      "title": "Dependencies: No dependency-review or SBOM generation step found in CI workflow",
+      "title": "Deployment: Job '%s' targets production environment but no required reviewers configured",
       "props": [
        {
         "name": "label",
@@ -752,6 +752,204 @@
       "parts": [
        {
         "id": "enforcement_cicd-cicd.pipeline-21_stmt",
+        "name": "statement",
+        "prose": "Deployment: Job '%s' targets production environment but no required reviewers configured"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_cicd-cicd.pipeline-22",
+      "title": "Runners: Job '%s' uses self-hosted runner without runner group restriction — specify runs-on with a named group",
+      "props": [
+       {
+        "name": "label",
+        "value": "cicd.pipeline#22"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cicd.pipeline#22"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cicd.pipeline"
+       }
+      ],
+      "links": [
+       {
+        "href": "#24981dd4-3880-56a6-8a00-52b57eefbe22",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_cicd-cicd.pipeline-22_stmt",
+        "name": "statement",
+        "prose": "Runners: Job '%s' uses self-hosted runner without runner group restriction — specify runs-on with a named group"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_cicd-cicd.pipeline-23",
+      "title": "Runners: Job '%s' uses self-hosted runner for PR from fork — potential privilege escalation (restrict to github-hosted or require approval)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cicd.pipeline#23"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cicd.pipeline#23"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cicd.pipeline"
+       }
+      ],
+      "links": [
+       {
+        "href": "#24981dd4-3880-56a6-8a00-52b57eefbe22",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_cicd-cicd.pipeline-23_stmt",
+        "name": "statement",
+        "prose": "Runners: Job '%s' uses self-hosted runner for PR from fork — potential privilege escalation (restrict to github-hosted or require approval)"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_cicd-cicd.pipeline-24",
+      "title": "Images: Job '%s' container '%s' uses 'latest' tag — pin to digest for reproducibility",
+      "props": [
+       {
+        "name": "label",
+        "value": "cicd.pipeline#24"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cicd.pipeline#24"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cicd.pipeline"
+       }
+      ],
+      "links": [
+       {
+        "href": "#24981dd4-3880-56a6-8a00-52b57eefbe22",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_cicd-cicd.pipeline-24_stmt",
+        "name": "statement",
+        "prose": "Images: Job '%s' container '%s' uses 'latest' tag — pin to digest for reproducibility"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_cicd-cicd.pipeline-25",
+      "title": "Images: Job '%s' service '%s' uses 'latest' tag — pin to digest",
+      "props": [
+       {
+        "name": "label",
+        "value": "cicd.pipeline#25"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cicd.pipeline#25"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cicd.pipeline"
+       }
+      ],
+      "links": [
+       {
+        "href": "#24981dd4-3880-56a6-8a00-52b57eefbe22",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_cicd-cicd.pipeline-25_stmt",
+        "name": "statement",
+        "prose": "Images: Job '%s' service '%s' uses 'latest' tag — pin to digest"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_cicd-cicd.pipeline-26",
+      "title": "Images: Job '%s' container image '%s' is from unapproved registry",
+      "props": [
+       {
+        "name": "label",
+        "value": "cicd.pipeline#26"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cicd.pipeline#26"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cicd.pipeline"
+       }
+      ],
+      "links": [
+       {
+        "href": "#24981dd4-3880-56a6-8a00-52b57eefbe22",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_cicd-cicd.pipeline-26_stmt",
+        "name": "statement",
+        "prose": "Images: Job '%s' container image '%s' is from unapproved registry"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_cicd-cicd.pipeline-27",
+      "title": "Dependencies: No dependency-review or SBOM generation step found in CI workflow",
+      "props": [
+       {
+        "name": "label",
+        "value": "cicd.pipeline#27"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cicd.pipeline#27"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cicd.pipeline"
+       }
+      ],
+      "links": [
+       {
+        "href": "#24981dd4-3880-56a6-8a00-52b57eefbe22",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_cicd-cicd.pipeline-27_stmt",
         "name": "statement",
         "prose": "Dependencies: No dependency-review or SBOM generation step found in CI workflow"
        }

@@ -246,7 +246,7 @@
   "cis_debian_11": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_debian_11/schema.json",
-   "known_paths": 296,
+   "known_paths": 290,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/debian_11/"
@@ -426,7 +426,7 @@
   "cis_rhel9": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_rhel9/schema.json",
-   "known_paths": 518,
+   "known_paths": 519,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/rhel_9/"
@@ -462,7 +462,7 @@
   "cis_ubuntu_2004": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_ubuntu_2004/schema.json",
-   "known_paths": 297,
+   "known_paths": 290,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/ubuntu_20_04/"
@@ -471,7 +471,7 @@
   "cis_ubuntu_20_04": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_ubuntu_20_04/schema.json",
-   "known_paths": 297,
+   "known_paths": 290,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/ubuntu_20_04/"
@@ -1029,7 +1029,7 @@
   "kubernetes": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/kubernetes/schema.json",
-   "known_paths": 60,
+   "known_paths": 48,
    "required_paths": 0,
    "source": [
     "enforcement/kubernetes/"
@@ -1389,7 +1389,7 @@
   "sentinel_kubernetes": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/sentinel_kubernetes/schema.json",
-   "known_paths": 52,
+   "known_paths": 48,
    "required_paths": 0,
    "source": [
     "enforcement/kubernetes/"
@@ -1398,7 +1398,7 @@
   "sentinel_terraform": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/sentinel_terraform/schema.json",
-   "known_paths": 17,
+   "known_paths": 28,
    "required_paths": 0,
    "source": [
     "enforcement/terraform/"
