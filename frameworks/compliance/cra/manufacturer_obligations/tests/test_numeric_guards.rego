@@ -19,6 +19,8 @@ test_numeric_support_years_below_minimum if {
 test_numeric_support_years_at_minimum if {
 	msgs := data.cra.manufacturer_obligations.violation with input as {"manufacturer": {"support_period": {"declared": true, "years": 5}}}
 	every m in msgs {
-		not startswith(m, "CRA Art.13(8)")
+		not startswith(m, "CRA Art.13(8): Declared support period")
+		not startswith(m, "CRA Art.13(8): evidence missing")
+		not startswith(m, "CRA Art.13(8): Manufacturer has not declared")
 	}
 }

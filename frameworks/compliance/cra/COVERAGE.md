@@ -76,7 +76,7 @@ The 245 control checks group into **eight risk categories**, listed roughly in d
 | **Essential requirements gap** | Product missing CRA "by design" controls — no MFA, weak/missing encryption, no secure default config, no code signing, attack-surface bloat, missing exploitation mitigations. The Annex I rules. | essential_requirements, manufacturer_obligations |
 | **Reporting timeline failure** | Manufacturer / OSS steward missed the 24-hour early warning, the 72-hour notification, or the 14-day final report. Or: severe-incident clock missed. Or: impacted users not informed. | incident_reporting, oss_steward |
 | **Support period under-commitment** | Declared support period below the 5-year CRA minimum. Or: support period declared but no end-of-support date communicated to users. Or: no plan for the 12-month-prior end-of-support notification. | vulnerability_handling, manufacturer_obligations, user_information |
-| **Documentation gap** | Technical documentation incomplete; Declaration of Conformity missing required Annex IV elements (statement of sole responsibility, explicit CRA citation, harmonised standards with versions, signature with function); 10-year retention not in place. | technical_documentation, declaration_of_conformity, manufacturer_obligations |
+| **Documentation gap** | Technical documentation incomplete; Declaration of Conformity missing required Annex V elements (statement of sole responsibility, explicit CRA citation, harmonised standards with versions, signature with function); 10-year retention not in place. | technical_documentation, declaration_of_conformity, manufacturer_obligations |
 | **Conformity assessment mismatch** | Product classified Important Class II but Module A used (must be B+C, B+D, or H). Critical product not certified under a European cybersecurity certification scheme. Notified body engaged but ID not recorded. CE marking absent / incomplete. | conformity_assessment, declaration_of_conformity |
 | **Supply-chain liability** | Manufacturer outside EU but no authorised representative appointed. Importer placing under own brand without assuming manufacturer obligations. Distributor modifying without re-assessment. Marketplace not actioning takedown orders within 48 hours. Mis-claimed FOSS exclusion. | authorised_representative, importer_obligations, distributor_obligations, online_marketplace, foss_exclusion |
 | **Substantial-modification trigger ignored** | Connectivity added, cryptographic primitive changed, or SBOM altered, but no risk assessment refresh, no conformity reassessment, no Declaration reissue. Modifier silently assumed manufacturer liability without recognising it. | substantial_modification |
@@ -85,12 +85,12 @@ The 245 control checks group into **eight risk categories**, listed roughly in d
 For each risk category, the framework returns the **specific article or annex citation** that an auditor will recognise, not a generic "compliance failure" message. Example output excerpts:
 
 ```
-CRA Annex I.5(b): Transmitted data not protected via state-of-the-art encryption
+CRA Annex I Part I (2)(e): Transmitted data not protected via state-of-the-art encryption
 CRA Art.14(2)(a): No early warning sent to ENISA/CSIRT within 24h (current: 36h since awareness)
 CRA Art.32(3): Important Class II products require Module B+C, Module H, or a European cybersecurity certification scheme — Module A is insufficient
 CRA Art.13(8): Declared support period (3 years) is below the 5-year minimum
 CRA Art.21: Importer placing the product under its own name/trademark has not assumed manufacturer obligations under Article 13
-CRA Annex IV.7: Declaration references harmonised standards but does not include their dates/versions
+CRA Annex V(6): Declaration references harmonised standards but does not include their dates/versions
 ```
 
 These messages are intentionally written for auditors, not for engineers. They're the language that appears in a notified body's findings letter or a market surveillance correction notice.
@@ -119,7 +119,7 @@ Member States also set their own additional penalties, and may impose periodic p
 | **Tier 1 manufacturer-obligation fine** | Article 13 obligations (risk assessment, support period, third-party component due diligence, end-of-support notice planning) all evaluated. A green report = documented evidence the manufacturer can produce to authorities. |
 | **Tier 1 reporting-timeline fine** (Art. 14 sits in the top tier) | The 24h / 72h cascades trigger automatically at the hour-boundary; the final-report clocks run from corrective-measure availability (14(2)(c)) and from the incident notification (14(4)(c)). Wire the report into an alerting system and the framework tells you the report is overdue **before** it actually is. |
 | **Tier 2 supply-chain fine** | Importer + distributor + authorised-representative obligations evaluated each time the supply chain handles a new product. Catches the "we didn't realise we were now the manufacturer" Article 21 trap. |
-| **Tier 2 documentation fine** | Annex IV + Annex VII content checked at the field level. A Declaration of Conformity missing the explicit CRA citation, or technical documentation missing third-party assessment evidence for a Class II product, surfaces as a specific violation. |
+| **Tier 2 documentation fine** | Annex V + Annex VII content checked at the field level. A Declaration of Conformity missing the explicit CRA citation, or technical documentation missing third-party assessment evidence for a Class II product, surfaces as a specific violation. |
 | **Tier 3 misleading-information fine** | The framework produces evidence the manufacturer attested to. If facts later prove false, the audit trail records what was claimed when. Doesn't prevent fraud — but converts "we didn't know" into a documented chain. |
 | **Market-access loss** | A Class II product with the wrong conformity assessment module cannot legally carry a CE marking. The framework catches the mismatch **before** the Declaration of Conformity is signed and before the product hits market. Cheaper to fix in design than to recall. |
 | **Recall liability** | Articles 41-45 give market surveillance authorities recall powers. A product that fails post-market because of a known-but-unaddressed essential-requirements gap exposes the manufacturer to recall costs plus the underlying fine. The framework's continuous monitoring detects the gap during pre-launch QA. |
@@ -154,7 +154,7 @@ Scope — the framework is a self-assessment tool, not a magic compliance machin
 | 10 | `cra.oss_steward` | Article 24 | 13 | **Threshold-gated** on the full Art.3(14) definition (legal person, not the manufacturer of the product, systematic+sustained, ensures viability, product intended for commercial activities); policy documented verifiably (vuln handling, secure dev, voluntary Art.15 reporting + info sharing, CVD, reporting channel); Art.24(2) cooperation incl. policy-on-reasoned-request; **Art.24(3) conditional reporting** (14(1) only if involved in development; 14(3)/(8) only for incidents affecting steward-provided infrastructure), "without undue delay" to CSIRT coordinator + ENISA; CSIRT identified in advance; Art.52(3) corrective-action capability. Fines never apply (64(10)(b)) |
 | 11 | `cra.user_information` | Annex II | 20 | Manufacturer + auth-rep contact details; product type/batch/version; intended purpose + security environment; cybersecurity properties; use-case threats; SBOM access; support period + end-of-support date; security update access + install instructions; secure decommissioning; Member State languages; readability appropriate for users |
 | 12 | `cra.declaration_of_conformity` | Annex V | 20 | Product model + serial/batch identifier; manufacturer details; authorised representative details (when applicable); statement of sole responsibility; object description sufficient for traceability; explicit conformity-with-CRA statement; harmonised standards referenced **with dates/versions**; notified body name + ID + certificate ref (when applicable); declared support period; signature with name + function + place + date; translation into Member State languages |
-| 13 | `cra.substantial_modification` | Article 22 (def. Art.3(40)) | 13 | Documented + published assessment criteria; conformity reassessment after substantial mod; modifier assumes Art.13 obligations; risk assessment update on new connectivity / cryptographic-primitive change / SBOM change; technical documentation update; Declaration reissued; user notification of security-relevant changes; support period recommitment; annual review of assessment criteria |
+| 13 | `cra.substantial_modification` | Article 22 (def. Art.3(30)) | 13 | Documented + published assessment criteria; conformity reassessment after substantial mod; modifier assumes Art.13 obligations; risk assessment update on new connectivity / cryptographic-primitive change / SBOM change; technical documentation update; Declaration reissued; user notification of security-relevant changes; support period recommitment; annual review of assessment criteria |
 | 14 | `cra.online_marketplace` | **Non-CRA adjunct** (recital 78; DSA/GPSR-derived) | 13 | **Threshold-gated** (marketplace provider + offers PDE products); single point of contact for authorities + end users; cooperation; **48h authority takedown order action**; trader identity verification + CRA attestation; random checks (≥ 1% sample); manufacturer notification + listing removal on non-compliance; affected-buyer notification; consumer reporting channel; documented CRA process |
 | 15 | `cra.foss_exclusion` | Art.3(22) + recitals 15/18 | 7 | **Boundary check** — returns `exempt = true` for non-commercial OSS, zero violations. Mis-claims: beyond-cost-recovery paid support / price for the product / monetised platform / personal-data conditioning / claimant integrating into its own commercial product. How development is financed (donations) is NOT a factor (recital 18). Hygiene checks labeled as practice, not CRA duties |
 | 16 | `cra.supply_chain_evidence` | **Evidence bridge** — re-uses `data.supply_chain.slsa` | 14 | Consumes SLSA findings (SBOM completeness, machine-readable format, signing, CVE policy, provenance) and re-frames them in CRA citation form. The same evidence powers both an SLSA report and a CRA report — no double-attestation. Connects: Annex I.6 (integrity), Annex I Part II (1) (SBOM), Annex I Part II (4) (disclosure), Art.13(6) (third-party diligence), Art.22 (substantial-modification SBOM refresh), Annex VII.3 (provenance in technical documentation) |
@@ -219,7 +219,7 @@ Worked example fixtures will land in `examples/` alongside this doc.
   "compliant":       false,
   "total_controls":  245,
   "violation_count": 142,
-  "violations":      ["CRA Annex I.1(a): ...", "CRA Art.14(2)(b): ...", ...],
+  "violations":      ["CRA Annex I Part I (1): ...", "CRA Art.14(2)(b): ...", ...],
   "module_summary": {
     "essential_requirements":     {"violations": 20, "compliant": false},
     "vulnerability_handling":     {"violations": 14, "compliant": false},
@@ -243,7 +243,7 @@ The framework reports 71 violations: missing SBOM in machine-readable format, su
 
 A distributor receives a 10,000-unit shipment of smart cameras from a non-EU manufacturer. Before making the cameras available on the EU market, the distributor runs the report against the manufacturer's attested facts.
 
-The framework flags: Declaration of Conformity missing the explicit Article 13 citation (Annex IV.6 violation), notified body ID not recorded in the Declaration (Annex IV.8), and importer identification absent from the product packaging (Art.20(1)(c)). The distributor refuses the shipment under Article 20(2) ("suspend availability when non-conformity suspected"). Avoided: Article 20 violation + chain-of-liability exposure if the cameras had been distributed and later found non-conformant.
+The framework flags: Declaration of Conformity missing the explicit Article 13 citation (Annex V(5) violation), notified body ID not recorded in the Declaration (Annex V(7)), and importer identification absent from the product packaging (Art.20(2)(b)). The distributor refuses the shipment under Article 20(3) ("suspend availability when non-conformity suspected"). Avoided: Article 20 violation + chain-of-liability exposure if the cameras had been distributed and later found non-conformant.
 
 **Scenario C — OSS foundation crossing the commercial line**
 
@@ -261,7 +261,7 @@ At hour 25 (Tuesday 10:00 UTC), the framework flags `CRA Art.14(2)(a): no early 
 
 Product team adds Bluetooth Low Energy connectivity to ConnectedThermostat-7 as a v2.1 feature update. They run the report against the modified product before release.
 
-The framework flags: `Art.11 (Annex I.1 interaction): New network connectivity added without an updated cybersecurity risk assessment`, `Art.11(2): A modification was classified as substantial but conformity assessment has not been re-performed`, and `Art.11(2) / Annex IV: Substantial modification performed but Declaration of Conformity not reissued`. Product team scopes a Module-H reassessment with the notified body. Avoided: a v2.1 product that fails Article 11 conformity by silently inheriting v2.0's declaration — a Tier 1 violation under Article 53(2)(a) because the v2.1 product is effectively unauthorised.
+The framework flags: `Art.11 (Annex I Part I (1) interaction): New network connectivity added without an updated cybersecurity risk assessment`, `Art.11(2): A modification was classified as substantial but conformity assessment has not been re-performed`, and `Art.11(2) / Art.28(2): Substantial modification performed but Declaration of Conformity not reissued`. Product team scopes a Module-H reassessment with the notified body. Avoided: a v2.1 product that fails Article 11 conformity by silently inheriting v2.0's declaration — a Tier 1 violation under Article 53(2)(a) because the v2.1 product is effectively unauthorised.
 
 ---
 
@@ -275,41 +275,41 @@ The right-hand columns are the **specific control or article reference** from ea
 
 | CRA control | ISO 27001:2022 | NIST CSF 2.0 | NIST 800-53 Rev 5 | NIS2 | Implementation evidence reuse |
 |---|---|---|---|---|---|
-| Annex I.1(a) — Security by design / threat model | A.5.7, A.8.25 | PR.IP-2 (SDLC) | SA-11, SA-15, RA-3 | Art.21(2)(a) risk analysis | Manual attestation |
-| Annex I.2(a) — Secure default configuration | A.8.9 | PR.IP-1 (baseline) | CM-2, CM-6 | Art.21(2)(i) hygiene | CIS Benchmarks for the runtime OS |
-| Annex I.3(a/b) — Security updates separable + automatic | A.8.32 | PR.IP-12 (vuln mgmt) | SI-2 | Art.21(2)(b) incident handling | CICD pipeline + SLSA provenance |
-| Annex I.4 — State-of-the-art authentication | A.5.16, A.5.17, A.8.5 | PR.AC-7 | IA-2, IA-2(1)(2) | Art.21(2)(j) MFA | `cra.crypto_evidence` + governance/oidc |
-| Annex I.5(a) — Data at rest encryption | A.8.24 | PR.DS-1 | SC-28, SC-28(1) | Art.21(2)(h) cryptography | `cra.crypto_evidence` (ISO 27001 A.10) |
-| Annex I.5(b) — Data in transit encryption | A.8.24 | PR.DS-2 | SC-8, SC-8(1) | Art.21(2)(h) | `cra.crypto_evidence` |
-| Annex I.6(a) — Code/config integrity (signing) | A.8.6 | PR.DS-6 | SC-13, SI-7 | Art.21(2)(e) secure dev | `cra.supply_chain_evidence` (SLSA signing) |
-| Annex I.6(b) — Tamper detection / anti-rollback | A.8.31 | PR.DS-6 | SI-7(1), SC-7 | Art.21(2)(e) | `cra.crypto_evidence` |
-| Annex I.7 — Data minimisation | A.8.10, A.8.11 | PR.DS-5 | SA-8(5) | (GDPR Art.5(1)(c) overlap) | GDPR framework |
-| Annex I.8 — Availability / DoS protection | A.8.6, A.5.30 | PR.IP-9 (continuity) | SC-5, CP-2 | Art.21(2)(c) continuity | NIS2 + ISO 22301 |
-| Annex I.9 — Attack-surface reduction | A.8.9, A.8.27 | PR.IP-1 | CM-7, CM-7(1) | Art.21(2)(a) | CIS Benchmarks |
-| Annex I.10 — Exploitation mitigation | A.8.30 | PR.PT-3 | SI-16, SI-2(6) | Art.21(2)(e) | OS hardening (CIS) |
-| Annex I.11 — Security event logging | A.8.15, A.8.16 | DE.AE-3, DE.CM-1 | AU-2, AU-3, AU-6 | Art.21(2)(b) | NIST CSF Detect + NIST 800-53 AU |
+| Annex I Part I (1) — Security by design / threat model | A.5.7, A.8.25 | PR.IP-2 (SDLC) | SA-11, SA-15, RA-3 | Art.21(2)(a) risk analysis | Manual attestation |
+| Annex I Part I (2)(b) — Secure default configuration | A.8.9 | PR.IP-1 (baseline) | CM-2, CM-6 | Art.21(2)(i) hygiene | CIS Benchmarks for the runtime OS |
+| Annex I Part II (2) / Annex I Part I (2)(c) — Security updates separable + automatic | A.8.32 | PR.IP-12 (vuln mgmt) | SI-2 | Art.21(2)(b) incident handling | CICD pipeline + SLSA provenance |
+| Annex I Part I (2)(d) — State-of-the-art authentication | A.5.16, A.5.17, A.8.5 | PR.AC-7 | IA-2, IA-2(1)(2) | Art.21(2)(j) MFA | `cra.crypto_evidence` + governance/oidc |
+| Annex I Part I (2)(e) — Data at rest encryption | A.8.24 | PR.DS-1 | SC-28, SC-28(1) | Art.21(2)(h) cryptography | `cra.crypto_evidence` (ISO 27001 A.10) |
+| Annex I Part I (2)(e) — Data in transit encryption | A.8.24 | PR.DS-2 | SC-8, SC-8(1) | Art.21(2)(h) | `cra.crypto_evidence` |
+| Annex I Part I (2)(f) — Code/config integrity (signing) | A.8.6 | PR.DS-6 | SC-13, SI-7 | Art.21(2)(e) secure dev | `cra.supply_chain_evidence` (SLSA signing) |
+| Annex I Part I (2)(f) — Tamper detection / anti-rollback | A.8.31 | PR.DS-6 | SI-7(1), SC-7 | Art.21(2)(e) | `cra.crypto_evidence` |
+| Annex I Part I (2)(g) — Data minimisation | A.8.10, A.8.11 | PR.DS-5 | SA-8(5) | (GDPR Art.5(1)(c) overlap) | GDPR framework |
+| Annex I Part I (2)(h) — Availability / DoS protection | A.8.6, A.5.30 | PR.IP-9 (continuity) | SC-5, CP-2 | Art.21(2)(c) continuity | NIS2 + ISO 22301 |
+| Annex I Part I (2)(j) — Attack-surface reduction | A.8.9, A.8.27 | PR.IP-1 | CM-7, CM-7(1) | Art.21(2)(a) | CIS Benchmarks |
+| Annex I Part I (2)(k) — Exploitation mitigation | A.8.30 | PR.PT-3 | SI-16, SI-2(6) | Art.21(2)(e) | OS hardening (CIS) |
+| Annex I Part I (2)(l) — Security event logging | A.8.15, A.8.16 | DE.AE-3, DE.CM-1 | AU-2, AU-3, AU-6 | Art.21(2)(b) | NIST CSF Detect + NIST 800-53 AU |
 
 ### CRA Annex I Part II — Vulnerability handling
 
 | CRA control | ISO 27001:2022 | NIST CSF 2.0 | NIST 800-53 Rev 5 | NIS2 | Implementation evidence reuse |
 |---|---|---|---|---|---|
-| Annex II.1 — SBOM maintained, machine-readable, components documented | A.8.30 | ID.RA-1, PR.IP-2 | SR-4, SR-4(1)(3) | Art.21(2)(d) supply chain | `cra.supply_chain_evidence` (SLSA SBOM) |
-| Annex II.2 — Remediation process, security updates free, ≥5yr support | A.8.8 | PR.IP-12, RS.MI-3 | SI-2, RA-5 | Art.21(2)(b) | `cra.supply_chain_evidence` (CVE policy) |
-| Annex II.3 — Regular vulnerability testing | A.8.29 | DE.CM-8 | RA-5, CA-8 | Art.21(2)(f) effectiveness | SLSA + pen-test evidence |
-| Annex II.4 — Public disclosure post-patch + CVE IDs | A.5.23, A.5.25 | RS.CO-3, RS.CO-5 | IR-6, SI-5 | Art.21(2)(b) | `cra.supply_chain_evidence` |
-| Annex II.5 — Coordinated vulnerability disclosure policy | A.6.7 | RS.CO-1 | IR-8 | Art.21(2)(b) | Manual policy + PSIRT |
-| Annex II.6 — User vuln reporting channel | A.5.30, A.6.6 | RS.CO-2 | IR-6, AC-2(11) | Art.21(2)(b) | Manual |
-| Annex II.7 — Secure update distribution channel | A.8.31 | PR.IP-3 | CM-3(2), SC-7(8) | Art.21(2)(e) | CICD + signing |
+| Annex I Part II (1) — SBOM maintained, machine-readable, components documented | A.8.30 | ID.RA-1, PR.IP-2 | SR-4, SR-4(1)(3) | Art.21(2)(d) supply chain | `cra.supply_chain_evidence` (SLSA SBOM) |
+| Annex I Part II (2), (8) — Remediation process, security updates free, ≥5yr support | A.8.8 | PR.IP-12, RS.MI-3 | SI-2, RA-5 | Art.21(2)(b) | `cra.supply_chain_evidence` (CVE policy) |
+| Annex I Part II (3) — Regular vulnerability testing | A.8.29 | DE.CM-8 | RA-5, CA-8 | Art.21(2)(f) effectiveness | SLSA + pen-test evidence |
+| Annex I Part II (4) — Public disclosure post-patch + CVE IDs | A.5.23, A.5.25 | RS.CO-3, RS.CO-5 | IR-6, SI-5 | Art.21(2)(b) | `cra.supply_chain_evidence` |
+| Annex I Part II (5) — Coordinated vulnerability disclosure policy | A.6.7 | RS.CO-1 | IR-8 | Art.21(2)(b) | Manual policy + PSIRT |
+| Annex I Part II (6) — User vuln reporting channel | A.5.30, A.6.6 | RS.CO-2 | IR-6, AC-2(11) | Art.21(2)(b) | Manual |
+| Annex I Part II (7) — Secure update distribution channel | A.8.31 | PR.IP-3 | CM-3(2), SC-7(8) | Art.21(2)(e) | CICD + signing |
 
 ### CRA Article 13 — Manufacturer obligations
 
 | CRA control | ISO 27001:2022 | NIST CSF 2.0 | NIST 800-53 Rev 5 | NIS2 |
 |---|---|---|---|---|
 | Art.13(1-3) — Essential req compliance + risk assessment | A.6.1, Clause 6.1.2 | GV.RM, ID.RA | RA-3, PM-9 | Art.21(2)(a) |
-| Art.13(6) — Third-party component due diligence + vuln monitoring | A.5.19, A.5.21, A.8.30 | ID.SC-2, ID.SC-4 | SR-3, SR-6, SR-11 | Art.21(2)(d) |
-| Art.13(7) — ENISA reporting process documented | A.5.24, A.5.25 | RS.CO-2, RS.CO-3 | IR-6, IR-8 | Art.21(2)(b), Art.23 reporting |
+| Art.13(5) — Third-party component due diligence + vuln monitoring | A.5.19, A.5.21, A.8.30 | ID.SC-2, ID.SC-4 | SR-3, SR-6, SR-11 | Art.21(2)(d) |
+| Art.14 — ENISA reporting process documented | A.5.24, A.5.25 | RS.CO-2, RS.CO-3 | IR-6, IR-8 | Art.21(2)(b), Art.23 reporting |
 | Art.13(8) — Declared support period ≥ 5 years | A.5.30 | PR.IP-9 | SA-3 | (no direct parallel) |
-| Art.13(10) — User information | A.5.30, A.7.2.2 | PR.AT-1 | PL-4, AT-2 | (no direct parallel) |
+| Art.13(18) — User information | A.5.30, A.7.2.2 | PR.AT-1 | PL-4, AT-2 | (no direct parallel) |
 | Art.13(14) — End-of-support notification (12 months prior) | A.8.32 | PR.IP-10 | SA-22 | (no direct parallel) |
 
 ### CRA Article 14 — Incident reporting
@@ -334,9 +334,9 @@ The right-hand columns are the **specific control or article reference** from ea
 | Art.21 — Rebrand / modification = manufacturer escalation | A.8.31 (change mgmt) | GV.RM-1 | CM-3, SA-10 |
 | Art.24 — OSS steward obligations | A.5.20 (third-party agreements) | ID.SC-2 | SA-8(13), SR-3 |
 
-### CRA Annex IV — Declaration of Conformity content
+### CRA Annex V — Declaration of Conformity content
 
-Annex IV content has no direct framework analogue — it's a CRA-specific document format. The closest reuse is **technical documentation processes** already in place for CE marking under the Low Voltage Directive (LVD), EMC Directive, or Radio Equipment Directive (RED) for connected radio products. Manufacturers familiar with those declarations can re-use their internal sign-off workflows.
+Annex V content has no direct framework analogue — it's a CRA-specific document format. The closest reuse is **technical documentation processes** already in place for CE marking under the Low Voltage Directive (LVD), EMC Directive, or Radio Equipment Directive (RED) for connected radio products. Manufacturers familiar with those declarations can re-use their internal sign-off workflows.
 
 ### How to read this mapping operationally
 

@@ -215,7 +215,7 @@ test_auth_rep_cannot_assume_conformity_assessment if {
 		"appointed": true,
 		"tasks": {"conformity_assessment_delegated": true},
 	}}
-	hits := [v | some v in main.violations with input as inp; contains(v, "Art.18(4)")]
+	hits := [v | some v in main.violations with input as inp; contains(v, "Art.18(2)")]
 	count(hits) > 0
 }
 
@@ -248,13 +248,13 @@ test_oss_steward_must_publish_cybersecurity_policy if {
 
 test_user_info_must_disclose_end_of_support if {
 	inp := {"user_information": {"support_period": {"disclosed": true, "end_of_support_date_disclosed": false}}}
-	hits := [v | some v in main.violations with input as inp; contains(v, "Annex II.8: End-of-support")]
+	hits := [v | some v in main.violations with input as inp; contains(v, "Annex II(7): End-of-support")]
 	count(hits) > 0
 }
 
 test_user_info_must_disclose_sbom_location if {
 	inp := {"user_information": {"sbom_access": {"disclosed_to_user": false}}}
-	hits := [v | some v in main.violations with input as inp; contains(v, "Annex II.7")]
+	hits := [v | some v in main.violations with input as inp; contains(v, "Annex II(9)")]
 	count(hits) > 0
 }
 
@@ -267,13 +267,13 @@ test_declaration_of_conformity_module_appears_in_summary if {
 
 test_declaration_missing_sole_responsibility_statement if {
 	inp := {"declaration_of_conformity": {"statement_of_sole_responsibility": false}}
-	hits := [v | some v in main.violations with input as inp; contains(v, "Annex V.4")]
+	hits := [v | some v in main.violations with input as inp; contains(v, "Annex V(3)")]
 	count(hits) > 0
 }
 
 test_declaration_must_reference_cra_regulation if {
 	inp := {"declaration_of_conformity": {"conformity_statement": {"references_cra": false}}}
-	hits := [v | some v in main.violations with input as inp; contains(v, "Annex V.6")]
+	hits := [v | some v in main.violations with input as inp; contains(v, "Annex V(5)")]
 	count(hits) > 0
 }
 
@@ -284,7 +284,7 @@ test_declaration_standards_must_include_dates_versions if {
 	}}}
 	hits := [v |
 		some v in main.violations with input as inp
-		contains(v, "Annex V.7")
+		contains(v, "Annex V(6)")
 		contains(v, "dates/versions")
 	]
 	count(hits) > 0
@@ -294,14 +294,14 @@ test_notified_body_block_only_fires_when_involved if {
 	inp_not_involved := {"declaration_of_conformity": {"notified_body": {"involved": false}}}
 	hits := [v |
 		some v in main.violations with input as inp_not_involved
-		contains(v, "Annex V.8: Notified body involvement is declared")
+		contains(v, "Annex V(7): Notified body involvement is declared")
 	]
 	count(hits) == 0
 
 	inp_involved_no_id := {"declaration_of_conformity": {"notified_body": {"involved": true, "name": "TÜV"}}}
 	hits2 := [v |
 		some v in main.violations with input as inp_involved_no_id
-		contains(v, "Annex V.8")
+		contains(v, "Annex V(7)")
 	]
 	count(hits2) > 0
 }
@@ -314,7 +314,7 @@ test_declaration_signature_must_include_signatory_function if {
 	}}}
 	hits := [v |
 		some v in main.violations with input as inp
-		contains(v, "Annex V.10")
+		contains(v, "Annex V(8)")
 		contains(v, "function")
 	]
 	count(hits) > 0
@@ -346,7 +346,7 @@ test_substantial_modifier_assumes_manufacturer_role if {
 		"modifier_is_not_original_manufacturer": true,
 		"modifier_assumed_manufacturer_obligations": false,
 	}}
-	hits := [v | some v in main.violations with input as inp; contains(v, "Art.22(3)")]
+	hits := [v | some v in main.violations with input as inp; contains(v, "Art.22(1)")]
 	count(hits) > 0
 }
 
@@ -357,7 +357,7 @@ test_added_connectivity_requires_updated_risk_assessment if {
 	}}}
 	hits := [v |
 		some v in main.violations with input as inp
-		contains(v, "Annex I.1 interaction")
+		contains(v, "Annex I Part I (1) interaction")
 	]
 	count(hits) > 0
 }
@@ -369,7 +369,7 @@ test_crypto_primitive_change_requires_review if {
 	}}}
 	hits := [v |
 		some v in main.violations with input as inp
-		contains(v, "Annex I.5/6 interaction")
+		contains(v, "Annex I Part I (2)(e)/(f) interaction")
 	]
 	count(hits) > 0
 }
@@ -381,7 +381,7 @@ test_sbom_must_refresh_after_dependency_change if {
 	}}}
 	hits := [v |
 		some v in main.violations with input as inp
-		contains(v, "Annex II.1 interaction")
+		contains(v, "Annex I Part II (1) interaction")
 	]
 	count(hits) > 0
 }
@@ -591,11 +591,11 @@ test_sbom_missing_maps_to_annex_i_part_ii_1 if {
 }
 
 test_unsigned_artifact_maps_to_annex_i_6a if {
-	# SLSA fires "Artifact is not signed" on empty input → CRA bridge re-frames as Annex I.6(a)
+	# SLSA fires "Artifact is not signed" on empty input → CRA bridge re-frames as Annex I Part I (2)(f)
 	inp := {}
 	hits := [v |
 		some v in main.violations with input as inp
-		contains(v, "Annex I.6(a) (via SLSA)")
+		contains(v, "Annex I Part I (2)(f) (via SLSA)")
 	]
 	count(hits) > 0
 }
@@ -621,7 +621,7 @@ test_missing_crypto_policy_maps_to_annex_i_5 if {
 	inp := {}
 	hits := [v |
 		some v in main.violations with input as inp
-		contains(v, "Annex I.5 (via ISO 27001 A.10.1.1)")
+		contains(v, "Annex I Part I (2)(e) (via ISO 27001 A.10.1.1)")
 	]
 	count(hits) > 0
 }
@@ -630,7 +630,7 @@ test_weak_cipher_in_use_fires_annex_i_5b if {
 	inp := {"cryptography": {"ciphers_in_use": ["AES-256-GCM", "DES"]}}
 	hits := [v |
 		some v in main.violations with input as inp
-		contains(v, "Annex I.5(b)")
+		contains(v, "Annex I Part I (2)(e)")
 		contains(v, "DES")
 	]
 	count(hits) > 0
@@ -640,7 +640,7 @@ test_deprecated_protocol_fires_annex_i_5b if {
 	inp := {"cryptography": {"protocols_in_use": ["TLS1.0", "TLS1.3"]}}
 	hits := [v |
 		some v in main.violations with input as inp
-		contains(v, "Annex I.5(b)")
+		contains(v, "Annex I Part I (2)(e)")
 		contains(v, "TLS1.0")
 	]
 	count(hits) > 0

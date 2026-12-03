@@ -28,47 +28,47 @@ import rego.v1
 
 default compliant := false
 
-# Art.20(1) — Verify before making the product available
+# Art.20(2) — Verify before making the product available
 violation contains msg if {
 	note := _unmet(_root, ["distributor", "verification", "ce_marking_present"])
-	text := "CRA Art.20(1)(a): Distributor has not verified CE marking before making the product available"
+	text := "CRA Art.20(2)(a): Distributor has not verified CE marking before making the product available"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["distributor", "verification", "declaration_of_conformity_provided"])
-	text := "CRA Art.20(1)(b): Distributor has not verified that the Declaration of Conformity accompanies the product"
+	text := "CRA Art.20(2)(b): Distributor has not verified that the Declaration of Conformity accompanies the product"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["distributor", "verification", "manufacturer_identification_clear"])
-	text := "CRA Art.20(1)(c): Distributor has not verified manufacturer name + contact info are clearly identified on the product"
+	text := "CRA Art.20(2)(b): Distributor has not verified manufacturer name + contact info are clearly identified on the product"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["distributor", "verification", "importer_identification_clear"])
 	input.distributor.product_is_imported == true
-	text := "CRA Art.20(1)(c): Distributor has not verified importer name + address are present on imported products"
+	text := "CRA Art.20(2)(b): Distributor has not verified importer name + address are present on imported products"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["distributor", "verification", "user_instructions_provided"])
-	text := "CRA Art.20(1)(d): Distributor has not verified user instructions/information are provided with the product"
+	text := "CRA Art.20(2)(b): Distributor has not verified user instructions/information are provided with the product"
 	msg := concat("", [text, note])
 }
 
-# Art.20(2) — Suspend availability when non-compliance suspected
+# Art.20(3) — Suspend availability when non-compliance suspected
 violation contains msg if {
 	input.distributor.non_conformity_suspected == true
 	note := _unmet(_root, ["distributor", "action", "availability_suspended"])
-	text := "CRA Art.20(2): Distributor has not suspended making the product available when non-conformity was suspected"
+	text := "CRA Art.20(3): Distributor has not suspended making the product available when non-conformity was suspected"
 	msg := concat("", [text, note])
 }
 
-# Art.20(2) — Inform manufacturer + importer
+# Art.20(3) — Inform manufacturer + importer
 violation contains msg if {
 	input.distributor.non_conformity_suspected == true
 	note := _unmet(_root, ["distributor", "action", "manufacturer_informed"])
@@ -104,11 +104,11 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Art.20(6) — Corrective action / withdrawal when non-conformity confirmed
+# Art.20(4) — Corrective action / withdrawal when non-conformity confirmed
 violation contains msg if {
 	input.distributor.non_conformity_confirmed == true
 	note := _unmet(_root, ["distributor", "corrective_action", "taken"])
-	text := "CRA Art.20(6): Distributor has not taken corrective action on confirmed non-conforming products"
+	text := "CRA Art.20(4): Distributor has not taken corrective action on confirmed non-conforming products"
 	msg := concat("", [text, note])
 }
 
@@ -116,7 +116,7 @@ violation contains msg if {
 	input.distributor.non_conformity_confirmed == true
 	input.distributor.corrective_action.severity == "high"
 	note := _unmet(_root, ["distributor", "corrective_action", "withdrawal_or_recall"])
-	text := "CRA Art.20(6): Distributor has not withdrawn / recalled non-conforming product where the cyber risk requires it"
+	text := "CRA Art.20(4): Distributor has not withdrawn / recalled non-conforming product where the cyber risk requires it"
 	msg := concat("", [text, note])
 }
 
@@ -138,13 +138,13 @@ violation contains msg if {
 # ── Facts that switch an obligation on or off ───────────────────────────
 # Each must be stated as true or false wherever its own condition holds. A missing, null or
 # non-boolean value is an evidence problem and is reported; it is never read as "does not apply".
-_conditions contains ["CRA Art.20(1)(c)", ["distributor", "product_is_imported"]]
+_conditions contains ["CRA Art.20(2)(b)", ["distributor", "product_is_imported"]]
 
-_conditions contains ["CRA Art.20(2)", ["distributor", "non_conformity_suspected"]]
+_conditions contains ["CRA Art.20(3)", ["distributor", "non_conformity_suspected"]]
 
 _conditions contains ["CRA Art.20(4)", ["distributor", "risk_awareness", "significant_risk_known"]]
 
-_conditions contains ["CRA Art.20(6)", ["distributor", "non_conformity_confirmed"]]
+_conditions contains ["CRA Art.20(4)", ["distributor", "non_conformity_confirmed"]]
 
 _conditions contains ["CRA Art.21", ["distributor", "product_modified_after_placement"]]
 
@@ -155,7 +155,7 @@ violation contains msg if {
 	msg := sprintf("%s: applicability not determined — %s", [cite, _problem(_root, path)])
 }
 
-_text_conditions contains ["CRA Art.20(6)", ["distributor", "corrective_action", "severity"]] if input.distributor.non_conformity_confirmed == true
+_text_conditions contains ["CRA Art.20(4)", ["distributor", "corrective_action", "severity"]] if input.distributor.non_conformity_confirmed == true
 
 # A text fact that selects which obligations apply must be supplied as a non-empty string.
 violation contains msg if {

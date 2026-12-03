@@ -21,79 +21,79 @@ import rego.v1
 # EU Cyber Resilience Act (CRA) — Article 31 + Annex VII
 # Technical documentation requirements. Manufacturers must prepare and
 # maintain technical documentation for every product before placing it
-# on the market, and keep it available for 10 years (Art.31(4)).
+# on the market, and keep it available for 10 years (Art.13(13)).
 
 default compliant := false
 
 # Annex VII (1) — General product description
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "product_description", "documented"])
-	text := "CRA Annex VII.1(a): General product description not documented"
+	text := "CRA Annex VII(1): General product description not documented"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "product_description", "intended_purpose"])
-	text := "CRA Annex VII.1(b): Intended purpose / use cases not documented"
+	text := "CRA Annex VII(1)(a): Intended purpose / use cases not documented"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "product_description", "support_period_declared"])
-	text := "CRA Annex VII.1(c): Declared support period not documented"
+	text := "CRA Annex VII(4): Declared support period not documented"
 	msg := concat("", [text, note])
 }
 
-# Annex VII (2) — Risk assessment
+# Annex VII (3) — Risk assessment
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "risk_assessment", "documented"])
-	text := "CRA Annex VII.2(a): Cybersecurity risk assessment not documented"
+	text := "CRA Annex VII(3): Cybersecurity risk assessment not documented"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "risk_assessment", "threats_identified"])
-	text := "CRA Annex VII.2(b): Identified threats and threat actors not documented"
+	text := "CRA Annex VII(3): Identified threats and threat actors not documented"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "risk_assessment", "mitigations_documented"])
-	text := "CRA Annex VII.2(c): Mitigations applied for each identified threat not documented"
+	text := "CRA Annex VII(3): Mitigations applied for each identified threat not documented"
 	msg := concat("", [text, note])
 }
 
-# Annex VII (3) — Design and architecture
+# Annex VII (2)(a) — Design and architecture
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "design", "architecture_diagram"])
-	text := "CRA Annex VII.3(a): Architecture/design diagram of the product not provided"
+	text := "CRA Annex VII(2)(a): Architecture/design diagram of the product not provided"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "design", "cybersecurity_controls_mapped"])
-	text := "CRA Annex VII.3(b): Mapping of cybersecurity controls to essential requirements not provided"
+	text := "CRA Annex VII(3): Mapping of cybersecurity controls to essential requirements not provided"
 	msg := concat("", [text, note])
 }
 
-# Annex VII (4) — Vulnerability handling process
+# Annex VII (2)(b) — Vulnerability handling process
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "vuln_process", "documented"])
-	text := "CRA Annex VII.4: Vulnerability handling process documentation not included"
+	text := "CRA Annex VII(2)(b): Vulnerability handling process documentation not included"
 	msg := concat("", [text, note])
 }
 
-# Annex VII (5) — Software bill of materials
+# Annex VII (2)(b), (8) — Software bill of materials
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "sbom", "included"])
-	text := "CRA Annex VII.5: SBOM not included in technical documentation"
+	text := "CRA Annex VII(2)(b): SBOM not included in technical documentation"
 	msg := concat("", [text, note])
 }
 
 # Annex VII (6) — Test results
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "testing", "results_documented"])
-	text := "CRA Annex VII.6(a): Cybersecurity testing/audit results not documented"
+	text := "CRA Annex VII(6): Cybersecurity testing/audit results not documented"
 	msg := concat("", [text, note])
 }
 
@@ -107,21 +107,21 @@ violation contains msg if {
 # Annex VII (7) — Declaration of conformity
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "declaration_of_conformity", "signed"])
-	text := "CRA Annex VII.7: EU Declaration of Conformity not signed"
+	text := "CRA Annex V(8): EU Declaration of Conformity not signed"
 	msg := concat("", [text, note])
 }
 
-# Article 31(4) — Retention
+# Article 13(13) — Retention
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "retention", "maintained_10_years"])
-	text := "CRA Art.31(4): Technical documentation not retained for 10 years after product placed on market"
+	text := "CRA Art.13(13): Technical documentation not retained for 10 years after product placed on market"
 	msg := concat("", [text, note])
 }
 
-# Article 31(5) — Availability to authorities
+# Article 13(13) — Availability to authorities
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "retention", "available_on_request"])
-	text := "CRA Art.31(5): Technical documentation not available to market surveillance authorities on request"
+	text := "CRA Art.13(13): Technical documentation not available to market surveillance authorities on request"
 	msg := concat("", [text, note])
 }
 

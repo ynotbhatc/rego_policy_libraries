@@ -37,24 +37,24 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Article 13(3) — Risk assessment included in technical documentation
+# Article 13(4) — Risk assessment included in technical documentation
 violation contains msg if {
 	note := _unmet(_root, ["manufacturer", "risk_assessment", "in_technical_documentation"])
-	text := "CRA Art.13(3): Risk assessment not included in the technical documentation"
+	text := "CRA Art.13(4): Risk assessment not included in the technical documentation"
 	msg := concat("", [text, note])
 }
 
-# Article 13(4) — Vulnerability handling throughout product lifecycle
+# Article 13(8) — Vulnerability handling throughout product lifecycle
 violation contains msg if {
 	note := _unmet(_root, ["manufacturer", "vulnerability_handling", "lifetime_coverage"])
-	text := "CRA Art.13(4): Vulnerability handling process does not cover the entire declared support period"
+	text := "CRA Art.13(8): Vulnerability handling process does not cover the entire declared support period"
 	msg := concat("", [text, note])
 }
 
-# Article 13(6) — Apply due diligence to integrated third-party components
+# Article 13(5) — Apply due diligence to integrated third-party components
 violation contains msg if {
 	note := _unmet(_root, ["manufacturer", "third_party_components", "due_diligence_performed"])
-	text := "CRA Art.13(6): Due diligence not performed for integrated third-party components (open-source or commercial)"
+	text := "CRA Art.13(5): Due diligence not performed for integrated third-party components (open-source or commercial)"
 	msg := concat("", [text, note])
 }
 
@@ -64,12 +64,12 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Article 13(7) — Report exploited vulnerabilities + severe incidents to ENISA
+# Article 14 — Report exploited vulnerabilities + severe incidents to ENISA
 # (Reporting timeline rules are in cra.incident_reporting; here we just check
 # the obligation/awareness/process exists.)
 violation contains msg if {
 	note := _unmet(_root, ["manufacturer", "reporting", "process_to_enisa_documented"])
-	text := "CRA Art.13(7) / 14: Process for reporting exploited vulnerabilities + severe incidents to ENISA not documented"
+	text := "CRA Art.14: Process for reporting exploited vulnerabilities + severe incidents to ENISA not documented"
 	msg := concat("", [text, note])
 }
 
@@ -91,23 +91,23 @@ violation contains "CRA Art.13(8): evidence missing — support_period.years is 
 	not is_number(object.get(_root, ["manufacturer", "support_period", "years"], null))
 }
 
-# Article 13(10) — User-facing instructions and information
+# Article 13(18) — User-facing instructions and information
 violation contains msg if {
 	note := _unmet(_root, ["manufacturer", "user_information", "instructions_provided"])
-	text := "CRA Art.13(10): User instructions / information set not provided with the product"
+	text := "CRA Art.13(18): User instructions / information set not provided with the product"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["manufacturer", "user_information", "security_relevant_info_included"])
-	text := "CRA Art.13(10) / Annex II: User information missing security-relevant content (intended use, secure config guidance, support period, contact for vulnerability reporting)"
+	text := "CRA Art.13(18) / Annex II: User information missing security-relevant content (intended use, secure config guidance, support period, contact for vulnerability reporting)"
 	msg := concat("", [text, note])
 }
 
-# Article 13(12) — Cooperation with market surveillance
+# Article 13(22) — Cooperation with market surveillance
 violation contains msg if {
 	note := _unmet(_root, ["manufacturer", "market_surveillance", "cooperation_committed"])
-	text := "CRA Art.13(12): Manufacturer not committed to cooperate with market surveillance authorities upon request"
+	text := "CRA Art.13(22): Manufacturer not committed to cooperate with market surveillance authorities upon request"
 	msg := concat("", [text, note])
 }
 
