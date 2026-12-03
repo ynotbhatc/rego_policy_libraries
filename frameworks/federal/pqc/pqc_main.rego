@@ -191,7 +191,8 @@ compliant if {
 #   tdea        TDEA / Triple DES — NIST SP 800-131A Rev. 2 Table 1: two-key
 #               encryption disallowed, three-key encryption disallowed after
 #               2023, decryption legacy use only (not a migration-plan item)
-#   sha1        SHA-1 — IR 8547 Table 8 note 4: deprecated for all remaining
+#   sha1        SHA-1 (also HMAC-SHA1-96 and a bare "SHA", which is how TLS
+#               suite names and IKE configurations write it) — IR 8547 Table 8 note 4: deprecated for all remaining
 #               applications, disallowed in FIPS-validated modules after 2030
 #   not_approved MD5, MD4, MD2, DES, RC4, RC2 — not NIST-approved primitives
 #   pq_non_nist post-quantum, NOT a NIST scheme: sntrup761 (Streamlined NTRU
@@ -254,6 +255,9 @@ _tokens := [
 	["qv", `ECIES`],
 	["qv", `ECC\d*`],
 	["qv", `ECPUBLICKEY`],
+	# IKE names for the NIST random ECP groups (RFC 5903 / RFC 5114; IANA IKEv2 Transform Type 4: 19 = 256-bit,
+	# 20 = 384-bit, 21 = 521-bit, 25 = 192-bit, 26 = 224-bit random ECP group), as strongSwan and others print them
+	["qv", `ECP(?:192|224|256|384|521)`],
 	["qv", `EDDSA`],
 	["qv", `ED25519(?:PH|CTX)?`],
 	["qv", `ED448(?:PH)?`],
@@ -286,7 +290,7 @@ _tokens := [
 	["not_approved", `RC4`],
 	["not_approved", `ARCFOUR`],
 	["not_approved", `RC2`],
-	["not_approved", `MD5`],
+	["not_approved", `MD5(?:96)?`],
 	["not_approved", `MD4`],
 	["not_approved", `MD2`],
 	# hashes (longest first)
@@ -302,7 +306,7 @@ _tokens := [
 	["hash", `SHAKE(?:128|256)`],
 	# KMAC128 / KMAC256 (NIST SP 800-185): a keyed function built on SHAKE, an algorithm in its own right
 	["hash", `KMAC(?:128|256)`],
-	["sha1", `SHA1`],
+	["sha1", `SHA1(?:96)?`],
 	# widely deployed symmetric ciphers / MACs that are not NIST-approved
 	# (OpenSSH chacha20-poly1305@openssh.com, umac-64/128; TLS
 	# CHACHA20-POLY1305; Camellia, ARIA). 128-bit-or-more keys/tags, so not
@@ -316,8 +320,12 @@ _tokens := [
 	# neutral filler — never an algorithm on its own
 	["neutral", `SHA2`],
 	["neutral", `SHA3`],
+	# A bare "SHA" is SHA-1: TLS cipher suite names end in _SHA for HMAC-SHA-1 (RFC 5246 Appendix A.5), and
+	# IKE/IPsec configurations write "sha" for it. Must stay after every longer SHA token above.
+	["sha1", `SHA`],
 	["neutral", `GCMSIV`],
-	["neutral", `GCM`],
+	# AES-GCM with its tag length in octets, as IKE/ESP transforms are written (aes256gcm16; RFC 4106)
+	["neutral", `GCM(?:16|12|8)?`],
 	["neutral", `CCM`],
 	["neutral", `CBC`],
 	["neutral", `CTR`],
@@ -343,6 +351,10 @@ _tokens := [
 	# OpenSSH key-type and certificate naming: "ssh-ed25519", "ssh-rsa", "ssh-dss",
 	# "ssh-ed25519-cert-v01@openssh.com". "ssh-rsa" as a key type is RSA; the row carries no size.
 	["neutral", `SSH`],
+	# X.509 host keys in SSH (x509v3-ssh-rsa, x509v3-ecdsa-sha2-nistp384; RFC 6187), ESP and PRF transform prefixes
+	["neutral", `X509V3`],
+	["neutral", `ESP`],
+	["neutral", `PRF`],
 	["neutral", `CERTV\d+`],
 	["neutral", `ID`],
 	["neutral", `ETM`],
@@ -463,6 +475,8 @@ _tok_size(tok) := {"family": "ECC", "bits": _num(`^PRIME(\d+)V\d$`, tok)} if reg
 _tok_size(tok) := {"family": "ECC", "bits": _num(`^BRAINPOOLP(\d+)[RT]\d$`, tok)} if regex.match(`^BRAINPOOLP\d+[RT]\d$`, tok)
 
 _tok_size(tok) := {"family": "ECC", "bits": _num(`^ECC(\d+)$`, tok)} if regex.match(`^ECC\d+$`, tok)
+
+_tok_size(tok) := {"family": "ECC", "bits": _num(`^ECP(\d+)$`, tok)} if regex.match(`^ECP\d+$`, tok)
 
 _tok_size(tok) := {"family": "ECC", "bits": 255} if tok in {"X25519", "ED25519", "ED25519PH", "ED25519CTX", "CURVE25519"}
 
@@ -861,7 +875,7 @@ _cnsa_token(tok) if {
 }
 
 # CNSA 1.0 curves: P-384, and P-521 as the advisory accepts it.
-_cnsa_curve(tok) if regex.match(`^(?:SECP(?:384|521)R1|(?:NIST)?P(?:384|521))$`, tok)
+_cnsa_curve(tok) if regex.match(`^(?:SECP(?:384|521)R1|(?:NIST)?P(?:384|521)|ECP(?:384|521))$`, tok)
 
 _cnsa_token(tok) if _cnsa_curve(tok)
 

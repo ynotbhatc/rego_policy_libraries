@@ -27,6 +27,11 @@ federal 18 → 19, nss 22 → 24).**
 - **Vocabulary:** OpenSSH names as `sshd` prints them now classify (`ssh-ed25519`, `ssh-rsa`, `ssh-dss`,
   `*-cert-v01@openssh.com`, `diffie-hellman-group*`, with the MODP size read from the group number); KMAC128/256
   (SP 800-185) is recognised.
+- **Vocabulary for Windows and network devices:** IKE random ECP groups (`ecp256`, `ecp384`, `ecp521`; `ecp384` and
+  `ecp521` count as CNSA 1.0 curves), AES-GCM with a tag length (`aes256gcm16`), `esp-` and `prf-` transform names,
+  X.509 SSH host keys (`x509v3-ssh-rsa`), `hmac-sha1-96`, and a bare `SHA` read as SHA-1 (TLS suites ending in
+  `_SHA`, IKE `sha`). Bare IKE group numbers (`group14`) and size-after-mode forms (`aes-cbc-256`) stay
+  unrecognised: a collector renames them from the IANA IKEv2 registry.
 - **Citations:** the hybrid allowance is IR 8547 §3.2 (was cited as §4.1.2); the inventory-refresh finding says
   that M-26-15 asks for a continuously updated inventory and one year is this module's outer limit; the contractor
   finding cites EO 14412 Sec. 6(c) and says the FAR rule is a proposed rule.

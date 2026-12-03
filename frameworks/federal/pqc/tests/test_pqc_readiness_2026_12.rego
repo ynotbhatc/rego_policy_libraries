@@ -148,3 +148,35 @@ test_kmac_is_recognised if {
 	r.compliant == true
 	r.inventory_classification[0].class == "symmetric_or_hash"
 }
+
+# ── Names Windows (Schannel) and network devices (IKE / IPsec / SSH) print ───
+
+test_windows_and_network_names_classify if {
+	every alg in [
+		"TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384", "TLS_RSA_WITH_AES_256_CBC_SHA", "NistP384", "curve25519", "ECDH_P384",
+		"ecp256", "ecp384", "ecp521", "modp2048", "x509v3-ssh-rsa", "x509v3-ecdsa-sha2-nistp384",
+	] {
+		_class(alg) == "quantum_vulnerable"
+	}
+	every alg in ["aes256gcm16", "esp-aes256", "prf-sha384", "hmac-sha1-96", "hmac-sha2-256", "aes256-ctr"] {
+		_class(alg) == "symmetric_or_hash"
+	}
+}
+
+# A bare SHA is SHA-1: the TLS suite and the truncated MAC are both reported.
+test_bare_sha_and_truncated_sha1_are_sha1 if {
+	every alg in ["TLS_RSA_WITH_AES_256_CBC_SHA", "hmac-sha1-96", "esp-sha-hmac"] {
+		v := main.violations with input as _with(general_base, [_row(alg, "symmetric")])
+		_hits(v, "uses SHA-1") == 1
+	}
+	v2 := main.violations with input as _with(general_base, [_row("TLS_AES_256_GCM_SHA384", "symmetric")])
+	_hits(v2, "SHA-1") == 0
+	v3 := main.violations with input as _with(general_base, [_row("ecdsa-sha2-nistp256", "signature")])
+	_hits(v3, "SHA-1") == 0
+}
+
+# IKE random ECP groups: ecp384 and ecp521 are CNSA 1.0 curves, ecp256 is not.
+test_ecp_groups_against_cnsa if {
+	_hits(main.violations, "PQC CNSA") == 0 with input as _with(base, [_row("ecp384", "key_establishment"), _row("ecp521", "key_establishment")])
+	_hits(main.violations, "PQC CNSA") == 1 with input as _with(base, [_row("ecp256", "key_establishment")])
+}
