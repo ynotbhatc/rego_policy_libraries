@@ -8,6 +8,28 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — PQC Readiness (`pqc.main`) v1.1: row context, deadlines on a supplied date, measured TLS and host evidence (2026-12-04)
+From the same external coverage review. **Stricter under federal and nss; control counts change (general 13 → 14,
+federal 19 → 21, nss 24 → 26, one more in any profile when `host` is supplied).** Deadline sources are the ones the
+module already cites (NIST IR 8547 final, EO 14412, OMB M-26-15, NSA CNSA 2.0 FAQ Ver. 2.2).
+- **`assessment_date` (YYYY-MM-DD), required under federal and nss.** The policy never reads the clock. New control
+  `data.deadline_passed`: a migration plan stops clearing a row once its date has passed: quantum-vulnerable
+  public-key algorithms after 2035-12-31 (every profile), 112-bit hashes after 2030-12-31, key establishment after
+  2030-12-31 and signatures after 2031-12-31 on high-value and high-impact systems (federal), classical algorithms
+  after 2031-12-31 (nss). The report lists `deadlines` with `status` and `days_remaining`.
+- **Row context**: optional `protocol`, `criticality`, `data_lifetime_years`, `system`, `library`,
+  `client_offered_pqc`, type-checked when present. New control `data.inventory_context` (federal and nss): a
+  public-key row must state `protocol` and `criticality`, or the EO 14412 dates cannot be evaluated for it.
+- **Harvest-now-decrypt-later order**: `migration_priority` (report and per row): key establishment on critical
+  systems or long-lived data first, other key establishment second, signatures third.
+- **Measured TLS**: a `protocol: tls` key-establishment row that is classical although the probe offered a
+  post-quantum group (`client_offered_pqc: true`) fails `federal.tls_endpoints_support_pqc_kem` whatever is
+  attested. `tls_key_establishment_measured` counts the endpoints.
+- **Host evidence** (`host.crypto_policy`, `host.pqc_capable`, `host.openssl_version`): control
+  `host.pqc_not_disabled` reports a `NO-PQ` subpolicy, the RHEL 10.1+ opt-out from post-quantum algorithms.
+- **Rollout**: a federal or nss consumer must send `assessment_date` and put `protocol` and `criticality` on its
+  public-key rows before taking this release, or it will see new findings. The product collector change follows.
+
 ### Added — PQC Readiness (`pqc.main`) reports how far the migration has gone (2026-12-04)
 From an external coverage review: a federal inventory of one RSA-2048 key-establishment row with a recorded plan is
 compliant, and nothing in the report separated "planned" from "migrated". `compliant` keeps its meaning (permitted

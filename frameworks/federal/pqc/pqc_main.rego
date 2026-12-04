@@ -133,6 +133,8 @@
 #                                  clearing a row once its date has passed.
 #
 #   host.*                       — optional; source: the host collector
+#     When the block is supplied, control host.pqc_not_disabled is in scope
+#     and crypto_policy is required.
 #     crypto_policy                string — system-wide policy as printed by
 #                                  update-crypto-policies --show. A NO-PQ
 #                                  subpolicy (RHEL 10.1 and later, where
@@ -172,8 +174,8 @@
 #   source: nist
 #   domains: [us-federal, cryptography]
 #   coverage:
-#     checks: 25
-#     cited: 24
+#     checks: 29
+#     cited: 27
 #     density: orchestrator
 #     basis: role
 #     tested: true
@@ -1151,17 +1153,20 @@ _long_lived(item) if {
 	to_number(substring(_date_raw, 0, 4)) + item.data_lifetime_years > 2030
 }
 
-_priority(item) := "not applicable" if {
-	not _is_vulnerable(item.algorithm)
-} else := 1 if {
+_priority(item) := 1 if {
+	_is_vulnerable(item.algorithm)
 	item.usage == "key_establishment"
 	_critical(item)
 } else := 1 if {
+	_is_vulnerable(item.algorithm)
 	item.usage == "key_establishment"
 	_long_lived(item)
 } else := 2 if {
+	_is_vulnerable(item.algorithm)
 	item.usage == "key_establishment"
-} else := 3
+} else := 3 if {
+	_is_vulnerable(item.algorithm)
+} else := "not applicable"
 
 _priority_assets(tier) := sort([item.asset | some item in _valid_rows; _priority(item) == tier])
 
@@ -1199,6 +1204,14 @@ _tls_measured := {
 # hardening, "Using system-wide cryptographic policies"). A host that has opted out is a finding.
 _host := object.get(input, ["pqc", "host"], {})
 
+_host_supplied if object.get(input, ["pqc", "host"], null) != null
+
+_findings contains {"control": "host.pqc_not_disabled", "msg": msg} if {
+	_host_supplied
+	not is_string(object.get(_host, "crypto_policy", null))
+	msg := "PQC Evidence missing — input.pqc.host.crypto_policy not collected (whether post-quantum algorithms are switched off on this host was NOT evaluated)"
+}
+
 _host_types := {"crypto_policy": "string", "pqc_capable": "boolean", "openssl_version": "string"}
 
 _findings contains {"control": "data.input_contract_and_inventory_evidence", "msg": msg} if {
@@ -1214,7 +1227,7 @@ _findings contains {"control": "data.input_contract_and_inventory_evidence", "ms
 	not is_object(_host)
 }
 
-_findings contains {"control": "data.host_pqc_not_disabled", "msg": msg} if {
+_findings contains {"control": "host.pqc_not_disabled", "msg": msg} if {
 	is_string(_host.crypto_policy)
 	"NO-PQ" in {upper(trim_space(part)) | some part in split(_host.crypto_policy, ":")}
 	msg := sprintf(
@@ -1359,9 +1372,10 @@ default _profile := "not stated"
 _profile := _profile_raw if _profile_raw != null
 
 # Controls evaluated for the active profile. general: 7 attested booleans +
-# 8 data-driven controls = 15; federal: + 5 federal booleans, the
-# NIST-approved-only control and the inventory-context control = 22; nss:
-# + 4 CNSA booleans + the CNSA suite algorithm control = 27.
+# 7 data-driven controls = 14; federal: + 5 federal booleans, the
+# NIST-approved-only control and the inventory-context control = 21; nss:
+# + 4 CNSA booleans + the CNSA suite algorithm control = 26. One more in any
+# profile when host evidence is supplied.
 _base_controls := {
 	"inventory.complete", "inventory.refreshed_within_year",
 	"inventory.hndl_data_identified", "inventory.migration_plan_exists",
@@ -1370,7 +1384,7 @@ _base_controls := {
 	"data.input_contract_and_inventory_evidence", "data.unrecognised_algorithm",
 	"data.quantum_vulnerable_migration", "data.undersized_public_key",
 	"data.legacy_112_bit_hash", "data.disallowed_symmetric_or_hash",
-	"data.deadline_passed", "data.host_pqc_not_disabled",
+	"data.deadline_passed",
 }
 
 _federal_control_ids := {
@@ -1393,7 +1407,13 @@ default _nss_set := set()
 
 _nss_set := _nss_control_ids if _nss_profile
 
-_controls := (_base_controls | _federal_set) | _nss_set
+# The host control is in scope only when host evidence was supplied (an inventory from a CBOM or from many
+# hosts carries none); when it is supplied, a missing crypto_policy is a finding.
+default _host_set := set()
+
+_host_set := {"host.pqc_not_disabled"} if _host_supplied
+
+_controls := ((_base_controls | _federal_set) | _nss_set) | _host_set
 
 _controls_evaluated := count(_controls)
 

@@ -9,6 +9,7 @@ import data.pqc.main
 # quantum-vulnerable row reads migrated.
 
 _ok := {
+	"assessment_date": "2026-12-04",
 	"inventory": {"complete": true, "refreshed_within_year": true, "hndl_data_identified": true, "migration_plan_exists": true},
 	"agility": {"algorithms_replaceable": true, "library_inventory_maintained": true, "vendor_roadmaps_tracked": true},
 	"federal": {
@@ -21,7 +22,7 @@ _report(profile, rows) := r if {
 	r := main.compliance_report with input as {"pqc": object.union(_ok, {"profile": profile, "crypto_inventory": rows})}
 }
 
-_row(asset, alg, usage, planned) := {"asset": asset, "algorithm": alg, "usage": usage, "pqc_migration_planned": planned}
+_row(asset, alg, usage, planned) := {"asset": asset, "algorithm": alg, "usage": usage, "pqc_migration_planned": planned, "protocol": "tls", "criticality": "moderate"}
 
 test_classical_planned_is_compliant_but_in_transition if {
 	r := _report("federal", [_row("vpn", "RSA-2048", "key_establishment", true)])

@@ -26,7 +26,7 @@ attested := {"pqc": {
 
 with_inv(rows) := json.patch(attested, [{"op": "add", "path": "/pqc/crypto_inventory", "value": rows}])
 
-row(asset, alg, usage, planned) := {"asset": asset, "algorithm": alg, "usage": usage, "pqc_migration_planned": planned}
+row(asset, alg, usage, planned) := {"asset": asset, "algorithm": alg, "usage": usage, "pqc_migration_planned": planned, "protocol": "tls", "criticality": "moderate"}
 
 ok_row := row("api-gw", "ML-KEM-768", "key_establishment", false)
 
@@ -284,6 +284,7 @@ test_pending_standard_counted_not_flagged if {
 
 federal_attested := json.patch(attested, [
 	{"op": "replace", "path": "/pqc/profile", "value": "federal"},
+	{"op": "add", "path": "/pqc/assessment_date", "value": "2026-12-04"},
 	{"op": "add", "path": "/pqc/federal", "value": {
 		"key_establishment_migration_on_track": true,
 		"signature_migration_on_track": true,
@@ -423,7 +424,7 @@ test_contract_on_empty_input if {
 	r := main.compliance_report with input as {}
 	is_number(r.total_controls)
 	is_number(r.failed_controls)
-	r.total_controls == 13
+	r.total_controls == 14
 	r.failed_controls == r.total_controls
 	r.compliant == false
 	is_set(r.violations)
@@ -431,16 +432,16 @@ test_contract_on_empty_input if {
 
 test_contract_empty_input_federal_and_nss if {
 	rf := main.compliance_report with input as {"pqc": {"profile": "federal"}}
-	rf.total_controls == 19
-	rf.failed_controls == 19
+	rf.total_controls == 21
+	rf.failed_controls == 21
 	rn := main.compliance_report with input as {"pqc": {"profile": "nss"}}
-	rn.total_controls == 24
-	rn.failed_controls == 24
+	rn.total_controls == 26
+	rn.failed_controls == 26
 }
 
 test_contract_missing_inventory_fails_every_data_control if {
 	r := main.compliance_report with input as attested
-	r.failed_controls == 6
+	r.failed_controls == 7
 	every c in r.failed_control_ids {
 		startswith(c, "data.")
 	}
@@ -457,5 +458,5 @@ test_contract_counts_per_control_not_per_message if {
 test_contract_clean_has_zero_failed if {
 	r := main.compliance_report with input as with_inv([ok_row])
 	r.failed_controls == 0
-	r.total_controls == 13
+	r.total_controls == 14
 }

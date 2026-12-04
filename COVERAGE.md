@@ -2,7 +2,7 @@
 
 > **Generated** — do not edit by hand. Refresh with `python3 scripts/coverage_report.py > COVERAGE.md`
 
-**1000 of 1083 policy files have tests (92%).** 1750 test files, 83 policies still uncovered.
+**1000 of 1083 policy files have tests (92%).** 1751 test files, 83 policies still uncovered.
 
 ## How far each framework has been validated
 
