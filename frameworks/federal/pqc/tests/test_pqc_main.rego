@@ -16,6 +16,7 @@ import data.pqc.main
 # inventory already on PQC algorithms.
 base := {"pqc": {
 	"profile": "nss",
+	"assessment_date": "2026-12-04",
 	"inventory": {
 		"complete": true,
 		"refreshed_within_year": true,
@@ -23,10 +24,10 @@ base := {"pqc": {
 		"migration_plan_exists": true,
 	},
 	"crypto_inventory": [
-		{"asset": "api-gw", "algorithm": "ML-KEM-1024", "usage": "key_establishment", "pqc_migration_planned": false},
-		{"asset": "fw-signer", "algorithm": "ML-DSA-87", "usage": "signature", "pqc_migration_planned": false},
+		{"asset": "api-gw", "algorithm": "ML-KEM-1024", "usage": "key_establishment", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
+		{"asset": "fw-signer", "algorithm": "ML-DSA-87", "usage": "signature", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
 		{"asset": "db", "algorithm": "AES-256", "usage": "symmetric", "pqc_migration_planned": false},
-		{"asset": "tls-edge", "algorithm": "SecP384r1MLKEM1024", "usage": "key_establishment", "pqc_migration_planned": false},
+		{"asset": "tls-edge", "algorithm": "SecP384r1MLKEM1024", "usage": "key_establishment", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
 	],
 	"agility": {
 		"algorithms_replaceable": true,
@@ -300,10 +301,10 @@ test_unrecognized_profile_flagged if {
 # pqc-03: tooling-spelled vulnerable names classify as vulnerable.
 test_tooling_spellings_flagged if {
 	rows := [
-		{"asset": "tls-ffdhe", "algorithm": "ffdhe2048", "usage": "key_establishment", "pqc_migration_planned": false},
-		{"asset": "openssl-p256", "algorithm": "prime256v1", "usage": "key_establishment", "pqc_migration_planned": false},
-		{"asset": "ssh-ed", "algorithm": "EdDSA", "usage": "signature", "pqc_migration_planned": false},
-		{"asset": "bp-cert", "algorithm": "brainpoolP256r1", "usage": "signature", "pqc_migration_planned": false},
+		{"asset": "tls-ffdhe", "algorithm": "ffdhe2048", "usage": "key_establishment", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
+		{"asset": "openssl-p256", "algorithm": "prime256v1", "usage": "key_establishment", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
+		{"asset": "ssh-ed", "algorithm": "EdDSA", "usage": "signature", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
+		{"asset": "bp-cert", "algorithm": "brainpoolP256r1", "usage": "signature", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
 	]
 	inp := json.patch(general_base, [{"op": "add", "path": "/pqc/crypto_inventory", "value": rows}])
 	v := main.violations with input as inp
@@ -316,10 +317,10 @@ test_tooling_spellings_flagged if {
 # test_pqc_classification.rego).
 test_pqc_names_not_misclassified if {
 	rows := [
-		{"asset": "a1", "algorithm": "SLH-DSA-SHA2-128s", "usage": "signature", "pqc_migration_planned": false},
-		{"asset": "a2", "algorithm": "LMS", "usage": "signature", "pqc_migration_planned": false},
-		{"asset": "a3", "algorithm": "XMSS", "usage": "signature", "pqc_migration_planned": false},
-		{"asset": "a4", "algorithm": "X25519Kyber768Draft00", "usage": "key_establishment", "pqc_migration_planned": false},
+		{"asset": "a1", "algorithm": "SLH-DSA-SHA2-128s", "usage": "signature", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
+		{"asset": "a2", "algorithm": "LMS", "usage": "signature", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
+		{"asset": "a3", "algorithm": "XMSS", "usage": "signature", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
+		{"asset": "a4", "algorithm": "X25519Kyber768Draft00", "usage": "key_establishment", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
 	]
 	inp := json.patch(general_base, [{"op": "add", "path": "/pqc/crypto_inventory", "value": rows}])
 	count(main.violations) == 0 with input as inp
@@ -359,11 +360,11 @@ test_malformed_row_single_violation if {
 # pqc-06: controls_evaluated tracks the active profile.
 test_controls_evaluated_by_profile if {
 	rg := main.compliance_report with input as general_base
-	rg.controls_evaluated == 13
+	rg.controls_evaluated == 14
 	rf := main.compliance_report with input as federal_base
-	rf.controls_evaluated == 19
+	rf.controls_evaluated == 21
 	rn := main.compliance_report with input as base
-	rn.controls_evaluated == 24
+	rn.controls_evaluated == 26
 }
 
 # F1: a string "false" (truthy non-boolean) must NOT satisfy a boolean check.
@@ -389,8 +390,8 @@ test_non_array_inventory_flagged if {
 # F5: ElGamal / Curve25519 spellings and MD5 hashing are flagged.
 test_denylist_additions_flagged if {
 	rows := [
-		{"asset": "kms-legacy", "algorithm": "ElGamal-2048", "usage": "key_establishment", "pqc_migration_planned": false},
-		{"asset": "ssh-curve", "algorithm": "Curve25519", "usage": "key_establishment", "pqc_migration_planned": false},
+		{"asset": "kms-legacy", "algorithm": "ElGamal-2048", "usage": "key_establishment", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
+		{"asset": "ssh-curve", "algorithm": "Curve25519", "usage": "key_establishment", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
 		{"asset": "old-sum", "algorithm": "MD5", "usage": "hashing", "pqc_migration_planned": false},
 	]
 	inp := json.patch(general_base, [{"op": "add", "path": "/pqc/crypto_inventory", "value": rows}])

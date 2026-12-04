@@ -23027,6 +23027,9 @@ pqc,nss.acquisitions_require_cnsa,pqc-nss.acquisitions_require_cnsa,,compliance,
 pqc,nss.network_equipment_on_track,pqc-nss.network_equipment_on_track,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,nss.symmetric_cnsa_compliant,pqc-nss.symmetric_cnsa_compliant,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,data.cnsa_suite_algorithms,pqc-data.cnsa_suite_algorithms,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
+pqc,data.inventory_context,pqc-data.inventory_context,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
+pqc,data.deadline_passed,pqc-data.deadline_passed,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
+pqc,host.pqc_not_disabled,pqc-host.pqc_not_disabled,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pss_kubernetes,k8s_pss.main#1,pss_kubernetes-k8s_pss.main-1,PSS baseline (fail-closed): no pod manifest supplied at input.pod — nothing was evaluated,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
 pss_kubernetes,k8s_pss.main#2,pss_kubernetes-k8s_pss.main-2,PSS baseline (fail-closed): input.pod.spec.containers is not a non-empty list of container objects (or initContainers / ephemeralContainers is not a list of objects) — the containers were not evaluated,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
 pss_kubernetes,k8s_pss.main#3,pss_kubernetes-k8s_pss.main-3,PSS baseline (fail-closed): %s securityContext is not an object — its settings were not evaluated,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego

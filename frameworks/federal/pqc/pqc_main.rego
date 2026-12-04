@@ -1,4 +1,4 @@
-# Post-Quantum Cryptography (PQC) Readiness — v1.0
+# Post-Quantum Cryptography (PQC) Readiness — v1.1
 #
 # Sources (all verified 2026-10-06):
 #   FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA) — final Aug 2024
@@ -109,6 +109,41 @@
 #                        post_quantum_not_nist_approved | planned |
 #                        not_planned | not_applicable | unrecognised
 #
+#     Optional context on a row (v1.1). Each is checked for type when present;
+#     under the federal and nss profiles a public-key row must state protocol
+#     and criticality, because the EO 14412 dates apply to high-value and
+#     high-impact systems and cannot be evaluated without them:
+#         "protocol":            "tls" | "ssh" | "ike" | "x509" |
+#                                "code_signing" | "s_mime" | "other"
+#         "criticality":         "hva" | "high" | "moderate" | "low"
+#         "data_lifetime_years": number — how long the protected data must
+#                                stay confidential
+#         "system":              "<system identifier>"
+#         "library":             "<library or vendor>"
+#         "client_offered_pqc":  bool — on a measured TLS row: the probe
+#                                offered a post-quantum group, so a classical
+#                                result is the endpoint's choice
+#
+#   assessment_date              — "YYYY-MM-DD", the date the facts were
+#                                  collected. REQUIRED under federal and nss;
+#                                  the policy never reads the clock, so the
+#                                  same evidence always gives the same result.
+#                                  Deadlines are evaluated against it (control
+#                                  data.deadline_passed): a plan stops
+#                                  clearing a row once its date has passed.
+#
+#   host.*                       — optional; source: the host collector
+#     When the block is supplied, control host.pqc_not_disabled is in scope
+#     and crypto_policy is required.
+#     crypto_policy                string — system-wide policy as printed by
+#                                  update-crypto-policies --show. A NO-PQ
+#                                  subpolicy (RHEL 10.1 and later, where
+#                                  post-quantum algorithms are on by default)
+#                                  is a finding in every profile
+#     pqc_capable                  bool — the platform's cryptographic
+#                                  library can do ML-KEM (reported only)
+#     openssl_version              string (reported only)
+#
 #   agility.*                    — source: architecture review
 #     algorithms_replaceable       bool — crypto swappable without redesign
 #     library_inventory_maintained bool
@@ -132,15 +167,15 @@
 #     symmetric_cnsa_compliant       bool — AES-256, SHA-384/512 only
 
 # METADATA
-# title: "Post-Quantum Cryptography (PQC) Readiness — v1.0"
+# title: "Post-Quantum Cryptography (PQC) Readiness — v1.1"
 # custom:
 #   class: compliance
 #   framework: pqc
 #   source: nist
 #   domains: [us-federal, cryptography]
 #   coverage:
-#     checks: 25
-#     cited: 24
+#     checks: 29
+#     cited: 27
 #     density: orchestrator
 #     basis: role
 #     tested: true
@@ -926,6 +961,289 @@ _findings contains {"control": "data.cnsa_suite_algorithms", "msg": msg} if {
 	)
 }
 
+# ── Inventory context, assessment date, deadlines, host evidence (v1.1) ─────
+
+_protocols := {"tls", "ssh", "ike", "x509", "code_signing", "s_mime", "other"}
+
+_criticalities := {"hva", "high", "moderate", "low"}
+
+_row_enums := {"protocol": _protocols, "criticality": _criticalities}
+
+_findings contains {"control": "data.input_contract_and_inventory_evidence", "msg": msg} if {
+	some i, item in _inv_rows
+	is_object(item)
+	some field, allowed in _row_enums
+	value := object.get(item, field, null)
+	value != null
+	count({value} & allowed) == 0
+	msg := sprintf(
+		"PQC Input Contract: evidence invalid — crypto_inventory[%v].%s is %v; it must be one of %s",
+		[i, field, value, concat("|", sort(allowed))],
+	)
+}
+
+_row_types := {"data_lifetime_years": "number", "system": "string", "library": "string", "client_offered_pqc": "boolean"}
+
+_findings contains {"control": "data.input_contract_and_inventory_evidence", "msg": msg} if {
+	some i, item in _inv_rows
+	is_object(item)
+	some field, want in _row_types
+	value := object.get(item, field, null)
+	value != null
+	type_name(value) != want
+	msg := sprintf(
+		"PQC Input Contract: evidence invalid — crypto_inventory[%v].%s is not a %s (got %v)",
+		[i, field, want, type_name(value)],
+	)
+}
+
+_findings contains {"control": "data.input_contract_and_inventory_evidence", "msg": msg} if {
+	some i, item in _inv_rows
+	is_object(item)
+	is_number(item.data_lifetime_years)
+	item.data_lifetime_years < 0
+	msg := sprintf("PQC Input Contract: evidence invalid — crypto_inventory[%v].data_lifetime_years is negative", [i])
+}
+
+# Federal and NSS: the EO 14412 dates fall on high-value and high-impact systems, key establishment first.
+# A public-key row that does not say what protocol it serves and how critical its system is cannot be
+# placed against those dates, so it is reported.
+_findings contains {"control": "data.inventory_context", "msg": msg} if {
+	_federal_profile
+	some item in _public_key_rows
+	missing := [field | some field in ["protocol", "criticality"]; object.get(item, field, null) == null]
+	count(missing) > 0
+	msg := sprintf(
+		"PQC EO 14412 (profile %v): Asset '%s' ('%s') does not state %s — the 2030-12-31 key-establishment and 2031-12-31 signature dates apply to high-value and high-impact systems and were NOT evaluated for this row",
+		[input.pqc.profile, item.asset, item.algorithm, concat(" or ", missing)],
+	)
+}
+
+# The assessment date is supplied with the evidence. The policy does not read the clock.
+_date_raw := object.get(input, ["pqc", "assessment_date"], null)
+
+_date_valid if {
+	is_string(_date_raw)
+	regex.match(`^\d{4}-\d{2}-\d{2}$`, _date_raw)
+	time.parse_ns("2006-01-02", _date_raw) > 0
+}
+
+_findings contains {"control": "data.input_contract_and_inventory_evidence", "msg": msg} if {
+	_federal_profile
+	_date_raw == null
+	msg := "PQC Evidence missing — input.pqc.assessment_date not collected (YYYY-MM-DD): the deadline checks were NOT evaluated"
+}
+
+_findings contains {"control": "data.input_contract_and_inventory_evidence", "msg": msg} if {
+	_date_raw != null
+	not _date_valid
+	msg := sprintf("PQC Input Contract: evidence invalid — assessment_date %v is not a YYYY-MM-DD date (the deadline checks were NOT evaluated)", [_date_raw])
+}
+
+# ISO dates compare as strings. "After 2030" in the sources is the day after 2030-12-31.
+_after(deadline) if {
+	_date_valid
+	_date_raw > deadline
+}
+
+_critical(item) if item.criticality in {"hva", "high"}
+
+# NIST IR 8547 Tables 2 and 4: quantum-vulnerable public-key algorithms are disallowed after 2035. A plan
+# no longer clears the row.
+_findings contains {"control": "data.deadline_passed", "msg": msg} if {
+	_after("2035-12-31")
+	some item in _valid_rows
+	_is_vulnerable(item.algorithm)
+	msg := sprintf(
+		"PQC NIST IR 8547: Asset '%s' still uses quantum-vulnerable algorithm '%s' on %s; these algorithms are disallowed after 2035 and a migration plan does not clear it",
+		[item.asset, item.algorithm, _date_raw],
+	)
+}
+
+# IR 8547 §4.1.3: 112-bit hashes are disallowed from 2030.
+_findings contains {"control": "data.deadline_passed", "msg": msg} if {
+	_after("2030-12-31")
+	some item in _valid_rows
+	_has_class(item.algorithm, "legacy112")
+	msg := sprintf(
+		"PQC NIST IR 8547 §4.1.3: Asset '%s' still uses the 112-bit-security hash '%s' on %s; it is disallowed after 2030 and a migration plan does not clear it",
+		[item.asset, item.algorithm, _date_raw],
+	)
+}
+
+# EO 14412 / OMB M-26-15: high-value and high-impact systems, key establishment by 2030-12-31 and digital
+# signatures by 2031-12-31.
+_federal_deadline := {"key_establishment": "2030-12-31", "signature": "2031-12-31"}
+
+_findings contains {"control": "data.deadline_passed", "msg": msg} if {
+	_federal_profile
+	some item in _valid_rows
+	_is_vulnerable(item.algorithm)
+	_critical(item)
+	deadline := _federal_deadline[item.usage]
+	_after(deadline)
+	msg := sprintf(
+		"PQC EO 14412 (profile %v): Asset '%s' on a %s system still uses quantum-vulnerable '%s' for %s on %s, after the %s date; a migration plan does not clear it",
+		[input.pqc.profile, item.asset, item.criticality, item.algorithm, item.usage, _date_raw, deadline],
+	)
+}
+
+# CNSSP 15 as reported in the NSA CNSA 2.0 FAQ Ver. 2.2: CNSA 2.0 algorithms mandated for use by 2031-12-31.
+_findings contains {"control": "data.deadline_passed", "msg": msg} if {
+	_nss_profile
+	_after("2031-12-31")
+	some item in _valid_rows
+	_is_vulnerable(item.algorithm)
+	msg := sprintf(
+		"PQC CNSA 2.0 (CNSSP 15): Asset '%s' still uses the classical algorithm '%s' on %s; CNSA 2.0 algorithms are mandated for use by 2031-12-31",
+		[item.asset, item.algorithm, _date_raw],
+	)
+}
+
+_deadline_table := [
+	{"date": "2027-01-01", "applies_to": "nss", "what": "CNSA 2.0 algorithms required in all new NSS acquisitions (attested: nss.acquisitions_require_cnsa)"},
+	{"date": "2030-01-02", "applies_to": "federal", "what": "TLS 1.3 or a successor on every endpoint (attested: federal.tls_1_3_supported)"},
+	{"date": "2030-12-31", "applies_to": "federal", "what": "post-quantum key establishment on high-value and high-impact systems"},
+	{"date": "2030-12-31", "applies_to": "all", "what": "112-bit-security hashes disallowed; quantum-vulnerable public-key algorithms deprecated"},
+	{"date": "2031-12-31", "applies_to": "federal", "what": "post-quantum digital signatures on high-value and high-impact systems"},
+	{"date": "2031-12-31", "applies_to": "nss", "what": "CNSA 2.0 algorithms mandated for use"},
+	{"date": "2035-12-31", "applies_to": "all", "what": "quantum-vulnerable public-key algorithms disallowed"},
+]
+
+_deadline_applies(d) if d.applies_to == "all"
+
+_deadline_applies(d) if {
+	d.applies_to == "federal"
+	_federal_profile
+}
+
+_deadline_applies(d) if {
+	d.applies_to == "nss"
+	_nss_profile
+}
+
+_deadline_status(d) := "not evaluated" if {
+	not _date_valid
+} else := "passed" if {
+	_date_raw > d.date
+} else := "ahead"
+
+_days_remaining(d) := "not evaluated" if {
+	not _date_valid
+} else := round((time.parse_ns("2006-01-02", d.date) - time.parse_ns("2006-01-02", _date_raw)) / 86400000000000)
+
+_deadlines := [object.union(d, {"status": _deadline_status(d), "days_remaining": _days_remaining(d)}) |
+	some d in _deadline_table
+	_deadline_applies(d)
+]
+
+default _assessment_date := "not supplied"
+
+_assessment_date := _date_raw if _date_valid
+
+# Harvest-now-decrypt-later order for the rows still to migrate. Key establishment comes first because
+# traffic recorded today can be decrypted later; a signature cannot be forged backwards in time.
+#   1  key establishment on a high-value or high-impact system, or protecting data that must stay
+#      confidential past 2030-12-31 (assessment year + data_lifetime_years > 2030)
+#   2  any other key establishment
+#   3  signatures and everything else
+_long_lived(item) if {
+	_date_valid
+	is_number(item.data_lifetime_years)
+	to_number(substring(_date_raw, 0, 4)) + item.data_lifetime_years > 2030
+}
+
+_priority(item) := 1 if {
+	_is_vulnerable(item.algorithm)
+	item.usage == "key_establishment"
+	_critical(item)
+} else := 1 if {
+	_is_vulnerable(item.algorithm)
+	item.usage == "key_establishment"
+	_long_lived(item)
+} else := 2 if {
+	_is_vulnerable(item.algorithm)
+	item.usage == "key_establishment"
+} else := 3 if {
+	_is_vulnerable(item.algorithm)
+} else := "not applicable"
+
+_priority_assets(tier) := sort([item.asset | some item in _valid_rows; _priority(item) == tier])
+
+_migration_priority := {
+	"tier_1_key_establishment_critical_or_long_lived": count(_priority_assets(1)),
+	"tier_2_key_establishment": count(_priority_assets(2)),
+	"tier_3_signature_and_other": count(_priority_assets(3)),
+	"tier_1_assets": _priority_assets(1),
+}
+
+# Measured TLS key establishment: rows the collector filed with protocol "tls". Under federal and nss a
+# classical result from a probe that offered a post-quantum group is evidence against the endpoint,
+# whatever federal.tls_endpoints_support_pqc_kem attests.
+_tls_rows := [item | some item in _valid_rows; item.protocol == "tls"; item.usage == "key_establishment"]
+
+_findings contains {"control": "federal.tls_endpoints_support_pqc_kem", "msg": msg} if {
+	_federal_profile
+	some item in _tls_rows
+	_is_vulnerable(item.algorithm)
+	item.client_offered_pqc == true
+	msg := sprintf(
+		"PQC OMB M-26-15: measured — TLS endpoint '%s' negotiated the classical group '%s' with a client that offered a post-quantum group",
+		[item.asset, item.algorithm],
+	)
+}
+
+_tls_measured := {
+	"endpoints": count(_tls_rows),
+	"post_quantum_or_hybrid": count([item | some item in _tls_rows; _is_pqc(item.algorithm)]),
+	"quantum_vulnerable": count([item | some item in _tls_rows; _is_vulnerable(item.algorithm)]),
+}
+
+# Host evidence. RHEL 10.1 and later enable post-quantum algorithms in every predefined system-wide
+# cryptographic policy; the NO-PQ subpolicy switches them off (Red Hat Enterprise Linux 10, Security
+# hardening, "Using system-wide cryptographic policies"). A host that has opted out is a finding.
+_host := object.get(input, ["pqc", "host"], {})
+
+_host_supplied if object.get(input, ["pqc", "host"], null) != null
+
+_findings contains {"control": "host.pqc_not_disabled", "msg": msg} if {
+	_host_supplied
+	not is_string(object.get(_host, "crypto_policy", null))
+	msg := "PQC Evidence missing — input.pqc.host.crypto_policy not collected (whether post-quantum algorithms are switched off on this host was NOT evaluated)"
+}
+
+_host_types := {"crypto_policy": "string", "pqc_capable": "boolean", "openssl_version": "string"}
+
+_findings contains {"control": "data.input_contract_and_inventory_evidence", "msg": msg} if {
+	is_object(_host)
+	some field, want in _host_types
+	value := object.get(_host, field, null)
+	value != null
+	type_name(value) != want
+	msg := sprintf("PQC Input Contract: evidence invalid — host.%s is not a %s (got %v)", [field, want, type_name(value)])
+}
+
+_findings contains {"control": "data.input_contract_and_inventory_evidence", "msg": "PQC Input Contract: evidence invalid — host must be an object"} if {
+	not is_object(_host)
+}
+
+_findings contains {"control": "host.pqc_not_disabled", "msg": msg} if {
+	is_string(_host.crypto_policy)
+	"NO-PQ" in {upper(trim_space(part)) | some part in split(_host.crypto_policy, ":")}
+	msg := sprintf(
+		"PQC host evidence: the system-wide cryptographic policy is '%s' — the NO-PQ subpolicy switches post-quantum algorithms off on this host",
+		[_host.crypto_policy],
+	)
+}
+
+_host_report := {
+	"crypto_policy": object.get(_host, "crypto_policy", "not collected"),
+	"pqc_capable": object.get(_host, "pqc_capable", "not collected"),
+	"openssl_version": object.get(_host, "openssl_version", "not collected"),
+} if {
+	is_object(_host)
+} else := {"crypto_policy": "not collected", "pqc_capable": "not collected", "openssl_version": "not collected"}
+
 # ── Report ───────────────────────────────────────────────────────────────────
 
 # Inventory posture summary — how much of the supplied crypto inventory is
@@ -962,6 +1280,7 @@ _inventory_classification := [{
 	"not_nist_approved": _not_nist_approved_flag(item.algorithm),
 	"public_key_bits": _public_key_bits(item.algorithm),
 	"migration_state": _migration_state(item),
+	"migration_priority": _priority(item),
 } |
 	some item in _valid_rows
 ]
@@ -1053,9 +1372,10 @@ default _profile := "not stated"
 _profile := _profile_raw if _profile_raw != null
 
 # Controls evaluated for the active profile. general: 7 attested booleans +
-# 6 data-driven controls = 13; federal: + 5 federal booleans + the
-# NIST-approved-only control = 19; nss: + 4 CNSA booleans + the CNSA suite
-# algorithm control = 24.
+# 7 data-driven controls = 14; federal: + 5 federal booleans, the
+# NIST-approved-only control and the inventory-context control = 21; nss:
+# + 4 CNSA booleans + the CNSA suite algorithm control = 26. One more in any
+# profile when host evidence is supplied.
 _base_controls := {
 	"inventory.complete", "inventory.refreshed_within_year",
 	"inventory.hndl_data_identified", "inventory.migration_plan_exists",
@@ -1064,12 +1384,13 @@ _base_controls := {
 	"data.input_contract_and_inventory_evidence", "data.unrecognised_algorithm",
 	"data.quantum_vulnerable_migration", "data.undersized_public_key",
 	"data.legacy_112_bit_hash", "data.disallowed_symmetric_or_hash",
+	"data.deadline_passed",
 }
 
 _federal_control_ids := {
 	"federal.key_establishment_migration_on_track", "federal.signature_migration_on_track",
 	"federal.tls_endpoints_support_pqc_kem", "federal.contractor_fips_pqc_required",
-	"federal.tls_1_3_supported", "data.nist_approved_only",
+	"federal.tls_1_3_supported", "data.nist_approved_only", "data.inventory_context",
 }
 
 _nss_control_ids := {
@@ -1086,7 +1407,13 @@ default _nss_set := set()
 
 _nss_set := _nss_control_ids if _nss_profile
 
-_controls := (_base_controls | _federal_set) | _nss_set
+# The host control is in scope only when host evidence was supplied (an inventory from a CBOM or from many
+# hosts carries none); when it is supplied, a missing crypto_policy is a finding.
+default _host_set := set()
+
+_host_set := {"host.pqc_not_disabled"} if _host_supplied
+
+_controls := ((_base_controls | _federal_set) | _nss_set) | _host_set
 
 _controls_evaluated := count(_controls)
 
@@ -1108,7 +1435,7 @@ _failed_controls := count(_failed_control_ids & _controls)
 
 compliance_report := {
 	"framework": "Post-Quantum Cryptography Readiness",
-	"version": "1.0",
+	"version": "1.1",
 	"sources": [
 		"FIPS 203/204/205 (Aug 2024)",
 		"NIST SP 800-208",
@@ -1144,6 +1471,11 @@ compliance_report := {
 	"readiness_state": _readiness_state,
 	"migration_complete": _migration_complete,
 	"migration_progress": _migration_progress,
+	"migration_priority": _migration_priority,
+	"assessment_date": _assessment_date,
+	"deadlines": _deadlines,
+	"tls_key_establishment_measured": _tls_measured,
+	"host": _host_report,
 	"violations": violations,
 	"violation_count": count(violations),
 	"compliant": compliant,

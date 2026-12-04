@@ -10,7 +10,7 @@ import data.pqc.main_test.base
 import data.pqc.main_test.federal_base
 import data.pqc.main_test.general_base
 
-_row(alg, usage) := {"asset": concat("", ["a-", alg]), "algorithm": alg, "usage": usage, "pqc_migration_planned": true}
+_row(alg, usage) := {"asset": concat("", ["a-", alg]), "algorithm": alg, "usage": usage, "pqc_migration_planned": true, "protocol": "tls", "criticality": "moderate"}
 
 _with(fixture, rows) := json.patch(fixture, [{"op": "add", "path": "/pqc/crypto_inventory", "value": rows}])
 
@@ -81,7 +81,7 @@ test_missing_or_null_profile_is_a_finding if {
 		r := main.compliance_report with input as {"pqc": p}
 		r.compliant == false
 		r.profile == "not stated"
-		r.controls_evaluated == 13
+		r.controls_evaluated == 14
 		_hits(r.violations, "input.pqc.profile not collected") == 1
 		r.violation_count == 1
 	}

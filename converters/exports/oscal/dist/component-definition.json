@@ -541580,7 +541580,7 @@
      {
       "uuid": "7be60c14-680d-5cbb-9891-c6a2e637a385",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/pqc.json",
-      "description": "Controls of pqc evaluated by the Rego Policy Libraries (97 controls, 2 Rego modules).",
+      "description": "Controls of pqc evaluated by the Rego Policy Libraries (100 controls, 2 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -543997,6 +543997,81 @@
          {
           "name": "label",
           "value": "data.cnsa_suite_algorithms"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pqc.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/pqc/pqc_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "971ed842-5c35-5f63-8f45-624ef0f004fd",
+        "control-id": "pqc-data.inventory_context",
+        "description": "Evaluated by Rego package pqc.main (frameworks/federal/pqc/pqc_main.rego): Implemented by a Rego rule in frameworks/federal/pqc/pqc_main.rego (package pqc.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "data.inventory_context"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pqc.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/pqc/pqc_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6a646a01-4645-57ab-8b0d-66a747950c0a",
+        "control-id": "pqc-data.deadline_passed",
+        "description": "Evaluated by Rego package pqc.main (frameworks/federal/pqc/pqc_main.rego): Implemented by a Rego rule in frameworks/federal/pqc/pqc_main.rego (package pqc.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "data.deadline_passed"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pqc.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/pqc/pqc_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "22a18a56-60d5-59de-8afb-95144d0b831c",
+        "control-id": "pqc-host.pqc_not_disabled",
+        "description": "Evaluated by Rego package pqc.main (frameworks/federal/pqc/pqc_main.rego): Implemented by a Rego rule in frameworks/federal/pqc/pqc_main.rego (package pqc.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "host.pqc_not_disabled"
          },
          {
           "name": "rego-package",
