@@ -23022,7 +23022,7 @@ pqc,NIST CSWP 39 Input Contract,pqc-NIST-CSWP-39-Input-Contract,input.pqc.cswp39
 pqc,NIST CSWP 39 FAIL-CLOSED,pqc-NIST-CSWP-39-FAIL-CLOSED,no crypto-agility practice attestations supplied (input.pqc.cswp39.practices is absent) — every applicable practice is reported unattested,compliance,nist,us-federal cryptography,pqc.cswp39,frameworks/federal/pqc/cswp39_crypto_agility.rego
 pqc,pqc.cswp39#1,pqc-pqc.cswp39-1,%v (pqc.cswp39.%v undeclared),compliance,nist,us-federal cryptography,pqc.cswp39,frameworks/federal/pqc/cswp39_crypto_agility.rego
 pqc,pqc.cswp39#2,pqc-pqc.cswp39-2,NIST CSWP 39 §%v (%v): %v — not attested,compliance,nist,us-federal cryptography,pqc.cswp39,frameworks/federal/pqc/cswp39_crypto_agility.rego
-pqc,data.input_contract_and_inventory_evidence,pqc-data.input_contract_and_inventory_evidence,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
+pqc,data.input_contract_and_inventory_evidence,pqc-data.input_contract_and_inventory_evidence,"PQC Evidence missing — input.pqc.profile not collected: state general, federal or nss (only the general checks were evaluated; the federal and CNSA 2.0 checks were NOT)",compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,inventory.complete,pqc-inventory.complete,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,inventory.refreshed_within_year,pqc-inventory.refreshed_within_year,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,inventory.hndl_data_identified,pqc-inventory.hndl_data_identified,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
@@ -23039,11 +23039,13 @@ pqc,agility.vendor_roadmaps_tracked,pqc-agility.vendor_roadmaps_tracked,,complia
 pqc,federal.key_establishment_migration_on_track,pqc-federal.key_establishment_migration_on_track,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,federal.signature_migration_on_track,pqc-federal.signature_migration_on_track,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,federal.tls_endpoints_support_pqc_kem,pqc-federal.tls_endpoints_support_pqc_kem,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
+pqc,federal.tls_1_3_supported,pqc-federal.tls_1_3_supported,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,federal.contractor_fips_pqc_required,pqc-federal.contractor_fips_pqc_required,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,nss.sw_fw_signing_cnsa,pqc-nss.sw_fw_signing_cnsa,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,nss.acquisitions_require_cnsa,pqc-nss.acquisitions_require_cnsa,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,nss.network_equipment_on_track,pqc-nss.network_equipment_on_track,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,nss.symmetric_cnsa_compliant,pqc-nss.symmetric_cnsa_compliant,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
+pqc,data.cnsa_suite_algorithms,pqc-data.cnsa_suite_algorithms,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pss_kubernetes,k8s_pss.main#1,pss_kubernetes-k8s_pss.main-1,PSS baseline (fail-closed): no pod manifest supplied at input.pod — nothing was evaluated,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
 pss_kubernetes,k8s_pss.main#2,pss_kubernetes-k8s_pss.main-2,PSS baseline (fail-closed): input.pod.spec.containers is not a non-empty list of container objects (or initContainers / ephemeralContainers is not a list of objects) — the containers were not evaluated,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
 pss_kubernetes,k8s_pss.main#3,pss_kubernetes-k8s_pss.main-3,PSS baseline (fail-closed): %s securityContext is not an object — its settings were not evaluated,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego

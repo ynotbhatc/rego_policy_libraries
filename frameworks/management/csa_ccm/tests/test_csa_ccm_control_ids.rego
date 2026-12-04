@@ -793,24 +793,19 @@ _entries := [{"id": id, "domain": p[0], "group": p[1], "fact": p[2]} |
 # The fixture: every fact of the table, boolean true.
 _all_true := object.union_n([{"csa_ccm": {e.domain: {e.group: {e.fact: true}}}} | some e in _entries])
 
-# The same fixture built the slow way (three nested comprehensions over the table). It is kept only to prove the
-# merge above builds the same document: on OPA 1.10.0 it took about 30 s per test that read it, which crossed the
-# CI test timeout.
-_all_true_nested := {"csa_ccm": {d: {g: {f: true |
-	some e in _entries
-	e.domain == d
-	e.group == g
-	f := e.fact
-} |
-	some e in _entries
-	e.domain == d
-	g := e.group
-} |
-	some e in _entries
-	d := e.domain
-}}
+# The merge above must build exactly the table: every entry's fact is there and true, and there is no leaf that
+# is not an entry. Both are checked in one pass over the table. (Comparing with the same document built by three
+# nested comprehensions took over 30 s on OPA 1.10.0 and crossed the CI test timeout.)
+test_the_fixture_holds_every_entry if {
+	every e in _entries {
+		_all_true.csa_ccm[e.domain][e.group][e.fact] == true
+	}
+}
 
-test_the_fixture_is_the_nested_table if _all_true == _all_true_nested
+test_the_fixture_holds_nothing_else if {
+	leaves := count([1 | some d, groups in _all_true.csa_ccm; some g, facts in groups; some f, _ in facts])
+	leaves == count({[e.domain, e.group, e.fact] | some e in _entries})
+}
 
 _slice(xs, i, n) := [x | some j, x in xs; j % n == i]
 

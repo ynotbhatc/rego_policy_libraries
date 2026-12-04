@@ -26,7 +26,7 @@ base := {"pqc": {
 		{"asset": "api-gw", "algorithm": "ML-KEM-1024", "usage": "key_establishment", "pqc_migration_planned": false},
 		{"asset": "fw-signer", "algorithm": "ML-DSA-87", "usage": "signature", "pqc_migration_planned": false},
 		{"asset": "db", "algorithm": "AES-256", "usage": "symmetric", "pqc_migration_planned": false},
-		{"asset": "tls-edge", "algorithm": "X25519MLKEM768", "usage": "key_establishment", "pqc_migration_planned": false},
+		{"asset": "tls-edge", "algorithm": "SecP384r1MLKEM1024", "usage": "key_establishment", "pqc_migration_planned": false},
 	],
 	"agility": {
 		"algorithms_replaceable": true,
@@ -38,6 +38,7 @@ base := {"pqc": {
 		"signature_migration_on_track": true,
 		"tls_endpoints_support_pqc_kem": true,
 		"contractor_fips_pqc_required": true,
+		"tls_1_3_supported": true,
 	},
 	"nss": {
 		"sw_fw_signing_cnsa": true,
@@ -202,7 +203,7 @@ test_federal_profile_fires_federal if {
 # ── Data-driven algorithm checks ─────────────────────────────────────────────
 
 test_vulnerable_algorithm_flagged if {
-	inp := json.patch(base, [{"op": "add", "path": "/pqc/crypto_inventory/-", "value": {
+	inp := json.patch(general_base, [{"op": "add", "path": "/pqc/crypto_inventory/-", "value": {
 		"asset": "legacy-vpn",
 		"algorithm": "RSA-2048",
 		"usage": "key_establishment",
@@ -216,7 +217,7 @@ test_vulnerable_algorithm_flagged if {
 }
 
 test_vulnerable_with_planned_migration_not_flagged if {
-	inp := json.patch(base, [{"op": "add", "path": "/pqc/crypto_inventory/-", "value": {
+	inp := json.patch(general_base, [{"op": "add", "path": "/pqc/crypto_inventory/-", "value": {
 		"asset": "legacy-vpn",
 		"algorithm": "ECDSA-P256",
 		"usage": "signature",
@@ -255,8 +256,8 @@ test_malformed_inventory_row_flagged if {
 }
 
 test_symmetric_not_flagged_as_vulnerable if {
-	# AES-128 symmetric: not a public-key usage, base checks don't flag it.
-	inp := json.patch(base, [{"op": "add", "path": "/pqc/crypto_inventory/-", "value": {
+	# AES-128 symmetric: not a public-key usage, the general checks don't flag it (the nss profile does: CNSA asks for AES-256).
+	inp := json.patch(general_base, [{"op": "add", "path": "/pqc/crypto_inventory/-", "value": {
 		"asset": "cache",
 		"algorithm": "AES-128",
 		"usage": "symmetric",
@@ -270,7 +271,7 @@ test_symmetric_not_flagged_as_vulnerable if {
 # pqc-01: a non-boolean truthy pqc_migration_planned must NOT suppress the
 # vulnerable-algorithm violation.
 test_string_migration_planned_still_flagged if {
-	inp := json.patch(base, [{"op": "add", "path": "/pqc/crypto_inventory/-", "value": {
+	inp := json.patch(general_base, [{"op": "add", "path": "/pqc/crypto_inventory/-", "value": {
 		"asset": "legacy-vpn",
 		"algorithm": "RSA-2048",
 		"usage": "key_establishment",
@@ -304,7 +305,7 @@ test_tooling_spellings_flagged if {
 		{"asset": "ssh-ed", "algorithm": "EdDSA", "usage": "signature", "pqc_migration_planned": false},
 		{"asset": "bp-cert", "algorithm": "brainpoolP256r1", "usage": "signature", "pqc_migration_planned": false},
 	]
-	inp := json.patch(base, [{"op": "add", "path": "/pqc/crypto_inventory", "value": rows}])
+	inp := json.patch(general_base, [{"op": "add", "path": "/pqc/crypto_inventory", "value": rows}])
 	v := main.violations with input as inp
 	count(v) == 4
 }
@@ -360,9 +361,9 @@ test_controls_evaluated_by_profile if {
 	rg := main.compliance_report with input as general_base
 	rg.controls_evaluated == 13
 	rf := main.compliance_report with input as federal_base
-	rf.controls_evaluated == 18
+	rf.controls_evaluated == 19
 	rn := main.compliance_report with input as base
-	rn.controls_evaluated == 22
+	rn.controls_evaluated == 24
 }
 
 # F1: a string "false" (truthy non-boolean) must NOT satisfy a boolean check.
@@ -392,7 +393,7 @@ test_denylist_additions_flagged if {
 		{"asset": "ssh-curve", "algorithm": "Curve25519", "usage": "key_establishment", "pqc_migration_planned": false},
 		{"asset": "old-sum", "algorithm": "MD5", "usage": "hashing", "pqc_migration_planned": false},
 	]
-	inp := json.patch(base, [{"op": "add", "path": "/pqc/crypto_inventory", "value": rows}])
+	inp := json.patch(general_base, [{"op": "add", "path": "/pqc/crypto_inventory", "value": rows}])
 	v := main.violations with input as inp
 	count(v) == 3
 }
@@ -419,16 +420,16 @@ test_freetext_algorithm_malformed if {
 test_empty_input_fails_closed if {
 	not main.compliant with input as {}
 
-	# 7 base boolean controls + crypto_inventory evidence missing;
-	# profile-gated rules do not fire.
-	count(main.violations) == 8 with input as {}
+	# 7 base boolean controls + crypto_inventory evidence missing + profile
+	# not stated; profile-gated rules do not fire.
+	count(main.violations) == 9 with input as {}
 }
 
 test_empty_input_report_populated if {
 	r := main.compliance_report with input as {}
 	r.compliant == false
-	r.violation_count == 8
-	r.profile == "general"
+	r.violation_count == 9
+	r.profile == "not stated"
 	r.inventory_assets_total == 0
 }
 
@@ -490,7 +491,8 @@ _needing_rows := [
 	{"asset": "old-sum", "algorithm": "SHA-224", "usage": "hashing"},
 ]
 
-_with_row(row) := json.patch(base, [{"op": "add", "path": "/pqc/crypto_inventory/-", "value": row}])
+# The general profile: these rows test the migration flag, not the CNSA suite check of the nss profile.
+_with_row(row) := json.patch(general_base, [{"op": "add", "path": "/pqc/crypto_inventory/-", "value": row}])
 
 test_migration_flag_required_on_rows_that_need_migration if {
 	every row in _needing_rows {

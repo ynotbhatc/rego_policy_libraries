@@ -22,9 +22,20 @@
 #     migrate key establishment to PQC by 2030-12-31 and digital signatures
 #     by 2031-12-31; FAR rule to bind covered contractors to FIPS PQC
 #   NSA CNSA 2.0 (National Security Systems): ML-KEM-1024, ML-DSA-87,
-#     AES-256, SHA-384/512; new NSS acquisitions must support CNSA 2.0
-#     from 2027-01-01; networking equipment exclusive-use by 2030; full
-#     migration 2033 (NSM-10 backstop 2035)
+#     AES-256, SHA-384/512, LMS, XMSS; CNSA 1.0: RSA/DH >= 3072, ECDH/ECDSA
+#     P-384, SHA-384, AES-256 — both lists re-verified 2026-12-03 against
+#     NSA advisory PP-26-4956 (December 2026), Appendix Tables I and II
+#     (CNSS Policy 15), and NSA's draft-becker-cnsa2-tls-profile-06 §3.
+#     Dates, from the NSA CNSA 2.0 FAQ Ver. 2.2 (PP-26-3194, October 2026,
+#     "Timeframe", read 2026-12-03), which reports CNSSP 15: CNSA 2.0
+#     algorithms required in all new NSS acquisitions by 2027-01-01; NSS
+#     equipment and services that cannot support CNSA 2.0 phased out by
+#     2030-12-31; CNSA 2.0 algorithms mandated for use by 2031-12-31
+#     (NSM-10 goal 2035). The same FAQ: SLH-DSA "is not part of CNSA";
+#     HashML-DSA is not allowed "at the present time"; a hybrid is "CNSA
+#     2.0 compliant" only as the solution NSA identified
+#   Re-verified 2026-12-03 against the documents: IR 8547 final (Tables 2, 4,
+#     8, §3.2, §4.1.3), EO 14412 Sec. 4(b) and 6(c), OMB M-26-15 §4 and §5
 #
 # Spine context (public crosswalk, docs/CONTROL_CORRELATION_PATTERN.md):
 # PQC obligations land on the 800-53 cryptographic controls the spine
@@ -44,15 +55,18 @@
 # Fail-closed: every boolean fact must be affirmatively true, and the
 # crypto_inventory must be present, a non-empty array, and every row must
 # classify. Empty input yields the 7 base boolean violations plus "evidence
-# missing — input.pqc.crypto_inventory not collected" (profile-gated
-# sections require the profile).
+# missing — input.pqc.crypto_inventory not collected" and "evidence missing
+# — input.pqc.profile not collected" (profile-gated sections require the
+# profile).
 #
 # Input contract — input.pqc.*
 #
-#   profile                      — "general" | "federal" | "nss"
+#   profile                      — REQUIRED: "general" | "federal" | "nss"
+#                                  (absent or null is a finding)
 #     general : inventory, algorithm, and agility checks only
 #     federal : + EO 14412 / OMB M-26-15 / NIST IR 8547 timeline checks
-#     nss     : + all federal checks + CNSA 2.0 checks
+#     nss     : + all federal checks + CNSA 2.0 checks, including the
+#               inventory itself against the CNSA 2.0 and 1.0 algorithm lists
 #
 #   inventory.*                  — source: CBOM/discovery tooling + program records
 #     complete                     bool — automated cryptographic inventory
@@ -87,12 +101,17 @@
 #     key_establishment_migration_on_track   bool — PQC KEM by 2030-12-31
 #     signature_migration_on_track           bool — PQC signatures by 2031-12-31
 #     tls_endpoints_support_pqc_kem          bool — hybrid acceptable
+#     tls_1_3_supported                      bool — TLS 1.3 or successor on
+#                                            every endpoint (M-26-15 §4,
+#                                            not later than 2030-01-02)
 #     contractor_fips_pqc_required           bool — FIPS PQC flowed to vendors
 #
 #   nss.*                        — profile "nss" only; program records
 #     sw_fw_signing_cnsa             bool — ML-DSA-87 / LMS / XMSS signing
 #     acquisitions_require_cnsa      bool — CNSA 2.0 in new procurements
-#     network_equipment_on_track     bool — VPN/router exclusive-use by 2030
+#     network_equipment_on_track     bool — VPN/router and other equipment
+#                                    that cannot support CNSA 2.0 phased
+#                                    out by 2030-12-31
 #     symmetric_cnsa_compliant       bool — AES-256, SHA-384/512 only
 
 # METADATA
@@ -103,8 +122,8 @@
 #   source: nist
 #   domains: [us-federal, cryptography]
 #   coverage:
-#     checks: 22
-#     cited: 22
+#     checks: 25
+#     cited: 24
 #     density: orchestrator
 #     basis: role
 #     tested: true
@@ -159,19 +178,21 @@ compliant if {
 #               Reported in their own count, not a violation
 #   qv          quantum-vulnerable public-key (Shor): RSA (incl. RSASSA-PSS,
 #               RSAES-OAEP, rsaEncryption), DSA, ECDSA, EdDSA/Ed25519/Ed448,
-#               finite-field DH/FFDHE/MODP, ECDH, MQV/ECMQV, X25519/X448,
+#               finite-field DH/FFDHE/MODP (incl. OpenSSH "diffie-hellman-*"), ECDH, MQV/ECMQV, X25519/X448,
 #               ElGamal, ECIES and the named curves — IR 8547 Tables 2 and 4
 #   sym         AES-128/192/256, Ascon-AEAD128 — IR 8547 §4.1.3 / Tables 6–7:
 #               ≥128-bit approved symmetric primitives meet Category 1+
 #   hash        SHA-256, SHA-512/256, SHA-384, SHA-512, SHA3-256/384/512,
-#               SHAKE128/256, Ascon-Hash256/XOF128 — IR 8547 Table 8
+#               SHAKE128/256, Ascon-Hash256/XOF128 — IR 8547 Table 8; KMAC128/256
+#               (NIST SP 800-185)
 #   legacy112   112-bit-security approved hashes: SHA-224, SHA-512/224,
 #               SHA3-224 (Table 8: collision category <1) — IR 8547 §4.1.3:
 #               112-bit symmetric standards "will be disallowed in 2030"
 #   tdea        TDEA / Triple DES — NIST SP 800-131A Rev. 2 Table 1: two-key
 #               encryption disallowed, three-key encryption disallowed after
 #               2023, decryption legacy use only (not a migration-plan item)
-#   sha1        SHA-1 — IR 8547 Table 8 note 4: deprecated for all remaining
+#   sha1        SHA-1 (also HMAC-SHA1-96 and a bare "SHA", which is how TLS
+#               suite names and IKE configurations write it) — IR 8547 Table 8 note 4: deprecated for all remaining
 #               applications, disallowed in FIPS-validated modules after 2030
 #   not_approved MD5, MD4, MD2, DES, RC4, RC2 — not NIST-approved primitives
 #   pq_non_nist post-quantum, NOT a NIST scheme: sntrup761 (Streamlined NTRU
@@ -202,8 +223,9 @@ compliant if {
 #            ML-DSA-87, LMS/XMSS, AES-256, SHA-384/512 — a non-NIST
 #            algorithm is outside it by definition
 # A hybrid whose PQC part is approved (X25519MLKEM768) is not "not NIST-
-# approved": IR 8547 §4.1.2 lets a composite be FIPS 140-validated when one
-# input comes from an approved scheme.
+# approved": IR 8547 §3.2 — "NIST will accommodate the use of a hybrid
+# key-establishment mode and dual signatures in FIPS 140 validation when
+# suitably combined with a NIST-approved scheme."
 _tokens := [
 	# post-quantum, FIPS-approved
 	["pq", `MLKEM(?:1024|768|512)?`],
@@ -233,6 +255,9 @@ _tokens := [
 	["qv", `ECIES`],
 	["qv", `ECC\d*`],
 	["qv", `ECPUBLICKEY`],
+	# IKE names for the NIST random ECP groups (RFC 5903 / RFC 5114; IANA IKEv2 Transform Type 4: 19 = 256-bit,
+	# 20 = 384-bit, 21 = 521-bit, 25 = 192-bit, 26 = 224-bit random ECP group), as strongSwan and others print them
+	["qv", `ECP(?:192|224|256|384|521)`],
 	["qv", `EDDSA`],
 	["qv", `ED25519(?:PH|CTX)?`],
 	["qv", `ED448(?:PH)?`],
@@ -240,11 +265,12 @@ _tokens := [
 	["qv", `X448`],
 	["qv", `CURVE25519`],
 	["qv", `CURVE448`],
-	["qv", `(?:FF)?DHE?(?:GROUPEXCHANGE|GROUP)?\d*`],
+	["qv", `(?:DIFFIEHELLMAN|(?:FF)?DHE?)(?:GROUPEXCHANGE|GROUP)?\d*`],
 	["qv", `MODP\d*`],
 	["qv", `MQV`],
 	["qv", `ELGAMAL\d*`],
 	["qv", `DSA\d*`],
+	["qv", `DSS`],
 	["qv", `SECP\d+[RK]\d`],
 	["qv", `SECT\d+[RK]\d`],
 	["qv", `(?:NIST)?P(?:192|224|256|384|521)`],
@@ -264,7 +290,7 @@ _tokens := [
 	["not_approved", `RC4`],
 	["not_approved", `ARCFOUR`],
 	["not_approved", `RC2`],
-	["not_approved", `MD5`],
+	["not_approved", `MD5(?:96)?`],
 	["not_approved", `MD4`],
 	["not_approved", `MD2`],
 	# hashes (longest first)
@@ -278,7 +304,9 @@ _tokens := [
 	["legacy112", `SHA3224`],
 	["hash", `SHA3(?:256|384|512)`],
 	["hash", `SHAKE(?:128|256)`],
-	["sha1", `SHA1`],
+	# KMAC128 / KMAC256 (NIST SP 800-185): a keyed function built on SHAKE, an algorithm in its own right
+	["hash", `KMAC(?:128|256)`],
+	["sha1", `SHA1(?:96)?`],
 	# widely deployed symmetric ciphers / MACs that are not NIST-approved
 	# (OpenSSH chacha20-poly1305@openssh.com, umac-64/128; TLS
 	# CHACHA20-POLY1305; Camellia, ARIA). 128-bit-or-more keys/tags, so not
@@ -292,8 +320,12 @@ _tokens := [
 	# neutral filler — never an algorithm on its own
 	["neutral", `SHA2`],
 	["neutral", `SHA3`],
+	# A bare "SHA" is SHA-1: TLS cipher suite names end in _SHA for HMAC-SHA-1 (RFC 5246 Appendix A.5), and
+	# IKE/IPsec configurations write "sha" for it. Must stay after every longer SHA token above.
+	["sha1", `SHA`],
 	["neutral", `GCMSIV`],
-	["neutral", `GCM`],
+	# AES-GCM with its tag length in octets, as IKE/ESP transforms are written (aes256gcm16; RFC 4106)
+	["neutral", `GCM(?:16|12|8)?`],
 	["neutral", `CCM`],
 	["neutral", `CBC`],
 	["neutral", `CTR`],
@@ -307,7 +339,6 @@ _tokens := [
 	["neutral", `GMAC`],
 	["neutral", `HMAC`],
 	["neutral", `HKDF`],
-	["neutral", `KMAC(?:128|256)`],
 	["neutral", `PBKDF2`],
 	["neutral", `PSS`],
 	["neutral", `OAEP`],
@@ -317,6 +348,14 @@ _tokens := [
 	["neutral", `TLS(?:13|12)?`],
 	["neutral", `DRAFT\d*`],
 	["neutral", `SK`],
+	# OpenSSH key-type and certificate naming: "ssh-ed25519", "ssh-rsa", "ssh-dss",
+	# "ssh-ed25519-cert-v01@openssh.com". "ssh-rsa" as a key type is RSA; the row carries no size.
+	["neutral", `SSH`],
+	# X.509 host keys in SSH (x509v3-ssh-rsa, x509v3-ecdsa-sha2-nistp384; RFC 6187), ESP and PRF transform prefixes
+	["neutral", `X509V3`],
+	["neutral", `ESP`],
+	["neutral", `PRF`],
+	["neutral", `CERTV\d+`],
 	["neutral", `ID`],
 	["neutral", `ETM`],
 	["neutral", `UNKNOWN`],
@@ -347,8 +386,8 @@ _recognised(alg) if {
 # One class per asset: quantum_vulnerable | post_quantum | hybrid |
 # hybrid_non_nist | post_quantum_non_nist | symmetric_or_hash |
 # symmetric_non_nist | unrecognised. A hybrid has a post-quantum and a
-# quantum-vulnerable component (e.g. X25519MLKEM768); IR 8547 §4.1.2 accepts
-# a composite as long as one input is an approved scheme. A hybrid whose only
+# quantum-vulnerable component (e.g. X25519MLKEM768); IR 8547 §3.2 accepts
+# a hybrid when it is suitably combined with a NIST-approved scheme. A hybrid whose only
 # post-quantum part is a non-NIST scheme (sntrup761x25519) is hybrid_non_nist.
 _asset_class(alg) := "unrecognised" if {
 	not _recognised(alg)
@@ -374,7 +413,7 @@ _asset_class(alg) := "unrecognised" if {
 } else := "symmetric_or_hash"
 
 # Contains a primitive that is identifiable but not NIST-approved. A hybrid
-# with an approved PQC part is exempt (IR 8547 §4.1.2).
+# with an approved PQC part is exempt (IR 8547 §3.2).
 _not_nist_approved(alg) if {
 	_recognised(alg)
 	count(_classes(alg) & _not_nist_classes) > 0
@@ -416,11 +455,11 @@ _tok_size(tok) := {"family": "IFC", "bits": _num(`^RSA(?:SSA|ES)?(\d+)$`, tok)} 
 
 _tok_size(tok) := {"family": "FFC", "bits": _num(`^DSA(\d+)$`, tok)} if regex.match(`^DSA\d+$`, tok)
 
-_tok_size(tok) := {"family": "FFC", "bits": _num(`^(?:FF)?DHE?(\d+)$`, tok)} if regex.match(`^(?:FF)?DHE?\d+$`, tok)
+_tok_size(tok) := {"family": "FFC", "bits": _num(`^(?:DIFFIEHELLMAN|(?:FF)?DHE?)(\d+)$`, tok)} if regex.match(`^(?:DIFFIEHELLMAN|(?:FF)?DHE?)\d+$`, tok)
 
 _tok_size(tok) := {"family": "FFC", "bits": _dh_group_bits[g]} if {
-	regex.match(`^(?:FF)?DHE?GROUP\d+$`, tok)
-	g := regex.find_all_string_submatch_n(`^(?:FF)?DHE?GROUP(\d+)$`, tok, 1)[0][1]
+	regex.match(`^(?:DIFFIEHELLMAN|(?:FF)?DHE?)GROUP\d+$`, tok)
+	g := regex.find_all_string_submatch_n(`^(?:DIFFIEHELLMAN|(?:FF)?DHE?)GROUP(\d+)$`, tok, 1)[0][1]
 }
 
 _tok_size(tok) := {"family": "FFC", "bits": _num(`^MODP(\d+)$`, tok)} if regex.match(`^MODP\d+$`, tok)
@@ -437,6 +476,8 @@ _tok_size(tok) := {"family": "ECC", "bits": _num(`^BRAINPOOLP(\d+)[RT]\d$`, tok)
 
 _tok_size(tok) := {"family": "ECC", "bits": _num(`^ECC(\d+)$`, tok)} if regex.match(`^ECC\d+$`, tok)
 
+_tok_size(tok) := {"family": "ECC", "bits": _num(`^ECP(\d+)$`, tok)} if regex.match(`^ECP\d+$`, tok)
+
 _tok_size(tok) := {"family": "ECC", "bits": 255} if tok in {"X25519", "ED25519", "ED25519PH", "ED25519CTX", "CURVE25519"}
 
 _tok_size(tok) := {"family": "ECC", "bits": 448} if tok in {"X448", "ED448", "ED448PH", "CURVE448"}
@@ -450,7 +491,7 @@ _key_sizes(alg) := {sz |
 _family_min := {"IFC": _ifc_min, "FFC": _ffc_min, "ECC": _ecc_min}
 
 # Only a purely quantum-vulnerable asset: a hybrid's classical part may be
-# weaker because the approved PQC input carries it (IR 8547 §4.1.2).
+# weaker because the approved PQC input carries it (IR 8547 §3.2).
 _undersized(alg) if {
 	_asset_class(alg) == "quantum_vulnerable"
 	some sz in _key_sizes(alg)
@@ -477,9 +518,11 @@ _has_class(alg, cls) if {
 }
 
 # Profile gates — federal checks apply to "federal" and "nss";
-# CNSA 2.0 checks apply to "nss" only. An absent profile means "general";
-# a present-but-unrecognized profile is a violation (fail-closed), so a
-# typo like "NSS" cannot silently skip the federal/CNSA sections.
+# CNSA 2.0 checks apply to "nss" only. The profile must be stated: an absent
+# or null profile is a finding (the report still shows the general set, which
+# is all that could be evaluated), and so is an unrecognized one, so neither a
+# missing field nor a typo like "NSS" can silently skip the federal/CNSA
+# sections.
 _federal_profile if input.pqc.profile in {"federal", "nss"}
 
 _nss_profile if input.pqc.profile == "nss"
@@ -496,8 +539,15 @@ _valid_item(item) if {
 	item.usage in {"key_establishment", "signature", "symmetric", "hashing"}
 }
 
+_profile_raw := object.get(input, ["pqc", "profile"], null)
+
+_findings contains {"control": "data.input_contract_and_inventory_evidence", "msg": "PQC Evidence missing — input.pqc.profile not collected: state general, federal or nss (only the general checks were evaluated; the federal and CNSA 2.0 checks were NOT)"} if {
+	_profile_raw == null
+}
+
 _findings contains {"control": "data.input_contract_and_inventory_evidence", "msg": msg} if {
-	profile := input.pqc.profile
+	profile := _profile_raw
+	profile != null
 	not profile in {"general", "federal", "nss"}
 	msg := sprintf(
 		"PQC Input Contract: unrecognized profile %v — must be one of general, federal, nss (profile-gated checks were NOT evaluated)",
@@ -518,7 +568,7 @@ _findings contains {"control": "inventory.complete", "msg": msg} if {
 
 _findings contains {"control": "inventory.refreshed_within_year", "msg": msg} if {
 	not input.pqc.inventory.refreshed_within_year == true
-	msg := "PQC OMB M-26-15: Cryptographic inventory has not been refreshed within the last year"
+	msg := "PQC OMB M-26-15 §5 (continuously updated inventory): Cryptographic inventory has not been refreshed within the last year — the memorandum asks for a continuously updated inventory; one year is the outer limit this module accepts"
 }
 
 _findings contains {"control": "inventory.hndl_data_identified", "msg": msg} if {
@@ -593,6 +643,27 @@ _findings contains {"control": "data.input_contract_and_inventory_evidence", "ms
 	msg := sprintf(
 		"PQC Input Contract: evidence invalid — crypto_inventory[%v].pqc_migration_planned is not a boolean (got %v)",
 		[i, type_name(value)],
+	)
+}
+
+# A post-quantum scheme does one job: ML-KEM (and Kyber, HQC, sntrup761) establishes keys; ML-DSA, SLH-DSA,
+# LMS, XMSS (and Dilithium, SPHINCS+, FN-DSA/Falcon) sign. A row that files one under another usage is a
+# collection error and is reported; a hybrid is judged on each post-quantum part it names.
+_pq_role(tok) := "key_establishment" if regex.match(`^(?:MLKEM|(?:CRYSTALS)?KYBER|HQC|SNTRUP)`, tok)
+
+_pq_role(tok) := "signature" if regex.match(`^(?:(?:HASH)?MLDSA|(?:HASH)?SLHDSA|LMOTS|HSS|LMS|XMSS|(?:CRYSTALS)?DILITHIUM|SPHINCS|FNDSA|FALCON)`, tok)
+
+_findings contains {"control": "data.input_contract_and_inventory_evidence", "msg": msg} if {
+	some i, item in _inv_rows
+	_valid_item(item)
+	_recognised(item.algorithm)
+	some tok in regex.find_n(_token_re, _norm(item.algorithm), -1)
+	role := _pq_role(tok)
+	usage := object.get(item, "usage", "not stated")
+	usage != role
+	msg := sprintf(
+		"PQC Input Contract: evidence invalid — crypto_inventory[%v] files '%s' under usage %s, but its post-quantum part is a %s scheme",
+		[i, item.algorithm, usage, role],
 	)
 }
 
@@ -733,10 +804,18 @@ _findings contains {"control": "federal.tls_endpoints_support_pqc_kem", "msg": m
 	msg := "PQC OMB M-26-15: TLS endpoints do not support PQC key establishment (hybrid ML-KEM groups acceptable)"
 }
 
+# OMB M-26-15 §4: "agencies must support Transport Layer Security (TLS) protocol version 1.3 or a successor
+# version as soon as practicable, but not later than January 2, 2030."
+_findings contains {"control": "federal.tls_1_3_supported", "msg": msg} if {
+	_federal_profile
+	not input.pqc.federal.tls_1_3_supported == true
+	msg := "PQC OMB M-26-15 §4: TLS endpoints do not all support TLS 1.3 or a successor version (required as soon as practicable, not later than 2030-01-02)"
+}
+
 _findings contains {"control": "federal.contractor_fips_pqc_required", "msg": msg} if {
 	_federal_profile
 	not input.pqc.federal.contractor_fips_pqc_required == true
-	msg := "PQC EO 14412: FIPS PQC requirements are not flowed down to covered contractors and vendors"
+	msg := "PQC EO 14412 Sec. 6(c): FIPS PQC requirements are not flowed down to covered contractors and vendors (the order directs a proposed FAR rule requiring covered contractors to comply by 2030-12-31)"
 }
 
 # ── CNSA 2.0 (NSS) — profile nss only ────────────────────────────────────────
@@ -750,19 +829,84 @@ _findings contains {"control": "nss.sw_fw_signing_cnsa", "msg": msg} if {
 _findings contains {"control": "nss.acquisitions_require_cnsa", "msg": msg} if {
 	_nss_profile
 	not input.pqc.nss.acquisitions_require_cnsa == true
-	msg := "PQC CNSA 2.0: New NSS acquisitions do not require CNSA 2.0 algorithm support (mandatory from 2027-01-01)"
+	msg := "PQC CNSA 2.0 (CNSSP 15): New NSS acquisitions do not require CNSA 2.0 algorithms (required in all new acquisitions by 2027-01-01)"
 }
 
 _findings contains {"control": "nss.network_equipment_on_track", "msg": msg} if {
 	_nss_profile
 	not input.pqc.nss.network_equipment_on_track == true
-	msg := "PQC CNSA 2.0: VPN/router/network equipment is not on track for CNSA 2.0 exclusive use by 2030"
+	msg := "PQC CNSA 2.0 (CNSSP 15): VPN/router/network equipment is not on track — NSS equipment and services that cannot support CNSA 2.0 must be phased out by 2030-12-31, and CNSA 2.0 algorithms are mandated for use by 2031-12-31"
 }
 
 _findings contains {"control": "nss.symmetric_cnsa_compliant", "msg": msg} if {
 	_nss_profile
 	not input.pqc.nss.symmetric_cnsa_compliant == true
 	msg := "PQC CNSA 2.0: Symmetric/hash usage is not restricted to AES-256 and SHA-384/SHA-512"
+}
+
+# The CNSA suites, checked against the inventory itself. Source: NSA Cybersecurity Advisory "Immediate
+# Actions to Push Toward Post-Quantum" (PP-26-4956, December 2026, Ver 1.0), Appendix:
+#   Table I, CNSA 2.0 algorithms from CNSS Policy 15 (March 2025): AES with 256-bit keys; ML-KEM-1024;
+#     ML-DSA-87; SHA-384 or SHA-512; LMS and XMSS for signing firmware and software ("All parameters
+#     approved"). SHA3-384 / SHA3-512 are allowed "for internal hardware functionality only", which an
+#     inventory row cannot show, so they are reported.
+#   Table II, CNSA 1.0 algorithms from CNSS Policy 15 (October 2016): AES-256; ECDH and ECDSA on curve
+#     P-384; SHA-384; DH, RSA key establishment and RSA signatures with a minimum 3072-bit modulus. The
+#     advisory's inventory step names what is outside both suites: "DSA, elliptic curves other than P-384
+#     or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups".
+# The same CNSA 2.0 list is in NSA's draft-becker-cnsa2-tls-profile-06 §3; draft-jenkins-cnsa2-pkix-profile-08
+# §4 adds "HashML-DSA is not permitted".
+# Every algorithm a row names must be in one of the two suites. A size, curve or parameter set the name does
+# not carry (RSA, ECDSA, ML-KEM, AES) cannot be confirmed and is reported the same way. A classical CNSA 1.0
+# row still needs its migration plan (finding above); this control only says whether the algorithm is one
+# an NSS may run today. A hybrid passes when each part is in a suite; whether the way the parts are combined
+# is the solution NSA identified (FAQ Ver. 2.2, "Hybrids and composites") is not judged here.
+_cnsa_token(tok) if regex.match(`^(?:MLKEM1024|MLDSA87|AES256|SHA384|SHA512|SHA2384|SHA2512)$`, tok)
+
+_cnsa_token(tok) if regex.match(`^(?:LMOTS|HSS|LMS|XMSS)`, tok)
+
+# CNSA 1.0 by size: RSA and finite-field DH at 3072 bits or more.
+_cnsa_token(tok) if {
+	sz := _tok_size(tok)
+	sz.family in {"IFC", "FFC"}
+	is_number(sz.bits)
+	sz.bits >= 3072
+	not regex.match(`^(?:DSA|ELGAMAL)`, tok)
+}
+
+# CNSA 1.0 curves: P-384, and P-521 as the advisory accepts it.
+_cnsa_curve(tok) if regex.match(`^(?:SECP(?:384|521)R1|(?:NIST)?P(?:384|521)|ECP(?:384|521))$`, tok)
+
+_cnsa_token(tok) if _cnsa_curve(tok)
+
+# ECDSA / ECDH name the scheme, not the curve: they are in the suite when the row also names a CNSA curve.
+_cnsa_ec_scheme(tok) if regex.match(`^(?:ECDSA|ECDHE?|ECPUBLICKEY)$`, tok)
+
+_outside_cnsa(alg) := {tok |
+	_recognised(alg)
+	toks := regex.find_n(_token_re, _norm(alg), -1)
+	some tok in toks
+	_token_class(tok) in {"pq", "sym", "hash", "legacy112", "qv"}
+	not _cnsa_token(tok)
+	not _ec_scheme_on_cnsa_curve(tok, toks)
+}
+
+_ec_scheme_on_cnsa_curve(tok, toks) if {
+	_cnsa_ec_scheme(tok)
+	some other in toks
+	_cnsa_curve(other)
+}
+
+_findings contains {"control": "data.cnsa_suite_algorithms", "msg": msg} if {
+	_nss_profile
+	some item in _inv_rows
+	_valid_item(item)
+	outside := _outside_cnsa(item.algorithm)
+	count(outside) > 0
+	msg := sprintf(
+		"PQC CNSA (CNSS Policy 15): Asset '%s' uses '%s'; %s is in neither CNSA 2.0 (ML-KEM-1024, ML-DSA-87, AES-256, SHA-384, SHA-512, LMS, XMSS) nor CNSA 1.0 (RSA and DH of 3072 bits or more, ECDH and ECDSA on P-384), or does not state the size, curve or parameter set that would show it is",
+		[item.asset, item.algorithm, concat(", ", sort(outside))],
+	)
 }
 
 # ── Report ───────────────────────────────────────────────────────────────────
@@ -808,13 +952,14 @@ _not_nist_approved_flag(alg) if _not_nist_approved(alg)
 
 else := false
 
-default _profile := "general"
+default _profile := "not stated"
 
-_profile := input.pqc.profile
+_profile := _profile_raw if _profile_raw != null
 
 # Controls evaluated for the active profile. general: 7 attested booleans +
-# 6 data-driven controls = 13; federal: + 4 federal booleans + the
-# NIST-approved-only control = 18; nss: + 4 CNSA booleans = 22.
+# 6 data-driven controls = 13; federal: + 5 federal booleans + the
+# NIST-approved-only control = 19; nss: + 4 CNSA booleans + the CNSA suite
+# algorithm control = 24.
 _base_controls := {
 	"inventory.complete", "inventory.refreshed_within_year",
 	"inventory.hndl_data_identified", "inventory.migration_plan_exists",
@@ -828,12 +973,13 @@ _base_controls := {
 _federal_control_ids := {
 	"federal.key_establishment_migration_on_track", "federal.signature_migration_on_track",
 	"federal.tls_endpoints_support_pqc_kem", "federal.contractor_fips_pqc_required",
-	"data.nist_approved_only",
+	"federal.tls_1_3_supported", "data.nist_approved_only",
 }
 
 _nss_control_ids := {
 	"nss.sw_fw_signing_cnsa", "nss.acquisitions_require_cnsa",
 	"nss.network_equipment_on_track", "nss.symmetric_cnsa_compliant",
+	"data.cnsa_suite_algorithms",
 }
 
 default _federal_set := set()
@@ -876,8 +1022,8 @@ compliance_report := {
 		"NIST SP 800-57 Part 1 Rev. 5",
 		"FIPS 140-3 (federal/nss profiles)",
 		"EO 14412 (2026-06-22)",
-		"OMB M-26-15",
-		"NSA CNSA 2.0",
+		"OMB M-26-15 (2026-06-24)",
+		"NSA CNSA 2.0 and 1.0 (CNSS Policy 15; NSA FAQ Ver. 2.2, Oct 2026; NSA advisory PP-26-4956, Dec 2026)",
 	],
 	"profile": _profile,
 	"controls_evaluated": _controls_evaluated,

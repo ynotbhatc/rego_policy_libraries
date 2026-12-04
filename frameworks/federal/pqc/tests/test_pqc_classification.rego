@@ -289,6 +289,7 @@ federal_attested := json.patch(attested, [
 		"signature_migration_on_track": true,
 		"tls_endpoints_support_pqc_kem": true,
 		"contractor_fips_pqc_required": true,
+		"tls_1_3_supported": true,
 	}},
 ])
 
@@ -430,11 +431,11 @@ test_contract_on_empty_input if {
 
 test_contract_empty_input_federal_and_nss if {
 	rf := main.compliance_report with input as {"pqc": {"profile": "federal"}}
-	rf.total_controls == 18
-	rf.failed_controls == 18
+	rf.total_controls == 19
+	rf.failed_controls == 19
 	rn := main.compliance_report with input as {"pqc": {"profile": "nss"}}
-	rn.total_controls == 22
-	rn.failed_controls == 22
+	rn.total_controls == 24
+	rn.failed_controls == 24
 }
 
 test_contract_missing_inventory_fails_every_data_control if {
