@@ -7,13 +7,13 @@
 #   domains: [eu, product-security]
 #   coverage:
 #     checks: 20
-#     cited: 20
+#     cited: 14
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.5.0
 package cra.essential_requirements
 
 import rego.v1
@@ -23,139 +23,139 @@ import rego.v1
 #
 # These requirements apply to every product with digital elements placed on
 # the EU market. Manufacturers must ensure compliance "by design" before
-# CE marking is permitted (Articles 32-33).
+# CE marking is permitted (Articles 29-30).
 
 default compliant := false
 
 # Annex I Part I (1) — Security by design
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "security_by_design", "threat_modeled"])
-	text := "CRA Annex I.1(a): Product not designed/developed with appropriate level of cybersecurity based on risk assessment"
+	text := "CRA Annex I Part I (1): Product not designed/developed with appropriate level of cybersecurity based on risk assessment"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "security_by_design", "documented_assessment"])
-	text := "CRA Annex I.1(b): Cybersecurity risk assessment not documented"
+	text := "CRA Art.13(3): Cybersecurity risk assessment not documented"
 	msg := concat("", [text, note])
 }
 
 # Annex I Part I (2) — Secure default configuration
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "default_config", "secure_out_of_box"])
-	text := "CRA Annex I.2(a): Product not delivered with a secure-by-default configuration"
+	text := "CRA Annex I Part I (2)(b): Product not delivered with a secure-by-default configuration"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "default_config", "allows_reset_to_secure_defaults"])
-	text := "CRA Annex I.2(b): Product does not allow reset to the original secure default configuration"
+	text := "CRA Annex I Part I (2)(b): Product does not allow reset to the original secure default configuration"
 	msg := concat("", [text, note])
 }
 
 # Annex I Part I (3) — Vulnerability protection
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "vulnerability_protection", "security_updates_distinct"])
-	text := "CRA Annex I.3(a): Security updates not delivered separately from feature updates"
+	text := "CRA Annex I Part II (2): Security updates not delivered separately from feature updates"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "vulnerability_protection", "automatic_updates_default"])
-	text := "CRA Annex I.3(b): Automatic security update mechanism not available or not enabled by default"
+	text := "CRA Annex I Part I (2)(c): Automatic security update mechanism not available or not enabled by default"
 	msg := concat("", [text, note])
 }
 
 # Annex I Part I (4) — Protection from unauthorized access
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "access_protection", "authentication_state_of_the_art"])
-	text := "CRA Annex I.4(a): Authentication mechanisms not state-of-the-art (e.g., MFA, hardware-backed keys for sensitive functions)"
+	text := "CRA Annex I Part I (2)(d): Authentication mechanisms not state-of-the-art (e.g., MFA, hardware-backed keys for sensitive functions)"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "access_protection", "identity_access_management"])
-	text := "CRA Annex I.4(b): Identity and access management controls not implemented"
+	text := "CRA Annex I Part I (2)(d): Identity and access management controls not implemented"
 	msg := concat("", [text, note])
 }
 
 # Annex I Part I (5) — Confidentiality protection
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "confidentiality", "data_at_rest_encrypted"])
-	text := "CRA Annex I.5(a): Stored/personal data not protected by encryption or comparable mechanisms"
+	text := "CRA Annex I Part I (2)(e): Stored/personal data not protected by encryption or comparable mechanisms"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "confidentiality", "data_in_transit_encrypted"])
-	text := "CRA Annex I.5(b): Transmitted data not protected via state-of-the-art encryption"
+	text := "CRA Annex I Part I (2)(e): Transmitted data not protected via state-of-the-art encryption"
 	msg := concat("", [text, note])
 }
 
 # Annex I Part I (6) — Integrity protection
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "integrity", "code_signing_enforced"])
-	text := "CRA Annex I.6(a): Product does not protect integrity of stored/transmitted code and configuration (no code signing)"
+	text := "CRA Annex I Part I (2)(f): Product does not protect integrity of stored/transmitted code and configuration (no code signing)"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "integrity", "tamper_detection"])
-	text := "CRA Annex I.6(b): Tamper detection / anti-rollback mechanisms not implemented"
+	text := "CRA Annex I Part I (2)(f): Tamper detection / anti-rollback mechanisms not implemented"
 	msg := concat("", [text, note])
 }
 
 # Annex I Part I (7) — Data minimization
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "data_minimization", "only_necessary_data_processed"])
-	text := "CRA Annex I.7: Product processes data beyond what is necessary for its intended use"
+	text := "CRA Annex I Part I (2)(g): Product processes data beyond what is necessary for its intended use"
 	msg := concat("", [text, note])
 }
 
 # Annex I Part I (8) — Availability protection
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "availability", "dos_protection"])
-	text := "CRA Annex I.8(a): Product not protected against denial-of-service attacks affecting essential functions"
+	text := "CRA Annex I Part I (2)(h): Product not protected against denial-of-service attacks affecting essential functions"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "availability", "essential_functions_preserved"])
-	text := "CRA Annex I.8(b): Essential functions not preserved during/after a security incident"
+	text := "CRA Annex I Part I (2)(h): Essential functions not preserved during/after a security incident"
 	msg := concat("", [text, note])
 }
 
 # Annex I Part I (9) — Limit attack surfaces
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "attack_surface", "external_interfaces_minimized"])
-	text := "CRA Annex I.9: External interfaces and attack surfaces not minimized"
+	text := "CRA Annex I Part I (2)(j): External interfaces and attack surfaces not minimized"
 	msg := concat("", [text, note])
 }
 
 # Annex I Part I (10) — Mitigate exploitation impact
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "exploitation_mitigation", "techniques_implemented"])
-	text := "CRA Annex I.10: Exploitation mitigation techniques (sandboxing, ASLR, control-flow integrity) not implemented"
+	text := "CRA Annex I Part I (2)(k): Exploitation mitigation techniques (sandboxing, ASLR, control-flow integrity) not implemented"
 	msg := concat("", [text, note])
 }
 
 # Annex I Part I (11) — Security-relevant data logging
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "logging", "security_events_recorded"])
-	text := "CRA Annex I.11(a): Security-relevant events not recorded/monitored"
+	text := "CRA Annex I Part I (2)(l): Security-relevant events not recorded/monitored"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "logging", "user_can_opt_out"])
-	text := "CRA Annex I.11(b): User cannot opt out of non-essential logging (privacy violation)"
+	text := "CRA Annex I Part I (2)(l): User cannot opt out of non-essential logging (privacy violation)"
 	msg := concat("", [text, note])
 }
 
 # Annex I Part I (12) — Secure data deletion
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "data_deletion", "secure_erase_available"])
-	text := "CRA Annex I.12: Secure data deletion mechanism (factory reset / cryptographic erase) not provided"
+	text := "CRA Annex I Part I (2)(m): Secure data deletion mechanism (factory reset / cryptographic erase) not provided"
 	msg := concat("", [text, note])
 }
 

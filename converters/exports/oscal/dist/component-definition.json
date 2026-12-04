@@ -320849,7 +320849,7 @@
      {
       "uuid": "efeb910b-1dab-5775-8b93-83195c0c60f2",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cra.json",
-      "description": "Controls of cra evaluated by the Rego Policy Libraries (203 controls, 17 Rego modules).",
+      "description": "Controls of cra evaluated by the Rego Policy Libraries (181 controls, 17 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -320909,13 +320909,13 @@
         ]
        },
        {
-        "uuid": "5d737f05-f1be-519f-8006-d2c3798a2f01",
-        "control-id": "cra-CRA-Art.18-2",
+        "uuid": "5a1ceb96-3e19-523e-8e8f-1dc47c7d24ca",
+        "control-id": "cra-CRA-Art.18-3",
         "description": "Evaluated by Rego package cra.authorised_representative (frameworks/compliance/cra/authorised_representative/cra_authorised_representative.rego): Authorised representative's mandate does not enable performance of all tasks required by Art.18(3)",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.18(2)"
+          "value": "CRA Art.18(3)"
          },
          {
           "name": "rego-package",
@@ -321034,13 +321034,13 @@
         ]
        },
        {
-        "uuid": "40e0fbb2-6a9d-57c4-82cf-5416bd239a22",
-        "control-id": "cra-CRA-Art.18-4",
+        "uuid": "5d737f05-f1be-519f-8006-d2c3798a2f01",
+        "control-id": "cra-CRA-Art.18-2",
         "description": "Evaluated by Rego package cra.authorised_representative (frameworks/compliance/cra/authorised_representative/cra_authorised_representative.rego): Manufacturer's obligation to ensure essential requirements compliance has been delegated to the authorised representative — this delegation is not permitted",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.18(4)"
+          "value": "CRA Art.18(2)"
          },
          {
           "name": "rego-package",
@@ -321434,13 +321434,13 @@
         ]
        },
        {
-        "uuid": "d2eb48a5-b53d-51ee-a734-278f24907bdf",
-        "control-id": "cra-CRA-Annex-I.5-via-ISO-27001-A.10.1.1",
-        "description": "Evaluated by Rego package cra.crypto_evidence (frameworks/compliance/cra/crypto_evidence/cra_crypto_evidence.rego): No documented cryptographic policy — Annex I.5 cannot be attested without a policy that specifies approved algorithms + key management",
+        "uuid": "6353aa51-c456-5fa9-99f0-6944284850b7",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-e-via-ISO-27001-A.10.1.1",
+        "description": "Evaluated by Rego package cra.crypto_evidence (frameworks/compliance/cra/crypto_evidence/cra_crypto_evidence.rego): No documented cryptographic policy — Annex I Part I (2)(e) cannot be attested without a policy that specifies approved algorithms + key management",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.5 (via ISO 27001 A.10.1.1)"
+          "value": "CRA Annex I Part I (2)(e) (via ISO 27001 A.10.1.1)"
          },
          {
           "name": "rego-package",
@@ -321459,13 +321459,13 @@
         ]
        },
        {
-        "uuid": "4e73e54a-ac70-517e-9a16-abae3093ad12",
-        "control-id": "cra-CRA-Annex-I.5-via-ISO-27001-A.10.1.2",
+        "uuid": "e18fa8d0-df5f-59a4-b86a-39b14013b0a6",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-e-via-ISO-27001-A.10.1.2",
         "description": "Evaluated by Rego package cra.crypto_evidence (frameworks/compliance/cra/crypto_evidence/cra_crypto_evidence.rego): Key generation is not demonstrably secure (random source / entropy / approved algorithms) — undermines confidentiality of encrypted data",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.5 (via ISO 27001 A.10.1.2)"
+          "value": "CRA Annex I Part I (2)(e) (via ISO 27001 A.10.1.2)"
          },
          {
           "name": "rego-package",
@@ -321484,13 +321484,13 @@
         ]
        },
        {
-        "uuid": "a7208985-f329-54c1-9ae4-972eb55ee85b",
-        "control-id": "cra-CRA-Annex-I.5-b",
+        "uuid": "fd211e84-8817-5335-a6ee-85c4b539f58d",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-e",
         "description": "Evaluated by Rego package cra.crypto_evidence (frameworks/compliance/cra/crypto_evidence/cra_crypto_evidence.rego): Deprecated transport protocol '%s' in use — not state-of-the-art for transmission confidentiality",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.5(b)"
+          "value": "CRA Annex I Part I (2)(e)"
          },
          {
           "name": "rego-package",
@@ -321509,13 +321509,13 @@
         ]
        },
        {
-        "uuid": "9b7efc61-f915-558c-b587-1df084b8582a",
-        "control-id": "cra-CRA-Annex-I.5-a-via-ISO-27001-A.10",
+        "uuid": "c6d59605-1eb7-5582-a816-698790b0e542",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-e-via-ISO-27001-A.10",
         "description": "Evaluated by Rego package cra.crypto_evidence (frameworks/compliance/cra/crypto_evidence/cra_crypto_evidence.rego): Disk-level encryption not enabled for stored data — at-rest confidentiality not protected",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.5(a) (via ISO 27001 A.10)"
+          "value": "CRA Annex I Part I (2)(e) (via ISO 27001 A.10)"
          },
          {
           "name": "rego-package",
@@ -321534,13 +321534,13 @@
         ]
        },
        {
-        "uuid": "5161a95d-e3d0-5dd8-b89e-76beb227fcd5",
-        "control-id": "cra-CRA-Annex-I.6-via-ISO-27001-A.10.1.2",
+        "uuid": "92cd73f3-6dd9-562a-982a-e5245a4519c4",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-f-via-ISO-27001-A.10.1.2",
         "description": "Evaluated by Rego package cra.crypto_evidence (frameworks/compliance/cra/crypto_evidence/cra_crypto_evidence.rego): Key usage not controlled — signing keys may be used by unauthorised processes, undermining code-signing integrity",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.6 (via ISO 27001 A.10.1.2)"
+          "value": "CRA Annex I Part I (2)(f) (via ISO 27001 A.10.1.2)"
          },
          {
           "name": "rego-package",
@@ -321684,13 +321684,13 @@
         ]
        },
        {
-        "uuid": "23c8ce84-0bba-5fec-9e58-09c76b142bf9",
-        "control-id": "cra-CRA-Annex-V.1",
+        "uuid": "fafdbe6a-53e0-5db2-83f3-824e71777e3c",
+        "control-id": "cra-CRA-Annex-V-1",
         "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): Declaration of Conformity does not state the product model / type identifier",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex V.1"
+          "value": "CRA Annex V(1)"
          },
          {
           "name": "rego-package",
@@ -321709,13 +321709,13 @@
         ]
        },
        {
-        "uuid": "651bb341-0326-5fff-9604-c3ac0141d515",
-        "control-id": "cra-CRA-Annex-V.2",
+        "uuid": "c40e8514-d215-5268-acdd-30ea1fb76e57",
+        "control-id": "cra-CRA-Annex-V-2",
         "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): Declaration of Conformity does not state the manufacturer name",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex V.2"
+          "value": "CRA Annex V(2)"
          },
          {
           "name": "rego-package",
@@ -321734,13 +321734,13 @@
         ]
        },
        {
-        "uuid": "30e8e34f-14d4-5f84-a6c3-f5e33439f4cf",
-        "control-id": "cra-CRA-Annex-V.3",
-        "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): Authorised representative is required but the declaration does not state their name",
+        "uuid": "eee3f3b3-1475-5a71-83ac-0b48631cfdc4",
+        "control-id": "cra-CRA-Annex-V-3",
+        "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): Declaration of Conformity does not include the statement that it is issued under the sole responsibility of the provider (the regulation's word; the manufacturer in practice)",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex V.3"
+          "value": "CRA Annex V(3)"
          },
          {
           "name": "rego-package",
@@ -321759,38 +321759,13 @@
         ]
        },
        {
-        "uuid": "aa7a9081-f120-5fee-bb48-b4284ada229d",
-        "control-id": "cra-CRA-Annex-V.4",
-        "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): Declaration of Conformity does not include the statement 'This declaration of conformity is issued under the sole responsibility of the manufacturer'",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex V.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.declaration_of_conformity"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "f178ca1e-a418-543c-80ee-f7ad94d0266b",
-        "control-id": "cra-CRA-Annex-V.5",
+        "uuid": "f537dc51-150b-59d8-82f9-ee8bcc2670a1",
+        "control-id": "cra-CRA-Annex-V-4",
         "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): Object of the declaration (product description) not sufficient for product traceability — must include name, type, additional info",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex V.5"
+          "value": "CRA Annex V(4)"
          },
          {
           "name": "rego-package",
@@ -321809,13 +321784,13 @@
         ]
        },
        {
-        "uuid": "39db7b37-1339-5703-b9d5-7fb7c61fa21f",
-        "control-id": "cra-CRA-Annex-V.6",
+        "uuid": "8fa1319f-b380-5a07-8cb2-3ebc7fad25e6",
+        "control-id": "cra-CRA-Annex-V-5",
         "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): Declaration does not explicitly state conformity with Regulation (EU) 2024/2847",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex V.6"
+          "value": "CRA Annex V(5)"
          },
          {
           "name": "rego-package",
@@ -321834,38 +321809,13 @@
         ]
        },
        {
-        "uuid": "334fb976-e89b-5228-84d4-d4753a801fb6",
-        "control-id": "cra-CRA-Annex-V.7",
+        "uuid": "f71dbbfc-96c3-52b0-ac2a-a4a0a94d21d2",
+        "control-id": "cra-CRA-Annex-V-6",
         "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): Declaration does not reference the harmonised standards or common specifications applied to demonstrate conformity",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex V.7"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.declaration_of_conformity"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "0e83daed-480b-5dd8-a7a2-4a9666c0b26a",
-        "control-id": "cra-CRA-Annex-V.8",
-        "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): Notified body involvement is declared but the notified body name is missing",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex V.8"
+          "value": "CRA Annex V(6)"
          },
          {
           "name": "rego-package",
@@ -321909,13 +321859,38 @@
         ]
        },
        {
-        "uuid": "6f0f5668-c864-585b-be69-8ae7b1ba0c55",
-        "control-id": "cra-CRA-Annex-V.10",
+        "uuid": "21e6bbfa-e6da-53f5-b054-f5f378b8f5af",
+        "control-id": "cra-CRA-Annex-V-8",
         "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): Declaration of Conformity has not been signed for and on behalf of the manufacturer",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex V.10"
+          "value": "CRA Annex V(8)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.declaration_of_conformity"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dee108da-a2e9-5052-82cd-df52dc5a06be",
+        "control-id": "cra-CRA-Art.28-2",
+        "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): Declaration not made available in the languages required by the Member State where the product is placed on the market or made available",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Art.28(2)"
          },
          {
           "name": "rego-package",
@@ -321936,7 +321911,7 @@
        {
         "uuid": "016085ee-7310-57d2-8130-bf3da832e4ea",
         "control-id": "cra-cra.declaration_of_conformity-1",
-        "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): CRA Annex V (preamble): Declaration not translated into the official languages of the Member States where the product is placed on the market",
+        "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): %s: applicability not determined — %s",
         "props": [
          {
           "name": "label",
@@ -321959,38 +321934,13 @@
         ]
        },
        {
-        "uuid": "197e6289-494d-52f7-92c0-05745295e33c",
-        "control-id": "cra-cra.declaration_of_conformity-2",
-        "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): %s: applicability not determined — %s",
-        "props": [
-         {
-          "name": "label",
-          "value": "cra.declaration_of_conformity#2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.declaration_of_conformity"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "054ac18f-25e7-58f6-b6c4-d64172a285e8",
-        "control-id": "cra-CRA-Art.20-1-a",
+        "uuid": "07e7377b-8fd3-5d1f-ba3f-b9b0420d16e3",
+        "control-id": "cra-CRA-Art.20-2-a",
         "description": "Evaluated by Rego package cra.distributor_obligations (frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego): Distributor has not verified CE marking before making the product available",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.20(1)(a)"
+          "value": "CRA Art.20(2)(a)"
          },
          {
           "name": "rego-package",
@@ -322009,88 +321959,13 @@
         ]
        },
        {
-        "uuid": "b5ad55f3-5598-5fc4-889c-d2682440f04a",
-        "control-id": "cra-CRA-Art.20-1-b",
+        "uuid": "d9e88080-a1b2-5899-8c25-5fec7c57af3c",
+        "control-id": "cra-CRA-Art.20-2-b",
         "description": "Evaluated by Rego package cra.distributor_obligations (frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego): Distributor has not verified that the Declaration of Conformity accompanies the product",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.20(1)(b)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.distributor_obligations"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "b0b6f591-f1ce-5488-9ebb-5bc5e3bb85a8",
-        "control-id": "cra-CRA-Art.20-1-c",
-        "description": "Evaluated by Rego package cra.distributor_obligations (frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego): Distributor has not verified manufacturer name + contact info are clearly identified on the product",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.20(1)(c)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.distributor_obligations"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "95934510-1393-5684-bb82-7d357c63bbea",
-        "control-id": "cra-CRA-Art.20-1-d",
-        "description": "Evaluated by Rego package cra.distributor_obligations (frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego): Distributor has not verified user instructions/information are provided with the product",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.20(1)(d)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.distributor_obligations"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "201eff49-e15a-5b35-a60c-44054015f8b0",
-        "control-id": "cra-CRA-Art.20-2",
-        "description": "Evaluated by Rego package cra.distributor_obligations (frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego): Distributor has not suspended making the product available when non-conformity was suspected",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.20(2)"
+          "value": "CRA Art.20(2)(b)"
          },
          {
           "name": "rego-package",
@@ -322111,11 +321986,36 @@
        {
         "uuid": "18c8d9ce-5eea-595f-9831-6c46e00d36a2",
         "control-id": "cra-CRA-Art.20-3",
-        "description": "Evaluated by Rego package cra.distributor_obligations (frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego): Storage or transport conditions risk jeopardising product compliance with essential requirements",
+        "description": "Evaluated by Rego package cra.distributor_obligations (frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego): Distributor has not suspended making the product available when non-conformity was suspected",
         "props": [
          {
           "name": "label",
           "value": "CRA Art.20(3)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.distributor_obligations"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "201eff49-e15a-5b35-a60c-44054015f8b0",
+        "control-id": "cra-CRA-Art.20-2",
+        "description": "Evaluated by Rego package cra.distributor_obligations (frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego): Distributor has not informed the manufacturer of suspected non-conformity",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Art.20(2)"
          },
          {
           "name": "rego-package",
@@ -322166,31 +322066,6 @@
          {
           "name": "label",
           "value": "CRA Art.20(5)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.distributor_obligations"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "f52be1f1-1e0c-5919-a575-d242cd6b5da6",
-        "control-id": "cra-CRA-Art.20-6",
-        "description": "Evaluated by Rego package cra.distributor_obligations (frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego): Distributor has not taken corrective action on confirmed non-conforming products",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.20(6)"
          },
          {
           "name": "rego-package",
@@ -322284,13 +322159,13 @@
         ]
        },
        {
-        "uuid": "7030bf2c-7919-5db8-b718-9c7cd489f934",
-        "control-id": "cra-CRA-Annex-I.1-a",
+        "uuid": "3eeb3007-f4f4-5480-b5ad-d9753fe07564",
+        "control-id": "cra-CRA-Annex-I-Part-I-1",
         "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Product not designed/developed with appropriate level of cybersecurity based on risk assessment",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.1(a)"
+          "value": "CRA Annex I Part I (1)"
          },
          {
           "name": "rego-package",
@@ -322309,13 +322184,13 @@
         ]
        },
        {
-        "uuid": "4299b222-51ab-58a2-8e9b-0fc49b6132ef",
-        "control-id": "cra-CRA-Annex-I.1-b",
+        "uuid": "e2d7e856-f9a8-59c3-8a3f-a76ac33e8701",
+        "control-id": "cra-CRA-Art.13-3",
         "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Cybersecurity risk assessment not documented",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.1(b)"
+          "value": "CRA Art.13(3)"
          },
          {
           "name": "rego-package",
@@ -322334,13 +322209,13 @@
         ]
        },
        {
-        "uuid": "1f90c14f-6176-5a7d-b347-c8afa4a2900b",
-        "control-id": "cra-CRA-Annex-I.2-a",
+        "uuid": "58779e34-2e99-5dd9-a13e-a3bdd7d7f224",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-b",
         "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Product not delivered with a secure-by-default configuration",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.2(a)"
+          "value": "CRA Annex I Part I (2)(b)"
          },
          {
           "name": "rego-package",
@@ -322359,38 +322234,13 @@
         ]
        },
        {
-        "uuid": "75e0dd27-f21b-5614-9946-859af2109926",
-        "control-id": "cra-CRA-Annex-I.2-b",
-        "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Product does not allow reset to the original secure default configuration",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex I.2(b)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.essential_requirements"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "6c72e6e4-52ea-59cb-bd91-32e289367011",
-        "control-id": "cra-CRA-Annex-I.3-a",
+        "uuid": "8971cba7-bb7d-54f0-b80f-378f207861f6",
+        "control-id": "cra-CRA-Annex-I-Part-II-2",
         "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Security updates not delivered separately from feature updates",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.3(a)"
+          "value": "CRA Annex I Part II (2)"
          },
          {
           "name": "rego-package",
@@ -322409,13 +322259,13 @@
         ]
        },
        {
-        "uuid": "5b5a6ac5-c550-5921-b672-e4ae8f7dbcf9",
-        "control-id": "cra-CRA-Annex-I.3-b",
+        "uuid": "2470669c-3b29-5ca7-be04-32623abb2df8",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-c",
         "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Automatic security update mechanism not available or not enabled by default",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.3(b)"
+          "value": "CRA Annex I Part I (2)(c)"
          },
          {
           "name": "rego-package",
@@ -322434,13 +322284,13 @@
         ]
        },
        {
-        "uuid": "c9fec5cf-0f74-5bdd-bb80-6a000de6bc7d",
-        "control-id": "cra-CRA-Annex-I.4-a",
+        "uuid": "a9bd47cf-cba3-5f72-adde-2698903597ca",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-d",
         "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Authentication mechanisms not state-of-the-art (e.g., MFA, hardware-backed keys for sensitive functions)",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.4(a)"
+          "value": "CRA Annex I Part I (2)(d)"
          },
          {
           "name": "rego-package",
@@ -322459,63 +322309,13 @@
         ]
        },
        {
-        "uuid": "6ec821f6-1d93-5c3f-8a37-cac28f8fc0bd",
-        "control-id": "cra-CRA-Annex-I.4-b",
-        "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Identity and access management controls not implemented",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex I.4(b)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.essential_requirements"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "47195223-76ed-51aa-bab9-0ad12135a77a",
-        "control-id": "cra-CRA-Annex-I.5-a",
-        "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Stored/personal data not protected by encryption or comparable mechanisms",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex I.5(a)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.essential_requirements"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "dcf9d67a-758e-5a1a-a9d2-daf8e3165305",
-        "control-id": "cra-CRA-Annex-I.6-a",
+        "uuid": "71e596a9-6762-5583-ac93-5d419414f5d0",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-f",
         "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Product does not protect integrity of stored/transmitted code and configuration (no code signing)",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.6(a)"
+          "value": "CRA Annex I Part I (2)(f)"
          },
          {
           "name": "rego-package",
@@ -322534,13 +322334,13 @@
         ]
        },
        {
-        "uuid": "090d1e6c-eff0-5fa0-ae3a-7479a30a4447",
-        "control-id": "cra-CRA-Annex-I.7",
+        "uuid": "3629d081-25c0-5518-9226-ddca000c5bb5",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-g",
         "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Product processes data beyond what is necessary for its intended use",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.7"
+          "value": "CRA Annex I Part I (2)(g)"
          },
          {
           "name": "rego-package",
@@ -322559,13 +322359,13 @@
         ]
        },
        {
-        "uuid": "c7be7c15-574b-5533-8ab9-8ac635a4afdb",
-        "control-id": "cra-CRA-Annex-I.8-a",
+        "uuid": "7b9dbc57-788c-5374-8d00-862186220193",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-h",
         "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Product not protected against denial-of-service attacks affecting essential functions",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.8(a)"
+          "value": "CRA Annex I Part I (2)(h)"
          },
          {
           "name": "rego-package",
@@ -322584,38 +322384,13 @@
         ]
        },
        {
-        "uuid": "a0be15b9-fa86-54f5-8522-96b8a089504d",
-        "control-id": "cra-CRA-Annex-I.8-b",
-        "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Essential functions not preserved during/after a security incident",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex I.8(b)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.essential_requirements"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "43807e6e-6869-5df5-b3b5-aaebbcb0dd14",
-        "control-id": "cra-CRA-Annex-I.9",
+        "uuid": "1ef91c6a-8743-5bf5-b8a1-ee6ba99ec1ba",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-j",
         "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): External interfaces and attack surfaces not minimized",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.9"
+          "value": "CRA Annex I Part I (2)(j)"
          },
          {
           "name": "rego-package",
@@ -322634,13 +322409,13 @@
         ]
        },
        {
-        "uuid": "3906f8d6-3f48-546d-bb98-3f76fe32d1de",
-        "control-id": "cra-CRA-Annex-I.10",
+        "uuid": "b315f2aa-19e3-5c39-ba8a-4f2a76091992",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-k",
         "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Exploitation mitigation techniques (sandboxing, ASLR, control-flow integrity) not implemented",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.10"
+          "value": "CRA Annex I Part I (2)(k)"
          },
          {
           "name": "rego-package",
@@ -322659,13 +322434,13 @@
         ]
        },
        {
-        "uuid": "63c6ac10-6dd5-5f8f-88a7-55c449ecd048",
-        "control-id": "cra-CRA-Annex-I.11-a",
+        "uuid": "62b7d689-f3a2-543f-91c2-991049178074",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-l",
         "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Security-relevant events not recorded/monitored",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.11(a)"
+          "value": "CRA Annex I Part I (2)(l)"
          },
          {
           "name": "rego-package",
@@ -322684,38 +322459,13 @@
         ]
        },
        {
-        "uuid": "fea5b5bd-bc03-5948-b91c-24bbb9cafeba",
-        "control-id": "cra-CRA-Annex-I.11-b",
-        "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): User cannot opt out of non-essential logging (privacy violation)",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex I.11(b)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.essential_requirements"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "c4a7bfb1-d86a-592b-bc63-84563ca93407",
-        "control-id": "cra-CRA-Annex-I.12",
+        "uuid": "28147004-06a6-59e9-85d2-57e17d3a620d",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-m",
         "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Secure data deletion mechanism (factory reset / cryptographic erase) not provided",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.12"
+          "value": "CRA Annex I Part I (2)(m)"
          },
          {
           "name": "rego-package",
@@ -322884,109 +322634,9 @@
         ]
        },
        {
-        "uuid": "521817a9-7036-5173-a2b6-9cf44b11c0b5",
-        "control-id": "cra-CRA-Art.19-1-a",
-        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer has not verified that the manufacturer performed the required conformity assessment",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.19(1)(a)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.importer_obligations"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "253f4738-5570-5085-b95e-eb05cc0cbe35",
-        "control-id": "cra-CRA-Art.19-1-b",
-        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer has not verified that technical documentation has been drawn up by the manufacturer",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.19(1)(b)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.importer_obligations"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "8783e9fb-ccb1-58a2-bed2-e2773bfcf577",
-        "control-id": "cra-CRA-Art.19-1-c",
-        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer has not verified CE marking is affixed before placing the product on the market",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.19(1)(c)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.importer_obligations"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "6dab1c57-2e70-5482-b238-951e950785a0",
-        "control-id": "cra-CRA-Art.19-1-d",
-        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Declaration of Conformity does not accompany the imported product",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.19(1)(d)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.importer_obligations"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "48a16879-f010-5540-91d7-fb8d26ec2934",
         "control-id": "cra-CRA-Art.19-2-a",
-        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer's name or registered trade name not indicated on the product (or packaging/accompanying documents)",
+        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer has not verified that the manufacturer performed the required conformity assessment",
         "props": [
          {
           "name": "label",
@@ -323011,11 +322661,61 @@
        {
         "uuid": "966fa9ad-8802-5f66-9acb-5a8c2ee57ac3",
         "control-id": "cra-CRA-Art.19-2-b",
-        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer's postal address not indicated on the product",
+        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer has not verified that technical documentation has been drawn up by the manufacturer",
         "props": [
          {
           "name": "label",
           "value": "CRA Art.19(2)(b)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.importer_obligations"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5a6a00f4-cc41-57d8-a810-10205ef76a17",
+        "control-id": "cra-CRA-Art.19-2-c",
+        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer has not verified CE marking is affixed before placing the product on the market",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Art.19(2)(c)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.importer_obligations"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "26cfd642-b1da-52f2-9cf3-2bb758586c44",
+        "control-id": "cra-CRA-Art.19-4",
+        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer's name or registered trade name not indicated on the product (or packaging/accompanying documents)",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Art.19(4)"
          },
          {
           "name": "rego-package",
@@ -323059,59 +322759,9 @@
         ]
        },
        {
-        "uuid": "26cfd642-b1da-52f2-9cf3-2bb758586c44",
-        "control-id": "cra-CRA-Art.19-4",
-        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer has not informed the manufacturer about a known cybersecurity risk in the product",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.19(4)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.importer_obligations"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "69a074e4-ac75-5bea-81d3-cc901c0a4d90",
-        "control-id": "cra-CRA-Art.19-5",
-        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer does not retain a copy of the Declaration of Conformity for 10 years",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.19(5)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.importer_obligations"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "be7d82f4-afe1-5ec6-ad9b-ee9c5e470bf5",
         "control-id": "cra-CRA-Art.19-6",
-        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer not committed to cooperate with market surveillance authorities on request",
+        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer does not retain a copy of the Declaration of Conformity for 10 years",
         "props": [
          {
           "name": "label",
@@ -323136,11 +322786,36 @@
        {
         "uuid": "3ee6b737-374d-578d-a318-c7ec09949b42",
         "control-id": "cra-CRA-Art.19-7",
-        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer has not taken immediate corrective action upon discovering non-conformity",
+        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer not committed to cooperate with market surveillance authorities on request",
         "props": [
          {
           "name": "label",
           "value": "CRA Art.19(7)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.importer_obligations"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "69a074e4-ac75-5bea-81d3-cc901c0a4d90",
+        "control-id": "cra-CRA-Art.19-5",
+        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer has not taken immediate corrective action upon discovering non-conformity",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Art.19(5)"
          },
          {
           "name": "rego-package",
@@ -323559,34 +323234,9 @@
         ]
        },
        {
-        "uuid": "e2d7e856-f9a8-59c3-8a3f-a76ac33e8701",
-        "control-id": "cra-CRA-Art.13-3",
-        "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): Risk assessment not included in the technical documentation",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.13(3)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.manufacturer_obligations"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "fb949193-5a71-51db-b558-7d0f7d8e6789",
         "control-id": "cra-CRA-Art.13-4",
-        "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): Vulnerability handling process does not cover the entire declared support period",
+        "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): Risk assessment not included in the technical documentation",
         "props": [
          {
           "name": "label",
@@ -323609,59 +323259,9 @@
         ]
        },
        {
-        "uuid": "8ab762b0-f618-53b4-8242-008218bb660e",
-        "control-id": "cra-CRA-Art.13-6",
-        "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): Due diligence not performed for integrated third-party components (open-source or commercial)",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.13(6)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.manufacturer_obligations"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "f6949a74-9b2f-5fb0-8e5f-f24095f7f156",
-        "control-id": "cra-CRA-Art.13-7-14",
-        "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): Process for reporting exploited vulnerabilities + severe incidents to ENISA not documented",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.13(7) / 14"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.manufacturer_obligations"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "a8fc9b75-2ac3-5e2c-8688-c14b9dc1a54c",
         "control-id": "cra-CRA-Art.13-8",
-        "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): Manufacturer has not declared a support period for the product",
+        "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): Vulnerability handling process does not cover the entire declared support period",
         "props": [
          {
           "name": "label",
@@ -323684,13 +323284,88 @@
         ]
        },
        {
-        "uuid": "e7b478d5-065c-5d2b-83e1-015f8b9b225c",
-        "control-id": "cra-CRA-Art.13-10",
+        "uuid": "b483094f-f211-5648-95cc-6ac07aaf91a7",
+        "control-id": "cra-CRA-Art.13-5",
+        "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): Due diligence not performed for integrated third-party components (open-source or commercial)",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Art.13(5)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.manufacturer_obligations"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8ab762b0-f618-53b4-8242-008218bb660e",
+        "control-id": "cra-CRA-Art.13-6",
+        "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): Vulnerabilities in third-party components not actively monitored",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Art.13(6)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.manufacturer_obligations"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a17641fd-fe61-5650-a012-e5cb1edde1cd",
+        "control-id": "cra-CRA-Art.14",
+        "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): Process for reporting exploited vulnerabilities + severe incidents to ENISA not documented",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Art.14"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.manufacturer_obligations"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0e3f354f-2ae1-58f1-9153-6b6c5eecbd21",
+        "control-id": "cra-CRA-Art.13-18",
         "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): User instructions / information set not provided with the product",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.13(10)"
+          "value": "CRA Art.13(18)"
          },
          {
           "name": "rego-package",
@@ -323709,13 +323384,13 @@
         ]
        },
        {
-        "uuid": "34a58599-3a6b-5c90-a116-e29aadccb8ea",
-        "control-id": "cra-CRA-Art.13-10-Annex-II",
+        "uuid": "fe095ad3-fbe6-53f8-abde-9e372645e8ce",
+        "control-id": "cra-CRA-Art.13-18-Annex-II",
         "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): User information missing security-relevant content (intended use, secure config guidance, support period, contact for vulnerability reporting)",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.13(10) / Annex II"
+          "value": "CRA Art.13(18) / Annex II"
          },
          {
           "name": "rego-package",
@@ -323734,13 +323409,13 @@
         ]
        },
        {
-        "uuid": "902e65b8-de68-5d3d-aed4-6ce06695f3a9",
-        "control-id": "cra-CRA-Art.13-12",
+        "uuid": "1ba9f276-0f05-5d8e-8536-777ccb0b84b2",
+        "control-id": "cra-CRA-Art.13-22",
         "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): Manufacturer not committed to cooperate with market surveillance authorities upon request",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.13(12)"
+          "value": "CRA Art.13(22)"
          },
          {
           "name": "rego-package",
@@ -324534,38 +324209,13 @@
         ]
        },
        {
-        "uuid": "d0515971-08e1-5d97-8d39-632880d12c6f",
-        "control-id": "cra-CRA-Art.22-3",
-        "description": "Evaluated by Rego package cra.substantial_modification (frameworks/compliance/cra/substantial_modification/cra_substantial_modification.rego): Modifier of a substantially-modified product has not assumed manufacturer obligations under Article 13",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.22(3)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.substantial_modification"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/substantial_modification/cra_substantial_modification.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "f29e4735-d612-5d38-abf9-809486b1eaa0",
-        "control-id": "cra-CRA-Art.22-Annex-I.1-interaction",
+        "uuid": "1e0ec351-63a7-537a-a3e6-775f8dad03a7",
+        "control-id": "cra-CRA-Art.22-Annex-I-Part-I-1-interaction",
         "description": "Evaluated by Rego package cra.substantial_modification (frameworks/compliance/cra/substantial_modification/cra_substantial_modification.rego): New network connectivity added without an updated cybersecurity risk assessment",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.22 (Annex I.1 interaction)"
+          "value": "CRA Art.22 (Annex I Part I (1) interaction)"
          },
          {
           "name": "rego-package",
@@ -324584,13 +324234,13 @@
         ]
        },
        {
-        "uuid": "529e5fd9-9f08-5fd5-a4d7-205c8739eb34",
-        "control-id": "cra-CRA-Art.22-Annex-I.5-6-interaction",
+        "uuid": "fc59fb32-a67e-5db4-b6ae-39282c0b8882",
+        "control-id": "cra-CRA-Art.22-Annex-I-Part-I-2-e-f-interaction",
         "description": "Evaluated by Rego package cra.substantial_modification (frameworks/compliance/cra/substantial_modification/cra_substantial_modification.rego): Cryptographic primitive changed without security review of the new mechanism",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.22 (Annex I.5/6 interaction)"
+          "value": "CRA Art.22 (Annex I Part I (2)(e)/(f) interaction)"
          },
          {
           "name": "rego-package",
@@ -324609,13 +324259,13 @@
         ]
        },
        {
-        "uuid": "e36ba766-c450-58da-b803-abd5bd3c8779",
-        "control-id": "cra-CRA-Art.22-Annex-II.1-interaction",
+        "uuid": "a3d9d848-c855-51ad-b384-7089137d38b6",
+        "control-id": "cra-CRA-Art.22-Annex-I-Part-II-1-interaction",
         "description": "Evaluated by Rego package cra.substantial_modification (frameworks/compliance/cra/substantial_modification/cra_substantial_modification.rego): SBOM not refreshed after dependency changes",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.22 (Annex II.1 interaction)"
+          "value": "CRA Art.22 (Annex I Part II (1) interaction)"
          },
          {
           "name": "rego-package",
@@ -324634,13 +324284,13 @@
         ]
        },
        {
-        "uuid": "6299e416-3fc6-5415-977a-0b884c5e7c78",
-        "control-id": "cra-CRA-Art.22-2-Art.28",
+        "uuid": "eca84c73-b068-5641-8065-50f88eb2caac",
+        "control-id": "cra-CRA-Art.22-2-Art.31-2",
         "description": "Evaluated by Rego package cra.substantial_modification (frameworks/compliance/cra/substantial_modification/cra_substantial_modification.rego): Substantial modification performed but technical documentation not updated",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.22(2) / Art.28"
+          "value": "CRA Art.22(2) / Art.31(2)"
          },
          {
           "name": "rego-package",
@@ -324659,13 +324309,13 @@
         ]
        },
        {
-        "uuid": "ae4a438f-b59b-5dad-be22-4b7284ce2c3d",
-        "control-id": "cra-CRA-Art.22-2-Annex-IV",
+        "uuid": "607fb625-e45b-5852-b107-594dbe4f9dc9",
+        "control-id": "cra-CRA-Art.22-2-Art.28-2",
         "description": "Evaluated by Rego package cra.substantial_modification (frameworks/compliance/cra/substantial_modification/cra_substantial_modification.rego): Substantial modification performed but Declaration of Conformity not reissued",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.22(2) / Annex IV"
+          "value": "CRA Art.22(2) / Art.28(2)"
          },
          {
           "name": "rego-package",
@@ -324809,13 +324459,13 @@
         ]
        },
        {
-        "uuid": "79dfe85a-6257-5edf-8f24-3895230d9957",
-        "control-id": "cra-CRA-Annex-I.6-a-via-SLSA",
+        "uuid": "47cafbaa-6b08-57b7-8a3f-f445e3b9f0f0",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-f-via-SLSA",
         "description": "Evaluated by Rego package cra.supply_chain_evidence (frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego): Artifact is not signed — integrity of distributed code cannot be cryptographically verified",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.6(a) (via SLSA)"
+          "value": "CRA Annex I Part I (2)(f) (via SLSA)"
          },
          {
           "name": "rego-package",
@@ -324909,13 +324559,38 @@
         ]
        },
        {
-        "uuid": "dc62eca6-ae7f-55cb-8875-ea2da95b069f",
-        "control-id": "cra-CRA-Annex-VII.3-via-SLSA",
+        "uuid": "8290dbf4-d403-5908-8d55-c0e302ed63c7",
+        "control-id": "cra-CRA-Art.13-5-via-SLSA",
+        "description": "Evaluated by Rego package cra.supply_chain_evidence (frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego): Floating version constraint in dependencies — third-party component due diligence requires reproducible builds",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Art.13(5) (via SLSA)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.supply_chain_evidence"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8c654451-3909-58da-a861-8fd4f03eb7d1",
+        "control-id": "cra-CRA-Annex-VII-2-c-via-SLSA",
         "description": "Evaluated by Rego package cra.supply_chain_evidence (frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego): Build provenance attestation missing — technical documentation requires evidence of how the artifact was built",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex VII.3 (via SLSA)"
+          "value": "CRA Annex VII(2)(c) (via SLSA)"
          },
          {
           "name": "rego-package",
@@ -324984,13 +324659,13 @@
         ]
        },
        {
-        "uuid": "a7e90236-f0fd-5c56-bc80-f10be3d5a1e0",
-        "control-id": "cra-CRA-Annex-VII.1-a",
+        "uuid": "67fa2375-bcee-53e5-9a24-1aa512eb4591",
+        "control-id": "cra-CRA-Annex-VII-1",
         "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): General product description not documented",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex VII.1(a)"
+          "value": "CRA Annex VII(1)"
          },
          {
           "name": "rego-package",
@@ -325009,13 +324684,13 @@
         ]
        },
        {
-        "uuid": "c65e5100-cde8-5728-88c1-cb95982bd19d",
-        "control-id": "cra-CRA-Annex-VII.1-b",
+        "uuid": "42bcbe22-1d38-5a54-a009-7e41efd3309a",
+        "control-id": "cra-CRA-Annex-VII-1-a",
         "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): Intended purpose / use cases not documented",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex VII.1(b)"
+          "value": "CRA Annex VII(1)(a)"
          },
          {
           "name": "rego-package",
@@ -325034,13 +324709,13 @@
         ]
        },
        {
-        "uuid": "1e36212c-cb80-52d5-9c69-0c0f691ce3c9",
-        "control-id": "cra-CRA-Annex-VII.1-c",
+        "uuid": "185b40e6-a15c-5899-b9c5-f1e75a7afe4a",
+        "control-id": "cra-CRA-Annex-VII-4",
         "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): Declared support period not documented",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex VII.1(c)"
+          "value": "CRA Annex VII(4)"
          },
          {
           "name": "rego-package",
@@ -325059,13 +324734,13 @@
         ]
        },
        {
-        "uuid": "f0cb8801-e037-5609-b46d-39999934fd87",
-        "control-id": "cra-CRA-Annex-VII.2-a",
+        "uuid": "19c03b37-7db5-5602-bb15-3dad7a8d4b9a",
+        "control-id": "cra-CRA-Annex-VII-3",
         "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): Cybersecurity risk assessment not documented",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex VII.2(a)"
+          "value": "CRA Annex VII(3)"
          },
          {
           "name": "rego-package",
@@ -325084,63 +324759,13 @@
         ]
        },
        {
-        "uuid": "fa489719-b5ac-5f89-9798-f273caebe8be",
-        "control-id": "cra-CRA-Annex-VII.2-b",
-        "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): Identified threats and threat actors not documented",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex VII.2(b)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.technical_documentation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "fde1a205-c0bb-5dc6-8983-a10e06290576",
-        "control-id": "cra-CRA-Annex-VII.2-c",
-        "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): Mitigations applied for each identified threat not documented",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex VII.2(c)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.technical_documentation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "d8913848-2b07-50d4-88df-fce1b26ce2c8",
-        "control-id": "cra-CRA-Annex-VII.3-a",
+        "uuid": "ac42f146-73fb-5db0-8aaa-8c966db711d3",
+        "control-id": "cra-CRA-Annex-VII-2-a",
         "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): Architecture/design diagram of the product not provided",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex VII.3(a)"
+          "value": "CRA Annex VII(2)(a)"
          },
          {
           "name": "rego-package",
@@ -325159,38 +324784,13 @@
         ]
        },
        {
-        "uuid": "e5b56d70-bb21-5269-b2f1-d110b7b6193b",
-        "control-id": "cra-CRA-Annex-VII.3-b",
-        "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): Mapping of cybersecurity controls to essential requirements not provided",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex VII.3(b)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.technical_documentation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "0f094c89-4414-5224-90af-d66ba37c7284",
-        "control-id": "cra-CRA-Annex-VII.4",
+        "uuid": "59353e07-e519-52f3-9f25-334f6bd7fa91",
+        "control-id": "cra-CRA-Annex-VII-2-b",
         "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): Vulnerability handling process documentation not included",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex VII.4"
+          "value": "CRA Annex VII(2)(b)"
          },
          {
           "name": "rego-package",
@@ -325209,38 +324809,13 @@
         ]
        },
        {
-        "uuid": "ccec8fe9-4d89-5732-9cb1-45101af0566a",
-        "control-id": "cra-CRA-Annex-VII.5",
-        "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): SBOM not included in technical documentation",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex VII.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.technical_documentation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "2ef676da-6dcc-5801-bd26-fa2ae7c843d5",
-        "control-id": "cra-CRA-Annex-VII.6-a",
+        "uuid": "45e6e400-3616-527f-842c-69a24375dfd0",
+        "control-id": "cra-CRA-Annex-VII-6",
         "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): Cybersecurity testing/audit results not documented",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex VII.6(a)"
+          "value": "CRA Annex VII(6)"
          },
          {
           "name": "rego-package",
@@ -325284,63 +324859,13 @@
         ]
        },
        {
-        "uuid": "5606b73b-a579-5972-8ad0-814a369ab5c5",
-        "control-id": "cra-CRA-Annex-VII.7",
-        "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): EU Declaration of Conformity not signed",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex VII.7"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.technical_documentation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "c422f62f-09bf-53cd-bf38-8c5db74c4318",
-        "control-id": "cra-CRA-Art.31-4",
+        "uuid": "75ed66a4-94dc-5a45-96f1-76d3f0f190bc",
+        "control-id": "cra-CRA-Art.13-13",
         "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): Technical documentation not retained for 10 years after product placed on market",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.31(4)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.technical_documentation"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "7847288e-f66b-53c4-aa86-b65b0bb1714b",
-        "control-id": "cra-CRA-Art.31-5",
-        "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): Technical documentation not available to market surveillance authorities on request",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Art.31(5)"
+          "value": "CRA Art.13(13)"
          },
          {
           "name": "rego-package",
@@ -325384,13 +324909,13 @@
         ]
        },
        {
-        "uuid": "712a8772-e025-5891-a4df-7999afbc2f2d",
-        "control-id": "cra-CRA-Annex-II.1",
+        "uuid": "9f069e44-79f9-5013-a62a-76878c885b9e",
+        "control-id": "cra-CRA-Annex-II-1",
         "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): Manufacturer's name or registered trade name not included in user information",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex II.1"
+          "value": "CRA Annex II(1)"
          },
          {
           "name": "rego-package",
@@ -325409,13 +324934,38 @@
         ]
        },
        {
-        "uuid": "e9955a93-6122-5d59-b421-e58df68097c4",
-        "control-id": "cra-CRA-Annex-II.2",
+        "uuid": "c9cadfd3-8afd-50e8-9ad9-fe7ab0850be9",
+        "control-id": "cra-CRA-Annex-II-2",
+        "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): Single point of contact for vulnerability reports not provided",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Annex II(2)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.user_information"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/user_information/cra_user_information.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a1065df3-19c1-5b69-b244-7eb4714c79c2",
+        "control-id": "cra-CRA-Art.13-17",
         "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): Single point of contact for cybersecurity-related queries not published",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex II.2"
+          "value": "CRA Art.13(17)"
          },
          {
           "name": "rego-package",
@@ -325434,13 +324984,13 @@
         ]
        },
        {
-        "uuid": "728b9492-40cc-57b8-8ab3-0cd5becb4e60",
-        "control-id": "cra-CRA-Annex-II.3",
+        "uuid": "72269735-2c33-5f4b-ac16-fd3d731fc840",
+        "control-id": "cra-CRA-Annex-II-3",
         "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): Product type identifier not provided in user information",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex II.3"
+          "value": "CRA Annex II(3)"
          },
          {
           "name": "rego-package",
@@ -325459,13 +325009,13 @@
         ]
        },
        {
-        "uuid": "cb63a125-eff3-55b2-875b-38d5e70d385e",
-        "control-id": "cra-CRA-Annex-II.4",
+        "uuid": "ffeaa3f9-0264-560f-a59c-ee868ee9c054",
+        "control-id": "cra-CRA-Annex-II-4",
         "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): Intended purpose of the product not described in user information",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex II.4"
+          "value": "CRA Annex II(4)"
          },
          {
           "name": "rego-package",
@@ -325484,38 +325034,13 @@
         ]
        },
        {
-        "uuid": "45785271-6583-5e35-bab0-1546a2fcf5c7",
-        "control-id": "cra-CRA-Annex-II.5",
-        "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): Cybersecurity properties of the product not described to users",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex II.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.user_information"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/user_information/cra_user_information.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "e8456532-48e5-5c26-be70-0cf90d997292",
-        "control-id": "cra-CRA-Annex-II.6",
+        "uuid": "f47ecc08-4232-501f-8f3a-bb9c5e7782ff",
+        "control-id": "cra-CRA-Annex-II-5",
         "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): Use-case-relevant cybersecurity risks and threats not documented for the user",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex II.6"
+          "value": "CRA Annex II(5)"
          },
          {
           "name": "rego-package",
@@ -325534,13 +325059,13 @@
         ]
        },
        {
-        "uuid": "568ee434-dc30-53b9-b5ff-a050e9ec1897",
-        "control-id": "cra-CRA-Annex-II.7",
+        "uuid": "4d78b86c-3527-510b-b8e5-9b6802ba08fb",
+        "control-id": "cra-CRA-Annex-II-9",
         "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): User information does not disclose where the SBOM can be obtained",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex II.7"
+          "value": "CRA Annex II(9)"
          },
          {
           "name": "rego-package",
@@ -325559,13 +325084,13 @@
         ]
        },
        {
-        "uuid": "92eef08b-9498-5f78-82be-d1d94b3c364e",
-        "control-id": "cra-CRA-Annex-II.8",
+        "uuid": "bcbc8bc9-1cfe-5b05-ad9e-9d10421d55c2",
+        "control-id": "cra-CRA-Annex-II-7",
         "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): Declared support period not disclosed in user information",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex II.8"
+          "value": "CRA Annex II(7)"
          },
          {
           "name": "rego-package",
@@ -325584,13 +325109,13 @@
         ]
        },
        {
-        "uuid": "849da71d-af8f-50df-997c-76b14566e946",
-        "control-id": "cra-CRA-Annex-II.9",
+        "uuid": "ce973b9b-db6a-5011-b80c-05724d89ea97",
+        "control-id": "cra-CRA-Annex-II-8-c",
         "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): Method for the user to access security updates not disclosed",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex II.9"
+          "value": "CRA Annex II(8)(c)"
          },
          {
           "name": "rego-package",
@@ -325609,63 +325134,13 @@
         ]
        },
        {
-        "uuid": "724469c3-d632-58be-8112-32cccdb87242",
-        "control-id": "cra-CRA-Annex-II.10",
+        "uuid": "1065e106-305f-53b9-af4f-07809bc5a085",
+        "control-id": "cra-CRA-Annex-II-8-d",
         "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): Guidance on secure decommissioning (data wipe / device disposal) not provided",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex II.10"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.user_information"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/user_information/cra_user_information.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "17e19128-cf67-54ba-9745-6fb8434300a1",
-        "control-id": "cra-CRA-Annex-II.11",
-        "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): User information not provided in the official language(s) of the EU Member States where the product is made available",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex II.11"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.user_information"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/user_information/cra_user_information.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "c61ed7e6-21d3-553b-8049-3cfa10840c7e",
-        "control-id": "cra-CRA-Annex-II.12",
-        "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): User information not written in a way easily understandable to its expected users",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex II.12"
+          "value": "CRA Annex II(8)(d)"
          },
          {
           "name": "rego-package",
@@ -325691,31 +325166,6 @@
          {
           "name": "label",
           "value": "CRA Annex I Part II (1)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.vulnerability_handling"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/vulnerability_handling/cra_vulnerability_handling.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "8971cba7-bb7d-54f0-b80f-378f207861f6",
-        "control-id": "cra-CRA-Annex-I-Part-II-2",
-        "description": "Evaluated by Rego package cra.vulnerability_handling (frameworks/compliance/cra/vulnerability_handling/cra_vulnerability_handling.rego): documented process to address and remediate vulnerabilities without delay not in place",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex I Part II (2)"
          },
          {
           "name": "rego-package",

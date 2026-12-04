@@ -7,7 +7,7 @@
 #   domains: [eu, product-security]
 #   coverage:
 #     checks: 14
-#     cited: 11
+#     cited: 10
 #     density: sized
 #     basis: size
 #     tested: true
@@ -60,12 +60,12 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Art.22(3) — Modifier assumes manufacturer's obligations
+# Art.22(1) — Modifier assumes manufacturer's obligations
 violation contains msg if {
 	input.substantial_modification.modification_classified_substantial == true
 	input.substantial_modification.modifier_is_not_original_manufacturer == true
 	note := _unmet(_root, ["substantial_modification", "modifier_assumed_manufacturer_obligations"])
-	text := "CRA Art.22(3): Modifier of a substantially-modified product has not assumed manufacturer obligations under Article 13"
+	text := "CRA Art.22(1): Modifier of a substantially-modified product has not assumed manufacturer obligations under Article 13"
 	msg := concat("", [text, note])
 }
 
@@ -73,7 +73,7 @@ violation contains msg if {
 violation contains msg if {
 	input.substantial_modification.changes.added_network_connectivity == true
 	note := _unmet(_root, ["substantial_modification", "changes", "risk_assessment_updated"])
-	text := "CRA Art.22 (Annex I.1 interaction): New network connectivity added without an updated cybersecurity risk assessment"
+	text := "CRA Art.22 (Annex I Part I (1) interaction): New network connectivity added without an updated cybersecurity risk assessment"
 	msg := concat("", [text, note])
 }
 
@@ -81,7 +81,7 @@ violation contains msg if {
 violation contains msg if {
 	input.substantial_modification.changes.cryptographic_primitive_changed == true
 	note := _unmet(_root, ["substantial_modification", "changes", "cryptographic_review_performed"])
-	text := "CRA Art.22 (Annex I.5/6 interaction): Cryptographic primitive changed without security review of the new mechanism"
+	text := "CRA Art.22 (Annex I Part I (2)(e)/(f) interaction): Cryptographic primitive changed without security review of the new mechanism"
 	msg := concat("", [text, note])
 }
 
@@ -89,7 +89,7 @@ violation contains msg if {
 violation contains msg if {
 	input.substantial_modification.changes.sbom_changed == true
 	note := _unmet(_root, ["substantial_modification", "changes", "sbom_published_after_change"])
-	text := "CRA Art.22 (Annex II.1 interaction): SBOM not refreshed after dependency changes"
+	text := "CRA Art.22 (Annex I Part II (1) interaction): SBOM not refreshed after dependency changes"
 	msg := concat("", [text, note])
 }
 
@@ -97,7 +97,7 @@ violation contains msg if {
 violation contains msg if {
 	input.substantial_modification.modification_classified_substantial == true
 	note := _unmet(_root, ["substantial_modification", "documentation_updated"])
-	text := "CRA Art.22(2) / Art.28: Substantial modification performed but technical documentation not updated"
+	text := "CRA Art.22(2) / Art.31(2): Substantial modification performed but technical documentation not updated"
 	msg := concat("", [text, note])
 }
 
@@ -105,7 +105,7 @@ violation contains msg if {
 violation contains msg if {
 	input.substantial_modification.modification_classified_substantial == true
 	note := _unmet(_root, ["substantial_modification", "declaration_of_conformity_reissued"])
-	text := "CRA Art.22(2) / Annex IV: Substantial modification performed but Declaration of Conformity not reissued"
+	text := "CRA Art.22(2) / Art.28(2): Substantial modification performed but Declaration of Conformity not reissued"
 	msg := concat("", [text, note])
 }
 
@@ -137,13 +137,13 @@ violation contains msg if {
 # non-boolean value is an evidence problem and is reported; it is never read as "does not apply".
 _conditions contains ["CRA Art.22(2)", ["substantial_modification", "modification_classified_substantial"]]
 
-_conditions contains ["CRA Art.22(3)", ["substantial_modification", "modifier_is_not_original_manufacturer"]] if input.substantial_modification.modification_classified_substantial == true
+_conditions contains ["CRA Art.22(1)", ["substantial_modification", "modifier_is_not_original_manufacturer"]] if input.substantial_modification.modification_classified_substantial == true
 
-_conditions contains ["CRA Art.22 (Annex I.1 interaction)", ["substantial_modification", "changes", "added_network_connectivity"]]
+_conditions contains ["CRA Art.22 (Annex I Part I (1) interaction)", ["substantial_modification", "changes", "added_network_connectivity"]]
 
-_conditions contains ["CRA Art.22 (Annex I.5/6 interaction)", ["substantial_modification", "changes", "cryptographic_primitive_changed"]]
+_conditions contains ["CRA Art.22 (Annex I Part I (2)(e)/(f) interaction)", ["substantial_modification", "changes", "cryptographic_primitive_changed"]]
 
-_conditions contains ["CRA Art.22 (Annex II.1 interaction)", ["substantial_modification", "changes", "sbom_changed"]]
+_conditions contains ["CRA Art.22 (Annex I Part II (1) interaction)", ["substantial_modification", "changes", "sbom_changed"]]
 
 _conditions contains ["CRA Art.22 / Annex II", ["substantial_modification", "changes", "security_relevant"]]
 

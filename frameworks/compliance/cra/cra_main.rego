@@ -56,7 +56,7 @@ import rego.v1
 #   Article 24       — Open-source software steward obligations     (data.cra.oss_steward)
 #   Annex II         — User information                             (data.cra.user_information)
 #   Annex V          — Declaration of Conformity content            (data.cra.declaration_of_conformity)
-#   Article 22       — Substantial modification (def. Art.3(40))    (data.cra.substantial_modification)
+#   Article 22       — Substantial modification (def. Art.3(30))    (data.cra.substantial_modification)
 #   (non-CRA)        — Marketplace due diligence adjunct            (data.cra.online_marketplace)
 #   Art.3(22)/rec.15,18 — FOSS exclusion boundary check             (data.cra.foss_exclusion)
 #   evidence-bridge  — Supply-chain via data.supply_chain.slsa       (data.cra.supply_chain_evidence)

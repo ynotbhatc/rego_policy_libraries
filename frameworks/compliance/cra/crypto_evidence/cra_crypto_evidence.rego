@@ -22,8 +22,8 @@ import rego.v1
 # CRA — Cryptography evidence integration.
 #
 # Re-uses findings from the ISO 27001 cryptography module
-# (data.iso27001.cryptography) and re-frames them as CRA Annex I.5
-# (confidentiality) and Annex I.6 (integrity) violations. Organisations
+# (data.iso27001.cryptography) and re-frames them as CRA Annex I Part I (2)(e)
+# (confidentiality) and Annex I Part I (2)(f) (integrity) violations. Organisations
 # already maintaining ISO 27001 A.10 compliance produce the input shape
 # this module consumes — no second attestation is required.
 #
@@ -63,63 +63,63 @@ iso_failed(rule_name) if {
 	not iso_crypto.key_destruction_secure
 }
 
-# ── CRA Annex I.5 — Confidentiality (encryption) ────────────────────────
+# ── CRA Annex I Part I (2)(e) — Confidentiality (encryption) ────────────────────────
 
-# Annex I.5 demands appropriate confidentiality protection. A missing
+# Annex I Part I (2)(e) demands appropriate confidentiality protection. A missing
 # crypto policy means the manufacturer cannot demonstrate "appropriate
 # level of cryptographic protection" — the auditor will refuse the claim.
 violation contains msg if {
 	iso_failed("cryptographic_policy")
-	msg := "CRA Annex I.5 (via ISO 27001 A.10.1.1): No documented cryptographic policy — Annex I.5 cannot be attested without a policy that specifies approved algorithms + key management"
+	msg := "CRA Annex I Part I (2)(e) (via ISO 27001 A.10.1.1): No documented cryptographic policy — Annex I Part I (2)(e) cannot be attested without a policy that specifies approved algorithms + key management"
 }
 
 violation contains msg if {
 	iso_failed("key_generation_secure")
-	msg := "CRA Annex I.5 (via ISO 27001 A.10.1.2): Key generation is not demonstrably secure (random source / entropy / approved algorithms) — undermines confidentiality of encrypted data"
+	msg := "CRA Annex I Part I (2)(e) (via ISO 27001 A.10.1.2): Key generation is not demonstrably secure (random source / entropy / approved algorithms) — undermines confidentiality of encrypted data"
 }
 
 violation contains msg if {
 	iso_failed("key_distribution_secure")
-	msg := "CRA Annex I.5 (via ISO 27001 A.10.1.2): Key distribution is not secure — keys in transit may be intercepted, breaking confidentiality at the boundary"
+	msg := "CRA Annex I Part I (2)(e) (via ISO 27001 A.10.1.2): Key distribution is not secure — keys in transit may be intercepted, breaking confidentiality at the boundary"
 }
 
-# Annex I.5(b) — data in transit. State-of-the-art encryption means TLS 1.2+
+# Annex I Part I (2)(e) — data in transit. State-of-the-art encryption means TLS 1.2+
 # with current cipher suites, no deprecated protocols.
 violation contains msg if {
 	some proto in input.cryptography.protocols_in_use
 	proto in {"SSLv2", "SSLv3", "TLS1.0", "TLS1.1"}
-	msg := sprintf("CRA Annex I.5(b): Deprecated transport protocol '%s' in use — not state-of-the-art for transmission confidentiality", [proto])
+	msg := sprintf("CRA Annex I Part I (2)(e): Deprecated transport protocol '%s' in use — not state-of-the-art for transmission confidentiality", [proto])
 }
 
 violation contains msg if {
 	some cipher in input.cryptography.ciphers_in_use
 	cipher in {"DES", "3DES", "RC4", "MD5", "SHA1", "RC2", "EXPORT"}
-	msg := sprintf("CRA Annex I.5(b): Weak cipher '%s' in use — not state-of-the-art for transmission confidentiality", [cipher])
+	msg := sprintf("CRA Annex I Part I (2)(e): Weak cipher '%s' in use — not state-of-the-art for transmission confidentiality", [cipher])
 }
 
-# Annex I.5(a) — data at rest.
+# Annex I Part I (2)(e) — data at rest.
 violation contains msg if {
 	note := _unmet(_root, ["cryptography", "at_rest", "disk_encryption_enabled"])
-	text := "CRA Annex I.5(a) (via ISO 27001 A.10): Disk-level encryption not enabled for stored data — at-rest confidentiality not protected"
+	text := "CRA Annex I Part I (2)(e) (via ISO 27001 A.10): Disk-level encryption not enabled for stored data — at-rest confidentiality not protected"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["cryptography", "at_rest", "database_encryption_enabled"])
-	text := "CRA Annex I.5(a) (via ISO 27001 A.10): Database encryption not enabled — stored personal/sensitive data confidentiality not protected"
+	text := "CRA Annex I Part I (2)(e) (via ISO 27001 A.10): Database encryption not enabled — stored personal/sensitive data confidentiality not protected"
 	msg := concat("", [text, note])
 }
 
-# ── CRA Annex I.6 — Integrity (code signing, anti-tamper) ─────────────────
+# ── CRA Annex I Part I (2)(f) — Integrity (code signing, anti-tamper) ─────────────────
 
 violation contains msg if {
 	iso_failed("key_usage_controlled")
-	msg := "CRA Annex I.6 (via ISO 27001 A.10.1.2): Key usage not controlled — signing keys may be used by unauthorised processes, undermining code-signing integrity"
+	msg := "CRA Annex I Part I (2)(f) (via ISO 27001 A.10.1.2): Key usage not controlled — signing keys may be used by unauthorised processes, undermining code-signing integrity"
 }
 
 violation contains msg if {
 	iso_failed("key_destruction_secure")
-	msg := "CRA Annex I.6 (via ISO 27001 A.10.1.2): Expired key destruction not secure — superseded signing keys may still produce valid-looking signatures, breaking tamper detection"
+	msg := "CRA Annex I Part I (2)(f) (via ISO 27001 A.10.1.2): Expired key destruction not secure — superseded signing keys may still produce valid-looking signatures, breaking tamper detection"
 }
 
 # Anti-rollback (Annex I.6(b)) — old signed firmware should not be installable.
@@ -160,7 +160,7 @@ violation contains msg if {
 # ── Facts that switch an obligation on or off ───────────────────────────
 # Each must be stated as true or false wherever its own condition holds. A missing, null or
 # non-boolean value is an evidence problem and is reported; it is never read as "does not apply".
-_conditions contains ["CRA Annex I.6", ["cryptography", "signing", "in_use"]]
+_conditions contains ["CRA Annex I Part I (2)(f)", ["cryptography", "signing", "in_use"]]
 
 violation contains msg if {
 	some [cite, path] in _conditions
