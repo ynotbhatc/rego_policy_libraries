@@ -127,6 +127,14 @@
         true
        ]
       },
+      "tls_1_3_supported": {
+       "description": "Read in pqc_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "tls_endpoints_support_pqc_kem": {
        "description": "Read in pqc_main.rego.",
        "type": "boolean",
@@ -242,6 +250,7 @@
   "pqc.federal.contractor_fips_pqc_required",
   "pqc.federal.key_establishment_migration_on_track",
   "pqc.federal.signature_migration_on_track",
+  "pqc.federal.tls_1_3_supported",
   "pqc.federal.tls_endpoints_support_pqc_kem",
   "pqc.inventory",
   "pqc.inventory.complete",
