@@ -7,7 +7,7 @@
 #   domains: [eu, product-security]
 #   coverage:
 #     checks: 15
-#     cited: 6
+#     cited: 7
 #     density: sized
 #     basis: size
 #     tested: true
@@ -68,16 +68,16 @@ violation contains msg if {
 	msg := "CRA Annex I Part II (1) (via SLSA): SBOM exists but is empty — equivalent to no SBOM for CRA purposes"
 }
 
-# ── Integrity mapping (CRA Annex I.6 — code/configuration integrity) ─────
+# ── Integrity mapping (CRA Annex I Part I (2)(f) — code/configuration integrity) ─────
 
 violation contains msg if {
 	slsa_finding("Signing: Artifact is not signed")
-	msg := "CRA Annex I.6(a) (via SLSA): Artifact is not signed — integrity of distributed code cannot be cryptographically verified"
+	msg := "CRA Annex I Part I (2)(f) (via SLSA): Artifact is not signed — integrity of distributed code cannot be cryptographically verified"
 }
 
 violation contains msg if {
 	slsa_finding("Signing: Artifact signature verification failed")
-	msg := "CRA Annex I.6(a) (via SLSA): Artifact signature verification failed — distributed artifact integrity is broken"
+	msg := "CRA Annex I Part I (2)(f) (via SLSA): Artifact signature verification failed — distributed artifact integrity is broken"
 }
 
 violation contains msg if {
@@ -85,7 +85,7 @@ violation contains msg if {
 	msg := "CRA Annex I.6(b) (via SLSA): Signing identity not from an approved OIDC provider — tamper detection chain of trust is weakened"
 }
 
-# ── Third-party component due diligence (CRA Art.13(6)) ─────────────────
+# ── Third-party component due diligence (CRA Art.13(5), 13(6)) ─────────────────
 
 violation contains msg if {
 	slsa_finding("Dependencies:")
@@ -102,19 +102,19 @@ violation contains msg if {
 
 violation contains msg if {
 	slsa_finding("Dependencies: Floating version constraint")
-	msg := "CRA Art.13(6) (via SLSA): Floating version constraint in dependencies — third-party component due diligence requires reproducible builds"
+	msg := "CRA Art.13(5) (via SLSA): Floating version constraint in dependencies — third-party component due diligence requires reproducible builds"
 }
 
 # ── Provenance mapping (CRA Art.31 + Annex VII technical documentation) ──
 
 violation contains msg if {
 	slsa_finding("SLSA: Build provenance attestation is missing")
-	msg := "CRA Annex VII.3 (via SLSA): Build provenance attestation missing — technical documentation requires evidence of how the artifact was built"
+	msg := "CRA Annex VII(2)(c) (via SLSA): Build provenance attestation missing — technical documentation requires evidence of how the artifact was built"
 }
 
 violation contains msg if {
 	slsa_finding("Provenance: Build source URI does not match")
-	msg := "CRA Annex VII.3 (via SLSA): Build provenance source URI does not match the expected repository — traceability of the technical documentation chain is broken"
+	msg := "CRA Annex VII(2)(c) (via SLSA): Build provenance source URI does not match the expected repository — traceability of the technical documentation chain is broken"
 }
 
 # ── Substantial-modification interaction (CRA Art.22) ───────────────────

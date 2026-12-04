@@ -21,6 +21,23 @@ new input; no control or violation changes.
 - `inventory_classification[].migration_state` per row.
 - Header comment now states the final IR 8547 scope (all quantum-vulnerable public-key algorithms, not only 112-bit);
   `docs/FRAMEWORKS.md` control counts corrected to 13/19/24.
+### Fixed — EU Cyber Resilience Act (`cra.*`), citations read against the Official Journal text (2026-12-03)
+Source: Regulation (EU) 2024/2847, OJ L, 20.11.2024 (CELEX 32024R2847), read from the Publications Office.
+**Finding text changes; no check added, removed or changed in logic.** About 140 citation strings in eleven
+modules pointed at the wrong article, paragraph or annex point (numbering from the 2022 proposal, or annex
+points that do not exist). Each now names the provision that carries the requirement, for example: substantial
+modification Art.11 → Art.22; declaration of conformity content → Annex V(1)–(8); technical documentation →
+Annex VII(1)–(6) and Art.13(13); importer checks → Art.19(2)–(7); distributor checks → Art.20(2)–(4);
+essential requirements → Annex I Part I (1), (2)(b)–(m) and Part II (2); user information → Annex II(1)–(9).
+- Consumers that match findings by their citation prefix must update the prefix.
+- Annex V(3) finding now uses the regulation's wording (sole responsibility of the "provider").
+- `frameworks/compliance/cra/COVERAGE.md`: same corrections, plus penalties Art.53 → Art.64 and the conformity
+  procedures (Annex VIII: Module A, B+C, H; there is no Module B+D).
+- Not changed: about 30 checks that have no provision in the regulation behind them (for example a named PSIRT
+  role, a 12-month end-of-support notice, FIPS validation, OIDC, anti-rollback, reproducible builds, an annual
+  review) keep their present citation until their status is decided.
+- OSCAL: the CRA catalog keys on the citation, so checks that now share one provision are one control
+  (203 → 181; library total 25,348 → 25,326). The number of checks is unchanged.
 
 ### Fixed — PQC Readiness (`pqc.main`), readiness review against the source documents (2026-12-03)
 Sources re-read: NIST IR 8547 (final, 2026-10-27), EO 14412, OMB M-26-15 (2026-06-24), NSA advisory PP-26-4956

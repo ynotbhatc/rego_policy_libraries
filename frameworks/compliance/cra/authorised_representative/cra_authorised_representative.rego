@@ -59,7 +59,7 @@ violation contains msg if {
 violation contains msg if {
 	input.authorised_representative.appointed == true
 	note := _unmet(_root, ["authorised_representative", "mandate_enables_required_tasks"])
-	text := "CRA Art.18(2): Authorised representative's mandate does not enable performance of all tasks required by Art.18(3)"
+	text := "CRA Art.18(3): Authorised representative's mandate does not enable performance of all tasks required by Art.18(3)"
 	msg := concat("", [text, note])
 }
 
@@ -118,17 +118,17 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Art.18(4) — Cannot delegate manufacturer's core obligations (essential reqs, conformity assessment)
+# Art.18(2) — Cannot delegate manufacturer's core obligations (essential reqs, conformity assessment)
 violation contains msg if {
 	input.authorised_representative.appointed == true
 	input.authorised_representative.tasks.essential_requirements_delegated == true
-	msg := "CRA Art.18(4): Manufacturer's obligation to ensure essential requirements compliance has been delegated to the authorised representative — this delegation is not permitted"
+	msg := "CRA Art.18(2): Manufacturer's obligation to ensure essential requirements compliance has been delegated to the authorised representative — this delegation is not permitted"
 }
 
 violation contains msg if {
 	input.authorised_representative.appointed == true
 	input.authorised_representative.tasks.conformity_assessment_delegated == true
-	msg := "CRA Art.18(4): Manufacturer's obligation to perform conformity assessment has been delegated to the authorised representative — this delegation is not permitted"
+	msg := "CRA Art.18(2): Manufacturer's obligation to perform conformity assessment has been delegated to the authorised representative — this delegation is not permitted"
 }
 
 # Art.18(5) — Contact details of the rep included in user information
@@ -144,9 +144,9 @@ violation contains msg if {
 # non-boolean value is an evidence problem and is reported; it is never read as "does not apply".
 _conditions contains ["CRA Art.18(3)(d)", ["authorised_representative", "manufacturer_breaching_cra"]] if input.authorised_representative.appointed == true
 
-_conditions contains ["CRA Art.18(4)", ["authorised_representative", "tasks", "essential_requirements_delegated"]] if input.authorised_representative.appointed == true
+_conditions contains ["CRA Art.18(2)", ["authorised_representative", "tasks", "essential_requirements_delegated"]] if input.authorised_representative.appointed == true
 
-_conditions contains ["CRA Art.18(4)", ["authorised_representative", "tasks", "conformity_assessment_delegated"]] if input.authorised_representative.appointed == true
+_conditions contains ["CRA Art.18(2)", ["authorised_representative", "tasks", "conformity_assessment_delegated"]] if input.authorised_representative.appointed == true
 
 violation contains msg if {
 	some [cite, path] in _conditions
