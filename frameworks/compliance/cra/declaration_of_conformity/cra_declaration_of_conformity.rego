@@ -72,7 +72,7 @@ violation contains msg if {
 # Annex V (3) — Statement of sole responsibility
 violation contains msg if {
 	note := _unmet(_root, ["declaration_of_conformity", "statement_of_sole_responsibility"])
-	text := "CRA Annex V(3): Declaration of Conformity does not include the statement 'This declaration of conformity is issued under the sole responsibility of the manufacturer'"
+	text := "CRA Annex V(3): Declaration of Conformity does not include the statement that it is issued under the sole responsibility of the provider (the regulation's word; the manufacturer in practice)"
 	msg := concat("", [text, note])
 }
 

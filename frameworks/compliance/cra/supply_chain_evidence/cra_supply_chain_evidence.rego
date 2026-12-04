@@ -7,7 +7,7 @@
 #   domains: [eu, product-security]
 #   coverage:
 #     checks: 15
-#     cited: 6
+#     cited: 7
 #     density: sized
 #     basis: size
 #     tested: true

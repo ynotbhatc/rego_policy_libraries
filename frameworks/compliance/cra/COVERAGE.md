@@ -40,7 +40,7 @@ The Cyber Resilience Act is the **first horizontal EU cybersecurity law for prod
 
 Three CRA properties make it consequential:
 
-1. **Penalties are turnover-linked, not absolute.** A small manufacturer can absorb a flat €1M fine. A €5B-revenue manufacturer cannot absorb 2.5% of global annual turnover (€125M) — which is what an Annex I essential-requirements failure exposes them to (Article 53).
+1. **Penalties are turnover-linked, not absolute.** A small manufacturer can absorb a flat €1M fine. A €5B-revenue manufacturer cannot absorb 2.5% of global annual turnover (€125M) — which is what an Annex I essential-requirements failure exposes them to (Article 64).
 2. **Liability cascades through the supply chain.** Importers and distributors carry their own obligation sets (Articles 19-20) and inherit manufacturer liability when they rebrand or modify (Article 21). A failure upstream contaminates everyone who handled the product downstream.
 3. **The 24-hour clock is unforgiving.** Article 14 requires early-warning notification to ENISA within 24 hours of awareness of an actively exploited vulnerability. There is no "we'll handle it Monday" window. Organisations without a documented, tested process miss the deadline by default.
 
@@ -77,7 +77,7 @@ The 245 control checks group into **eight risk categories**, listed roughly in d
 | **Reporting timeline failure** | Manufacturer / OSS steward missed the 24-hour early warning, the 72-hour notification, or the 14-day final report. Or: severe-incident clock missed. Or: impacted users not informed. | incident_reporting, oss_steward |
 | **Support period under-commitment** | Declared support period below the 5-year CRA minimum. Or: support period declared but no end-of-support date communicated to users. Or: no plan for the 12-month-prior end-of-support notification. | vulnerability_handling, manufacturer_obligations, user_information |
 | **Documentation gap** | Technical documentation incomplete; Declaration of Conformity missing required Annex V elements (statement of sole responsibility, explicit CRA citation, harmonised standards with versions, signature with function); 10-year retention not in place. | technical_documentation, declaration_of_conformity, manufacturer_obligations |
-| **Conformity assessment mismatch** | Product classified Important Class II but Module A used (must be B+C, B+D, or H). Critical product not certified under a European cybersecurity certification scheme. Notified body engaged but ID not recorded. CE marking absent / incomplete. | conformity_assessment, declaration_of_conformity |
+| **Conformity assessment mismatch** | Product classified Important Class II but Module A used (must be B+C, H, or a European cybersecurity certification scheme). Critical product not certified under a European cybersecurity certification scheme. Notified body engaged but ID not recorded. CE marking absent / incomplete. | conformity_assessment, declaration_of_conformity |
 | **Supply-chain liability** | Manufacturer outside EU but no authorised representative appointed. Importer placing under own brand without assuming manufacturer obligations. Distributor modifying without re-assessment. Marketplace not actioning takedown orders within 48 hours. Mis-claimed FOSS exclusion. | authorised_representative, importer_obligations, distributor_obligations, online_marketplace, foss_exclusion |
 | **Substantial-modification trigger ignored** | Connectivity added, cryptographic primitive changed, or SBOM altered, but no risk assessment refresh, no conformity reassessment, no Declaration reissue. Modifier silently assumed manufacturer liability without recognising it. | substantial_modification |
 | **User information gap** | Annex II content missing — manufacturer contact for vuln reports absent, support period not disclosed, end-of-support date not disclosed, secure decommissioning guidance not provided, user info not in the right Member State languages. | user_information, declaration_of_conformity |
@@ -172,7 +172,7 @@ Scope — the framework is a self-assessment tool, not a magic compliance machin
 | **Article 31** — European cybersecurity certification scheme detail | Surface only | We check whether a critical product *uses* a scheme (Art.32(4)(a)), not the scheme's internal validity. |
 | **Articles 36-37** — Regulatory sandboxes + voluntary certification | Not yet | Opt-in mechanisms; lower priority. Easy to add as `cra.sandbox` if needed. |
 | **Annex V** — Full information requirements for technical documentation | Substantially covered | We cover Annex VII (which references Annex V's requirements) plus our own content checks in `cra.technical_documentation` and `cra.declaration_of_conformity`. Pure-Annex-V detail is small. |
-| **Annex VI** — Per-module conformity assessment procedure detail | Partially covered | We check which module is *selected* (Modules A / B+C / B+D / H). We do not validate the execution of each module's internal sub-steps. |
+| **Annex VIII** — Per-module conformity assessment procedure detail | Partially covered | We check which procedure is *selected* (Module A / B+C / H, or a European cybersecurity certification scheme). We do not validate the execution of each module's internal sub-steps. |
 | **Articles 47-54** — Penalties + fines | Not policy-checkable | These are statutory consequences, not obligations on operators. |
 | **Article 64** — General CRA review by Commission | Not policy-checkable | EU institutional obligation. |
 
@@ -237,7 +237,7 @@ The `compliant` field is a strict AND across all 245 controls. The `module_summa
 
 Acme is preparing to launch ConnectedThermostat-7 (Important Class II). Engineering attests to the product facts and runs the report as a release-gate check.
 
-The framework reports 71 violations: missing SBOM in machine-readable format, support period declared at 3 years, Module A selected (insufficient for Class II), and 18 essential-requirements gaps. Release blocked. Engineering remediates in 4 weeks pre-launch. Cost: 4 engineering-weeks. Without the gate: product ships, market surveillance flags during routine inspection 6 months in, Tier 1 fine + recall. Avoided cost: €15M floor under Article 53(2)(a), plus recall.
+The framework reports 71 violations: missing SBOM in machine-readable format, support period declared at 3 years, Module A selected (insufficient for Class II), and 18 essential-requirements gaps. Release blocked. Engineering remediates in 4 weeks pre-launch. Cost: 4 engineering-weeks. Without the gate: product ships, market surveillance flags during routine inspection 6 months in, Tier 1 fine + recall. Avoided cost: €15M floor under Article 64(2), plus recall.
 
 **Scenario B — Distributor due diligence**
 
@@ -261,7 +261,7 @@ At hour 25 (Tuesday 10:00 UTC), the framework flags `CRA Art.14(2)(a): no early 
 
 Product team adds Bluetooth Low Energy connectivity to ConnectedThermostat-7 as a v2.1 feature update. They run the report against the modified product before release.
 
-The framework flags: `Art.11 (Annex I Part I (1) interaction): New network connectivity added without an updated cybersecurity risk assessment`, `Art.11(2): A modification was classified as substantial but conformity assessment has not been re-performed`, and `Art.11(2) / Art.28(2): Substantial modification performed but Declaration of Conformity not reissued`. Product team scopes a Module-H reassessment with the notified body. Avoided: a v2.1 product that fails Article 11 conformity by silently inheriting v2.0's declaration — a Tier 1 violation under Article 53(2)(a) because the v2.1 product is effectively unauthorised.
+The framework flags: `CRA Art.22 (Annex I Part I (1) interaction): New network connectivity added without an updated cybersecurity risk assessment`, `CRA Art.22(2): A modification was classified as substantial but conformity assessment has not been re-performed`, and `CRA Art.22(2) / Art.28(2): Substantial modification performed but Declaration of Conformity not reissued`. Product team scopes a Module-H reassessment with the notified body. Avoided: a v2.1 product that fails conformity under Article 22 by silently inheriting v2.0's declaration — a Tier 1 violation under Article 64(2) because the v2.1 product is effectively unauthorised.
 
 ---
 
@@ -294,7 +294,7 @@ The right-hand columns are the **specific control or article reference** from ea
 | CRA control | ISO 27001:2022 | NIST CSF 2.0 | NIST 800-53 Rev 5 | NIS2 | Implementation evidence reuse |
 |---|---|---|---|---|---|
 | Annex I Part II (1) — SBOM maintained, machine-readable, components documented | A.8.30 | ID.RA-1, PR.IP-2 | SR-4, SR-4(1)(3) | Art.21(2)(d) supply chain | `cra.supply_chain_evidence` (SLSA SBOM) |
-| Annex I Part II (2), (8) — Remediation process, security updates free, ≥5yr support | A.8.8 | PR.IP-12, RS.MI-3 | SI-2, RA-5 | Art.21(2)(b) | `cra.supply_chain_evidence` (CVE policy) |
+| Annex I Part II (2), (8); Art.13(8) — Remediation process, security updates free, ≥5yr support | A.8.8 | PR.IP-12, RS.MI-3 | SI-2, RA-5 | Art.21(2)(b) | `cra.supply_chain_evidence` (CVE policy) |
 | Annex I Part II (3) — Regular vulnerability testing | A.8.29 | DE.CM-8 | RA-5, CA-8 | Art.21(2)(f) effectiveness | SLSA + pen-test evidence |
 | Annex I Part II (4) — Public disclosure post-patch + CVE IDs | A.5.23, A.5.25 | RS.CO-3, RS.CO-5 | IR-6, SI-5 | Art.21(2)(b) | `cra.supply_chain_evidence` |
 | Annex I Part II (5) — Coordinated vulnerability disclosure policy | A.6.7 | RS.CO-1 | IR-8 | Art.21(2)(b) | Manual policy + PSIRT |

@@ -7,13 +7,13 @@
 #   domains: [eu, product-security]
 #   coverage:
 #     checks: 20
-#     cited: 12
+#     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.5.0
 package cra.user_information
 
 import rego.v1
