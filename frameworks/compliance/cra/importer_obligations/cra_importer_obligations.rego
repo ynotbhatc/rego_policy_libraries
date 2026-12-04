@@ -7,7 +7,7 @@
 #   domains: [eu, product-security]
 #   coverage:
 #     checks: 16
-#     cited: 12
+#     cited: 9
 #     density: sized
 #     basis: size
 #     tested: true
@@ -28,43 +28,43 @@ import rego.v1
 
 default compliant := false
 
-# Art.19(1) — Verify manufacturer has performed conformity assessment
+# Art.19(2)(a) — Verify manufacturer has performed conformity assessment
 violation contains msg if {
 	note := _unmet(_root, ["importer", "verification", "conformity_assessment_performed"])
-	text := "CRA Art.19(1)(a): Importer has not verified that the manufacturer performed the required conformity assessment"
+	text := "CRA Art.19(2)(a): Importer has not verified that the manufacturer performed the required conformity assessment"
 	msg := concat("", [text, note])
 }
 
-# Art.19(1) — Verify manufacturer has drawn up technical documentation
+# Art.19(2)(b) — Verify manufacturer has drawn up technical documentation
 violation contains msg if {
 	note := _unmet(_root, ["importer", "verification", "technical_documentation_exists"])
-	text := "CRA Art.19(1)(b): Importer has not verified that technical documentation has been drawn up by the manufacturer"
+	text := "CRA Art.19(2)(b): Importer has not verified that technical documentation has been drawn up by the manufacturer"
 	msg := concat("", [text, note])
 }
 
-# Art.19(1) — Verify CE marking and Declaration of Conformity
+# Art.19(2)(c) — Verify CE marking and Declaration of Conformity
 violation contains msg if {
 	note := _unmet(_root, ["importer", "verification", "ce_marking_present"])
-	text := "CRA Art.19(1)(c): Importer has not verified CE marking is affixed before placing the product on the market"
+	text := "CRA Art.19(2)(c): Importer has not verified CE marking is affixed before placing the product on the market"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["importer", "verification", "declaration_of_conformity_accompanies_product"])
-	text := "CRA Art.19(1)(d): Declaration of Conformity does not accompany the imported product"
+	text := "CRA Art.19(2)(c): Declaration of Conformity does not accompany the imported product"
 	msg := concat("", [text, note])
 }
 
-# Art.19(2) — Importer must indicate name/registered trade name/address on product
+# Art.19(4) — Importer must indicate name/registered trade name/address on product
 violation contains msg if {
 	note := _unmet(_root, ["importer", "identification", "name_on_product"])
-	text := "CRA Art.19(2)(a): Importer's name or registered trade name not indicated on the product (or packaging/accompanying documents)"
+	text := "CRA Art.19(4): Importer's name or registered trade name not indicated on the product (or packaging/accompanying documents)"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["importer", "identification", "postal_address_on_product"])
-	text := "CRA Art.19(2)(b): Importer's postal address not indicated on the product"
+	text := "CRA Art.19(4): Importer's postal address not indicated on the product"
 	msg := concat("", [text, note])
 }
 
@@ -75,48 +75,48 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Art.19(4) — Inform manufacturer + market surveillance of cybersecurity risk
+# Art.19(3) — Inform manufacturer + market surveillance of cybersecurity risk
 violation contains msg if {
 	input.importer.risk_awareness.product_presents_cyber_risk == true
 	note := _unmet(_root, ["importer", "risk_awareness", "manufacturer_informed"])
-	text := "CRA Art.19(4): Importer has not informed the manufacturer about a known cybersecurity risk in the product"
+	text := "CRA Art.19(3): Importer has not informed the manufacturer about a known cybersecurity risk in the product"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	input.importer.risk_awareness.significant_risk == true
 	note := _unmet(_root, ["importer", "risk_awareness", "market_surveillance_informed"])
-	text := "CRA Art.19(4): Importer has not informed market surveillance authorities of a significant cybersecurity risk"
+	text := "CRA Art.19(3): Importer has not informed market surveillance authorities of a significant cybersecurity risk"
 	msg := concat("", [text, note])
 }
 
-# Art.19(5) — Cooperate with authorities, provide info/documentation
+# Art.19(7) — Cooperate with authorities, provide info/documentation
 violation contains msg if {
 	note := _unmet(_root, ["importer", "cooperation", "documentation_available_10_years"])
-	text := "CRA Art.19(5): Importer does not retain a copy of the Declaration of Conformity for 10 years"
+	text := "CRA Art.19(6): Importer does not retain a copy of the Declaration of Conformity for 10 years"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["importer", "cooperation", "cooperate_with_authorities"])
-	text := "CRA Art.19(6): Importer not committed to cooperate with market surveillance authorities on request"
+	text := "CRA Art.19(7): Importer not committed to cooperate with market surveillance authorities on request"
 	msg := concat("", [text, note])
 }
 
-# Art.19(7) — Corrective action when non-conformity suspected
+# Art.19(5) — Corrective action when non-conformity suspected
 violation contains msg if {
 	input.importer.non_conformity_known == true
 	note := _unmet(_root, ["importer", "corrective_action", "taken_immediately"])
-	text := "CRA Art.19(7): Importer has not taken immediate corrective action upon discovering non-conformity"
+	text := "CRA Art.19(5): Importer has not taken immediate corrective action upon discovering non-conformity"
 	msg := concat("", [text, note])
 }
 
-# Art.19(7) — Withdraw or recall non-conforming products
+# Art.19(5) — Withdraw or recall non-conforming products
 violation contains msg if {
 	input.importer.non_conformity_known == true
 	input.importer.corrective_action.severity == "high"
 	note := _unmet(_root, ["importer", "corrective_action", "withdrawal_or_recall_initiated"])
-	text := "CRA Art.19(7): Importer has not withdrawn or recalled a non-conforming product where the risk requires it"
+	text := "CRA Art.19(5): Importer has not withdrawn or recalled a non-conforming product where the risk requires it"
 	msg := concat("", [text, note])
 }
 
@@ -131,11 +131,11 @@ violation contains msg if {
 # ── Facts that switch an obligation on or off ───────────────────────────
 # Each must be stated as true or false wherever its own condition holds. A missing, null or
 # non-boolean value is an evidence problem and is reported; it is never read as "does not apply".
-_conditions contains ["CRA Art.19(4)", ["importer", "risk_awareness", "product_presents_cyber_risk"]]
+_conditions contains ["CRA Art.19(3)", ["importer", "risk_awareness", "product_presents_cyber_risk"]]
 
-_conditions contains ["CRA Art.19(4)", ["importer", "risk_awareness", "significant_risk"]]
+_conditions contains ["CRA Art.19(3)", ["importer", "risk_awareness", "significant_risk"]]
 
-_conditions contains ["CRA Art.19(7)", ["importer", "non_conformity_known"]]
+_conditions contains ["CRA Art.19(5)", ["importer", "non_conformity_known"]]
 
 _conditions contains ["CRA Art.21", ["importer", "placed_under_own_brand"]]
 
@@ -144,7 +144,7 @@ violation contains msg if {
 	msg := sprintf("%s: applicability not determined — %s", [cite, _problem(_root, path)])
 }
 
-_text_conditions contains ["CRA Art.19(7)", ["importer", "corrective_action", "severity"]] if input.importer.non_conformity_known == true
+_text_conditions contains ["CRA Art.19(5)", ["importer", "corrective_action", "severity"]] if input.importer.non_conformity_known == true
 
 # A text fact that selects which obligations apply must be supplied as a non-empty string.
 violation contains msg if {

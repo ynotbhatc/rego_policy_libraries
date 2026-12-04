@@ -2,7 +2,7 @@
  "version": "2.5.0",
  "oscal-version": "1.2.3",
  "frameworks": 197,
- "controls": 25351,
+ "controls": 25326,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -532,7 +532,7 @@
   {
    "framework": "cra",
    "file": "catalogs/cra.json",
-   "controls": 203,
+   "controls": 181,
    "modules": 17,
    "uuid": "e28f2559-4b74-57b5-96c3-d4535e0646ee"
   },
@@ -1085,7 +1085,7 @@
   {
    "framework": "pqc",
    "file": "catalogs/pqc.json",
-   "controls": 100,
+   "controls": 97,
    "modules": 2,
    "uuid": "e14562e8-ea1d-5e42-a66e-57c2b3c32c06"
   },
