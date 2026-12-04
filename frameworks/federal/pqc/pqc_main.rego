@@ -15,8 +15,8 @@
 #   §2.1) and https://csrc.nist.gov/projects/post-quantum-cryptography
 #   NIST IR 8547 (Transition to PQC Standards — FINAL 2026-10-27, verified
 #     2026-11-06; cited as the Nov 2024 initial public draft until then):
-#     112-bit-security public-key algorithms deprecated after 2030,
-#     disallowed after 2035
+#     quantum-vulnerable public-key algorithms (Tables 2 and 4) deprecated
+#     after 2030 and disallowed after 2035
 #   EO 14412 "Securing the Nation Against Advanced Cryptographic Attacks"
 #     (2026-06-22) + OMB M-26-15: high-value/high-impact federal systems
 #     migrate key establishment to PQC by 2030-12-31 and digital signatures
@@ -91,6 +91,23 @@
 #       }, ... ]
 #     Each row is classified quantum_vulnerable | post_quantum | hybrid |
 #     symmetric_or_hash | unrecognised (report: inventory_classification).
+#
+# What `compliant` means, and what it does not: a quantum-vulnerable row with
+# a recorded migration plan is permitted during the transition (IR 8547
+# §4.1.1–4.1.2), so an inventory that is entirely classical but planned is
+# compliant. How far the migration has actually gone is reported beside it,
+# from the same rows and with no extra input:
+#   readiness_state      "migrated" (compliant and migration_complete) |
+#                        "in_transition" (compliant, quantum-vulnerable rows
+#                        remain under a plan) | "not_compliant"
+#   migration_complete   true only when no row is quantum-vulnerable,
+#                        unrecognised, or post-quantum without NIST approval
+#   migration_progress   counts of public-key rows by state, the percentage
+#                        migrated, and the same split per usage
+#   inventory_classification[].migration_state
+#                        migrated | hybrid_deployed |
+#                        post_quantum_not_nist_approved | planned |
+#                        not_planned | not_applicable | unrecognised
 #
 #   agility.*                    — source: architecture review
 #     algorithms_replaceable       bool — crypto swappable without redesign
@@ -944,9 +961,88 @@ _inventory_classification := [{
 	"class": _asset_class(item.algorithm),
 	"not_nist_approved": _not_nist_approved_flag(item.algorithm),
 	"public_key_bits": _public_key_bits(item.algorithm),
+	"migration_state": _migration_state(item),
 } |
 	some item in _valid_rows
 ]
+
+# ── Migration progress — derived from the classified rows ───────────────────
+#
+# `compliant` says the inventory is permitted today; these say how much of it
+# has moved. A row counts as migrated only when its post-quantum part is
+# NIST-approved; a pre-standard, pending or non-NIST post-quantum row is
+# counted on its own so it is neither hidden nor credited.
+_pq_family_classes := {"post_quantum", "hybrid", "hybrid_non_nist", "post_quantum_non_nist"}
+
+_migration_state(item) := "unrecognised" if {
+	_asset_class(item.algorithm) == "unrecognised"
+} else := "post_quantum_not_nist_approved" if {
+	_asset_class(item.algorithm) in _pq_family_classes
+	_not_nist_approved(item.algorithm)
+} else := "migrated" if {
+	_asset_class(item.algorithm) == "post_quantum"
+} else := "hybrid_deployed" if {
+	_asset_class(item.algorithm) == "hybrid"
+} else := "planned" if {
+	_is_vulnerable(item.algorithm)
+	item.pqc_migration_planned == true
+} else := "not_planned" if {
+	_is_vulnerable(item.algorithm)
+} else := "not_applicable"
+
+_public_key_states := {"migrated", "hybrid_deployed", "post_quantum_not_nist_approved", "planned", "not_planned"}
+
+_public_key_rows := [item | some item in _valid_rows; _migration_state(item) in _public_key_states]
+
+_progress(rows) := {
+	"public_key_assets": count(rows),
+	"migrated": _n(rows, "migrated"),
+	"hybrid_deployed": _n(rows, "hybrid_deployed"),
+	"post_quantum_not_nist_approved": _n(rows, "post_quantum_not_nist_approved"),
+	"planned": _n(rows, "planned"),
+	"not_planned": _n(rows, "not_planned"),
+	"percent_migrated": _percent(_n(rows, "migrated") + _n(rows, "hybrid_deployed"), count(rows)),
+}
+
+_n(rows, state) := count([item | some item in rows; _migration_state(item) == state])
+
+# One decimal place; "not applicable" when there is no public-key row to measure.
+_percent(_, total) := "not applicable" if total == 0
+
+_percent(part, total) := round((part * 1000) / total) / 10 if total > 0
+
+_usage_bucket(item) := item.usage if {
+	item.usage in {"key_establishment", "signature"}
+} else := "other"
+
+_migration_progress := object.union(
+	_progress(_public_key_rows),
+	{"by_usage": {bucket: _progress([item | some item in _public_key_rows; _usage_bucket(item) == bucket]) |
+		some bucket in {"key_establishment", "signature", "other"}
+	}},
+)
+
+default _migration_complete := false
+
+_migration_complete if {
+	not _inventory_unusable
+	count(_valid_rows) == count(_inv_rows)
+	count(_vulnerable_assets) == 0
+	_count_class("unrecognised") == 0
+	_n(_valid_rows, "post_quantum_not_nist_approved") == 0
+}
+
+default _readiness_state := "not_compliant"
+
+_readiness_state := "migrated" if {
+	compliant
+	_migration_complete
+}
+
+_readiness_state := "in_transition" if {
+	compliant
+	not _migration_complete
+}
 
 _not_nist_approved_flag(alg) if _not_nist_approved(alg)
 
@@ -1045,6 +1141,9 @@ compliance_report := {
 	"inventory_assets_undersized_public_key": count([item | some item in _valid_rows; _undersized(item.algorithm)]),
 	"inventory_assets_public_key_size_not_collected": count([item | some item in _valid_rows; _size_not_collected(item.algorithm)]),
 	"inventory_classification": _inventory_classification,
+	"readiness_state": _readiness_state,
+	"migration_complete": _migration_complete,
+	"migration_progress": _migration_progress,
 	"violations": violations,
 	"violation_count": count(violations),
 	"compliant": compliant,

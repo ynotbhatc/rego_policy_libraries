@@ -71,7 +71,7 @@ test_one_pqc_row_is_compliant if {
 
 test_dilithium3_classified_post_quantum_pre_standard if {
 	r := main.compliance_report with input as with_inv([row("signer", "Dilithium3", "signature", false)])
-	r.inventory_classification == [{"asset": "signer", "algorithm": "Dilithium3", "class": "post_quantum", "not_nist_approved": true, "public_key_bits": "not applicable"}]
+	r.inventory_classification == [{"asset": "signer", "algorithm": "Dilithium3", "class": "post_quantum", "not_nist_approved": true, "public_key_bits": "not applicable", "migration_state": "post_quantum_not_nist_approved"}]
 	r.inventory_assets_pqc == 1
 	r.inventory_assets_pqc_pre_standard == 1
 	r.inventory_assets_quantum_vulnerable == 0

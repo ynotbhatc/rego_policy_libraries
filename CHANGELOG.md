@@ -8,6 +8,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — PQC Readiness (`pqc.main`) reports how far the migration has gone (2026-12-04)
+From an external coverage review: a federal inventory of one RSA-2048 key-establishment row with a recorded plan is
+compliant, and nothing in the report separated "planned" from "migrated". `compliant` keeps its meaning (permitted
+during the transition, NIST IR 8547 §4.1.1–4.1.2). Additive report fields, derived from the classified rows with no
+new input; no control or violation changes.
+- `readiness_state`: `migrated` (compliant and nothing left to migrate), `in_transition` (compliant, quantum-vulnerable
+  rows remain under a plan) or `not_compliant`.
+- `migration_complete`: true only when no row is quantum-vulnerable, unrecognised, or post-quantum without NIST approval.
+- `migration_progress`: public-key rows by state (`migrated`, `hybrid_deployed`, `post_quantum_not_nist_approved`,
+  `planned`, `not_planned`), `percent_migrated`, and the same split `by_usage` (key establishment, signature, other).
+- `inventory_classification[].migration_state` per row.
+- Header comment now states the final IR 8547 scope (all quantum-vulnerable public-key algorithms, not only 112-bit);
+  `docs/FRAMEWORKS.md` control counts corrected to 13/19/24.
+
 ### Fixed — PQC Readiness (`pqc.main`), readiness review against the source documents (2026-12-03)
 Sources re-read: NIST IR 8547 (final, 2026-10-27), EO 14412, OMB M-26-15 (2026-06-24), NSA advisory PP-26-4956
 (December 2026, CNSA 2.0 and 1.0 tables from CNSS Policy 15), NSA CNSA 2.0 FAQ Ver. 2.2 (October 2026).
