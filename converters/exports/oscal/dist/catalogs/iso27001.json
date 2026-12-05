@@ -5716,7 +5716,7 @@
      },
      {
       "id": "iso27001-iso27001-6",
-      "title": "ISO/IEC 27001:2022 Annex A: FAIL-CLOSED - attestations 'input.iso27001.annex_a' were not supplied (or are not an object); this module cannot be evaluated and is reported non-compliant",
+      "title": "ISO/IEC 27001:2022 %v %v: benchmark results show a gap on mapped NIST SP 800-53 control(s) %v: %d mapped STIG rule(s) Open (%v); the control fails regardless of its fact checks or attestation (NIST's ",
       "props": [
        {
         "name": "label",
@@ -5742,14 +5742,14 @@
        {
         "id": "iso27001-iso27001-6_stmt",
         "name": "statement",
-        "prose": "ISO/IEC 27001:2022 Annex A: FAIL-CLOSED - attestations 'input.iso27001.annex_a' were not supplied (or are not an object); this module cannot be evaluated and is reported non-compliant"
+        "prose": "ISO/IEC 27001:2022 %v %v: benchmark results show a gap on mapped NIST SP 800-53 control(s) %v: %d mapped STIG rule(s) Open (%v); the control fails regardless of its fact checks or attestation (NIST's mapping is a relationship, not an equivalence)"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "iso27001-iso27001-7",
-      "title": "ISO/IEC 27001:2022 %v %v (%v): not attested — input.iso27001.annex_a[\"%v\"] must be true%v",
+      "title": "ISO/IEC 27001:2022: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_5",
       "props": [
        {
         "name": "label",
@@ -5774,6 +5774,171 @@
       "parts": [
        {
         "id": "iso27001-iso27001-7_stmt",
+        "name": "statement",
+        "prose": "ISO/IEC 27001:2022: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_53/data.json and the iso_27001_2022 map in crosswalk/framework_maps/data.json) is not loaded, so no technical verdict could be taken; this is not a passing result"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "iso27001-iso27001-8",
+      "title": "ISO/IEC 27001:2022: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result",
+      "props": [
+       {
+        "name": "label",
+        "value": "iso27001#8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "iso27001#8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iso27001"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2f28885f-02c2-5b82-b6de-99517095f1ab",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iso27001-iso27001-8_stmt",
+        "name": "statement",
+        "prose": "ISO/IEC 27001:2022: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "iso27001-iso27001-9",
+      "title": "ISO/IEC 27001:2022: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result",
+      "props": [
+       {
+        "name": "label",
+        "value": "iso27001#9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "iso27001#9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iso27001"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2f28885f-02c2-5b82-b6de-99517095f1ab",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iso27001-iso27001-9_stmt",
+        "name": "statement",
+        "prose": "ISO/IEC 27001:2022: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "iso27001-iso27001-10",
+      "title": "ISO/IEC 27001:2022: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open",
+      "props": [
+       {
+        "name": "label",
+        "value": "iso27001#10"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "iso27001#10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iso27001"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2f28885f-02c2-5b82-b6de-99517095f1ab",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iso27001-iso27001-10_stmt",
+        "name": "statement",
+        "prose": "ISO/IEC 27001:2022: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "iso27001-iso27001-11",
+      "title": "ISO/IEC 27001:2022 Annex A: FAIL-CLOSED - attestations 'input.iso27001.annex_a' were not supplied (or are not an object); this module cannot be evaluated and is reported non-compliant",
+      "props": [
+       {
+        "name": "label",
+        "value": "iso27001#11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "iso27001#11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iso27001"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2f28885f-02c2-5b82-b6de-99517095f1ab",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iso27001-iso27001-11_stmt",
+        "name": "statement",
+        "prose": "ISO/IEC 27001:2022 Annex A: FAIL-CLOSED - attestations 'input.iso27001.annex_a' were not supplied (or are not an object); this module cannot be evaluated and is reported non-compliant"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "iso27001-iso27001-12",
+      "title": "ISO/IEC 27001:2022 %v %v (%v): not attested — input.iso27001.annex_a[\"%v\"] must be true%v",
+      "props": [
+       {
+        "name": "label",
+        "value": "iso27001#12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "iso27001#12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iso27001"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2f28885f-02c2-5b82-b6de-99517095f1ab",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iso27001-iso27001-12_stmt",
         "name": "statement",
         "prose": "ISO/IEC 27001:2022 %v %v (%v): not attested — input.iso27001.annex_a[\"%v\"] must be true%v"
        }
@@ -5824,16 +5989,16 @@
       "class": "compliance"
      },
      {
-      "id": "iso27001-iso27001-8",
+      "id": "iso27001-iso27001-13",
       "title": "ISO/IEC 27001:2022 %v %v: fact check failed — data.iso27001.%v.%v%v",
       "props": [
        {
         "name": "label",
-        "value": "iso27001#8"
+        "value": "iso27001#13"
        },
        {
         "name": "alt-identifier",
-        "value": "iso27001#8"
+        "value": "iso27001#13"
        },
        {
         "name": "rego-package",
@@ -5849,7 +6014,7 @@
       ],
       "parts": [
        {
-        "id": "iso27001-iso27001-8_stmt",
+        "id": "iso27001-iso27001-13_stmt",
         "name": "statement",
         "prose": "ISO/IEC 27001:2022 %v %v: fact check failed — data.iso27001.%v.%v%v"
        }
@@ -5857,16 +6022,16 @@
       "class": "compliance"
      },
      {
-      "id": "iso27001-iso27001-9",
+      "id": "iso27001-iso27001-14",
       "title": "ISO/IEC 27001 Input Contract (advisory, not scored): input.%v is not a %v (got %v) — the fact feeds only checks listed in unmapped_fact_rules",
       "props": [
        {
         "name": "label",
-        "value": "iso27001#9"
+        "value": "iso27001#14"
        },
        {
         "name": "alt-identifier",
-        "value": "iso27001#9"
+        "value": "iso27001#14"
        },
        {
         "name": "rego-package",
@@ -5882,7 +6047,7 @@
       ],
       "parts": [
        {
-        "id": "iso27001-iso27001-9_stmt",
+        "id": "iso27001-iso27001-14_stmt",
         "name": "statement",
         "prose": "ISO/IEC 27001 Input Contract (advisory, not scored): input.%v is not a %v (got %v) — the fact feeds only checks listed in unmapped_fact_rules"
        }
@@ -5890,16 +6055,16 @@
       "class": "compliance"
      },
      {
-      "id": "iso27001-iso27001-10",
+      "id": "iso27001-iso27001-15",
       "title": "ISO/IEC 27001 Input Contract (advisory, not scored): input.%v is not an object (got %v) — the facts under it feed only checks listed in unmapped_fact_rules",
       "props": [
        {
         "name": "label",
-        "value": "iso27001#10"
+        "value": "iso27001#15"
        },
        {
         "name": "alt-identifier",
-        "value": "iso27001#10"
+        "value": "iso27001#15"
        },
        {
         "name": "rego-package",
@@ -5915,7 +6080,7 @@
       ],
       "parts": [
        {
-        "id": "iso27001-iso27001-10_stmt",
+        "id": "iso27001-iso27001-15_stmt",
         "name": "statement",
         "prose": "ISO/IEC 27001 Input Contract (advisory, not scored): input.%v is not an object (got %v) — the facts under it feed only checks listed in unmapped_fact_rules"
        }

@@ -556,6 +556,9 @@
     }
    }
   },
+  "findings": {
+   "description": "Read in nist_csf_main.rego."
+  },
   "governance": {
    "description": "Read in governance.rego.",
    "type": "object",
@@ -1718,6 +1721,9 @@
     }
    }
   },
+  "reports": {
+   "description": "Read in nist_csf_main.rego."
+  },
   "respond": {
    "description": "Read in respond.rego.",
    "type": "object",
@@ -1930,6 +1936,7 @@
   "detect.detection_processes.detection_processes_tested",
   "detect.detection_processes.event_information_communicated",
   "detect.detection_processes.roles_defined",
+  "findings",
   "governance",
   "governance.coordination",
   "governance.coordination.collaborative_decision_making",
@@ -2133,6 +2140,7 @@
   "recover.improvements.recovery_strategies_updated",
   "recover.recovery_planning",
   "recover.recovery_planning.recovery_plan_executed",
+  "reports",
   "respond",
   "respond.analysis",
   "respond.analysis.forensics_performed",
