@@ -1200,7 +1200,7 @@
   "nist_800_171": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/nist_800_171/schema.json",
-   "known_paths": 507,
+   "known_paths": 509,
    "required_paths": 0,
    "source": [
     "frameworks/federal/nist/sp_800_171/"

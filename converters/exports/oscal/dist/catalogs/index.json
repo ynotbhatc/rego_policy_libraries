@@ -2,7 +2,7 @@
  "version": "2.5.0",
  "oscal-version": "1.2.3",
  "frameworks": 197,
- "controls": 25329,
+ "controls": 25330,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -973,7 +973,7 @@
   {
    "framework": "nist_sp_800_171",
    "file": "catalogs/nist_sp_800_171.json",
-   "controls": 270,
+   "controls": 271,
    "modules": 15,
    "uuid": "fefd414b-1c87-5d4c-8ed6-5441182bf14e"
   },
