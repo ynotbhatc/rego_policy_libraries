@@ -948,7 +948,7 @@
   "iso27001": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/iso27001/schema.json",
-   "known_paths": 768,
+   "known_paths": 770,
    "required_paths": 0,
    "source": [
     "frameworks/management/iso27001/"
@@ -1119,7 +1119,7 @@
   "nist.csf": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/nist.csf/schema.json",
-   "known_paths": 330,
+   "known_paths": 332,
    "required_paths": 0,
    "source": [
     "frameworks/federal/nist/cybersecurity_framework_2.0/"
@@ -1236,7 +1236,7 @@
   "nist_csf": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/nist_csf/schema.json",
-   "known_paths": 330,
+   "known_paths": 332,
    "required_paths": 0,
    "source": [
     "frameworks/federal/nist/cybersecurity_framework_2.0/"

@@ -1977,6 +1977,9 @@
     }
    }
   },
+  "findings": {
+   "description": "Read in iso27001_policy.rego."
+  },
   "hsm": {
    "description": "Read in cryptography.rego.",
    "type": "object",
@@ -4828,6 +4831,9 @@
     }
    }
   },
+  "reports": {
+   "description": "Read in iso27001_policy.rego."
+  },
   "sca": {
    "description": "Read in system_acquisition_maintenance.rego.",
    "type": "object",
@@ -6112,6 +6118,7 @@
   "environments.development_separated",
   "environments.production_separated",
   "environments.testing_separated",
+  "findings",
   "hsm",
   "hsm.available",
   "hsm.cryptographic_operations",
@@ -6482,6 +6489,7 @@
   "remote_access.vpn.required",
   "remote_access.vpn.session_timeout_configured",
   "remote_access.vpn.strong_encryption",
+  "reports",
   "sca",
   "sca.enabled",
   "sca.known_vulnerabilities_flagged",
