@@ -75,6 +75,7 @@ mitigate (Center for Threat-Informed Defense, ATT&CK v16.1). The 65 spine contro
 | Framework verdicts from the same results | `crosswalk/framework_overlay.rego` | Carries each control status through a framework map and gives `gap`, `satisfied` or `not_covered` per framework control, with the rules behind it. |
 | NIST SP 800-53 | `frameworks/federal/nist/sp_800_53` (`nist_800_53`) | A benchmark gap fails the control, whatever is declared. |
 | FedRAMP Rev 5, GovRAMP, TX-RAMP | `frameworks/federal/fedramp`, `govramp`, `txramp` | The same rule, applied to the controls the declared baseline selects. |
+| NIST SP 800-171 Rev 3 | `frameworks/federal/nist/sp_800_171` (`nist_800_171`) | The same rule, per requirement, through the source controls NIST lists for it. A requirement whose sources include an enhancement can show a gap but never reads satisfied. |
 | STIG reports | every `benchmarks/stig/*/..._complete.rego` | Each report carries `rule_results`, every rule's DISA status, which is the shape the spine reads. A STIG report goes in as it comes out. |
 | Written policies | [`policy_documents/`](../policy_documents/README.md) | Each policy statement traces to 800-53 controls, and through them to the checks. |
 | OSCAL exports | `converters/exports/oscal/`, `converters/exports/crosswalk_csv/` | Baseline coverage and a framework-to-800-53 CSV built from the same maps. |
@@ -108,15 +109,15 @@ Unreadable results, or results supplied when the spine is not loaded, produce a 
 
 ## Not yet wired
 
-The maps for NIST CSF 2.0, SP 800-171 Rev 3 and ISO/IEC 27001:2022 are shipped and tested, and the overlay answers
-for them, but those three framework modules do not yet read benchmark results. Their reports are unchanged by STIG
-findings today. Measured reach of the shipped maps:
+The maps for NIST CSF 2.0 and ISO/IEC 27001:2022 are shipped and tested, and the overlay answers for them, but
+those two framework modules do not yet read benchmark results. Their reports are unchanged by STIG findings today.
+Measured reach of the shipped maps, with SP 800-171 Rev 3 (wired) for comparison:
 
-| Map | Framework ids | Reached by at least one STIG rule | Can read satisfied |
-|---|---|---|---|
-| `nist_800_171_r3` | 97 | 42 | 26 |
-| `iso_27001_2022` | 121 | 38 | 11 |
-| `nist_csf_2_0` | 106 | 30 | 2 |
+| Map | Framework ids | Reached by at least one STIG rule | Can read satisfied | Module reads it |
+|---|---|---|---|---|
+| `nist_800_171_r3` | 97 | 42 | 26 | yes |
+| `iso_27001_2022` | 121 | 38 | 11 | not yet |
+| `nist_csf_2_0` | 106 | 30 | 2 | not yet |
 
 Reach counts the framework ids a rule can speak to. It is not a count of ids that are met.
 

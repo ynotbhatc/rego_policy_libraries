@@ -679,6 +679,9 @@
     }
    }
   },
+  "findings": {
+   "description": "Read in nist_800_171_main.rego."
+  },
   "nist_800_171": {
    "description": "Read in nist_800_171_au.rego, nist_800_171_at.rego, nist_800_171_cm.rego, nist_800_171_ia.rego and 9 more.",
    "type": "object",
@@ -3814,6 +3817,9 @@
      }
     }
    }
+  },
+  "reports": {
+   "description": "Read in nist_800_171_main.rego."
   }
  },
  "additionalProperties": true,
@@ -3907,6 +3913,7 @@
   "cui_access.wireless_protection.approved_protocols",
   "cui_access.wireless_protection.authentication_required",
   "cui_access.wireless_protection.encryption_implemented",
+  "findings",
   "nist_800_171",
   "nist_800_171.audit_accountability",
   "nist_800_171.audit_accountability.audit_logs",
@@ -4324,6 +4331,7 @@
   "nist_sp_800_171.requirements[\"03.16.03\"]",
   "nist_sp_800_171.requirements[\"03.17.01\"]",
   "nist_sp_800_171.requirements[\"03.17.02\"]",
-  "nist_sp_800_171.requirements[\"03.17.03\"]"
+  "nist_sp_800_171.requirements[\"03.17.03\"]",
+  "reports"
  ]
 }
