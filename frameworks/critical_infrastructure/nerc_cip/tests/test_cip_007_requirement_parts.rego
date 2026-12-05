@@ -8,12 +8,17 @@ import data.nerc_cip.cip_007 as c
 # evaluates, and, per part, inputs that break only that fact. The parity tests matched a
 # sentence on empty input and could not see whether a part passes or fails on a given fact.
 
-now := time.parse_rfc3339_ns("2026-11-29T12:00:00Z")
+# The evaluation clock is the wall clock, and the one fixture date an age limit applies to
+# (R4.4, 15 days) is written relative to it. A fixed clock with fixed dates held in these
+# tests, but `make check-bad-input` evaluates the fixture at the real time, and on
+# 2026-12-05 the fixed review date aged past 15 days: the fixture stopped passing there and
+# the accepted cases built on it went stale.
+now := time.now_ns()
 
 ns_per_day := 86400000000000
 
 rep(doc) := r if {
-	r := c.report with input as doc with time.now_ns as now
+	r := c.report with input as doc
 }
 
 availability_ns := time.parse_rfc3339_ns("2026-10-01T00:00:00Z")
@@ -63,7 +68,7 @@ all_pass := {
 		"account_lockout_alert": true,
 		"privilege_escalation_alert": true,
 		"alert_review_process_documented": true,
-		"last_review_date": "2026-11-20T00:00:00Z",
+		"last_review_date": time.format([now - (9 * ns_per_day), "UTC", "2006-01-02T15:04:05Z07:00"]),
 	},
 	"system_access_controls": {"S1": {
 		"user_authentication": true,
