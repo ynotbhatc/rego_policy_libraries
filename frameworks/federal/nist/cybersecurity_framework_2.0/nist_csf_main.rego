@@ -71,13 +71,10 @@
 #   source: nist
 #   domains: [us-federal, security-controls]
 #   coverage:
-#     checks: 113
-#     cited: 109
-#     expected: 106
-#     found: 109
-#     scope: directory
-#     density: over
-#     basis: declared-total
+#     checks: 119
+#     cited: 110
+#     density: orchestrator
+#     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
@@ -2378,7 +2375,7 @@ _bench_rule_list(rules) := concat(", ", rules) if {
 	count(rules) <= 5
 } else := sprintf("%s and %d more, listed on the Subcategory's row", [concat(", ", array.slice(rules, 0, 5)), count(rules) - 5])
 
-_bench_violations contains msg if {
+violations contains msg if {
 	some id, b in _bench
 	b.status == "gap"
 	gap_controls := sort([c | some c, st in b.controls; st == "gap"])
@@ -2386,18 +2383,18 @@ _bench_violations contains msg if {
 	msg := sprintf("NIST CSF 2.0 %v (%v %v): benchmark results show a gap on referenced NIST SP 800-53 control(s) %v: %d mapped STIG rule(s) Open (%v); the Subcategory fails regardless of its fact checks or attestation (an informative reference relates the control to the outcome; it is not an equivalence)", [id, s.category, categories[s.category].title, concat(", ", gap_controls), count(b.open_rules), _bench_rule_list(b.open_rules)])
 }
 
-_bench_violations contains "NIST CSF 2.0: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_53/data.json and the nist_csf_2_0 map in crosswalk/framework_maps/data.json) is not loaded, so no technical verdict could be taken; this is not a passing result" if {
+violations contains "NIST CSF 2.0: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_53/data.json and the nist_csf_2_0 map in crosswalk/framework_maps/data.json) is not loaded, so no technical verdict could be taken; this is not a passing result" if {
 	benchmark_supplied
 	not _spine_loaded
 }
 
-_bench_violations contains "NIST CSF 2.0: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result" if {
+violations contains "NIST CSF 2.0: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result" if {
 	benchmark_supplied
 	_spine_loaded
 	spine.summary.rules_supplied == 0
 }
 
-_bench_violations contains msg if {
+violations contains msg if {
 	benchmark_supplied
 	_spine_loaded
 	n := spine.summary.rules_supplied
@@ -2407,17 +2404,13 @@ _bench_violations contains msg if {
 	msg := sprintf("NIST CSF 2.0: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result", [n])
 }
 
-_bench_violations contains msg if {
+violations contains msg if {
 	benchmark_supplied
 	_spine_loaded
 	n := spine.reports_without_facts
 	is_number(n)
 	n > 0
 	msg := sprintf("NIST CSF 2.0: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open", [n])
-}
-
-violations contains msg if {
-	some msg in _bench_violations
 }
 
 _bench_not_evaluated := {"status": "not_evaluated", "controls": {}, "controls_not_evaluated": [], "rules": [], "open_rules": [], "not_reviewed_rules": []}

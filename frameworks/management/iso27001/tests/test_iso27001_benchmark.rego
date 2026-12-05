@@ -228,3 +228,26 @@ test_a_report_without_facts_is_named if {
 	some v in r.violations
 	contains(v, "2 benchmark report(s) had no facts supplied")
 }
+
+test_fail_closed_results_make_the_assessment_endpoint_non_compliant if {
+	unloaded := iso27001.iso27001_assessment with input as _bench_input
+		with data.crosswalk.correlation.spine_loaded as false
+	unloaded.compliant == false
+	unknown := iso27001.iso27001_assessment with input as _bench_input
+		with data.crosswalk.framework_overlay.control_evidence as _overlay(_sat, _sat)
+		with data.crosswalk.correlation.spine_loaded as true
+		with data.crosswalk.correlation.summary as {"rules_supplied": 3, "rules_unmapped": 3}
+		with data.crosswalk.correlation.control_evidence as {}
+		with data.crosswalk.correlation.unmapped_rules as {"X-1", "X-2", "X-3"}
+		with data.crosswalk.correlation.reports_without_facts as 0
+	unknown.compliant == false
+	satisfied := iso27001.iso27001_assessment with input as _bench_input
+		with data.crosswalk.framework_overlay.control_evidence as _overlay(_sat, _sat)
+		with data.crosswalk.framework_overlay.inherited_by as _inherited
+		with data.crosswalk.correlation.spine_loaded as true
+		with data.crosswalk.correlation.summary as _summary
+		with data.crosswalk.correlation.control_evidence as _correlation(_sat, _sat)
+		with data.crosswalk.correlation.unmapped_rules as set()
+		with data.crosswalk.correlation.reports_without_facts as 0
+	satisfied.compliant == true
+}

@@ -126,13 +126,10 @@
 #   source: iso
 #   domains: [isms]
 #   coverage:
-#     checks: 112
+#     checks: 117
 #     cited: 100
-#     expected: 93
-#     found: 94
-#     scope: module
-#     density: over
-#     basis: declared-total
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
@@ -210,12 +207,12 @@ iso27001_domains_passing := count([c |
 iso27001_assessment := object.union(_assessment, _bench_report_part)
 
 # A benchmark gap or a FAIL-CLOSED benchmark finding also makes this endpoint non-compliant; with no benchmark
-# results _bench_violations is empty and the endpoint is what it was.
+# results _bench_failed never holds and the endpoint is what it was.
 default _assessment_compliant := false
 
 _assessment_compliant if {
 	allow
-	count(_bench_violations) == 0
+	not _bench_failed
 }
 
 _assessment := {
@@ -1399,25 +1396,25 @@ _bench_rule_list(rules) := concat(", ", rules) if {
 	count(rules) <= 5
 } else := sprintf("%s and %d more, listed on the control's row", [concat(", ", array.slice(rules, 0, 5)), count(rules) - 5])
 
-_bench_violations contains msg if {
+violations contains msg if {
 	some id, b in _bench
 	b.status == "gap"
 	gap_controls := sort([c | some c, st in b.controls; st == "gap"])
 	msg := sprintf("ISO/IEC 27001:2022 %v %v: benchmark results show a gap on mapped NIST SP 800-53 control(s) %v: %d mapped STIG rule(s) Open (%v); the control fails regardless of its fact checks or attestation (NIST's mapping is a relationship, not an equivalence)", [id, annex_a[id].title, concat(", ", gap_controls), count(b.open_rules), _bench_rule_list(b.open_rules)])
 }
 
-_bench_violations contains "ISO/IEC 27001:2022: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_53/data.json and the iso_27001_2022 map in crosswalk/framework_maps/data.json) is not loaded, so no technical verdict could be taken; this is not a passing result" if {
+violations contains "ISO/IEC 27001:2022: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_53/data.json and the iso_27001_2022 map in crosswalk/framework_maps/data.json) is not loaded, so no technical verdict could be taken; this is not a passing result" if {
 	benchmark_supplied
 	not _spine_loaded
 }
 
-_bench_violations contains "ISO/IEC 27001:2022: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result" if {
+violations contains "ISO/IEC 27001:2022: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result" if {
 	benchmark_supplied
 	_spine_loaded
 	spine.summary.rules_supplied == 0
 }
 
-_bench_violations contains msg if {
+violations contains msg if {
 	benchmark_supplied
 	_spine_loaded
 	n := spine.summary.rules_supplied
@@ -1427,7 +1424,7 @@ _bench_violations contains msg if {
 	msg := sprintf("ISO/IEC 27001:2022: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result", [n])
 }
 
-_bench_violations contains msg if {
+violations contains msg if {
 	benchmark_supplied
 	_spine_loaded
 	n := spine.reports_without_facts
@@ -1436,8 +1433,37 @@ _bench_violations contains msg if {
 	msg := sprintf("ISO/IEC 27001:2022: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open", [n])
 }
 
-violations contains msg if {
-	some msg in _bench_violations
+# Any of the findings above: makes iso27001_assessment non-compliant too.
+_bench_failed if {
+	some id, _ in _bench
+	_bench_gap(id)
+}
+
+_bench_failed if {
+	benchmark_supplied
+	not _spine_loaded
+}
+
+_bench_failed if {
+	benchmark_supplied
+	_spine_loaded
+	not _bench_readable
+}
+
+_bench_failed if {
+	benchmark_supplied
+	_spine_loaded
+	n := spine.reports_without_facts
+	is_number(n)
+	n > 0
+}
+
+# at least one supplied rule row was read and at least one of them is in the crosswalk
+_bench_readable if {
+	n := spine.summary.rules_supplied
+	is_number(n)
+	n > 0
+	count(spine.control_evidence) > 0
 }
 
 _bench_not_evaluated := {"status": "not_evaluated", "controls": {}, "controls_not_evaluated": [], "rules": [], "open_rules": [], "not_reviewed_rules": []}
