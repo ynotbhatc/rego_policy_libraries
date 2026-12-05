@@ -8,6 +8,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — `docs/SPINE.md` and a README section on the compliance spine (2026-12-04)
+Documentation only; no policy changes. One page on the shared NIST SP 800-53 control spine: what it is, the figures
+counted from `crosswalk/` (4,610 STIG rules, 23 platforms, 65 base controls, 11 families, 5,738 pairs), which modules
+read it (NIST SP 800-53, FedRAMP Rev 5, GovRAMP, TX-RAMP), which do not yet (CSF 2.0, SP 800-171 Rev 3,
+ISO/IEC 27001:2022) and what it does not cover (54 of 177 Moderate base controls addressed). The README gains a
+short section linking to it. `crosswalk/README.md` said 17 platform prefixes; the map holds 23 platforms.
+
 ### Changed — PQC Readiness (`pqc.main`) v1.1: row context, deadlines on a supplied date, measured TLS and host evidence (2026-12-04)
 From the same external coverage review. **Stricter under federal and nss; control counts change (general 13 → 14,
 federal 19 → 21, nss 24 → 26, one more in any profile when `host` is supplied).** Deadline sources are the ones the
