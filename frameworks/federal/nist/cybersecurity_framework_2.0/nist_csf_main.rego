@@ -52,6 +52,15 @@
 # false or not exactly true is a violation; an unknown id is a violation; a withdrawn CSF 1.1 id is a violation
 # naming CPRT's withdraw reason. A value supplied for a facts-basis id is accepted and ignored: facts decide it.
 #
+# Benchmark results (optional): input.reports / input.findings in the shapes data.crosswalk.correlation reads
+# (whole STIG compliance_report objects, or a list of {stig_id, status}). They are carried through the STIG ->
+# CCI -> 800-53 spine to each Subcategory's informative references (map nist_csf_2_0, NIST OLIR 186). A gap fails
+# the Subcategory whatever its fact checks or attestation say; a satisfied verdict is recorded on the row and never
+# makes a Subcategory pass. NIST's caution travels with the verdicts (benchmark_evidence.mapping_caution): the
+# referenced controls relate to the outcome, and NIST does not claim they achieve it. The report then gains
+# `benchmark_evidence` and each Subcategory row a `benchmark` object. Without them the report is unchanged. See
+# docs/SPINE.md and the section further down.
+#
 # Query: POST /v1/data/nist/csf/main/compliance_report
 
 # METADATA
@@ -77,6 +86,8 @@ package nist.csf.main
 
 import rego.v1
 
+import data.crosswalk.correlation as spine
+import data.crosswalk.framework_overlay as overlay
 import data.nist.csf.detect as de
 import data.nist.csf.govern as gv
 import data.nist.csf.identify as id_
@@ -2210,11 +2221,13 @@ _fact_failed := {_msg_id(m) | some m in _fact_violations}
 _satisfied(sid) if {
 	subcategories[sid].basis == "attestation"
 	_attested(sid)
+	not _bench_gap(sid)
 }
 
 _satisfied(sid) if {
 	subcategories[sid].basis == "facts"
 	not _fact_failed[sid]
+	not _bench_gap(sid)
 }
 
 _satisfied_bool(sid) if _satisfied(sid)
@@ -2287,16 +2300,205 @@ violations contains msg if {
 	msg := sprintf("NIST CSF 2.0 Input Contract: subcategory %v is withdrawn in CSF 2.0 (%v) and cannot be attested", [sid, w.reason])
 }
 
+# ---------------------------------------------------------------------------
+# Benchmark results through the 800-53 spine (docs/SPINE.md, crosswalk/README.md)
+# ---------------------------------------------------------------------------
+# input.reports / input.findings in the shapes data.crosswalk.correlation reads. Each Subcategory's 800-53
+# controls are NIST's informative references (map nist_csf_2_0 in crosswalk/framework_maps/data.json: NIST OLIR
+# informative reference 186, CSF 2.0 -> SP 800-53 Rev 5.2.0). NIST's caution applies and is printed in the
+# report: the listed controls relate to the Subcategory's outcome; NIST states no relationship type or strength
+# and does not claim that the controls together achieve the outcome. The rule is the one every module that reads
+# the spine applies:
+#   1. a gap on any referenced 800-53 control fails the Subcategory, whatever its fact checks or attestation say;
+#   2. a satisfied verdict is recorded on the Subcategory's row and changes nothing else;
+#   3. a Subcategory no supplied rule reaches is not evaluated by benchmark and is shown as such;
+#   4. with no benchmark results in the input, the report is what it was.
+# The map's keys are exactly the 106 Subcategory ids of this module (tests/crosswalk_framework_maps). The
+# crosswalk packages are referred to by reference only: this module loads and evaluates without them, and
+# benchmark results supplied when they are absent are a FAIL-CLOSED violation.
+
+default benchmark_supplied := false
+
+benchmark_supplied if _ = input.reports
+
+benchmark_supplied if _ = input.findings
+
+_bench_map_key := "nist_csf_2_0"
+
+_bench_map := overlay.control_evidence[_bench_map_key]
+
+_bench_caution := "NIST lists SP 800-53 controls as informative references for each CSF 2.0 Subcategory: the controls relate to the Subcategory's outcome. NIST states no relationship type or strength and does not claim that the controls together achieve the outcome. A benchmark gap on a referenced control is a finding here; a satisfied verdict is recorded only."
+
+default _spine_loaded := false
+
+_spine_loaded if {
+	spine.spine_loaded == true
+	is_number(spine.summary.rules_supplied)
+	count(_bench_map) > 0
+}
+
+_bench_entry(ev) := {
+	"status": _bench_status(ev),
+	"controls": {c: e.status | some c, e in ev.spine},
+	"controls_not_evaluated": ev.not_evaluated,
+	"rules": sort({r | some e in ev.spine; some r in e.rules}),
+	"open_rules": sort({r | some e in ev.spine; some r in e.open_rules}),
+	"not_reviewed_rules": sort({r | some e in ev.spine; some r in e.not_reviewed_rules}),
+}
+
+_bench[id] := _bench_entry(ev) if {
+	benchmark_supplied
+	_spine_loaded
+	some id, ev in _bench_map
+	subcategories[id]
+	count(ev.spine) > 0
+}
+
+# gap and satisfied are the overlay's. not_reviewed and not_applicable are the spine's own verdicts, kept apart
+# from not_covered (some mapped control satisfied, others never evaluated). None of them is a pass.
+_bench_status(ev) := "gap" if {
+	ev.status == "gap"
+} else := "satisfied" if {
+	ev.status == "satisfied"
+} else := "not_reviewed" if {
+	some e in ev.spine
+	e.status == "not_reviewed"
+} else := "not_applicable" if {
+	count(ev.not_evaluated) == 0
+	every e in ev.spine {
+		e.status == "not_applicable"
+	}
+} else := "not_covered"
+
+_bench_gap(id) if _bench[id].status == "gap"
+
+_bench_ids_with(st) := sort([id | some id, b in _bench; b.status == st])
+
+_bench_rule_list(rules) := concat(", ", rules) if {
+	count(rules) <= 5
+} else := sprintf("%s and %d more, listed on the Subcategory's row", [concat(", ", array.slice(rules, 0, 5)), count(rules) - 5])
+
+_bench_violations contains msg if {
+	some id, b in _bench
+	b.status == "gap"
+	gap_controls := sort([c | some c, st in b.controls; st == "gap"])
+	s := subcategories[id]
+	msg := sprintf("NIST CSF 2.0 %v (%v %v): benchmark results show a gap on referenced NIST SP 800-53 control(s) %v: %d mapped STIG rule(s) Open (%v); the Subcategory fails regardless of its fact checks or attestation (an informative reference relates the control to the outcome; it is not an equivalence)", [id, s.category, categories[s.category].title, concat(", ", gap_controls), count(b.open_rules), _bench_rule_list(b.open_rules)])
+}
+
+_bench_violations contains "NIST CSF 2.0: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_53/data.json and the nist_csf_2_0 map in crosswalk/framework_maps/data.json) is not loaded, so no technical verdict could be taken; this is not a passing result" if {
+	benchmark_supplied
+	not _spine_loaded
+}
+
+_bench_violations contains "NIST CSF 2.0: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result" if {
+	benchmark_supplied
+	_spine_loaded
+	spine.summary.rules_supplied == 0
+}
+
+_bench_violations contains msg if {
+	benchmark_supplied
+	_spine_loaded
+	n := spine.summary.rules_supplied
+	is_number(n)
+	n > 0
+	count(spine.control_evidence) == 0
+	msg := sprintf("NIST CSF 2.0: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result", [n])
+}
+
+_bench_violations contains msg if {
+	benchmark_supplied
+	_spine_loaded
+	n := spine.reports_without_facts
+	is_number(n)
+	n > 0
+	msg := sprintf("NIST CSF 2.0: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open", [n])
+}
+
+violations contains msg if {
+	some msg in _bench_violations
+}
+
+_bench_not_evaluated := {"status": "not_evaluated", "controls": {}, "controls_not_evaluated": [], "rules": [], "open_rules": [], "not_reviewed_rules": []}
+
+_bench_row(id) := _bench[id] if {
+	_bench[id]
+} else := _bench_not_evaluated
+
+# Spine verdicts on 800-53 controls no Subcategory references: shown, never a finding here.
+_bench_source_controls := {c | some c, _ in overlay.inherited_by[_bench_map_key]}
+
+_bench_outside := sort({c | some c, _ in spine.control_evidence; not c in _bench_source_controls})
+
+_bench_rule := "A benchmark gap on any NIST SP 800-53 control referenced by a Subcategory fails the Subcategory regardless of its fact checks or attestation. A satisfied benchmark verdict is recorded on the row and changes nothing else. Benchmark results never turn a Subcategory into a pass."
+
+# The benchmark_evidence block; absent when no benchmark results were supplied. The crosswalk's values are bound
+# in the body, so anything it cannot give falls through to the short block and the report stays defined.
+_bench_block := {
+	"supplied": true,
+	"spine_loaded": true,
+	"source": "crosswalk.framework_overlay: STIG rule id -> CCI -> NIST SP 800-53 (DISA) -> CSF 2.0 Subcategory (NIST OLIR informative reference 186), base-control granularity",
+	"map": _bench_map_key,
+	"mapping_caution": _bench_caution,
+	"combination_rule": _bench_rule,
+	"rules_supplied": summary.rules_supplied,
+	"rules_unmapped": summary.rules_unmapped,
+	"unmapped_rules": unmapped,
+	"reports_without_facts": without_facts,
+	"subcategories_reached": count(_bench),
+	"satisfied": _bench_ids_with("satisfied"),
+	"gap": _bench_ids_with("gap"),
+	"not_covered": _bench_ids_with("not_covered"),
+	"not_reviewed": _bench_ids_with("not_reviewed"),
+	"not_applicable": _bench_ids_with("not_applicable"),
+	"controls_not_referenced": _bench_outside,
+	"gap_not_referenced": [c | some c in _bench_outside; spine.control_evidence[c].status == "gap"],
+} if {
+	benchmark_supplied
+	_spine_loaded
+	summary := spine.summary
+	is_number(summary.rules_supplied)
+	is_number(summary.rules_unmapped)
+	unmapped := sort(spine.unmapped_rules)
+	without_facts := spine.reports_without_facts
+} else := {
+	"supplied": true,
+	"spine_loaded": false,
+	"map": _bench_map_key,
+	"mapping_caution": _bench_caution,
+	"combination_rule": _bench_rule,
+} if {
+	benchmark_supplied
+}
+
+_bench_part(_) := {} if {
+	not benchmark_supplied
+}
+
+_bench_part(id) := {"benchmark": _bench_row(id)} if {
+	benchmark_supplied
+}
+
+default _bench_report_part := {}
+
+_bench_report_part := {"benchmark_evidence": _bench_block} if {
+	benchmark_supplied
+}
+
 subcategory_results[sid] := r if {
 	some sid, s in subcategories
-	r := {
-		"function": s.function,
-		"category": s.category,
-		"text": s.text,
-		"basis": s.basis,
-		"satisfied": _satisfied_bool(sid),
-		"fact_violations": sort([m | some m in _fact_violations; _msg_id(m) == sid]),
-	}
+	r := object.union(
+		{
+			"function": s.function,
+			"category": s.category,
+			"text": s.text,
+			"basis": s.basis,
+			"satisfied": _satisfied_bool(sid),
+			"fact_violations": sort([m | some m in _fact_violations; _msg_id(m) == sid]),
+		},
+		_bench_part(sid),
+	)
 }
 
 category_rollup[c] := r if {
@@ -2347,7 +2549,9 @@ legacy_fact_checks := object.union_n([gv.legacy, id_.legacy, pr.legacy, de.legac
 
 total_controls := count(subcategories)
 
-compliance_report := {
+compliance_report := object.union(_report, _bench_report_part)
+
+_report := {
 	"framework": "NIST Cybersecurity Framework 2.0",
 	"version": "2.0",
 	"source": source,
