@@ -51,7 +51,7 @@ package stig.cisco_asa_vpn.core
 #
 # Fact paths the rules read (generated from the rule table: type, fixture example, rules):
 #   input.attest.tunnel_acl_flow_policy_reviewed : boolean, e.g. true — CASA-VN-000300
-#   input.config_all.lines : list of strings, e.g. ["ssl server-version tlsv1.2 dtlsv1.2", "ssl cipher tlsv1... — CASA-VN-000550, CASA-VN-000560
+#   input.config_all.lines : list of strings, e.g. ["hostname example", "ssl server-version tlsv1.2 dtlsv1.2... — CASA-VN-000550, CASA-VN-000560
 #   input.declared.approved_ca_organizations : list of strings, e.g. ["U.S. Government"] — CASA-VN-000120
 #   input.declared.authorized_split_exclude_domains : list of strings, e.g. [] — CASA-VN-000700
 #   input.declared.classified_remote_access : boolean, e.g. true — CASA-VN-000760
@@ -65,6 +65,9 @@ import rego.v1
 _collected(path) if object.get(input, path, null) != null
 
 # running config: a non-empty list of strings, else undefined (every check reading it then fails)
+# and it must read as `show running-config` output: both NX-OS and ASA print an unindented "hostname <name>" line
+# in every running config, so a list without one (a fragment, an error message, another command's output) is not
+# a running config and leaves every rule reading it Open
 _cfg_lines := ls if {
 	ls := input.config.lines
 	is_array(ls)
@@ -72,9 +75,20 @@ _cfg_lines := ls if {
 	every l in ls {
 		is_string(l)
 	}
+	some h in ls
+	regex.match(`^hostname\s+\S+\s*$`, h)
 }
 
+# a collected input.config.lines that is not a well-formed running config counts as evidence missing
+_cfg_unusable := [] if _cfg_lines
+
+else := [] if not _collected(["config", "lines"])
+
+else := ["config.lines (not a well-formed running config: a non-empty list of strings with a hostname line)"]
+
+# block children: only beside a well-formed running config (the sections are parsed from it)
 _secs := s if {
+	_cfg_lines
 	s := input.config.sections
 	is_object(s)
 	every _, v in s {
@@ -268,7 +282,8 @@ _asa_all_denies_logged if {
 }
 
 # ── ASA helpers ──────────────────────────────────────────────────────────────────────────────────
-# `show running-config all`: a non-empty list of strings, else undefined; top-level lines trimmed
+# `show running-config all`: a non-empty list of strings carrying the unindented "hostname <name>" line that every
+# ASA running config prints (as for input.config.lines), else undefined; top-level lines trimmed
 _all_lines := ls if {
 	ls := input.config_all.lines
 	is_array(ls)
@@ -276,6 +291,8 @@ _all_lines := ls if {
 	every l in ls {
 		is_string(l)
 	}
+	some h in ls
+	regex.match(`^hostname\s+\S+\s*$`, h)
 }
 
 _all_top := [trim_space(l) |
@@ -1410,7 +1427,7 @@ _banner_ok(tg) if _tg_banner(tg) == "YouareaccessingaU.S.Government(USG)Informat
 _banner_ok(tg) if _tg_banner(tg) == "I'veread&consenttotermsinISuseragreem't."
 
 # CASA-VN-000010 | V-239945 | CAT III | machine
-missing_r_casa_vn_000010 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_vn_000010 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000010 := false
 
@@ -1441,7 +1458,7 @@ finding_r_casa_vn_000010 := {
 }
 
 # CASA-VN-000020 | V-239946 | CAT III | machine
-missing_r_casa_vn_000020 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_vn_000020 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000020 := false
 
@@ -1473,7 +1490,7 @@ finding_r_casa_vn_000020 := {
 }
 
 # CASA-VN-000080 | V-239947 | CAT II | machine
-missing_r_casa_vn_000080 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_vn_000080 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000080 := false
 
@@ -1506,7 +1523,7 @@ finding_r_casa_vn_000080 := {
 }
 
 # CASA-VN-000090 | V-239948 | CAT II | machine
-missing_r_casa_vn_000090 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_vn_000090 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000090 := false
 
@@ -1539,7 +1556,7 @@ finding_r_casa_vn_000090 := {
 }
 
 # CASA-VN-000120 | V-239949 | CAT II | machine
-missing_r_casa_vn_000120 := [concat(".", p) | some p in [["config", "lines"], ["facts", "ca_certificates"], ["declared", "approved_ca_organizations"]]; not _collected(p)]
+missing_r_casa_vn_000120 := array.concat([concat(".", p) | some p in [["config", "lines"], ["facts", "ca_certificates"], ["declared", "approved_ca_organizations"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000120 := false
 
@@ -1594,7 +1611,7 @@ finding_r_casa_vn_000120 := {
 }
 
 # CASA-VN-000130 | V-268314 | CAT I | machine
-missing_r_casa_vn_000130 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000130 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000130 := false
 
@@ -1642,7 +1659,7 @@ finding_r_casa_vn_000130 := {
 }
 
 # CASA-VN-000150 | V-239951 | CAT I | machine
-missing_r_casa_vn_000150 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000150 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000150 := false
 
@@ -1675,7 +1692,7 @@ finding_r_casa_vn_000150 := {
 }
 
 # CASA-VN-000160 | V-239952 | CAT II | machine
-missing_r_casa_vn_000160 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000160 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000160 := false
 
@@ -1713,7 +1730,7 @@ finding_r_casa_vn_000160 := {
 }
 
 # CASA-VN-000170 | V-239953 | CAT II | machine
-missing_r_casa_vn_000170 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000170 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000170 := false
 
@@ -1751,7 +1768,7 @@ finding_r_casa_vn_000170 := {
 }
 
 # CASA-VN-000180 | V-239954 | CAT II | machine
-missing_r_casa_vn_000180 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_vn_000180 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000180 := false
 
@@ -1786,7 +1803,7 @@ finding_r_casa_vn_000180 := {
 }
 
 # CASA-VN-000190 | V-239955 | CAT II | machine
-missing_r_casa_vn_000190 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000190 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000190 := false
 
@@ -1825,7 +1842,7 @@ finding_r_casa_vn_000190 := {
 }
 
 # CASA-VN-000200 | V-239956 | CAT II | machine
-missing_r_casa_vn_000200 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000200 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000200 := false
 
@@ -1857,7 +1874,7 @@ finding_r_casa_vn_000200 := {
 }
 
 # CASA-VN-000210 | V-239957 | CAT I | machine
-missing_r_casa_vn_000210 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000210 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000210 := false
 
@@ -1895,7 +1912,7 @@ finding_r_casa_vn_000210 := {
 }
 
 # CASA-VN-000230 | V-239958 | CAT II | machine
-missing_r_casa_vn_000230 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000230 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000230 := false
 
@@ -1932,7 +1949,7 @@ finding_r_casa_vn_000230 := {
 }
 
 # CASA-VN-000240 | V-239959 | CAT I | machine
-missing_r_casa_vn_000240 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000240 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000240 := false
 
@@ -1964,7 +1981,7 @@ finding_r_casa_vn_000240 := {
 }
 
 # CASA-VN-000300 | V-239960 | CAT II | machine+attestation
-missing_r_casa_vn_000300 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_vn_000300 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000300 := false
 
@@ -2003,7 +2020,7 @@ finding_r_casa_vn_000300 := {
 }
 
 # CASA-VN-000310 | V-239961 | CAT II | machine
-missing_r_casa_vn_000310 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000310 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000310 := false
 
@@ -2052,7 +2069,7 @@ finding_r_casa_vn_000310 := {
 }
 
 # CASA-VN-000340 | V-239962 | CAT I | machine
-missing_r_casa_vn_000340 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "transports_classified"]]; not _collected(p)]
+missing_r_casa_vn_000340 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "transports_classified"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000340 := false
 
@@ -2106,7 +2123,7 @@ finding_r_casa_vn_000340 := {
 }
 
 # CASA-VN-000350 | V-239963 | CAT II | machine
-missing_r_casa_vn_000350 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_vn_000350 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000350 := false
 
@@ -2143,7 +2160,7 @@ finding_r_casa_vn_000350 := {
 }
 
 # CASA-VN-000360 | V-239964 | CAT II | machine
-missing_r_casa_vn_000360 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000360 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000360 := false
 
@@ -2185,7 +2202,7 @@ finding_r_casa_vn_000360 := {
 }
 
 # CASA-VN-000390 | V-239965 | CAT II | machine
-missing_r_casa_vn_000390 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000390 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000390 := false
 
@@ -2234,7 +2251,7 @@ finding_r_casa_vn_000390 := {
 }
 
 # CASA-VN-000400 | V-239966 | CAT II | machine
-missing_r_casa_vn_000400 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000400 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000400 := false
 
@@ -2283,7 +2300,7 @@ finding_r_casa_vn_000400 := {
 }
 
 # CASA-VN-000410 | V-239967 | CAT II | machine
-missing_r_casa_vn_000410 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000410 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000410 := false
 
@@ -2332,7 +2349,7 @@ finding_r_casa_vn_000410 := {
 }
 
 # CASA-VN-000440 | V-239968 | CAT I | machine
-missing_r_casa_vn_000440 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000440 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000440 := false
 
@@ -2381,7 +2398,7 @@ finding_r_casa_vn_000440 := {
 }
 
 # CASA-VN-000450 | V-239969 | CAT II | machine
-missing_r_casa_vn_000450 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000450 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000450 := false
 
@@ -2432,7 +2449,7 @@ finding_r_casa_vn_000450 := {
 }
 
 # CASA-VN-000460 | V-239970 | CAT II | machine
-missing_r_casa_vn_000460 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000460 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000460 := false
 
@@ -2481,7 +2498,7 @@ finding_r_casa_vn_000460 := {
 }
 
 # CASA-VN-000500 | V-239971 | CAT II | machine
-missing_r_casa_vn_000500 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_vn_000500 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000500 := false
 
@@ -2512,7 +2529,7 @@ finding_r_casa_vn_000500 := {
 }
 
 # CASA-VN-000510 | V-239972 | CAT II | machine
-missing_r_casa_vn_000510 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_vn_000510 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000510 := false
 
@@ -2543,7 +2560,7 @@ finding_r_casa_vn_000510 := {
 }
 
 # CASA-VN-000520 | V-239973 | CAT III | machine
-missing_r_casa_vn_000520 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_vn_000520 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000520 := false
 
@@ -2574,7 +2591,7 @@ finding_r_casa_vn_000520 := {
 }
 
 # CASA-VN-000530 | V-239974 | CAT II | machine
-missing_r_casa_vn_000530 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_vn_000530 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000530 := false
 
@@ -2666,7 +2683,7 @@ finding_r_casa_vn_000560 := {
 }
 
 # CASA-VN-000610 | V-239977 | CAT II | machine
-missing_r_casa_vn_000610 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_vn_000610 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000610 := false
 
@@ -2697,7 +2714,7 @@ finding_r_casa_vn_000610 := {
 }
 
 # CASA-VN-000630 | V-239978 | CAT II | machine
-missing_r_casa_vn_000630 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000630 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000630 := false
 
@@ -2735,7 +2752,7 @@ finding_r_casa_vn_000630 := {
 }
 
 # CASA-VN-000640 | V-239979 | CAT I | machine
-missing_r_casa_vn_000640 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000640 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000640 := false
 
@@ -2773,7 +2790,7 @@ finding_r_casa_vn_000640 := {
 }
 
 # CASA-VN-000650 | V-239980 | CAT I | machine
-missing_r_casa_vn_000650 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000650 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000650 := false
 
@@ -2805,7 +2822,7 @@ finding_r_casa_vn_000650 := {
 }
 
 # CASA-VN-000660 | V-239981 | CAT II | machine
-missing_r_casa_vn_000660 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000660 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000660 := false
 
@@ -2854,7 +2871,7 @@ finding_r_casa_vn_000660 := {
 }
 
 # CASA-VN-000700 | V-239982 | CAT II | machine
-missing_r_casa_vn_000700 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "authorized_split_exclude_domains"]]; not _collected(p)]
+missing_r_casa_vn_000700 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "authorized_split_exclude_domains"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000700 := false
 
@@ -2905,7 +2922,7 @@ finding_r_casa_vn_000700 := {
 }
 
 # CASA-VN-000720 | V-239983 | CAT II | machine
-missing_r_casa_vn_000720 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_vn_000720 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000720 := false
 
@@ -2937,7 +2954,7 @@ finding_r_casa_vn_000720 := {
 }
 
 # CASA-VN-000730 | V-239984 | CAT II | machine
-missing_r_casa_vn_000730 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000730 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000730 := false
 
@@ -2972,7 +2989,7 @@ finding_r_casa_vn_000730 := {
 }
 
 # CASA-VN-000760 | V-239985 | CAT I | machine
-missing_r_casa_vn_000760 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "classified_remote_access"]]; not _collected(p)]
+missing_r_casa_vn_000760 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "classified_remote_access"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_vn_000760 := false
 

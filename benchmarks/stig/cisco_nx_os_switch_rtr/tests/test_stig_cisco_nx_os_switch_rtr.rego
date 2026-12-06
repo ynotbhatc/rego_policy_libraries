@@ -93,6 +93,7 @@ green_fixture := {
 	},
 	"config": {
 		"lines": [
+			"hostname example",
 			"interface Ethernet2/4",
 			"  no switchport",
 			"  ip address 192.0.2.1/24",
@@ -610,6 +611,42 @@ test_main_partial_input_is_not_compliant if {
 	rep.facts_supplied == true
 }
 
+# a running config without its hostname line is not well formed: rules reading it are Open, evidence missing
+test_config_without_hostname_line_leaves_config_rules_open if {
+	g := object.union(green_fixture, {"config": {"lines": [l | some l in green_fixture.config.lines; not startswith(l, "hostname ")]}})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as g
+	sids := ["CISC-RT-000020", "CISC-RT-000030", "CISC-RT-000040", "CISC-RT-000050", "CISC-RT-000060", "CISC-RT-000080", "CISC-RT-000120", "CISC-RT-000140", "CISC-RT-000150", "CISC-RT-000160", "CISC-RT-000170", "CISC-RT-000190", "CISC-RT-000200", "CISC-RT-000236", "CISC-RT-000237", "CISC-RT-000240", "CISC-RT-000250", "CISC-RT-000260", "CISC-RT-000270", "CISC-RT-000310", "CISC-RT-000320", "CISC-RT-000330", "CISC-RT-000340", "CISC-RT-000350", "CISC-RT-000360", "CISC-RT-000370", "CISC-RT-000380", "CISC-RT-000390", "CISC-RT-000391", "CISC-RT-000470", "CISC-RT-000490", "CISC-RT-000500", "CISC-RT-000510", "CISC-RT-000520", "CISC-RT-000530", "CISC-RT-000540", "CISC-RT-000550", "CISC-RT-000560", "CISC-RT-000570", "CISC-RT-000580", "CISC-RT-000590", "CISC-RT-000600", "CISC-RT-000610", "CISC-RT-000620", "CISC-RT-000630", "CISC-RT-000640", "CISC-RT-000650", "CISC-RT-000660", "CISC-RT-000670", "CISC-RT-000680", "CISC-RT-000700", "CISC-RT-000710", "CISC-RT-000720", "CISC-RT-000730", "CISC-RT-000740", "CISC-RT-000750", "CISC-RT-000760", "CISC-RT-000770", "CISC-RT-000780", "CISC-RT-000790", "CISC-RT-000800", "CISC-RT-000810", "CISC-RT-000820", "CISC-RT-000830", "CISC-RT-000840", "CISC-RT-000880", "CISC-RT-000890", "CISC-RT-000900", "CISC-RT-000910", "CISC-RT-000920", "CISC-RT-000930", "CISC-RT-000940", "CISC-RT-000950"]
+	every sid in sids {
+		some f in fs
+		f.stig_id == sid
+		f.status == "Open"
+		contains(f.detail, "evidence missing")
+	}
+}
+
+test_hostname_line_must_name_the_device if {
+	g := _apply(green_fixture, {"rep": {"0": ["hostname"]}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as g
+	sids := ["CISC-RT-000020", "CISC-RT-000030", "CISC-RT-000040", "CISC-RT-000050", "CISC-RT-000060", "CISC-RT-000080", "CISC-RT-000120", "CISC-RT-000140", "CISC-RT-000150", "CISC-RT-000160", "CISC-RT-000170", "CISC-RT-000190", "CISC-RT-000200", "CISC-RT-000236", "CISC-RT-000237", "CISC-RT-000240", "CISC-RT-000250", "CISC-RT-000260", "CISC-RT-000270", "CISC-RT-000310", "CISC-RT-000320", "CISC-RT-000330", "CISC-RT-000340", "CISC-RT-000350", "CISC-RT-000360", "CISC-RT-000370", "CISC-RT-000380", "CISC-RT-000390", "CISC-RT-000391", "CISC-RT-000470", "CISC-RT-000490", "CISC-RT-000500", "CISC-RT-000510", "CISC-RT-000520", "CISC-RT-000530", "CISC-RT-000540", "CISC-RT-000550", "CISC-RT-000560", "CISC-RT-000570", "CISC-RT-000580", "CISC-RT-000590", "CISC-RT-000600", "CISC-RT-000610", "CISC-RT-000620", "CISC-RT-000630", "CISC-RT-000640", "CISC-RT-000650", "CISC-RT-000660", "CISC-RT-000670", "CISC-RT-000680", "CISC-RT-000700", "CISC-RT-000710", "CISC-RT-000720", "CISC-RT-000730", "CISC-RT-000740", "CISC-RT-000750", "CISC-RT-000760", "CISC-RT-000770", "CISC-RT-000780", "CISC-RT-000790", "CISC-RT-000800", "CISC-RT-000810", "CISC-RT-000820", "CISC-RT-000830", "CISC-RT-000840", "CISC-RT-000880", "CISC-RT-000890", "CISC-RT-000900", "CISC-RT-000910", "CISC-RT-000920", "CISC-RT-000930", "CISC-RT-000940", "CISC-RT-000950"]
+	every sid in sids {
+		some f in fs
+		f.stig_id == sid
+		f.status == "Open"
+	}
+}
+
+# the minimal N/A state without its hostname line: no rule is Not_Applicable or Not_a_Finding on it
+test_minimal_config_without_hostname_is_never_not_applicable if {
+	g := object.union(json.remove(green_fixture, ["config"]), {"config": {"lines": ["version 9.3(8)"], "sections": {}}})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as g
+	sids := ["CISC-RT-000020", "CISC-RT-000040", "CISC-RT-000050", "CISC-RT-000140", "CISC-RT-000150", "CISC-RT-000170", "CISC-RT-000190", "CISC-RT-000240", "CISC-RT-000250", "CISC-RT-000260", "CISC-RT-000270", "CISC-RT-000310", "CISC-RT-000320", "CISC-RT-000330", "CISC-RT-000340", "CISC-RT-000360", "CISC-RT-000370", "CISC-RT-000380", "CISC-RT-000390", "CISC-RT-000391", "CISC-RT-000470", "CISC-RT-000490", "CISC-RT-000500", "CISC-RT-000510", "CISC-RT-000520", "CISC-RT-000530", "CISC-RT-000540", "CISC-RT-000550", "CISC-RT-000560", "CISC-RT-000570", "CISC-RT-000590", "CISC-RT-000600", "CISC-RT-000610", "CISC-RT-000620", "CISC-RT-000630", "CISC-RT-000640", "CISC-RT-000650", "CISC-RT-000670", "CISC-RT-000680", "CISC-RT-000700", "CISC-RT-000710", "CISC-RT-000720", "CISC-RT-000730", "CISC-RT-000740", "CISC-RT-000760", "CISC-RT-000770", "CISC-RT-000780", "CISC-RT-000800", "CISC-RT-000810", "CISC-RT-000820", "CISC-RT-000830", "CISC-RT-000840", "CISC-RT-000880", "CISC-RT-000890", "CISC-RT-000900", "CISC-RT-000910", "CISC-RT-000920", "CISC-RT-000930", "CISC-RT-000940", "CISC-RT-000950"]
+	every sid in sids {
+		some f in fs
+		f.stig_id == sid
+		f.status == "Open"
+	}
+}
+
 test_r_cisc_rt_000010_pass if {
 	fs := cisco_nx_os_switch_rtr.core.findings with input as green_fixture
 	some f in fs
@@ -618,7 +655,7 @@ test_r_cisc_rt_000010_pass if {
 }
 
 test_r_cisc_rt_000010_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000010"
 	f.status == "Open"
@@ -664,7 +701,7 @@ test_r_cisc_rt_000020_pass if {
 }
 
 test_r_cisc_rt_000020_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"70": []}, "add": [], "sset": {"interface Ethernet2/3": ["no switchport", "ip address 192.0.2.9/30", "ip ospf authentication key-chain OSPF_KEY", "ip router ospf 1 area 0.0.0.0"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"71": []}, "add": [], "sset": {"interface Ethernet2/3": ["no switchport", "ip address 192.0.2.9/30", "ip ospf authentication key-chain OSPF_KEY", "ip router ospf 1 area 0.0.0.0"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000020"
 	f.status == "Open"
@@ -731,7 +768,7 @@ test_r_cisc_rt_000030_pass if {
 }
 
 test_r_cisc_rt_000030_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"80": ["    send-lifetime 00:00:00 Oct 01 2026 23:59:59 Dec 31 2027"]}, "add": [], "sset": {"key chain OSPF_KEY > key 1": ["key-string 7 070d2e4e4c10", "accept-lifetime 00:00:00 Oct 01 2026 01:05:00 Jan 01 2027", "send-lifetime 00:00:00 Oct 01 2026 23:59:59 Dec 31 2027", "cryptographic-algorithm hmac-sha-256"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"81": ["    send-lifetime 00:00:00 Oct 01 2026 23:59:59 Dec 31 2027"]}, "add": [], "sset": {"key chain OSPF_KEY > key 1": ["key-string 7 070d2e4e4c10", "accept-lifetime 00:00:00 Oct 01 2026 01:05:00 Jan 01 2027", "send-lifetime 00:00:00 Oct 01 2026 23:59:59 Dec 31 2027", "cryptographic-algorithm hmac-sha-256"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000030"
 	f.status == "Open"
@@ -739,6 +776,14 @@ test_r_cisc_rt_000030_fail if {
 }
 
 test_r_cisc_rt_000030_evidence_missing_0 if {
+	fs := cisco_nx_os_switch_rtr.core.findings with input as json.remove(green_fixture, ["config/lines"])
+	some f in fs
+	f.stig_id == "CISC-RT-000030"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_cisc_rt_000030_evidence_missing_1 if {
 	fs := cisco_nx_os_switch_rtr.core.findings with input as json.remove(green_fixture, ["config/sections"])
 	some f in fs
 	f.stig_id == "CISC-RT-000030"
@@ -754,7 +799,7 @@ test_r_cisc_rt_000040_pass if {
 }
 
 test_r_cisc_rt_000040_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"24": ["    password 0 cleartextkey"]}, "add": [], "sset": {"router bgp 65000 > neighbor 203.0.113.1": ["remote-as 65001", "password 0 cleartextkey", "address-family ipv4 unicast"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"25": ["    password 0 cleartextkey"]}, "add": [], "sset": {"router bgp 65000 > neighbor 203.0.113.1": ["remote-as 65001", "password 0 cleartextkey", "address-family ipv4 unicast"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000040"
 	f.status == "Open"
@@ -822,14 +867,14 @@ test_r_cisc_rt_000050_open_on_green if {
 }
 
 test_r_cisc_rt_000050_pass if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"20": [], "21": [], "22": [], "23": [], "24": [], "25": [], "26": [], "27": [], "28": [], "29": [], "30": [], "31": [], "32": [], "33": [], "34": [], "35": [], "36": [], "37": [], "38": [], "39": [], "40": []}, "add": [], "sset": {}, "sdel": ["router bgp 65000", "router bgp 65000 > neighbor 203.0.113.1", "router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast", "router bgp 65000 > neighbor 192.0.2.5", "router bgp 65000 > neighbor 198.51.100.2", "router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast"]})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"21": [], "22": [], "23": [], "24": [], "25": [], "26": [], "27": [], "28": [], "29": [], "30": [], "31": [], "32": [], "33": [], "34": [], "35": [], "36": [], "37": [], "38": [], "39": [], "40": [], "41": []}, "add": [], "sset": {}, "sdel": ["router bgp 65000", "router bgp 65000 > neighbor 203.0.113.1", "router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast", "router bgp 65000 > neighbor 192.0.2.5", "router bgp 65000 > neighbor 198.51.100.2", "router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast"]})
 	some f in fs
 	f.stig_id == "CISC-RT-000050"
 	f.status == "Not_a_Finding"
 }
 
 test_r_cisc_rt_000050_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"20": [], "21": [], "22": [], "23": [], "24": [], "25": [], "26": [], "27": [], "28": [], "29": [], "30": [], "31": [], "32": [], "33": [], "34": [], "35": [], "36": [], "37": [], "38": [], "39": [], "40": [], "81": []}, "add": [], "sset": {"key chain OSPF_KEY > key 1": ["key-string 7 070d2e4e4c10", "accept-lifetime 00:00:00 Oct 01 2026 01:05:00 Jan 01 2027", "send-lifetime 00:00:00 Oct 01 2026 23:59:59 Dec 31 2026"]}, "sdel": ["router bgp 65000", "router bgp 65000 > neighbor 203.0.113.1", "router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast", "router bgp 65000 > neighbor 192.0.2.5", "router bgp 65000 > neighbor 198.51.100.2", "router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast"]})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"21": [], "22": [], "23": [], "24": [], "25": [], "26": [], "27": [], "28": [], "29": [], "30": [], "31": [], "32": [], "33": [], "34": [], "35": [], "36": [], "37": [], "38": [], "39": [], "40": [], "41": [], "82": []}, "add": [], "sset": {"key chain OSPF_KEY > key 1": ["key-string 7 070d2e4e4c10", "accept-lifetime 00:00:00 Oct 01 2026 01:05:00 Jan 01 2027", "send-lifetime 00:00:00 Oct 01 2026 23:59:59 Dec 31 2026"]}, "sdel": ["router bgp 65000", "router bgp 65000 > neighbor 203.0.113.1", "router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast", "router bgp 65000 > neighbor 192.0.2.5", "router bgp 65000 > neighbor 198.51.100.2", "router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast"]})
 	some f in fs
 	f.stig_id == "CISC-RT-000050"
 	f.status == "Open"
@@ -837,7 +882,7 @@ test_r_cisc_rt_000050_fail if {
 }
 
 test_r_cisc_rt_000050_evidence_missing_0 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as json.remove(_apply(green_fixture, {"rep": {"20": [], "21": [], "22": [], "23": [], "24": [], "25": [], "26": [], "27": [], "28": [], "29": [], "30": [], "31": [], "32": [], "33": [], "34": [], "35": [], "36": [], "37": [], "38": [], "39": [], "40": []}, "add": [], "sset": {}, "sdel": ["router bgp 65000", "router bgp 65000 > neighbor 203.0.113.1", "router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast", "router bgp 65000 > neighbor 192.0.2.5", "router bgp 65000 > neighbor 198.51.100.2", "router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast"]}), ["config/lines"])
+	fs := cisco_nx_os_switch_rtr.core.findings with input as json.remove(_apply(green_fixture, {"rep": {"21": [], "22": [], "23": [], "24": [], "25": [], "26": [], "27": [], "28": [], "29": [], "30": [], "31": [], "32": [], "33": [], "34": [], "35": [], "36": [], "37": [], "38": [], "39": [], "40": [], "41": []}, "add": [], "sset": {}, "sdel": ["router bgp 65000", "router bgp 65000 > neighbor 203.0.113.1", "router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast", "router bgp 65000 > neighbor 192.0.2.5", "router bgp 65000 > neighbor 198.51.100.2", "router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast"]}), ["config/lines"])
 	some f in fs
 	f.stig_id == "CISC-RT-000050"
 	f.status == "Open"
@@ -845,7 +890,7 @@ test_r_cisc_rt_000050_evidence_missing_0 if {
 }
 
 test_r_cisc_rt_000050_evidence_missing_1 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as json.remove(_apply(green_fixture, {"rep": {"20": [], "21": [], "22": [], "23": [], "24": [], "25": [], "26": [], "27": [], "28": [], "29": [], "30": [], "31": [], "32": [], "33": [], "34": [], "35": [], "36": [], "37": [], "38": [], "39": [], "40": []}, "add": [], "sset": {}, "sdel": ["router bgp 65000", "router bgp 65000 > neighbor 203.0.113.1", "router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast", "router bgp 65000 > neighbor 192.0.2.5", "router bgp 65000 > neighbor 198.51.100.2", "router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast"]}), ["config/sections"])
+	fs := cisco_nx_os_switch_rtr.core.findings with input as json.remove(_apply(green_fixture, {"rep": {"21": [], "22": [], "23": [], "24": [], "25": [], "26": [], "27": [], "28": [], "29": [], "30": [], "31": [], "32": [], "33": [], "34": [], "35": [], "36": [], "37": [], "38": [], "39": [], "40": [], "41": []}, "add": [], "sset": {}, "sdel": ["router bgp 65000", "router bgp 65000 > neighbor 203.0.113.1", "router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast", "router bgp 65000 > neighbor 192.0.2.5", "router bgp 65000 > neighbor 198.51.100.2", "router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast"]}), ["config/sections"])
 	some f in fs
 	f.stig_id == "CISC-RT-000050"
 	f.status == "Open"
@@ -896,7 +941,7 @@ test_r_cisc_rt_000060_pass if {
 }
 
 test_r_cisc_rt_000060_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"83": []}, "add": [], "sset": {"interface Ethernet4/12": ["no switchport"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"84": []}, "add": [], "sset": {"interface Ethernet4/12": ["no switchport"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000060"
 	f.status == "Open"
@@ -966,7 +1011,7 @@ test_r_cisc_rt_000120_pass if {
 }
 
 test_r_cisc_rt_000120_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"86": []}, "add": [], "sset": {}, "sdel": ["control-plane"]})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"87": []}, "add": [], "sset": {}, "sdel": ["control-plane"]})
 	some f in fs
 	f.stig_id == "CISC-RT-000120"
 	f.status == "Open"
@@ -997,7 +1042,7 @@ test_r_cisc_rt_000140_pass if {
 }
 
 test_r_cisc_rt_000140_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"15": []}, "add": [], "sset": {"ip access-list EGRESS_FILTER": ["20 permit udp 192.0.2.0/24 any eq domain", "30 permit tcp 192.0.2.0/24 any eq www", "40 permit icmp 192.0.2.0/24 any", "50 deny ip any any log"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"16": []}, "add": [], "sset": {"ip access-list EGRESS_FILTER": ["20 permit udp 192.0.2.0/24 any eq domain", "30 permit tcp 192.0.2.0/24 any eq www", "40 permit icmp 192.0.2.0/24 any", "50 deny ip any any log"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000140"
 	f.status == "Open"
@@ -1108,7 +1153,7 @@ test_r_cisc_rt_000150_pass if {
 }
 
 test_r_cisc_rt_000150_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"106": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"107": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000150"
 	f.status == "Open"
@@ -1197,7 +1242,7 @@ test_r_cisc_rt_000160_pass if {
 }
 
 test_r_cisc_rt_000160_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"14": ["  ip directed-broadcast", "ip access-list EGRESS_FILTER"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "ip directed-broadcast"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"15": ["  ip directed-broadcast", "ip access-list EGRESS_FILTER"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "ip directed-broadcast"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000160"
 	f.status == "Open"
@@ -1228,7 +1273,7 @@ test_r_cisc_rt_000170_pass if {
 }
 
 test_r_cisc_rt_000170_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"113": ["  ip unreachables", "ip access-list EXTERNAL_ACL"]}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border", "ip unreachables"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"114": ["  ip unreachables", "ip access-list EXTERNAL_ACL"]}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border", "ip unreachables"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000170"
 	f.status == "Open"
@@ -1317,7 +1362,7 @@ test_r_cisc_rt_000190_pass if {
 }
 
 test_r_cisc_rt_000190_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"107": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"108": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000190"
 	f.status == "Open"
@@ -1406,7 +1451,7 @@ test_r_cisc_rt_000200_pass if {
 }
 
 test_r_cisc_rt_000200_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"134": ["  190 deny ip any any"]}, "add": [], "sset": {"ip access-list EXTERNAL_ACL": ["5 deny ip any 239.0.0.0/8 log", "10 deny ip 0.0.0.0/8 any log", "20 deny ip 10.0.0.0/8 any log", "30 deny ip 100.64.0.0/10 any log", "40 deny ip 127.0.0.0/8 any log", "50 deny ip 169.254.0.0/16 any log", "60 deny ip 172.16.0.0/12 any log", "70 deny ip 192.0.0.0/24 any log", "80 deny ip 192.0.2.0/24 any log", "90 deny ip 192.168.0.0/16 any log", "100 deny ip 198.18.0.0/15 any log", "110 deny ip 198.51.100.0/24 any log", "120 deny ip 203.0.113.0/24 any log", "130 deny ip 224.0.0.0/3 any log", "140 deny icmp any 203.0.113.2/32 fragments log", "150 permit tcp any any established", "160 permit tcp 203.0.113.1/32 eq bgp 203.0.113.2/32", "170 permit icmp 203.0.113.1/32 203.0.113.2/32 echo", "175 permit tcp 203.0.113.1/32 203.0.113.2/32 eq 639", "180 deny tcp any 203.0.113.2/32 eq 639 log", "190 deny ip any any"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"135": ["  190 deny ip any any"]}, "add": [], "sset": {"ip access-list EXTERNAL_ACL": ["5 deny ip any 239.0.0.0/8 log", "10 deny ip 0.0.0.0/8 any log", "20 deny ip 10.0.0.0/8 any log", "30 deny ip 100.64.0.0/10 any log", "40 deny ip 127.0.0.0/8 any log", "50 deny ip 169.254.0.0/16 any log", "60 deny ip 172.16.0.0/12 any log", "70 deny ip 192.0.0.0/24 any log", "80 deny ip 192.0.2.0/24 any log", "90 deny ip 192.168.0.0/16 any log", "100 deny ip 198.18.0.0/15 any log", "110 deny ip 198.51.100.0/24 any log", "120 deny ip 203.0.113.0/24 any log", "130 deny ip 224.0.0.0/3 any log", "140 deny icmp any 203.0.113.2/32 fragments log", "150 permit tcp any any established", "160 permit tcp 203.0.113.1/32 eq bgp 203.0.113.2/32", "170 permit icmp 203.0.113.1/32 203.0.113.2/32 echo", "175 permit tcp 203.0.113.1/32 203.0.113.2/32 eq 639", "180 deny tcp any 203.0.113.2/32 eq 639 log", "190 deny ip any any"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000200"
 	f.status == "Open"
@@ -1437,7 +1482,7 @@ test_r_cisc_rt_000236_pass if {
 }
 
 test_r_cisc_rt_000236_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"5": ["  ipv6 nd hop-limit 16"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 16", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"6": ["  ipv6 nd hop-limit 16"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 16", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000236"
 	f.status == "Open"
@@ -1468,7 +1513,7 @@ test_r_cisc_rt_000237_pass if {
 }
 
 test_r_cisc_rt_000237_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"14": ["  ipv6 address fec0::1/64", "ip access-list EGRESS_FILTER"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "ipv6 address fec0::1/64"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"15": ["  ipv6 address fec0::1/64", "ip access-list EGRESS_FILTER"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "ipv6 address fec0::1/64"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000237"
 	f.status == "Open"
@@ -1499,7 +1544,7 @@ test_r_cisc_rt_000240_pass if {
 }
 
 test_r_cisc_rt_000240_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"104": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"105": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000240"
 	f.status == "Open"
@@ -1588,7 +1633,7 @@ test_r_cisc_rt_000250_pass if {
 }
 
 test_r_cisc_rt_000250_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"104": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"105": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000250"
 	f.status == "Open"
@@ -1677,7 +1722,7 @@ test_r_cisc_rt_000260_pass if {
 }
 
 test_r_cisc_rt_000260_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"104": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"105": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000260"
 	f.status == "Open"
@@ -1766,7 +1811,7 @@ test_r_cisc_rt_000270_pass if {
 }
 
 test_r_cisc_rt_000270_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"116": []}, "add": [], "sset": {"ip access-list EXTERNAL_ACL": ["5 deny ip any 239.0.0.0/8 log", "10 deny ip 0.0.0.0/8 any log", "30 deny ip 100.64.0.0/10 any log", "40 deny ip 127.0.0.0/8 any log", "50 deny ip 169.254.0.0/16 any log", "60 deny ip 172.16.0.0/12 any log", "70 deny ip 192.0.0.0/24 any log", "80 deny ip 192.0.2.0/24 any log", "90 deny ip 192.168.0.0/16 any log", "100 deny ip 198.18.0.0/15 any log", "110 deny ip 198.51.100.0/24 any log", "120 deny ip 203.0.113.0/24 any log", "130 deny ip 224.0.0.0/3 any log", "140 deny icmp any 203.0.113.2/32 fragments log", "150 permit tcp any any established", "160 permit tcp 203.0.113.1/32 eq bgp 203.0.113.2/32", "170 permit icmp 203.0.113.1/32 203.0.113.2/32 echo", "175 permit tcp 203.0.113.1/32 203.0.113.2/32 eq 639", "180 deny tcp any 203.0.113.2/32 eq 639 log", "190 deny ip any any log"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"117": []}, "add": [], "sset": {"ip access-list EXTERNAL_ACL": ["5 deny ip any 239.0.0.0/8 log", "10 deny ip 0.0.0.0/8 any log", "30 deny ip 100.64.0.0/10 any log", "40 deny ip 127.0.0.0/8 any log", "50 deny ip 169.254.0.0/16 any log", "60 deny ip 172.16.0.0/12 any log", "70 deny ip 192.0.0.0/24 any log", "80 deny ip 192.0.2.0/24 any log", "90 deny ip 192.168.0.0/16 any log", "100 deny ip 198.18.0.0/15 any log", "110 deny ip 198.51.100.0/24 any log", "120 deny ip 203.0.113.0/24 any log", "130 deny ip 224.0.0.0/3 any log", "140 deny icmp any 203.0.113.2/32 fragments log", "150 permit tcp any any established", "160 permit tcp 203.0.113.1/32 eq bgp 203.0.113.2/32", "170 permit icmp 203.0.113.1/32 203.0.113.2/32 echo", "175 permit tcp 203.0.113.1/32 203.0.113.2/32 eq 639", "180 deny tcp any 203.0.113.2/32 eq 639 log", "190 deny ip any any log"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000270"
 	f.status == "Open"
@@ -1855,7 +1900,7 @@ test_r_cisc_rt_000310_pass if {
 }
 
 test_r_cisc_rt_000310_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000310"
 	f.status == "Open"
@@ -1944,7 +1989,7 @@ test_r_cisc_rt_000320_pass if {
 }
 
 test_r_cisc_rt_000320_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"104": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"105": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000320"
 	f.status == "Open"
@@ -2033,7 +2078,7 @@ test_r_cisc_rt_000330_pass if {
 }
 
 test_r_cisc_rt_000330_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"104": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"105": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000330"
 	f.status == "Open"
@@ -2122,7 +2167,7 @@ test_r_cisc_rt_000340_pass if {
 }
 
 test_r_cisc_rt_000340_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000340"
 	f.status == "Open"
@@ -2211,7 +2256,7 @@ test_r_cisc_rt_000350_pass if {
 }
 
 test_r_cisc_rt_000350_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"144": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"145": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000350"
 	f.status == "Open"
@@ -2323,7 +2368,7 @@ test_r_cisc_rt_000370_pass if {
 }
 
 test_r_cisc_rt_000370_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"108": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"109": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000370"
 	f.status == "Open"
@@ -2412,7 +2457,7 @@ test_r_cisc_rt_000380_pass if {
 }
 
 test_r_cisc_rt_000380_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"113": ["  ip proxy-arp", "ip access-list EXTERNAL_ACL"]}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border", "ip proxy-arp"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"114": ["  ip proxy-arp", "ip access-list EXTERNAL_ACL"]}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border", "ip proxy-arp"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000380"
 	f.status == "Open"
@@ -2501,7 +2546,7 @@ test_r_cisc_rt_000390_pass if {
 }
 
 test_r_cisc_rt_000390_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"138": []}, "add": [], "sset": {"ip access-list EXTERNAL_ACL_OUTBOUND": ["5 deny ip any 239.0.0.0/8 log", "10 deny tcp any any eq tacacs log", "30 deny udp any any eq snmp log", "40 deny udp any any eq snmptrap log", "50 deny udp any any eq syslog log", "60 permit tcp any any eq www log", "70 deny ip any any log"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"139": []}, "add": [], "sset": {"ip access-list EXTERNAL_ACL_OUTBOUND": ["5 deny ip any 239.0.0.0/8 log", "10 deny tcp any any eq tacacs log", "30 deny udp any any eq snmp log", "40 deny udp any any eq snmptrap log", "50 deny udp any any eq syslog log", "60 permit tcp any any eq www log", "70 deny ip any any log"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000390"
 	f.status == "Open"
@@ -2590,7 +2635,7 @@ test_r_cisc_rt_000391_pass if {
 }
 
 test_r_cisc_rt_000391_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"110": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"111": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "service-policy type qos output QOS_POLICY", "ip pim border"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000391"
 	f.status == "Open"
@@ -2679,7 +2724,7 @@ test_r_cisc_rt_000450_pass if {
 }
 
 test_r_cisc_rt_000450_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"149": []}, "add": [], "sset": {"interface Ethernet2/7": ["no switchport", "ip address 192.0.2.22/24", "ip access-group INGRESS_MANAGEMENT_ACL in"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"150": []}, "add": [], "sset": {"interface Ethernet2/7": ["no switchport", "ip address 192.0.2.22/24", "ip access-group INGRESS_MANAGEMENT_ACL in"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000450"
 	f.status == "Open"
@@ -2725,7 +2770,7 @@ test_r_cisc_rt_000470_pass if {
 }
 
 test_r_cisc_rt_000470_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"29": ["    disable-connected-check", "  neighbor 192.0.2.5"]}, "add": [], "sset": {"router bgp 65000 > neighbor 203.0.113.1": ["remote-as 65001", "password 3 3ec66c90c104ad13", "address-family ipv4 unicast", "disable-connected-check"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"30": ["    disable-connected-check", "  neighbor 192.0.2.5"]}, "add": [], "sset": {"router bgp 65000 > neighbor 203.0.113.1": ["remote-as 65001", "password 3 3ec66c90c104ad13", "address-family ipv4 unicast", "disable-connected-check"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000470"
 	f.status == "Open"
@@ -2807,7 +2852,7 @@ test_r_cisc_rt_000490_pass if {
 }
 
 test_r_cisc_rt_000490_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"26": []}, "add": [], "sset": {"router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast": ["prefix-list FILTER_CORE_PREFIXES out", "maximum-prefix 100000"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"27": []}, "add": [], "sset": {"router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast": ["prefix-list FILTER_CORE_PREFIXES out", "maximum-prefix 100000"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000490"
 	f.status == "Open"
@@ -2874,7 +2919,7 @@ test_r_cisc_rt_000500_pass if {
 }
 
 test_r_cisc_rt_000500_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"52": [], "55": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"53": [], "56": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000500"
 	f.status == "Open"
@@ -2949,7 +2994,7 @@ test_r_cisc_rt_000510_pass if {
 }
 
 test_r_cisc_rt_000510_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"37": []}, "add": [], "sset": {"router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast": ["prefix-list CE_PREFIX_ADVERTISEMENTS out", "filter-list AS_PATH_CUST1 in", "maximum-prefix 1000"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"38": []}, "add": [], "sset": {"router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast": ["prefix-list CE_PREFIX_ADVERTISEMENTS out", "filter-list AS_PATH_CUST1 in", "maximum-prefix 1000"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000510"
 	f.status == "Open"
@@ -3038,7 +3083,7 @@ test_r_cisc_rt_000520_pass if {
 }
 
 test_r_cisc_rt_000520_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"38": []}, "add": [], "sset": {"router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast": ["prefix-list PREFIX_FILTER_CUST1 in", "filter-list AS_PATH_CUST1 in", "maximum-prefix 1000"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"39": []}, "add": [], "sset": {"router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast": ["prefix-list PREFIX_FILTER_CUST1 in", "filter-list AS_PATH_CUST1 in", "maximum-prefix 1000"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000520"
 	f.status == "Open"
@@ -3127,7 +3172,7 @@ test_r_cisc_rt_000530_pass if {
 }
 
 test_r_cisc_rt_000530_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"27": []}, "add": [], "sset": {"router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast": ["prefix-list PREFIX_FILTER in", "maximum-prefix 100000"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"28": []}, "add": [], "sset": {"router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast": ["prefix-list PREFIX_FILTER in", "maximum-prefix 100000"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000530"
 	f.status == "Open"
@@ -3202,7 +3247,7 @@ test_r_cisc_rt_000540_pass if {
 }
 
 test_r_cisc_rt_000540_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"41": ["  no enforce-first-as", "ip prefix-list PREFIX_FILTER seq 5 deny 0.0.0.0/8 le 32"]}, "add": [], "sset": {"router bgp 65000": ["router-id 192.0.2.250", "neighbor 203.0.113.1", "neighbor 192.0.2.5", "neighbor 198.51.100.2", "no enforce-first-as"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"42": ["  no enforce-first-as", "ip prefix-list PREFIX_FILTER seq 5 deny 0.0.0.0/8 le 32"]}, "add": [], "sset": {"router bgp 65000": ["router-id 192.0.2.250", "neighbor 203.0.113.1", "neighbor 192.0.2.5", "neighbor 198.51.100.2", "no enforce-first-as"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000540"
 	f.status == "Open"
@@ -3269,7 +3314,7 @@ test_r_cisc_rt_000550_pass if {
 }
 
 test_r_cisc_rt_000550_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"39": []}, "add": [], "sset": {"router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast": ["prefix-list PREFIX_FILTER_CUST1 in", "prefix-list CE_PREFIX_ADVERTISEMENTS out", "maximum-prefix 1000"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"40": []}, "add": [], "sset": {"router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast": ["prefix-list PREFIX_FILTER_CUST1 in", "prefix-list CE_PREFIX_ADVERTISEMENTS out", "maximum-prefix 1000"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000550"
 	f.status == "Open"
@@ -3358,7 +3403,7 @@ test_r_cisc_rt_000560_pass if {
 }
 
 test_r_cisc_rt_000560_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"28": []}, "add": [], "sset": {"router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast": ["prefix-list PREFIX_FILTER in", "prefix-list FILTER_CORE_PREFIXES out"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"29": []}, "add": [], "sset": {"router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast": ["prefix-list PREFIX_FILTER in", "prefix-list FILTER_CORE_PREFIXES out"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000560"
 	f.status == "Open"
@@ -3425,7 +3470,7 @@ test_r_cisc_rt_000570_pass if {
 }
 
 test_r_cisc_rt_000570_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"56": []}, "add": ["ip prefix-list PREFIX_FILTER seq 100 permit 0.0.0.0/0 ge 8"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"57": []}, "add": ["ip prefix-list PREFIX_FILTER seq 100 permit 0.0.0.0/0 ge 8"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000570"
 	f.status == "Open"
@@ -3492,7 +3537,7 @@ test_r_cisc_rt_000580_pass if {
 }
 
 test_r_cisc_rt_000580_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"32": []}, "add": [], "sset": {"router bgp 65000 > neighbor 192.0.2.5": ["remote-as 65000", "password 3 7b07d1b3023056a9"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"33": []}, "add": [], "sset": {"router bgp 65000 > neighbor 192.0.2.5": ["remote-as 65000", "password 3 7b07d1b3023056a9"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000580"
 	f.status == "Open"
@@ -3523,7 +3568,7 @@ test_r_cisc_rt_000590_pass if {
 }
 
 test_r_cisc_rt_000590_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"161": ["  router-id Ethernet2/4"]}, "add": [], "sset": {"mpls ldp configuration": ["router-id Ethernet2/4"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"162": ["  router-id Ethernet2/4"]}, "add": [], "sset": {"mpls ldp configuration": ["router-id Ethernet2/4"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000590"
 	f.status == "Open"
@@ -3590,7 +3635,7 @@ test_r_cisc_rt_000600_pass if {
 }
 
 test_r_cisc_rt_000600_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"75": []}, "add": [], "sset": {"router ospf 1": ["router-id 192.0.2.250"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"76": []}, "add": [], "sset": {"router ospf 1": ["router-id 192.0.2.250"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000600"
 	f.status == "Open"
@@ -3657,14 +3702,14 @@ test_r_cisc_rt_000610_na_on_green if {
 }
 
 test_r_cisc_rt_000610_pass if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"14": ["  mpls traffic-eng tunnels", "ip access-list EGRESS_FILTER"]}, "add": ["ip rsvp", "  signaling refresh reduction"], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "mpls traffic-eng tunnels"], "ip rsvp": ["signaling refresh reduction"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"15": ["  mpls traffic-eng tunnels", "ip access-list EGRESS_FILTER"]}, "add": ["ip rsvp", "  signaling refresh reduction"], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "mpls traffic-eng tunnels"], "ip rsvp": ["signaling refresh reduction"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000610"
 	f.status == "Not_a_Finding"
 }
 
 test_r_cisc_rt_000610_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"14": ["  mpls traffic-eng tunnels", "ip access-list EGRESS_FILTER"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "mpls traffic-eng tunnels"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"15": ["  mpls traffic-eng tunnels", "ip access-list EGRESS_FILTER"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "mpls traffic-eng tunnels"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000610"
 	f.status == "Open"
@@ -3672,7 +3717,7 @@ test_r_cisc_rt_000610_fail if {
 }
 
 test_r_cisc_rt_000610_evidence_missing_0 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as json.remove(_apply(green_fixture, {"rep": {"14": ["  mpls traffic-eng tunnels", "ip access-list EGRESS_FILTER"]}, "add": ["ip rsvp", "  signaling refresh reduction"], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "mpls traffic-eng tunnels"], "ip rsvp": ["signaling refresh reduction"]}, "sdel": []}), ["config/lines"])
+	fs := cisco_nx_os_switch_rtr.core.findings with input as json.remove(_apply(green_fixture, {"rep": {"15": ["  mpls traffic-eng tunnels", "ip access-list EGRESS_FILTER"]}, "add": ["ip rsvp", "  signaling refresh reduction"], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "mpls traffic-eng tunnels"], "ip rsvp": ["signaling refresh reduction"]}, "sdel": []}), ["config/lines"])
 	some f in fs
 	f.stig_id == "CISC-RT-000610"
 	f.status == "Open"
@@ -3680,7 +3725,7 @@ test_r_cisc_rt_000610_evidence_missing_0 if {
 }
 
 test_r_cisc_rt_000610_evidence_missing_1 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as json.remove(_apply(green_fixture, {"rep": {"14": ["  mpls traffic-eng tunnels", "ip access-list EGRESS_FILTER"]}, "add": ["ip rsvp", "  signaling refresh reduction"], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "mpls traffic-eng tunnels"], "ip rsvp": ["signaling refresh reduction"]}, "sdel": []}), ["config/sections"])
+	fs := cisco_nx_os_switch_rtr.core.findings with input as json.remove(_apply(green_fixture, {"rep": {"15": ["  mpls traffic-eng tunnels", "ip access-list EGRESS_FILTER"]}, "add": ["ip rsvp", "  signaling refresh reduction"], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "mpls traffic-eng tunnels"], "ip rsvp": ["signaling refresh reduction"]}, "sdel": []}), ["config/sections"])
 	some f in fs
 	f.stig_id == "CISC-RT-000610"
 	f.status == "Open"
@@ -3724,7 +3769,7 @@ test_r_cisc_rt_000620_pass if {
 }
 
 test_r_cisc_rt_000620_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"162": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"163": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000620"
 	f.status == "Open"
@@ -3791,7 +3836,7 @@ test_r_cisc_rt_000630_pass if {
 }
 
 test_r_cisc_rt_000630_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"165": ["  vrf member CUST2"]}, "add": [], "sset": {"interface Ethernet2/1": ["no switchport", "vrf member CUST2", "ip address 198.51.100.1/30", "ip access-group BLOCK_TO_CORE in", "ip verify unicast source reachable-via any"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"166": ["  vrf member CUST2"]}, "add": [], "sset": {"interface Ethernet2/1": ["no switchport", "vrf member CUST2", "ip address 198.51.100.1/30", "ip access-group BLOCK_TO_CORE in", "ip verify unicast source reachable-via any"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000630"
 	f.status == "Open"
@@ -3866,7 +3911,7 @@ test_r_cisc_rt_000640_pass if {
 }
 
 test_r_cisc_rt_000640_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"175": ["    route-target import 14:14"]}, "add": [], "sset": {"vrf context CUST1 > address-family ipv4 unicast": ["route-target import 14:14", "route-target export 13:13"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"176": ["    route-target import 14:14"]}, "add": [], "sset": {"vrf context CUST1 > address-family ipv4 unicast": ["route-target import 14:14", "route-target export 13:13"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000640"
 	f.status == "Open"
@@ -3941,7 +3986,7 @@ test_r_cisc_rt_000650_pass if {
 }
 
 test_r_cisc_rt_000650_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"173": ["  rd 99:99"]}, "add": [], "sset": {"vrf context CUST1": ["rd 99:99", "address-family ipv4 unicast"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"174": ["  rd 99:99"]}, "add": [], "sset": {"vrf context CUST1": ["rd 99:99", "address-family ipv4 unicast"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000650"
 	f.status == "Open"
@@ -3973,7 +4018,7 @@ test_r_cisc_rt_000650_evidence_missing_2 if {
 }
 
 test_r_cisc_rt_000650_not_applicable if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"177": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"178": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000650"
 	f.status == "Not_Applicable"
@@ -4004,7 +4049,7 @@ test_r_cisc_rt_000660_evidence_missing_1 if {
 }
 
 test_r_cisc_rt_000660_severity_0 if {
-	f := cisco_nx_os_switch_rtr.core.finding_r_cisc_rt_000660 with input as _apply(green_fixture, {"rep": {"162": ["  password required for LDP_NBR1", "  password option 1 for LDP_NBR1 key-chain LDP_KEY", "no mpls ip propagate-ttl"]}, "add": [], "sset": {"mpls ldp configuration": ["router-id lo0", "password required for LDP_NBR1", "password option 1 for LDP_NBR1 key-chain LDP_KEY"]}, "sdel": []})
+	f := cisco_nx_os_switch_rtr.core.finding_r_cisc_rt_000660 with input as _apply(green_fixture, {"rep": {"163": ["  password required for LDP_NBR1", "  password option 1 for LDP_NBR1 key-chain LDP_KEY", "no mpls ip propagate-ttl"]}, "add": [], "sset": {"mpls ldp configuration": ["router-id lo0", "password required for LDP_NBR1", "password option 1 for LDP_NBR1 key-chain LDP_KEY"]}, "sdel": []})
 	f.severity == "CAT III"
 }
 
@@ -4394,7 +4439,7 @@ test_r_cisc_rt_000730_pass if {
 }
 
 test_r_cisc_rt_000730_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"170": []}, "add": [], "sset": {"ip access-list BLOCK_TO_CORE": ["20 permit ip any any"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"171": []}, "add": [], "sset": {"ip access-list BLOCK_TO_CORE": ["20 permit ip any any"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000730"
 	f.status == "Open"
@@ -4491,7 +4536,7 @@ test_r_cisc_rt_000740_pass if {
 }
 
 test_r_cisc_rt_000740_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"168": []}, "add": [], "sset": {"interface Ethernet2/1": ["no switchport", "vrf member CUST1", "ip address 198.51.100.1/30", "ip access-group BLOCK_TO_CORE in"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"169": []}, "add": [], "sset": {"interface Ethernet2/1": ["no switchport", "vrf member CUST1", "ip address 198.51.100.1/30", "ip access-group BLOCK_TO_CORE in"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000740"
 	f.status == "Open"
@@ -4580,7 +4625,7 @@ test_r_cisc_rt_000750_pass if {
 }
 
 test_r_cisc_rt_000750_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"144": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"145": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000750"
 	f.status == "Open"
@@ -4603,7 +4648,7 @@ test_r_cisc_rt_000760_pass if {
 }
 
 test_r_cisc_rt_000760_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"7": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"8": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000760"
 	f.status == "Open"
@@ -4692,7 +4737,7 @@ test_r_cisc_rt_000770_pass if {
 }
 
 test_r_cisc_rt_000770_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"7": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"8": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000770"
 	f.status == "Open"
@@ -4781,7 +4826,7 @@ test_r_cisc_rt_000780_pass if {
 }
 
 test_r_cisc_rt_000780_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"190": ["    priority percent 30"]}, "add": [], "sset": {"policy-map type qos QOS_POLICY > class SCAVENGER": ["priority percent 30"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"191": ["    priority percent 30"]}, "add": [], "sset": {"policy-map type qos QOS_POLICY > class SCAVENGER": ["priority percent 30"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000780"
 	f.status == "Open"
@@ -4870,7 +4915,7 @@ test_r_cisc_rt_000790_pass if {
 }
 
 test_r_cisc_rt_000790_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"113": ["  ip pim sparse-mode", "ip access-list EXTERNAL_ACL"]}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border", "ip pim sparse-mode"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"114": ["  ip pim sparse-mode", "ip access-list EXTERNAL_ACL"]}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border", "ip pim sparse-mode"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000790"
 	f.status == "Open"
@@ -4909,7 +4954,7 @@ test_r_cisc_rt_000800_pass if {
 }
 
 test_r_cisc_rt_000800_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"9": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"10": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000800"
 	f.status == "Open"
@@ -4976,7 +5021,7 @@ test_r_cisc_rt_000810_pass if {
 }
 
 test_r_cisc_rt_000810_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"112": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"113": []}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000810"
 	f.status == "Open"
@@ -5065,7 +5110,7 @@ test_r_cisc_rt_000820_pass if {
 }
 
 test_r_cisc_rt_000820_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"194": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"195": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000820"
 	f.status == "Open"
@@ -5162,7 +5207,7 @@ test_r_cisc_rt_000830_pass if {
 }
 
 test_r_cisc_rt_000830_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"194": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"195": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000830"
 	f.status == "Open"
@@ -5251,7 +5296,7 @@ test_r_cisc_rt_000840_pass if {
 }
 
 test_r_cisc_rt_000840_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"10": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"11": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000840"
 	f.status == "Open"
@@ -5347,7 +5392,7 @@ test_r_cisc_rt_000860_pass if {
 }
 
 test_r_cisc_rt_000860_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as object.union(_apply(green_fixture, {"rep": {"13": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500"]}, "sdel": []}), {"declared": {"multicast_mode": "ssm"}})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as object.union(_apply(green_fixture, {"rep": {"14": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500"]}, "sdel": []}), {"declared": {"multicast_mode": "ssm"}})
 	some f in fs
 	f.stig_id == "CISC-RT-000860"
 	f.status == "Open"
@@ -5401,7 +5446,7 @@ test_r_cisc_rt_000870_pass if {
 }
 
 test_r_cisc_rt_000870_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as object.union(_apply(green_fixture, {"rep": {"13": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500"]}, "sdel": []}), {"declared": {"multicast_mode": "ssm"}})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as object.union(_apply(green_fixture, {"rep": {"14": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500"]}, "sdel": []}), {"declared": {"multicast_mode": "ssm"}})
 	some f in fs
 	f.stig_id == "CISC-RT-000870"
 	f.status == "Open"
@@ -5448,7 +5493,7 @@ test_r_cisc_rt_000880_pass if {
 }
 
 test_r_cisc_rt_000880_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"12": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"13": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000880"
 	f.status == "Open"
@@ -5537,7 +5582,7 @@ test_r_cisc_rt_000890_pass if {
 }
 
 test_r_cisc_rt_000890_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"195": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"196": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000890"
 	f.status == "Open"
@@ -5589,7 +5634,7 @@ test_r_cisc_rt_000900_pass if {
 }
 
 test_r_cisc_rt_000900_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"132": []}, "add": [], "sset": {"ip access-list EXTERNAL_ACL": ["5 deny ip any 239.0.0.0/8 log", "10 deny ip 0.0.0.0/8 any log", "20 deny ip 10.0.0.0/8 any log", "30 deny ip 100.64.0.0/10 any log", "40 deny ip 127.0.0.0/8 any log", "50 deny ip 169.254.0.0/16 any log", "60 deny ip 172.16.0.0/12 any log", "70 deny ip 192.0.0.0/24 any log", "80 deny ip 192.0.2.0/24 any log", "90 deny ip 192.168.0.0/16 any log", "100 deny ip 198.18.0.0/15 any log", "110 deny ip 198.51.100.0/24 any log", "120 deny ip 203.0.113.0/24 any log", "130 deny ip 224.0.0.0/3 any log", "140 deny icmp any 203.0.113.2/32 fragments log", "150 permit tcp any any established", "160 permit tcp 203.0.113.1/32 eq bgp 203.0.113.2/32", "170 permit icmp 203.0.113.1/32 203.0.113.2/32 echo", "180 deny tcp any 203.0.113.2/32 eq 639 log", "190 deny ip any any log"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"133": []}, "add": [], "sset": {"ip access-list EXTERNAL_ACL": ["5 deny ip any 239.0.0.0/8 log", "10 deny ip 0.0.0.0/8 any log", "20 deny ip 10.0.0.0/8 any log", "30 deny ip 100.64.0.0/10 any log", "40 deny ip 127.0.0.0/8 any log", "50 deny ip 169.254.0.0/16 any log", "60 deny ip 172.16.0.0/12 any log", "70 deny ip 192.0.0.0/24 any log", "80 deny ip 192.0.2.0/24 any log", "90 deny ip 192.168.0.0/16 any log", "100 deny ip 198.18.0.0/15 any log", "110 deny ip 198.51.100.0/24 any log", "120 deny ip 203.0.113.0/24 any log", "130 deny ip 224.0.0.0/3 any log", "140 deny icmp any 203.0.113.2/32 fragments log", "150 permit tcp any any established", "160 permit tcp 203.0.113.1/32 eq bgp 203.0.113.2/32", "170 permit icmp 203.0.113.1/32 203.0.113.2/32 echo", "180 deny tcp any 203.0.113.2/32 eq 639 log", "190 deny ip any any log"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000900"
 	f.status == "Open"
@@ -5664,7 +5709,7 @@ test_r_cisc_rt_000910_pass if {
 }
 
 test_r_cisc_rt_000910_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"208": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"209": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000910"
 	f.status == "Open"
@@ -5716,7 +5761,7 @@ test_r_cisc_rt_000920_pass if {
 }
 
 test_r_cisc_rt_000920_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"213": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"214": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000920"
 	f.status == "Open"
@@ -5768,7 +5813,7 @@ test_r_cisc_rt_000930_pass if {
 }
 
 test_r_cisc_rt_000930_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"210": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"211": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000930"
 	f.status == "Open"
@@ -5820,7 +5865,7 @@ test_r_cisc_rt_000940_pass if {
 }
 
 test_r_cisc_rt_000940_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"211": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"212": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000940"
 	f.status == "Open"
@@ -5872,7 +5917,7 @@ test_r_cisc_rt_000950_pass if {
 }
 
 test_r_cisc_rt_000950_fail if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"207": []}, "add": ["ip msdp peer 203.0.113.1 connect-source Ethernet2/2 remote-as 65001"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"208": []}, "add": ["ip msdp peer 203.0.113.1 connect-source Ethernet2/2 remote-as 65001"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000950"
 	f.status == "Open"
@@ -6030,7 +6075,7 @@ test_probe_14_r_cisc_rt_000020 if {
 }
 
 test_probe_15_r_cisc_rt_000240 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"135": ["  200 permit ip any any", "ip access-list EXTERNAL_ACL_OUTBOUND"]}, "add": [], "sset": {"ip access-list EXTERNAL_ACL": ["5 deny ip any 239.0.0.0/8 log", "10 deny ip 0.0.0.0/8 any log", "20 deny ip 10.0.0.0/8 any log", "30 deny ip 100.64.0.0/10 any log", "40 deny ip 127.0.0.0/8 any log", "50 deny ip 169.254.0.0/16 any log", "60 deny ip 172.16.0.0/12 any log", "70 deny ip 192.0.0.0/24 any log", "80 deny ip 192.0.2.0/24 any log", "90 deny ip 192.168.0.0/16 any log", "100 deny ip 198.18.0.0/15 any log", "110 deny ip 198.51.100.0/24 any log", "120 deny ip 203.0.113.0/24 any log", "130 deny ip 224.0.0.0/3 any log", "140 deny icmp any 203.0.113.2/32 fragments log", "150 permit tcp any any established", "160 permit tcp 203.0.113.1/32 eq bgp 203.0.113.2/32", "170 permit icmp 203.0.113.1/32 203.0.113.2/32 echo", "175 permit tcp 203.0.113.1/32 203.0.113.2/32 eq 639", "180 deny tcp any 203.0.113.2/32 eq 639 log", "190 deny ip any any log", "200 permit ip any any"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"136": ["  200 permit ip any any", "ip access-list EXTERNAL_ACL_OUTBOUND"]}, "add": [], "sset": {"ip access-list EXTERNAL_ACL": ["5 deny ip any 239.0.0.0/8 log", "10 deny ip 0.0.0.0/8 any log", "20 deny ip 10.0.0.0/8 any log", "30 deny ip 100.64.0.0/10 any log", "40 deny ip 127.0.0.0/8 any log", "50 deny ip 169.254.0.0/16 any log", "60 deny ip 172.16.0.0/12 any log", "70 deny ip 192.0.0.0/24 any log", "80 deny ip 192.0.2.0/24 any log", "90 deny ip 192.168.0.0/16 any log", "100 deny ip 198.18.0.0/15 any log", "110 deny ip 198.51.100.0/24 any log", "120 deny ip 203.0.113.0/24 any log", "130 deny ip 224.0.0.0/3 any log", "140 deny icmp any 203.0.113.2/32 fragments log", "150 permit tcp any any established", "160 permit tcp 203.0.113.1/32 eq bgp 203.0.113.2/32", "170 permit icmp 203.0.113.1/32 203.0.113.2/32 echo", "175 permit tcp 203.0.113.1/32 203.0.113.2/32 eq 639", "180 deny tcp any 203.0.113.2/32 eq 639 log", "190 deny ip any any log", "200 permit ip any any"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000240"
 	f.status == "Open"
@@ -6058,28 +6103,28 @@ test_probe_18_r_cisc_rt_000050 if {
 }
 
 test_probe_19_r_cisc_rt_000740 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"168": ["  ip verify unicast source reachable-via any allow-default"]}, "add": [], "sset": {"interface Ethernet2/1": ["no switchport", "vrf member CUST1", "ip address 198.51.100.1/30", "ip access-group BLOCK_TO_CORE in", "ip verify unicast source reachable-via any allow-default"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"169": ["  ip verify unicast source reachable-via any allow-default"]}, "add": [], "sset": {"interface Ethernet2/1": ["no switchport", "vrf member CUST1", "ip address 198.51.100.1/30", "ip access-group BLOCK_TO_CORE in", "ip verify unicast source reachable-via any allow-default"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000740"
 	f.status == "Open"
 }
 
 test_probe_20_r_cisc_rt_000240 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"131": ["  170 permit ip any any log"]}, "add": [], "sset": {"ip access-list EXTERNAL_ACL": ["5 deny ip any 239.0.0.0/8 log", "10 deny ip 0.0.0.0/8 any log", "20 deny ip 10.0.0.0/8 any log", "30 deny ip 100.64.0.0/10 any log", "40 deny ip 127.0.0.0/8 any log", "50 deny ip 169.254.0.0/16 any log", "60 deny ip 172.16.0.0/12 any log", "70 deny ip 192.0.0.0/24 any log", "80 deny ip 192.0.2.0/24 any log", "90 deny ip 192.168.0.0/16 any log", "100 deny ip 198.18.0.0/15 any log", "110 deny ip 198.51.100.0/24 any log", "120 deny ip 203.0.113.0/24 any log", "130 deny ip 224.0.0.0/3 any log", "140 deny icmp any 203.0.113.2/32 fragments log", "150 permit tcp any any established", "160 permit tcp 203.0.113.1/32 eq bgp 203.0.113.2/32", "170 permit ip any any log", "175 permit tcp 203.0.113.1/32 203.0.113.2/32 eq 639", "180 deny tcp any 203.0.113.2/32 eq 639 log", "190 deny ip any any log"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"132": ["  170 permit ip any any log"]}, "add": [], "sset": {"ip access-list EXTERNAL_ACL": ["5 deny ip any 239.0.0.0/8 log", "10 deny ip 0.0.0.0/8 any log", "20 deny ip 10.0.0.0/8 any log", "30 deny ip 100.64.0.0/10 any log", "40 deny ip 127.0.0.0/8 any log", "50 deny ip 169.254.0.0/16 any log", "60 deny ip 172.16.0.0/12 any log", "70 deny ip 192.0.0.0/24 any log", "80 deny ip 192.0.2.0/24 any log", "90 deny ip 192.168.0.0/16 any log", "100 deny ip 198.18.0.0/15 any log", "110 deny ip 198.51.100.0/24 any log", "120 deny ip 203.0.113.0/24 any log", "130 deny ip 224.0.0.0/3 any log", "140 deny icmp any 203.0.113.2/32 fragments log", "150 permit tcp any any established", "160 permit tcp 203.0.113.1/32 eq bgp 203.0.113.2/32", "170 permit ip any any log", "175 permit tcp 203.0.113.1/32 203.0.113.2/32 eq 639", "180 deny tcp any 203.0.113.2/32 eq 639 log", "190 deny ip any any log"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000240"
 	f.status == "Open"
 }
 
 test_probe_21_r_cisc_rt_000240 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"131": ["  170 permit ip 0.0.0.0/0 any"]}, "add": [], "sset": {"ip access-list EXTERNAL_ACL": ["5 deny ip any 239.0.0.0/8 log", "10 deny ip 0.0.0.0/8 any log", "20 deny ip 10.0.0.0/8 any log", "30 deny ip 100.64.0.0/10 any log", "40 deny ip 127.0.0.0/8 any log", "50 deny ip 169.254.0.0/16 any log", "60 deny ip 172.16.0.0/12 any log", "70 deny ip 192.0.0.0/24 any log", "80 deny ip 192.0.2.0/24 any log", "90 deny ip 192.168.0.0/16 any log", "100 deny ip 198.18.0.0/15 any log", "110 deny ip 198.51.100.0/24 any log", "120 deny ip 203.0.113.0/24 any log", "130 deny ip 224.0.0.0/3 any log", "140 deny icmp any 203.0.113.2/32 fragments log", "150 permit tcp any any established", "160 permit tcp 203.0.113.1/32 eq bgp 203.0.113.2/32", "170 permit ip 0.0.0.0/0 any", "175 permit tcp 203.0.113.1/32 203.0.113.2/32 eq 639", "180 deny tcp any 203.0.113.2/32 eq 639 log", "190 deny ip any any log"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"132": ["  170 permit ip 0.0.0.0/0 any"]}, "add": [], "sset": {"ip access-list EXTERNAL_ACL": ["5 deny ip any 239.0.0.0/8 log", "10 deny ip 0.0.0.0/8 any log", "20 deny ip 10.0.0.0/8 any log", "30 deny ip 100.64.0.0/10 any log", "40 deny ip 127.0.0.0/8 any log", "50 deny ip 169.254.0.0/16 any log", "60 deny ip 172.16.0.0/12 any log", "70 deny ip 192.0.0.0/24 any log", "80 deny ip 192.0.2.0/24 any log", "90 deny ip 192.168.0.0/16 any log", "100 deny ip 198.18.0.0/15 any log", "110 deny ip 198.51.100.0/24 any log", "120 deny ip 203.0.113.0/24 any log", "130 deny ip 224.0.0.0/3 any log", "140 deny icmp any 203.0.113.2/32 fragments log", "150 permit tcp any any established", "160 permit tcp 203.0.113.1/32 eq bgp 203.0.113.2/32", "170 permit ip 0.0.0.0/0 any", "175 permit tcp 203.0.113.1/32 203.0.113.2/32 eq 639", "180 deny tcp any 203.0.113.2/32 eq 639 log", "190 deny ip any any log"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000240"
 	f.status == "Open"
 }
 
 test_probe_22_r_cisc_rt_000310 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"18": ["  40 permit icmp 0.0.0.0/0 any"]}, "add": [], "sset": {"ip access-list EGRESS_FILTER": ["10 deny icmp any 192.0.2.1/32 fragments log", "20 permit udp 192.0.2.0/24 any eq domain", "30 permit tcp 192.0.2.0/24 any eq www", "40 permit icmp 0.0.0.0/0 any", "50 deny ip any any log"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"19": ["  40 permit icmp 0.0.0.0/0 any"]}, "add": [], "sset": {"ip access-list EGRESS_FILTER": ["10 deny icmp any 192.0.2.1/32 fragments log", "20 permit udp 192.0.2.0/24 any eq domain", "30 permit tcp 192.0.2.0/24 any eq www", "40 permit icmp 0.0.0.0/0 any", "50 deny ip any any log"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000310"
 	f.status == "Open"
@@ -6093,28 +6138,28 @@ test_probe_23_r_cisc_rt_000240 if {
 }
 
 test_probe_24_r_cisc_rt_000310 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"3": [], "14": ["  ip verify unicast source reachable-via rx", "ip access-list EGRESS_FILTER"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "ip verify unicast source reachable-via rx"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"4": [], "15": ["  ip verify unicast source reachable-via rx", "ip access-list EGRESS_FILTER"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "ip verify unicast source reachable-via rx"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000310"
 	f.status == "Not_a_Finding"
 }
 
 test_probe_25_r_cisc_rt_000310 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"3": [], "14": ["  ip verify unicast source reachable-via any", "ip access-list EGRESS_FILTER"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "ip verify unicast source reachable-via any"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"4": [], "15": ["  ip verify unicast source reachable-via any", "ip access-list EGRESS_FILTER"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "ip verify unicast source reachable-via any"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000310"
 	f.status == "Open"
 }
 
 test_probe_26_r_cisc_rt_000310 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"3": [], "14": ["  ip verify unicast source reachable-via rx allow-default", "ip access-list EGRESS_FILTER"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "ip verify unicast source reachable-via rx allow-default"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"4": [], "15": ["  ip verify unicast source reachable-via rx allow-default", "ip access-list EGRESS_FILTER"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS", "ip verify unicast source reachable-via rx allow-default"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000310"
 	f.status == "Open"
 }
 
 test_probe_27_r_cisc_rt_000310 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"18": ["  40 permit icmp any any"]}, "add": [], "sset": {"ip access-list EGRESS_FILTER": ["10 deny icmp any 192.0.2.1/32 fragments log", "20 permit udp 192.0.2.0/24 any eq domain", "30 permit tcp 192.0.2.0/24 any eq www", "40 permit icmp any any", "50 deny ip any any log"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"19": ["  40 permit icmp any any"]}, "add": [], "sset": {"ip access-list EGRESS_FILTER": ["10 deny icmp any 192.0.2.1/32 fragments log", "20 permit udp 192.0.2.0/24 any eq domain", "30 permit tcp 192.0.2.0/24 any eq www", "40 permit icmp any any", "50 deny ip any any log"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000310"
 	f.status == "Open"
@@ -6128,14 +6173,14 @@ test_probe_28_r_cisc_rt_000630 if {
 }
 
 test_probe_29_r_cisc_rt_000630 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"165": []}, "add": [], "sset": {"interface Ethernet2/1": ["no switchport", "ip address 198.51.100.1/30", "ip access-group BLOCK_TO_CORE in", "ip verify unicast source reachable-via any"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"166": []}, "add": [], "sset": {"interface Ethernet2/1": ["no switchport", "ip address 198.51.100.1/30", "ip access-group BLOCK_TO_CORE in", "ip verify unicast source reachable-via any"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000630"
 	f.status == "Open"
 }
 
 test_probe_30_r_cisc_rt_000640 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"177": ["    route-target import 99:99", "feature mpls l3vpn"]}, "add": [], "sset": {"vrf context CUST1 > address-family ipv4 unicast": ["route-target import 13:13", "route-target export 13:13", "route-target import 99:99"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"178": ["    route-target import 99:99", "feature mpls l3vpn"]}, "add": [], "sset": {"vrf context CUST1 > address-family ipv4 unicast": ["route-target import 13:13", "route-target export 13:13", "route-target import 99:99"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000640"
 	f.status == "Open"
@@ -6149,91 +6194,91 @@ test_probe_31_r_cisc_rt_000640 if {
 }
 
 test_probe_32_r_cisc_rt_000730 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"170": ["  30 deny ip any 192.0.2.0/24 log"]}, "add": [], "sset": {"ip access-list BLOCK_TO_CORE": ["30 deny ip any 192.0.2.0/24 log", "20 permit ip any any"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"171": ["  30 deny ip any 192.0.2.0/24 log"]}, "add": [], "sset": {"ip access-list BLOCK_TO_CORE": ["30 deny ip any 192.0.2.0/24 log", "20 permit ip any any"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000730"
 	f.status == "Not_a_Finding"
 }
 
 test_probe_33_r_cisc_rt_000730 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"170": [], "172": ["  30 deny ip any 192.0.2.0/24 log", "vrf context CUST1"]}, "add": [], "sset": {"ip access-list BLOCK_TO_CORE": ["20 permit ip any any", "30 deny ip any 192.0.2.0/24 log"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"171": [], "173": ["  30 deny ip any 192.0.2.0/24 log", "vrf context CUST1"]}, "add": [], "sset": {"ip access-list BLOCK_TO_CORE": ["20 permit ip any any", "30 deny ip any 192.0.2.0/24 log"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000730"
 	f.status == "Open"
 }
 
 test_probe_34_r_cisc_rt_000030 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"79": ["    accept-lifetime 00:00:00 Oct 01 2026 infinite"]}, "add": [], "sset": {"key chain OSPF_KEY > key 1": ["key-string 7 070d2e4e4c10", "accept-lifetime 00:00:00 Oct 01 2026 infinite", "send-lifetime 00:00:00 Oct 01 2026 23:59:59 Dec 31 2026", "cryptographic-algorithm hmac-sha-256"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"80": ["    accept-lifetime 00:00:00 Oct 01 2026 infinite"]}, "add": [], "sset": {"key chain OSPF_KEY > key 1": ["key-string 7 070d2e4e4c10", "accept-lifetime 00:00:00 Oct 01 2026 infinite", "send-lifetime 00:00:00 Oct 01 2026 23:59:59 Dec 31 2026", "cryptographic-algorithm hmac-sha-256"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000030"
 	f.status == "Open"
 }
 
 test_probe_35_r_cisc_rt_000030 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"79": ["    accept-lifetime 00:00:00 Oct 01 2026 00:00:01 Mar 30 2027"]}, "add": [], "sset": {"key chain OSPF_KEY > key 1": ["key-string 7 070d2e4e4c10", "accept-lifetime 00:00:00 Oct 01 2026 00:00:01 Mar 30 2027", "send-lifetime 00:00:00 Oct 01 2026 23:59:59 Dec 31 2026", "cryptographic-algorithm hmac-sha-256"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"80": ["    accept-lifetime 00:00:00 Oct 01 2026 00:00:01 Mar 30 2027"]}, "add": [], "sset": {"key chain OSPF_KEY > key 1": ["key-string 7 070d2e4e4c10", "accept-lifetime 00:00:00 Oct 01 2026 00:00:01 Mar 30 2027", "send-lifetime 00:00:00 Oct 01 2026 23:59:59 Dec 31 2026", "cryptographic-algorithm hmac-sha-256"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000030"
 	f.status == "Open"
 }
 
 test_probe_36_r_cisc_rt_000030 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"79": ["    accept-lifetime 00:00:00 Oct 01 2026 00:00:00 Mar 29 2027"]}, "add": [], "sset": {"key chain OSPF_KEY > key 1": ["key-string 7 070d2e4e4c10", "accept-lifetime 00:00:00 Oct 01 2026 00:00:00 Mar 29 2027", "send-lifetime 00:00:00 Oct 01 2026 23:59:59 Dec 31 2026", "cryptographic-algorithm hmac-sha-256"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"80": ["    accept-lifetime 00:00:00 Oct 01 2026 00:00:00 Mar 29 2027"]}, "add": [], "sset": {"key chain OSPF_KEY > key 1": ["key-string 7 070d2e4e4c10", "accept-lifetime 00:00:00 Oct 01 2026 00:00:00 Mar 29 2027", "send-lifetime 00:00:00 Oct 01 2026 23:59:59 Dec 31 2026", "cryptographic-algorithm hmac-sha-256"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000030"
 	f.status == "Not_a_Finding"
 }
 
 test_probe_37_r_cisc_rt_000490 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"26": ["      route-map FILTER_PREFIX_MAP in"]}, "add": ["route-map FILTER_PREFIX_MAP permit 10", "  match ip address prefix-list PREFIX_FILTER"], "sset": {"router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast": ["route-map FILTER_PREFIX_MAP in", "prefix-list FILTER_CORE_PREFIXES out", "maximum-prefix 100000"], "route-map FILTER_PREFIX_MAP permit 10": ["match ip address prefix-list PREFIX_FILTER"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"27": ["      route-map FILTER_PREFIX_MAP in"]}, "add": ["route-map FILTER_PREFIX_MAP permit 10", "  match ip address prefix-list PREFIX_FILTER"], "sset": {"router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast": ["route-map FILTER_PREFIX_MAP in", "prefix-list FILTER_CORE_PREFIXES out", "maximum-prefix 100000"], "route-map FILTER_PREFIX_MAP permit 10": ["match ip address prefix-list PREFIX_FILTER"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000490"
 	f.status == "Not_a_Finding"
 }
 
 test_probe_38_r_cisc_rt_000490 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"56": []}, "add": ["ip prefix-list PREFIX_FILTER seq 1 permit 0.0.0.0/0 ge 8 le 24"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"57": []}, "add": ["ip prefix-list PREFIX_FILTER seq 1 permit 0.0.0.0/0 ge 8 le 24"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000490"
 	f.status == "Open"
 }
 
 test_probe_39_r_cisc_rt_000490 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"41": ["  neighbor 203.0.113.9", "    password 3 0123456789abcdef", "ip prefix-list PREFIX_FILTER seq 5 deny 0.0.0.0/8 le 32"]}, "add": [], "sset": {"router bgp 65000": ["router-id 192.0.2.250", "neighbor 203.0.113.1", "neighbor 192.0.2.5", "neighbor 198.51.100.2", "neighbor 203.0.113.9"], "router bgp 65000 > neighbor 203.0.113.9": ["password 3 0123456789abcdef"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"42": ["  neighbor 203.0.113.9", "    password 3 0123456789abcdef", "ip prefix-list PREFIX_FILTER seq 5 deny 0.0.0.0/8 le 32"]}, "add": [], "sset": {"router bgp 65000": ["router-id 192.0.2.250", "neighbor 203.0.113.1", "neighbor 192.0.2.5", "neighbor 198.51.100.2", "neighbor 203.0.113.9"], "router bgp 65000 > neighbor 203.0.113.9": ["password 3 0123456789abcdef"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000490"
 	f.status == "Open"
 }
 
 test_probe_40_r_cisc_rt_000570 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"56": []}, "add": ["ip prefix-list PREFIX_FILTER seq 100 permit 0.0.0.0/0 ge 8 le 25"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"57": []}, "add": ["ip prefix-list PREFIX_FILTER seq 100 permit 0.0.0.0/0 ge 8 le 25"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000570"
 	f.status == "Open"
 }
 
 test_probe_41_r_cisc_rt_000040 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"31": ["    password cleartext"]}, "add": [], "sset": {"router bgp 65000 > neighbor 192.0.2.5": ["remote-as 65000", "password cleartext", "update-source loopback0"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"32": ["    password cleartext"]}, "add": [], "sset": {"router bgp 65000 > neighbor 192.0.2.5": ["remote-as 65000", "password cleartext", "update-source loopback0"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000040"
 	f.status == "Open"
 }
 
 test_probe_42_r_cisc_rt_000020 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"35": []}, "add": [], "sset": {"router bgp 65000 > neighbor 198.51.100.2": ["remote-as 64514", "address-family ipv4 unicast"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"36": []}, "add": [], "sset": {"router bgp 65000 > neighbor 198.51.100.2": ["remote-as 64514", "address-family ipv4 unicast"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000020"
 	f.status == "Open"
 }
 
 test_probe_43_r_cisc_rt_000236 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"5": ["  ipv6 nd hop-limit 64"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 64", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"6": ["  ipv6 nd hop-limit 64"]}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 64", "mpls ip", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000236"
 	f.status == "Not_a_Finding"
 }
 
 test_probe_44_r_cisc_rt_000237 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"113": ["  ipv6 address FEC0::2/64", "ip access-list EXTERNAL_ACL"]}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border", "ipv6 address FEC0::2/64"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"114": ["  ipv6 address FEC0::2/64", "ip access-list EXTERNAL_ACL"]}, "add": [], "sset": {"interface Ethernet2/2": ["no switchport", "ip address 203.0.113.2/30", "ip access-group EXTERNAL_ACL in", "ip access-group EXTERNAL_ACL_OUTBOUND out", "no ip arp gratuitous request", "no ip redirects", "no cdp enable", "ipv6 address 2001:db8:0:1::2/64", "ipv6 nd suppress-ra", "service-policy type qos output QOS_POLICY", "ip pim border", "ipv6 address FEC0::2/64"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000237"
 	f.status == "Open"
@@ -6247,14 +6292,14 @@ test_probe_45_r_cisc_rt_000550 if {
 }
 
 test_probe_46_r_cisc_rt_000590 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"161": []}, "add": [], "sset": {}, "sdel": ["mpls ldp configuration"]})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"162": []}, "add": [], "sset": {}, "sdel": ["mpls ldp configuration"]})
 	some f in fs
 	f.stig_id == "CISC-RT-000590"
 	f.status == "Not_a_Finding"
 }
 
 test_probe_47_r_cisc_rt_000620 if {
-	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"6": [], "159": [], "162": [], "177": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
+	fs := cisco_nx_os_switch_rtr.core.findings with input as _apply(green_fixture, {"rep": {"7": [], "160": [], "163": [], "178": []}, "add": [], "sset": {"interface Ethernet2/4": ["no switchport", "ip address 192.0.2.1/24", "ip access-group EGRESS_FILTER in", "ipv6 address 2001:db8:0:2::1/64", "ipv6 nd hop-limit 32", "service-policy type qos output QOS_POLICY", "ip pim sparse-mode", "ip pim neighbor-policy prefix-list PIM_NEIGHBOR", "ip pim jp-policy PIM_JOIN_FILTER in", "ip igmp version 3", "ip igmp state-limit 500", "ip igmp report-policy ALLOWED_GROUPS"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-RT-000620"
 	f.status == "Not_Applicable"

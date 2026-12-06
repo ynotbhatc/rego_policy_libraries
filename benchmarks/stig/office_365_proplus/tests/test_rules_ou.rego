@@ -259,6 +259,29 @@ test_o365_ou_000006_not_applicable_only_on_true if {
 	}
 }
 
+# the N/A selector is evidence: on the otherwise passing fixture a badly typed selector is Open, not a pass
+test_o365_ou_000006_selector_badly_typed_is_open if {
+	every word in ["true", "false", 1, 0, "", "  ", {}, []] {
+		f := data.stig.office_365_proplus.rules_ou.finding_o365_ou_000006 with input as object.union(fx.green_fixture, {"attest": {"outlook_client_not_used": word}})
+		f.status == "Open"
+		contains(f.detail, "evidence invalid")
+	}
+}
+
+test_o365_ou_000006_selector_absent_or_null_is_open if {
+	f1 := data.stig.office_365_proplus.rules_ou.finding_o365_ou_000006 with input as json.remove(fx.green_fixture, ["attest/outlook_client_not_used"])
+	f1.status == "Open"
+	contains(f1.detail, "evidence missing")
+	f2 := data.stig.office_365_proplus.rules_ou.finding_o365_ou_000006 with input as object.union(fx.green_fixture, {"attest": {"outlook_client_not_used": null}})
+	f2.status == "Open"
+	contains(f2.detail, "evidence missing")
+}
+
+test_o365_ou_000006_selector_false_evaluates_the_rule if {
+	f := data.stig.office_365_proplus.rules_ou.finding_o365_ou_000006 with input as object.union(fx.green_fixture, {"attest": {"outlook_client_not_used": false}})
+	f.status == "Not_a_Finding"
+}
+
 test_o365_ou_000007_pass if {
 	f := data.stig.office_365_proplus.rules_ou.finding_o365_ou_000007 with input as fx.green_fixture
 	f.status == "Not_a_Finding"

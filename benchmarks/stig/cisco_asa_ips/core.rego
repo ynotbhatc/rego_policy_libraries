@@ -77,6 +77,9 @@ import rego.v1
 _collected(path) if object.get(input, path, null) != null
 
 # running config: a non-empty list of strings, else undefined (every check reading it then fails)
+# and it must read as `show running-config` output: both NX-OS and ASA print an unindented "hostname <name>" line
+# in every running config, so a list without one (a fragment, an error message, another command's output) is not
+# a running config and leaves every rule reading it Open
 _cfg_lines := ls if {
 	ls := input.config.lines
 	is_array(ls)
@@ -84,9 +87,20 @@ _cfg_lines := ls if {
 	every l in ls {
 		is_string(l)
 	}
+	some h in ls
+	regex.match(`^hostname\s+\S+\s*$`, h)
 }
 
+# a collected input.config.lines that is not a well-formed running config counts as evidence missing
+_cfg_unusable := [] if _cfg_lines
+
+else := [] if not _collected(["config", "lines"])
+
+else := ["config.lines (not a well-formed running config: a non-empty list of strings with a hostname line)"]
+
+# block children: only beside a well-formed running config (the sections are parsed from it)
 _secs := s if {
+	_cfg_lines
 	s := input.config.sections
 	is_object(s)
 	every _, v in s {
@@ -280,7 +294,8 @@ _asa_all_denies_logged if {
 }
 
 # ── ASA helpers ──────────────────────────────────────────────────────────────────────────────────
-# `show running-config all`: a non-empty list of strings, else undefined; top-level lines trimmed
+# `show running-config all`: a non-empty list of strings carrying the unindented "hostname <name>" line that every
+# ASA running config prints (as for input.config.lines), else undefined; top-level lines trimmed
 _all_lines := ls if {
 	ls := input.config_all.lines
 	is_array(ls)
@@ -288,6 +303,8 @@ _all_lines := ls if {
 	every l in ls {
 		is_string(l)
 	}
+	some h in ls
+	regex.match(`^hostname\s+\S+\s*$`, h)
 }
 
 _all_top := [trim_space(l) |
@@ -1416,7 +1433,7 @@ finding_r_casa_ip_000120 := {
 }
 
 # CASA-IP-000130 | V-239881 | CAT II | machine
-missing_r_casa_ip_000130 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_ip_000130 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_ip_000130 := false
 
@@ -1451,7 +1468,7 @@ finding_r_casa_ip_000130 := {
 }
 
 # CASA-IP-000180 | V-239882 | CAT II | machine
-missing_r_casa_ip_000180 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["firepower", "access_policy"]]; not _collected(p)]
+missing_r_casa_ip_000180 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["firepower", "access_policy"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_ip_000180 := false
 
@@ -1712,7 +1729,7 @@ finding_r_casa_ip_000290 := {
 }
 
 # CASA-IP-000500 | V-239890 | CAT II | machine
-missing_r_casa_ip_000500 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["firepower", "access_policy"]]; not _collected(p)]
+missing_r_casa_ip_000500 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["firepower", "access_policy"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_ip_000500 := false
 
@@ -1745,7 +1762,7 @@ finding_r_casa_ip_000500 := {
 }
 
 # CASA-IP-000510 | V-239891 | CAT II | machine
-missing_r_casa_ip_000510 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["firepower", "access_policy"]]; not _collected(p)]
+missing_r_casa_ip_000510 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["firepower", "access_policy"]]; not _collected(p)], _cfg_unusable)
 
 default r_casa_ip_000510 := false
 

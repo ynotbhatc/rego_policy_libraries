@@ -93,6 +93,9 @@ import rego.v1
 _collected(path) if object.get(input, path, null) != null
 
 # running config: a non-empty list of strings, else undefined (every check reading it then fails)
+# and it must read as `show running-config` output: both NX-OS and ASA print an unindented "hostname <name>" line
+# in every running config, so a list without one (a fragment, an error message, another command's output) is not
+# a running config and leaves every rule reading it Open
 _cfg_lines := ls if {
 	ls := input.config.lines
 	is_array(ls)
@@ -100,9 +103,20 @@ _cfg_lines := ls if {
 	every l in ls {
 		is_string(l)
 	}
+	some h in ls
+	regex.match(`^hostname\s+\S+\s*$`, h)
 }
 
+# a collected input.config.lines that is not a well-formed running config counts as evidence missing
+_cfg_unusable := [] if _cfg_lines
+
+else := [] if not _collected(["config", "lines"])
+
+else := ["config.lines (not a well-formed running config: a non-empty list of strings with a hostname line)"]
+
+# block children: only beside a well-formed running config (the sections are parsed from it)
 _secs := s if {
+	_cfg_lines
 	s := input.config.sections
 	is_object(s)
 	every _, v in s {
@@ -1111,7 +1125,7 @@ _rp_present if count(_intfs_with(`^ip(v6)? router `)) > 0
 _vpls_bds := _sec_keys(`^bridge-domain [0-9]+$`)
 
 # CISC-RT-000010 | V-221071 | CAT II | machine+attestation
-missing_r_cisc_rt_000010 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "flow_control_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000010 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "flow_control_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000010 := false
 
@@ -1161,7 +1175,7 @@ finding_r_cisc_rt_000010 := {
 }
 
 # CISC-RT-000020 | V-221072 | CAT II | machine
-missing_r_cisc_rt_000020 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000020 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000020 := false
 
@@ -1211,12 +1225,13 @@ finding_r_cisc_rt_000020 := {
 }
 
 # CISC-RT-000030 | V-221073 | CAT II | machine
-missing_r_cisc_rt_000030 := [concat(".", p) | some p in [["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000030 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000030 := false
 
 r_cisc_rt_000030 if {
 	count(missing_r_cisc_rt_000030) == 0
+	_cfg_lines
 	_secs
 	count(_key_chain_keys) > 0
 	every k in _key_chain_keys {
@@ -1245,7 +1260,7 @@ finding_r_cisc_rt_000030 := {
 }
 
 # CISC-RT-000040 | V-221074 | CAT II | machine
-missing_r_cisc_rt_000040 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000040 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000040 := false
 
@@ -1297,7 +1312,7 @@ finding_r_cisc_rt_000040 := {
 # CISC-RT-000050 | V-221075 | CAT II | machine
 # DISA: BGP, RIP, EIGRP and IS-IS support no FIPS 198-1 HMAC, so a switch running them has this
 # finding; the shared fixture runs BGP (for the BGP rules), so this rule is Open there.
-missing_r_cisc_rt_000050 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000050 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000050 := false
 
@@ -1356,7 +1371,7 @@ finding_r_cisc_rt_000050 := {
 }
 
 # CISC-RT-000060 | V-221076 | CAT III | machine
-missing_r_cisc_rt_000060 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "inactive_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000060 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "inactive_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000060 := false
 
@@ -1392,7 +1407,7 @@ finding_r_cisc_rt_000060 := {
 }
 
 # CISC-RT-000080 | V-221078 | CAT II | machine
-missing_r_cisc_rt_000080 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000080 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000080 := false
 
@@ -1424,7 +1439,7 @@ finding_r_cisc_rt_000080 := {
 }
 
 # CISC-RT-000120 | V-221079 | CAT II | machine+attestation
-missing_r_cisc_rt_000120 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000120 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000120 := false
 
@@ -1457,7 +1472,7 @@ finding_r_cisc_rt_000120 := {
 }
 
 # CISC-RT-000140 | V-221081 | CAT II | machine
-missing_r_cisc_rt_000140 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"], ["declared", "internal_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000140 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"], ["declared", "internal_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000140 := false
 
@@ -1512,7 +1527,7 @@ finding_r_cisc_rt_000140 := {
 }
 
 # CISC-RT-000150 | V-221082 | CAT II | machine
-missing_r_cisc_rt_000150 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000150 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000150 := false
 
@@ -1564,7 +1579,7 @@ finding_r_cisc_rt_000150 := {
 }
 
 # CISC-RT-000160 | V-221083 | CAT III | machine
-missing_r_cisc_rt_000160 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000160 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000160 := false
 
@@ -1598,7 +1613,7 @@ finding_r_cisc_rt_000160 := {
 }
 
 # CISC-RT-000170 | V-221084 | CAT II | machine
-missing_r_cisc_rt_000170 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000170 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000170 := false
 
@@ -1646,7 +1661,7 @@ finding_r_cisc_rt_000170 := {
 }
 
 # CISC-RT-000190 | V-221085 | CAT II | machine
-missing_r_cisc_rt_000190 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000190 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000190 := false
 
@@ -1698,7 +1713,7 @@ finding_r_cisc_rt_000190 := {
 }
 
 # CISC-RT-000200 | V-221086 | CAT III | machine
-missing_r_cisc_rt_000200 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000200 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000200 := false
 
@@ -1734,7 +1749,7 @@ finding_r_cisc_rt_000200 := {
 }
 
 # CISC-RT-000236 | V-237754 | CAT III | machine
-missing_r_cisc_rt_000236 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000236 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000236 := false
 
@@ -1770,7 +1785,7 @@ finding_r_cisc_rt_000236 := {
 }
 
 # CISC-RT-000237 | V-237757 | CAT II | machine
-missing_r_cisc_rt_000237 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000237 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000237 := false
 
@@ -1804,7 +1819,7 @@ finding_r_cisc_rt_000237 := {
 }
 
 # CISC-RT-000240 | V-221087 | CAT I | machine
-missing_r_cisc_rt_000240 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000240 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000240 := false
 
@@ -1855,7 +1870,7 @@ finding_r_cisc_rt_000240 := {
 }
 
 # CISC-RT-000250 | V-221088 | CAT II | machine+attestation
-missing_r_cisc_rt_000250 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000250 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000250 := false
 
@@ -1907,7 +1922,7 @@ finding_r_cisc_rt_000250 := {
 }
 
 # CISC-RT-000260 | V-221089 | CAT II | machine+attestation
-missing_r_cisc_rt_000260 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000260 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000260 := false
 
@@ -1959,7 +1974,7 @@ finding_r_cisc_rt_000260 := {
 }
 
 # CISC-RT-000270 | V-221090 | CAT II | machine
-missing_r_cisc_rt_000270 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000270 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000270 := false
 
@@ -2014,7 +2029,7 @@ finding_r_cisc_rt_000270 := {
 }
 
 # CISC-RT-000310 | V-221091 | CAT I | machine
-missing_r_cisc_rt_000310 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "internal_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000310 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "internal_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000310 := false
 
@@ -2066,7 +2081,7 @@ finding_r_cisc_rt_000310 := {
 }
 
 # CISC-RT-000320 | V-221092 | CAT II | machine+attestation
-missing_r_cisc_rt_000320 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000320 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000320 := false
 
@@ -2118,7 +2133,7 @@ finding_r_cisc_rt_000320 := {
 }
 
 # CISC-RT-000330 | V-221093 | CAT II | machine
-missing_r_cisc_rt_000330 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000330 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000330 := false
 
@@ -2169,7 +2184,7 @@ finding_r_cisc_rt_000330 := {
 }
 
 # CISC-RT-000340 | V-221094 | CAT II | machine
-missing_r_cisc_rt_000340 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "internal_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000340 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "internal_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000340 := false
 
@@ -2220,7 +2235,7 @@ finding_r_cisc_rt_000340 := {
 }
 
 # CISC-RT-000350 | V-221095 | CAT II | machine
-missing_r_cisc_rt_000350 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_rt_000350 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000350 := false
 
@@ -2251,7 +2266,7 @@ finding_r_cisc_rt_000350 := {
 }
 
 # CISC-RT-000360 | V-221096 | CAT III | machine
-missing_r_cisc_rt_000360 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000360 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000360 := false
 
@@ -2307,7 +2322,7 @@ finding_r_cisc_rt_000360 := {
 }
 
 # CISC-RT-000370 | V-221097 | CAT III | machine
-missing_r_cisc_rt_000370 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000370 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000370 := false
 
@@ -2363,7 +2378,7 @@ finding_r_cisc_rt_000370 := {
 }
 
 # CISC-RT-000380 | V-221098 | CAT II | machine
-missing_r_cisc_rt_000380 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000380 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000380 := false
 
@@ -2411,7 +2426,7 @@ finding_r_cisc_rt_000380 := {
 }
 
 # CISC-RT-000390 | V-221099 | CAT II | machine
-missing_r_cisc_rt_000390 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000390 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000390 := false
 
@@ -2463,7 +2478,7 @@ finding_r_cisc_rt_000390 := {
 }
 
 # CISC-RT-000391 | V-237760 | CAT II | machine
-missing_r_cisc_rt_000391 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000391 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "external_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000391 := false
 
@@ -2515,7 +2530,7 @@ finding_r_cisc_rt_000391 := {
 }
 
 # CISC-RT-000450 | V-221100 | CAT II | machine
-missing_r_cisc_rt_000450 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "oobm_link_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000450 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "oobm_link_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000450 := false
 
@@ -2565,7 +2580,7 @@ finding_r_cisc_rt_000450 := {
 }
 
 # CISC-RT-000470 | V-221101 | CAT III | machine
-missing_r_cisc_rt_000470 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000470 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000470 := false
 
@@ -2644,7 +2659,7 @@ finding_r_cisc_rt_000480 := {
 }
 
 # CISC-RT-000490 | V-221103 | CAT II | machine
-missing_r_cisc_rt_000490 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000490 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000490 := false
 
@@ -2692,7 +2707,7 @@ finding_r_cisc_rt_000490 := {
 }
 
 # CISC-RT-000500 | V-221104 | CAT II | machine
-missing_r_cisc_rt_000500 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "local_as_prefixes"]]; not _collected(p)]
+missing_r_cisc_rt_000500 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "local_as_prefixes"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000500 := false
 
@@ -2740,7 +2755,7 @@ finding_r_cisc_rt_000500 := {
 }
 
 # CISC-RT-000510 | V-221105 | CAT II | machine+attestation
-missing_r_cisc_rt_000510 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "ce_bgp_neighbors"]]; not _collected(p)]
+missing_r_cisc_rt_000510 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "ce_bgp_neighbors"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000510 := false
 
@@ -2797,7 +2812,7 @@ finding_r_cisc_rt_000510 := {
 }
 
 # CISC-RT-000520 | V-221106 | CAT II | machine+attestation
-missing_r_cisc_rt_000520 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "ce_bgp_neighbors"]]; not _collected(p)]
+missing_r_cisc_rt_000520 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "ce_bgp_neighbors"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000520 := false
 
@@ -2853,7 +2868,7 @@ finding_r_cisc_rt_000520 := {
 }
 
 # CISC-RT-000530 | V-221107 | CAT II | machine
-missing_r_cisc_rt_000530 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "core_prefixes"]]; not _collected(p)]
+missing_r_cisc_rt_000530 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "core_prefixes"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000530 := false
 
@@ -2901,7 +2916,7 @@ finding_r_cisc_rt_000530 := {
 }
 
 # CISC-RT-000540 | V-221108 | CAT III | machine
-missing_r_cisc_rt_000540 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000540 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000540 := false
 
@@ -2950,7 +2965,7 @@ finding_r_cisc_rt_000540 := {
 }
 
 # CISC-RT-000550 | V-221109 | CAT III | machine
-missing_r_cisc_rt_000550 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "ce_bgp_neighbors"]]; not _collected(p)]
+missing_r_cisc_rt_000550 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "ce_bgp_neighbors"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000550 := false
 
@@ -3004,7 +3019,7 @@ finding_r_cisc_rt_000550 := {
 }
 
 # CISC-RT-000560 | V-221110 | CAT II | machine
-missing_r_cisc_rt_000560 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000560 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000560 := false
 
@@ -3057,7 +3072,7 @@ finding_r_cisc_rt_000560 := {
 }
 
 # CISC-RT-000570 | V-221111 | CAT III | machine
-missing_r_cisc_rt_000570 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000570 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000570 := false
 
@@ -3112,7 +3127,7 @@ finding_r_cisc_rt_000570 := {
 }
 
 # CISC-RT-000580 | V-221112 | CAT III | machine
-missing_r_cisc_rt_000580 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000580 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000580 := false
 
@@ -3148,7 +3163,7 @@ finding_r_cisc_rt_000580 := {
 }
 
 # CISC-RT-000590 | V-221113 | CAT III | machine
-missing_r_cisc_rt_000590 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000590 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000590 := false
 
@@ -3207,7 +3222,7 @@ finding_r_cisc_rt_000590 := {
 }
 
 # CISC-RT-000600 | V-221114 | CAT III | machine
-missing_r_cisc_rt_000600 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000600 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000600 := false
 
@@ -3258,7 +3273,7 @@ finding_r_cisc_rt_000600 := {
 }
 
 # CISC-RT-000610 | V-221115 | CAT III | machine
-missing_r_cisc_rt_000610 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000610 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000610 := false
 
@@ -3305,7 +3320,7 @@ finding_r_cisc_rt_000610 := {
 }
 
 # CISC-RT-000620 | V-221116 | CAT II | machine
-missing_r_cisc_rt_000620 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000620 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000620 := false
 
@@ -3352,7 +3367,7 @@ finding_r_cisc_rt_000620 := {
 }
 
 # CISC-RT-000630 | V-221117 | CAT I | machine
-missing_r_cisc_rt_000630 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "ce_interface_vrfs"]]; not _collected(p)]
+missing_r_cisc_rt_000630 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "ce_interface_vrfs"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000630 := false
 
@@ -3403,7 +3418,7 @@ finding_r_cisc_rt_000630 := {
 }
 
 # CISC-RT-000640 | V-221118 | CAT I | machine
-missing_r_cisc_rt_000640 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "vrf_route_targets"]]; not _collected(p)]
+missing_r_cisc_rt_000640 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "vrf_route_targets"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000640 := false
 
@@ -3457,7 +3472,7 @@ finding_r_cisc_rt_000640 := {
 }
 
 # CISC-RT-000650 | V-221119 | CAT II | machine
-missing_r_cisc_rt_000650 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "vrf_route_distinguishers"]]; not _collected(p)]
+missing_r_cisc_rt_000650 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "vrf_route_distinguishers"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000650 := false
 
@@ -3504,7 +3519,7 @@ finding_r_cisc_rt_000650 := {
 }
 
 # CISC-RT-000660 | V-221120 | CAT II | machine
-missing_r_cisc_rt_000660 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000660 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000660 := false
 
@@ -3537,7 +3552,7 @@ finding_r_cisc_rt_000660 := {
 }
 
 # CISC-RT-000670 | V-221121 | CAT I | machine+attestation
-missing_r_cisc_rt_000670 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "vpws_vcids"]]; not _collected(p)]
+missing_r_cisc_rt_000670 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "vpws_vcids"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000670 := false
 
@@ -3592,7 +3607,7 @@ finding_r_cisc_rt_000670 := {
 }
 
 # CISC-RT-000680 | V-221122 | CAT I | machine
-missing_r_cisc_rt_000680 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "vpls_vpn_ids"]]; not _collected(p)]
+missing_r_cisc_rt_000680 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "vpls_vpn_ids"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000680 := false
 
@@ -3646,7 +3661,7 @@ finding_r_cisc_rt_000680 := {
 }
 
 # CISC-RT-000700 | V-221123 | CAT II | machine
-missing_r_cisc_rt_000700 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "vpls_ce_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000700 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "vpls_ce_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000700 := false
 
@@ -3697,7 +3712,7 @@ finding_r_cisc_rt_000700 := {
 }
 
 # CISC-RT-000710 | V-221124 | CAT III | machine
-missing_r_cisc_rt_000710 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000710 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000710 := false
 
@@ -3747,7 +3762,7 @@ finding_r_cisc_rt_000710 := {
 }
 
 # CISC-RT-000720 | V-221125 | CAT II | machine
-missing_r_cisc_rt_000720 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000720 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000720 := false
 
@@ -3798,7 +3813,7 @@ finding_r_cisc_rt_000720 := {
 }
 
 # CISC-RT-000730 | V-221126 | CAT I | machine
-missing_r_cisc_rt_000730 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "core_prefixes"], ["declared", "ce_facing_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000730 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "core_prefixes"], ["declared", "ce_facing_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000730 := false
 
@@ -3853,7 +3868,7 @@ finding_r_cisc_rt_000730 := {
 }
 
 # CISC-RT-000740 | V-221127 | CAT II | machine
-missing_r_cisc_rt_000740 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "ce_facing_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000740 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "ce_facing_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000740 := false
 
@@ -3905,7 +3920,7 @@ finding_r_cisc_rt_000740 := {
 }
 
 # CISC-RT-000750 | V-221128 | CAT II | machine
-missing_r_cisc_rt_000750 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_rt_000750 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000750 := false
 
@@ -3936,7 +3951,7 @@ finding_r_cisc_rt_000750 := {
 }
 
 # CISC-RT-000760 | V-221129 | CAT III | machine+attestation
-missing_r_cisc_rt_000760 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "qos_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000760 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "qos_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000760 := false
 
@@ -3988,7 +4003,7 @@ finding_r_cisc_rt_000760 := {
 }
 
 # CISC-RT-000770 | V-221130 | CAT III | machine+attestation
-missing_r_cisc_rt_000770 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "qos_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000770 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "qos_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000770 := false
 
@@ -4040,7 +4055,7 @@ finding_r_cisc_rt_000770 := {
 }
 
 # CISC-RT-000780 | V-221131 | CAT II | machine
-missing_r_cisc_rt_000780 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "qos_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000780 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "qos_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000780 := false
 
@@ -4091,7 +4106,7 @@ finding_r_cisc_rt_000780 := {
 }
 
 # CISC-RT-000790 | V-221132 | CAT II | machine
-missing_r_cisc_rt_000790 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "pim_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000790 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "pim_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000790 := false
 
@@ -4126,7 +4141,7 @@ finding_r_cisc_rt_000790 := {
 }
 
 # CISC-RT-000800 | V-221133 | CAT II | machine
-missing_r_cisc_rt_000800 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000800 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000800 := false
 
@@ -4175,7 +4190,7 @@ finding_r_cisc_rt_000800 := {
 }
 
 # CISC-RT-000810 | V-221134 | CAT III | machine
-missing_r_cisc_rt_000810 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "multicast_boundary_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000810 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "multicast_boundary_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000810 := false
 
@@ -4229,7 +4244,7 @@ finding_r_cisc_rt_000810 := {
 }
 
 # CISC-RT-000820 | V-221135 | CAT III | machine
-missing_r_cisc_rt_000820 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "multicast_rp"], ["declared", "msdp_peering_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000820 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "multicast_rp"], ["declared", "msdp_peering_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000820 := false
 
@@ -4280,7 +4295,7 @@ finding_r_cisc_rt_000820 := {
 }
 
 # CISC-RT-000830 | V-221136 | CAT III | machine
-missing_r_cisc_rt_000830 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "multicast_rp"]]; not _collected(p)]
+missing_r_cisc_rt_000830 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "multicast_rp"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000830 := false
 
@@ -4330,7 +4345,7 @@ finding_r_cisc_rt_000830 := {
 }
 
 # CISC-RT-000840 | V-221137 | CAT III | machine
-missing_r_cisc_rt_000840 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "multicast_rp"]]; not _collected(p)]
+missing_r_cisc_rt_000840 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "multicast_rp"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000840 := false
 
@@ -4383,7 +4398,7 @@ finding_r_cisc_rt_000840 := {
 }
 
 # CISC-RT-000860 | V-221138 | CAT III | machine
-missing_r_cisc_rt_000860 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "multicast_host_interfaces"], ["declared", "multicast_mode"]]; not _collected(p)]
+missing_r_cisc_rt_000860 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "multicast_host_interfaces"], ["declared", "multicast_mode"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000860 := false
 
@@ -4427,7 +4442,7 @@ finding_r_cisc_rt_000860 := {
 }
 
 # CISC-RT-000870 | V-221139 | CAT II | machine
-missing_r_cisc_rt_000870 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "multicast_host_interfaces"], ["declared", "multicast_mode"]]; not _collected(p)]
+missing_r_cisc_rt_000870 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "multicast_host_interfaces"], ["declared", "multicast_mode"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000870 := false
 
@@ -4471,7 +4486,7 @@ finding_r_cisc_rt_000870 := {
 }
 
 # CISC-RT-000880 | V-221140 | CAT II | machine
-missing_r_cisc_rt_000880 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "multicast_host_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000880 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "multicast_host_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000880 := false
 
@@ -4524,7 +4539,7 @@ finding_r_cisc_rt_000880 := {
 }
 
 # CISC-RT-000890 | V-221141 | CAT II | machine
-missing_r_cisc_rt_000890 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_rt_000890 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000890 := false
 
@@ -4568,7 +4583,7 @@ finding_r_cisc_rt_000890 := {
 }
 
 # CISC-RT-000900 | V-221142 | CAT II | machine
-missing_r_cisc_rt_000900 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "msdp_peering_interfaces"]]; not _collected(p)]
+missing_r_cisc_rt_000900 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "msdp_peering_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000900 := false
 
@@ -4616,7 +4631,7 @@ finding_r_cisc_rt_000900 := {
 }
 
 # CISC-RT-000910 | V-221143 | CAT II | machine
-missing_r_cisc_rt_000910 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_rt_000910 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000910 := false
 
@@ -4662,7 +4677,7 @@ finding_r_cisc_rt_000910 := {
 }
 
 # CISC-RT-000920 | V-221144 | CAT III | machine+attestation
-missing_r_cisc_rt_000920 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_rt_000920 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000920 := false
 
@@ -4712,7 +4727,7 @@ finding_r_cisc_rt_000920 := {
 }
 
 # CISC-RT-000930 | V-221145 | CAT III | machine+attestation
-missing_r_cisc_rt_000930 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_rt_000930 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000930 := false
 
@@ -4759,7 +4774,7 @@ finding_r_cisc_rt_000930 := {
 }
 
 # CISC-RT-000940 | V-221146 | CAT III | machine
-missing_r_cisc_rt_000940 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_rt_000940 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000940 := false
 
@@ -4807,7 +4822,7 @@ finding_r_cisc_rt_000940 := {
 }
 
 # CISC-RT-000950 | V-221147 | CAT III | machine
-missing_r_cisc_rt_000950 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_rt_000950 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_rt_000950 := false
 

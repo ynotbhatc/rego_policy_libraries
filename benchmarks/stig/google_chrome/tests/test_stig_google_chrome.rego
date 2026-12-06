@@ -80,6 +80,7 @@ green_fixture := {
 	"attest": {
 		"dtbc_0007_search_provider_name_approved": true,
 		"dtbc_0008_search_url_approved": true,
+		"system_on_siprnet": false,
 	},
 	"chrome": {
 		"version": "131.0.6778.86",

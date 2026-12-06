@@ -1362,14 +1362,154 @@ test_differential_14_r_f5bi_dm_300056 if {
 	f.status == "Not_Applicable"
 }
 
-test_differential_15_r_f5bi_dm_300060 if {
+test_differential_15_r_f5bi_dm_300055 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": ""}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300055"
+	f.status == "Open"
+}
+
+test_differential_16_r_f5bi_dm_300055 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "  "}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300055"
+	f.status == "Open"
+}
+
+test_differential_17_r_f5bi_dm_300055 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "unknown"}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300055"
+	f.status == "Open"
+}
+
+test_differential_18_r_f5bi_dm_300055 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "Cert-LDAP"}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300055"
+	f.status == "Open"
+}
+
+test_differential_19_r_f5bi_dm_300055 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "RADIUS"}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300055"
+	f.status == "Open"
+}
+
+test_differential_20_r_f5bi_dm_300055 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": null}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300055"
+	f.status == "Open"
+}
+
+test_differential_21_r_f5bi_dm_300056 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": ""}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300056"
+	f.status == "Open"
+}
+
+test_differential_22_r_f5bi_dm_300056 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "  "}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300056"
+	f.status == "Open"
+}
+
+test_differential_23_r_f5bi_dm_300056 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "unknown"}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300056"
+	f.status == "Open"
+}
+
+test_differential_24_r_f5bi_dm_300056 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "Cert-LDAP"}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300056"
+	f.status == "Open"
+}
+
+test_differential_25_r_f5bi_dm_300056 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "RADIUS"}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300056"
+	f.status == "Open"
+}
+
+test_differential_26_r_f5bi_dm_300056 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": null}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300056"
+	f.status == "Open"
+}
+
+test_differential_27_r_f5bi_dm_300055 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "local"}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300055"
+	f.status == "Not_Applicable"
+}
+
+test_differential_28_r_f5bi_dm_300055 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "ldap"}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300055"
+	f.status == "Not_Applicable"
+}
+
+test_differential_29_r_f5bi_dm_300055 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "active-directory"}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300055"
+	f.status == "Not_Applicable"
+}
+
+test_differential_30_r_f5bi_dm_300055 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "tacacs"}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300055"
+	f.status == "Not_Applicable"
+}
+
+test_differential_31_r_f5bi_dm_300056 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "local"}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300056"
+	f.status == "Not_Applicable"
+}
+
+test_differential_32_r_f5bi_dm_300056 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "ldap"}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300056"
+	f.status == "Not_Applicable"
+}
+
+test_differential_33_r_f5bi_dm_300056 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "active-directory"}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300056"
+	f.status == "Not_Applicable"
+}
+
+test_differential_34_r_f5bi_dm_300056 if {
+	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"auth": {"source": {"type": "tacacs"}}}})
+	some f in fs
+	f.stig_id == "F5BI-DM-300056"
+	f.status == "Not_Applicable"
+}
+
+test_differential_35_r_f5bi_dm_300060 if {
 	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(json.remove(green_fixture, ["bigip/sys/ucs_archives"]), {"bigip": {"sys": {"ucs_archives": {"future.ucs": {"created_epoch": 1796515200}}}}})
 	some f in fs
 	f.stig_id == "F5BI-DM-300060"
 	f.status == "Open"
 }
 
-test_differential_16_r_f5bi_dm_300041 if {
+test_differential_36_r_f5bi_dm_300041 if {
 	fs := f5_big_ip_tmos_ndm.core.findings with input as object.union(green_fixture, {"bigip": {"sys": {"version": "17.10.1"}}})
 	some f in fs
 	f.stig_id == "F5BI-DM-300041"

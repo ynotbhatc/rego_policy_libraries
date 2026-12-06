@@ -43,14 +43,14 @@
       "type": "string",
       "x-type-source": "fixture",
       "examples": [
-       "logging host inside 192.0.2.50 6/1514"
+       "hostname example"
       ]
      },
      "examples": [
       [
+       "hostname example",
        "logging host inside 192.0.2.50 6/1514",
-       "access-list FIREPOWER_REDIRECT extended permit ip any any",
-       "service-policy global_policy global"
+       "access-list FIREPOWER_REDIRECT extended permit ip any any"
       ]
      ]
     },

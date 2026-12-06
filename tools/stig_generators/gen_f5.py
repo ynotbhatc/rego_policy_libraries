@@ -476,8 +476,12 @@ NDM = {
                          "sys httpd auth-pam-validate-ip must be \"on\""),
 }
 # DM-300055 / DM-300056: "If User Directory is configured for Remote - ClientCert LDAP, verify ..." -- another directory
-# type is Not_Applicable by the library's reading (DISA states no N/A clause); the rule is tested in its cert-ldap state
+# type is Not_Applicable by the library's reading (DISA states no N/A clause); the rule is tested in its cert-ldap state.
+# N/A only on positive evidence of another directory: `tmsh list auth source` type is one of the other user directory
+# types BIG-IP offers (Local, Remote - LDAP / Active Directory / RADIUS / TACACS+). A blank, unknown, mis-cased or
+# wrongly typed value is not evidence of another directory and leaves the rule Open.
 _CL = 'input.bigip.auth.source.type != "cert-ldap"'
+_OTHER_DIRECTORY = 'input.bigip.auth.source.type in {"local", "ldap", "active-directory", "radius", "tacacs"}'
 for _r, _pp in (("F5BI-DM-300055", {"bigip": {"auth": {"source": {"type": "cert-ldap"},
                                                        "cert_ldap": {"ocsp_response_max_age": 28800}}}}),
                 ("F5BI-DM-300056", {"bigip": {"auth": {"source": {"type": "cert-ldap"},
@@ -485,7 +489,7 @@ for _r, _pp in (("F5BI-DM-300055", {"bigip": {"auth": {"source": {"type": "cert-
                                     "site": {"approved_ocsp_responders": ["http://ocsp.example.mil"]}})):
     NDM[_r]["alts"] = [a for a in NDM[_r]["alts"] if _CL not in a]
     NDM[_r]["pass_patch"] = _pp
-    lib_na(NDM[_r], [["is_string(input.bigip.auth.source.type)", _CL]], [P("bigip.auth.source.type")],
+    lib_na(NDM[_r], [[_OTHER_DIRECTORY]], [P("bigip.auth.source.type")],
            {"bigip": {"auth": {"source": {"type": "radius"}}}}, "Remote - ClientCert LDAP user directory")
 
 NDM["F5BI-DM-300060"]["pre"] += ["__FN___days := d if {\n\td := _num(input.site.backup_interval_days)\n\td > 0\n}",
@@ -1061,6 +1065,11 @@ PROBES = {
         ("F5BI-DM-300056", U({"bigip": {"auth": {"source": {"type": 5}}}}), "Open"),          # wrongly typed: not N/A
         ("F5BI-DM-300055", U({"bigip": {"auth": {"source": {"type": ["radius"]}}}}), "Open"),
         ("F5BI-DM-300056", "green_fixture", "Not_Applicable"),                              # radius directory
+        # N/A only on a recognised non-ClientCert-LDAP directory type: blank, unknown, mis-cased or null is Open
+        *[(_r, U({"bigip": {"auth": {"source": {"type": _t}}}}), "Open")
+          for _r in ("F5BI-DM-300055", "F5BI-DM-300056") for _t in ("", "  ", "unknown", "Cert-LDAP", "RADIUS", None)],
+        *[(_r, U({"bigip": {"auth": {"source": {"type": _t}}}}), "Not_Applicable")
+          for _r in ("F5BI-DM-300055", "F5BI-DM-300056") for _t in ("local", "ldap", "active-directory", "tacacs")],
         ("F5BI-DM-300060", RM(["bigip/sys/ucs_archives"], {"bigip": {"sys": {"ucs_archives": {
             "future.ucs": {"created_epoch": 1796428800 + 86400}}}}}), "Open"),   # future-dated: not evidence of a backup
         ("F5BI-DM-300041", U({"bigip": {"sys": {"version": "17.10.1"}}}), "Open"),

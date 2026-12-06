@@ -12,6 +12,7 @@ import data.stig.cisco_asa_ndm
 green_fixture := {
 	"config_all": {
 		"lines": [
+			"hostname example",
 			"quota management-session 2",
 			"console timeout 5",
 			"http server idle-timeout 5",
@@ -65,6 +66,7 @@ green_fixture := {
 	},
 	"config": {
 		"lines": [
+			"hostname example",
 			"logging enable",
 			"logging timestamp",
 			"logging buffered informational",
@@ -190,6 +192,42 @@ test_main_partial_input_is_not_compliant if {
 	rep.facts_supplied == true
 }
 
+# a running config without its hostname line is not well formed: rules reading it are Open, evidence missing
+test_config_without_hostname_line_leaves_config_rules_open if {
+	g := object.union(green_fixture, {"config": {"lines": [l | some l in green_fixture.config.lines; not startswith(l, "hostname ")]}})
+	fs := cisco_asa_ndm.core.findings with input as g
+	sids := ["CASA-ND-000090", "CASA-ND-000100", "CASA-ND-000110", "CASA-ND-000120", "CASA-ND-000140", "CASA-ND-000160", "CASA-ND-000210", "CASA-ND-000240", "CASA-ND-000260", "CASA-ND-000270", "CASA-ND-000280", "CASA-ND-000290", "CASA-ND-000300", "CASA-ND-000320", "CASA-ND-000430", "CASA-ND-000450", "CASA-ND-000470", "CASA-ND-000490", "CASA-ND-000520", "CASA-ND-000530", "CASA-ND-000550", "CASA-ND-000570", "CASA-ND-000580", "CASA-ND-000690", "CASA-ND-000910", "CASA-ND-000930", "CASA-ND-000940", "CASA-ND-000970", "CASA-ND-001050", "CASA-ND-001070", "CASA-ND-001080", "CASA-ND-001140", "CASA-ND-001150", "CASA-ND-001200", "CASA-ND-001210", "CASA-ND-001220", "CASA-ND-001230", "CASA-ND-001240", "CASA-ND-001250", "CASA-ND-001310", "CASA-ND-001350", "CASA-ND-001370", "CASA-ND-001410"]
+	every sid in sids {
+		some f in fs
+		f.stig_id == sid
+		f.status == "Open"
+		contains(f.detail, "evidence missing")
+	}
+}
+
+test_hostname_line_must_name_the_device if {
+	g := _apply(green_fixture, {"rep": {"0": ["hostname"]}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as g
+	sids := ["CASA-ND-000090", "CASA-ND-000100", "CASA-ND-000110", "CASA-ND-000120", "CASA-ND-000140", "CASA-ND-000160", "CASA-ND-000210", "CASA-ND-000240", "CASA-ND-000260", "CASA-ND-000270", "CASA-ND-000280", "CASA-ND-000290", "CASA-ND-000300", "CASA-ND-000320", "CASA-ND-000430", "CASA-ND-000450", "CASA-ND-000470", "CASA-ND-000490", "CASA-ND-000520", "CASA-ND-000530", "CASA-ND-000550", "CASA-ND-000570", "CASA-ND-000580", "CASA-ND-000690", "CASA-ND-000910", "CASA-ND-000930", "CASA-ND-000940", "CASA-ND-000970", "CASA-ND-001050", "CASA-ND-001070", "CASA-ND-001080", "CASA-ND-001140", "CASA-ND-001150", "CASA-ND-001200", "CASA-ND-001210", "CASA-ND-001220", "CASA-ND-001230", "CASA-ND-001240", "CASA-ND-001250", "CASA-ND-001310", "CASA-ND-001350", "CASA-ND-001370", "CASA-ND-001410"]
+	every sid in sids {
+		some f in fs
+		f.stig_id == sid
+		f.status == "Open"
+	}
+}
+
+# the minimal N/A state without its hostname line: no rule is Not_Applicable or Not_a_Finding on it
+test_minimal_config_without_hostname_is_never_not_applicable if {
+	g := object.union(json.remove(green_fixture, ["config"]), {"config": {"lines": ["version 9.3(8)"], "sections": {}}})
+	fs := cisco_asa_ndm.core.findings with input as g
+	sids := ["CASA-ND-000140", "CASA-ND-001050", "CASA-ND-001070", "CASA-ND-001370"]
+	every sid in sids {
+		some f in fs
+		f.stig_id == sid
+		f.status == "Open"
+	}
+}
+
 test_r_casa_nd_000010_pass if {
 	fs := cisco_asa_ndm.core.findings with input as green_fixture
 	some f in fs
@@ -198,7 +236,7 @@ test_r_casa_nd_000010_pass if {
 }
 
 test_r_casa_nd_000010_fail if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 9", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["hostname example", "quota management-session 9", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
 	some f in fs
 	f.stig_id == "CASA-ND-000010"
 	f.status == "Open"
@@ -229,7 +267,7 @@ test_r_casa_nd_000090_pass if {
 }
 
 test_r_casa_nd_000090_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000090"
 	f.status == "Open"
@@ -252,7 +290,7 @@ test_r_casa_nd_000100_pass if {
 }
 
 test_r_casa_nd_000100_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000100"
 	f.status == "Open"
@@ -275,7 +313,7 @@ test_r_casa_nd_000110_pass if {
 }
 
 test_r_casa_nd_000110_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000110"
 	f.status == "Open"
@@ -298,7 +336,7 @@ test_r_casa_nd_000120_pass if {
 }
 
 test_r_casa_nd_000120_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000120"
 	f.status == "Open"
@@ -381,7 +419,7 @@ test_r_casa_nd_000160_pass if {
 }
 
 test_r_casa_nd_000160_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"8": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"9": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000160"
 	f.status == "Open"
@@ -404,7 +442,7 @@ test_r_casa_nd_000210_pass if {
 }
 
 test_r_casa_nd_000210_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000210"
 	f.status == "Open"
@@ -427,7 +465,7 @@ test_r_casa_nd_000240_pass if {
 }
 
 test_r_casa_nd_000240_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000240"
 	f.status == "Open"
@@ -450,7 +488,7 @@ test_r_casa_nd_000260_pass if {
 }
 
 test_r_casa_nd_000260_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000260"
 	f.status == "Open"
@@ -473,7 +511,7 @@ test_r_casa_nd_000270_pass if {
 }
 
 test_r_casa_nd_000270_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"1": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000270"
 	f.status == "Open"
@@ -496,7 +534,7 @@ test_r_casa_nd_000280_pass if {
 }
 
 test_r_casa_nd_000280_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000280"
 	f.status == "Open"
@@ -519,7 +557,7 @@ test_r_casa_nd_000290_pass if {
 }
 
 test_r_casa_nd_000290_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000290"
 	f.status == "Open"
@@ -542,7 +580,7 @@ test_r_casa_nd_000300_pass if {
 }
 
 test_r_casa_nd_000300_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000300"
 	f.status == "Open"
@@ -565,7 +603,7 @@ test_r_casa_nd_000320_pass if {
 }
 
 test_r_casa_nd_000320_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000320"
 	f.status == "Open"
@@ -650,7 +688,7 @@ test_r_casa_nd_000470_pass if {
 }
 
 test_r_casa_nd_000470_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"27": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"28": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000470"
 	f.status == "Open"
@@ -681,7 +719,7 @@ test_r_casa_nd_000490_pass if {
 }
 
 test_r_casa_nd_000490_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"28": []}, "add": ["password-policy minimum-length 14"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"29": []}, "add": ["password-policy minimum-length 14"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000490"
 	f.status == "Open"
@@ -704,7 +742,7 @@ test_r_casa_nd_000520_pass if {
 }
 
 test_r_casa_nd_000520_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"29": []}, "add": ["password-policy minimum-uppercase 0"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"30": []}, "add": ["password-policy minimum-uppercase 0"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000520"
 	f.status == "Open"
@@ -727,7 +765,7 @@ test_r_casa_nd_000530_pass if {
 }
 
 test_r_casa_nd_000530_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"30": []}, "add": ["password-policy minimum-lowercase 0"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"31": []}, "add": ["password-policy minimum-lowercase 0"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000530"
 	f.status == "Open"
@@ -750,7 +788,7 @@ test_r_casa_nd_000550_pass if {
 }
 
 test_r_casa_nd_000550_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"31": []}, "add": ["password-policy minimum-numeric 0"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"32": []}, "add": ["password-policy minimum-numeric 0"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000550"
 	f.status == "Open"
@@ -773,7 +811,7 @@ test_r_casa_nd_000570_pass if {
 }
 
 test_r_casa_nd_000570_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"32": []}, "add": ["password-policy minimum-special 0"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"33": []}, "add": ["password-policy minimum-special 0"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000570"
 	f.status == "Open"
@@ -796,7 +834,7 @@ test_r_casa_nd_000580_pass if {
 }
 
 test_r_casa_nd_000580_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"33": []}, "add": ["password-policy minimum-changes 7"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"34": []}, "add": ["password-policy minimum-changes 7"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000580"
 	f.status == "Open"
@@ -819,7 +857,7 @@ test_r_casa_nd_000690_pass if {
 }
 
 test_r_casa_nd_000690_fail if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 2", "console timeout 0", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["hostname example", "quota management-session 2", "console timeout 0", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
 	some f in fs
 	f.stig_id == "CASA-ND-000690"
 	f.status == "Open"
@@ -850,7 +888,7 @@ test_r_casa_nd_000910_pass if {
 }
 
 test_r_casa_nd_000910_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000910"
 	f.status == "Open"
@@ -873,7 +911,7 @@ test_r_casa_nd_000920_pass if {
 }
 
 test_r_casa_nd_000920_fail if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "no logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["hostname example", "quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "no logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
 	some f in fs
 	f.stig_id == "CASA-ND-000920"
 	f.status == "Open"
@@ -896,7 +934,7 @@ test_r_casa_nd_000930_pass if {
 }
 
 test_r_casa_nd_000930_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"34": []}, "add": ["logging trap alerts"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"35": []}, "add": ["logging trap alerts"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000930"
 	f.status == "Open"
@@ -919,7 +957,7 @@ test_r_casa_nd_000940_pass if {
 }
 
 test_r_casa_nd_000940_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"41": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"42": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000940"
 	f.status == "Open"
@@ -942,7 +980,7 @@ test_r_casa_nd_000970_pass if {
 }
 
 test_r_casa_nd_000970_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"1": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000970"
 	f.status == "Open"
@@ -965,7 +1003,7 @@ test_r_casa_nd_001050_pass if {
 }
 
 test_r_casa_nd_001050_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"43": []}, "add": ["snmp-server user FWADMIN NETOPS v3 engineID 80000009fe0123456789 encrypted auth md5 00:11:22:33 priv aes 256 44:55:66:77"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"44": []}, "add": ["snmp-server user FWADMIN NETOPS v3 engineID 80000009fe0123456789 encrypted auth md5 00:11:22:33 priv aes 256 44:55:66:77"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001050"
 	f.status == "Open"
@@ -1017,7 +1055,7 @@ test_r_casa_nd_001070_pass if {
 }
 
 test_r_casa_nd_001070_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"43": []}, "add": ["snmp-server user FWADMIN NETOPS v3 engineID 80000009fe0123456789 encrypted auth sha 00:11:22:33 priv 3des 44:55:66:77"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"44": []}, "add": ["snmp-server user FWADMIN NETOPS v3 engineID 80000009fe0123456789 encrypted auth sha 00:11:22:33 priv 3des 44:55:66:77"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001070"
 	f.status == "Open"
@@ -1069,7 +1107,7 @@ test_r_casa_nd_001080_pass if {
 }
 
 test_r_casa_nd_001080_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"41": []}, "add": ["ntp server 192.0.2.21"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"42": []}, "add": ["ntp server 192.0.2.21"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001080"
 	f.status == "Open"
@@ -1092,7 +1130,7 @@ test_r_casa_nd_001140_pass if {
 }
 
 test_r_casa_nd_001140_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"27": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"28": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001140"
 	f.status == "Open"
@@ -1123,7 +1161,7 @@ test_r_casa_nd_001150_pass if {
 }
 
 test_r_casa_nd_001150_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"27": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"28": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001150"
 	f.status == "Open"
@@ -1154,7 +1192,7 @@ test_r_casa_nd_001180_pass if {
 }
 
 test_r_casa_nd_001180_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"45": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"46": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001180"
 	f.status == "Open"
@@ -1200,7 +1238,7 @@ test_r_casa_nd_001200_pass if {
 }
 
 test_r_casa_nd_001200_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001200"
 	f.status == "Open"
@@ -1223,7 +1261,7 @@ test_r_casa_nd_001210_pass if {
 }
 
 test_r_casa_nd_001210_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001210"
 	f.status == "Open"
@@ -1246,7 +1284,7 @@ test_r_casa_nd_001220_pass if {
 }
 
 test_r_casa_nd_001220_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001220"
 	f.status == "Open"
@@ -1269,7 +1307,7 @@ test_r_casa_nd_001230_pass if {
 }
 
 test_r_casa_nd_001230_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001230"
 	f.status == "Open"
@@ -1292,7 +1330,7 @@ test_r_casa_nd_001240_pass if {
 }
 
 test_r_casa_nd_001240_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"1": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001240"
 	f.status == "Open"
@@ -1315,7 +1353,7 @@ test_r_casa_nd_001250_pass if {
 }
 
 test_r_casa_nd_001250_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001250"
 	f.status == "Open"
@@ -1338,7 +1376,7 @@ test_r_casa_nd_001310_pass if {
 }
 
 test_r_casa_nd_001310_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"49": [], "50": []}, "add": [], "sset": {}, "sdel": ["aaa-server RADIUS_GROUP (inside) host 192.0.2.11"]})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"50": [], "51": []}, "add": [], "sset": {}, "sdel": ["aaa-server RADIUS_GROUP (inside) host 192.0.2.11"]})
 	some f in fs
 	f.stig_id == "CASA-ND-001310"
 	f.status == "Open"
@@ -1361,7 +1399,7 @@ test_r_casa_nd_001350_pass if {
 }
 
 test_r_casa_nd_001350_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"51": [], "52": [], "53": [], "54": []}, "add": [], "sset": {}, "sdel": ["event manager applet BACKUP_CONFIG"]})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"52": [], "53": [], "54": [], "55": []}, "add": [], "sset": {}, "sdel": ["event manager applet BACKUP_CONFIG"]})
 	some f in fs
 	f.stig_id == "CASA-ND-001350"
 	f.status == "Open"
@@ -1369,6 +1407,14 @@ test_r_casa_nd_001350_fail if {
 }
 
 test_r_casa_nd_001350_evidence_missing_0 if {
+	fs := cisco_asa_ndm.core.findings with input as json.remove(green_fixture, ["config/lines"])
+	some f in fs
+	f.stig_id == "CASA-ND-001350"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_casa_nd_001350_evidence_missing_1 if {
 	fs := cisco_asa_ndm.core.findings with input as json.remove(green_fixture, ["config/sections"])
 	some f in fs
 	f.stig_id == "CASA-ND-001350"
@@ -1416,7 +1462,7 @@ test_r_casa_nd_001370_evidence_missing_2 if {
 }
 
 test_r_casa_nd_001370_not_applicable if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"55": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"56": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001370"
 	f.status == "Not_Applicable"
@@ -1430,7 +1476,7 @@ test_r_casa_nd_001410_pass if {
 }
 
 test_r_casa_nd_001410_fail if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"36": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"37": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001410"
 	f.status == "Open"
@@ -1616,476 +1662,490 @@ test_probe_20_r_casa_nd_000010 if {
 	f.status == "Open"
 }
 
-test_probe_21_r_casa_nd_000690 if {
+test_probe_21_r_casa_nd_000010 if {
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
+	some f in fs
+	f.stig_id == "CASA-ND-000010"
+	f.status == "Open"
+}
+
+test_probe_22_r_casa_nd_000920 if {
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
+	some f in fs
+	f.stig_id == "CASA-ND-000920"
+	f.status == "Open"
+}
+
+test_probe_23_r_casa_nd_000690 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": "show running-config all"}})
 	some f in fs
 	f.stig_id == "CASA-ND-000690"
 	f.status == "Open"
 }
 
-test_probe_22_r_casa_nd_000920 if {
+test_probe_24_r_casa_nd_000920 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": "show running-config all"}})
 	some f in fs
 	f.stig_id == "CASA-ND-000920"
 	f.status == "Open"
 }
 
-test_probe_23_r_casa_nd_000470 if {
+test_probe_25_r_casa_nd_000470 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": "show running-config all"}})
 	some f in fs
 	f.stig_id == "CASA-ND-000470"
 	f.status == "Open"
 }
 
-test_probe_24_r_casa_nd_000010 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 5", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}, "declared": {"max_management_sessions": 5}})
+test_probe_26_r_casa_nd_000010 if {
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["hostname example", "quota management-session 5", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}, "declared": {"max_management_sessions": 5}})
 	some f in fs
 	f.stig_id == "CASA-ND-000010"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_25_r_casa_nd_000010 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 0", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
+test_probe_27_r_casa_nd_000010 if {
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["hostname example", "quota management-session 0", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
 	some f in fs
 	f.stig_id == "CASA-ND-000010"
 	f.status == "Open"
 }
 
-test_probe_26_r_casa_nd_000010 if {
+test_probe_28_r_casa_nd_000010 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"declared": {"max_management_sessions": "2"}})
 	some f in fs
 	f.stig_id == "CASA-ND-000010"
 	f.status == "Open"
 }
 
-test_probe_27_r_casa_nd_000140 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["ssh 192.0.2.128 255.255.255.128 inside"], "sset": {}, "sdel": []})
+test_probe_29_r_casa_nd_000140 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": ["ssh 192.0.2.128 255.255.255.128 inside"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000140"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_28_r_casa_nd_000140 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["ssh 192.0.2.0 255.0.255.0 inside"], "sset": {}, "sdel": []})
-	some f in fs
-	f.stig_id == "CASA-ND-000140"
-	f.status == "Open"
-}
-
-test_probe_29_r_casa_nd_000140 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["ssh 2001:db8::/32 inside"], "sset": {}, "sdel": []})
-	some f in fs
-	f.stig_id == "CASA-ND-000140"
-	f.status == "Open"
-}
-
 test_probe_30_r_casa_nd_000140 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["http 0.0.0.0 0.0.0.0 outside"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": ["ssh 192.0.2.0 255.0.255.0 inside"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000140"
 	f.status == "Open"
 }
 
 test_probe_31_r_casa_nd_000140 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["ssh 2001:db8::/32 inside"], "sset": {}, "sdel": []})
+	some f in fs
+	f.stig_id == "CASA-ND-000140"
+	f.status == "Open"
+}
+
+test_probe_32_r_casa_nd_000140 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["http 0.0.0.0 0.0.0.0 outside"], "sset": {}, "sdel": []})
+	some f in fs
+	f.stig_id == "CASA-ND-000140"
+	f.status == "Open"
+}
+
+test_probe_33_r_casa_nd_000140 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["ssh timeout 5", "ssh version 2"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000140"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_32_r_casa_nd_000160 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": [], "6": [], "7": [], "8": [], "9": [], "10": [], "11": [], "12": [], "13": [], "14": [], "15": [], "16": [], "17": [], "18": [], "19": [], "20": [], "21": [], "22": []}, "add": ["banner login You are accessing a U.S. Government (USG) Information System", "banner login (IS) that is provided for USG- authorized use only. By using", "banner login this IS (which includes any device attached to this IS), you", "banner login consent to the following conditions: -The USG routinely", "banner login intercepts and monitors communications on this IS for", "banner login purposes including, but not limited to, penetration testing,", "banner login COMSEC monitoring, network operations and defense, personnel", "banner login misconduct (PM), law enforcement (LE), and", "banner login counterintelligence (CI) investigations. -At any time, the", "banner login USG may inspect and seize data stored on this IS.", "banner login -Communications using, or data stored on, this IS are not", "banner login private, are subject to routine monitoring, interception,", "banner login and search, and may be disclosed or used for any", "banner login USG-authorized purpose. -This IS includes security measures", "banner login (e.g., authentication and access controls) to protect USG", "banner login interests--not for your personal benefit or privacy.", "banner login -Notwithstanding the above, using this IS does not", "banner login constitute consent to PM, LE or CI investigative searching", "banner login or monitoring of the content of privileged communications,", "banner login or work product, related to personal representation or", "banner login services by attorneys, psychotherapists, or clergy, and", "banner login their assistants. Such communications and work product are", "banner login private and confidential. See User Agreement for details."], "sset": {}, "sdel": []})
+test_probe_34_r_casa_nd_000160 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"6": [], "7": [], "8": [], "9": [], "10": [], "11": [], "12": [], "13": [], "14": [], "15": [], "16": [], "17": [], "18": [], "19": [], "20": [], "21": [], "22": [], "23": []}, "add": ["banner login You are accessing a U.S. Government (USG) Information System", "banner login (IS) that is provided for USG- authorized use only. By using", "banner login this IS (which includes any device attached to this IS), you", "banner login consent to the following conditions: -The USG routinely", "banner login intercepts and monitors communications on this IS for", "banner login purposes including, but not limited to, penetration testing,", "banner login COMSEC monitoring, network operations and defense, personnel", "banner login misconduct (PM), law enforcement (LE), and", "banner login counterintelligence (CI) investigations. -At any time, the", "banner login USG may inspect and seize data stored on this IS.", "banner login -Communications using, or data stored on, this IS are not", "banner login private, are subject to routine monitoring, interception,", "banner login and search, and may be disclosed or used for any", "banner login USG-authorized purpose. -This IS includes security measures", "banner login (e.g., authentication and access controls) to protect USG", "banner login interests--not for your personal benefit or privacy.", "banner login -Notwithstanding the above, using this IS does not", "banner login constitute consent to PM, LE or CI investigative searching", "banner login or monitoring of the content of privileged communications,", "banner login or work product, related to personal representation or", "banner login services by attorneys, psychotherapists, or clergy, and", "banner login their assistants. Such communications and work product are", "banner login private and confidential. See User Agreement for details."], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000160"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_33_r_casa_nd_000160 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": [], "6": [], "7": [], "8": [], "9": [], "10": [], "11": [], "12": [], "13": [], "14": [], "15": [], "16": [], "17": [], "18": [], "19": [], "20": [], "21": [], "22": []}, "add": ["banner login You are accessing a U.S. Government (USG) Information System (IS) that is", "banner login provided for uSG-authorized use only. By using this IS (which includes any", "banner login device attached to this IS), you consent to the following conditions: -The USG", "banner login routinely intercepts and monitors communications on this IS for purposes", "banner login including, but not limited to, penetration testing, COMSEC monitoring, network", "banner login operations and defense, personnel misconduct (PM), law enforcement (LE), and", "banner login counterintelligence (CI) investigations. -At any time, the USG may inspect and", "banner login seize data stored on this IS. -Communications using, or data stored on, this", "banner login IS are not private, are subject to routine monitoring, interception, and", "banner login search, and may be disclosed or used for any USG-authorized purpose. -This IS", "banner login includes security measures (e.g., authentication and access controls) to", "banner login protect USG interests--not for your personal benefit or privacy.", "banner login -Notwithstanding the above, using this IS does not constitute consent to PM,", "banner login LE or CI investigative searching or monitoring of the content of privileged", "banner login communications, or work product, related to personal representation or", "banner login services by attorneys, psychotherapists, or clergy, and their assistants. Such", "banner login communications and work product are private and confidential. See User", "banner login Agreement for details."], "sset": {}, "sdel": []})
+test_probe_35_r_casa_nd_000160 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"6": [], "7": [], "8": [], "9": [], "10": [], "11": [], "12": [], "13": [], "14": [], "15": [], "16": [], "17": [], "18": [], "19": [], "20": [], "21": [], "22": [], "23": []}, "add": ["banner login You are accessing a U.S. Government (USG) Information System (IS) that is", "banner login provided for uSG-authorized use only. By using this IS (which includes any", "banner login device attached to this IS), you consent to the following conditions: -The USG", "banner login routinely intercepts and monitors communications on this IS for purposes", "banner login including, but not limited to, penetration testing, COMSEC monitoring, network", "banner login operations and defense, personnel misconduct (PM), law enforcement (LE), and", "banner login counterintelligence (CI) investigations. -At any time, the USG may inspect and", "banner login seize data stored on this IS. -Communications using, or data stored on, this", "banner login IS are not private, are subject to routine monitoring, interception, and", "banner login search, and may be disclosed or used for any USG-authorized purpose. -This IS", "banner login includes security measures (e.g., authentication and access controls) to", "banner login protect USG interests--not for your personal benefit or privacy.", "banner login -Notwithstanding the above, using this IS does not constitute consent to PM,", "banner login LE or CI investigative searching or monitoring of the content of privileged", "banner login communications, or work product, related to personal representation or", "banner login services by attorneys, psychotherapists, or clergy, and their assistants. Such", "banner login communications and work product are private and confidential. See User", "banner login Agreement for details."], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000160"
 	f.status == "Open"
 }
 
-test_probe_34_r_casa_nd_000160 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": [], "6": [], "7": [], "8": [], "9": [], "10": [], "11": [], "12": [], "13": [], "14": [], "15": [], "16": [], "17": [], "18": [], "19": [], "20": [], "21": [], "22": []}, "add": ["banner motd You are accessing a U.S. Government (USG) Information System (IS) that is", "banner motd provided for USG-authorized use only. By using this IS (which includes any", "banner motd device attached to this IS), you consent to the following conditions: -The USG", "banner motd routinely intercepts and monitors communications on this IS for purposes", "banner motd including, but not limited to, penetration testing, COMSEC monitoring, network", "banner motd operations and defense, personnel misconduct (PM), law enforcement (LE), and", "banner motd counterintelligence (CI) investigations. -At any time, the USG may inspect and", "banner motd seize data stored on this IS. -Communications using, or data stored on, this", "banner motd IS are not private, are subject to routine monitoring, interception, and", "banner motd search, and may be disclosed or used for any USG-authorized purpose. -This IS", "banner motd includes security measures (e.g., authentication and access controls) to", "banner motd protect USG interests--not for your personal benefit or privacy.", "banner motd -Notwithstanding the above, using this IS does not constitute consent to PM,", "banner motd LE or CI investigative searching or monitoring of the content of privileged", "banner motd communications, or work product, related to personal representation or", "banner motd services by attorneys, psychotherapists, or clergy, and their assistants. Such", "banner motd communications and work product are private and confidential. See User", "banner motd Agreement for details."], "sset": {}, "sdel": []})
+test_probe_36_r_casa_nd_000160 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"6": [], "7": [], "8": [], "9": [], "10": [], "11": [], "12": [], "13": [], "14": [], "15": [], "16": [], "17": [], "18": [], "19": [], "20": [], "21": [], "22": [], "23": []}, "add": ["banner motd You are accessing a U.S. Government (USG) Information System (IS) that is", "banner motd provided for USG-authorized use only. By using this IS (which includes any", "banner motd device attached to this IS), you consent to the following conditions: -The USG", "banner motd routinely intercepts and monitors communications on this IS for purposes", "banner motd including, but not limited to, penetration testing, COMSEC monitoring, network", "banner motd operations and defense, personnel misconduct (PM), law enforcement (LE), and", "banner motd counterintelligence (CI) investigations. -At any time, the USG may inspect and", "banner motd seize data stored on this IS. -Communications using, or data stored on, this", "banner motd IS are not private, are subject to routine monitoring, interception, and", "banner motd search, and may be disclosed or used for any USG-authorized purpose. -This IS", "banner motd includes security measures (e.g., authentication and access controls) to", "banner motd protect USG interests--not for your personal benefit or privacy.", "banner motd -Notwithstanding the above, using this IS does not constitute consent to PM,", "banner motd LE or CI investigative searching or monitoring of the content of privileged", "banner motd communications, or work product, related to personal representation or", "banner motd services by attorneys, psychotherapists, or clergy, and their assistants. Such", "banner motd communications and work product are private and confidential. See User", "banner motd Agreement for details."], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000160"
 	f.status == "Open"
 }
 
-test_probe_35_r_casa_nd_000430 if {
+test_probe_37_r_casa_nd_000430 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["telnet timeout 5"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000430"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_36_r_casa_nd_000430 if {
+test_probe_38_r_casa_nd_000430 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["telnet 2001:db8::/32 inside"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000430"
 	f.status == "Open"
 }
 
-test_probe_37_r_casa_nd_000430 if {
+test_probe_39_r_casa_nd_000430 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(_apply(green_fixture, {"rep": {}, "add": ["telnet 192.0.2.2 255.255.255.255 inside"], "sset": {}, "sdel": []}), {"declared": {"required_services": ["ssh", "http", "snmp", "telnet"]}})
 	some f in fs
 	f.stig_id == "CASA-ND-000430"
 	f.status == "Open"
 }
 
-test_probe_38_r_casa_nd_000430 if {
+test_probe_40_r_casa_nd_000430 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["dhcpd enable inside"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000430"
 	f.status == "Open"
 }
 
-test_probe_39_r_casa_nd_000430 if {
+test_probe_41_r_casa_nd_000430 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"attest": {"unnecessary_services_reviewed": "true"}})
 	some f in fs
 	f.stig_id == "CASA-ND-000430"
 	f.status == "Open"
 }
 
-test_probe_40_r_casa_nd_000450 if {
+test_probe_42_r_casa_nd_000450 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["username LASTRESORT attributes", " service-type admin"], "sset": {"username LASTRESORT attributes": ["service-type admin"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000450"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_41_r_casa_nd_000450 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"26": []}, "add": ["aaa authentication ssh console RADIUS_GROUP"], "sset": {}, "sdel": []})
+test_probe_43_r_casa_nd_000450 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"27": []}, "add": ["aaa authentication ssh console RADIUS_GROUP"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000450"
 	f.status == "Open"
 }
 
-test_probe_42_r_casa_nd_000470 if {
+test_probe_44_r_casa_nd_000470 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["ssh version 1"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000470"
 	f.status == "Open"
 }
 
-test_probe_43_r_casa_nd_001150 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption medium", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
-	some f in fs
-	f.stig_id == "CASA-ND-001150"
-	f.status == "Open"
-}
-
-test_probe_44_r_casa_nd_001150 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption custom aes256-ctr:3des-cbc", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
-	some f in fs
-	f.stig_id == "CASA-ND-001150"
-	f.status == "Open"
-}
-
 test_probe_45_r_casa_nd_001150 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption custom aes256-ctr:aes128-gcm", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["hostname example", "quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption medium", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
 	some f in fs
 	f.stig_id == "CASA-ND-001150"
-	f.status == "Not_a_Finding"
+	f.status == "Open"
 }
 
 test_probe_46_r_casa_nd_001150 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha1", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
-	some f in fs
-	f.stig_id == "CASA-ND-001150"
-	f.status == "Not_a_Finding"
-}
-
-test_probe_47_r_casa_nd_001150 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group1-sha1", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["hostname example", "quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption custom aes256-ctr:3des-cbc", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
 	some f in fs
 	f.stig_id == "CASA-ND-001150"
 	f.status == "Open"
 }
 
+test_probe_47_r_casa_nd_001150 if {
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["hostname example", "quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption custom aes256-ctr:aes128-gcm", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
+	some f in fs
+	f.stig_id == "CASA-ND-001150"
+	f.status == "Not_a_Finding"
+}
+
 test_probe_48_r_casa_nd_001150 if {
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["hostname example", "quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha1", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
+	some f in fs
+	f.stig_id == "CASA-ND-001150"
+	f.status == "Not_a_Finding"
+}
+
+test_probe_49_r_casa_nd_001150 if {
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["hostname example", "quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group1-sha1", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
+	some f in fs
+	f.stig_id == "CASA-ND-001150"
+	f.status == "Open"
+}
+
+test_probe_50_r_casa_nd_001150 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["telnet 192.0.2.2 255.255.255.255 inside"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001150"
 	f.status == "Open"
 }
 
-test_probe_49_r_casa_nd_001140 if {
+test_probe_51_r_casa_nd_001140 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["snmp-server community public"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001140"
 	f.status == "Open"
 }
 
-test_probe_50_r_casa_nd_000490 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"28": []}, "add": ["password-policy minimum-length 64"], "sset": {}, "sdel": []})
+test_probe_52_r_casa_nd_000490 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"29": []}, "add": ["password-policy minimum-length 64"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000490"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_51_r_casa_nd_000690 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 2", "console timeout 6", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
-	some f in fs
-	f.stig_id == "CASA-ND-000690"
-	f.status == "Open"
-}
-
-test_probe_52_r_casa_nd_000690 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 2", "console timeout 5", "http server idle-timeout 20", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
-	some f in fs
-	f.stig_id == "CASA-ND-000690"
-	f.status == "Open"
-}
-
 test_probe_53_r_casa_nd_000690 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(_apply(green_fixture, {"rep": {"23": []}, "add": [], "sset": {}, "sdel": []}), {"config_all": {"lines": ["quota management-session 2", "console timeout 5", "http server idle-timeout 20", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["hostname example", "quota management-session 2", "console timeout 6", "http server idle-timeout 5", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
 	some f in fs
 	f.stig_id == "CASA-ND-000690"
-	f.status == "Not_a_Finding"
+	f.status == "Open"
 }
 
 test_probe_54_r_casa_nd_000690 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["hostname example", "quota management-session 2", "console timeout 5", "http server idle-timeout 20", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
 	some f in fs
 	f.stig_id == "CASA-ND-000690"
 	f.status == "Open"
 }
 
-test_probe_55_r_casa_nd_000090 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["logging buffered debugging"], "sset": {}, "sdel": []})
+test_probe_55_r_casa_nd_000690 if {
+	fs := cisco_asa_ndm.core.findings with input as object.union(_apply(green_fixture, {"rep": {"24": []}, "add": [], "sset": {}, "sdel": []}), {"config_all": {"lines": ["hostname example", "quota management-session 2", "console timeout 5", "http server idle-timeout 20", "http server session-timeout 20", "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
 	some f in fs
-	f.stig_id == "CASA-ND-000090"
+	f.stig_id == "CASA-ND-000690"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_56_r_casa_nd_000090 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"0": []}, "add": [], "sset": {}, "sdel": []})
+test_probe_56_r_casa_nd_000690 if {
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["hostname example", "quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20", "ssh cipher encryption fips", "ssh cipher integrity fips", "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096", "logging flash-maximum-allocation 8192"]}})
 	some f in fs
-	f.stig_id == "CASA-ND-000090"
+	f.stig_id == "CASA-ND-000690"
 	f.status == "Open"
 }
 
-test_probe_57_r_casa_nd_000930 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"34": []}, "add": ["logging trap ALERTLIST", "logging list ALERTLIST level critical"], "sset": {}, "sdel": []})
+test_probe_57_r_casa_nd_000090 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": ["logging buffered debugging"], "sset": {}, "sdel": []})
 	some f in fs
-	f.stig_id == "CASA-ND-000930"
+	f.stig_id == "CASA-ND-000090"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_58_r_casa_nd_000930 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"34": []}, "add": ["logging trap ALERTLIST"], "sset": {}, "sdel": []})
+test_probe_58_r_casa_nd_000090 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"1": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
-	f.stig_id == "CASA-ND-000930"
+	f.stig_id == "CASA-ND-000090"
 	f.status == "Open"
 }
 
 test_probe_59_r_casa_nd_000930 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"34": []}, "add": ["logging trap ALERTLIST", "logging list ALERTLIST message 111008"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"35": []}, "add": ["logging trap ALERTLIST", "logging list ALERTLIST level critical"], "sset": {}, "sdel": []})
+	some f in fs
+	f.stig_id == "CASA-ND-000930"
+	f.status == "Not_a_Finding"
+}
+
+test_probe_60_r_casa_nd_000930 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"35": []}, "add": ["logging trap ALERTLIST"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000930"
 	f.status == "Open"
-}
-
-test_probe_60_r_casa_nd_001410 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"34": []}, "add": ["logging trap ALERTLIST", "logging list ALERTLIST message 111008"], "sset": {}, "sdel": []})
-	some f in fs
-	f.stig_id == "CASA-ND-001410"
-	f.status == "Not_a_Finding"
 }
 
 test_probe_61_r_casa_nd_000930 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"34": []}, "add": ["logging trap 2"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"35": []}, "add": ["logging trap ALERTLIST", "logging list ALERTLIST message 111008"], "sset": {}, "sdel": []})
+	some f in fs
+	f.stig_id == "CASA-ND-000930"
+	f.status == "Open"
+}
+
+test_probe_62_r_casa_nd_001410 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"35": []}, "add": ["logging trap ALERTLIST", "logging list ALERTLIST message 111008"], "sset": {}, "sdel": []})
+	some f in fs
+	f.stig_id == "CASA-ND-001410"
+	f.status == "Not_a_Finding"
+}
+
+test_probe_63_r_casa_nd_000930 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"35": []}, "add": ["logging trap 2"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000930"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_62_r_casa_nd_001410 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"0": []}, "add": [], "sset": {}, "sdel": []})
+test_probe_64_r_casa_nd_001410 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"1": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001410"
 	f.status == "Open"
 }
 
-test_probe_63_r_casa_nd_001410 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"36": []}, "add": ["logging host outside 192.0.2.10"], "sset": {}, "sdel": []})
+test_probe_65_r_casa_nd_001410 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"37": []}, "add": ["logging host outside 192.0.2.10"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001410"
 	f.status == "Open"
 }
 
-test_probe_64_r_casa_nd_000940 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"41": []}, "add": ["ntp server 192.0.2.20"], "sset": {}, "sdel": []})
+test_probe_66_r_casa_nd_000940 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"42": []}, "add": ["ntp server 192.0.2.20"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-000940"
 	f.status == "Open"
 }
 
-test_probe_65_r_casa_nd_000940 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(_apply(green_fixture, {"rep": {"41": []}, "add": [], "sset": {}, "sdel": []}), {"declared": {"firepower_chassis": true}, "attest": {"fxos_ntp_redundant_sources_verified": true}})
+test_probe_67_r_casa_nd_000940 if {
+	fs := cisco_asa_ndm.core.findings with input as object.union(_apply(green_fixture, {"rep": {"42": []}, "add": [], "sset": {}, "sdel": []}), {"declared": {"firepower_chassis": true}, "attest": {"fxos_ntp_redundant_sources_verified": true}})
 	some f in fs
 	f.stig_id == "CASA-ND-000940"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_66_r_casa_nd_000940 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(_apply(green_fixture, {"rep": {"41": []}, "add": [], "sset": {}, "sdel": []}), {"declared": {"firepower_chassis": "true"}, "attest": {"fxos_ntp_redundant_sources_verified": true}})
+test_probe_68_r_casa_nd_000940 if {
+	fs := cisco_asa_ndm.core.findings with input as object.union(_apply(green_fixture, {"rep": {"42": []}, "add": [], "sset": {}, "sdel": []}), {"declared": {"firepower_chassis": "true"}, "attest": {"fxos_ntp_redundant_sources_verified": true}})
 	some f in fs
 	f.stig_id == "CASA-ND-000940"
 	f.status == "Open"
 }
 
-test_probe_67_r_casa_nd_001080 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"39": []}, "add": ["ntp authentication-key 1 md5 8 ExampleKeyOnly=="], "sset": {}, "sdel": []})
+test_probe_69_r_casa_nd_001080 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"40": []}, "add": ["ntp authentication-key 1 md5 8 ExampleKeyOnly=="], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001080"
 	f.status == "Open"
 }
 
-test_probe_68_r_casa_nd_001080 if {
+test_probe_70_r_casa_nd_001080 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"39": []}, "add": [], "sset": {}, "sdel": []})
+	some f in fs
+	f.stig_id == "CASA-ND-001080"
+	f.status == "Open"
+}
+
+test_probe_71_r_casa_nd_001080 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"38": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001080"
 	f.status == "Open"
 }
 
-test_probe_69_r_casa_nd_001080 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"37": []}, "add": [], "sset": {}, "sdel": []})
-	some f in fs
-	f.stig_id == "CASA-ND-001080"
-	f.status == "Open"
-}
-
-test_probe_70_r_casa_nd_001050 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"44": []}, "add": ["snmp-server host inside 192.0.2.10"], "sset": {}, "sdel": []})
+test_probe_72_r_casa_nd_001050 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"45": []}, "add": ["snmp-server host inside 192.0.2.10"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001050"
 	f.status == "Open"
 }
 
-test_probe_71_r_casa_nd_001050 if {
+test_probe_73_r_casa_nd_001050 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["snmp-server group NETOPS2 v3 noauth"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001050"
 	f.status == "Open"
 }
 
-test_probe_72_r_casa_nd_001070 if {
+test_probe_74_r_casa_nd_001070 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["snmp-server group NETOPS2 v3 auth"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001070"
 	f.status == "Open"
 }
 
-test_probe_73_r_casa_nd_001070 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"43": []}, "add": ["snmp-server user FWADMIN NETOPS v3 engineID 80000009fe0123456789 encrypted auth sha 00:11:22:33 priv des 44:55:66:77"], "sset": {}, "sdel": []})
+test_probe_75_r_casa_nd_001070 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"44": []}, "add": ["snmp-server user FWADMIN NETOPS v3 engineID 80000009fe0123456789 encrypted auth sha 00:11:22:33 priv des 44:55:66:77"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001070"
 	f.status == "Open"
 }
 
-test_probe_74_r_casa_nd_001050 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"42": [], "43": [], "44": []}, "add": [], "sset": {}, "sdel": []})
+test_probe_76_r_casa_nd_001050 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"43": [], "44": [], "45": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001050"
 	f.status == "Not_Applicable"
 }
 
-test_probe_75_r_casa_nd_001180 if {
+test_probe_77_r_casa_nd_001180 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"facts": {"context_mode": "multiple"}, "declared": {"separate_idps": "true"}})
 	some f in fs
 	f.stig_id == "CASA-ND-001180"
 	f.status == "Open"
 }
 
-test_probe_76_r_casa_nd_001180 if {
+test_probe_78_r_casa_nd_001180 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"declared": {"separate_idps": null}})
 	some f in fs
 	f.stig_id == "CASA-ND-001180"
 	f.status == "Open"
 }
 
-test_probe_77_r_casa_nd_001180 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(_apply(green_fixture, {"rep": {"45": []}, "add": [], "sset": {}, "sdel": []}), {"facts": {"context_mode": "multiple"}, "declared": {"separate_idps": "yes"}})
+test_probe_79_r_casa_nd_001180 if {
+	fs := cisco_asa_ndm.core.findings with input as object.union(_apply(green_fixture, {"rep": {"46": []}, "add": [], "sset": {}, "sdel": []}), {"facts": {"context_mode": "multiple"}, "declared": {"separate_idps": "yes"}})
 	some f in fs
 	f.stig_id == "CASA-ND-001180"
 	f.status == "Open"
 }
 
-test_probe_78_r_casa_nd_001310 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"49": [], "50": []}, "add": ["aaa-server RADIUS_GROUP (outside) host 192.0.2.10", " key *****"], "sset": {"aaa-server RADIUS_GROUP (outside) host 192.0.2.10": ["key *****"]}, "sdel": ["aaa-server RADIUS_GROUP (inside) host 192.0.2.11"]})
-	some f in fs
-	f.stig_id == "CASA-ND-001310"
-	f.status == "Open"
-}
-
-test_probe_79_r_casa_nd_001310 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"26": []}, "add": ["aaa authentication ssh console LOCAL"], "sset": {}, "sdel": []})
-	some f in fs
-	f.stig_id == "CASA-ND-001310"
-	f.status == "Open"
-}
-
 test_probe_80_r_casa_nd_001310 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"46": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"50": [], "51": []}, "add": ["aaa-server RADIUS_GROUP (outside) host 192.0.2.10", " key *****"], "sset": {"aaa-server RADIUS_GROUP (outside) host 192.0.2.10": ["key *****"]}, "sdel": ["aaa-server RADIUS_GROUP (inside) host 192.0.2.11"]})
 	some f in fs
 	f.stig_id == "CASA-ND-001310"
 	f.status == "Open"
 }
 
-test_probe_81_r_casa_nd_001350 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"52": [" event syslog id 111001-111010"]}, "add": [], "sset": {"event manager applet BACKUP_CONFIG": ["event syslog id 111001-111010", "action 1 cli command \"copy /noconfirm startup-config scp://backup@192.0.2.30/asa.cfg\"", "action 2 syslog priority informational msg \"Configuration backup was executed\""]}, "sdel": []})
+test_probe_81_r_casa_nd_001310 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"27": []}, "add": ["aaa authentication ssh console LOCAL"], "sset": {}, "sdel": []})
 	some f in fs
-	f.stig_id == "CASA-ND-001350"
-	f.status == "Not_a_Finding"
+	f.stig_id == "CASA-ND-001310"
+	f.status == "Open"
 }
 
-test_probe_82_r_casa_nd_001350 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"52": [" event syslog id 111008"]}, "add": [], "sset": {"event manager applet BACKUP_CONFIG": ["event syslog id 111008", "action 1 cli command \"copy /noconfirm startup-config scp://backup@192.0.2.30/asa.cfg\"", "action 2 syslog priority informational msg \"Configuration backup was executed\""]}, "sdel": []})
+test_probe_82_r_casa_nd_001310 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"47": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
-	f.stig_id == "CASA-ND-001350"
+	f.stig_id == "CASA-ND-001310"
 	f.status == "Open"
 }
 
 test_probe_83_r_casa_nd_001350 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"53": [" action 1 cli command \"copy running-config disk0:/asa.cfg\""]}, "add": [], "sset": {"event manager applet BACKUP_CONFIG": ["event syslog id 111010", "action 1 cli command \"copy running-config disk0:/asa.cfg\"", "action 2 syslog priority informational msg \"Configuration backup was executed\""]}, "sdel": []})
-	some f in fs
-	f.stig_id == "CASA-ND-001350"
-	f.status == "Open"
-}
-
-test_probe_84_r_casa_nd_001350 if {
-	fs := cisco_asa_ndm.core.findings with input as object.union(_apply(green_fixture, {"rep": {"51": [], "52": [], "53": [], "54": []}, "add": [], "sset": {}, "sdel": ["event manager applet BACKUP_CONFIG"]}), {"attest": {"config_backup_by_management_tool": true}})
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"53": [" event syslog id 111001-111010"]}, "add": [], "sset": {"event manager applet BACKUP_CONFIG": ["event syslog id 111001-111010", "action 1 cli command \"copy /noconfirm startup-config scp://backup@192.0.2.30/asa.cfg\"", "action 2 syslog priority informational msg \"Configuration backup was executed\""]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001350"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_85_r_casa_nd_001370 if {
-	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"55": []}, "add": [], "sset": {}, "sdel": []})
+test_probe_84_r_casa_nd_001350 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"53": [" event syslog id 111008"]}, "add": [], "sset": {"event manager applet BACKUP_CONFIG": ["event syslog id 111008", "action 1 cli command \"copy /noconfirm startup-config scp://backup@192.0.2.30/asa.cfg\"", "action 2 syslog priority informational msg \"Configuration backup was executed\""]}, "sdel": []})
+	some f in fs
+	f.stig_id == "CASA-ND-001350"
+	f.status == "Open"
+}
+
+test_probe_85_r_casa_nd_001350 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"54": [" action 1 cli command \"copy running-config disk0:/asa.cfg\""]}, "add": [], "sset": {"event manager applet BACKUP_CONFIG": ["event syslog id 111010", "action 1 cli command \"copy running-config disk0:/asa.cfg\"", "action 2 syslog priority informational msg \"Configuration backup was executed\""]}, "sdel": []})
+	some f in fs
+	f.stig_id == "CASA-ND-001350"
+	f.status == "Open"
+}
+
+test_probe_86_r_casa_nd_001350 if {
+	fs := cisco_asa_ndm.core.findings with input as object.union(_apply(green_fixture, {"rep": {"52": [], "53": [], "54": [], "55": []}, "add": [], "sset": {}, "sdel": ["event manager applet BACKUP_CONFIG"]}), {"attest": {"config_backup_by_management_tool": true}})
+	some f in fs
+	f.stig_id == "CASA-ND-001350"
+	f.status == "Not_a_Finding"
+}
+
+test_probe_87_r_casa_nd_001370 if {
+	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"56": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001370"
 	f.status == "Not_Applicable"
 }
 
-test_probe_86_r_casa_nd_001370 if {
+test_probe_88_r_casa_nd_001370 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"facts": {"ca_certificates": [{"issuer_o": "Example Corp"}, {"trustpoint": "ASA_ID", "issuer_o": "U.S. Government"}]}})
 	some f in fs
 	f.stig_id == "CASA-ND-001370"
 	f.status == "Open"
 }
 
-test_probe_87_r_casa_nd_001370 if {
+test_probe_89_r_casa_nd_001370 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"declared": {"approved_ca_organizations": "U.S. Government"}})
 	some f in fs
 	f.stig_id == "CASA-ND-001370"
 	f.status == "Open"
 }
 
-test_probe_88_r_casa_nd_001420 if {
+test_probe_90_r_casa_nd_001420 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"facts": {"version": ["9.20(3)"]}})
 	some f in fs
 	f.stig_id == "CASA-ND-001420"

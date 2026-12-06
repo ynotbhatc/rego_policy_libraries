@@ -80,14 +80,14 @@
       "type": "string",
       "x-type-source": "fixture",
       "examples": [
-       "interface GigabitEthernet0/0"
+       "hostname example"
       ]
      },
      "examples": [
       [
+       "hostname example",
        "interface GigabitEthernet0/0",
-       " nameif outside",
-       " security-level 0"
+       " nameif outside"
       ]
      ]
     },

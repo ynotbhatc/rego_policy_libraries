@@ -493,6 +493,7 @@ green_fixture := {
 	},
 	"attest": {
 		"o365_ou_000006_junk_email_protection_level": true,
+		"outlook_client_not_used": false,
 	},
 }
 

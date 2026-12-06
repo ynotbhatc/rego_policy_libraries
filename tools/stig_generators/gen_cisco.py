@@ -38,7 +38,8 @@ INPUT CONTRACT (one evaluation per device)
                            (cisco.fmcansible fmc_configuration: accesspolicies, accessrules, intrusionpolicies,
                            filepolicies, syslogalerts, emailalerts, updates); shape in cisco_asa_rules.py.
 Fail-closed everywhere: a rule whose evidence is absent is Open with detail "<ID>: evidence missing — <path> not
-collected"; config absence checks require input.config.lines to be a non-empty list of strings.
+collected"; config absence checks require input.config.lines to be a non-empty list of strings carrying the
+"hostname <name>" line every NX-OS / ASA running config prints (anything else is evidence missing).
 """
 import difflib, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -229,6 +230,7 @@ def plus_attest(spec, key, what):
     return s
 
 
+HOSTNAME = "hostname example"
 MINCFG = [("mincfg",)]   # na_case: the green fixture with a minimal well-formed running config (no feature at all)
 MIN_EXPR = 'object.union(json.remove(green_fixture, ["config"]), {"config": {"lines": ["hostname example"], "sections": {}}})'
 EMPTY_EXPR = 'object.union(json.remove(green_fixture, ["config"]), {"config": {"lines": [], "sections": {}}})'
@@ -289,6 +291,9 @@ HELPERS = r'''
 _collected(path) if object.get(input, path, null) != null
 
 # running config: a non-empty list of strings, else undefined (every check reading it then fails)
+# and it must read as `show running-config` output: both NX-OS and ASA print an unindented "hostname <name>" line
+# in every running config, so a list without one (a fragment, an error message, another command's output) is not
+# a running config and leaves every rule reading it Open
 _cfg_lines := ls if {
 	ls := input.config.lines
 	is_array(ls)
@@ -296,9 +301,18 @@ _cfg_lines := ls if {
 	every l in ls {
 		is_string(l)
 	}
+	some h in ls
+	regex.match(`^hostname\s+\S+\s*$`, h)
 }
 
+# a collected input.config.lines that is not a well-formed running config counts as evidence missing
+_cfg_unusable := [] if _cfg_lines
+else := [] if not _collected(["config", "lines"])
+else := ["config.lines (not a well-formed running config: a non-empty list of strings with a hostname line)"]
+
+# block children: only beside a well-formed running config (the sections are parsed from it)
 _secs := s if {
+	_cfg_lines
 	s := input.config.sections
 	is_object(s)
 	every _, v in s {
@@ -568,6 +582,12 @@ def emit(key, P):
     cat = json.load(open(os.path.join(CATS, f"{key}.json")))
     by = {r["stig_id"]: r for r in cat["rules"]}
     rules = P["rules"]
+    # the sections are parsed from the running config: a rule (or N/A clause) reading them also needs the config
+    # lines, so that its well-formedness test (a hostname line) gates it and their absence is evidence missing
+    for s in rules.values():
+        for f in ("ev", "na_ev"):
+            if CFG_SECS in s[f] and CFG_LINES not in s[f]:
+                s[f] = [CFG_LINES] + list(s[f])
     missing = [sid for sid in rules if sid not in by]
     if missing:
         raise SystemExit(f"{key}: rule IDs not in the catalog: {missing}")
@@ -591,7 +611,7 @@ def emit(key, P):
             f"#   framework: stig_{key}", "#   source: disa", f"#   domains: {P['domains']}"]
 
     # green fixture
-    gm, gobj = {}, {}
+    gm, gobj = cfg(HOSTNAME), {}   # every running config carries its hostname line (the well-formedness test)
     for sid in sorted(rules):
         merge_cfg(gm, rules[sid]["green"])
         deep_merge(gobj, rules[sid]["obj"], sid)
@@ -638,8 +658,10 @@ def emit(key, P):
         lines.append(f"# {sid} | {r['vuln_id']} | {sev} | {s['kind']}")
         if s["comment"]:
             lines += ["# " + c for c in s["comment"].split("\n")]
-        lines += [f'missing_{i} := [concat(".", p) | some p in {rego_list(s["ev"])}; not _collected(p)]'
-                  if s["ev"] else f"missing_{i} := []", "", f"default {i} := false", ""]
+        miss = f'[concat(".", p) | some p in {rego_list(s["ev"])}; not _collected(p)]'
+        if CFG_LINES in s["ev"]:
+            miss = f"array.concat({miss}, _cfg_unusable)"
+        lines += [f"missing_{i} := {miss}" if s["ev"] else f"missing_{i} := []", "", f"default {i} := false", ""]
         # a rule reading the config requires it to be well formed (a list of strings / an object of string
         # lists), not only present, so that no absence or "every" check passes vacuously on malformed evidence
         guard = (["_cfg_lines"] if CFG_LINES in s["ev"] else []) + (["_secs"] if CFG_SECS in s["ev"] else [])
@@ -792,6 +814,33 @@ def emit(key, P):
         '\t"compliant": fully_compliant,', "}"]
     open(os.path.join(outdir, f"stig_{key}_complete.rego"), "w").write("\n".join(o) + "\n")
 
+    # a config without its hostname line is not `show running-config` output: every rule reading the config is Open
+    # with evidence missing (unless its N/A clause reads no config), and no feature-absent N/A is granted on it
+    cfg_rules = sorted(sid for sid, s in rules.items()
+                       if CFG_LINES in s["ev"] and (not s["na"] or CFG_LINES in s["na_ev"]))
+    na_cfg = sorted(sid for sid, s in rules.items() if s["na"] and CFG_LINES in s["na_ev"])
+    nohost = []
+    if cfg_rules:
+        nohost += ["# a running config without its hostname line is not well formed: rules reading it are Open, evidence missing",
+                   "test_config_without_hostname_line_leaves_config_rules_open if {",
+                   '\tg := object.union(green_fixture, {"config": {"lines": [l | some l in green_fixture.config.lines; '
+                   'not startswith(l, "hostname ")]}})',
+                   f"\tfs := {pkg}.core.findings with input as g",
+                   f"\tsids := {json.dumps(cfg_rules)}",
+                   "\tevery sid in sids {", "\t\tsome f in fs", "\t\tf.stig_id == sid", '\t\tf.status == "Open"',
+                   '\t\tcontains(f.detail, "evidence missing")', "\t}", "}", "",
+                   "test_hostname_line_must_name_the_device if {",
+                   '\tg := _apply(green_fixture, {"rep": {"0": ["hostname"]}, "add": [], "sset": {}, "sdel": []})',
+                   f"\tfs := {pkg}.core.findings with input as g",
+                   f"\tsids := {json.dumps(cfg_rules)}",
+                   "\tevery sid in sids {", "\t\tsome f in fs", "\t\tf.stig_id == sid", '\t\tf.status == "Open"', "\t}", "}", ""]
+    if na_cfg:
+        nohost += ["# the minimal N/A state without its hostname line: no rule is Not_Applicable or Not_a_Finding on it",
+                   "test_minimal_config_without_hostname_is_never_not_applicable if {",
+                   f"\tg := {MIN_EXPR.replace(json.dumps(HOSTNAME), json.dumps('version 9.3(8)'))}",
+                   f"\tfs := {pkg}.core.findings with input as g",
+                   f"\tsids := {json.dumps(na_cfg)}",
+                   "\tevery sid in sids {", "\t\tsome f in fs", "\t\tf.stig_id == sid", '\t\tf.status == "Open"', "\t}", "}", ""]
     gs = json.dumps(green, indent="\t").replace("\n", "\n\t")
     permset = "{" + ", ".join(f'"{p}"' for p in green_open) + "}" if green_open else "set()"
     t = [f"package stig.{pkg}_test", "", "import rego.v1", "", f"import data.stig.{pkg}", "",
@@ -821,7 +870,7 @@ def emit(key, P):
          f"\tcount(rep.rule_results) == {len(rules)}", "}", "",
          "test_main_partial_input_is_not_compliant if {",
          f'\trep := data.stig.{pkg}.main.compliance_report with input as {{"declared": {{}}}}',
-         "\trep.compliant == false", "\trep.facts_supplied == true", "}", ""] + tests
+         "\trep.compliant == false", "\trep.facts_supplied == true", "}", ""] + nohost + tests
     open(os.path.join(outdir, "tests", f"test_stig_{key}.rego"), "w").write("\n".join(t).rstrip() + "\n")
 
     mmeta = "\n".join(meta[:1] + [f'# title: "Wrapper exposing the {P["platform"]} STIG compliance report at the package path"'] + meta[2:])

@@ -28,6 +28,9 @@ PROBES = [(r, EMPTY, "Open") for r in ("CASA-ND-000090", "CASA-ND-000140", "CASA
     ("CASA-ND-001370", BADTYPE, "Open"),
     ("CASA-ND-000430", BADSECS, "Open"),
     ("CASA-ND-000010", ALL_BAD, "Open"),
+    # show running-config all without its hostname line is not a running config: Open, never a pass
+    ("CASA-ND-000010", [("obj", {"config_all": {"lines": CA[1:]}})], "Open"),
+    ("CASA-ND-000920", [("obj", {"config_all": {"lines": CA[1:]}})], "Open"),
     ("CASA-ND-000690", ALL_BAD, "Open"),
     ("CASA-ND-000920", ALL_BAD, "Open"),
     ("CASA-ND-000470", ALL_BAD, "Open"),
