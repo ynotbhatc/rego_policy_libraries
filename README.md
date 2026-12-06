@@ -101,6 +101,22 @@ A typical report:
 }
 ```
 
+## The compliance spine
+
+A technical check is run once and its result is reported against every standard that asks for the same control. The join is a shared set of NIST SP 800-53 controls, the **spine**, built from DISA's own identifiers and each publisher's own mapping. Nothing in it is mapped by hand.
+
+- **4,610 STIG rules on 23 platforms reach 65 base controls** in 11 families. When the library grew from 15 platforms to 23, the number of controls stayed at 65.
+- **Three controls are checked on every platform** (AU-12, CM-7, IA-5) and 14 on at least 20 of the 23.
+- **Frameworks on the spine:** NIST SP 800-53 baselines, FedRAMP Rev 5, GovRAMP, TX-RAMP, NIST SP 800-171 Rev 3, NIST CSF 2.0 and ISO/IEC 27001:2022, each through the map its publisher issues.
+- **One rule in every module that reads it:** a failed benchmark check fails the framework control, whatever is declared; a passed check is recorded and never turns a control into a pass.
+- **It is not full coverage.** The spine addresses 54 of the 177 base controls in the NIST Moderate baseline. The rest need evidence a configuration check cannot give.
+
+```
+RHEL-09-411075 (account lockout)  →  AC-7  →  NIST 800-53 AC-7 · FedRAMP AC-7 · 800-171 03.01.08 · CSF PR.AA-03 · ISO 27001 A.8.5
+```
+
+What is measured, which modules use it today and which do not yet: [docs/SPINE.md](docs/SPINE.md). Data, packages and provenance: [`crosswalk/README.md`](crosswalk/README.md).
+
 ## What's inside
 
 | Domain | Policies | Coverage |
@@ -111,7 +127,7 @@ A typical report:
 | **Regulatory Frameworks** | 417 | NIST (800-53, 800-171, CSF 2.0, AI RMF, SSDF, Zero Trust), ISO 27001 and 27701, SOC 2, PCI DSS, SOX, HIPAA, GDPR, CCPA, NERC CIP, IEC 62443, FedRAMP, GovRAMP (formerly StateRAMP), TX-RAMP, CMMC, CJIS, DORA, NIS2, NY DFS, SWIFT CSP, HITRUST, TISAX, COBIT, CIS Controls v8.1, UK Cyber Essentials, BSI C5, Essential Eight, MAS TRM, APRA CPS 234, HKMA, BNM RMiT, DPDP, CERT-In, METI, SAE AS9100D, and more |
 | **Enforcement** | 22 | Gates for Ansible, Terraform, Dockerfiles, Kubernetes admission, Git approvals, AAP jobs, CI/CD pipelines, SLSA supply chain |
 | **Governance** | 28 | AI agent authorisation, MCP tool calls, EU AI Act, ISO/IEC 42001 and 42005, OIDC tokens, FinOps tagging, estate continuity |
-| **Crosswalks** | 2 | STIG ↔ NIST 800-53 and framework-to-framework maps |
+| **Crosswalks** | 2 | The [compliance spine](docs/SPINE.md): STIG ↔ NIST 800-53 and framework-to-framework maps |
 | **Threat Detection** | 2 | Cryptocurrency miner indicators |
 
 Every framework, its path and what it covers: [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md). The directory layout and ways to load it: [docs/TAXONOMY.md](docs/TAXONOMY.md). Which version of each standard is implemented and when it is next expected to change: [STANDARDS_UPDATE_REGISTRY.md](STANDARDS_UPDATE_REGISTRY.md).
@@ -125,6 +141,7 @@ Every framework, its path and what it covers: [docs/FRAMEWORKS.md](docs/FRAMEWOR
 | Judging how far to trust a framework | The label table in [COVERAGE.md](COVERAGE.md): validated, partial or experimental, with the evidence |
 | Gating CI, Terraform, containers or Ansible | [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) and [`enforcement/`](enforcement/) |
 | Writing or fixing a policy | [CONTRIBUTING.md](CONTRIBUTING.md), [CLAUDE.md](CLAUDE.md) for the house rules, `make test` |
+| Reporting one assessment against several standards | [docs/SPINE.md](docs/SPINE.md): the shared 800-53 control spine, what it reaches and what it does not |
 | Preparing an audit or an authorisation package | [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md) for scope, the OSCAL exports below for evidence |
 | Using it from another engine or format | [`converters/`](converters/) |
 | Adopting a written policy (access control, incident response and more) | [`policy_documents/`](policy_documents/README.md): reference policies whose statements trace to NIST SP 800-53 controls, and through them to the checks above |
