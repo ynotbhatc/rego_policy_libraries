@@ -36,7 +36,9 @@ package stig.cisco_nx_os_switch_rtr.core
 # Open on the shared test fixture by design (tested with their own passing case): CISC-RT-000050.
 #
 # Input contract:
-#   input.config.lines / input.config.sections : `show running-config` (cisco.nxos.nxos_command), see gen_cisco.py
+#   REQUIRED COLLECTION COMMAND: `show running-config all` (cisco.nxos.nxos_command). Plain `show running-config` omits
+#   settings left at their default, and rules that read a default-valued line are then Open for missing evidence.
+#   input.config.lines / input.config.sections : `show running-config all` output, see gen_cisco.py
 #   input.facts.aaa_servers_online   : addresses of the AAA servers that answered (`show radius-server statistics` /
 #                                      `show tacacs-server statistics` via nxos_command, or `test aaa server ...`)
 #   input.facts.version              : NX-OS release (cisco.nxos.nxos_facts ansible_net_version, `show version`)

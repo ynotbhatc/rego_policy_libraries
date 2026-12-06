@@ -168,7 +168,13 @@ _family(ctrl) := split(ctrl, "-")[0]
 families_touched := {_family(c) | some c in evaluated_controls}
 
 # Supplied rules the crosswalk has no entry for: they cannot speak to any 800-53 control.
-unmapped_rules := {row[0] | some row in _rows; not _controls(row[0], row[2])}
+# _controls is undefined for a rule in neither table; this total form gives the empty list instead, so the test below
+# is a comparison of a defined value and not a negated call.
+_controls_or_none(rule, bench) := ctls if {
+	ctls := _controls(rule, bench)
+} else := []
+
+unmapped_rules := {row[0] | some row in _rows; count(_controls_or_none(row[0], row[2])) == 0}
 
 summary := {
 	"controls_evaluated": count(evaluated_controls),

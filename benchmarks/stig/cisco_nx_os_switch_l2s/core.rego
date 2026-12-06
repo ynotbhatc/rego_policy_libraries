@@ -34,7 +34,9 @@ package stig.cisco_nx_os_switch_l2s.core
 # evidence stays Open. Rules: CISC-L2-000020, CISC-L2-000030, CISC-L2-000080, CISC-L2-000090, CISC-L2-000100, CISC-L2-000120, CISC-L2-000130, CISC-L2-000140, CISC-L2-000150, CISC-L2-000160, CISC-L2-000190, CISC-L2-000230, CISC-L2-000250, CISC-L2-000260.
 #
 # Input contract:
-#   input.config.lines / input.config.sections : `show running-config` (cisco.nxos.nxos_command), see gen_cisco.py
+#   REQUIRED COLLECTION COMMAND: `show running-config all` (cisco.nxos.nxos_command). Plain `show running-config` omits
+#   settings left at their default, and rules that read a default-valued line are then Open for missing evidence.
+#   input.config.lines / input.config.sections : `show running-config all` output, see gen_cisco.py
 #   input.facts.aaa_servers_online   : addresses of the AAA servers that answered (`show radius-server statistics` /
 #                                      `show tacacs-server statistics` via nxos_command, or `test aaa server ...`)
 #   input.facts.version              : NX-OS release (cisco.nxos.nxos_facts ansible_net_version, `show version`)

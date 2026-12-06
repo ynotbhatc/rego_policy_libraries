@@ -27,6 +27,11 @@ package stig.ansible_automation_controller_ws.core
 # input.attest.<key> is true; Not_Applicable only on the NA clause's own explicit evidence.
 #
 # Input contract:
+#   TWO RULES OF THIS STIG DISAGREE ON ssl_protocols. APWS-AT-000030 accepts TLSv1.2 and/or TLSv1.3. APWS-AT-000900
+#   greps for exactly `ssl_protocols TLSv1.2;`. Each rule is implemented as DISA wrote it, so the only value that
+#   passes both is `ssl_protocols TLSv1.2;`. A host on `TLSv1.2 TLSv1.3` or `TLSv1.3` alone passes APWS-AT-000030 and
+#   is Open on APWS-AT-000900.
+#
 #   One evaluation per Automation Controller NGINX host (for containerized AAP, run the nginx commands inside the
 #   controller web container). Controller settings: as the Application Server STIG (keyed by setting name, from
 #   /api/v2/settings/<category>/ or the AAP 2.5+ /api/controller/v2/settings/ and /api/gateway/v1/settings/).
