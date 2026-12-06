@@ -1,0 +1,97 @@
+{
+  "site": {
+    "authoritative_listeners": [
+      "/Common/dns_listener"
+    ],
+    "roles": {
+      "authoritative_dns": true,
+      "dns_recursion": true
+    },
+    "approved_zone_transfer_clients": [
+      "/Common/ns_secondary"
+    ],
+    "zone_transfer_from_non_bigip": true,
+    "custom_root_hints": true
+  },
+  "bigip": {
+    "dns": {
+      "listeners": {
+        "/Common/dns_listener": {
+          "profile": "/Common/dns_auth"
+        }
+      },
+      "profiles": {
+        "/Common/dns_auth": {
+          "use_local_bind": "no",
+          "enable_cache": "no",
+          "enable_dnssec": "yes"
+        }
+      },
+      "dnssec_keys": {
+        "/Common/ksk_example": {
+          "key_type": "ksk",
+          "algorithm": "rsasha256",
+          "signature_validity_period": 604800
+        },
+        "/Common/zsk_example": {
+          "key_type": "zsk",
+          "algorithm": "rsasha256",
+          "signature_validity_period": 604800
+        }
+      },
+      "dnssec_zones": {
+        "example.com": {
+          "zone_signing_keys": [
+            "/Common/zsk_example"
+          ],
+          "key_signing_keys": [
+            "/Common/ksk_example"
+          ]
+        }
+      },
+      "nameservers": {
+        "/Common/ns_secondary": {
+          "tsig_key": "/Common/tsig_xfr"
+        }
+      },
+      "zones": {
+        "example.com": {
+          "transfer_clients": [
+            "/Common/ns_secondary"
+          ],
+          "server_tsig_key": "/Common/tsig_xfr"
+        }
+      },
+      "zonerunner_zones": [
+        "example.com"
+      ]
+    },
+    "ltm": {
+      "virtual_servers": {
+        "/Common/dns_listener_vs": {
+          "port": 53,
+          "ip_protocol": "udp"
+        }
+      }
+    },
+    "dos": {
+      "device_protection": {
+        "dns": {
+          "dynamic_signatures": "enabled",
+          "vectors": {
+            "tcp-syn-flood": {
+              "state": "mitigate"
+            },
+            "udp-flood": {
+              "state": "mitigate"
+            }
+          }
+        }
+      }
+    }
+  },
+  "collection_status": {
+    "zonerunner_zones": "ok",
+    "virtual_servers": "ok"
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "controller": {
+    "settings": {
+      "authentication": {
+        "SESSION_COOKIE_AGE": 900,
+        "SESSIONS_PER_USER": 5,
+        "DISABLE_LOCAL_AUTH": true,
+        "AUTH_BASIC_ENABLED": false,
+        "OAUTH2_PROVIDER": {
+          "ACCESS_TOKEN_EXPIRE_SECONDS": 31536000000,
+          "AUTHORIZATION_CODE_EXPIRE_SECONDS": 600,
+          "REFRESH_TOKEN_EXPIRE_SECONDS": 2628000
+        },
+        "ALLOW_OAUTH2_FOR_EXTERNAL_USERS": false,
+        "LOGIN_REDIRECT_OVERRIDE": "",
+        "SOCIAL_AUTH_ORGANIZATION_MAP": null,
+        "SOCIAL_AUTH_TEAM_MAP": null,
+        "SOCIAL_AUTH_USER_FIELDS": null
+      },
+      "system": {
+        "ACTIVITY_STREAM_ENABLED": true,
+        "ACTIVITY_STREAM_ENABLED_FOR_INVENTORY_SYNC": true,
+        "MANAGE_ORGANIZATION_AUTH": true,
+        "ORG_ADMINS_CAN_SEE_ALL_USERS": true
+      }
+    },
+    "databases": {
+      "default": {
+        "HOST": "db.example.com",
+        "PORT": "5432",
+        "OPTIONS": {
+          "sslmode": "verify-full"
+        }
+      }
+    },
+    "db_server_ssl": true,
+    "http_redirect_ping": {
+      "status": 301,
+      "location": "https://controller.example.com/api/v2/ping/"
+    },
+    "authenticators": [
+      {
+        "name": "Enterprise LDAP",
+        "type": "ansible_base.authentication.authenticator_plugins.ldap",
+        "enabled": true
+      }
+    ]
+  },
+  "org_policy": {
+    "max_sessions_per_user": 5
+  },
+  "nginx": {
+    "directives": [
+      {
+        "directive": "user",
+        "args": [
+          "nginx"
+        ],
+        "file": "/etc/nginx/nginx.conf"
+      },
+      {
+        "directive": "error_log",
+        "args": [
+          "/dev/stderr",
+          "warn"
+        ],
+        "file": "/etc/nginx/nginx.conf"
+      },
+      {
+        "directive": "include",
+        "args": [
+          "/etc/nginx/mime.types"
+        ],
+        "file": "/etc/nginx/nginx.conf"
+      },
+      {
+        "directive": "charset",
+        "args": [
+          "utf-8"
+        ],
+        "file": "/etc/nginx/nginx.conf"
+      },
+      {
+        "directive": "autoindex",
+        "args": [
+          "off"
+        ],
+        "file": "/etc/nginx/nginx.conf"
+      },
+      {
+        "directive": "listen",
+        "args": [
+          "192.0.2.10:443",
+          "ssl"
+        ],
+        "file": "/etc/nginx/nginx.conf"
+      },
+      {
+        "directive": "listen",
+        "args": [
+          "192.0.2.10:80"
+        ],
+        "file": "/etc/nginx/nginx.conf"
+      },
+      {
+        "directive": "ssl_certificate",
+        "args": [
+          "/etc/tower/tower.cert"
+        ],
+        "file": "/etc/nginx/nginx.conf"
+      },
+      {
+        "directive": "ssl_certificate_key",
+        "args": [
+          "/etc/tower/tower.key"
+        ],
+        "file": "/etc/nginx/nginx.conf"
+      },
+      {
+        "directive": "ssl_protocols",
+        "args": [
+          "TLSv1.2"
+        ],
+        "file": "/etc/nginx/nginx.conf"
+      },
+      {
+        "directive": "ssl_ciphers",
+        "args": [
+          "PROFILE=SYSTEM"
+        ],
+        "file": "/etc/nginx/nginx.conf"
+      },
+      {
+        "directive": "proxy_pass",
+        "args": [
+          "http://daphne"
+        ],
+        "file": "/etc/nginx/nginx.conf"
+      },
+      {
+        "directive": "uwsgi_pass",
+        "args": [
+          "uwsgi"
+        ],
+        "file": "/etc/nginx/nginx.conf"
+      }
+    ],
+    "servers": [
+      {
+        "listen": [
+          [
+            "192.0.2.10:80"
+          ]
+        ],
+        "return": [
+          "301",
+          "https://$host$request_uri"
+        ],
+        "rewrite": []
+      },
+      {
+        "listen": [
+          [
+            "192.0.2.10:443",
+            "ssl"
+          ]
+        ],
+        "return": null,
+        "rewrite": []
+      }
+    ],
+    "upstreams": {
+      "daphne": [
+        [
+          "unix:/var/run/tower/daphne.sock"
+        ]
+      ],
+      "uwsgi": [
+        [
+          "unix:/var/run/tower/uwsgi.sock"
+        ]
+      ]
+    },
+    "build_module_args": [
+      "http_ssl_module",
+      "http_v2_module",
+      "http_realip_module",
+      "http_gzip_static_module",
+      "http_stub_status_module",
+      "http_perl_module=dynamic",
+      "stream_ssl_module"
+    ],
+    "modules_path_entries": [],
+    "conf_path": "/etc/nginx/nginx.conf",
+    "conf_path_exists": true,
+    "mime_types": [
+      {
+        "type": "text/html",
+        "extensions": [
+          "html",
+          "htm"
+        ]
+      },
+      {
+        "type": "application/json",
+        "extensions": [
+          "json"
+        ]
+      }
+    ],
+    "service_user": "root",
+    "ssl_certificate_key_file": {
+      "path": "/etc/tower/tower.key",
+      "mode": "0600",
+      "owner": "root",
+      "group": "root"
+    }
+  },
+  "host": {
+    "aide": {
+      "check_rc": 0
+    },
+    "getent_passwd": {
+      "root": [
+        "x",
+        "0",
+        "0",
+        "root",
+        "/root",
+        "/bin/bash"
+      ],
+      "nginx": [
+        "x",
+        "990",
+        "988",
+        "Nginx web server",
+        "/var/lib/nginx",
+        "/sbin/nologin"
+      ],
+      "awx": [
+        "x",
+        "991",
+        "989",
+        "",
+        "/var/lib/awx",
+        "/bin/bash"
+      ]
+    },
+    "selinux": {
+      "status": "enabled",
+      "mode": "enforcing"
+    },
+    "sudo_privileged_users": [
+      "root"
+    ],
+    "tower_cookie_overrides": [],
+    "fstab": [
+      {
+        "src": "/dev/mapper/rhel-root",
+        "mountpoint": "/",
+        "fstype": "xfs"
+      },
+      {
+        "src": "/dev/mapper/vg-awxpublic",
+        "mountpoint": "/var/lib/awx/public",
+        "fstype": "xfs"
+      }
+    ],
+    "files": {
+      "/etc/nginx": {
+        "mode": "0755",
+        "owner": "root",
+        "group": "root"
+      },
+      "/etc/nginx/conf.d": {
+        "mode": "0755",
+        "owner": "root",
+        "group": "root"
+      },
+      "/etc/nginx/nginx.conf": {
+        "mode": "0644",
+        "owner": "root",
+        "group": "root"
+      },
+      "/usr/lib/systemd/system/nginx.service": {
+        "mode": "0644",
+        "owner": "root",
+        "group": "root"
+      },
+      "/var/lib/awx/public/static": {
+        "mode": "0755",
+        "owner": "root",
+        "group": "awx"
+      },
+      "/var/log/nginx": {
+        "mode": "0770",
+        "owner": "nginx",
+        "group": "root"
+      },
+      "/usr/lib/systemd/system/automation-controller.service": {
+        "mode": "0644",
+        "owner": "root",
+        "group": "root"
+      },
+      "/usr/lib/systemd/system/supervisord.service": {
+        "mode": "0644",
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    "nginx_conf_files": [
+      {
+        "path": "/etc/nginx/nginx.conf",
+        "mode": "0644",
+        "owner": "root",
+        "group": "root"
+      }
+    ],
+    "services": {
+      "automation-controller.service": {
+        "state": "running",
+        "status": "enabled"
+      },
+      "supervisord.service": {
+        "state": "running",
+        "status": "enabled"
+      },
+      "nginx.service": {
+        "state": "running",
+        "status": "enabled"
+      }
+    },
+    "supervisord_ini_files": [
+      {
+        "path": "/etc/supervisord.d/tower.ini",
+        "mode": "0644",
+        "owner": "root",
+        "group": "root"
+      }
+    ],
+    "supervisord_programs": {
+      "program:awx-dispatcher": {
+        "autostart": "true",
+        "autorestart": "true"
+      },
+      "program:awx-uwsgi": {
+        "autostart": "true",
+        "autorestart": "true"
+      },
+      "program:awx-daphne": {
+        "autostart": "true",
+        "autorestart": "true"
+      },
+      "program:awx-rsyslogd": {
+        "autostart": "true",
+        "autorestart": "true"
+      }
+    }
+  },
+  "collection_status": {
+    "sudo_privileged_users": "ok",
+    "tower_cookie_overrides": "ok",
+    "fstab": "ok",
+    "nginx_conf_files": "ok"
+  },
+  "attest": {
+    "nginx_host_update_source_and_30_day_cadence": true
+  }
+}

@@ -1,0 +1,1425 @@
+# METADATA
+# title: "DISA STIG — Juniper SRX Services Gateway IDPS Security Technical Implementation Guide"
+# custom:
+#   class: security
+#   framework: stig_juniper_srx_sg_idps
+#   source: disa
+#   domains: [network]
+package stig.juniper_srx_sg_idps.core
+
+# DISA STIG — Juniper SRX Services Gateway IDPS Security Technical Implementation Guide
+# V2R1 | Release: 1 Benchmark Date: 24 Jul 2024
+# 28 rules — every rule in the catalog (1 CAT I): 12 machine-checked,
+# 13 machine-checked plus an attestation, 3 attestation-only (DISA's check is a
+# documentation, interview or procedure review). IDs/severities/titles verified against the
+# DISA XCCDF catalog (tools/stig_generators/gen_juniper.py; regenerate, don't hand-edit).
+# FAIL-CLOSED: a rule whose evidence is absent is Open with detail
+# "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
+# input.attest.<key> is true. Input contract (gen_juniper.py docstring):
+#   Juniper input contract (one evaluation per device):
+#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
+#                                    `show configuration | display inheritance no-comments | display json`
+#                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
+#                                    config_format=json). display inheritance resolves apply-groups, so settings
+#                                    that live in groups are seen; without it they are not (and the rule fails).
+#                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
+#                                    may be numbers or decimal strings (converted, never defaulted). Elements
+#                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
+#     input.collection_status.config : "ok" when the WHOLE tree was fetched (not one hierarchy)
+#     input.declared.<key>         : site facts the configuration cannot reveal (named per rule in the module):
+#                                    aaa_broker_assigns_authorization (bool), max_concurrent_management_sessions
+#                                    (number documented in the SSP), ntp_fips_auth_unsupported (bool),
+#                                    management_interfaces (list of interface names), and the per-STIG keys listed
+#                                    in each module header
+#     input.attest.<key>           : organizational attestations (see each rule)
+#   SRX IDPS declared facts: outbound_zones (zone names, VPN zones included)
+
+import rego.v1
+
+# ── shared helpers ─────────────────────────────────────────────────────────────────────────────
+# evidence present: the value exists at the path (an explicit null counts as not collected)
+_collected(path) if object.get(input, path, null) != null
+
+_cfg := input.config if is_object(input.config)
+
+# the collector fetched the whole configuration tree (needed wherever absence is what passes)
+_full if input.collection_status.config == "ok"
+
+# ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
+# _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
+# ("@": {"inactive": true} on a container, "@<leaf>": {"inactive": true} beside a leaf) is not
+# configured, so the value is undefined.
+_get(obj, path) := v if {
+	v := object.get(obj, path, null)
+	v != null
+	every i in numbers.range(0, count(path) - 1) {
+		not _inactive_step(obj, array.slice(path, 0, i), path[i])
+	}
+}
+
+_inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [concat("", ["@", key]), "inactive"]), false) == true
+
+_inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [key, "@", "inactive"]), false) == true
+
+_at(path) := _get(_cfg, path)
+
+# a Junos presence flag: [null] in display json (true / {} also accepted)
+_flagval(v) if v == [null]
+
+_flagval(v) if v == true
+
+_flagval(v) if is_object(v)
+
+_on(path) if _flagval(_at(path))
+
+_on_in(obj, path) if _flagval(_get(obj, path))
+
+_set(path) if _at(path)
+
+# active entries of a named list (Junos lists of objects with "name"); [] when the list is absent,
+# undefined when the value is not a list (wrong type fails closed)
+_entries_in(obj, path) := [e | some e in _raw_list(obj, path); is_object(e); not _entry_inactive(e)]
+
+_entries(path) := _entries_in(_cfg, path)
+
+_raw_list(obj, path) := v if {
+	v := _get(obj, path)
+	is_array(v)
+}
+
+_raw_list(obj, path) := [] if not _get(obj, path)
+
+_entry_inactive(e) if object.get(e, ["@", "inactive"], false) == true
+
+# a leaf-list of strings (one string accepted as a list of one)
+_strs_in(obj, path) := v if {
+	v := _get(obj, path)
+	is_array(v)
+	count(v) > 0
+	every x in v {
+		is_string(x)
+	}
+}
+
+_strs_in(obj, path) := [v] if {
+	v := _get(obj, path)
+	is_string(v)
+	v != ""
+}
+
+_strs(path) := _strs_in(_cfg, path)
+
+_subset_of(path, allowed) if {
+	vs := _strs(path)
+	every x in vs {
+		x in allowed
+	}
+}
+
+# numbers: Junos JSON may give integers as numbers or decimal strings; anything else is undefined
+_num(v) := v if is_number(v)
+
+_num(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^[0-9]+$`, v)
+}
+
+_n(path) := _num(_at(path))
+
+_n_in(obj, path) := _num(_get(obj, path))
+
+_str(path) := v if {
+	v := _at(path)
+	is_string(v)
+}
+
+_str_in(obj, path) := v if {
+	v := _get(obj, path)
+	is_string(v)
+}
+
+_name(e) := sprintf("%v", [e.name])
+
+# ── syslog ─────────────────────────────────────────────────────────────────────────────────────
+_syslog_hosts := [h | some h in _entries(["system", "syslog", "host"]); not _name(h) in {"other-routing-engine", "scc-master"}]
+
+_syslog_files := _entries(["system", "syslog", "file"])
+
+_syslog_dests := array.concat(_syslog_hosts, _syslog_files)
+
+# destination d records facility fac at severity info or more verbose (facility "any" covers all)
+_logs(d, fac) if {
+	some c in _entries_in(d, ["contents"])
+	_name(c) in {fac, "any"}
+	_sev_info(c)
+}
+
+_sev_info(c) if {
+	some s in ["info", "any"]
+	_on_in(c, [s])
+}
+
+# destination d records the audit facilities (any, or authorization + change-log + interactive-commands)
+_audit_dest(d) if _logs_exact(d, "any")
+
+_audit_dest(d) if {
+	every f in ["authorization", "change-log", "interactive-commands"] {
+		_logs(d, f)
+	}
+}
+
+_logs_exact(d, fac) if {
+	some c in _entries_in(d, ["contents"])
+	_name(c) == fac
+	_sev_info(c)
+}
+
+_some_dest_logs(fac) if {
+	some d in _syslog_dests
+	_logs(d, fac)
+}
+
+_logging_enabled if _some_dest_logs("any")
+
+_audit_hosts := [h | some h in _syslog_hosts; _audit_dest(h)]
+
+# ── login ──────────────────────────────────────────────────────────────────────────────────────
+_builtin_classes := {"super-user", "operator", "read-only", "unauthorized"}
+
+_classes := _entries(["system", "login", "class"])
+
+_class_names := {_name(c) | some c in _classes}
+
+_users := _entries(["system", "login", "user"])
+
+# every account is assigned a login class (a configured class or a Junos predefined class)
+_users_have_class if {
+	is_object(_at(["system", "login"]))
+	every u in _users {
+		cl := _str_in(u, ["class"])
+		cl in (_class_names | _builtin_classes)
+	}
+}
+
+# every login class has an idle-timeout from 1 to <mx> minutes, and every account uses a configured class
+# (predefined classes carry no idle-timeout)
+_idle_timeout_le(mx) if {
+	count(_classes) > 0
+	every c in _classes {
+		t := _n_in(c, ["idle-timeout"])
+		t >= 1
+		t <= mx
+	}
+	every u in _users {
+		_str_in(u, ["class"]) in _class_names
+	}
+}
+
+_local_users := [u | some u in _users; _get(u, ["authentication"])]
+
+# the stored password hashes are not MD5-crypt ($1$) and no plain-text form is held
+_no_md5_hashes if {
+	every u in _users {
+		not _md5_or_plain(object.get(u, "authentication", {}))
+	}
+	not _md5_or_plain(object.get(_cfg, ["system", "root-authentication"], {}))
+}
+
+_md5_or_plain(a) if startswith(a["encrypted-password"], "$1$")
+
+_md5_or_plain(a) if a["plain-text-password-value"]
+
+_md5_or_plain(a) if a["plain-text-password"]
+
+# ── AAA ────────────────────────────────────────────────────────────────────────────────────────
+_aaa_kinds := {"radius": "radius-server", "tacplus": "tacplus-server"}
+
+_aaa_configured if {
+	some k in object.keys(_aaa_kinds)
+	count(_entries(["system", _aaa_kinds[k]])) > 0
+}
+
+# the authentication order puts an external server first and that server type is configured
+_aaa_first if {
+	order := _strs(["system", "authentication-order"])
+	k := order[0]
+	k in object.keys(_aaa_kinds)
+	count(_entries(["system", _aaa_kinds[k]])) > 0
+}
+
+# ── SSH / SNMP / NTP ───────────────────────────────────────────────────────────────────────────
+_ssh_v2_only if {
+	vs := _strs(["system", "services", "ssh", "protocol-version"])
+	every v in vs {
+		v == "v2"
+	}
+}
+
+_snmp_used if count(_entries(["snmp", "community"])) > 0
+
+_snmp_used if count(_entries(["snmp", "v3", "usm", "local-engine", "user"])) > 0
+
+_snmp_used if count(_entries(["snmp", "trap-group"])) > 0
+
+_snmp_used if _set(["snmp", "v3", "usm", "remote-engine"])
+
+_sha_auth := {"authentication-sha", "authentication-sha224", "authentication-sha256", "authentication-sha384", "authentication-sha512"}
+
+# no SNMPv1/v2c: no community, no trap-group (v1/v2c traps), and every v3 target-parameters uses the v3
+# message-processing model at security-level authentication or privacy
+_snmp_no_v1v2 if {
+	count(_entries(["snmp", "community"])) == 0
+	count(_entries(["snmp", "trap-group"])) == 0
+	every tp in _entries(["snmp", "v3", "target-parameters"]) {
+		_str_in(tp, ["parameters", "message-processing-model"]) == "v3"
+		_str_in(tp, ["parameters", "security-level"]) in {"authentication", "privacy"}
+	}
+}
+
+# SNMP, when used, is SNMPv3 only and every USM user authenticates with an HMAC-SHA family protocol
+_snmp_v3_sha if {
+	_snmp_no_v1v2
+	users := _entries(["snmp", "v3", "usm", "local-engine", "user"])
+	count(users) > 0
+	every u in users {
+		some k in _sha_auth
+		_get(u, [k])
+		not _get(u, ["authentication-md5"])
+		not _get(u, ["authentication-none"])
+	}
+}
+
+_snmp_ok_if_used if {
+	_full
+	not _snmp_used
+}
+
+_snmp_ok_if_used if _snmp_v3_sha
+
+_ntp_servers := _entries(["system", "ntp", "server"])
+
+_ntp_keys := _entries(["system", "ntp", "authentication-key"])
+
+_ntp_trusted := {sprintf("%v", [k]) | some k in object.get(_cfg, ["system", "ntp", "trusted-key"], [])}
+
+# every NTP server is authenticated with a trusted key of an allowed type
+_ntp_authenticated(types) if {
+	count(_ntp_servers) > 0
+	every s in _ntp_servers {
+		k := sprintf("%v", [_get(s, ["key"])])
+		k in _ntp_trusted
+		some key in _ntp_keys
+		_name(key) == k
+		_str_in(key, ["type"]) in types
+	}
+}
+
+# ── interfaces / filters ───────────────────────────────────────────────────────────────────────
+_ifaces := _entries(["interfaces", "interface"])
+
+_units(i) := _entries_in(i, ["unit"])
+
+# input filter names on a unit for a family (filter input X, or input-list [..])
+_in_filters(u, fam) := {f |
+	some f in _filter_refs(_get(u, ["family", fam, "filter"]))
+}
+
+_filter_refs(fl) := {x | some x in array.concat(_ref_one(fl), _strs_or_empty(fl, ["input-list"]))}
+
+_strs_or_empty(obj, path) := v if v := _strs_in(obj, path)
+
+else := []
+
+_ref_one(fl) := [v] if {
+	v := _get(fl, ["input", "filter-name"])
+	is_string(v)
+} else := [v] if {
+	v := _get(fl, ["input"])
+	is_string(v)
+} else := []
+
+_fw_filters(fam) := {_name(f) | some f in array.concat(_entries(["firewall", "family", fam, "filter"]), _fam_legacy(fam))}
+
+_fam_legacy("inet") := _entries(["firewall", "filter"])
+
+_fam_legacy(fam) := [] if fam != "inet"
+
+# ── DoD Notice and Consent banner (system login message), compared on letters and digits only ──
+# (literal "\n" escapes become spaces first, so formatting, punctuation and case do not matter)
+_banner_norm(s) := regex.replace(lower(replace(s, "\\n", " ")), `[^a-z0-9]`, "")
+
+_dod_banner := _banner_norm("You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions: -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations. -At any time, the USG may inspect and seize data stored on this IS. -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose. -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy. -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.")
+
+_banner_ok(path) if _banner_norm(_str(path)) == _dod_banner
+
+# ── SRX zones, screens, policies ───────────────────────────────────────────────────────────────
+_zones := _entries(["security", "zones", "security-zone"])
+
+_zone_named(n) := z if {
+	some z in _zones
+	_name(z) == n
+}
+
+_screens := {_name(s) | some s in _entries(["security", "screen", "ids-option"])}
+
+_zone_screened(n) if _str_in(_zone_named(n), ["screen"]) in _screens
+
+_contexts := _entries(["security", "policies", "policy"])
+
+# every security policy, with its zone context ("" for global policies)
+_policies := array.concat(
+	[[_str_in(c, ["from-zone-name"]), _str_in(c, ["to-zone-name"]), p] | some c in _contexts; some p in _entries_in(c, ["policy"])],
+	[["", "", p] | some p in _entries(["security", "policies", "global", "policy"])],
+)
+
+_policy_logs(p) if _get(p, ["then", "log"])
+
+_zone_has_policy(n, side) if {
+	some x in _policies
+	x[side] == n
+}
+
+_decl_list(k) := v if {
+	v := input.declared[k]
+	is_array(v)
+}
+
+_service_names_in(holder) := {_name(s) | some s in _entries_in(holder, ["host-inbound-traffic", "system-services"])}
+
+_zone_service_names_all := {n |
+	some z in _zones
+	some holder in array.concat([z], _entries_in(z, ["interfaces"]))
+	some n in _service_names_in(holder)
+}
+
+# IDP policies in force: security idp active-policy / default-policy, and every idp-policy a security policy applies
+_appsvc(p) := object.get(p, ["then", "permit", "application-services"], {})
+
+_policy_idp_names := {n |
+	some x in _policies
+	n := _str_in(_appsvc(x[2]), ["idp-policy"])
+}
+
+_idp_bound(x) if _str_in(_appsvc(x[2]), ["idp-policy"])
+
+_idp_bound(x) if _on_in(_appsvc(x[2]), ["idp"])
+
+_idp_active_names := {n | some k in ["active-policy", "default-policy"]; n := _str(["security", "idp", k])} | _policy_idp_names
+
+_idp_active := [p | some p in _entries(["security", "idp", "idp-policy"]); _name(p) in _idp_active_names]
+
+_idp_rules := [r | some p in _idp_active; some r in _entries_in(p, ["rulebase-ips", "rule"])]
+
+# an active IDP policy with rules exists and some security policy applies IDP (bound to a zone pair)
+_idp_in_force if {
+	count(_idp_rules) > 0
+	some x in _policies
+	_idp_bound(x)
+}
+
+_action(r) := k if {
+	a := _get(r, ["then", "action"])
+	is_object(a)
+	some k in object.keys(a)
+	k != "@"
+}
+
+_blocking := {"drop-packet", "drop-connection", "close-client", "close-server", "close-client-and-server"}
+
+_rule_alerts(r) if _get(r, ["then", "notification", "log-attacks", "alert"])
+
+_rule_signature(r) if {
+	some k in ["predefined-attacks", "predefined-attack-groups", "custom-attacks", "custom-attack-groups", "dynamic-attack-groups"]
+	_get(r, ["match", "attacks", k])
+}
+
+_anomaly_names := {_name(a) | some a in _entries(["security", "idp", "custom-attack"]); _get(a, ["attack-type", "anomaly"])}
+
+_rule_anomaly(r) if {
+	some n in _strs_in(r, ["match", "attacks", "custom-attacks"])
+	n in _anomaly_names
+}
+
+_rule_anomaly(r) if {
+	some n in _strs_in(r, ["match", "attacks", "predefined-attack-groups"])
+	contains(lower(n), "anomal")
+}
+
+_zone_idp(n) if {
+	some x in _policies
+	x[1] == n
+	_idp_bound(x)
+}
+
+# JUSX-IP-000001 | V-214610 | CAT II | machine
+# reads: security.alarms.potential-violation.idp
+missing_r_jusx_ip_000001 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000001 := false
+
+r_jusx_ip_000001 if {
+	count(missing_r_jusx_ip_000001) == 0
+	_on(["security", "alarms", "potential-violation", "idp"])
+}
+
+status_r_jusx_ip_000001 := "Not_a_Finding" if r_jusx_ip_000001
+
+else := "Open"
+
+detail_r_jusx_ip_000001 := "JUSX-IP-000001: Not_a_Finding" if r_jusx_ip_000001
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000001", concat(", ", missing_r_jusx_ip_000001)]) if count(missing_r_jusx_ip_000001) > 0
+
+else := "JUSX-IP-000001: check failed — security alarms potential-violation idp must be set"
+
+finding_r_jusx_ip_000001 := {
+	"vuln_id": "V-214610",
+	"stig_id": "JUSX-IP-000001",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must provide audit record generation capability for detecting events based on implementation of policy filters, rules, and signatures.",
+	"check_type": "machine",
+	"status": status_r_jusx_ip_000001,
+	"detail": detail_r_jusx_ip_000001,
+}
+
+# JUSX-IP-000002 | V-214611 | CAT II | attestation
+missing_r_jusx_ip_000002 := []
+
+default r_jusx_ip_000002 := false
+
+r_jusx_ip_000002 if {
+	count(missing_r_jusx_ip_000002) == 0
+	input.attest.idp_policies_block_ppsm_restricted_traffic == true
+}
+
+status_r_jusx_ip_000002 := "Not_a_Finding" if r_jusx_ip_000002
+
+else := "Open"
+
+detail_r_jusx_ip_000002 := "JUSX-IP-000002: Not_a_Finding" if r_jusx_ip_000002
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000002", concat(", ", missing_r_jusx_ip_000002)]) if count(missing_r_jusx_ip_000002) > 0
+
+else := "JUSX-IP-000002: not attested — input.attest.idp_policies_block_ppsm_restricted_traffic must be true (security/IDP policies block or restrict the traffic the PPSM CAL and vulnerability assessments identify as harmful)"
+
+finding_r_jusx_ip_000002 := {
+	"vuln_id": "V-214611",
+	"stig_id": "JUSX-IP-000002",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must enforce approved authorizations by restricting or blocking the flow of harmful or suspicious communications traffic within the network as defined in the PPSM CAL and vuln",
+	"check_type": "attestation",
+	"status": status_r_jusx_ip_000002,
+	"detail": detail_r_jusx_ip_000002,
+}
+
+# JUSX-IP-000003 | V-214612 | CAT II | machine
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000003 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000003 := false
+
+r_jusx_ip_000003 if {
+	count(missing_r_jusx_ip_000003) == 0
+	_idp_in_force
+	every r in _idp_rules {
+		not _action(r) in {"no-action", "ignore-connection"}
+	}
+}
+
+status_r_jusx_ip_000003 := "Not_a_Finding" if r_jusx_ip_000003
+
+else := "Open"
+
+detail_r_jusx_ip_000003 := "JUSX-IP-000003: Not_a_Finding" if r_jusx_ip_000003
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000003", concat(", ", missing_r_jusx_ip_000003)]) if count(missing_r_jusx_ip_000003) > 0
+
+else := "JUSX-IP-000003: check failed — active IDP rulebases must not use no-action or ignore-connection"
+
+finding_r_jusx_ip_000003 := {
+	"vuln_id": "V-214612",
+	"stig_id": "JUSX-IP-000003",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must restrict or block harmful or suspicious communications traffic between interconnected networks based on attribute- and content-based inspection of the source, destination",
+	"check_type": "machine",
+	"status": status_r_jusx_ip_000003,
+	"detail": detail_r_jusx_ip_000003,
+}
+
+# JUSX-IP-000004 | V-214613 | CAT II | machine
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000004 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000004 := false
+
+r_jusx_ip_000004 if {
+	count(missing_r_jusx_ip_000004) == 0
+	_idp_in_force
+	every r in _idp_rules {
+		_str_in(r, ["then", "severity"])
+	}
+}
+
+status_r_jusx_ip_000004 := "Not_a_Finding" if r_jusx_ip_000004
+
+else := "Open"
+
+detail_r_jusx_ip_000004 := "JUSX-IP-000004: Not_a_Finding" if r_jusx_ip_000004
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000004", concat(", ", missing_r_jusx_ip_000004)]) if count(missing_r_jusx_ip_000004) > 0
+
+else := "JUSX-IP-000004: check failed — every active IDP rule must set a severity"
+
+finding_r_jusx_ip_000004 := {
+	"vuln_id": "V-214613",
+	"stig_id": "JUSX-IP-000004",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must provide audit record generation with a configurable severity and escalation level capability.",
+	"check_type": "machine",
+	"status": status_r_jusx_ip_000004,
+	"detail": detail_r_jusx_ip_000004,
+}
+
+# JUSX-IP-000005 | V-214614 | CAT II | machine
+# reads: security policies to-zone application-services idp-policy, security.idp
+missing_r_jusx_ip_000005 := [concat(".", p) | some p in [["config"], ["declared", "outbound_zones"]]; not _collected(p)]
+
+default r_jusx_ip_000005 := false
+
+r_jusx_ip_000005 if {
+	count(missing_r_jusx_ip_000005) == 0
+	count(_decl_list("outbound_zones")) > 0
+	every n in _decl_list("outbound_zones") {
+		_zone_idp(n)
+	}
+}
+
+status_r_jusx_ip_000005 := "Not_a_Finding" if r_jusx_ip_000005
+
+else := "Open"
+
+detail_r_jusx_ip_000005 := "JUSX-IP-000005: Not_a_Finding" if r_jusx_ip_000005
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000005", concat(", ", missing_r_jusx_ip_000005)]) if count(missing_r_jusx_ip_000005) > 0
+
+else := "JUSX-IP-000005: check failed — every declared outbound zone (including VPN zones) must be the to-zone of a security policy applying IDP"
+
+finding_r_jusx_ip_000005 := {
+	"vuln_id": "V-214614",
+	"stig_id": "JUSX-IP-000005",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must block outbound traffic containing known and unknown DoS attacks by ensuring that rules are applied to outbound communications traffic.",
+	"check_type": "machine",
+	"status": status_r_jusx_ip_000005,
+	"detail": detail_r_jusx_ip_000005,
+}
+
+# JUSX-IP-000006 | V-214615 | CAT II | machine
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000006 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000006 := false
+
+r_jusx_ip_000006 if {
+	count(missing_r_jusx_ip_000006) == 0
+	_idp_in_force
+	some r in _idp_rules
+	_rule_signature(r)
+}
+
+status_r_jusx_ip_000006 := "Not_a_Finding" if r_jusx_ip_000006
+
+else := "Open"
+
+detail_r_jusx_ip_000006 := "JUSX-IP-000006: Not_a_Finding" if r_jusx_ip_000006
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000006", concat(", ", missing_r_jusx_ip_000006)]) if count(missing_r_jusx_ip_000006) > 0
+
+else := "JUSX-IP-000006: check failed — an active, zone-bound IDP rule must match signature attack objects"
+
+finding_r_jusx_ip_000006 := {
+	"vuln_id": "V-214615",
+	"stig_id": "JUSX-IP-000006",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must block outbound traffic containing known and unknown DoS attacks by ensuring that signature-based objects are applied to outbound communications traffic.",
+	"check_type": "machine",
+	"status": status_r_jusx_ip_000006,
+	"detail": detail_r_jusx_ip_000006,
+}
+
+# JUSX-IP-000007 | V-214616 | CAT II | machine
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000007 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000007 := false
+
+r_jusx_ip_000007 if {
+	count(missing_r_jusx_ip_000007) == 0
+	_idp_in_force
+	some r in _idp_rules
+	_rule_anomaly(r)
+}
+
+status_r_jusx_ip_000007 := "Not_a_Finding" if r_jusx_ip_000007
+
+else := "Open"
+
+detail_r_jusx_ip_000007 := "JUSX-IP-000007: Not_a_Finding" if r_jusx_ip_000007
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000007", concat(", ", missing_r_jusx_ip_000007)]) if count(missing_r_jusx_ip_000007) > 0
+
+else := "JUSX-IP-000007: check failed — an active, zone-bound IDP rule must match anomaly attack objects"
+
+finding_r_jusx_ip_000007 := {
+	"vuln_id": "V-214616",
+	"stig_id": "JUSX-IP-000007",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must block outbound traffic containing known and unknown DoS attacks by ensuring that anomaly-based attack objects are applied to outbound communications traffic.",
+	"check_type": "machine",
+	"status": status_r_jusx_ip_000007,
+	"detail": detail_r_jusx_ip_000007,
+}
+
+# JUSX-IP-000008 | V-214617 | CAT II | machine
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000008 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000008 := false
+
+r_jusx_ip_000008 if {
+	count(missing_r_jusx_ip_000008) == 0
+	_idp_in_force
+	some r in _idp_rules
+	_rule_signature(r)
+}
+
+status_r_jusx_ip_000008 := "Not_a_Finding" if r_jusx_ip_000008
+
+else := "Open"
+
+detail_r_jusx_ip_000008 := "JUSX-IP-000008: Not_a_Finding" if r_jusx_ip_000008
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000008", concat(", ", missing_r_jusx_ip_000008)]) if count(missing_r_jusx_ip_000008) > 0
+
+else := "JUSX-IP-000008: check failed — an active, zone-bound IDP rule must match signature attack objects"
+
+finding_r_jusx_ip_000008 := {
+	"vuln_id": "V-214617",
+	"stig_id": "JUSX-IP-000008",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must detect, at a minimum, mobile code that is unsigned or exhibiting unusual behavior, has not undergone a risk assessment, or is prohibited for use based on a risk assessmen",
+	"check_type": "machine",
+	"status": status_r_jusx_ip_000008,
+	"detail": detail_r_jusx_ip_000008,
+}
+
+# JUSX-IP-000009 | V-214618 | CAT II | machine
+# reads: security policies to-zone application-services idp-policy, security.idp
+missing_r_jusx_ip_000009 := [concat(".", p) | some p in [["config"], ["declared", "outbound_zones"]]; not _collected(p)]
+
+default r_jusx_ip_000009 := false
+
+r_jusx_ip_000009 if {
+	count(missing_r_jusx_ip_000009) == 0
+	count(_decl_list("outbound_zones")) > 0
+	every n in _decl_list("outbound_zones") {
+		_zone_idp(n)
+	}
+	_idp_in_force
+	some r in _idp_rules
+	_rule_signature(r)
+	some r2 in _idp_rules
+	_rule_anomaly(r2)
+}
+
+status_r_jusx_ip_000009 := "Not_a_Finding" if r_jusx_ip_000009
+
+else := "Open"
+
+detail_r_jusx_ip_000009 := "JUSX-IP-000009: Not_a_Finding" if r_jusx_ip_000009
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000009", concat(", ", missing_r_jusx_ip_000009)]) if count(missing_r_jusx_ip_000009) > 0
+
+else := "JUSX-IP-000009: check failed — every declared outbound zone must apply IDP, with signature and anomaly attack objects in force"
+
+finding_r_jusx_ip_000009 := {
+	"vuln_id": "V-214618",
+	"stig_id": "JUSX-IP-000009",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must block any prohibited mobile code at the enclave boundary when it is detected.",
+	"check_type": "machine",
+	"status": status_r_jusx_ip_000009,
+	"detail": detail_r_jusx_ip_000009,
+}
+
+# JUSX-IP-000010 | V-214619 | CAT I | attestation
+missing_r_jusx_ip_000010 := []
+
+default r_jusx_ip_000010 := false
+
+r_jusx_ip_000010 if {
+	count(missing_r_jusx_ip_000010) == 0
+	input.attest.idp_security_package_current == true
+}
+
+status_r_jusx_ip_000010 := "Not_a_Finding" if r_jusx_ip_000010
+
+else := "Open"
+
+detail_r_jusx_ip_000010 := "JUSX-IP-000010: Not_a_Finding" if r_jusx_ip_000010
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000010", concat(", ", missing_r_jusx_ip_000010)]) if count(missing_r_jusx_ip_000010) > 0
+
+else := "JUSX-IP-000010: not attested — input.attest.idp_security_package_current must be true (show security idp security-package-version matches the latest available and approved release)"
+
+finding_r_jusx_ip_000010 := {
+	"vuln_id": "V-214619",
+	"stig_id": "JUSX-IP-000010",
+	"severity": "CAT I",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must install updates for predefined signature objects, applications signatures, IDPS policy templates, and device software when new releases are available in accordance with o",
+	"check_type": "attestation",
+	"status": status_r_jusx_ip_000010,
+	"detail": detail_r_jusx_ip_000010,
+}
+
+# JUSX-IP-000011 | V-214620 | CAT II | machine+attestation
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000011 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000011 := false
+
+r_jusx_ip_000011 if {
+	count(missing_r_jusx_ip_000011) == 0
+	_idp_in_force
+	every r in _idp_rules {
+		_action(r) in _blocking
+	}
+	input.attest.idp_blocks_db_code_injection == true
+}
+
+status_r_jusx_ip_000011 := "Not_a_Finding" if r_jusx_ip_000011
+
+else := "Open"
+
+detail_r_jusx_ip_000011 := "JUSX-IP-000011: Not_a_Finding" if r_jusx_ip_000011
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000011", concat(", ", missing_r_jusx_ip_000011)]) if count(missing_r_jusx_ip_000011) > 0
+
+else := "JUSX-IP-000011: check failed — active IDP rules must block (drop/close); and input.attest.idp_blocks_db_code_injection must be true (an attack group or rule blocks code injection attacks against databases)"
+
+finding_r_jusx_ip_000011 := {
+	"vuln_id": "V-214620",
+	"stig_id": "JUSX-IP-000011",
+	"severity": "CAT II",
+	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against data storage objects, including, at a minimum, databases, database records, q",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ip_000011,
+	"detail": detail_r_jusx_ip_000011,
+}
+
+# JUSX-IP-000012 | V-214621 | CAT II | machine+attestation
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000012 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000012 := false
+
+r_jusx_ip_000012 if {
+	count(missing_r_jusx_ip_000012) == 0
+	_idp_in_force
+	every r in _idp_rules {
+		_action(r) in _blocking
+	}
+	input.attest.idp_blocks_app_code_injection == true
+}
+
+status_r_jusx_ip_000012 := "Not_a_Finding" if r_jusx_ip_000012
+
+else := "Open"
+
+detail_r_jusx_ip_000012 := "JUSX-IP-000012: Not_a_Finding" if r_jusx_ip_000012
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000012", concat(", ", missing_r_jusx_ip_000012)]) if count(missing_r_jusx_ip_000012) > 0
+
+else := "JUSX-IP-000012: check failed — active IDP rules must block (drop/close); and input.attest.idp_blocks_app_code_injection must be true (an attack group or rule blocks code injection attacks against applications)"
+
+finding_r_jusx_ip_000012 := {
+	"vuln_id": "V-214621",
+	"stig_id": "JUSX-IP-000012",
+	"severity": "CAT II",
+	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against application objects, including, at a minimum, application URLs and applicatio",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ip_000012,
+	"detail": detail_r_jusx_ip_000012,
+}
+
+# JUSX-IP-000013 | V-214622 | CAT II | machine+attestation
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000013 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000013 := false
+
+r_jusx_ip_000013 if {
+	count(missing_r_jusx_ip_000013) == 0
+	_idp_in_force
+	every r in _idp_rules {
+		_action(r) in _blocking
+	}
+	input.attest.idp_blocks_sql_injection == true
+}
+
+status_r_jusx_ip_000013 := "Not_a_Finding" if r_jusx_ip_000013
+
+else := "Open"
+
+detail_r_jusx_ip_000013 := "JUSX-IP-000013: Not_a_Finding" if r_jusx_ip_000013
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000013", concat(", ", missing_r_jusx_ip_000013)]) if count(missing_r_jusx_ip_000013) > 0
+
+else := "JUSX-IP-000013: check failed — active IDP rules must block (drop/close); and input.attest.idp_blocks_sql_injection must be true (an attack group or rule blocks SQL injection attacks against data storage objects)"
+
+finding_r_jusx_ip_000013 := {
+	"vuln_id": "V-214622",
+	"stig_id": "JUSX-IP-000013",
+	"severity": "CAT II",
+	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, an",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ip_000013,
+	"detail": detail_r_jusx_ip_000013,
+}
+
+# JUSX-IP-000014 | V-214623 | CAT II | machine+attestation
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000014 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000014 := false
+
+r_jusx_ip_000014 if {
+	count(missing_r_jusx_ip_000014) == 0
+	_idp_in_force
+	some r in _idp_rules
+	_rule_signature(r)
+	input.attest.idp_detects_db_code_injection == true
+}
+
+status_r_jusx_ip_000014 := "Not_a_Finding" if r_jusx_ip_000014
+
+else := "Open"
+
+detail_r_jusx_ip_000014 := "JUSX-IP-000014: Not_a_Finding" if r_jusx_ip_000014
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000014", concat(", ", missing_r_jusx_ip_000014)]) if count(missing_r_jusx_ip_000014) > 0
+
+else := "JUSX-IP-000014: check failed — an active, zone-bound IDP rule must match attack objects; and input.attest.idp_detects_db_code_injection must be true (an attack group or rule monitors code injection against data storage objects)"
+
+finding_r_jusx_ip_000014 := {
+	"vuln_id": "V-214623",
+	"stig_id": "JUSX-IP-000014",
+	"severity": "CAT II",
+	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against data storage objects, including, at a minimum, databases, database records, qu",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ip_000014,
+	"detail": detail_r_jusx_ip_000014,
+}
+
+# JUSX-IP-000015 | V-214624 | CAT II | machine+attestation
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000015 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000015 := false
+
+r_jusx_ip_000015 if {
+	count(missing_r_jusx_ip_000015) == 0
+	_idp_in_force
+	some r in _idp_rules
+	_rule_signature(r)
+	input.attest.idp_detects_app_code_injection == true
+}
+
+status_r_jusx_ip_000015 := "Not_a_Finding" if r_jusx_ip_000015
+
+else := "Open"
+
+detail_r_jusx_ip_000015 := "JUSX-IP-000015: Not_a_Finding" if r_jusx_ip_000015
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000015", concat(", ", missing_r_jusx_ip_000015)]) if count(missing_r_jusx_ip_000015) > 0
+
+else := "JUSX-IP-000015: check failed — an active, zone-bound IDP rule must match attack objects; and input.attest.idp_detects_app_code_injection must be true (an attack group or rule monitors code injection against application objects)"
+
+finding_r_jusx_ip_000015 := {
+	"vuln_id": "V-214624",
+	"stig_id": "JUSX-IP-000015",
+	"severity": "CAT II",
+	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against application objects, including, at a minimum, application URLs and application",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ip_000015,
+	"detail": detail_r_jusx_ip_000015,
+}
+
+# JUSX-IP-000016 | V-214625 | CAT II | machine+attestation
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000016 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000016 := false
+
+r_jusx_ip_000016 if {
+	count(missing_r_jusx_ip_000016) == 0
+	_idp_in_force
+	some r in _idp_rules
+	_rule_signature(r)
+	input.attest.idp_detects_sql_injection == true
+}
+
+status_r_jusx_ip_000016 := "Not_a_Finding" if r_jusx_ip_000016
+
+else := "Open"
+
+detail_r_jusx_ip_000016 := "JUSX-IP-000016: Not_a_Finding" if r_jusx_ip_000016
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000016", concat(", ", missing_r_jusx_ip_000016)]) if count(missing_r_jusx_ip_000016) > 0
+
+else := "JUSX-IP-000016: check failed — an active, zone-bound IDP rule must match attack objects; and input.attest.idp_detects_sql_injection must be true (an attack group or rule monitors SQL injection against data storage objects)"
+
+finding_r_jusx_ip_000016 := {
+	"vuln_id": "V-214625",
+	"stig_id": "JUSX-IP-000016",
+	"severity": "CAT II",
+	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, and",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ip_000016,
+	"detail": detail_r_jusx_ip_000016,
+}
+
+# JUSX-IP-000017 | V-214626 | CAT II | machine
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000017 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000017 := false
+
+r_jusx_ip_000017 if {
+	count(missing_r_jusx_ip_000017) == 0
+	_idp_in_force
+	some r in _idp_rules
+	_rule_anomaly(r)
+}
+
+status_r_jusx_ip_000017 := "Not_a_Finding" if r_jusx_ip_000017
+
+else := "Open"
+
+detail_r_jusx_ip_000017 := "JUSX-IP-000017: Not_a_Finding" if r_jusx_ip_000017
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000017", concat(", ", missing_r_jusx_ip_000017)]) if count(missing_r_jusx_ip_000017) > 0
+
+else := "JUSX-IP-000017: check failed — an active, zone-bound IDP rule must match anomaly attack objects"
+
+finding_r_jusx_ip_000017 := {
+	"vuln_id": "V-214626",
+	"stig_id": "JUSX-IP-000017",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must protect against or limit the effects of known and unknown types of Denial of Service (DoS) attacks by employing rate-based attack prevention behavior analysis.",
+	"check_type": "machine",
+	"status": status_r_jusx_ip_000017,
+	"detail": detail_r_jusx_ip_000017,
+}
+
+# JUSX-IP-000018 | V-214627 | CAT II | machine
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000018 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000018 := false
+
+r_jusx_ip_000018 if {
+	count(missing_r_jusx_ip_000018) == 0
+	_idp_in_force
+	some r in _idp_rules
+	_rule_anomaly(r)
+}
+
+status_r_jusx_ip_000018 := "Not_a_Finding" if r_jusx_ip_000018
+
+else := "Open"
+
+detail_r_jusx_ip_000018 := "JUSX-IP-000018: Not_a_Finding" if r_jusx_ip_000018
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000018", concat(", ", missing_r_jusx_ip_000018)]) if count(missing_r_jusx_ip_000018) > 0
+
+else := "JUSX-IP-000018: check failed — an active, zone-bound IDP rule must match anomaly attack objects"
+
+finding_r_jusx_ip_000018 := {
+	"vuln_id": "V-214627",
+	"stig_id": "JUSX-IP-000018",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must protect against or limit the effects of known and unknown types of Denial of Service (DoS) attacks by employing anomaly-based detection.",
+	"check_type": "machine",
+	"status": status_r_jusx_ip_000018,
+	"detail": detail_r_jusx_ip_000018,
+}
+
+# JUSX-IP-000019 | V-214628 | CAT II | machine+attestation
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000019 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000019 := false
+
+r_jusx_ip_000019 if {
+	count(missing_r_jusx_ip_000019) == 0
+	_idp_in_force
+	some r in _idp_rules
+	_rule_signature(r)
+	input.attest.idp_detects_flood_and_dos == true
+}
+
+status_r_jusx_ip_000019 := "Not_a_Finding" if r_jusx_ip_000019
+
+else := "Open"
+
+detail_r_jusx_ip_000019 := "JUSX-IP-000019: Not_a_Finding" if r_jusx_ip_000019
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000019", concat(", ", missing_r_jusx_ip_000019)]) if count(missing_r_jusx_ip_000019) > 0
+
+else := "JUSX-IP-000019: check failed — an active, zone-bound IDP rule must match attack objects; and input.attest.idp_detects_flood_and_dos must be true (an attack group or rule detects flood and DoS attacks)"
+
+finding_r_jusx_ip_000019 := {
+	"vuln_id": "V-214628",
+	"stig_id": "JUSX-IP-000019",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must protect against or limit the effects of known types of Denial of Service (DoS) attacks by employing signatures.",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ip_000019,
+	"detail": detail_r_jusx_ip_000019,
+}
+
+# JUSX-IP-000023 | V-214629 | CAT II | machine+attestation
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000023 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000023 := false
+
+r_jusx_ip_000023 if {
+	count(missing_r_jusx_ip_000023) == 0
+	_idp_in_force
+	some r in _idp_rules
+	_rule_signature(r)
+	_rule_alerts(r)
+	input.attest.idp_detects_compromise_with_alert == true
+}
+
+status_r_jusx_ip_000023 := "Not_a_Finding" if r_jusx_ip_000023
+
+else := "Open"
+
+detail_r_jusx_ip_000023 := "JUSX-IP-000023: Not_a_Finding" if r_jusx_ip_000023
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000023", concat(", ", missing_r_jusx_ip_000023)]) if count(missing_r_jusx_ip_000023) > 0
+
+else := "JUSX-IP-000023: check failed — an active IDP rule matching attack objects must raise an alert (notification log-attacks alert); and input.attest.idp_detects_compromise_with_alert must be true (the alerting rules cover intrusion events indicating compromise)"
+
+finding_r_jusx_ip_000023 := {
+	"vuln_id": "V-214629",
+	"stig_id": "JUSX-IP-000023",
+	"severity": "CAT II",
+	"rule_title": "The IDPS must send an alert to, at a minimum, the ISSO and ISSM when intrusion detection events are detected that indicate a compromise or potential for compromise.",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ip_000023,
+	"detail": detail_r_jusx_ip_000023,
+}
+
+# JUSX-IP-000024 | V-214630 | CAT II | machine+attestation
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000024 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000024 := false
+
+r_jusx_ip_000024 if {
+	count(missing_r_jusx_ip_000024) == 0
+	_idp_in_force
+	some r in _idp_rules
+	_rule_signature(r)
+	_rule_alerts(r)
+	input.attest.idp_detects_root_level_intrusion_with_alert == true
+}
+
+status_r_jusx_ip_000024 := "Not_a_Finding" if r_jusx_ip_000024
+
+else := "Open"
+
+detail_r_jusx_ip_000024 := "JUSX-IP-000024: Not_a_Finding" if r_jusx_ip_000024
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000024", concat(", ", missing_r_jusx_ip_000024)]) if count(missing_r_jusx_ip_000024) > 0
+
+else := "JUSX-IP-000024: check failed — an active IDP rule matching attack objects must raise an alert (notification log-attacks alert); and input.attest.idp_detects_root_level_intrusion_with_alert must be true (the alerting rules cover root-level intrusion attacks)"
+
+finding_r_jusx_ip_000024 := {
+	"vuln_id": "V-214630",
+	"stig_id": "JUSX-IP-000024",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must generate an alert to, at a minimum, the ISSO and ISSM when root-level intrusion events that provide unauthorized privileged access are detected.",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ip_000024,
+	"detail": detail_r_jusx_ip_000024,
+}
+
+# JUSX-IP-000025 | V-214631 | CAT II | machine+attestation
+# reads: security.alarms.potential-violation.idp
+missing_r_jusx_ip_000025 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000025 := false
+
+r_jusx_ip_000025 if {
+	count(missing_r_jusx_ip_000025) == 0
+	_on(["security", "alarms", "potential-violation", "idp"])
+	input.attest.idp_alarms_notify_isso_issm == true
+}
+
+status_r_jusx_ip_000025 := "Not_a_Finding" if r_jusx_ip_000025
+
+else := "Open"
+
+detail_r_jusx_ip_000025 := "JUSX-IP-000025: Not_a_Finding" if r_jusx_ip_000025
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000025", concat(", ", missing_r_jusx_ip_000025)]) if count(missing_r_jusx_ip_000025) > 0
+
+else := "JUSX-IP-000025: check failed — security alarms potential-violation idp must be set; and input.attest.idp_alarms_notify_isso_issm must be true (potential-violation IDP alarms notify the ISSO and ISSM)"
+
+finding_r_jusx_ip_000025 := {
+	"vuln_id": "V-214631",
+	"stig_id": "JUSX-IP-000025",
+	"severity": "CAT II",
+	"rule_title": "The IDPS must send an alert to, at a minimum, the ISSO and ISSM when DoS incidents are detected.",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ip_000025,
+	"detail": detail_r_jusx_ip_000025,
+}
+
+# JUSX-IP-000026 | V-214632 | CAT II | machine
+# reads: security.idp.security-package.automatic
+missing_r_jusx_ip_000026 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000026 := false
+
+r_jusx_ip_000026 if {
+	count(missing_r_jusx_ip_000026) == 0
+	_on(["security", "idp", "security-package", "automatic", "enable"])
+}
+
+status_r_jusx_ip_000026 := "Not_a_Finding" if r_jusx_ip_000026
+
+else := "Open"
+
+detail_r_jusx_ip_000026 := "JUSX-IP-000026: Not_a_Finding" if r_jusx_ip_000026
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000026", concat(", ", missing_r_jusx_ip_000026)]) if count(missing_r_jusx_ip_000026) > 0
+
+else := "JUSX-IP-000026: check failed — security idp security-package automatic enable must be set"
+
+finding_r_jusx_ip_000026 := {
+	"vuln_id": "V-214632",
+	"stig_id": "JUSX-IP-000026",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must automatically install updates to signature definitions.",
+	"check_type": "machine",
+	"status": status_r_jusx_ip_000026,
+	"detail": detail_r_jusx_ip_000026,
+}
+
+# JUSX-IP-000027 | V-214633 | CAT II | machine+attestation
+# reads: security.idp.dynamic-attack-group[]
+missing_r_jusx_ip_000027 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000027 := false
+
+r_jusx_ip_000027 if {
+	count(missing_r_jusx_ip_000027) == 0
+	count(_entries(["security", "idp", "dynamic-attack-group"])) > 0
+	input.attest.dynamic_attack_group_covers_malicious_code_files == true
+}
+
+status_r_jusx_ip_000027 := "Not_a_Finding" if r_jusx_ip_000027
+
+else := "Open"
+
+detail_r_jusx_ip_000027 := "JUSX-IP-000027: Not_a_Finding" if r_jusx_ip_000027
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000027", concat(", ", missing_r_jusx_ip_000027)]) if count(missing_r_jusx_ip_000027) > 0
+
+else := "JUSX-IP-000027: check failed — a security idp dynamic-attack-group must be configured; and input.attest.dynamic_attack_group_covers_malicious_code_files must be true (the dynamic attack group includes malicious-code attack categories for files from external sources)"
+
+finding_r_jusx_ip_000027 := {
+	"vuln_id": "V-214633",
+	"stig_id": "JUSX-IP-000027",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must perform real-time monitoring of files from external sources at network entry/exit points.",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ip_000027,
+	"detail": detail_r_jusx_ip_000027,
+}
+
+# JUSX-IP-000028 | V-214634 | CAT II | machine+attestation
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000028 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000028 := false
+
+r_jusx_ip_000028 if {
+	count(missing_r_jusx_ip_000028) == 0
+	_idp_in_force
+	some r in _idp_rules
+	_action(r) in _blocking
+	input.attest.malicious_code_rules_drop_or_terminate == true
+}
+
+status_r_jusx_ip_000028 := "Not_a_Finding" if r_jusx_ip_000028
+
+else := "Open"
+
+detail_r_jusx_ip_000028 := "JUSX-IP-000028: Not_a_Finding" if r_jusx_ip_000028
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000028", concat(", ", missing_r_jusx_ip_000028)]) if count(missing_r_jusx_ip_000028) > 0
+
+else := "JUSX-IP-000028: check failed — an active IDP rule must drop the packet/connection or close the session; and input.attest.malicious_code_rules_drop_or_terminate must be true (every rule detecting malicious code uses drop-packet, drop-connection or session termination)"
+
+finding_r_jusx_ip_000028 := {
+	"vuln_id": "V-214634",
+	"stig_id": "JUSX-IP-000028",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must drop packets or disconnect the connection when malicious code is detected.",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ip_000028,
+	"detail": detail_r_jusx_ip_000028,
+}
+
+# JUSX-IP-000029 | V-214635 | CAT II | machine+attestation
+# reads: security.idp, security policies application-services
+missing_r_jusx_ip_000029 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000029 := false
+
+r_jusx_ip_000029 if {
+	count(missing_r_jusx_ip_000029) == 0
+	_idp_in_force
+	some r in _idp_rules
+	_rule_alerts(r)
+	input.attest.malicious_code_rules_alert == true
+}
+
+status_r_jusx_ip_000029 := "Not_a_Finding" if r_jusx_ip_000029
+
+else := "Open"
+
+detail_r_jusx_ip_000029 := "JUSX-IP-000029: Not_a_Finding" if r_jusx_ip_000029
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000029", concat(", ", missing_r_jusx_ip_000029)]) if count(missing_r_jusx_ip_000029) > 0
+
+else := "JUSX-IP-000029: check failed — an active IDP rule must carry the alert option; and input.attest.malicious_code_rules_alert must be true (every rule detecting malicious code carries the alert option)"
+
+finding_r_jusx_ip_000029 := {
+	"vuln_id": "V-214635",
+	"stig_id": "JUSX-IP-000029",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must send an immediate alert to, at a minimum, the Security Control Auditor (SCA) when malicious code is detected.",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ip_000029,
+	"detail": detail_r_jusx_ip_000029,
+}
+
+# JUSX-IP-000030 | V-214636 | CAT II | attestation
+missing_r_jusx_ip_000030 := []
+
+default r_jusx_ip_000030 := false
+
+r_jusx_ip_000030 if {
+	count(missing_r_jusx_ip_000030) == 0
+	input.attest.all_licenses_active == true
+}
+
+status_r_jusx_ip_000030 := "Not_a_Finding" if r_jusx_ip_000030
+
+else := "Open"
+
+detail_r_jusx_ip_000030 := "JUSX-IP-000030: Not_a_Finding" if r_jusx_ip_000030
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000030", concat(", ", missing_r_jusx_ip_000030)]) if count(missing_r_jusx_ip_000030) > 0
+
+else := "JUSX-IP-000030: not attested — input.attest.all_licenses_active must be true (show system license shows idp-sig and every other license unexpired)"
+
+finding_r_jusx_ip_000030 := {
+	"vuln_id": "V-214636",
+	"stig_id": "JUSX-IP-000030",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must have only active Juniper Networks licenses.",
+	"check_type": "attestation",
+	"status": status_r_jusx_ip_000030,
+	"detail": detail_r_jusx_ip_000030,
+}
+
+# JUSX-IP-000031 | V-214637 | CAT II | machine
+# reads: security.utm
+missing_r_jusx_ip_000031 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ip_000031 := false
+
+r_jusx_ip_000031 if {
+	count(missing_r_jusx_ip_000031) == 0
+	count(_entries(["security", "utm", "utm-policy"])) > 0
+	_set(["security", "utm", "feature-profile", "anti-virus"])
+}
+
+r_jusx_ip_000031 if {
+	count(missing_r_jusx_ip_000031) == 0
+	input.attest.inbound_traffic_forwarded_for_av_utm_inspection == true
+}
+
+status_r_jusx_ip_000031 := "Not_a_Finding" if r_jusx_ip_000031
+
+else := "Open"
+
+detail_r_jusx_ip_000031 := "JUSX-IP-000031: Not_a_Finding" if r_jusx_ip_000031
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000031", concat(", ", missing_r_jusx_ip_000031)]) if count(missing_r_jusx_ip_000031) > 0
+
+else := "JUSX-IP-000031: check failed — at least one UTM policy and an anti-virus profile, or inbound traffic attested as forwarded for AV/UTM inspection"
+
+finding_r_jusx_ip_000031 := {
+	"vuln_id": "V-214637",
+	"stig_id": "JUSX-IP-000031",
+	"severity": "CAT II",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must either forward the traffic from inbound connections to be more deeply inspected for malicious code and Layer 7 threats, or the Antivirus and Unified Threat Management (UT",
+	"check_type": "machine",
+	"status": status_r_jusx_ip_000031,
+	"detail": detail_r_jusx_ip_000031,
+}
+
+findings := [
+	finding_r_jusx_ip_000001,
+	finding_r_jusx_ip_000002,
+	finding_r_jusx_ip_000003,
+	finding_r_jusx_ip_000004,
+	finding_r_jusx_ip_000005,
+	finding_r_jusx_ip_000006,
+	finding_r_jusx_ip_000007,
+	finding_r_jusx_ip_000008,
+	finding_r_jusx_ip_000009,
+	finding_r_jusx_ip_000010,
+	finding_r_jusx_ip_000011,
+	finding_r_jusx_ip_000012,
+	finding_r_jusx_ip_000013,
+	finding_r_jusx_ip_000014,
+	finding_r_jusx_ip_000015,
+	finding_r_jusx_ip_000016,
+	finding_r_jusx_ip_000017,
+	finding_r_jusx_ip_000018,
+	finding_r_jusx_ip_000019,
+	finding_r_jusx_ip_000023,
+	finding_r_jusx_ip_000024,
+	finding_r_jusx_ip_000025,
+	finding_r_jusx_ip_000026,
+	finding_r_jusx_ip_000027,
+	finding_r_jusx_ip_000028,
+	finding_r_jusx_ip_000029,
+	finding_r_jusx_ip_000030,
+	finding_r_jusx_ip_000031,
+]
+
+default compliant := false
+
+compliant if count([f | some f in findings; f.status == "Open"]) == 0

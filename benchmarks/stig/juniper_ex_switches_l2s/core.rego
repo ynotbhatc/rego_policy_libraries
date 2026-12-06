@@ -1,0 +1,1524 @@
+# METADATA
+# title: "DISA STIG — Juniper EX Series Switches Layer 2 Switch Security Technical Implementation Guide"
+# custom:
+#   class: security
+#   framework: stig_juniper_ex_switches_l2s
+#   source: disa
+#   domains: [network]
+package stig.juniper_ex_switches_l2s.core
+
+# DISA STIG — Juniper EX Series Switches Layer 2 Switch Security Technical Implementation Guide
+# V2R5 | Release: 5 Benchmark Date: 01 Jul 2026
+# 24 rules — every rule in the catalog (2 CAT I): 20 machine-checked,
+# 4 machine-checked plus an attestation, 0 attestation-only (DISA's check is a
+# documentation, interview or procedure review). IDs/severities/titles verified against the
+# DISA XCCDF catalog (tools/stig_generators/gen_juniper.py; regenerate, don't hand-edit).
+# FAIL-CLOSED: a rule whose evidence is absent is Open with detail
+# "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
+# input.attest.<key> is true. Input contract (gen_juniper.py docstring):
+#   Juniper input contract (one evaluation per device):
+#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
+#                                    `show configuration | display inheritance no-comments | display json`
+#                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
+#                                    config_format=json). display inheritance resolves apply-groups, so settings
+#                                    that live in groups are seen; without it they are not (and the rule fails).
+#                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
+#                                    may be numbers or decimal strings (converted, never defaulted). Elements
+#                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
+#     input.collection_status.config : "ok" when the WHOLE tree was fetched (not one hierarchy)
+#     input.declared.<key>         : site facts the configuration cannot reveal (named per rule in the module):
+#                                    aaa_broker_assigns_authorization (bool), max_concurrent_management_sessions
+#                                    (number documented in the SSP), ntp_fips_auth_unsupported (bool),
+#                                    management_interfaces (list of interface names), and the per-STIG keys listed
+#                                    in each module header
+#     input.attest.<key>           : organizational attestations (see each rule)
+#   Most L2S checks depend on the site's topology, which the configuration does not reveal. Those facts are
+#   declared (input.declared.<key>) and a rule that needs one is Open with "evidence missing" until it is given:
+#     user_facing_interfaces       : physical names of host-/user-facing or untrusted access interfaces (LAN outlets,
+#                                    devices outside telecom rooms, wiring closets, equipment rooms)
+#     user_vlans                   : names of user-facing or untrusted VLANs with active access interfaces
+#     active_session_monitoring_required (bool)    stp_required (bool)
+#     access_switch_stp_ports      : interfaces connecting to access-layer switches (Root Protection)
+#     non_designated_stp_ports     : non-designated STP ports (Loop Protection)
+#     fiber_interswitch_interfaces : interfaces with fiber interconnections to neighbors ([] if none)
+#     l2_control_vlans             : VLAN names used for L2 control traffic
+#     unused_vlan                  : the VLAN name designated for disabled access interfaces
+#     trunks_requiring_default_vlan: trunk interfaces that must carry the default VLAN ([] if none)
+#   Interface ranges (interfaces.interface-range[]) count as interfaces; a declared interface may be a range member
+#   (member[] names; collectors expand member-range into member names).
+
+import rego.v1
+
+# ── shared helpers ─────────────────────────────────────────────────────────────────────────────
+# evidence present: the value exists at the path (an explicit null counts as not collected)
+_collected(path) if object.get(input, path, null) != null
+
+_cfg := input.config if is_object(input.config)
+
+# the collector fetched the whole configuration tree (needed wherever absence is what passes)
+_full if input.collection_status.config == "ok"
+
+# ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
+# _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
+# ("@": {"inactive": true} on a container, "@<leaf>": {"inactive": true} beside a leaf) is not
+# configured, so the value is undefined.
+_get(obj, path) := v if {
+	v := object.get(obj, path, null)
+	v != null
+	every i in numbers.range(0, count(path) - 1) {
+		not _inactive_step(obj, array.slice(path, 0, i), path[i])
+	}
+}
+
+_inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [concat("", ["@", key]), "inactive"]), false) == true
+
+_inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [key, "@", "inactive"]), false) == true
+
+_at(path) := _get(_cfg, path)
+
+# a Junos presence flag: [null] in display json (true / {} also accepted)
+_flagval(v) if v == [null]
+
+_flagval(v) if v == true
+
+_flagval(v) if is_object(v)
+
+_on(path) if _flagval(_at(path))
+
+_on_in(obj, path) if _flagval(_get(obj, path))
+
+_set(path) if _at(path)
+
+# active entries of a named list (Junos lists of objects with "name"); [] when the list is absent,
+# undefined when the value is not a list (wrong type fails closed)
+_entries_in(obj, path) := [e | some e in _raw_list(obj, path); is_object(e); not _entry_inactive(e)]
+
+_entries(path) := _entries_in(_cfg, path)
+
+_raw_list(obj, path) := v if {
+	v := _get(obj, path)
+	is_array(v)
+}
+
+_raw_list(obj, path) := [] if not _get(obj, path)
+
+_entry_inactive(e) if object.get(e, ["@", "inactive"], false) == true
+
+# a leaf-list of strings (one string accepted as a list of one)
+_strs_in(obj, path) := v if {
+	v := _get(obj, path)
+	is_array(v)
+	count(v) > 0
+	every x in v {
+		is_string(x)
+	}
+}
+
+_strs_in(obj, path) := [v] if {
+	v := _get(obj, path)
+	is_string(v)
+	v != ""
+}
+
+_strs(path) := _strs_in(_cfg, path)
+
+_subset_of(path, allowed) if {
+	vs := _strs(path)
+	every x in vs {
+		x in allowed
+	}
+}
+
+# numbers: Junos JSON may give integers as numbers or decimal strings; anything else is undefined
+_num(v) := v if is_number(v)
+
+_num(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^[0-9]+$`, v)
+}
+
+_n(path) := _num(_at(path))
+
+_n_in(obj, path) := _num(_get(obj, path))
+
+_str(path) := v if {
+	v := _at(path)
+	is_string(v)
+}
+
+_str_in(obj, path) := v if {
+	v := _get(obj, path)
+	is_string(v)
+}
+
+_name(e) := sprintf("%v", [e.name])
+
+# ── syslog ─────────────────────────────────────────────────────────────────────────────────────
+_syslog_hosts := [h | some h in _entries(["system", "syslog", "host"]); not _name(h) in {"other-routing-engine", "scc-master"}]
+
+_syslog_files := _entries(["system", "syslog", "file"])
+
+_syslog_dests := array.concat(_syslog_hosts, _syslog_files)
+
+# destination d records facility fac at severity info or more verbose (facility "any" covers all)
+_logs(d, fac) if {
+	some c in _entries_in(d, ["contents"])
+	_name(c) in {fac, "any"}
+	_sev_info(c)
+}
+
+_sev_info(c) if {
+	some s in ["info", "any"]
+	_on_in(c, [s])
+}
+
+# destination d records the audit facilities (any, or authorization + change-log + interactive-commands)
+_audit_dest(d) if _logs_exact(d, "any")
+
+_audit_dest(d) if {
+	every f in ["authorization", "change-log", "interactive-commands"] {
+		_logs(d, f)
+	}
+}
+
+_logs_exact(d, fac) if {
+	some c in _entries_in(d, ["contents"])
+	_name(c) == fac
+	_sev_info(c)
+}
+
+_some_dest_logs(fac) if {
+	some d in _syslog_dests
+	_logs(d, fac)
+}
+
+_logging_enabled if _some_dest_logs("any")
+
+_audit_hosts := [h | some h in _syslog_hosts; _audit_dest(h)]
+
+# ── login ──────────────────────────────────────────────────────────────────────────────────────
+_builtin_classes := {"super-user", "operator", "read-only", "unauthorized"}
+
+_classes := _entries(["system", "login", "class"])
+
+_class_names := {_name(c) | some c in _classes}
+
+_users := _entries(["system", "login", "user"])
+
+# every account is assigned a login class (a configured class or a Junos predefined class)
+_users_have_class if {
+	is_object(_at(["system", "login"]))
+	every u in _users {
+		cl := _str_in(u, ["class"])
+		cl in (_class_names | _builtin_classes)
+	}
+}
+
+# every login class has an idle-timeout from 1 to <mx> minutes, and every account uses a configured class
+# (predefined classes carry no idle-timeout)
+_idle_timeout_le(mx) if {
+	count(_classes) > 0
+	every c in _classes {
+		t := _n_in(c, ["idle-timeout"])
+		t >= 1
+		t <= mx
+	}
+	every u in _users {
+		_str_in(u, ["class"]) in _class_names
+	}
+}
+
+_local_users := [u | some u in _users; _get(u, ["authentication"])]
+
+# the stored password hashes are not MD5-crypt ($1$) and no plain-text form is held
+_no_md5_hashes if {
+	every u in _users {
+		not _md5_or_plain(object.get(u, "authentication", {}))
+	}
+	not _md5_or_plain(object.get(_cfg, ["system", "root-authentication"], {}))
+}
+
+_md5_or_plain(a) if startswith(a["encrypted-password"], "$1$")
+
+_md5_or_plain(a) if a["plain-text-password-value"]
+
+_md5_or_plain(a) if a["plain-text-password"]
+
+# ── AAA ────────────────────────────────────────────────────────────────────────────────────────
+_aaa_kinds := {"radius": "radius-server", "tacplus": "tacplus-server"}
+
+_aaa_configured if {
+	some k in object.keys(_aaa_kinds)
+	count(_entries(["system", _aaa_kinds[k]])) > 0
+}
+
+# the authentication order puts an external server first and that server type is configured
+_aaa_first if {
+	order := _strs(["system", "authentication-order"])
+	k := order[0]
+	k in object.keys(_aaa_kinds)
+	count(_entries(["system", _aaa_kinds[k]])) > 0
+}
+
+# ── SSH / SNMP / NTP ───────────────────────────────────────────────────────────────────────────
+_ssh_v2_only if {
+	vs := _strs(["system", "services", "ssh", "protocol-version"])
+	every v in vs {
+		v == "v2"
+	}
+}
+
+_snmp_used if count(_entries(["snmp", "community"])) > 0
+
+_snmp_used if count(_entries(["snmp", "v3", "usm", "local-engine", "user"])) > 0
+
+_snmp_used if count(_entries(["snmp", "trap-group"])) > 0
+
+_snmp_used if _set(["snmp", "v3", "usm", "remote-engine"])
+
+_sha_auth := {"authentication-sha", "authentication-sha224", "authentication-sha256", "authentication-sha384", "authentication-sha512"}
+
+# no SNMPv1/v2c: no community, no trap-group (v1/v2c traps), and every v3 target-parameters uses the v3
+# message-processing model at security-level authentication or privacy
+_snmp_no_v1v2 if {
+	count(_entries(["snmp", "community"])) == 0
+	count(_entries(["snmp", "trap-group"])) == 0
+	every tp in _entries(["snmp", "v3", "target-parameters"]) {
+		_str_in(tp, ["parameters", "message-processing-model"]) == "v3"
+		_str_in(tp, ["parameters", "security-level"]) in {"authentication", "privacy"}
+	}
+}
+
+# SNMP, when used, is SNMPv3 only and every USM user authenticates with an HMAC-SHA family protocol
+_snmp_v3_sha if {
+	_snmp_no_v1v2
+	users := _entries(["snmp", "v3", "usm", "local-engine", "user"])
+	count(users) > 0
+	every u in users {
+		some k in _sha_auth
+		_get(u, [k])
+		not _get(u, ["authentication-md5"])
+		not _get(u, ["authentication-none"])
+	}
+}
+
+_snmp_ok_if_used if {
+	_full
+	not _snmp_used
+}
+
+_snmp_ok_if_used if _snmp_v3_sha
+
+_ntp_servers := _entries(["system", "ntp", "server"])
+
+_ntp_keys := _entries(["system", "ntp", "authentication-key"])
+
+_ntp_trusted := {sprintf("%v", [k]) | some k in object.get(_cfg, ["system", "ntp", "trusted-key"], [])}
+
+# every NTP server is authenticated with a trusted key of an allowed type
+_ntp_authenticated(types) if {
+	count(_ntp_servers) > 0
+	every s in _ntp_servers {
+		k := sprintf("%v", [_get(s, ["key"])])
+		k in _ntp_trusted
+		some key in _ntp_keys
+		_name(key) == k
+		_str_in(key, ["type"]) in types
+	}
+}
+
+# ── interfaces / filters ───────────────────────────────────────────────────────────────────────
+_ifaces := _entries(["interfaces", "interface"])
+
+_units(i) := _entries_in(i, ["unit"])
+
+# input filter names on a unit for a family (filter input X, or input-list [..])
+_in_filters(u, fam) := {f |
+	some f in _filter_refs(_get(u, ["family", fam, "filter"]))
+}
+
+_filter_refs(fl) := {x | some x in array.concat(_ref_one(fl), _strs_or_empty(fl, ["input-list"]))}
+
+_strs_or_empty(obj, path) := v if v := _strs_in(obj, path)
+
+else := []
+
+_ref_one(fl) := [v] if {
+	v := _get(fl, ["input", "filter-name"])
+	is_string(v)
+} else := [v] if {
+	v := _get(fl, ["input"])
+	is_string(v)
+} else := []
+
+_fw_filters(fam) := {_name(f) | some f in array.concat(_entries(["firewall", "family", fam, "filter"]), _fam_legacy(fam))}
+
+_fam_legacy("inet") := _entries(["firewall", "filter"])
+
+_fam_legacy(fam) := [] if fam != "inet"
+
+# ── DoD Notice and Consent banner (system login message), compared on letters and digits only ──
+# (literal "\n" escapes become spaces first, so formatting, punctuation and case do not matter)
+_banner_norm(s) := regex.replace(lower(replace(s, "\\n", " ")), `[^a-z0-9]`, "")
+
+_dod_banner := _banner_norm("You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions: -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations. -At any time, the USG may inspect and seize data stored on this IS. -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose. -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy. -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.")
+
+_banner_ok(path) if _banner_norm(_str(path)) == _dod_banner
+
+# ── layer 2 ────────────────────────────────────────────────────────────────────────────────────
+_l2_ifaces := array.concat(_ifaces, _entries(["interfaces", "interface-range"]))
+
+_decl_list(k) := v if {
+	v := input.declared[k]
+	is_array(v)
+}
+
+# physical name of an interface or a dot1x/unit reference ("ge-0/0/1.0" -> "ge-0/0/1")
+_phys(n) := split(sprintf("%v", [n]), ".")[0]
+
+# configuration objects that configure physical interface n (the interface, or a range listing it)
+_if_objs(n) := [i |
+	some i in _l2_ifaces
+	_if_covers(i, n)
+]
+
+_if_covers(i, n) if _name(i) == n
+
+_if_covers(i, n) if {
+	some m in _entries_in(i, ["member"])
+	_name(m) == n
+}
+
+_esw(u) := e if {
+	e := _get(u, ["family", "ethernet-switching"])
+	is_object(e)
+}
+
+_mode(e) := m if {
+	m := _str_in(e, ["interface-mode"])
+} else := m if {
+	m := _str_in(e, ["port-mode"])
+} else := "access"
+
+_members(e) := [sprintf("%v", [x]) | some x in _member_list(e)]
+
+_member_list(e) := v if {
+	v := _get(e, ["vlan", "members"])
+	is_array(v)
+} else := [v] if {
+	v := _get(e, ["vlan", "members"])
+	not is_array(v)
+} else := []
+
+_vlans := _entries(["vlans", "vlan"])
+
+# names and ids a member reference can mean
+_vlan_id(v) := sprintf("%v", [_get(v, ["vlan-id"])])
+
+_member_is(mem, vname) if mem == vname
+
+_member_is(mem, vname) if {
+	some v in _vlans
+	_name(v) == vname
+	mem == _vlan_id(v)
+}
+
+# every ethernet-switching unit: [obj, unit, esw]
+_esw_units := [[i, u, e] | some i in _l2_ifaces; some u in _units(i); e := _esw(u)]
+
+_access_units := [x | some x in _esw_units; _mode(x[2]) == "access"]
+
+_trunk_units := [x | some x in _esw_units; _mode(x[2]) == "trunk"]
+
+_stp_protos := ["rstp", "mstp", "vstp"]
+
+# interface n carries flag path p under an STP protocol (rstp/mstp/vstp interface entry)
+_stp_if_has(n, p) if {
+	some proto in _stp_protos
+	some ie in _entries(["protocols", proto, "interface"])
+	_phys(_name(ie)) == n
+	_get(ie, p)
+}
+
+_stp_if_has(n, p) if {
+	some ve in _entries(["protocols", "vstp", "vlan"])
+	some ie in _entries_in(ve, ["interface"])
+	_phys(_name(ie)) == n
+	_get(ie, p)
+}
+
+# 802.1X / MAC RADIUS / static MAC bypass on interface n
+_dot1x_if(n) if {
+	some ie in _entries(["protocols", "dot1x", "authenticator", "interface"])
+	_phys(_name(ie)) == n
+}
+
+_dot1x_static_if(n) if {
+	some se in _entries(["protocols", "dot1x", "authenticator", "static"])
+	_phys(_str_in(se, ["interface"])) == n
+}
+
+_radius_for_dot1x if count(_entries(["access", "radius-server"])) > 0
+
+_radius_for_dot1x if {
+	pn := _str(["protocols", "dot1x", "authenticator", "authentication-profile-name"])
+	some p in _entries(["access", "profile"])
+	_name(p) == pn
+	count(array.concat(_entries_in(p, ["radius-server"]), _strs_or_empty(p, ["radius", "authentication-server"]))) > 0
+}
+
+_endpoint_auth(n) if {
+	_dot1x_if(n)
+	_radius_for_dot1x
+}
+
+_endpoint_auth(n) if _dot1x_static_if(n)
+
+_vlan_named(n) := v if {
+	some v in _vlans
+	_name(v) == n
+}
+
+_dhcp_sec(n, leaf) if _get(_vlan_named(n), array.concat(["forwarding-options", "dhcp-security"], leaf))
+
+# storm control: every ethernet-switching unit of interface n names a profile that exists (all, broadcast not
+# excluded) or the implicit "default" profile
+_storm_ok(n) if {
+	units := [e | some i in _if_objs(n); some u in _units(i); e := _esw(u)]
+	count(units) > 0
+	every e in units {
+		_storm_profile_ok(_str_in(e, ["storm-control"]))
+	}
+}
+
+_storm_profile_ok(p) if p == "default"
+
+_storm_profile_ok(p) if {
+	some sp in _entries(["forwarding-options", "storm-control-profiles"])
+	_name(sp) == p
+	a := _get(sp, ["all"])
+	not _get(a, ["no-broadcast"])
+	_bw_set(a)
+}
+
+_bw_set(a) if _n_in(a, ["bandwidth-percentage"]) > 0
+
+_bw_set(a) if _n_in(a, ["bandwidth-level"]) > 0
+
+_snoop_covers(proto, vname) if {
+	some v in _entries(["protocols", proto, "vlan"])
+	_name(v) in {"all", vname}
+}
+
+_oam_or_lag(n) if {
+	some ie in _entries(["protocols", "oam", "ethernet", "link-fault-management", "interface"])
+	_name(ie) == n
+}
+
+_oam_or_lag(n) if {
+	some i in _if_objs(n)
+	startswith(_str_in(i, ["ether-options", "802.3ad", "bundle"]), "ae")
+}
+
+_oam_or_lag(n) if {
+	some i in _if_objs(n)
+	startswith(_str_in(i, ["ether-options", "802.3ad"]), "ae")
+}
+
+_native_ids := {sprintf("%v", [_get(i, ["native-vlan-id"])]) | some i in _l2_ifaces; _get(i, ["native-vlan-id"])}
+
+_vlan_has_id(vname, id) if {
+	some v in _vlans
+	_name(v) == vname
+	_vlan_id(v) == id
+}
+
+_unit_in_vlan_id(e, id) if {
+	some m in _members(e)
+	m == id
+}
+
+_unit_in_vlan_id(e, id) if {
+	some m in _members(e)
+	_vlan_has_id(m, id)
+}
+
+_default_vlan_member(e) if {
+	some m in _members(e)
+	m in {"default", "1", "all"}
+}
+
+_default_vlan_member(e) if {
+	some m in _members(e)
+	_vlan_has_id(m, "1")
+}
+
+_iface_disabled(i) if _on_in(i, ["disable"])
+
+_analyzer_ok if {
+	some a in _entries(["forwarding-options", "analyzer"])
+	_get(a, ["input", "ingress", "interface"])
+	_get(a, ["input", "egress", "interface"])
+	_analyzer_out(a)
+}
+
+_analyzer_out(a) if _get(a, ["output", "interface"])
+
+_analyzer_out(a) if _get(a, ["output", "vlan"])
+
+_member_in_list(m, names) if {
+	some n in names
+	_member_is(m, n)
+}
+
+_trunk_default_ok(x) if _name(x[0]) in {_phys(n) | some n in _decl_list("trunks_requiring_default_vlan")}
+
+_trunk_default_ok(x) if not _default_vlan_member(x[2])
+
+_default_l3(v) if {
+	_name(v) == "default"
+	_get(v, ["l3-interface"])
+}
+
+_default_l3(v) if {
+	_vlan_id(v) == "1"
+	_get(v, ["l3-interface"])
+}
+
+# a declared user-facing interface: configured, and none of its ethernet-switching units is a trunk
+_no_trunk(n) if {
+	units := [e | some i in _if_objs(n); some u in _units(i); e := _esw(u)]
+	count(units) > 0
+	every e in units {
+		_mode(e) == "access"
+	}
+}
+
+_disabled_access_ok if {
+	uv := input.declared.unused_vlan
+	is_string(uv)
+	every x in _access_units {
+		_disabled_unit_ok(x, uv)
+	}
+	every x in _trunk_units {
+		every m in _members(x[2]) {
+			not _member_is(m, uv)
+		}
+	}
+}
+
+_disabled_unit_ok(x, _) if not _iface_disabled(x[0])
+
+_disabled_unit_ok(x, _) if {
+	_iface_disabled(x[0])
+	_dot1x_if(_name(x[0]))
+}
+
+_disabled_unit_ok(x, uv) if {
+	_iface_disabled(x[0])
+	ms := _members(x[2])
+	count(ms) > 0
+	every m in ms {
+		_member_is(m, uv)
+	}
+}
+
+# JUEX-L2-000010 | V-253948 | CAT I | machine+attestation
+# reads: system.services.*
+missing_r_juex_l2_000010 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+
+default r_juex_l2_000010 := false
+
+r_juex_l2_000010 if {
+	count(missing_r_juex_l2_000010) == 0
+	_full
+	not _set(["system", "services", "finger"])
+	not _set(["system", "services", "ftp"])
+	not _set(["system", "services", "rlogin"])
+	not _set(["system", "services", "telnet"])
+	not _set(["system", "services", "xnm-clear-text"])
+	not _set(["system", "services", "tftp"])
+	not _set(["system", "services", "tftp-server"])
+	not _set(["system", "services", "rest", "http"])
+	not _set(["system", "services", "web-management"])
+	input.attest.unnecessary_services_disabled == true
+}
+
+status_r_juex_l2_000010 := "Not_a_Finding" if r_juex_l2_000010
+
+else := "Open"
+
+detail_r_juex_l2_000010 := "JUEX-L2-000010: Not_a_Finding" if r_juex_l2_000010
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000010", concat(", ", missing_r_juex_l2_000010)]) if count(missing_r_juex_l2_000010) > 0
+
+else := "JUEX-L2-000010: check failed — finger, ftp, rlogin, telnet, xnm-clear-text, tftp, rest http and web-management (J-Web) must not be enabled (an inactive stanza is not enabled); and input.attest.unnecessary_services_disabled must be true (no other unnecessary service is enabled)"
+
+finding_r_juex_l2_000010 := {
+	"vuln_id": "V-253948",
+	"stig_id": "JUEX-L2-000010",
+	"severity": "CAT I",
+	"rule_title": "The Juniper EX switch must be configured to disable non-essential capabilities.",
+	"check_type": "machine+attestation",
+	"status": status_r_juex_l2_000010,
+	"detail": detail_r_juex_l2_000010,
+}
+
+# JUEX-L2-000020 | V-253949 | CAT I | machine
+# reads: protocols.dot1x.authenticator, access.radius-server / profile
+missing_r_juex_l2_000020 := [concat(".", p) | some p in [["config"], ["declared", "user_facing_interfaces"]]; not _collected(p)]
+
+default r_juex_l2_000020 := false
+
+r_juex_l2_000020 if {
+	count(missing_r_juex_l2_000020) == 0
+	every n in _decl_list("user_facing_interfaces") {
+		_endpoint_auth(n)
+	}
+}
+
+status_r_juex_l2_000020 := "Not_a_Finding" if r_juex_l2_000020
+
+else := "Open"
+
+detail_r_juex_l2_000020 := "JUEX-L2-000020: Not_a_Finding" if r_juex_l2_000020
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000020", concat(", ", missing_r_juex_l2_000020)]) if count(missing_r_juex_l2_000020) > 0
+
+else := "JUEX-L2-000020: check failed — every declared user-facing interface must have 802.1X or MAC RADIUS (with a RADIUS server) or a static MAC bypass entry"
+
+finding_r_juex_l2_000020 := {
+	"vuln_id": "V-253949",
+	"stig_id": "JUEX-L2-000020",
+	"severity": "CAT I",
+	"rule_title": "The Juniper EX switch must be configured to uniquely identify all network-connected endpoint devices before establishing any connection.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000020,
+	"detail": detail_r_juex_l2_000020,
+}
+
+# JUEX-L2-000030 | V-253950 | CAT II | machine
+# reads: protocols.mvrp
+missing_r_juex_l2_000030 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+
+default r_juex_l2_000030 := false
+
+r_juex_l2_000030 if {
+	count(missing_r_juex_l2_000030) == 0
+	_full
+	not _set(["protocols", "mvrp"])
+}
+
+status_r_juex_l2_000030 := "Not_a_Finding" if r_juex_l2_000030
+
+else := "Open"
+
+detail_r_juex_l2_000030 := "JUEX-L2-000030: Not_a_Finding" if r_juex_l2_000030
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000030", concat(", ", missing_r_juex_l2_000030)]) if count(missing_r_juex_l2_000030) > 0
+
+else := "JUEX-L2-000030: check failed — MVRP (the only dynamic VLAN registration protocol on Junos; it has no message authentication) must not be configured"
+
+finding_r_juex_l2_000030 := {
+	"vuln_id": "V-253950",
+	"stig_id": "JUEX-L2-000030",
+	"severity": "CAT II",
+	"rule_title": "The Juniper layer 2 switch must be configured to disable all dynamic VLAN registration protocols.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000030,
+	"detail": detail_r_juex_l2_000030,
+}
+
+# JUEX-L2-000040 | V-253951 | CAT II | machine+attestation
+# reads: class-of-service
+missing_r_juex_l2_000040 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_juex_l2_000040 := false
+
+r_juex_l2_000040 if {
+	count(missing_r_juex_l2_000040) == 0
+	count(_entries(["class-of-service", "schedulers"])) > 0
+	count(_entries(["class-of-service", "scheduler-maps"])) > 0
+	some ci in _entries(["class-of-service", "interfaces"])
+	_str_in(ci, ["scheduler-map"])
+	input.attest.qos_policy_meets_mission_priorities == true
+}
+
+status_r_juex_l2_000040 := "Not_a_Finding" if r_juex_l2_000040
+
+else := "Open"
+
+detail_r_juex_l2_000040 := "JUEX-L2-000040: Not_a_Finding" if r_juex_l2_000040
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000040", concat(", ", missing_r_juex_l2_000040)]) if count(missing_r_juex_l2_000040) > 0
+
+else := "JUEX-L2-000040: check failed — class-of-service schedulers and scheduler-maps must be configured and a scheduler-map applied to an interface; and input.attest.qos_policy_meets_mission_priorities must be true (the CoS queues and rates enforce the traffic priorities specified by the Combatant Commanders/Services/Agencies)"
+
+finding_r_juex_l2_000040 := {
+	"vuln_id": "V-253951",
+	"stig_id": "JUEX-L2-000040",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must be configured to manage excess bandwidth to limit the effects of packet flooding types of denial-of-service (DoS) attacks.",
+	"check_type": "machine+attestation",
+	"status": status_r_juex_l2_000040,
+	"detail": detail_r_juex_l2_000040,
+}
+
+# JUEX-L2-000050 | V-253952 | CAT II | machine
+# reads: forwarding-options.analyzer[]
+missing_r_juex_l2_000050 := [concat(".", p) | some p in [["config"], ["declared", "active_session_monitoring_required"]]; not _collected(p)]
+
+default r_juex_l2_000050 := false
+
+r_juex_l2_000050 if {
+	count(missing_r_juex_l2_000050) == 0
+	input.declared.active_session_monitoring_required == false
+}
+
+r_juex_l2_000050 if {
+	count(missing_r_juex_l2_000050) == 0
+	input.declared.active_session_monitoring_required == true
+	_analyzer_ok
+}
+
+status_r_juex_l2_000050 := "Not_a_Finding" if r_juex_l2_000050
+
+else := "Open"
+
+detail_r_juex_l2_000050 := "JUEX-L2-000050: Not_a_Finding" if r_juex_l2_000050
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000050", concat(", ", missing_r_juex_l2_000050)]) if count(missing_r_juex_l2_000050) > 0
+
+else := "JUEX-L2-000050: check failed — with active monitoring required, a forwarding-options analyzer must take ingress and egress input and an output"
+
+finding_r_juex_l2_000050 := {
+	"vuln_id": "V-253952",
+	"stig_id": "JUEX-L2-000050",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must be configured to permit authorized users to select a user session to capture.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000050,
+	"detail": detail_r_juex_l2_000050,
+}
+
+# JUEX-L2-000060 | V-253953 | CAT II | machine
+# reads: forwarding-options.analyzer[]
+missing_r_juex_l2_000060 := [concat(".", p) | some p in [["config"], ["declared", "active_session_monitoring_required"]]; not _collected(p)]
+
+default r_juex_l2_000060 := false
+
+r_juex_l2_000060 if {
+	count(missing_r_juex_l2_000060) == 0
+	input.declared.active_session_monitoring_required == false
+}
+
+r_juex_l2_000060 if {
+	count(missing_r_juex_l2_000060) == 0
+	input.declared.active_session_monitoring_required == true
+	_analyzer_ok
+}
+
+status_r_juex_l2_000060 := "Not_a_Finding" if r_juex_l2_000060
+
+else := "Open"
+
+detail_r_juex_l2_000060 := "JUEX-L2-000060: Not_a_Finding" if r_juex_l2_000060
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000060", concat(", ", missing_r_juex_l2_000060)]) if count(missing_r_juex_l2_000060) > 0
+
+else := "JUEX-L2-000060: check failed — with active monitoring required, an analyzer must mirror ingress and egress to an output interface or remote VLAN"
+
+finding_r_juex_l2_000060 := {
+	"vuln_id": "V-253953",
+	"stig_id": "JUEX-L2-000060",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must be configured to permit authorized users to remotely view, in real time, all content related to an established user session from a component separate from the layer 2 switch.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000060,
+	"detail": detail_r_juex_l2_000060,
+}
+
+# JUEX-L2-000070 | V-253954 | CAT II | machine
+# reads: protocols.dot1x.authenticator, access.radius-server / profile
+missing_r_juex_l2_000070 := [concat(".", p) | some p in [["config"], ["declared", "user_facing_interfaces"]]; not _collected(p)]
+
+default r_juex_l2_000070 := false
+
+r_juex_l2_000070 if {
+	count(missing_r_juex_l2_000070) == 0
+	every n in _decl_list("user_facing_interfaces") {
+		_endpoint_auth(n)
+	}
+}
+
+status_r_juex_l2_000070 := "Not_a_Finding" if r_juex_l2_000070
+
+else := "Open"
+
+detail_r_juex_l2_000070 := "JUEX-L2-000070: Not_a_Finding" if r_juex_l2_000070
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000070", concat(", ", missing_r_juex_l2_000070)]) if count(missing_r_juex_l2_000070) > 0
+
+else := "JUEX-L2-000070: check failed — every declared user-facing interface must have 802.1X or MAC RADIUS (with a RADIUS server) or a static MAC bypass entry"
+
+finding_r_juex_l2_000070 := {
+	"vuln_id": "V-253954",
+	"stig_id": "JUEX-L2-000070",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must be configured to authenticate all network-connected endpoint devices before establishing any connection.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000070,
+	"detail": detail_r_juex_l2_000070,
+}
+
+# JUEX-L2-000080 | V-253955 | CAT III | machine
+# reads: protocols.rstp/mstp/vstp interface[].no-root-port
+missing_r_juex_l2_000080 := [concat(".", p) | some p in [["config"], ["declared", "access_switch_stp_ports"]]; not _collected(p)]
+
+default r_juex_l2_000080 := false
+
+r_juex_l2_000080 if {
+	count(missing_r_juex_l2_000080) == 0
+	every n in _decl_list("access_switch_stp_ports") {
+		_stp_if_has(n, ["no-root-port"])
+	}
+}
+
+status_r_juex_l2_000080 := "Not_a_Finding" if r_juex_l2_000080
+
+else := "Open"
+
+detail_r_juex_l2_000080 := "JUEX-L2-000080: Not_a_Finding" if r_juex_l2_000080
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000080", concat(", ", missing_r_juex_l2_000080)]) if count(missing_r_juex_l2_000080) > 0
+
+else := "JUEX-L2-000080: check failed — every declared interface to an access-layer switch must have no-root-port (Root Protection)"
+
+finding_r_juex_l2_000080 := {
+	"vuln_id": "V-253955",
+	"stig_id": "JUEX-L2-000080",
+	"severity": "CAT III",
+	"rule_title": "The Juniper EX switch must be configured to enable Root Protection on STP switch ports connecting to access layer switches.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000080,
+	"detail": detail_r_juex_l2_000080,
+}
+
+# JUEX-L2-000090 | V-253956 | CAT II | machine
+# reads: protocols.rstp/mstp/vstp bpdu-block-on-edge, interface[].edge
+missing_r_juex_l2_000090 := [concat(".", p) | some p in [["config"], ["declared", "user_facing_interfaces"]]; not _collected(p)]
+
+default r_juex_l2_000090 := false
+
+r_juex_l2_000090 if {
+	count(missing_r_juex_l2_000090) == 0
+	some proto in _stp_protos
+	_on(["protocols", proto, "bpdu-block-on-edge"])
+	every n in _decl_list("user_facing_interfaces") {
+		_stp_if_has(n, ["edge"])
+	}
+}
+
+status_r_juex_l2_000090 := "Not_a_Finding" if r_juex_l2_000090
+
+else := "Open"
+
+detail_r_juex_l2_000090 := "JUEX-L2-000090: Not_a_Finding" if r_juex_l2_000090
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000090", concat(", ", missing_r_juex_l2_000090)]) if count(missing_r_juex_l2_000090) > 0
+
+else := "JUEX-L2-000090: check failed — bpdu-block-on-edge must be set and every declared user-facing interface configured edge"
+
+finding_r_juex_l2_000090 := {
+	"vuln_id": "V-253956",
+	"stig_id": "JUEX-L2-000090",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must be configured to enable BPDU Protection on all user-facing or untrusted access switch ports.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000090,
+	"detail": detail_r_juex_l2_000090,
+}
+
+# JUEX-L2-000100 | V-253957 | CAT II | machine
+# reads: protocols.rstp/mstp/vstp interface[].bpdu-timeout-action.block
+missing_r_juex_l2_000100 := [concat(".", p) | some p in [["config"], ["declared", "non_designated_stp_ports"]]; not _collected(p)]
+
+default r_juex_l2_000100 := false
+
+r_juex_l2_000100 if {
+	count(missing_r_juex_l2_000100) == 0
+	every n in _decl_list("non_designated_stp_ports") {
+		_stp_if_has(n, ["bpdu-timeout-action", "block"])
+	}
+}
+
+status_r_juex_l2_000100 := "Not_a_Finding" if r_juex_l2_000100
+
+else := "Open"
+
+detail_r_juex_l2_000100 := "JUEX-L2-000100: Not_a_Finding" if r_juex_l2_000100
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000100", concat(", ", missing_r_juex_l2_000100)]) if count(missing_r_juex_l2_000100) > 0
+
+else := "JUEX-L2-000100: check failed — every declared non-designated STP port must have bpdu-timeout-action block (Loop Protection)"
+
+finding_r_juex_l2_000100 := {
+	"vuln_id": "V-253957",
+	"stig_id": "JUEX-L2-000100",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must be configured to enable STP Loop Protection on all non-designated STP switch ports.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000100,
+	"detail": detail_r_juex_l2_000100,
+}
+
+# JUEX-L2-000120 | V-253959 | CAT II | machine
+# reads: vlans.vlan[].forwarding-options.dhcp-security
+missing_r_juex_l2_000120 := [concat(".", p) | some p in [["config"], ["declared", "user_vlans"]]; not _collected(p)]
+
+default r_juex_l2_000120 := false
+
+r_juex_l2_000120 if {
+	count(missing_r_juex_l2_000120) == 0
+	count(_decl_list("user_vlans")) > 0
+	every v in _decl_list("user_vlans") {
+		_dhcp_sec(v, [])
+	}
+}
+
+default na_r_juex_l2_000120 := false
+
+na_r_juex_l2_000120 if {
+	input.declared.user_vlans == []
+}
+
+status_r_juex_l2_000120 := "Not_Applicable" if na_r_juex_l2_000120
+
+else := "Not_a_Finding" if r_juex_l2_000120
+
+else := "Open"
+
+detail_r_juex_l2_000120 := "JUEX-L2-000120: Not_Applicable — declared.user_vlans is empty: no user-facing VLAN has active access interfaces" if na_r_juex_l2_000120
+
+else := "JUEX-L2-000120: Not_a_Finding" if r_juex_l2_000120
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000120", concat(", ", missing_r_juex_l2_000120)]) if count(missing_r_juex_l2_000120) > 0
+
+else := "JUEX-L2-000120: check failed — every declared user-facing VLAN with access interfaces must have forwarding-options dhcp-security"
+
+finding_r_juex_l2_000120 := {
+	"vuln_id": "V-253959",
+	"stig_id": "JUEX-L2-000120",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must be configured to enable DHCP snooping for all user VLANs with active access interfaces to validate DHCP messages from untrusted sources.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000120,
+	"detail": detail_r_juex_l2_000120,
+}
+
+# JUEX-L2-000130 | V-253960 | CAT II | machine
+# reads: vlans.vlan[].forwarding-options.dhcp-security.ip-source-guard
+missing_r_juex_l2_000130 := [concat(".", p) | some p in [["config"], ["declared", "user_vlans"]]; not _collected(p)]
+
+default r_juex_l2_000130 := false
+
+r_juex_l2_000130 if {
+	count(missing_r_juex_l2_000130) == 0
+	count(_decl_list("user_vlans")) > 0
+	every v in _decl_list("user_vlans") {
+		_dhcp_sec(v, ["ip-source-guard"])
+	}
+}
+
+default na_r_juex_l2_000130 := false
+
+na_r_juex_l2_000130 if {
+	input.declared.user_vlans == []
+}
+
+status_r_juex_l2_000130 := "Not_Applicable" if na_r_juex_l2_000130
+
+else := "Not_a_Finding" if r_juex_l2_000130
+
+else := "Open"
+
+detail_r_juex_l2_000130 := "JUEX-L2-000130: Not_Applicable — declared.user_vlans is empty: user-facing VLANs only ride trunks, no active access interfaces" if na_r_juex_l2_000130
+
+else := "JUEX-L2-000130: Not_a_Finding" if r_juex_l2_000130
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000130", concat(", ", missing_r_juex_l2_000130)]) if count(missing_r_juex_l2_000130) > 0
+
+else := "JUEX-L2-000130: check failed — every declared user-facing VLAN must have dhcp-security ip-source-guard"
+
+finding_r_juex_l2_000130 := {
+	"vuln_id": "V-253960",
+	"stig_id": "JUEX-L2-000130",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must be configured to enable IP Source Guard on all user-facing or untrusted access VLANs with active access interfaces.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000130,
+	"detail": detail_r_juex_l2_000130,
+}
+
+# JUEX-L2-000140 | V-253961 | CAT II | machine
+# reads: vlans.vlan[].forwarding-options.dhcp-security.arp-inspection
+missing_r_juex_l2_000140 := [concat(".", p) | some p in [["config"], ["declared", "user_vlans"]]; not _collected(p)]
+
+default r_juex_l2_000140 := false
+
+r_juex_l2_000140 if {
+	count(missing_r_juex_l2_000140) == 0
+	count(_decl_list("user_vlans")) > 0
+	every v in _decl_list("user_vlans") {
+		_dhcp_sec(v, ["arp-inspection"])
+	}
+}
+
+default na_r_juex_l2_000140 := false
+
+na_r_juex_l2_000140 if {
+	input.declared.user_vlans == []
+}
+
+status_r_juex_l2_000140 := "Not_Applicable" if na_r_juex_l2_000140
+
+else := "Not_a_Finding" if r_juex_l2_000140
+
+else := "Open"
+
+detail_r_juex_l2_000140 := "JUEX-L2-000140: Not_Applicable — declared.user_vlans is empty: user-facing VLANs only ride trunks, no active access interfaces" if na_r_juex_l2_000140
+
+else := "JUEX-L2-000140: Not_a_Finding" if r_juex_l2_000140
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000140", concat(", ", missing_r_juex_l2_000140)]) if count(missing_r_juex_l2_000140) > 0
+
+else := "JUEX-L2-000140: check failed — every declared user VLAN must have dhcp-security arp-inspection"
+
+finding_r_juex_l2_000140 := {
+	"vuln_id": "V-253961",
+	"stig_id": "JUEX-L2-000140",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must be configured to enable Dynamic Address Resolution Protocol (ARP) Inspection (DAI) on all user VLANs with active access interfaces.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000140,
+	"detail": detail_r_juex_l2_000140,
+}
+
+# JUEX-L2-000150 | V-253962 | CAT III | machine+attestation
+# reads: interfaces ... ethernet-switching.storm-control, forwarding-options.storm-control-profiles
+missing_r_juex_l2_000150 := [concat(".", p) | some p in [["config"], ["declared", "user_facing_interfaces"]]; not _collected(p)]
+
+default r_juex_l2_000150 := false
+
+r_juex_l2_000150 if {
+	count(missing_r_juex_l2_000150) == 0
+	every n in _decl_list("user_facing_interfaces") {
+		_storm_ok(n)
+	}
+	input.attest.storm_control_thresholds_appropriate == true
+}
+
+status_r_juex_l2_000150 := "Not_a_Finding" if r_juex_l2_000150
+
+else := "Open"
+
+detail_r_juex_l2_000150 := "JUEX-L2-000150: Not_a_Finding" if r_juex_l2_000150
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000150", concat(", ", missing_r_juex_l2_000150)]) if count(missing_r_juex_l2_000150) > 0
+
+else := "JUEX-L2-000150: check failed — every ethernet-switching unit of each declared user-facing interface must apply a storm-control profile (configured with a bandwidth level/percentage for all traffic, broadcast not excluded, or the default profile); and input.attest.storm_control_thresholds_appropriate must be true (the storm-control thresholds suit the target network)"
+
+finding_r_juex_l2_000150 := {
+	"vuln_id": "V-253962",
+	"stig_id": "JUEX-L2-000150",
+	"severity": "CAT III",
+	"rule_title": "The Juniper EX switch must be configured to enable Storm Control on all host-facing access interfaces.",
+	"check_type": "machine+attestation",
+	"status": status_r_juex_l2_000150,
+	"detail": detail_r_juex_l2_000150,
+}
+
+# JUEX-L2-000160 | V-253963 | CAT III | machine
+# reads: protocols.igmp-snooping/mld-snooping vlan[], vlans.vlan[]
+missing_r_juex_l2_000160 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_juex_l2_000160 := false
+
+r_juex_l2_000160 if {
+	count(missing_r_juex_l2_000160) == 0
+	count(_vlans) > 0
+	every v in _vlans {
+		some p in ["igmp-snooping", "mld-snooping"]
+		_snoop_covers(p, _name(v))
+	}
+}
+
+status_r_juex_l2_000160 := "Not_a_Finding" if r_juex_l2_000160
+
+else := "Open"
+
+detail_r_juex_l2_000160 := "JUEX-L2-000160: Not_a_Finding" if r_juex_l2_000160
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000160", concat(", ", missing_r_juex_l2_000160)]) if count(missing_r_juex_l2_000160) > 0
+
+else := "JUEX-L2-000160: check failed — every VLAN must be covered by igmp-snooping or mld-snooping (vlan all, or the VLAN by name)"
+
+finding_r_juex_l2_000160 := {
+	"vuln_id": "V-253963",
+	"stig_id": "JUEX-L2-000160",
+	"severity": "CAT III",
+	"rule_title": "The Juniper EX switch must be configured to enable IGMP or MLD Snooping on all VLANs.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000160,
+	"detail": detail_r_juex_l2_000160,
+}
+
+# JUEX-L2-000170 | V-253964 | CAT II | machine
+# reads: protocols.rstp / protocols.mstp
+missing_r_juex_l2_000170 := [concat(".", p) | some p in [["config"], ["declared", "stp_required"]]; not _collected(p)]
+
+default r_juex_l2_000170 := false
+
+r_juex_l2_000170 if {
+	count(missing_r_juex_l2_000170) == 0
+	input.declared.stp_required == false
+}
+
+r_juex_l2_000170 if {
+	count(missing_r_juex_l2_000170) == 0
+	input.declared.stp_required == true
+	some p in ["rstp", "mstp"]
+	_set(["protocols", p])
+}
+
+status_r_juex_l2_000170 := "Not_a_Finding" if r_juex_l2_000170
+
+else := "Open"
+
+detail_r_juex_l2_000170 := "JUEX-L2-000170: Not_a_Finding" if r_juex_l2_000170
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000170", concat(", ", missing_r_juex_l2_000170)]) if count(missing_r_juex_l2_000170) > 0
+
+else := "JUEX-L2-000170: check failed — where STP is required (declared), RSTP or MSTP must be configured"
+
+finding_r_juex_l2_000170 := {
+	"vuln_id": "V-253964",
+	"stig_id": "JUEX-L2-000170",
+	"severity": "CAT II",
+	"rule_title": "If STP is used, the Juniper EX switch must be configured to implement Rapid STP, or Multiple STP, where VLANs span multiple switches with redundant links.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000170,
+	"detail": detail_r_juex_l2_000170,
+}
+
+# JUEX-L2-000180 | V-253965 | CAT II | machine
+# reads: protocols.oam.ethernet.link-fault-management.interface[], interfaces[].ether-options.802.3ad
+missing_r_juex_l2_000180 := [concat(".", p) | some p in [["config"], ["declared", "fiber_interswitch_interfaces"]]; not _collected(p)]
+
+default r_juex_l2_000180 := false
+
+r_juex_l2_000180 if {
+	count(missing_r_juex_l2_000180) == 0
+	every n in _decl_list("fiber_interswitch_interfaces") {
+		_oam_or_lag(n)
+	}
+}
+
+status_r_juex_l2_000180 := "Not_a_Finding" if r_juex_l2_000180
+
+else := "Open"
+
+detail_r_juex_l2_000180 := "JUEX-L2-000180: Not_a_Finding" if r_juex_l2_000180
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000180", concat(", ", missing_r_juex_l2_000180)]) if count(missing_r_juex_l2_000180) > 0
+
+else := "JUEX-L2-000180: check failed — every declared fiber interswitch interface must run OAM link-fault-management or be a LAG member"
+
+finding_r_juex_l2_000180 := {
+	"vuln_id": "V-253965",
+	"stig_id": "JUEX-L2-000180",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must be configured to verify two-way connectivity on all interswitch trunked interfaces.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000180,
+	"detail": detail_r_juex_l2_000180,
+}
+
+# JUEX-L2-000190 | V-253966 | CAT II | machine
+# reads: interfaces / interface-range disable + ethernet-switching vlan members
+missing_r_juex_l2_000190 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "unused_vlan"]]; not _collected(p)]
+
+default r_juex_l2_000190 := false
+
+r_juex_l2_000190 if {
+	count(missing_r_juex_l2_000190) == 0
+	_full
+	_disabled_access_ok
+}
+
+status_r_juex_l2_000190 := "Not_a_Finding" if r_juex_l2_000190
+
+else := "Open"
+
+detail_r_juex_l2_000190 := "JUEX-L2-000190: Not_a_Finding" if r_juex_l2_000190
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000190", concat(", ", missing_r_juex_l2_000190)]) if count(missing_r_juex_l2_000190) > 0
+
+else := "JUEX-L2-000190: check failed — every disabled access interface not configured for 802.1X must be only in the declared unused VLAN, and that VLAN must not be on any trunk"
+
+finding_r_juex_l2_000190 := {
+	"vuln_id": "V-253966",
+	"stig_id": "JUEX-L2-000190",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must be configured to assign all explicitly disabled access interfaces to an unused VLAN.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000190,
+	"detail": detail_r_juex_l2_000190,
+}
+
+# JUEX-L2-000200 | V-253967 | CAT II | machine
+# reads: access-mode ethernet-switching vlan members
+missing_r_juex_l2_000200 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "l2_control_vlans"]]; not _collected(p)]
+
+default r_juex_l2_000200 := false
+
+r_juex_l2_000200 if {
+	count(missing_r_juex_l2_000200) == 0
+	_full
+	every x in _access_units {
+		every m in _members(x[2]) {
+			not _member_in_list(m, _decl_list("l2_control_vlans"))
+		}
+	}
+}
+
+status_r_juex_l2_000200 := "Not_a_Finding" if r_juex_l2_000200
+
+else := "Open"
+
+detail_r_juex_l2_000200 := "JUEX-L2-000200: Not_a_Finding" if r_juex_l2_000200
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000200", concat(", ", missing_r_juex_l2_000200)]) if count(missing_r_juex_l2_000200) > 0
+
+else := "JUEX-L2-000200: check failed — no access interface may be a member of a declared L2 control-traffic VLAN"
+
+finding_r_juex_l2_000200 := {
+	"vuln_id": "V-253967",
+	"stig_id": "JUEX-L2-000200",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must not be configured with VLANs used for L2 control traffic assigned to any host-facing access interface.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000200,
+	"detail": detail_r_juex_l2_000200,
+}
+
+# JUEX-L2-000210 | V-253968 | CAT II | machine
+# reads: trunk-mode ethernet-switching vlan members
+missing_r_juex_l2_000210 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "trunks_requiring_default_vlan"]]; not _collected(p)]
+
+default r_juex_l2_000210 := false
+
+r_juex_l2_000210 if {
+	count(missing_r_juex_l2_000210) == 0
+	_full
+	every x in _trunk_units {
+		_trunk_default_ok(x)
+	}
+}
+
+status_r_juex_l2_000210 := "Not_a_Finding" if r_juex_l2_000210
+
+else := "Open"
+
+detail_r_juex_l2_000210 := "JUEX-L2-000210: Not_a_Finding" if r_juex_l2_000210
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000210", concat(", ", missing_r_juex_l2_000210)]) if count(missing_r_juex_l2_000210) > 0
+
+else := "JUEX-L2-000210: check failed — trunks not declared as needing the default VLAN must not carry it (default, VLAN 1 or all)"
+
+finding_r_juex_l2_000210 := {
+	"vuln_id": "V-253968",
+	"stig_id": "JUEX-L2-000210",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must be configured to prune the default VLAN from all trunked interfaces that do not require it.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000210,
+	"detail": detail_r_juex_l2_000210,
+}
+
+# JUEX-L2-000220 | V-253969 | CAT II | machine
+# reads: vlans.vlan[].l3-interface
+missing_r_juex_l2_000220 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+
+default r_juex_l2_000220 := false
+
+r_juex_l2_000220 if {
+	count(missing_r_juex_l2_000220) == 0
+	_full
+	every v in _vlans {
+		not _default_l3(v)
+	}
+}
+
+status_r_juex_l2_000220 := "Not_a_Finding" if r_juex_l2_000220
+
+else := "Open"
+
+detail_r_juex_l2_000220 := "JUEX-L2-000220: Not_a_Finding" if r_juex_l2_000220
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000220", concat(", ", missing_r_juex_l2_000220)]) if count(missing_r_juex_l2_000220) > 0
+
+else := "JUEX-L2-000220: check failed — the default VLAN (default / vlan-id 1) must not have an l3-interface (management access)"
+
+finding_r_juex_l2_000220 := {
+	"vuln_id": "V-253969",
+	"stig_id": "JUEX-L2-000220",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must not use the default VLAN for management traffic.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000220,
+	"detail": detail_r_juex_l2_000220,
+}
+
+# JUEX-L2-000230 | V-253970 | CAT II | machine
+# reads: interfaces[].unit[].family.ethernet-switching.interface-mode
+missing_r_juex_l2_000230 := [concat(".", p) | some p in [["config"], ["declared", "user_facing_interfaces"]]; not _collected(p)]
+
+default r_juex_l2_000230 := false
+
+r_juex_l2_000230 if {
+	count(missing_r_juex_l2_000230) == 0
+	every n in _decl_list("user_facing_interfaces") {
+		_no_trunk(n)
+	}
+}
+
+status_r_juex_l2_000230 := "Not_a_Finding" if r_juex_l2_000230
+
+else := "Open"
+
+detail_r_juex_l2_000230 := "JUEX-L2-000230: Not_a_Finding" if r_juex_l2_000230
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000230", concat(", ", missing_r_juex_l2_000230)]) if count(missing_r_juex_l2_000230) > 0
+
+else := "JUEX-L2-000230: check failed — no declared user-facing interface may be configured as a trunk"
+
+finding_r_juex_l2_000230 := {
+	"vuln_id": "V-253970",
+	"stig_id": "JUEX-L2-000230",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must be configured to set all enabled user-facing or untrusted ports as access interfaces.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000230,
+	"detail": detail_r_juex_l2_000230,
+}
+
+# JUEX-L2-000240 | V-253971 | CAT II | machine+attestation
+# reads: interfaces[].native-vlan-id, vlans.vlan[]
+missing_r_juex_l2_000240 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+
+default r_juex_l2_000240 := false
+
+r_juex_l2_000240 if {
+	count(missing_r_juex_l2_000240) == 0
+	_full
+	count(_native_ids) == 0
+}
+
+r_juex_l2_000240 if {
+	count(missing_r_juex_l2_000240) == 0
+	_full
+	every id in _native_ids {
+		id != "1"
+		some v in _vlans
+		_vlan_id(v) == id
+	}
+	input.attest.native_vlan_ids_unique == true
+}
+
+status_r_juex_l2_000240 := "Not_a_Finding" if r_juex_l2_000240
+
+else := "Open"
+
+detail_r_juex_l2_000240 := "JUEX-L2-000240: Not_a_Finding" if r_juex_l2_000240
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000240", concat(", ", missing_r_juex_l2_000240)]) if count(missing_r_juex_l2_000240) > 0
+
+else := "JUEX-L2-000240: check failed — no native-vlan-id on trunks, or each native VLAN is configured, is not VLAN 1, and is attested unique"
+
+finding_r_juex_l2_000240 := {
+	"vuln_id": "V-253971",
+	"stig_id": "JUEX-L2-000240",
+	"severity": "CAT II",
+	"rule_title": "The Juniper EX switch must not have a native VLAN ID assigned, or have a unique native VLAN ID, for all 802.1q trunk links.",
+	"check_type": "machine+attestation",
+	"status": status_r_juex_l2_000240,
+	"detail": detail_r_juex_l2_000240,
+}
+
+# JUEX-L2-000250 | V-253972 | CAT III | machine
+# reads: interfaces[].native-vlan-id, access-mode vlan members, vlans.vlan[].vlan-id
+missing_r_juex_l2_000250 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+
+default r_juex_l2_000250 := false
+
+r_juex_l2_000250 if {
+	count(missing_r_juex_l2_000250) == 0
+	_full
+	every id in _native_ids {
+		every x in _access_units {
+			not _unit_in_vlan_id(x[2], id)
+		}
+	}
+}
+
+status_r_juex_l2_000250 := "Not_a_Finding" if r_juex_l2_000250
+
+else := "Open"
+
+detail_r_juex_l2_000250 := "JUEX-L2-000250: Not_a_Finding" if r_juex_l2_000250
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000250", concat(", ", missing_r_juex_l2_000250)]) if count(missing_r_juex_l2_000250) > 0
+
+else := "JUEX-L2-000250: check failed — no access interface may be in a VLAN configured as native on any trunk"
+
+finding_r_juex_l2_000250 := {
+	"vuln_id": "V-253972",
+	"stig_id": "JUEX-L2-000250",
+	"severity": "CAT III",
+	"rule_title": "The Juniper EX switch must not have any access interfaces assigned to a VLAN configured as native for any trunked interface.",
+	"check_type": "machine",
+	"status": status_r_juex_l2_000250,
+	"detail": detail_r_juex_l2_000250,
+}
+
+findings := [
+	finding_r_juex_l2_000010,
+	finding_r_juex_l2_000020,
+	finding_r_juex_l2_000030,
+	finding_r_juex_l2_000040,
+	finding_r_juex_l2_000050,
+	finding_r_juex_l2_000060,
+	finding_r_juex_l2_000070,
+	finding_r_juex_l2_000080,
+	finding_r_juex_l2_000090,
+	finding_r_juex_l2_000100,
+	finding_r_juex_l2_000120,
+	finding_r_juex_l2_000130,
+	finding_r_juex_l2_000140,
+	finding_r_juex_l2_000150,
+	finding_r_juex_l2_000160,
+	finding_r_juex_l2_000170,
+	finding_r_juex_l2_000180,
+	finding_r_juex_l2_000190,
+	finding_r_juex_l2_000200,
+	finding_r_juex_l2_000210,
+	finding_r_juex_l2_000220,
+	finding_r_juex_l2_000230,
+	finding_r_juex_l2_000240,
+	finding_r_juex_l2_000250,
+]
+
+default compliant := false
+
+compliant if count([f | some f in findings; f.status == "Open"]) == 0

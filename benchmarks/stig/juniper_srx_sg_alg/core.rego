@@ -1,0 +1,1260 @@
+# METADATA
+# title: "DISA STIG — Juniper SRX Services Gateway ALG Security Technical Implementation Guide"
+# custom:
+#   class: security
+#   framework: stig_juniper_srx_sg_alg
+#   source: disa
+#   domains: [network]
+package stig.juniper_srx_sg_alg.core
+
+# DISA STIG — Juniper SRX Services Gateway ALG Security Technical Implementation Guide
+# V3R3 | Release: 3 Benchmark Date: 30 Jan 2025
+# 24 rules — every rule in the catalog (4 CAT I): 11 machine-checked,
+# 3 machine-checked plus an attestation, 10 attestation-only (DISA's check is a
+# documentation, interview or procedure review). IDs/severities/titles verified against the
+# DISA XCCDF catalog (tools/stig_generators/gen_juniper.py; regenerate, don't hand-edit).
+# FAIL-CLOSED: a rule whose evidence is absent is Open with detail
+# "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
+# input.attest.<key> is true. Input contract (gen_juniper.py docstring):
+#   Juniper input contract (one evaluation per device):
+#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
+#                                    `show configuration | display inheritance no-comments | display json`
+#                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
+#                                    config_format=json). display inheritance resolves apply-groups, so settings
+#                                    that live in groups are seen; without it they are not (and the rule fails).
+#                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
+#                                    may be numbers or decimal strings (converted, never defaulted). Elements
+#                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
+#     input.collection_status.config : "ok" when the WHOLE tree was fetched (not one hierarchy)
+#     input.declared.<key>         : site facts the configuration cannot reveal (named per rule in the module):
+#                                    aaa_broker_assigns_authorization (bool), max_concurrent_management_sessions
+#                                    (number documented in the SSP), ntp_fips_auth_unsupported (bool),
+#                                    management_interfaces (list of interface names), and the per-STIG keys listed
+#                                    in each module header
+#     input.attest.<key>           : organizational attestations (see each rule)
+#   SRX ALG declared facts: user_role_firewall_used (bool), inbound_zones, outbound_zones (zone names)
+
+import rego.v1
+
+# ── shared helpers ─────────────────────────────────────────────────────────────────────────────
+# evidence present: the value exists at the path (an explicit null counts as not collected)
+_collected(path) if object.get(input, path, null) != null
+
+_cfg := input.config if is_object(input.config)
+
+# the collector fetched the whole configuration tree (needed wherever absence is what passes)
+_full if input.collection_status.config == "ok"
+
+# ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
+# _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
+# ("@": {"inactive": true} on a container, "@<leaf>": {"inactive": true} beside a leaf) is not
+# configured, so the value is undefined.
+_get(obj, path) := v if {
+	v := object.get(obj, path, null)
+	v != null
+	every i in numbers.range(0, count(path) - 1) {
+		not _inactive_step(obj, array.slice(path, 0, i), path[i])
+	}
+}
+
+_inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [concat("", ["@", key]), "inactive"]), false) == true
+
+_inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [key, "@", "inactive"]), false) == true
+
+_at(path) := _get(_cfg, path)
+
+# a Junos presence flag: [null] in display json (true / {} also accepted)
+_flagval(v) if v == [null]
+
+_flagval(v) if v == true
+
+_flagval(v) if is_object(v)
+
+_on(path) if _flagval(_at(path))
+
+_on_in(obj, path) if _flagval(_get(obj, path))
+
+_set(path) if _at(path)
+
+# active entries of a named list (Junos lists of objects with "name"); [] when the list is absent,
+# undefined when the value is not a list (wrong type fails closed)
+_entries_in(obj, path) := [e | some e in _raw_list(obj, path); is_object(e); not _entry_inactive(e)]
+
+_entries(path) := _entries_in(_cfg, path)
+
+_raw_list(obj, path) := v if {
+	v := _get(obj, path)
+	is_array(v)
+}
+
+_raw_list(obj, path) := [] if not _get(obj, path)
+
+_entry_inactive(e) if object.get(e, ["@", "inactive"], false) == true
+
+# a leaf-list of strings (one string accepted as a list of one)
+_strs_in(obj, path) := v if {
+	v := _get(obj, path)
+	is_array(v)
+	count(v) > 0
+	every x in v {
+		is_string(x)
+	}
+}
+
+_strs_in(obj, path) := [v] if {
+	v := _get(obj, path)
+	is_string(v)
+	v != ""
+}
+
+_strs(path) := _strs_in(_cfg, path)
+
+_subset_of(path, allowed) if {
+	vs := _strs(path)
+	every x in vs {
+		x in allowed
+	}
+}
+
+# numbers: Junos JSON may give integers as numbers or decimal strings; anything else is undefined
+_num(v) := v if is_number(v)
+
+_num(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^[0-9]+$`, v)
+}
+
+_n(path) := _num(_at(path))
+
+_n_in(obj, path) := _num(_get(obj, path))
+
+_str(path) := v if {
+	v := _at(path)
+	is_string(v)
+}
+
+_str_in(obj, path) := v if {
+	v := _get(obj, path)
+	is_string(v)
+}
+
+_name(e) := sprintf("%v", [e.name])
+
+# ── syslog ─────────────────────────────────────────────────────────────────────────────────────
+_syslog_hosts := [h | some h in _entries(["system", "syslog", "host"]); not _name(h) in {"other-routing-engine", "scc-master"}]
+
+_syslog_files := _entries(["system", "syslog", "file"])
+
+_syslog_dests := array.concat(_syslog_hosts, _syslog_files)
+
+# destination d records facility fac at severity info or more verbose (facility "any" covers all)
+_logs(d, fac) if {
+	some c in _entries_in(d, ["contents"])
+	_name(c) in {fac, "any"}
+	_sev_info(c)
+}
+
+_sev_info(c) if {
+	some s in ["info", "any"]
+	_on_in(c, [s])
+}
+
+# destination d records the audit facilities (any, or authorization + change-log + interactive-commands)
+_audit_dest(d) if _logs_exact(d, "any")
+
+_audit_dest(d) if {
+	every f in ["authorization", "change-log", "interactive-commands"] {
+		_logs(d, f)
+	}
+}
+
+_logs_exact(d, fac) if {
+	some c in _entries_in(d, ["contents"])
+	_name(c) == fac
+	_sev_info(c)
+}
+
+_some_dest_logs(fac) if {
+	some d in _syslog_dests
+	_logs(d, fac)
+}
+
+_logging_enabled if _some_dest_logs("any")
+
+_audit_hosts := [h | some h in _syslog_hosts; _audit_dest(h)]
+
+# ── login ──────────────────────────────────────────────────────────────────────────────────────
+_builtin_classes := {"super-user", "operator", "read-only", "unauthorized"}
+
+_classes := _entries(["system", "login", "class"])
+
+_class_names := {_name(c) | some c in _classes}
+
+_users := _entries(["system", "login", "user"])
+
+# every account is assigned a login class (a configured class or a Junos predefined class)
+_users_have_class if {
+	is_object(_at(["system", "login"]))
+	every u in _users {
+		cl := _str_in(u, ["class"])
+		cl in (_class_names | _builtin_classes)
+	}
+}
+
+# every login class has an idle-timeout from 1 to <mx> minutes, and every account uses a configured class
+# (predefined classes carry no idle-timeout)
+_idle_timeout_le(mx) if {
+	count(_classes) > 0
+	every c in _classes {
+		t := _n_in(c, ["idle-timeout"])
+		t >= 1
+		t <= mx
+	}
+	every u in _users {
+		_str_in(u, ["class"]) in _class_names
+	}
+}
+
+_local_users := [u | some u in _users; _get(u, ["authentication"])]
+
+# the stored password hashes are not MD5-crypt ($1$) and no plain-text form is held
+_no_md5_hashes if {
+	every u in _users {
+		not _md5_or_plain(object.get(u, "authentication", {}))
+	}
+	not _md5_or_plain(object.get(_cfg, ["system", "root-authentication"], {}))
+}
+
+_md5_or_plain(a) if startswith(a["encrypted-password"], "$1$")
+
+_md5_or_plain(a) if a["plain-text-password-value"]
+
+_md5_or_plain(a) if a["plain-text-password"]
+
+# ── AAA ────────────────────────────────────────────────────────────────────────────────────────
+_aaa_kinds := {"radius": "radius-server", "tacplus": "tacplus-server"}
+
+_aaa_configured if {
+	some k in object.keys(_aaa_kinds)
+	count(_entries(["system", _aaa_kinds[k]])) > 0
+}
+
+# the authentication order puts an external server first and that server type is configured
+_aaa_first if {
+	order := _strs(["system", "authentication-order"])
+	k := order[0]
+	k in object.keys(_aaa_kinds)
+	count(_entries(["system", _aaa_kinds[k]])) > 0
+}
+
+# ── SSH / SNMP / NTP ───────────────────────────────────────────────────────────────────────────
+_ssh_v2_only if {
+	vs := _strs(["system", "services", "ssh", "protocol-version"])
+	every v in vs {
+		v == "v2"
+	}
+}
+
+_snmp_used if count(_entries(["snmp", "community"])) > 0
+
+_snmp_used if count(_entries(["snmp", "v3", "usm", "local-engine", "user"])) > 0
+
+_snmp_used if count(_entries(["snmp", "trap-group"])) > 0
+
+_snmp_used if _set(["snmp", "v3", "usm", "remote-engine"])
+
+_sha_auth := {"authentication-sha", "authentication-sha224", "authentication-sha256", "authentication-sha384", "authentication-sha512"}
+
+# no SNMPv1/v2c: no community, no trap-group (v1/v2c traps), and every v3 target-parameters uses the v3
+# message-processing model at security-level authentication or privacy
+_snmp_no_v1v2 if {
+	count(_entries(["snmp", "community"])) == 0
+	count(_entries(["snmp", "trap-group"])) == 0
+	every tp in _entries(["snmp", "v3", "target-parameters"]) {
+		_str_in(tp, ["parameters", "message-processing-model"]) == "v3"
+		_str_in(tp, ["parameters", "security-level"]) in {"authentication", "privacy"}
+	}
+}
+
+# SNMP, when used, is SNMPv3 only and every USM user authenticates with an HMAC-SHA family protocol
+_snmp_v3_sha if {
+	_snmp_no_v1v2
+	users := _entries(["snmp", "v3", "usm", "local-engine", "user"])
+	count(users) > 0
+	every u in users {
+		some k in _sha_auth
+		_get(u, [k])
+		not _get(u, ["authentication-md5"])
+		not _get(u, ["authentication-none"])
+	}
+}
+
+_snmp_ok_if_used if {
+	_full
+	not _snmp_used
+}
+
+_snmp_ok_if_used if _snmp_v3_sha
+
+_ntp_servers := _entries(["system", "ntp", "server"])
+
+_ntp_keys := _entries(["system", "ntp", "authentication-key"])
+
+_ntp_trusted := {sprintf("%v", [k]) | some k in object.get(_cfg, ["system", "ntp", "trusted-key"], [])}
+
+# every NTP server is authenticated with a trusted key of an allowed type
+_ntp_authenticated(types) if {
+	count(_ntp_servers) > 0
+	every s in _ntp_servers {
+		k := sprintf("%v", [_get(s, ["key"])])
+		k in _ntp_trusted
+		some key in _ntp_keys
+		_name(key) == k
+		_str_in(key, ["type"]) in types
+	}
+}
+
+# ── interfaces / filters ───────────────────────────────────────────────────────────────────────
+_ifaces := _entries(["interfaces", "interface"])
+
+_units(i) := _entries_in(i, ["unit"])
+
+# input filter names on a unit for a family (filter input X, or input-list [..])
+_in_filters(u, fam) := {f |
+	some f in _filter_refs(_get(u, ["family", fam, "filter"]))
+}
+
+_filter_refs(fl) := {x | some x in array.concat(_ref_one(fl), _strs_or_empty(fl, ["input-list"]))}
+
+_strs_or_empty(obj, path) := v if v := _strs_in(obj, path)
+
+else := []
+
+_ref_one(fl) := [v] if {
+	v := _get(fl, ["input", "filter-name"])
+	is_string(v)
+} else := [v] if {
+	v := _get(fl, ["input"])
+	is_string(v)
+} else := []
+
+_fw_filters(fam) := {_name(f) | some f in array.concat(_entries(["firewall", "family", fam, "filter"]), _fam_legacy(fam))}
+
+_fam_legacy("inet") := _entries(["firewall", "filter"])
+
+_fam_legacy(fam) := [] if fam != "inet"
+
+# ── DoD Notice and Consent banner (system login message), compared on letters and digits only ──
+# (literal "\n" escapes become spaces first, so formatting, punctuation and case do not matter)
+_banner_norm(s) := regex.replace(lower(replace(s, "\\n", " ")), `[^a-z0-9]`, "")
+
+_dod_banner := _banner_norm("You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions: -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations. -At any time, the USG may inspect and seize data stored on this IS. -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose. -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy. -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.")
+
+_banner_ok(path) if _banner_norm(_str(path)) == _dod_banner
+
+# ── SRX zones, screens, policies ───────────────────────────────────────────────────────────────
+_zones := _entries(["security", "zones", "security-zone"])
+
+_zone_named(n) := z if {
+	some z in _zones
+	_name(z) == n
+}
+
+_screens := {_name(s) | some s in _entries(["security", "screen", "ids-option"])}
+
+_zone_screened(n) if _str_in(_zone_named(n), ["screen"]) in _screens
+
+_contexts := _entries(["security", "policies", "policy"])
+
+# every security policy, with its zone context ("" for global policies)
+_policies := array.concat(
+	[[_str_in(c, ["from-zone-name"]), _str_in(c, ["to-zone-name"]), p] | some c in _contexts; some p in _entries_in(c, ["policy"])],
+	[["", "", p] | some p in _entries(["security", "policies", "global", "policy"])],
+)
+
+_policy_logs(p) if _get(p, ["then", "log"])
+
+_zone_has_policy(n, side) if {
+	some x in _policies
+	x[side] == n
+}
+
+_decl_list(k) := v if {
+	v := input.declared[k]
+	is_array(v)
+}
+
+_service_names_in(holder) := {_name(s) | some s in _entries_in(holder, ["host-inbound-traffic", "system-services"])}
+
+_zone_service_names_all := {n |
+	some z in _zones
+	some holder in array.concat([z], _entries_in(z, ["interfaces"]))
+	some n in _service_names_in(holder)
+}
+
+_zone_monitored(n, _) if _zone_screened(n)
+
+_zone_monitored(n, side) if _zone_has_policy(n, side)
+
+_rt_flow_file if {
+	some f in _syslog_files
+	contains(_str_in(f, ["match"]), "RT_FLOW_SESSION")
+}
+
+_rt_flow_file if {
+	some f in _syslog_files
+	some s in _strs_in(f, ["match-strings"])
+	contains(s, "RT_FLOW_SESSION")
+}
+
+_rt_flow_file if {
+	_str(["security", "log", "mode"]) == "event"
+	some f in _syslog_files
+	_logs(f, "any")
+	not _get(f, ["match"])
+	not _get(f, ["match-strings"])
+}
+
+_timeout_ok(o) if {
+	t := _n_in(o, ["inactivity-timeout"])
+	t >= 1
+	t <= 900
+}
+
+_local_apps_timeout_ok if {
+	every a in _entries(["applications", "application"]) {
+		_app_timeout_ok(a)
+	}
+}
+
+_app_timeout_ok(a) if {
+	count(_entries_in(a, ["term"])) == 0
+	_timeout_ok(a)
+}
+
+_app_timeout_ok(a) if {
+	count(_entries_in(a, ["term"])) > 0
+	every t in _entries_in(a, ["term"]) {
+		_timeout_ok(t)
+	}
+}
+
+# JUSX-AG-000019 | V-214518 | CAT II | machine
+# reads: security.policies.policy[].policy[].match.source-identity
+missing_r_jusx_ag_000019 := [concat(".", p) | some p in [["config"], ["declared", "user_role_firewall_used"]]; not _collected(p)]
+
+default r_jusx_ag_000019 := false
+
+r_jusx_ag_000019 if {
+	count(missing_r_jusx_ag_000019) == 0
+	input.declared.user_role_firewall_used == true
+	count(_contexts) > 0
+	every c in _contexts {
+		some p in _entries_in(c, ["policy"])
+		_strs_in(p, ["match", "source-identity"])
+	}
+}
+
+default na_r_jusx_ag_000019 := false
+
+na_r_jusx_ag_000019 if {
+	input.declared.user_role_firewall_used == false
+}
+
+status_r_jusx_ag_000019 := "Not_Applicable" if na_r_jusx_ag_000019
+
+else := "Not_a_Finding" if r_jusx_ag_000019
+
+else := "Open"
+
+detail_r_jusx_ag_000019 := "JUSX-AG-000019: Not_Applicable — declared.user_role_firewall_used is false (user-based firewall policies not used)" if na_r_jusx_ag_000019
+
+else := "JUSX-AG-000019: Not_a_Finding" if r_jusx_ag_000019
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000019", concat(", ", missing_r_jusx_ag_000019)]) if count(missing_r_jusx_ag_000019) > 0
+
+else := "JUSX-AG-000019: check failed — with a user role firewall, every zone-pair policy context must have a policy matching source-identity"
+
+finding_r_jusx_ag_000019 := {
+	"vuln_id": "V-214518",
+	"stig_id": "JUSX-AG-000019",
+	"severity": "CAT II",
+	"rule_title": "For User Role Firewalls, the Juniper SRX Services Gateway Firewall must employ user attribute-based security policies to enforce approved authorizations for logical access to information and system resources.",
+	"check_type": "machine",
+	"status": status_r_jusx_ag_000019,
+	"detail": detail_r_jusx_ag_000019,
+}
+
+# JUSX-AG-000036 | V-214519 | CAT II | attestation
+missing_r_jusx_ag_000036 := []
+
+default r_jusx_ag_000036 := false
+
+r_jusx_ag_000036 if {
+	count(missing_r_jusx_ag_000036) == 0
+	input.attest.firewall_log_actions_match_terms == true
+}
+
+status_r_jusx_ag_000036 := "Not_a_Finding" if r_jusx_ag_000036
+
+else := "Open"
+
+detail_r_jusx_ag_000036 := "JUSX-AG-000036: Not_a_Finding" if r_jusx_ag_000036
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000036", concat(", ", missing_r_jusx_ag_000036)]) if count(missing_r_jusx_ag_000036) > 0
+
+else := "JUSX-AG-000036: not attested — input.attest.firewall_log_actions_match_terms must be true (show firewall log shows the configured term action (A/D) for denied or restricted traffic)"
+
+finding_r_jusx_ag_000036 := {
+	"vuln_id": "V-214519",
+	"stig_id": "JUSX-AG-000036",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway must generate log records when firewall filters, security screens and security policies are invoked and the traffic is denied or restricted.",
+	"check_type": "attestation",
+	"status": status_r_jusx_ag_000036,
+	"detail": detail_r_jusx_ag_000036,
+}
+
+# JUSX-AG-000037 | V-214520 | CAT II | attestation
+missing_r_jusx_ag_000037 := []
+
+default r_jusx_ag_000037 := false
+
+r_jusx_ag_000037 if {
+	count(missing_r_jusx_ag_000037) == 0
+	input.attest.firewall_log_records_zone_access_denials == true
+}
+
+status_r_jusx_ag_000037 := "Not_a_Finding" if r_jusx_ag_000037
+
+else := "Open"
+
+detail_r_jusx_ag_000037 := "JUSX-AG-000037: Not_a_Finding" if r_jusx_ag_000037
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000037", concat(", ", missing_r_jusx_ag_000037)]) if count(missing_r_jusx_ag_000037) > 0
+
+else := "JUSX-AG-000037: not attested — input.attest.firewall_log_records_zone_access_denials must be true (show firewall log records unsuccessful attempts to access security zones with the matching action)"
+
+finding_r_jusx_ag_000037 := {
+	"vuln_id": "V-214520",
+	"stig_id": "JUSX-AG-000037",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must generate audit records when unsuccessful attempts to access security zones occur.",
+	"check_type": "attestation",
+	"status": status_r_jusx_ag_000037,
+	"detail": detail_r_jusx_ag_000037,
+}
+
+# JUSX-AG-000057 | V-214521 | CAT II | attestation
+missing_r_jusx_ag_000057 := []
+
+default r_jusx_ag_000057 := false
+
+r_jusx_ag_000057 if {
+	count(missing_r_jusx_ag_000057) == 0
+	input.attest.traffic_logs_reach_syslog_server == true
+}
+
+status_r_jusx_ag_000057 := "Not_a_Finding" if r_jusx_ag_000057
+
+else := "Open"
+
+detail_r_jusx_ag_000057 := "JUSX-AG-000057: Not_a_Finding" if r_jusx_ag_000057
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000057", concat(", ", missing_r_jusx_ag_000057)]) if count(missing_r_jusx_ag_000057) > 0
+
+else := "JUSX-AG-000057: not attested — input.attest.traffic_logs_reach_syslog_server must be true (the syslog server files show the SRX traffic logs arriving)"
+
+finding_r_jusx_ag_000057 := {
+	"vuln_id": "V-214521",
+	"stig_id": "JUSX-AG-000057",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must be configured to support centralized management and configuration of the audit log.",
+	"check_type": "attestation",
+	"status": status_r_jusx_ag_000057,
+	"detail": detail_r_jusx_ag_000057,
+}
+
+# JUSX-AG-000063 | V-214522 | CAT II | machine
+# reads: system.syslog.file[].match/match-strings/contents, security.log.mode
+missing_r_jusx_ag_000063 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ag_000063 := false
+
+r_jusx_ag_000063 if {
+	count(missing_r_jusx_ag_000063) == 0
+	_rt_flow_file
+}
+
+status_r_jusx_ag_000063 := "Not_a_Finding" if r_jusx_ag_000063
+
+else := "Open"
+
+detail_r_jusx_ag_000063 := "JUSX-AG-000063: Not_a_Finding" if r_jusx_ag_000063
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000063", concat(", ", missing_r_jusx_ag_000063)]) if count(missing_r_jusx_ag_000063) > 0
+
+else := "JUSX-AG-000063: check failed — a local syslog file must capture RT_FLOW_SESSION events (match/match-strings RT_FLOW_SESSION, or facility any at info with security log mode event)"
+
+finding_r_jusx_ag_000063 := {
+	"vuln_id": "V-214522",
+	"stig_id": "JUSX-AG-000063",
+	"severity": "CAT II",
+	"rule_title": "In the event that communications with the Syslog server is lost, the Juniper SRX Services Gateway must continue to queue traffic log records locally.",
+	"check_type": "machine",
+	"status": status_r_jusx_ag_000063,
+	"detail": detail_r_jusx_ag_000063,
+}
+
+# JUSX-AG-000083 | V-214523 | CAT II | attestation
+missing_r_jusx_ag_000083 := []
+
+default r_jusx_ag_000083 := false
+
+r_jusx_ag_000083 if {
+	count(missing_r_jusx_ag_000083) == 0
+	input.attest.services_match_documented_role == true
+}
+
+status_r_jusx_ag_000083 := "Not_a_Finding" if r_jusx_ag_000083
+
+else := "Open"
+
+detail_r_jusx_ag_000083 := "JUSX-AG-000083: Not_a_Finding" if r_jusx_ag_000083
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000083", concat(", ", missing_r_jusx_ag_000083)]) if count(missing_r_jusx_ag_000083) > 0
+
+else := "JUSX-AG-000083: not attested — input.attest.services_match_documented_role must be true (show system license lists only services that are part of the documented role)"
+
+finding_r_jusx_ag_000083 := {
+	"vuln_id": "V-214523",
+	"stig_id": "JUSX-AG-000083",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must disable or remove unnecessary network services and functions that are not used as part of its role in the architecture.",
+	"check_type": "attestation",
+	"status": status_r_jusx_ag_000083,
+	"detail": detail_r_jusx_ag_000083,
+}
+
+# JUSX-AG-000084 | V-214524 | CAT II | machine
+# reads: security.zones host-inbound-traffic
+missing_r_jusx_ag_000084 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+
+default r_jusx_ag_000084 := false
+
+r_jusx_ag_000084 if {
+	count(missing_r_jusx_ag_000084) == 0
+	_full
+	not "ntp" in _zone_service_names_all
+}
+
+status_r_jusx_ag_000084 := "Not_a_Finding" if r_jusx_ag_000084
+
+else := "Open"
+
+detail_r_jusx_ag_000084 := "JUSX-AG-000084: Not_a_Finding" if r_jusx_ag_000084
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000084", concat(", ", missing_r_jusx_ag_000084)]) if count(missing_r_jusx_ag_000084) > 0
+
+else := "JUSX-AG-000084: check failed — no security zone or zone interface may list ntp in host-inbound-traffic system-services"
+
+finding_r_jusx_ag_000084 := {
+	"vuln_id": "V-214524",
+	"stig_id": "JUSX-AG-000084",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must not be configured as an NTP server since providing this network service is unrelated to the role as a firewall.",
+	"check_type": "machine",
+	"status": status_r_jusx_ag_000084,
+	"detail": detail_r_jusx_ag_000084,
+}
+
+# JUSX-AG-000085 | V-214525 | CAT II | machine
+# reads: system.services.dns
+missing_r_jusx_ag_000085 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+
+default r_jusx_ag_000085 := false
+
+r_jusx_ag_000085 if {
+	count(missing_r_jusx_ag_000085) == 0
+	_full
+	not _set(["system", "services", "dns"])
+}
+
+status_r_jusx_ag_000085 := "Not_a_Finding" if r_jusx_ag_000085
+
+else := "Open"
+
+detail_r_jusx_ag_000085 := "JUSX-AG-000085: Not_a_Finding" if r_jusx_ag_000085
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000085", concat(", ", missing_r_jusx_ag_000085)]) if count(missing_r_jusx_ag_000085) > 0
+
+else := "JUSX-AG-000085: check failed — no system services dns stanza may exist"
+
+finding_r_jusx_ag_000085 := {
+	"vuln_id": "V-214525",
+	"stig_id": "JUSX-AG-000085",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must not be configured as a DNS proxy since providing this network service is unrelated to the role as a Firewall.",
+	"check_type": "machine",
+	"status": status_r_jusx_ag_000085,
+	"detail": detail_r_jusx_ag_000085,
+}
+
+# JUSX-AG-000086 | V-214526 | CAT II | machine
+# reads: system.services.dhcp, system.services.dhcp-local-server
+missing_r_jusx_ag_000086 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+
+default r_jusx_ag_000086 := false
+
+r_jusx_ag_000086 if {
+	count(missing_r_jusx_ag_000086) == 0
+	_full
+	not _set(["system", "services", "dhcp"])
+	not _set(["system", "services", "dhcp-local-server"])
+}
+
+status_r_jusx_ag_000086 := "Not_a_Finding" if r_jusx_ag_000086
+
+else := "Open"
+
+detail_r_jusx_ag_000086 := "JUSX-AG-000086: Not_a_Finding" if r_jusx_ag_000086
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000086", concat(", ", missing_r_jusx_ag_000086)]) if count(missing_r_jusx_ag_000086) > 0
+
+else := "JUSX-AG-000086: check failed — no system services dhcp (or dhcp-local-server) stanza may exist"
+
+finding_r_jusx_ag_000086 := {
+	"vuln_id": "V-214526",
+	"stig_id": "JUSX-AG-000086",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must not be configured as a DHCP server since providing this network service is unrelated to the role as a Firewall.",
+	"check_type": "machine",
+	"status": status_r_jusx_ag_000086,
+	"detail": detail_r_jusx_ag_000086,
+}
+
+# JUSX-AG-000087 | V-214527 | CAT II | attestation
+missing_r_jusx_ag_000087 := []
+
+default r_jusx_ag_000087 := false
+
+r_jusx_ag_000087 if {
+	count(missing_r_jusx_ag_000087) == 0
+	input.attest.security_services_disabled_per_ppsm_cal == true
+}
+
+status_r_jusx_ag_000087 := "Not_a_Finding" if r_jusx_ag_000087
+
+else := "Open"
+
+detail_r_jusx_ag_000087 := "JUSX-AG-000087: Not_a_Finding" if r_jusx_ag_000087
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000087", concat(", ", missing_r_jusx_ag_000087)]) if count(missing_r_jusx_ag_000087) > 0
+
+else := "JUSX-AG-000087: not attested — input.attest.security_services_disabled_per_ppsm_cal must be true (functions, ports, protocols and services identified on the PPSM CAL are disabled under security services)"
+
+finding_r_jusx_ag_000087 := {
+	"vuln_id": "V-214527",
+	"stig_id": "JUSX-AG-000087",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must be configured to prohibit or restrict the use of unauthorized functions, ports, protocols, and/or services, as defined in the PPSM CAL, vulnerability assessments.",
+	"check_type": "attestation",
+	"status": status_r_jusx_ag_000087,
+	"detail": detail_r_jusx_ag_000087,
+}
+
+# JUSX-AG-000105 | V-214528 | CAT II | machine+attestation
+# reads: applications.application[].inactivity-timeout / term[].inactivity-timeout
+missing_r_jusx_ag_000105 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+
+default r_jusx_ag_000105 := false
+
+r_jusx_ag_000105 if {
+	count(missing_r_jusx_ag_000105) == 0
+	_full
+	_local_apps_timeout_ok
+	input.attest.predefined_application_timeouts_le_900 == true
+}
+
+status_r_jusx_ag_000105 := "Not_a_Finding" if r_jusx_ag_000105
+
+else := "Open"
+
+detail_r_jusx_ag_000105 := "JUSX-AG-000105: Not_a_Finding" if r_jusx_ag_000105
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000105", concat(", ", missing_r_jusx_ag_000105)]) if count(missing_r_jusx_ag_000105) > 0
+
+else := "JUSX-AG-000105: check failed — every locally created application (and each of its terms) must set inactivity-timeout 1..900 seconds; and input.attest.predefined_application_timeouts_le_900 must be true (show security policy details shows an inactivity timeout of 900 seconds or less for any / junos- applications in use)"
+
+finding_r_jusx_ag_000105 := {
+	"vuln_id": "V-214528",
+	"stig_id": "JUSX-AG-000105",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must terminate all communications sessions associated with user traffic after 15 minutes or less of inactivity.",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ag_000105,
+	"detail": detail_r_jusx_ag_000105,
+}
+
+# JUSX-AG-000120 | V-214529 | CAT I | machine
+# reads: security.screen.ids-option[], security.zones.security-zone[].screen
+missing_r_jusx_ag_000120 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ag_000120 := false
+
+r_jusx_ag_000120 if {
+	count(missing_r_jusx_ag_000120) == 0
+	count(_screens) > 0
+	count(_zones) > 0
+	every z in _zones {
+		_zone_screened(_name(z))
+	}
+}
+
+status_r_jusx_ag_000120 := "Not_a_Finding" if r_jusx_ag_000120
+
+else := "Open"
+
+detail_r_jusx_ag_000120 := "JUSX-AG-000120: Not_a_Finding" if r_jusx_ag_000120
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000120", concat(", ", missing_r_jusx_ag_000120)]) if count(missing_r_jusx_ag_000120) > 0
+
+else := "JUSX-AG-000120: check failed — security screen ids-option must be configured and every security zone must bind an existing screen"
+
+finding_r_jusx_ag_000120 := {
+	"vuln_id": "V-214529",
+	"stig_id": "JUSX-AG-000120",
+	"severity": "CAT I",
+	"rule_title": "The Juniper SRX Services Gateway Firewall providing content filtering must protect against known and unknown types of denial-of-service (DoS) attacks by implementing statistics-based screens.",
+	"check_type": "machine",
+	"status": status_r_jusx_ag_000120,
+	"detail": detail_r_jusx_ag_000120,
+}
+
+# JUSX-AG-000121 | V-214530 | CAT II | attestation
+missing_r_jusx_ag_000121 := []
+
+default r_jusx_ag_000121 := false
+
+r_jusx_ag_000121 if {
+	count(missing_r_jusx_ag_000121) == 0
+	input.attest.perimeter_load_balancing_demonstrated == true
+}
+
+status_r_jusx_ag_000121 := "Not_a_Finding" if r_jusx_ag_000121
+
+else := "Open"
+
+detail_r_jusx_ag_000121 := "JUSX-AG-000121: Not_a_Finding" if r_jusx_ag_000121
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000121", concat(", ", missing_r_jusx_ag_000121)]) if count(missing_r_jusx_ag_000121) > 0
+
+else := "JUSX-AG-000121: not attested — input.attest.perimeter_load_balancing_demonstrated must be true (the site demonstrated load balancing on the perimeter firewall)"
+
+finding_r_jusx_ag_000121 := {
+	"vuln_id": "V-214530",
+	"stig_id": "JUSX-AG-000121",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must implement load balancing on the perimeter firewall, at a minimum, to limit the effects of known and unknown types of denial-of-service (DoS) attacks on the network.",
+	"check_type": "attestation",
+	"status": status_r_jusx_ag_000121,
+	"detail": detail_r_jusx_ag_000121,
+}
+
+# JUSX-AG-000122 | V-214531 | CAT I | machine
+# reads: security.screen.ids-option[], security.zones.security-zone[].screen
+missing_r_jusx_ag_000122 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ag_000122 := false
+
+r_jusx_ag_000122 if {
+	count(missing_r_jusx_ag_000122) == 0
+	count(_screens) > 0
+	count(_zones) > 0
+	every z in _zones {
+		_zone_screened(_name(z))
+	}
+}
+
+status_r_jusx_ag_000122 := "Not_a_Finding" if r_jusx_ag_000122
+
+else := "Open"
+
+detail_r_jusx_ag_000122 := "JUSX-AG-000122: Not_a_Finding" if r_jusx_ag_000122
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000122", concat(", ", missing_r_jusx_ag_000122)]) if count(missing_r_jusx_ag_000122) > 0
+
+else := "JUSX-AG-000122: check failed — security screen ids-option must be configured and every security zone must bind an existing screen"
+
+finding_r_jusx_ag_000122 := {
+	"vuln_id": "V-214531",
+	"stig_id": "JUSX-AG-000122",
+	"severity": "CAT I",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must protect against known types of denial-of-service (DoS) attacks by implementing signature-based screens.",
+	"check_type": "machine",
+	"status": status_r_jusx_ag_000122,
+	"detail": detail_r_jusx_ag_000122,
+}
+
+# JUSX-AG-000124 | V-214532 | CAT II | machine
+# reads: security.zones.security-zone[].screen
+missing_r_jusx_ag_000124 := [concat(".", p) | some p in [["config"], ["declared", "outbound_zones"]]; not _collected(p)]
+
+default r_jusx_ag_000124 := false
+
+r_jusx_ag_000124 if {
+	count(missing_r_jusx_ag_000124) == 0
+	count(_decl_list("outbound_zones")) > 0
+	every n in _decl_list("outbound_zones") {
+		_zone_screened(n)
+	}
+}
+
+status_r_jusx_ag_000124 := "Not_a_Finding" if r_jusx_ag_000124
+
+else := "Open"
+
+detail_r_jusx_ag_000124 := "JUSX-AG-000124: Not_a_Finding" if r_jusx_ag_000124
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000124", concat(", ", missing_r_jusx_ag_000124)]) if count(missing_r_jusx_ag_000124) > 0
+
+else := "JUSX-AG-000124: check failed — every declared outbound zone must bind an existing screen"
+
+finding_r_jusx_ag_000124 := {
+	"vuln_id": "V-214532",
+	"stig_id": "JUSX-AG-000124",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must block outbound traffic containing known and unknown denial-of-service (DoS) attacks to protect against the use of internal information systems to launch any DoS attacks agai",
+	"check_type": "machine",
+	"status": status_r_jusx_ag_000124,
+	"detail": detail_r_jusx_ag_000124,
+}
+
+# JUSX-AG-000126 | V-214533 | CAT II | attestation
+missing_r_jusx_ag_000126 := []
+
+default r_jusx_ag_000126 := false
+
+r_jusx_ag_000126 if {
+	count(missing_r_jusx_ag_000126) == 0
+	input.attest.policies_allow_only_authorized_sources_destinations == true
+}
+
+status_r_jusx_ag_000126 := "Not_a_Finding" if r_jusx_ag_000126
+
+else := "Open"
+
+detail_r_jusx_ag_000126 := "JUSX-AG-000126: Not_a_Finding" if r_jusx_ag_000126
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000126", concat(", ", missing_r_jusx_ag_000126)]) if count(missing_r_jusx_ag_000126) > 0
+
+else := "JUSX-AG-000126: not attested — input.attest.policies_allow_only_authorized_sources_destinations must be true (no security policy permits traffic outside the authorized sources and destinations list)"
+
+finding_r_jusx_ag_000126 := {
+	"vuln_id": "V-214533",
+	"stig_id": "JUSX-AG-000126",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must only allow inbound communications from organization-defined authorized sources routed to organization-defined authorized destinations.",
+	"check_type": "attestation",
+	"status": status_r_jusx_ag_000126,
+	"detail": detail_r_jusx_ag_000126,
+}
+
+# JUSX-AG-000127 | V-214534 | CAT II | attestation
+missing_r_jusx_ag_000127 := []
+
+default r_jusx_ag_000127 := false
+
+r_jusx_ag_000127 if {
+	count(missing_r_jusx_ag_000127) == 0
+	input.attest.srx_fails_closed == true
+}
+
+status_r_jusx_ag_000127 := "Not_a_Finding" if r_jusx_ag_000127
+
+else := "Open"
+
+detail_r_jusx_ag_000127 := "JUSX-AG-000127: Not_a_Finding" if r_jusx_ag_000127
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000127", concat(", ", missing_r_jusx_ag_000127)]) if count(missing_r_jusx_ag_000127) > 0
+
+else := "JUSX-AG-000127: not attested — input.attest.srx_fails_closed must be true (architecture documentation and configuration show the SRX fails closed)"
+
+finding_r_jusx_ag_000127 := {
+	"vuln_id": "V-214534",
+	"stig_id": "JUSX-AG-000127",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must be configured to fail securely in the event of an operational failure of the firewall filtering or boundary protection function.",
+	"check_type": "attestation",
+	"status": status_r_jusx_ag_000127,
+	"detail": detail_r_jusx_ag_000127,
+}
+
+# JUSX-AG-000128 | V-214535 | CAT II | machine
+# reads: security.policies.default-policy
+missing_r_jusx_ag_000128 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ag_000128 := false
+
+r_jusx_ag_000128 if {
+	count(missing_r_jusx_ag_000128) == 0
+	_on(["security", "policies", "default-policy", "deny-all"])
+}
+
+r_jusx_ag_000128 if {
+	count(missing_r_jusx_ag_000128) == 0
+	_full
+	not _set(["security", "policies", "default-policy"])
+}
+
+status_r_jusx_ag_000128 := "Not_a_Finding" if r_jusx_ag_000128
+
+else := "Open"
+
+detail_r_jusx_ag_000128 := "JUSX-AG-000128: Not_a_Finding" if r_jusx_ag_000128
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000128", concat(", ", missing_r_jusx_ag_000128)]) if count(missing_r_jusx_ag_000128) > 0
+
+else := "JUSX-AG-000128: check failed — security policies default-policy must be deny-all (or unchanged from the deny-all default)"
+
+finding_r_jusx_ag_000128 := {
+	"vuln_id": "V-214535",
+	"stig_id": "JUSX-AG-000128",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must deny network communications traffic by default and allow network communications traffic by exception (i.e., deny all, permit by exception).",
+	"check_type": "machine",
+	"status": status_r_jusx_ag_000128,
+	"detail": detail_r_jusx_ag_000128,
+}
+
+# JUSX-AG-000132 | V-214536 | CAT II | attestation
+missing_r_jusx_ag_000132 := []
+
+default r_jusx_ag_000132 := false
+
+r_jusx_ag_000132 if {
+	count(missing_r_jusx_ag_000132) == 0
+	input.attest.icmp_filtering_meets_dod_requirements == true
+}
+
+status_r_jusx_ag_000132 := "Not_a_Finding" if r_jusx_ag_000132
+
+else := "Open"
+
+detail_r_jusx_ag_000132 := "JUSX-AG-000132: Not_a_Finding" if r_jusx_ag_000132
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000132", concat(", ", missing_r_jusx_ag_000132)]) if count(missing_r_jusx_ag_000132) > 0
+
+else := "JUSX-AG-000132: not attested — input.attest.icmp_filtering_meets_dod_requirements must be true (firewall family inet ICMP handling meets DoD requirements)"
+
+finding_r_jusx_ag_000132 := {
+	"vuln_id": "V-214536",
+	"stig_id": "JUSX-AG-000132",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must configure ICMP to meet DoD requirements.",
+	"check_type": "attestation",
+	"status": status_r_jusx_ag_000132,
+	"detail": detail_r_jusx_ag_000132,
+}
+
+# JUSX-AG-000144 | V-214537 | CAT I | machine
+# reads: security zones screen, security policies contexts
+missing_r_jusx_ag_000144 := [concat(".", p) | some p in [["config"], ["declared", "inbound_zones"]]; not _collected(p)]
+
+default r_jusx_ag_000144 := false
+
+r_jusx_ag_000144 if {
+	count(missing_r_jusx_ag_000144) == 0
+	count(_decl_list("inbound_zones")) > 0
+	every n in _decl_list("inbound_zones") {
+		_zone_monitored(n, 0)
+	}
+}
+
+status_r_jusx_ag_000144 := "Not_a_Finding" if r_jusx_ag_000144
+
+else := "Open"
+
+detail_r_jusx_ag_000144 := "JUSX-AG-000144: Not_a_Finding" if r_jusx_ag_000144
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000144", concat(", ", missing_r_jusx_ag_000144)]) if count(missing_r_jusx_ag_000144) > 0
+
+else := "JUSX-AG-000144: check failed — every declared inbound zone must bind a screen or be the from-zone of a security policy"
+
+finding_r_jusx_ag_000144 := {
+	"vuln_id": "V-214537",
+	"stig_id": "JUSX-AG-000144",
+	"severity": "CAT I",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must continuously monitor all inbound communications traffic for unusual/unauthorized activities or conditions.",
+	"check_type": "machine",
+	"status": status_r_jusx_ag_000144,
+	"detail": detail_r_jusx_ag_000144,
+}
+
+# JUSX-AG-000145 | V-214538 | CAT I | machine
+# reads: security zones screen, security policies contexts
+missing_r_jusx_ag_000145 := [concat(".", p) | some p in [["config"], ["declared", "outbound_zones"]]; not _collected(p)]
+
+default r_jusx_ag_000145 := false
+
+r_jusx_ag_000145 if {
+	count(missing_r_jusx_ag_000145) == 0
+	count(_decl_list("outbound_zones")) > 0
+	every n in _decl_list("outbound_zones") {
+		_zone_monitored(n, 1)
+	}
+}
+
+status_r_jusx_ag_000145 := "Not_a_Finding" if r_jusx_ag_000145
+
+else := "Open"
+
+detail_r_jusx_ag_000145 := "JUSX-AG-000145: Not_a_Finding" if r_jusx_ag_000145
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000145", concat(", ", missing_r_jusx_ag_000145)]) if count(missing_r_jusx_ag_000145) > 0
+
+else := "JUSX-AG-000145: check failed — every declared outbound zone must bind a screen or be the to-zone of a security policy"
+
+finding_r_jusx_ag_000145 := {
+	"vuln_id": "V-214538",
+	"stig_id": "JUSX-AG-000145",
+	"severity": "CAT I",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must continuously monitor outbound communications traffic for unusual/unauthorized activities or conditions.",
+	"check_type": "machine",
+	"status": status_r_jusx_ag_000145,
+	"detail": detail_r_jusx_ag_000145,
+}
+
+# JUSX-AG-000146 | V-214539 | CAT II | machine+attestation
+# reads: security.policies ... then.log
+missing_r_jusx_ag_000146 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ag_000146 := false
+
+r_jusx_ag_000146 if {
+	count(missing_r_jusx_ag_000146) == 0
+	count(_policies) > 0
+	every x in _policies {
+		_policy_logs(x[2])
+	}
+	input.attest.zone_alerts_forwarded_to_isso_issm == true
+}
+
+status_r_jusx_ag_000146 := "Not_a_Finding" if r_jusx_ag_000146
+
+else := "Open"
+
+detail_r_jusx_ag_000146 := "JUSX-AG-000146: Not_a_Finding" if r_jusx_ag_000146
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000146", concat(", ", missing_r_jusx_ag_000146)]) if count(missing_r_jusx_ag_000146) > 0
+
+else := "JUSX-AG-000146: check failed — every security policy must set then log; and input.attest.zone_alerts_forwarded_to_isso_issm must be true (the policy logs/traps for each zone are forwarded as alerts to the ISSO and ISSM)"
+
+finding_r_jusx_ag_000146 := {
+	"vuln_id": "V-214539",
+	"stig_id": "JUSX-AG-000146",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must generate an alert to, at a minimum, the ISSO and ISSM when unusual/unauthorized activities or conditions are detected during continuous monitoring of communications traffic ",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ag_000146,
+	"detail": detail_r_jusx_ag_000146,
+}
+
+# JUSX-AG-000147 | V-214540 | CAT II | attestation
+missing_r_jusx_ag_000147 := []
+
+default r_jusx_ag_000147 := false
+
+r_jusx_ag_000147 if {
+	count(missing_r_jusx_ag_000147) == 0
+	input.attest.authoritative_threat_alerts_configured == true
+}
+
+status_r_jusx_ag_000147 := "Not_a_Finding" if r_jusx_ag_000147
+
+else := "Open"
+
+detail_r_jusx_ag_000147 := "JUSX-AG-000147: Not_a_Finding" if r_jusx_ag_000147
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000147", concat(", ", missing_r_jusx_ag_000147)]) if count(missing_r_jusx_ag_000147) > 0
+
+else := "JUSX-AG-000147: not attested — input.attest.authoritative_threat_alerts_configured must be true (each threat on the ISSM/ISSO list has a logging policy, screen or filter whose alert reaches the ISSO and ISSM)"
+
+finding_r_jusx_ag_000147 := {
+	"vuln_id": "V-214540",
+	"stig_id": "JUSX-AG-000147",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must generate an alert that can be forwarded to, at a minimum, the ISSO and ISSM when threats identified by authoritative sources are detected.",
+	"check_type": "attestation",
+	"status": status_r_jusx_ag_000147,
+	"detail": detail_r_jusx_ag_000147,
+}
+
+# JUSX-AG-000150 | V-214541 | CAT II | machine+attestation
+# reads: security.screen, zones screen, policies then.log
+missing_r_jusx_ag_000150 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+
+default r_jusx_ag_000150 := false
+
+r_jusx_ag_000150 if {
+	count(missing_r_jusx_ag_000150) == 0
+	count(_screens) > 0
+	some z in _zones
+	_zone_screened(_name(z))
+	count(_policies) > 0
+	every x in _policies {
+		_policy_logs(x[2])
+	}
+	input.attest.dos_alerts_forwarded_to_isso_issm == true
+}
+
+status_r_jusx_ag_000150 := "Not_a_Finding" if r_jusx_ag_000150
+
+else := "Open"
+
+detail_r_jusx_ag_000150 := "JUSX-AG-000150: Not_a_Finding" if r_jusx_ag_000150
+
+else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000150", concat(", ", missing_r_jusx_ag_000150)]) if count(missing_r_jusx_ag_000150) > 0
+
+else := "JUSX-AG-000150: check failed — a DoS screen must be bound to a zone and every security policy must set then log; and input.attest.dos_alerts_forwarded_to_isso_issm must be true (DoS screen/policy alerts are forwarded to the ISSO and ISSM)"
+
+finding_r_jusx_ag_000150 := {
+	"vuln_id": "V-214541",
+	"stig_id": "JUSX-AG-000150",
+	"severity": "CAT II",
+	"rule_title": "The Juniper SRX Services Gateway Firewall must generate an alert that can be forwarded to, at a minimum, the ISSO and ISSM when DoS incidents are detected.",
+	"check_type": "machine+attestation",
+	"status": status_r_jusx_ag_000150,
+	"detail": detail_r_jusx_ag_000150,
+}
+
+findings := [
+	finding_r_jusx_ag_000019,
+	finding_r_jusx_ag_000036,
+	finding_r_jusx_ag_000037,
+	finding_r_jusx_ag_000057,
+	finding_r_jusx_ag_000063,
+	finding_r_jusx_ag_000083,
+	finding_r_jusx_ag_000084,
+	finding_r_jusx_ag_000085,
+	finding_r_jusx_ag_000086,
+	finding_r_jusx_ag_000087,
+	finding_r_jusx_ag_000105,
+	finding_r_jusx_ag_000120,
+	finding_r_jusx_ag_000121,
+	finding_r_jusx_ag_000122,
+	finding_r_jusx_ag_000124,
+	finding_r_jusx_ag_000126,
+	finding_r_jusx_ag_000127,
+	finding_r_jusx_ag_000128,
+	finding_r_jusx_ag_000132,
+	finding_r_jusx_ag_000144,
+	finding_r_jusx_ag_000145,
+	finding_r_jusx_ag_000146,
+	finding_r_jusx_ag_000147,
+	finding_r_jusx_ag_000150,
+]
+
+default compliant := false
+
+compliant if count([f | some f in findings; f.status == "Open"]) == 0

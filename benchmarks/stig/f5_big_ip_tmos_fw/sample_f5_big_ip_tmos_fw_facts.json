@@ -1,0 +1,151 @@
+{
+  "site": {
+    "vpn_terminated_on_bigip": true,
+    "vpn_access_profiles": [
+      "/Common/ap_remote_access"
+    ],
+    "internal_vlans": [
+      "/Common/internal"
+    ],
+    "dos_families": [
+      "network"
+    ]
+  },
+  "bigip": {
+    "apm": {
+      "access_profiles": {
+        "/Common/ap_remote_access": {
+          "type": "all",
+          "max_sessions_per_user": 1,
+          "max_in_progress_sessions_per_ip": 10,
+          "inactivity_timeout": 900,
+          "restrict_to_single_client_ip": "true",
+          "httponly_cookie": "true",
+          "secure_cookie": "true",
+          "persistent_cookie": "false",
+          "uses_connectivity_resources": true,
+          "log_settings": [
+            "/Common/default-log-setting"
+          ],
+          "agents": [
+            {
+              "type": "message-box",
+              "message": "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions: -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations. -At any time, the USG may inspect and seize data stored on this IS. -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose. -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy. -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details."
+            },
+            {
+              "type": "aaa",
+              "server_type": "radius"
+            },
+            {
+              "type": "ocsp-auth",
+              "cert_type": "user",
+              "fallback": "deny"
+            },
+            {
+              "type": "ocsp-auth",
+              "cert_type": "machine",
+              "fallback": "deny"
+            },
+            {
+              "type": "resource-assign",
+              "expressions": [
+                {
+                  "acls": [
+                    "/Common/acl_vpn_users"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "afm": {
+      "policies": {
+        "/Common/afm_enforced": {
+          "rules": [
+            {
+              "name": "allow_https",
+              "classification_policy": "/Common/cp_unapproved"
+            }
+          ]
+        }
+      },
+      "firewall_options": {
+        "virtual_server_self_ip_context": "drop",
+        "global_context": "reject"
+      }
+    },
+    "security_log": {
+      "global_network": {
+        "log_acl_match_accept": "enabled",
+        "log_acl_match_drop": "enabled",
+        "log_acl_match_reject": "enabled",
+        "dos_publishers": {
+          "network": "/Common/pub_remote_hsl",
+          "dns": "/Common/pub_remote_hsl"
+        }
+      }
+    },
+    "sys": {
+      "log_config": {
+        "hsl_destinations": {
+          "/Common/hsl_remote": {
+            "protocol": "tcp",
+            "pool_name": "/Common/pool_syslog"
+          }
+        }
+      },
+      "log_publishers": {
+        "/Common/pub_remote_hsl": {
+          "destinations": [
+            "/Common/hsl_remote"
+          ]
+        }
+      },
+      "log_destinations": {
+        "/Common/hsl_remote": {
+          "type": "remote-high-speed-log"
+        }
+      }
+    },
+    "ltm": {
+      "pools": {
+        "/Common/pool_syslog": {
+          "queue_on_connection_limit": "enabled"
+        }
+      }
+    },
+    "net": {
+      "vlans": {
+        "/Common/internal": {
+          "auto_lasthop": "disabled",
+          "source_checking": "enabled"
+        }
+      }
+    },
+    "dos": {
+      "device_protection": {
+        "network": {
+          "dynamic_signatures": "enabled",
+          "vectors": {
+            "tcp-syn-flood": {
+              "state": "mitigate"
+            },
+            "udp-flood": {
+              "state": "mitigate"
+            }
+          }
+        }
+      }
+    }
+  },
+  "attest": {
+    "afm_rules_filter_on_packet_headers_and_attributes": true,
+    "afm_rules_inspect_application_layer": true,
+    "afm_rules_filter_inbound_on_all_external_interfaces": true,
+    "afm_rules_filter_outbound_on_all_internal_interfaces": true,
+    "afm_rules_block_outbound_management_traffic": true,
+    "afm_inbound_rules_match_ppsm_cal": true
+  }
+}

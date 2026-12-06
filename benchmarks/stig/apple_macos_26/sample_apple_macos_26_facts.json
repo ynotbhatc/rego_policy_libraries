@@ -1,0 +1,442 @@
+{
+  "macos": {
+    "prefs": {
+      "com.apple.applicationaccess": {
+        "allowAutoUnlock": false,
+        "allowAirDrop": false,
+        "allowCloudCalendar": false,
+        "allowCloudReminders": false,
+        "allowCloudAddressBook": false,
+        "allowCloudMail": false,
+        "allowCloudNotes": false,
+        "allowCamera": false,
+        "allowAssistant": false,
+        "allowDiagnosticSubmission": false,
+        "allowCloudKeychainSync": false,
+        "allowCloudDocumentSync": false,
+        "allowCloudBookmarks": false,
+        "allowCloudPhotoLibrary": false,
+        "allowAirPlayIncomingRequests": false,
+        "allowFingerprintForUnlock": false,
+        "allowMediaSharing": false,
+        "allowMediaSharingModification": false,
+        "allowAccountModification": false,
+        "allowContentCaching": false,
+        "allowCloudDesktopAndDocuments": false,
+        "allowGameCenter": false,
+        "allowCloudPrivateRelay": false,
+        "allowFindMyDevice": false,
+        "allowFindMyFriends": false,
+        "allowApplePersonalizedAdvertising": false,
+        "forceOnDeviceOnlyDictation": true,
+        "allowDictation": false,
+        "allowCloudFreeform": false,
+        "allowiPhoneMirroring": false,
+        "allowActivityContinuation": false,
+        "allowPasswordProximityRequests": false,
+        "allowEraseContentAndSettings": false,
+        "allowUSBRestrictedMode": true,
+        "allowGenmoji": false,
+        "allowImagePlayground": false,
+        "allowWritingTools": false
+      },
+      "com.apple.screensaver": {
+        "askForPassword": true,
+        "askForPasswordDelay": 5,
+        "idleTime": 900
+      },
+      "com.apple.security.smartcard": {
+        "tokenRemovalAction": 1,
+        "checkCertificateTrust": 2,
+        "enforceSmartCard": true,
+        "allowSmartCard": true
+      },
+      "com.apple.dock": {
+        "wvous-bl-corner": 0,
+        "wvous-br-corner": 0,
+        "wvous-tl-corner": 0,
+        "wvous-tr-corner": 0
+      },
+      "com.apple.timed": {
+        "TMAutomaticTimeOnlyEnabled": true
+      },
+      "com.apple.loginwindow": {
+        "DisableFDEAutoLogin": true,
+        "com.apple.login.mcx.DisableAutoLoginClient": true,
+        "RetriesUntilHint": 0,
+        "SHOWFULLNAME": true
+      },
+      ".GlobalPreferences": {
+        "com.apple.autologout.AutoLogOutDelay": 86400
+      },
+      "com.apple.MCX": {
+        "timeServer": "time.example.com",
+        "forceInternetSharingOff": true,
+        "DisableGuestAccount": true,
+        "EnableGuestAccount": false,
+        "dontAllowFDEDisable": true
+      },
+      "com.apple.locationd": {
+        "LocationServicesEnabled": false
+      },
+      "com.apple.mDNSResponder": {
+        "NoMulticastAdvertisements": true
+      },
+      "com.apple.applicationaccess.new": {
+        "familyControlsEnabled": true,
+        "pathBlackList": [
+          "/Applications/FaceTime.app",
+          "/Users/"
+        ]
+      },
+      "com.apple.SubmitDiagInfo": {
+        "AutoSubmit": false
+      },
+      "com.apple.Accessibility": {
+        "AXSAudioDonationSiriImprovementEnabled": false
+      },
+      "com.apple.assistant.support": {
+        "Search Queries Data Sharing Status": 2,
+        "Siri Data Sharing Opt-In Status": 2
+      },
+      "com.apple.SetupAssistant.managed": {
+        "SkipSetupItems": [
+          "AppleID",
+          "Privacy",
+          "iCloudStorage",
+          "Siri",
+          "Biometric",
+          "ScreenTime",
+          "WatchMigration",
+          "Intelligence"
+        ]
+      },
+      "com.apple.systempreferences": {
+        "DisabledSystemSettings": [
+          "com.apple.WalletSettingsExtension",
+          "com.apple.Siri-Settings.extension",
+          "com.apple.BluetoothSettings"
+        ]
+      },
+      "com.apple.systempolicy.control": {
+        "AllowIdentifiedDevelopers": true,
+        "EnableAssessment": true
+      },
+      "com.apple.MCXBluetooth": {
+        "DisableBluetooth": true
+      },
+      "com.apple.icloud.managed": {
+        "DisableFMMiCloudSetting": true
+      },
+      "com.apple.security.firewall": {
+        "EnableFirewall": true
+      },
+      "com.apple.SoftwareUpdate": {
+        "ConfigDataInstall": true
+      }
+    },
+    "loginwindow_adminhostinfo_integer": -1,
+    "pwpolicy": {
+      "policyAttributeMaximumFailedAuthentications": [
+        3
+      ],
+      "autoEnableInSeconds": [
+        900
+      ],
+      "policy_identifiers": [
+        "com.apple.policy.legacy.requiresAlpha",
+        "com.apple.policy.legacy.requireAlphanumeric"
+      ],
+      "policyAttributeExpiresEveryNDays": [
+        180
+      ],
+      "password_patterns": [
+        "policyAttributePassword matches '.{14,}+'",
+        "policyAttributePassword matches '(.*[^a-zA-Z0-9].*){1,}'",
+        "policyAttributePassword matches '^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).*$'"
+      ],
+      "policyAttributeMinimumLifetimeHours": [
+        24
+      ],
+      "policyAttributeInactiveDays": [
+        35
+      ]
+    },
+    "files_text": {
+      "etc_banner": "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.\n\nBy using this IS (which includes any device attached to this IS), you consent to the following conditions:\n\n-The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.\n\n-At any time, the USG may inspect and seize data stored on this IS.\n\n-Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.\n\n-This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.\n\n-Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.\n",
+      "audit_warn_lines": [
+        "#!/bin/sh",
+        "logger -s -p security.warning \"audit warning: $@\" > /dev/console"
+      ]
+    },
+    "sshd_g": {
+      "banner": "/etc/banner",
+      "clientaliveinterval": "900",
+      "clientalivecountmax": "1",
+      "logingracetime": "30",
+      "ciphers": "aes128-gcm@openssh.com",
+      "hostbasedacceptedalgorithms": "ecdsa-sha2-nistp256,ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "hostkeyalgorithms": "ecdsa-sha2-nistp256-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp256,sk-ecdsa-sha2-nistp256@openssh.com",
+      "kexalgorithms": "ecdh-sha2-nistp256",
+      "macs": "hmac-sha2-256-etm@openssh.com,hmac-sha2-256",
+      "pubkeyacceptedalgorithms": "ecdsa-sha2-nistp256,ecdsa-sha2-nistp256-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "casignaturealgorithms": "ecdsa-sha2-nistp256,sk-ecdsa-sha2-nistp256@openssh.com",
+      "channeltimeout": "900",
+      "unusedconnectiontimeout": "900",
+      "permitrootlogin": "no",
+      "passwordauthentication": "no",
+      "kbdinteractiveauthentication": "no"
+    },
+    "files": {
+      "policy_banner_paths": [
+        "/Library/Security/PolicyBanner.rtf"
+      ],
+      "audit_log_files": [
+        {
+          "path": "/var/audit/20261201000000.20261202000000",
+          "mode": "440",
+          "owner_uid": 0,
+          "group_gid": 0,
+          "acl": false
+        }
+      ],
+      "var_audit_dir": {
+        "path": "/var/audit",
+        "mode": "700",
+        "owner_uid": 0,
+        "group_gid": 0,
+        "acl": false
+      },
+      "audit_log_dir": {
+        "path": "/var/audit",
+        "mode": "700",
+        "owner_uid": 0,
+        "group_gid": 0,
+        "acl": false
+      },
+      "audit_control_file": {
+        "path": "/etc/security/audit_control",
+        "mode": "440",
+        "owner_uid": 0,
+        "group_gid": 0,
+        "acl": false
+      },
+      "home_dirs": [
+        {
+          "path": "/System/Volumes/Data/Users/admin1",
+          "mode": "700"
+        }
+      ],
+      "asl_files": [
+        {
+          "path": "/var/log/asl",
+          "owner": "root",
+          "group": "wheel",
+          "mode": "640"
+        }
+      ],
+      "newsyslog_files": [
+        {
+          "path": "/var/log/system.log",
+          "owner": "root",
+          "group": "wheel",
+          "mode": "640"
+        }
+      ]
+    },
+    "policy_banner_text": "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions:\n\n-The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.\n\n-At any time, the USG may inspect and seize data stored on this IS.\n\n-Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG authorized purpose.\n\n-This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.\n\n-Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.",
+    "users": {
+      "root": {
+        "uid": 0,
+        "shell": "/usr/bin/false",
+        "hint": ""
+      },
+      "_spotlight": {
+        "uid": 89,
+        "shell": "/usr/bin/false",
+        "hint": ""
+      },
+      "admin1": {
+        "uid": 501,
+        "shell": "/bin/zsh",
+        "hint": ""
+      }
+    },
+    "ssh_g_by_user": {
+      "admin1": {
+        "ciphers": "aes128-gcm@openssh.com",
+        "hostbasedacceptedalgorithms": "ecdsa-sha2-nistp256,ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "hostkeyalgorithms": "ecdsa-sha2-nistp256-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp256,sk-ecdsa-sha2-nistp256@openssh.com",
+        "kexalgorithms": "ecdh-sha2-nistp256",
+        "macs": "hmac-sha2-256-etm@openssh.com,hmac-sha2-256",
+        "pubkeyacceptedalgorithms": "ecdsa-sha2-nistp256,ecdsa-sha2-nistp256-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "casignaturealgorithms": "ecdsa-sha2-nistp256,sk-ecdsa-sha2-nistp256@openssh.com",
+        "serveraliveinterval": "900",
+        "serveralivecountmax": "0"
+      }
+    },
+    "authorizationdb": {
+      "system.login.screensaver": {
+        "rule": [
+          "authenticate-session-owner"
+        ]
+      },
+      "system.preferences": {
+        "shared": false,
+        "group": "admin",
+        "authenticate_user": true,
+        "session_owner": false
+      },
+      "system.preferences.energysaver": {
+        "shared": false,
+        "group": "admin",
+        "authenticate_user": true,
+        "session_owner": false
+      },
+      "system.preferences.network": {
+        "shared": false,
+        "group": "admin",
+        "authenticate_user": true,
+        "session_owner": false
+      },
+      "system.preferences.printing": {
+        "shared": false,
+        "group": "admin",
+        "authenticate_user": true,
+        "session_owner": false
+      },
+      "system.preferences.sharing": {
+        "shared": false,
+        "group": "admin",
+        "authenticate_user": true,
+        "session_owner": false
+      },
+      "system.preferences.softwareupdate": {
+        "shared": false,
+        "group": "admin",
+        "authenticate_user": true,
+        "session_owner": false
+      },
+      "system.preferences.startupdisk": {
+        "shared": false,
+        "group": "admin",
+        "authenticate_user": true,
+        "session_owner": false
+      },
+      "system.preferences.timemachine": {
+        "shared": false,
+        "group": "admin",
+        "authenticate_user": true,
+        "session_owner": false
+      }
+    },
+    "launchd": {
+      "system_loaded": [
+        "com.apple.timed",
+        "com.apple.auditd"
+      ],
+      "print_disabled": {
+        "com.apple.smbd": "disabled",
+        "com.apple.uucp": "disabled",
+        "org.apache.httpd": "disabled",
+        "com.apple.AEServer": "disabled",
+        "com.apple.tftpd": "disabled",
+        "com.apple.screensharing": "disabled"
+      }
+    },
+    "sudo_v": [
+      "Sudoers policy plugin version 1.9.17",
+      "Log when a command is allowed by sudoers",
+      "Authentication timestamp timeout: 0.0 minutes",
+      "Type of authentication timestamp record: tty"
+    ],
+    "audit_control": {
+      "flags": [
+        "lo",
+        "aa",
+        "ad",
+        "-fd",
+        "fm",
+        "-fr",
+        "-fw",
+        "-ex"
+      ],
+      "exists": true,
+      "expire_after": "7d",
+      "minfree": "25"
+    },
+    "audit_condition": "AUC_AUDITING",
+    "nfsd": {
+      "service": "disabled",
+      "running": false
+    },
+    "hardware": {
+      "camera_present": true,
+      "apple_silicon": true
+    },
+    "console_user_bluetooth": {
+      "PrefKeyServicesEnabled": 0
+    },
+    "cupsctl": {
+      "_share_printers": "0"
+    },
+    "security_info": {
+      "RemoteDesktopEnabled": 0,
+      "AuthenticatedRootVolumeEnabled": 1,
+      "SecureBootLevel": "full",
+      "IsRecoveryLockEnabled": 1
+    },
+    "system_keychain_cert_labels": [
+      "Example Root CA 3",
+      "Example Issuing CA 1"
+    ],
+    "pam": {
+      "login": [
+        "auth       sufficient     pam_smartcard.so",
+        "auth       optional       pam_krb5.so use_kcminit",
+        "auth       required       pam_deny.so"
+      ],
+      "su": [
+        "auth       sufficient     pam_smartcard.so",
+        "auth       required       pam_rootok.so"
+      ],
+      "sudo": [
+        "auth       sufficient     pam_smartcard.so",
+        "auth       optional       pam_krb5.so use_kcminit",
+        "auth       required       pam_deny.so"
+      ]
+    },
+    "asl_install_log": {
+      "config_files": 1,
+      "all_max": false,
+      "ttl_days": 365
+    },
+    "csrutil_status": "System Integrity Protection status: enabled.",
+    "fdesetup_status": "FileVault is On.",
+    "mdm_enrollment": "Yes (User Approved)",
+    "product_version": "26.1",
+    "softwareupdate_last_full_successful_date": "2026-11-20 08:15:02 +0000"
+  },
+  "attest": {
+    "temporary_accounts_disabled_within_72_hours": true
+  },
+  "site": {
+    "temporary_or_emergency_accounts_defined": true,
+    "authorized_time_servers": [
+      "time.example.com"
+    ],
+    "approved_certificate_authorities": [
+      "Example Root CA 3"
+    ],
+    "supported_macos_versions": [
+      "26"
+    ]
+  },
+  "collection_status": {
+    "audit_log_files": "ok",
+    "home_dirs": "ok",
+    "asl_files": "ok",
+    "newsyslog_files": "ok"
+  },
+  "collected_at_epoch": 1796428800
+}

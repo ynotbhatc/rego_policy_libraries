@@ -1,0 +1,67 @@
+# METADATA
+# title: "DISA STIG — Cisco ASA VPN Security Technical Implementation Guide — Master Aggregator"
+# custom:
+#   class: security
+#   framework: stig_cisco_asa_vpn
+#   source: disa
+#   domains: [network, cisco]
+package stig.cisco_asa_vpn
+
+# DISA STIG — Cisco ASA VPN Security Technical Implementation Guide — Master Aggregator
+# V2R2 | Release: 2 Benchmark Date: 24 Oct 2024
+# Coverage: 41 of 41 rules (10 CAT I): 40 machine-checked,
+# 1 machine-checked plus a named attestation, 0 attestation-only.
+# Rule IDs verified against the DISA XCCDF on 2026-12-05 (tools/stig_generators/gen_cisco.py).
+
+import rego.v1
+
+import data.stig.cisco_asa_vpn.core
+
+all_findings := core.findings
+
+open_findings := [f | some f in all_findings; f.status == "Open"]
+
+cat_i_open := [f | some f in open_findings; f.severity == "CAT I"]
+
+not_applicable := [f | some f in all_findings; f.status == "Not_Applicable"]
+
+default overall_compliant := false
+
+overall_compliant if count(cat_i_open) == 0
+
+default fully_compliant := false
+
+fully_compliant if count(open_findings) == 0
+
+stig_assessment := {
+	"metadata": {
+		"stig_title": "Cisco ASA VPN Security Technical Implementation Guide",
+		"version": "V2R2",
+		"release": "Release: 2 Benchmark Date: 24 Oct 2024",
+		"platform": "Cisco ASA (VPN)",
+		"assessed_host": object.get(input, ["system_info", "hostname"], "unknown"),
+	},
+	"summary": {
+		"total_findings": count(all_findings),
+		"open": count(open_findings),
+		"not_applicable": count(not_applicable),
+		"not_a_finding": (count(all_findings) - count(open_findings)) - count(not_applicable),
+		"cat_i_open": count(cat_i_open),
+		"overall_compliant": overall_compliant,
+		"fully_compliant": fully_compliant,
+	},
+	"findings": all_findings,
+}
+
+# Uniform library entrypoint contract (consumed by the .main alias's
+# fail-closed gate): total_controls + open_findings are required.
+compliance_report := {
+	# every rule's DISA status (Not_a_Finding, Open, Not_Applicable), for rollups such as
+	# crosswalk.correlation; violations stay the open findings
+	"rule_results": [{"rule": f.stig_id, "status": f.status} | some f in all_findings],
+	"total_controls": count(all_findings),
+	"open_findings": open_findings,
+	"passed_controls": count(all_findings) - count(open_findings),
+	"failed_controls": count(open_findings),
+	"compliant": fully_compliant,
+}
