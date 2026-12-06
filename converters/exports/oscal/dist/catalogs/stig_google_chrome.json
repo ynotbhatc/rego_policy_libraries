@@ -1,0 +1,1718 @@
+{
+ "catalog": {
+  "uuid": "f50000ec-2a89-59a0-a4b1-53879b4a2541",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_google_chrome (DISA STIG — Google Chrome Current Windows Security Technical Implementation Guide — rules)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_google_chrome"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_google_chrome-rules",
+    "class": "rego-module",
+    "title": "DISA STIG — Google Chrome Current Windows Security Technical Implementation Guide — rules",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.google_chrome.rules"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/google_chrome/rules.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_google_chrome-DTBC-0001",
+      "title": "Firewall traversal from remote host must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0001_stmt",
+        "name": "statement",
+        "prose": "Firewall traversal from remote host must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0002",
+      "title": "Site tracking users location must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0002_stmt",
+        "name": "statement",
+        "prose": "Site tracking users location must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0004",
+      "title": "Sites ability to show pop-ups must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0004"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0004"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0004_stmt",
+        "name": "statement",
+        "prose": "Sites ability to show pop-ups must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0005",
+      "title": "Extensions installation must be blocklisted by default.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0005"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0005"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0005_stmt",
+        "name": "statement",
+        "prose": "Extensions installation must be blocklisted by default."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0006",
+      "title": "Extensions that are approved for use must be allowlisted.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0006"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0006"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0006_stmt",
+        "name": "statement",
+        "prose": "Extensions that are approved for use must be allowlisted."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0007",
+      "title": "The default search providers name must be set.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0007"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0007"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0007_stmt",
+        "name": "statement",
+        "prose": "The default search providers name must be set."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0008",
+      "title": "The default search provider URL must be set to perform encrypted searches.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0008"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0008"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0008_stmt",
+        "name": "statement",
+        "prose": "The default search provider URL must be set to perform encrypted searches."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0009",
+      "title": "Default search provider must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0009"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0009"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0009_stmt",
+        "name": "statement",
+        "prose": "Default search provider must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0011",
+      "title": "The Password Manager must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0011"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0011"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0011_stmt",
+        "name": "statement",
+        "prose": "The Password Manager must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0017",
+      "title": "Background processing must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0017_stmt",
+        "name": "statement",
+        "prose": "Background processing must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0020",
+      "title": "Google Data Synchronization must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0020_stmt",
+        "name": "statement",
+        "prose": "Google Data Synchronization must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0021",
+      "title": "The URL protocol schema javascript must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0021"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0021"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0021_stmt",
+        "name": "statement",
+        "prose": "The URL protocol schema javascript must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0023",
+      "title": "Cloud print sharing must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0023"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0023"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0023_stmt",
+        "name": "statement",
+        "prose": "Cloud print sharing must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0025",
+      "title": "Network prediction must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0025"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0025"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0025_stmt",
+        "name": "statement",
+        "prose": "Network prediction must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0026",
+      "title": "Metrics reporting to Google must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0026"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0026"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0026_stmt",
+        "name": "statement",
+        "prose": "Metrics reporting to Google must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0027",
+      "title": "Search suggestions must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0027"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0027"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0027_stmt",
+        "name": "statement",
+        "prose": "Search suggestions must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0029",
+      "title": "Importing of saved passwords must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0029"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0029"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0029_stmt",
+        "name": "statement",
+        "prose": "Importing of saved passwords must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0030",
+      "title": "Incognito mode must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0030_stmt",
+        "name": "statement",
+        "prose": "Incognito mode must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0037",
+      "title": "Online revocation checks must be performed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0037"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0037"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0037_stmt",
+        "name": "statement",
+        "prose": "Online revocation checks must be performed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0038",
+      "title": "Safe Browsing must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0038"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0038"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0038_stmt",
+        "name": "statement",
+        "prose": "Safe Browsing must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0039",
+      "title": "Browser history must be saved.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0039"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0039"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0039_stmt",
+        "name": "statement",
+        "prose": "Browser history must be saved."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0045",
+      "title": "Session only based cookies must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0045"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0045"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0045_stmt",
+        "name": "statement",
+        "prose": "Session only based cookies must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0050",
+      "title": "The version of Google Chrome running on the system must be a supported version.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0050_stmt",
+        "name": "statement",
+        "prose": "The version of Google Chrome running on the system must be a supported version."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0052",
+      "title": "Deletion of browser history must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0052"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0052"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0052_stmt",
+        "name": "statement",
+        "prose": "Deletion of browser history must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0053",
+      "title": "Prompt for download location must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0053"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0053"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0053_stmt",
+        "name": "statement",
+        "prose": "Prompt for download location must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0055",
+      "title": "Download restrictions must be configured.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0055"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0055"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0055_stmt",
+        "name": "statement",
+        "prose": "Download restrictions must be configured."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0057",
+      "title": "Safe Browsing Extended Reporting must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0057"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0057"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0057_stmt",
+        "name": "statement",
+        "prose": "Safe Browsing Extended Reporting must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0058",
+      "title": "WebUSB must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0058"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0058"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0058_stmt",
+        "name": "statement",
+        "prose": "WebUSB must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0063",
+      "title": "Google Cast must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0063"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0063"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0063_stmt",
+        "name": "statement",
+        "prose": "Google Cast must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0064",
+      "title": "Autoplay must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0064"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0064"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0064_stmt",
+        "name": "statement",
+        "prose": "Autoplay must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0065",
+      "title": "URLs must be allowlisted for Autoplay use.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0065"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0065"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0065_stmt",
+        "name": "statement",
+        "prose": "URLs must be allowlisted for Autoplay use."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0066",
+      "title": "Anonymized data collection must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0066"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0066"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0066_stmt",
+        "name": "statement",
+        "prose": "Anonymized data collection must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0067",
+      "title": "Collection of WebRTC event logs must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0067"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0067"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0067_stmt",
+        "name": "statement",
+        "prose": "Collection of WebRTC event logs must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0068",
+      "title": "Chrome development tools must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0068"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0068"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0068_stmt",
+        "name": "statement",
+        "prose": "Chrome development tools must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0069",
+      "title": "Guest Mode must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0069"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0069"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0069_stmt",
+        "name": "statement",
+        "prose": "Guest Mode must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0070",
+      "title": "AutoFill for credit cards must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0070_stmt",
+        "name": "statement",
+        "prose": "AutoFill for credit cards must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0071",
+      "title": "AutoFill for addresses must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0071"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0071"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0071_stmt",
+        "name": "statement",
+        "prose": "AutoFill for addresses must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0072",
+      "title": "Import AutoFill form data must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0072"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0072"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0072_stmt",
+        "name": "statement",
+        "prose": "Import AutoFill form data must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0073",
+      "title": "Web Bluetooth API must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0073"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0073"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0073_stmt",
+        "name": "statement",
+        "prose": "Web Bluetooth API must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0074",
+      "title": "Use of the QUIC protocol must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0074"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0074"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0074_stmt",
+        "name": "statement",
+        "prose": "Use of the QUIC protocol must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0075",
+      "title": "Create Themes with AI must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0075"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0075"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0075_stmt",
+        "name": "statement",
+        "prose": "Create Themes with AI must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0076",
+      "title": "DevTools Generative AI features must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0076"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0076"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0076_stmt",
+        "name": "statement",
+        "prose": "DevTools Generative AI features must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0077",
+      "title": "GenAI local foundational model must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0077"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0077"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0077_stmt",
+        "name": "statement",
+        "prose": "GenAI local foundational model must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0078",
+      "title": "Help Me Write must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0078"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0078"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0078_stmt",
+        "name": "statement",
+        "prose": "Help Me Write must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0079",
+      "title": "AI-powered History Search must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0079"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0079"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0079_stmt",
+        "name": "statement",
+        "prose": "AI-powered History Search must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-DTBC-0080",
+      "title": "Tab Compare Settings must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DTBC-0080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DTBC-0080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-DTBC-0080_stmt",
+        "name": "statement",
+        "prose": "Tab Compare Settings must be disabled."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_google_chrome-stig_google_chrome_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Google Chrome Current Windows Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.google_chrome"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/google_chrome/stig_google_chrome_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_google_chrome-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/google_chrome/stig_google_chrome_complete.rego (package stig.google_chrome); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf6766d1-fa48-55b7-985f-22bd7e3da358",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/google_chrome/stig_google_chrome_complete.rego (package stig.google_chrome); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_google_chrome-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/google_chrome/stig_google_chrome_complete.rego (package stig.google_chrome); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.google_chrome"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf6766d1-fa48-55b7-985f-22bd7e3da358",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_google_chrome-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/google_chrome/stig_google_chrome_complete.rego (package stig.google_chrome); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "fcfe2252-7725-5a88-9a6d-cc59faa1b1ef",
+     "title": "DISA STIG — Google Chrome Current Windows Security Technical Implementation Guide — rules",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.google_chrome.rules"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/google_chrome/rules.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "cf6766d1-fa48-55b7-985f-22bd7e3da358",
+     "title": "DISA STIG — Google Chrome Current Windows Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.google_chrome"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/google_chrome/stig_google_chrome_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

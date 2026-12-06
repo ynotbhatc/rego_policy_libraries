@@ -1,0 +1,1205 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.iis_10_server/schema.json",
+ "title": "Input facts for stig.iis_10_server",
+ "description": "Facts the module in benchmarks/stig/iis_10_server/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.iis_10_server",
+ "x-entrypoint": "data.stig.iis_10_server.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/iis_10_server/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.iis_10_server_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "app_management_separated": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "app_user_management_outside_iis": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "iis_account_default_passwords_changed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "iis_disaster_recovery_documented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "iis_log_path_capacity_sufficient": {
+     "description": "Read in core.rego."
+    },
+    "iis_logs_backed_up_separately": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "no_accounts_from_uninstalled_features": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "no_non_fips_algorithms": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "no_sample_code_in_inetpub_msadc": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "only_required_programs_installed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "privileged_and_shell_access_documented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "site_shutdown_procedure_documented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "smtp_relay_tls_and_ip_restricted": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "unneeded_features_removed_reviewed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "wmsvc_allowed_ranges_secure": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "collection_status": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "installed_programs": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "java_files": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "sample_content": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    }
+   }
+  },
+  "iis": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "designations": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "approved_programs": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      },
+      "inetmgr_readers": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      },
+      "web_manager_groups": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Web Managers"
+        ]
+       },
+       "examples": [
+        [
+         "Web Managers"
+        ]
+       ]
+      }
+     }
+    },
+    "features": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Web-Server"
+      ]
+     },
+     "examples": [
+      [
+       "Web-Server",
+       "Web-WebServer",
+       "Web-Asp-Net45"
+      ]
+     ]
+    },
+    "files": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "inetmgr_acl": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "access_type": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "Allow"
+          ]
+         },
+         "identity": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "NT SERVICE\\TrustedInstaller"
+          ]
+         },
+         "rights": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "FullControl"
+          ]
+         }
+        }
+       }
+      },
+      "inetpub_acl": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "access_type": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "Allow"
+          ]
+         },
+         "identity": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "NT AUTHORITY\\SYSTEM"
+          ]
+         },
+         "rights": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "FullControl"
+          ]
+         }
+        }
+       }
+      },
+      "java_files": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      },
+      "printers_dir_exists": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "sample_content": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      }
+     }
+    },
+    "installed_programs": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Microsoft .NET Framework 4.8"
+      ]
+     },
+     "examples": [
+      [
+       "Microsoft .NET Framework 4.8",
+       "Administration Pack for IIS"
+      ]
+     ]
+    },
+    "roles": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "ado": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "approved_proxy": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "behind_proxy": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "exchange_only": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "external_auth_cert_handling": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "hosts_application": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "hsts_at_proxy": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "ocsp_crl_only": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "oos": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "public_facing": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "public_requires_auth": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "scep_ndes": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "sharepoint": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "smtp_relay": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "splunk": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "ssl_offloaded": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "system_to_system_only": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "uses_cgi": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "web_farm_state_server": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "wsus": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      }
+     },
+     "additionalProperties": {
+      "description": "Read in core.rego."
+     },
+     "x-variable-key": "<r>"
+    },
+    "server": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "asp_keep_session_id_secure": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "authorization_rules": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "access_type": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "Allow"
+          ]
+         },
+         "roles": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           ""
+          ]
+         },
+         "users": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "*"
+          ]
+         },
+         "verbs": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           ""
+          ]
+         }
+        }
+       }
+      },
+      "custom_headers": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      },
+      "directory_browse_enabled": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "hsts_supported": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "http_errors_mode": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "DetailedLocalOnly"
+       ]
+      },
+      "isapi_cgi": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "not_listed_cgis_allowed": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "not_listed_isapis_allowed": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "log": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "custom_fields": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "source_name": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "Connection"
+            ]
+           },
+           "source_type": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "RequestHeader"
+            ]
+           }
+          }
+         }
+        },
+        "log_ext_file_flags": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer"
+         ]
+        },
+        "log_format": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "W3C"
+         ]
+        },
+        "log_target_w3c": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "File, ETW"
+         ]
+        },
+        "period": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "Daily"
+         ]
+        }
+       }
+      },
+      "machine_key": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "decryption": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "Auto"
+         ]
+        },
+        "validation": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "HMACSHA256"
+         ]
+        }
+       }
+      },
+      "mime_map": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "file_extension": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           ".html"
+          ]
+         },
+         "mime_type": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "text/html"
+          ]
+         }
+        }
+       }
+      },
+      "proxy": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "enabled": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "installed": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "session_state": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "cookieless": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "UseCookies"
+         ]
+        },
+        "timeout": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "00:15:00"
+         ]
+        }
+       }
+      },
+      "site_defaults": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "hsts": {
+         "description": "Read in core.rego.",
+         "type": "object",
+         "properties": {
+          "enabled": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
+          },
+          "include_sub_domains": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
+          },
+          "max_age": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            31536000
+           ]
+          },
+          "redirect_http_to_https": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
+          }
+         }
+        },
+        "max_connections": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          4294967295
+         ]
+        }
+       }
+      }
+     }
+    },
+    "wmsvc": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "deny_unlisted": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "installed": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ip_restrictions": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "address": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "192.0.2.0/24"
+          ]
+         },
+         "allowed": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         }
+        }
+       }
+      },
+      "remote_enabled": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    }
+   }
+  },
+  "registry": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\SSL 3.0\\Server": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisabledByDefault": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "Enabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\TLS 1.0\\Server": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisabledByDefault": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "Enabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\TLS 1.1\\Server": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisabledByDefault": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "Enabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\TLS 1.2\\Server": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisabledByDefault": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "Enabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "DisableRequestSmuggling": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "URIEnableCache": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "UriMaxUriBytes": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        262144
+       ]
+      },
+      "UriScavengerPeriod": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        120
+       ]
+      }
+     }
+    },
+    "HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Control\\\\SecurityProviders\\\\SCHANNEL\\\\Protocols\\\\SSL 3.0\\\\Server": {
+     "description": "Read in core.rego."
+    }
+   },
+   "additionalProperties": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "additionalProperties": {
+     "description": "Read in core.rego."
+    },
+    "x-variable-key": "<n>"
+   },
+   "x-variable-key": "<k>"
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_iis_10_server_complete.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "web01.example.com"
+     ]
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.app_management_separated",
+  "attest.app_user_management_outside_iis",
+  "attest.iis_account_default_passwords_changed",
+  "attest.iis_disaster_recovery_documented",
+  "attest.iis_log_path_capacity_sufficient",
+  "attest.iis_logs_backed_up_separately",
+  "attest.no_accounts_from_uninstalled_features",
+  "attest.no_non_fips_algorithms",
+  "attest.no_sample_code_in_inetpub_msadc",
+  "attest.only_required_programs_installed",
+  "attest.privileged_and_shell_access_documented",
+  "attest.site_shutdown_procedure_documented",
+  "attest.smtp_relay_tls_and_ip_restricted",
+  "attest.unneeded_features_removed_reviewed",
+  "attest.wmsvc_allowed_ranges_secure",
+  "collection_status",
+  "collection_status.installed_programs",
+  "collection_status.java_files",
+  "collection_status.sample_content",
+  "iis",
+  "iis.designations",
+  "iis.designations.approved_programs",
+  "iis.designations.inetmgr_readers",
+  "iis.designations.web_manager_groups",
+  "iis.features",
+  "iis.files",
+  "iis.files.inetmgr_acl",
+  "iis.files.inetmgr_acl[].access_type",
+  "iis.files.inetmgr_acl[].identity",
+  "iis.files.inetmgr_acl[].rights",
+  "iis.files.inetpub_acl",
+  "iis.files.inetpub_acl[].access_type",
+  "iis.files.inetpub_acl[].identity",
+  "iis.files.inetpub_acl[].rights",
+  "iis.files.java_files",
+  "iis.files.printers_dir_exists",
+  "iis.files.sample_content",
+  "iis.installed_programs",
+  "iis.roles",
+  "iis.roles.ado",
+  "iis.roles.approved_proxy",
+  "iis.roles.behind_proxy",
+  "iis.roles.exchange_only",
+  "iis.roles.external_auth_cert_handling",
+  "iis.roles.hosts_application",
+  "iis.roles.hsts_at_proxy",
+  "iis.roles.ocsp_crl_only",
+  "iis.roles.oos",
+  "iis.roles.public_facing",
+  "iis.roles.public_requires_auth",
+  "iis.roles.scep_ndes",
+  "iis.roles.sharepoint",
+  "iis.roles.smtp_relay",
+  "iis.roles.splunk",
+  "iis.roles.ssl_offloaded",
+  "iis.roles.system_to_system_only",
+  "iis.roles.uses_cgi",
+  "iis.roles.web_farm_state_server",
+  "iis.roles.wsus",
+  "iis.server",
+  "iis.server.asp_keep_session_id_secure",
+  "iis.server.authorization_rules",
+  "iis.server.authorization_rules[].access_type",
+  "iis.server.authorization_rules[].roles",
+  "iis.server.authorization_rules[].users",
+  "iis.server.authorization_rules[].verbs",
+  "iis.server.custom_headers",
+  "iis.server.directory_browse_enabled",
+  "iis.server.hsts_supported",
+  "iis.server.http_errors_mode",
+  "iis.server.isapi_cgi",
+  "iis.server.isapi_cgi.not_listed_cgis_allowed",
+  "iis.server.isapi_cgi.not_listed_isapis_allowed",
+  "iis.server.log",
+  "iis.server.log.custom_fields",
+  "iis.server.log.custom_fields[].source_name",
+  "iis.server.log.custom_fields[].source_type",
+  "iis.server.log.log_ext_file_flags",
+  "iis.server.log.log_format",
+  "iis.server.log.log_target_w3c",
+  "iis.server.log.period",
+  "iis.server.machine_key",
+  "iis.server.machine_key.decryption",
+  "iis.server.machine_key.validation",
+  "iis.server.mime_map",
+  "iis.server.mime_map[].file_extension",
+  "iis.server.mime_map[].mime_type",
+  "iis.server.proxy",
+  "iis.server.proxy.enabled",
+  "iis.server.proxy.installed",
+  "iis.server.session_state",
+  "iis.server.session_state.cookieless",
+  "iis.server.session_state.timeout",
+  "iis.server.site_defaults",
+  "iis.server.site_defaults.hsts",
+  "iis.server.site_defaults.hsts.enabled",
+  "iis.server.site_defaults.hsts.include_sub_domains",
+  "iis.server.site_defaults.hsts.max_age",
+  "iis.server.site_defaults.hsts.redirect_http_to_https",
+  "iis.server.site_defaults.max_connections",
+  "iis.wmsvc",
+  "iis.wmsvc.deny_unlisted",
+  "iis.wmsvc.installed",
+  "iis.wmsvc.ip_restrictions",
+  "iis.wmsvc.ip_restrictions[].address",
+  "iis.wmsvc.ip_restrictions[].allowed",
+  "iis.wmsvc.remote_enabled",
+  "registry",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\SSL 3.0\\Server\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\SSL 3.0\\Server\"].DisabledByDefault",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\SSL 3.0\\Server\"].Enabled",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\TLS 1.0\\Server\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\TLS 1.0\\Server\"].DisabledByDefault",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\TLS 1.0\\Server\"].Enabled",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\TLS 1.1\\Server\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\TLS 1.1\\Server\"].DisabledByDefault",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\TLS 1.1\\Server\"].Enabled",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\TLS 1.2\\Server\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\TLS 1.2\\Server\"].DisabledByDefault",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\TLS 1.2\\Server\"].Enabled",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters\"]",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters\"].DisableRequestSmuggling",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters\"].URIEnableCache",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters\"].UriMaxUriBytes",
+  "registry[\"HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters\"].UriScavengerPeriod",
+  "registry[\"HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Control\\\\SecurityProviders\\\\SCHANNEL\\\\Protocols\\\\SSL 3.0\\\\Server\"]",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

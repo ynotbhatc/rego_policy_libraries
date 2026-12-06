@@ -1,0 +1,728 @@
+{
+ "catalog": {
+  "uuid": "5f81dbf1-de8d-5265-ab9d-ce28e420e6e2",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_ansible_automation_controller_as (DISA STIG — Red Hat Ansible Automation Controller Application Server Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_ansible_automation_controller_as"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_ansible_automation_controller_as-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Red Hat Ansible Automation Controller Application Server Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.ansible_automation_controller_as.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/ansible_automation_controller_as/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000010",
+      "title": "Automation Controller must limit the number of concurrent sessions to an organization-defined number for all accounts and/or account types.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000010_stmt",
+        "name": "statement",
+        "prose": "Automation Controller must limit the number of concurrent sessions to an organization-defined number for all accounts and/or account types."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000011",
+      "title": "Automation Controller must use encryption strength in accordance with the categorization of the management data during remote access management sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000011"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000011"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000011_stmt",
+        "name": "statement",
+        "prose": "Automation Controller must use encryption strength in accordance with the categorization of the management data during remote access management sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000012",
+      "title": "Automation Controller must implement cryptography mechanisms to protect the integrity of information.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000012_stmt",
+        "name": "statement",
+        "prose": "Automation Controller must implement cryptography mechanisms to protect the integrity of information."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000015",
+      "title": "The Automation Controller management interface must display the Standard Mandatory DoW Notice and Consent Banner before granting access to the system.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000015_stmt",
+        "name": "statement",
+        "prose": "The Automation Controller management interface must display the Standard Mandatory DoW Notice and Consent Banner before granting access to the system."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000017",
+      "title": "Automation Controller must use external log providers that can collect user activity logs in independent, protected repositories to prevent modification or repudiation.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000017_stmt",
+        "name": "statement",
+        "prose": "Automation Controller must use external log providers that can collect user activity logs in independent, protected repositories to prevent modification or repudiation."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000031",
+      "title": "Automation Controller must allocate log record storage capacity and shut down by default upon log failure (unless availability is an overriding concern).",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000031"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000031"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000031_stmt",
+        "name": "statement",
+        "prose": "Automation Controller must allocate log record storage capacity and shut down by default upon log failure (unless availability is an overriding concern)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000032",
+      "title": "Automation Controller must be configured to fail over to another system in the event of log subsystem failure.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000032"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000032"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000032_stmt",
+        "name": "statement",
+        "prose": "Automation Controller must be configured to fail over to another system in the event of log subsystem failure."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000034",
+      "title": "Automation Controller's log files must be accessible by explicitly defined privilege.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000034"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000034"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000034_stmt",
+        "name": "statement",
+        "prose": "Automation Controller's log files must be accessible by explicitly defined privilege."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000044",
+      "title": "Automation Controller must be capable of reverting to the last known good configuration in the event of failed installations and upgrades.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000044"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000044"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000044_stmt",
+        "name": "statement",
+        "prose": "Automation Controller must be capable of reverting to the last known good configuration in the event of failed installations and upgrades."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000047",
+      "title": "Automation Controller must be configured to use an enterprise user management system.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000047"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000047"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000047_stmt",
+        "name": "statement",
+        "prose": "Automation Controller must be configured to use an enterprise user management system."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000050",
+      "title": "Automation Controller must be configured to authenticate users individually, prior to using a group authenticator.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000050_stmt",
+        "name": "statement",
+        "prose": "Automation Controller must be configured to authenticate users individually, prior to using a group authenticator."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000055",
+      "title": "Automation Controller must utilize encryption when using LDAP for authentication.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000055"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000055"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000055_stmt",
+        "name": "statement",
+        "prose": "Automation Controller must utilize encryption when using LDAP for authentication."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000078",
+      "title": "Automation Controller must use cryptographic mechanisms to protect the integrity of log tools.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000078"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000078"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000078_stmt",
+        "name": "statement",
+        "prose": "Automation Controller must use cryptographic mechanisms to protect the integrity of log tools."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000093",
+      "title": "Automation Controller must compare internal application server clocks at least every 24 hours with an authoritative time source.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000093"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000093"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000093_stmt",
+        "name": "statement",
+        "prose": "Automation Controller must compare internal application server clocks at least every 24 hours with an authoritative time source."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000110",
+      "title": "Automation Controller must only allow the use of DoW PKI-established certificate authorities for verification of the establishment of protected sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000110_stmt",
+        "name": "statement",
+        "prose": "Automation Controller must only allow the use of DoW PKI-established certificate authorities for verification of the establishment of protected sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-APAS-AT-000122",
+      "title": "Automation Controller must install security-relevant software updates within the time period directed by an authoritative source (e.g. IAVM, CTOs, DTMs, and STIGs).",
+      "props": [
+       {
+        "name": "label",
+        "value": "APAS-AT-000122"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APAS-AT-000122"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-APAS-AT-000122_stmt",
+        "name": "statement",
+        "prose": "Automation Controller must install security-relevant software updates within the time period directed by an authoritative source (e.g. IAVM, CTOs, DTMs, and STIGs)."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_ansible_automation_controller_as-stig_ansible_automation_controller_as_complete",
+    "class": "rego-module",
+    "title": "V2R4 | Release: 4 Benchmark Date: 30 Sep 2026",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.ansible_automation_controller_as"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/ansible_automation_controller_as/stig_ansible_automation_controller_as_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_ansible_automation_controller_as-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/ansible_automation_controller_as/stig_ansible_automation_controller_as_complete.rego (package stig.ansible_automation_controller_as); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b67bb5ef-4a89-5ffc-91e9-5dfd0f084ff5",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/ansible_automation_controller_as/stig_ansible_automation_controller_as_complete.rego (package stig.ansible_automation_controller_as); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_as-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/ansible_automation_controller_as/stig_ansible_automation_controller_as_complete.rego (package stig.ansible_automation_controller_as); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_as"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b67bb5ef-4a89-5ffc-91e9-5dfd0f084ff5",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_as-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/ansible_automation_controller_as/stig_ansible_automation_controller_as_complete.rego (package stig.ansible_automation_controller_as); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+     "title": "DISA STIG — Red Hat Ansible Automation Controller Application Server Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.ansible_automation_controller_as.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/ansible_automation_controller_as/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "b67bb5ef-4a89-5ffc-91e9-5dfd0f084ff5",
+     "title": "V2R4 | Release: 4 Benchmark Date: 30 Sep 2026",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.ansible_automation_controller_as"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/ansible_automation_controller_as/stig_ansible_automation_controller_as_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

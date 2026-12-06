@@ -5,6 +5,15 @@
 #   framework: stig_juniper_router_ndm
 #   source: disa
 #   domains: [network]
+#   coverage:
+#     checks: 2
+#     cited: 2
+#     density: orchestrator
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.juniper_router_ndm
 
 # DISA STIG — Juniper Router NDM Security Technical Implementation Guide — Master Aggregator

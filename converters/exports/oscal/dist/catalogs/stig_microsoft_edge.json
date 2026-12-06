@@ -1,0 +1,2213 @@
+{
+ "catalog": {
+  "uuid": "0185e680-b768-5d49-b8ba-a8b17ac2c1af",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_microsoft_edge (DISA STIG — Microsoft Edge Security Technical Implementation Guide — rules)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_microsoft_edge"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_microsoft_edge-rules",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Edge Security Technical Implementation Guide — rules",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.microsoft_edge.rules"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/microsoft_edge/rules.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000001",
+      "title": "User control of proxy settings must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000001_stmt",
+        "name": "statement",
+        "prose": "User control of proxy settings must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000002",
+      "title": "Bypassing Microsoft Defender SmartScreen prompts for sites must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000002_stmt",
+        "name": "statement",
+        "prose": "Bypassing Microsoft Defender SmartScreen prompts for sites must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000003",
+      "title": "Bypassing of Microsoft Defender SmartScreen warnings about downloads must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000003_stmt",
+        "name": "statement",
+        "prose": "Bypassing of Microsoft Defender SmartScreen warnings about downloads must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000004",
+      "title": "The list of domains for which Microsoft Defender SmartScreen will not trigger warnings must be allowlisted if used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000004"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000004"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000004_stmt",
+        "name": "statement",
+        "prose": "The list of domains for which Microsoft Defender SmartScreen will not trigger warnings must be allowlisted if used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000005",
+      "title": "InPrivate mode must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000005"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000005"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000005_stmt",
+        "name": "statement",
+        "prose": "InPrivate mode must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000006",
+      "title": "Background processing must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000006"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000006"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000006_stmt",
+        "name": "statement",
+        "prose": "Background processing must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000008",
+      "title": "The ability of sites to show pop-ups must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000008"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000008"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000008_stmt",
+        "name": "statement",
+        "prose": "The ability of sites to show pop-ups must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000009",
+      "title": "The default search provider must be set to use an encrypted connection.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000009"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000009"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000009_stmt",
+        "name": "statement",
+        "prose": "The default search provider must be set to use an encrypted connection."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000010",
+      "title": "Data Synchronization must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000010_stmt",
+        "name": "statement",
+        "prose": "Data Synchronization must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000011",
+      "title": "Network prediction must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000011"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000011"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000011_stmt",
+        "name": "statement",
+        "prose": "Network prediction must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000012",
+      "title": "Search suggestions must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000012_stmt",
+        "name": "statement",
+        "prose": "Search suggestions must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000013",
+      "title": "Importing of autofill form data must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000013"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000013"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000013_stmt",
+        "name": "statement",
+        "prose": "Importing of autofill form data must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000014",
+      "title": "Importing of browser settings must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000014_stmt",
+        "name": "statement",
+        "prose": "Importing of browser settings must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000015",
+      "title": "Importing of cookies must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000015_stmt",
+        "name": "statement",
+        "prose": "Importing of cookies must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000016",
+      "title": "Importing of extensions must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000016"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000016"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000016_stmt",
+        "name": "statement",
+        "prose": "Importing of extensions must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000017",
+      "title": "Importing of browsing history must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000017_stmt",
+        "name": "statement",
+        "prose": "Importing of browsing history must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000018",
+      "title": "Importing of home page settings must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000018"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000018"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000018_stmt",
+        "name": "statement",
+        "prose": "Importing of home page settings must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000019",
+      "title": "Importing of open tabs must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000019"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000019"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000019_stmt",
+        "name": "statement",
+        "prose": "Importing of open tabs must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000020",
+      "title": "Importing of payment info must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000020_stmt",
+        "name": "statement",
+        "prose": "Importing of payment info must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000021",
+      "title": "Importing of saved passwords must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000021"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000021"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000021_stmt",
+        "name": "statement",
+        "prose": "Importing of saved passwords must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000022",
+      "title": "Importing of search engine settings must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000022"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000022"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000022_stmt",
+        "name": "statement",
+        "prose": "Importing of search engine settings must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000023",
+      "title": "Importing of shortcuts must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000023"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000023"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000023_stmt",
+        "name": "statement",
+        "prose": "Importing of shortcuts must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000024",
+      "title": "AutoplayAllowed must be set to disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000024"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000024"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000024_stmt",
+        "name": "statement",
+        "prose": "AutoplayAllowed must be set to disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000025",
+      "title": "WebUSB must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000025"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000025"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000025_stmt",
+        "name": "statement",
+        "prose": "WebUSB must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000026",
+      "title": "Google Cast must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000026"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000026"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000026_stmt",
+        "name": "statement",
+        "prose": "Google Cast must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000027",
+      "title": "Web Bluetooth API must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000027"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000027"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000027_stmt",
+        "name": "statement",
+        "prose": "Web Bluetooth API must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000028",
+      "title": "Autofill for Credit Cards must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000028"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000028"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000028_stmt",
+        "name": "statement",
+        "prose": "Autofill for Credit Cards must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000029",
+      "title": "Autofill for addresses must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000029"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000029"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000029_stmt",
+        "name": "statement",
+        "prose": "Autofill for addresses must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000030",
+      "title": "Online revocation checks must be performed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000030_stmt",
+        "name": "statement",
+        "prose": "Online revocation checks must be performed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000031",
+      "title": "Personalization of ads, search, and news by sending browsing history to Microsoft must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000031"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000031"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000031_stmt",
+        "name": "statement",
+        "prose": "Personalization of ads, search, and news by sending browsing history to Microsoft must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000032",
+      "title": "Site tracking of a user’s location must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000032"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000032"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000032_stmt",
+        "name": "statement",
+        "prose": "Site tracking of a user’s location must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000033",
+      "title": "Browser history must be saved.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000033"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000033"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000033_stmt",
+        "name": "statement",
+        "prose": "Browser history must be saved."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000034",
+      "title": "Edge development tools must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000034"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000034"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000034_stmt",
+        "name": "statement",
+        "prose": "Edge development tools must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000036",
+      "title": "Download restrictions must be configured.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000036"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000036"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000036_stmt",
+        "name": "statement",
+        "prose": "Download restrictions must be configured."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000039",
+      "title": "URLs must be allowlisted for plugin use if used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000039"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000039"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000039_stmt",
+        "name": "statement",
+        "prose": "URLs must be allowlisted for plugin use if used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000041",
+      "title": "Extensions installation must be blocklisted by default.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000041"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000041"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000041_stmt",
+        "name": "statement",
+        "prose": "Extensions installation must be blocklisted by default."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000042",
+      "title": "Extensions that are approved for use must be allowlisted if used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000042"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000042"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000042_stmt",
+        "name": "statement",
+        "prose": "Extensions that are approved for use must be allowlisted if used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000043",
+      "title": "The Password Manager must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000043"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000043"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000043_stmt",
+        "name": "statement",
+        "prose": "The Password Manager must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000045",
+      "title": "The version of Microsoft Edge running on the system must be a supported version.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000045"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000045"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000045_stmt",
+        "name": "statement",
+        "prose": "The version of Microsoft Edge running on the system must be a supported version."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000047",
+      "title": "Site isolation for every site must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000047"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000047"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000047_stmt",
+        "name": "statement",
+        "prose": "Site isolation for every site must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000048",
+      "title": "Supported authentication schemes must be configured.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000048"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000048"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000048_stmt",
+        "name": "statement",
+        "prose": "Supported authentication schemes must be configured."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000050",
+      "title": "Microsoft Defender SmartScreen must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000050_stmt",
+        "name": "statement",
+        "prose": "Microsoft Defender SmartScreen must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000051",
+      "title": "Microsoft Defender SmartScreen must be configured to block potentially unwanted apps.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000051"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000051"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000051_stmt",
+        "name": "statement",
+        "prose": "Microsoft Defender SmartScreen must be configured to block potentially unwanted apps."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000052",
+      "title": "The download location prompt must be configured.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000052"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000052"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000052_stmt",
+        "name": "statement",
+        "prose": "The download location prompt must be configured."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000054",
+      "title": "Tracking of browsing activity must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000054"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000054"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000054_stmt",
+        "name": "statement",
+        "prose": "Tracking of browsing activity must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000055",
+      "title": "A website's ability to query for payment methods must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000055"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000055"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000055_stmt",
+        "name": "statement",
+        "prose": "A website's ability to query for payment methods must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000056",
+      "title": "Suggestions of similar web pages in the event of a navigation error must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000056"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000056"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000056_stmt",
+        "name": "statement",
+        "prose": "Suggestions of similar web pages in the event of a navigation error must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000057",
+      "title": "User feedback must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000057"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000057"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000057_stmt",
+        "name": "statement",
+        "prose": "User feedback must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000058",
+      "title": "The collections feature must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000058"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000058"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000058_stmt",
+        "name": "statement",
+        "prose": "The collections feature must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000059",
+      "title": "The Share Experience feature must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000059"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000059"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000059_stmt",
+        "name": "statement",
+        "prose": "The Share Experience feature must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000060",
+      "title": "Guest mode must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000060_stmt",
+        "name": "statement",
+        "prose": "Guest mode must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000061",
+      "title": "Relaunch notification must be required.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000061"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000061"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000061_stmt",
+        "name": "statement",
+        "prose": "Relaunch notification must be required."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000062",
+      "title": "The built-in DNS client must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000062"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000062"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000062_stmt",
+        "name": "statement",
+        "prose": "The built-in DNS client must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000063",
+      "title": "Use of the QUIC protocol must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000063"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000063"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000063_stmt",
+        "name": "statement",
+        "prose": "Use of the QUIC protocol must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000064",
+      "title": "The list of domains media autoplay allows must be allowlisted if used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000064"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000064"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000064_stmt",
+        "name": "statement",
+        "prose": "The list of domains media autoplay allows must be allowlisted if used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000065",
+      "title": "Visual Search must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000065"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000065"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000065_stmt",
+        "name": "statement",
+        "prose": "Visual Search must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000066",
+      "title": "Copilot must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000066"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000066"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000066_stmt",
+        "name": "statement",
+        "prose": "Copilot must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000067",
+      "title": "Session only-based cookies must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000067"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000067"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000067_stmt",
+        "name": "statement",
+        "prose": "Session only-based cookies must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000068",
+      "title": "FriendlyURLs must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000068"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000068"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000068_stmt",
+        "name": "statement",
+        "prose": "FriendlyURLs must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000069",
+      "title": "Access to Microsoft 365 Copilot writing assistance must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000069"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000069"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000069_stmt",
+        "name": "statement",
+        "prose": "Access to Microsoft 365 Copilot writing assistance must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-EDGE-00-000070",
+      "title": "Spell checking provided by Microsoft Editor must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "EDGE-00-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "EDGE-00-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge.rules"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf5309ba-299e-528a-9016-e4f357ce0a2e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-EDGE-00-000070_stmt",
+        "name": "statement",
+        "prose": "Spell checking provided by Microsoft Editor must be disabled."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_microsoft_edge-stig_microsoft_edge_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Edge Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.microsoft_edge"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/microsoft_edge/stig_microsoft_edge_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_microsoft_edge-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/microsoft_edge/stig_microsoft_edge_complete.rego (package stig.microsoft_edge); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cd857189-8ff2-5f2e-8dbb-45cbcba8c372",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/microsoft_edge/stig_microsoft_edge_complete.rego (package stig.microsoft_edge); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_microsoft_edge-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/microsoft_edge/stig_microsoft_edge_complete.rego (package stig.microsoft_edge); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.microsoft_edge"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cd857189-8ff2-5f2e-8dbb-45cbcba8c372",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_microsoft_edge-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/microsoft_edge/stig_microsoft_edge_complete.rego (package stig.microsoft_edge); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "cf5309ba-299e-528a-9016-e4f357ce0a2e",
+     "title": "DISA STIG — Microsoft Edge Security Technical Implementation Guide — rules",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.microsoft_edge.rules"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/microsoft_edge/rules.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "cd857189-8ff2-5f2e-8dbb-45cbcba8c372",
+     "title": "DISA STIG — Microsoft Edge Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.microsoft_edge"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/microsoft_edge/stig_microsoft_edge_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

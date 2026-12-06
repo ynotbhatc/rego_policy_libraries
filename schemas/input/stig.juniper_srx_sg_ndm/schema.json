@@ -1,0 +1,2153 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.juniper_srx_sg_ndm/schema.json",
+ "title": "Input facts for stig.juniper_srx_sg_ndm",
+ "description": "Facts the module in benchmarks/stig/juniper_srx_sg_ndm/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.juniper_srx_sg_ndm",
+ "x-entrypoint": "data.stig.juniper_srx_sg_ndm.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/juniper_srx_sg_ndm/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.juniper_srx_sg_ndm_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "additional_local_accounts_documented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "audit_selection_limited_to_issm_roles": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "component_addition_alert_by_other_method": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "device_certificates_dod_pki_issued": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "local_log_size_meets_org_requirement": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "log_access_limited_to_isso_issm_sa": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "login_classes_appropriate_and_local_accounts_documented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "services_disabled_per_ppsm_cal": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "software_install_classes_authorized": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "ssh_keepalive_values_org_defined": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "system_services_only_in_management_zones": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "triggered_automated_logout_configured": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "collection_status": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "config": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    }
+   }
+  },
+  "config": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "chassis": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "cluster": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "reth-count": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        }
+       }
+      }
+     }
+    },
+    "firewall": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "family": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "inet": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "filter": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "object",
+            "properties": {
+             "name": {
+              "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+              "type": "string",
+              "x-type-source": "fixture",
+              "examples": [
+               "protect-mgmt"
+              ]
+             },
+             "term": {
+              "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+              "type": "array",
+              "x-type-source": "fixture",
+              "items": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "object",
+               "properties": {
+                "from": {
+                 "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                 "type": "object",
+                 "properties": {
+                  "destination-port": {
+                   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                   "type": "array",
+                   "x-type-source": "fixture",
+                   "items": {
+                    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                    "type": "string",
+                    "x-type-source": "fixture",
+                    "examples": [
+                     "22"
+                    ]
+                   },
+                   "examples": [
+                    [
+                     "22"
+                    ]
+                   ]
+                  },
+                  "protocol": {
+                   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                   "type": "array",
+                   "x-type-source": "fixture",
+                   "items": {
+                    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                    "type": "string",
+                    "x-type-source": "fixture",
+                    "examples": [
+                     "tcp"
+                    ]
+                   },
+                   "examples": [
+                    [
+                     "tcp"
+                    ]
+                   ]
+                  },
+                  "source-address": {
+                   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                   "type": "array",
+                   "x-type-source": "fixture",
+                   "items": {
+                    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                    "type": "object",
+                    "properties": {
+                     "name": {
+                      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                      "type": "string",
+                      "x-type-source": "fixture",
+                      "examples": [
+                       "192.0.2.0/24"
+                      ]
+                     }
+                    }
+                   }
+                  }
+                 }
+                },
+                "name": {
+                 "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                 "type": "string",
+                 "x-type-source": "fixture",
+                 "examples": [
+                  "1"
+                 ]
+                },
+                "then": {
+                 "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                 "type": "object",
+                 "properties": {
+                  "accept": {
+                   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                   "type": "array",
+                   "x-type-source": "fixture",
+                   "items": {
+                    "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+                   },
+                   "examples": [
+                    [
+                     null
+                    ]
+                   ]
+                  },
+                  "discard": {
+                   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                   "type": "array",
+                   "x-type-source": "fixture",
+                   "items": {
+                    "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+                   },
+                   "examples": [
+                    [
+                     null
+                    ]
+                   ]
+                  },
+                  "policer": {
+                   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                   "type": "string",
+                   "x-type-source": "fixture",
+                   "examples": [
+                    "policer-32k"
+                   ]
+                  },
+                  "syslog": {
+                   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                   "type": "array",
+                   "x-type-source": "fixture",
+                   "items": {
+                    "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+                   },
+                   "examples": [
+                    [
+                     null
+                    ]
+                   ]
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "inet6": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "filter": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "object",
+            "properties": {
+             "name": {
+              "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+              "type": "string",
+              "x-type-source": "fixture",
+              "examples": [
+               "protect-mgmt-v6"
+              ]
+             },
+             "term": {
+              "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+              "type": "array",
+              "x-type-source": "fixture",
+              "items": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "object",
+               "properties": {
+                "name": {
+                 "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                 "type": "string",
+                 "x-type-source": "fixture",
+                 "examples": [
+                  "default"
+                 ]
+                },
+                "then": {
+                 "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                 "type": "object",
+                 "properties": {
+                  "discard": {
+                   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                   "type": "array",
+                   "x-type-source": "fixture",
+                   "items": {
+                    "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+                   },
+                   "examples": [
+                    [
+                     null
+                    ]
+                   ]
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "policer": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "if-exceeding": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "bandwidth-limit": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "32k"
+            ]
+           },
+           "burst-size-limit": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "1500"
+            ]
+           }
+          }
+         },
+         "name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "policer-32k"
+          ]
+         },
+         "then": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "discard": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "array",
+            "x-type-source": "fixture",
+            "items": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+            },
+            "examples": [
+             [
+              null
+             ]
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "interfaces": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "interface": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "fxp0"
+          ]
+         },
+         "unit": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "array",
+          "x-type-source": "fixture",
+          "items": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "family": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "object",
+             "properties": {
+              "inet": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "object",
+               "properties": {
+                "address": {
+                 "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                 "type": "array",
+                 "x-type-source": "fixture",
+                 "items": {
+                  "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                  "type": "object",
+                  "properties": {
+                   "name": {
+                    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                    "type": "string",
+                    "x-type-source": "fixture",
+                    "examples": [
+                     "192.0.2.2/24"
+                    ]
+                   }
+                  }
+                 }
+                },
+                "filter": {
+                 "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                 "type": "object",
+                 "properties": {
+                  "input": {
+                   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                   "type": "object",
+                   "properties": {
+                    "filter-name": {
+                     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                     "type": "string",
+                     "x-type-source": "fixture",
+                     "examples": [
+                      "protect-mgmt"
+                     ]
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              },
+              "inet6": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "object",
+               "properties": {
+                "filter": {
+                 "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                 "type": "object",
+                 "properties": {
+                  "input": {
+                   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                   "type": "object",
+                   "properties": {
+                    "filter-name": {
+                     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                     "type": "string",
+                     "x-type-source": "fixture",
+                     "examples": [
+                      "protect-mgmt-v6"
+                     ]
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            },
+            "name": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "number",
+             "x-type-source": "fixture",
+             "examples": [
+              0
+             ]
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "zones": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "security-zone": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "host-inbound-traffic": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "object",
+            "properties": {
+             "system-services": {
+              "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+              "type": "array",
+              "x-type-source": "fixture",
+              "items": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "object",
+               "properties": {
+                "name": {
+                 "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                 "type": "string",
+                 "x-type-source": "fixture",
+                 "examples": [
+                  "ssh"
+                 ]
+                }
+               }
+              }
+             }
+            }
+           },
+           "interfaces": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "array",
+            "x-type-source": "fixture",
+            "items": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "object",
+             "properties": {
+              "name": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "string",
+               "x-type-source": "fixture",
+               "examples": [
+                "ge-0/0/1.0"
+               ]
+              }
+             }
+            }
+           },
+           "name": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "trust"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "snmp": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "health-monitor": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "falling-threshold": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          74
+         ]
+        },
+        "interval": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          300
+         ]
+        },
+        "rising-threshold": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          75
+         ]
+        }
+       }
+      },
+      "v3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "notify-filter": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "name": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "device-traps"
+            ]
+           },
+           "oid": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "array",
+            "x-type-source": "fixture",
+            "items": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "object",
+             "properties": {
+              "include": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "array",
+               "x-type-source": "fixture",
+               "items": {
+                "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+               },
+               "examples": [
+                [
+                 null
+                ]
+               ]
+              },
+              "name": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "string",
+               "x-type-source": "fixture",
+               "examples": [
+                "jnxChassisTraps"
+               ]
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "usm": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "local-engine": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "user": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "array",
+             "x-type-source": "fixture",
+             "items": {
+              "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+              "type": "object",
+              "properties": {
+               "authentication-sha256": {
+                "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                "type": "object",
+                "properties": {
+                 "authentication-key": {
+                  "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                  "type": "string",
+                  "x-type-source": "fixture",
+                  "examples": [
+                   "$9$placeholder"
+                  ]
+                 }
+                }
+               },
+               "name": {
+                "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                "type": "string",
+                "x-type-source": "fixture",
+                "examples": [
+                 "nms"
+                ]
+               },
+               "privacy-aes128": {
+                "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                "type": "object",
+                "properties": {
+                 "privacy-key": {
+                  "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                  "type": "string",
+                  "x-type-source": "fixture",
+                  "examples": [
+                   "$9$placeholder"
+                  ]
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "system": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "archival": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "configuration": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "archive-sites": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "object",
+            "properties": {
+             "name": {
+              "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+              "type": "string",
+              "x-type-source": "fixture",
+              "examples": [
+               "sftp://backup@192.0.2.40/configs"
+              ]
+             }
+            }
+           }
+          },
+          "transfer-on-commit": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+           },
+           "examples": [
+            [
+             null
+            ]
+           ]
+          }
+         }
+        }
+       }
+      },
+      "authentication-order": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "radius"
+        ]
+       },
+       "examples": [
+        [
+         "radius"
+        ]
+       ]
+      },
+      "host-name": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "jnpr-01"
+       ]
+      },
+      "internet-options": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "icmpv4-rate-limit": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "packet-rate": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            50
+           ]
+          }
+         }
+        },
+        "icmpv6-rate-limit": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "packet-rate": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            50
+           ]
+          }
+         }
+        },
+        "no-ipip-path-mtu-discovery": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+         },
+         "examples": [
+          [
+           null
+          ]
+         ]
+        },
+        "no-ipv6-path-mtu-discovery": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+         },
+         "examples": [
+          [
+           null
+          ]
+         ]
+        },
+        "no-source-quench": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+         },
+         "examples": [
+          [
+           null
+          ]
+         ]
+        },
+        "no-tcp-reset": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "drop-all-tcp": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+           },
+           "examples": [
+            [
+             null
+            ]
+           ]
+          }
+         }
+        },
+        "tcp-drop-synfin-set": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+         },
+         "examples": [
+          [
+           null
+          ]
+         ]
+        }
+       }
+      },
+      "login": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "class": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "deny-commands": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "(start shell)|^rollback"
+            ]
+           },
+           "idle-timeout": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             5
+            ]
+           },
+           "name": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "sec-admin"
+            ]
+           },
+           "permissions": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "array",
+            "x-type-source": "fixture",
+            "items": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "string",
+             "x-type-source": "fixture",
+             "examples": [
+              "all"
+             ]
+            },
+            "examples": [
+             [
+              "all"
+             ]
+            ]
+           },
+           "security-role": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "audit-administrator"
+            ]
+           }
+          }
+         }
+        },
+        "message": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture"
+        },
+        "password": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "change-type": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "character-sets"
+           ]
+          },
+          "format": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "sha512"
+           ]
+          },
+          "minimum-character-changes": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            8
+           ]
+          },
+          "minimum-length": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            15
+           ]
+          },
+          "minimum-lower-cases": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            1
+           ]
+          },
+          "minimum-numerics": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            1
+           ]
+          },
+          "minimum-punctuations": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            1
+           ]
+          },
+          "minimum-upper-cases": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            1
+           ]
+          }
+         }
+        },
+        "retry-options": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "lockout-period": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            15
+           ]
+          },
+          "tries-before-disconnect": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            3
+           ]
+          }
+         }
+        },
+        "user": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "authentication": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "object",
+            "properties": {
+             "encrypted-password": {
+              "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+              "type": "string",
+              "x-type-source": "fixture",
+              "examples": [
+               "$6$placeholder$hash"
+              ]
+             }
+            }
+           },
+           "class": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "sec-admin"
+            ]
+           },
+           "name": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "lastresort"
+            ]
+           },
+           "uid": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2000
+            ]
+           }
+          }
+         }
+        }
+       }
+      },
+      "max-configuration-rollbacks": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        49
+       ]
+      },
+      "no-ping-record-route": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        [
+         null
+        ]
+       ]
+      },
+      "no-ping-time-stamp": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        [
+         null
+        ]
+       ]
+      },
+      "no-redirects": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        [
+         null
+        ]
+       ]
+      },
+      "ntp": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "authentication-key": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "name": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "type": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "sha256"
+            ]
+           },
+           "value": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "$9$placeholder"
+            ]
+           }
+          }
+         }
+        },
+        "server": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "key": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "name": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "192.0.2.31"
+            ]
+           },
+           "prefer": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "array",
+            "x-type-source": "fixture",
+            "items": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+            },
+            "examples": [
+             [
+              null
+             ]
+            ]
+           }
+          }
+         }
+        },
+        "trusted-key": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "number",
+          "x-type-source": "fixture",
+          "examples": [
+           1
+          ]
+         },
+         "examples": [
+          [
+           1,
+           2
+          ]
+         ]
+        }
+       }
+      },
+      "radius-server": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "192.0.2.21"
+          ]
+         },
+         "secret": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "$9$placeholder"
+          ]
+         }
+        }
+       }
+      },
+      "rng": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "hmac-drbg": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+         },
+         "examples": [
+          [
+           null
+          ]
+         ]
+        }
+       }
+      },
+      "root-authentication": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "encrypted-password": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "$6$placeholder$hash"
+         ]
+        }
+       }
+      },
+      "services": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "netconf": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "rfc-compliant": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+           },
+           "examples": [
+            [
+             null
+            ]
+           ]
+          },
+          "ssh": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "connection-limit": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "number",
+             "x-type-source": "fixture",
+             "examples": [
+              1
+             ]
+            },
+            "rate-limit": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "number",
+             "x-type-source": "fixture",
+             "examples": [
+              4
+             ]
+            }
+           }
+          }
+         }
+        },
+        "ssh": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "ciphers": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "aes256-ctr"
+            ]
+           },
+           "examples": [
+            [
+             "aes256-ctr"
+            ]
+           ]
+          },
+          "client-alive-count-max": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            3
+           ]
+          },
+          "client-alive-interval": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            10
+           ]
+          },
+          "connection-limit": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            4
+           ]
+          },
+          "key-exchange": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "ecdh-sha2-nistp521"
+            ]
+           },
+           "examples": [
+            [
+             "ecdh-sha2-nistp521",
+             "ecdh-sha2-nistp384",
+             "ecdh-sha2-nistp256"
+            ]
+           ]
+          },
+          "macs": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "hmac-sha2-512"
+            ]
+           },
+           "examples": [
+            [
+             "hmac-sha2-512",
+             "hmac-sha2-256"
+            ]
+           ]
+          },
+          "no-tcp-forwarding": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+           },
+           "examples": [
+            [
+             null
+            ]
+           ]
+          },
+          "protocol-version": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "v2"
+            ]
+           },
+           "examples": [
+            [
+             "v2"
+            ]
+           ]
+          },
+          "rate-limit": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            4
+           ]
+          },
+          "root-login": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "deny"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "syslog": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "archive": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "no-world-readable": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+           },
+           "examples": [
+            [
+             null
+            ]
+           ]
+          }
+         }
+        },
+        "file": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "archive": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "object",
+            "properties": {
+             "files": {
+              "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+              "type": "number",
+              "x-type-source": "fixture",
+              "examples": [
+               10
+              ]
+             },
+             "size": {
+              "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+              "type": "number",
+              "x-type-source": "fixture",
+              "examples": [
+               1000000
+              ]
+             }
+            }
+           },
+           "contents": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "array",
+            "x-type-source": "fixture",
+            "items": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "object",
+             "properties": {
+              "any": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "array",
+               "x-type-source": "fixture",
+               "items": {
+                "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+               },
+               "examples": [
+                [
+                 null
+                ]
+               ]
+              },
+              "name": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "string",
+               "x-type-source": "fixture",
+               "examples": [
+                "any"
+               ]
+              }
+             }
+            }
+           },
+           "name": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "messages"
+            ]
+           }
+          }
+         }
+        },
+        "host": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "contents": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "array",
+            "x-type-source": "fixture",
+            "items": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "object",
+             "properties": {
+              "any": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "array",
+               "x-type-source": "fixture",
+               "items": {
+                "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+               },
+               "examples": [
+                [
+                 null
+                ]
+               ]
+              },
+              "name": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "string",
+               "x-type-source": "fixture",
+               "examples": [
+                "any"
+               ]
+              }
+             }
+            }
+           },
+           "name": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "192.0.2.10"
+            ]
+           }
+          }
+         }
+        },
+        "time-format": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "millisecond": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+           },
+           "examples": [
+            [
+             null
+            ]
+           ]
+          },
+          "year": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+           },
+           "examples": [
+            [
+             null
+            ]
+           ]
+          }
+         }
+        },
+        "user": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "contents": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "array",
+            "x-type-source": "fixture",
+            "items": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "object",
+             "properties": {
+              "critical": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "array",
+               "x-type-source": "fixture",
+               "items": {
+                "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+               },
+               "examples": [
+                [
+                 null
+                ]
+               ]
+              },
+              "info": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "array",
+               "x-type-source": "fixture",
+               "items": {
+                "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+               },
+               "examples": [
+                [
+                 null
+                ]
+               ]
+              },
+              "name": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "string",
+               "x-type-source": "fixture",
+               "examples": [
+                "any"
+               ]
+              }
+             }
+            }
+           },
+           "name": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "*"
+            ]
+           }
+          }
+         }
+        }
+       }
+      },
+      "time-zone": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "UTC"
+       ]
+      }
+     }
+    },
+    "version": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "21.2R3-S4"
+     ]
+    }
+   }
+  },
+  "declared": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "management_interfaces": {
+     "description": "Read in core.rego."
+    },
+    "max_concurrent_management_sessions": {
+     "description": "Read in core.rego."
+    },
+    "service_redundancy_required": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "ssh_connection_limit": {
+     "description": "Read in core.rego."
+    },
+    "triggered_logout_required": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "system": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "login": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "password": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "change-type": {
+         "description": "Read in core.rego."
+        },
+        "format": {
+         "description": "Read in core.rego."
+        }
+       }
+      }
+     }
+    },
+    "services": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "ssh": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "root-login": {
+         "description": "Read in core.rego."
+        }
+       }
+      }
+     }
+    },
+    "time-zone": {
+     "description": "Read in core.rego."
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_juniper_srx_sg_ndm_complete.rego."
+    }
+   }
+  },
+  "version": {
+   "description": "Read in core.rego."
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.additional_local_accounts_documented",
+  "attest.audit_selection_limited_to_issm_roles",
+  "attest.component_addition_alert_by_other_method",
+  "attest.device_certificates_dod_pki_issued",
+  "attest.local_log_size_meets_org_requirement",
+  "attest.log_access_limited_to_isso_issm_sa",
+  "attest.login_classes_appropriate_and_local_accounts_documented",
+  "attest.services_disabled_per_ppsm_cal",
+  "attest.software_install_classes_authorized",
+  "attest.ssh_keepalive_values_org_defined",
+  "attest.system_services_only_in_management_zones",
+  "attest.triggered_automated_logout_configured",
+  "collection_status",
+  "collection_status.config",
+  "config",
+  "config.chassis",
+  "config.chassis.cluster",
+  "config.chassis.cluster[\"reth-count\"]",
+  "config.firewall",
+  "config.firewall.family",
+  "config.firewall.family.inet",
+  "config.firewall.family.inet.filter",
+  "config.firewall.family.inet.filter[].name",
+  "config.firewall.family.inet.filter[].term",
+  "config.firewall.family.inet.filter[].term[].from",
+  "config.firewall.family.inet.filter[].term[].from.protocol",
+  "config.firewall.family.inet.filter[].term[].from[\"destination-port\"]",
+  "config.firewall.family.inet.filter[].term[].from[\"source-address\"]",
+  "config.firewall.family.inet.filter[].term[].from[\"source-address\"][].name",
+  "config.firewall.family.inet.filter[].term[].name",
+  "config.firewall.family.inet.filter[].term[].then",
+  "config.firewall.family.inet.filter[].term[].then.accept",
+  "config.firewall.family.inet.filter[].term[].then.discard",
+  "config.firewall.family.inet.filter[].term[].then.policer",
+  "config.firewall.family.inet.filter[].term[].then.syslog",
+  "config.firewall.family.inet6",
+  "config.firewall.family.inet6.filter",
+  "config.firewall.family.inet6.filter[].name",
+  "config.firewall.family.inet6.filter[].term",
+  "config.firewall.family.inet6.filter[].term[].name",
+  "config.firewall.family.inet6.filter[].term[].then",
+  "config.firewall.family.inet6.filter[].term[].then.discard",
+  "config.firewall.policer",
+  "config.firewall.policer[].name",
+  "config.firewall.policer[].then",
+  "config.firewall.policer[].then.discard",
+  "config.firewall.policer[][\"if-exceeding\"]",
+  "config.firewall.policer[][\"if-exceeding\"][\"bandwidth-limit\"]",
+  "config.firewall.policer[][\"if-exceeding\"][\"burst-size-limit\"]",
+  "config.interfaces",
+  "config.interfaces.interface",
+  "config.interfaces.interface[].name",
+  "config.interfaces.interface[].unit",
+  "config.interfaces.interface[].unit[].family",
+  "config.interfaces.interface[].unit[].family.inet",
+  "config.interfaces.interface[].unit[].family.inet.address",
+  "config.interfaces.interface[].unit[].family.inet.address[].name",
+  "config.interfaces.interface[].unit[].family.inet.filter",
+  "config.interfaces.interface[].unit[].family.inet.filter.input",
+  "config.interfaces.interface[].unit[].family.inet.filter.input[\"filter-name\"]",
+  "config.interfaces.interface[].unit[].family.inet6",
+  "config.interfaces.interface[].unit[].family.inet6.filter",
+  "config.interfaces.interface[].unit[].family.inet6.filter.input",
+  "config.interfaces.interface[].unit[].family.inet6.filter.input[\"filter-name\"]",
+  "config.interfaces.interface[].unit[].name",
+  "config.security",
+  "config.security.zones",
+  "config.security.zones[\"security-zone\"]",
+  "config.security.zones[\"security-zone\"][].interfaces",
+  "config.security.zones[\"security-zone\"][].interfaces[].name",
+  "config.security.zones[\"security-zone\"][].name",
+  "config.security.zones[\"security-zone\"][][\"host-inbound-traffic\"]",
+  "config.security.zones[\"security-zone\"][][\"host-inbound-traffic\"][\"system-services\"]",
+  "config.security.zones[\"security-zone\"][][\"host-inbound-traffic\"][\"system-services\"][].name",
+  "config.snmp",
+  "config.snmp.v3",
+  "config.snmp.v3.usm",
+  "config.snmp.v3.usm[\"local-engine\"]",
+  "config.snmp.v3.usm[\"local-engine\"].user",
+  "config.snmp.v3.usm[\"local-engine\"].user[].name",
+  "config.snmp.v3.usm[\"local-engine\"].user[][\"authentication-sha256\"]",
+  "config.snmp.v3.usm[\"local-engine\"].user[][\"authentication-sha256\"][\"authentication-key\"]",
+  "config.snmp.v3.usm[\"local-engine\"].user[][\"privacy-aes128\"]",
+  "config.snmp.v3.usm[\"local-engine\"].user[][\"privacy-aes128\"][\"privacy-key\"]",
+  "config.snmp.v3[\"notify-filter\"]",
+  "config.snmp.v3[\"notify-filter\"][].name",
+  "config.snmp.v3[\"notify-filter\"][].oid",
+  "config.snmp.v3[\"notify-filter\"][].oid[].include",
+  "config.snmp.v3[\"notify-filter\"][].oid[].name",
+  "config.snmp[\"health-monitor\"]",
+  "config.snmp[\"health-monitor\"].interval",
+  "config.snmp[\"health-monitor\"][\"falling-threshold\"]",
+  "config.snmp[\"health-monitor\"][\"rising-threshold\"]",
+  "config.system",
+  "config.system.archival",
+  "config.system.archival.configuration",
+  "config.system.archival.configuration[\"archive-sites\"]",
+  "config.system.archival.configuration[\"archive-sites\"][].name",
+  "config.system.archival.configuration[\"transfer-on-commit\"]",
+  "config.system.login",
+  "config.system.login.class",
+  "config.system.login.class[].name",
+  "config.system.login.class[].permissions",
+  "config.system.login.class[][\"deny-commands\"]",
+  "config.system.login.class[][\"idle-timeout\"]",
+  "config.system.login.class[][\"security-role\"]",
+  "config.system.login.message",
+  "config.system.login.password",
+  "config.system.login.password.format",
+  "config.system.login.password[\"change-type\"]",
+  "config.system.login.password[\"minimum-character-changes\"]",
+  "config.system.login.password[\"minimum-length\"]",
+  "config.system.login.password[\"minimum-lower-cases\"]",
+  "config.system.login.password[\"minimum-numerics\"]",
+  "config.system.login.password[\"minimum-punctuations\"]",
+  "config.system.login.password[\"minimum-upper-cases\"]",
+  "config.system.login.user",
+  "config.system.login.user[].authentication",
+  "config.system.login.user[].authentication[\"encrypted-password\"]",
+  "config.system.login.user[].class",
+  "config.system.login.user[].name",
+  "config.system.login.user[].uid",
+  "config.system.login[\"retry-options\"]",
+  "config.system.login[\"retry-options\"][\"lockout-period\"]",
+  "config.system.login[\"retry-options\"][\"tries-before-disconnect\"]",
+  "config.system.ntp",
+  "config.system.ntp.server",
+  "config.system.ntp.server[].key",
+  "config.system.ntp.server[].name",
+  "config.system.ntp.server[].prefer",
+  "config.system.ntp[\"authentication-key\"]",
+  "config.system.ntp[\"authentication-key\"][].name",
+  "config.system.ntp[\"authentication-key\"][].type",
+  "config.system.ntp[\"authentication-key\"][].value",
+  "config.system.ntp[\"trusted-key\"]",
+  "config.system.rng",
+  "config.system.rng[\"hmac-drbg\"]",
+  "config.system.services",
+  "config.system.services.netconf",
+  "config.system.services.netconf.ssh",
+  "config.system.services.netconf.ssh[\"connection-limit\"]",
+  "config.system.services.netconf.ssh[\"rate-limit\"]",
+  "config.system.services.netconf[\"rfc-compliant\"]",
+  "config.system.services.ssh",
+  "config.system.services.ssh.ciphers",
+  "config.system.services.ssh.macs",
+  "config.system.services.ssh[\"client-alive-count-max\"]",
+  "config.system.services.ssh[\"client-alive-interval\"]",
+  "config.system.services.ssh[\"connection-limit\"]",
+  "config.system.services.ssh[\"key-exchange\"]",
+  "config.system.services.ssh[\"no-tcp-forwarding\"]",
+  "config.system.services.ssh[\"protocol-version\"]",
+  "config.system.services.ssh[\"rate-limit\"]",
+  "config.system.services.ssh[\"root-login\"]",
+  "config.system.syslog",
+  "config.system.syslog.archive",
+  "config.system.syslog.archive[\"no-world-readable\"]",
+  "config.system.syslog.file",
+  "config.system.syslog.file[].archive",
+  "config.system.syslog.file[].archive.files",
+  "config.system.syslog.file[].archive.size",
+  "config.system.syslog.file[].contents",
+  "config.system.syslog.file[].contents[].any",
+  "config.system.syslog.file[].contents[].name",
+  "config.system.syslog.file[].name",
+  "config.system.syslog.host",
+  "config.system.syslog.host[].contents",
+  "config.system.syslog.host[].contents[].any",
+  "config.system.syslog.host[].contents[].name",
+  "config.system.syslog.host[].name",
+  "config.system.syslog.user",
+  "config.system.syslog.user[].contents",
+  "config.system.syslog.user[].contents[].critical",
+  "config.system.syslog.user[].contents[].info",
+  "config.system.syslog.user[].contents[].name",
+  "config.system.syslog.user[].name",
+  "config.system.syslog[\"time-format\"]",
+  "config.system.syslog[\"time-format\"].millisecond",
+  "config.system.syslog[\"time-format\"].year",
+  "config.system[\"authentication-order\"]",
+  "config.system[\"host-name\"]",
+  "config.system[\"internet-options\"]",
+  "config.system[\"internet-options\"][\"icmpv4-rate-limit\"]",
+  "config.system[\"internet-options\"][\"icmpv4-rate-limit\"][\"packet-rate\"]",
+  "config.system[\"internet-options\"][\"icmpv6-rate-limit\"]",
+  "config.system[\"internet-options\"][\"icmpv6-rate-limit\"][\"packet-rate\"]",
+  "config.system[\"internet-options\"][\"no-ipip-path-mtu-discovery\"]",
+  "config.system[\"internet-options\"][\"no-ipv6-path-mtu-discovery\"]",
+  "config.system[\"internet-options\"][\"no-source-quench\"]",
+  "config.system[\"internet-options\"][\"no-tcp-reset\"]",
+  "config.system[\"internet-options\"][\"no-tcp-reset\"][\"drop-all-tcp\"]",
+  "config.system[\"internet-options\"][\"tcp-drop-synfin-set\"]",
+  "config.system[\"max-configuration-rollbacks\"]",
+  "config.system[\"no-ping-record-route\"]",
+  "config.system[\"no-ping-time-stamp\"]",
+  "config.system[\"no-redirects\"]",
+  "config.system[\"radius-server\"]",
+  "config.system[\"radius-server\"][].name",
+  "config.system[\"radius-server\"][].secret",
+  "config.system[\"root-authentication\"]",
+  "config.system[\"root-authentication\"][\"encrypted-password\"]",
+  "config.system[\"time-zone\"]",
+  "config.version",
+  "declared",
+  "declared.management_interfaces",
+  "declared.max_concurrent_management_sessions",
+  "declared.service_redundancy_required",
+  "declared.ssh_connection_limit",
+  "declared.triggered_logout_required",
+  "system",
+  "system.login",
+  "system.login.password",
+  "system.login.password.format",
+  "system.login.password[\"change-type\"]",
+  "system.services",
+  "system.services.ssh",
+  "system.services.ssh[\"root-login\"]",
+  "system[\"time-zone\"]",
+  "system_info",
+  "system_info.hostname",
+  "version"
+ ]
+}

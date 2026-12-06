@@ -49,90 +49,98 @@ is not read by any rule: RHEL-09-671010 reports `evidence missing — fips.fips_
 | Oracle Linux 9 (`oracle_linux_9`) | `ol9_rules.py` | 114 | 143 | 20 |
 | Oracle Linux 8 (`oracle_linux_8`) | `ol8_rules.py` | 95 | 135 | 20 |
 | RHEL 10 (`rhel_10`) | `rhel10_rules.py` | 100 | 164 | 21 |
+| AlmaLinux 9 (`almalinux_9`) | `almalinux9_rules.py` | 393 | 452 | 79 |
 
 ## Fact paths
 
-Platforms: R9 = RHEL 9, OL9 = Oracle Linux 9, OL8 = Oracle Linux 8, R10 = RHEL 10. *Req* lists the platforms where at least one rule names the path as required evidence.
+Platforms: R9 = RHEL 9, OL9 = Oracle Linux 9, OL8 = Oracle Linux 8, R10 = RHEL 10, AL9 = AlmaLinux 9. *Req* lists the platforms where at least one rule names the path as required evidence.
 
 | Path | Type | Accepted | Req | Example (pass) | Meaning (first rule that requires it) | Read by |
 |---|---|---|---|---|---|---|
-| `aide.audit_tool_lines` | array of string |  | R9 | `["/usr/sbin/auditctl p+i+n+u+g+s+b+acl+xattrs+sha512", "/us…` | RHEL-09-651025: the uncommented lines of /etc/aide.conf naming /usr/sbin/au* (grep /usr/sbin/au /etc/aide.conf); empty when none | R9: RHEL-09-651025 |
-| `aide.check_output` | string | _str | OL9 R10 | `"AIDE found NO differences between database and filesystem.…` | OL09-00-000300: input.packages.aide; input.aide.check_output: output of /usr/sbin/aide --check (read when AIDE is installed) | OL9: OL09-00-000300<br>R10: RHEL-10-200630 |
-| `aide.rule_lines` | array of string |  | R9 OL9 R10 | `["All=p+i+n+u+g+s+m+S+sha512+acl+xattrs+selinux"]` | RHEL-09-651020: the uncommented rule / selection lines of /etc/aide.conf | R9: RHEL-09-651020, RHEL-09-651030, RHEL-09-651035<br>OL9: OL09-00-000302<br>R10: RHEL-10-200632 |
-| `aide.schedule` | array of string |  | R9 OL9 OL8 R10 | `["/etc/cron.daily/aide: /usr/sbin/aide --check \| /bin/mail…` | RHEL-09-651015: the cron lines that run AIDE (input.aide.schedule) and how their results reach the SA | R9: RHEL-09-651015<br>OL9: OL09-00-000301<br>OL8: OL08-00-010360<br>R10: RHEL-10-200633 |
-| `audit_rules` | array of string |  | R9 OL9 R10 | `["-a always,exit -F arch=b32 -S execve -C uid!=euid -F euid…` | RHEL-09-654010: execve rules (auditctl -l) for both arches and both setuid/setgid conditions | R9: RHEL-09-654010, RHEL-09-654015, RHEL-09-654020, RHEL-09-654025, RHEL-09-654030 … (+47)<br>OL9: OL09-00-000500, OL09-00-000525, OL09-00-000545, OL09-00-000635, OL09-00-000640 … (+4)<br>R10: RHEL-10-500300, RHEL-10-500310, RHEL-10-500390, RHEL-10-500410, RHEL-10-500550 … (+4) |
+| `aide.audit_tool_lines` | array of string |  | R9 AL9 | `["/usr/sbin/auditctl p+i+n+u+g+s+b+acl+xattrs+sha512", "/us…` | RHEL-09-651025: the uncommented lines of /etc/aide.conf naming /usr/sbin/au* (grep /usr/sbin/au /etc/aide.conf); empty when none | R9: RHEL-09-651025<br>AL9: ALMA-09-056890 |
+| `aide.check_output` | string | _str | OL9 R10 AL9 | `"AIDE found NO differences between database and filesystem.…` | OL09-00-000300: input.packages.aide; input.aide.check_output: output of /usr/sbin/aide --check (read when AIDE is installed) | OL9: OL09-00-000300<br>R10: RHEL-10-200630<br>AL9: ALMA-09-045340 |
+| `aide.rule_lines` | array of string |  | R9 OL9 R10 AL9 | `["All=p+i+n+u+g+s+m+S+sha512+acl+xattrs+selinux"]` | RHEL-09-651020: the uncommented rule / selection lines of /etc/aide.conf | R9: RHEL-09-651020, RHEL-09-651030, RHEL-09-651035<br>OL9: OL09-00-000302<br>R10: RHEL-10-200632<br>AL9: ALMA-09-018060, ALMA-09-018170 |
+| `aide.schedule` | array of string |  | R9 OL9 OL8 R10 AL9 | `["/etc/cron.daily/aide: /usr/sbin/aide --check \| /bin/mail…` | RHEL-09-651015: the cron lines that run AIDE (input.aide.schedule) and how their results reach the SA | R9: RHEL-09-651015<br>OL9: OL09-00-000301<br>OL8: OL08-00-010360<br>R10: RHEL-10-200633<br>AL9: ALMA-09-045450 |
+| `audit_plugins.syslog.active` | string | _kw | AL9 | `"yes"` | ALMA-09-052490: input.audit_plugins.syslog.active: the uncommented active value of /etc/audit/plugins.d/syslog.conf (null when missing) | AL9: ALMA-09-052490 |
+| `audit_rules` | array of string |  | R9 OL9 R10 AL9 | `["-a always,exit -F arch=b32 -S execve -C uid!=euid -F euid…` | RHEL-09-654010: execve rules (auditctl -l) for both arches and both setuid/setgid conditions | R9: RHEL-09-654010, RHEL-09-654015, RHEL-09-654020, RHEL-09-654025, RHEL-09-654030 … (+47)<br>OL9: OL09-00-000500, OL09-00-000525, OL09-00-000545, OL09-00-000635, OL09-00-000640 … (+4)<br>R10: RHEL-10-500300, RHEL-10-500310, RHEL-10-500390, RHEL-10-500410, RHEL-10-500550 … (+4)<br>AL9: ALMA-09-004970, ALMA-09-005080, ALMA-09-005190, ALMA-09-005300, ALMA-09-005410 … (+44) |
 | `audit_rules_d` | array of string |  | R9 | `["-a always,exit -F path=/usr/sbin/shutdown -F perm=x -F au…` | RHEL-09-654200: the uncommented lines of /etc/audit/rules.d/* (cat /etc/audit/rules.d/*), one string per line | R9: RHEL-09-654200 |
-| `audit_rules_file` | array of string |  | R9 OL8 | `["-D", "-b 8192", "-f 2", "--loginuid-immutable", "-e 2"]` | RHEL-09-654265: the uncommented lines of /etc/audit/audit.rules (input.audit_rules_file): the -f lines | R9: RHEL-09-654265, RHEL-09-654270, RHEL-09-654275<br>OL8: OL08-00-030000, OL08-00-030150, OL08-00-030171, OL08-00-030200, OL08-00-030360 … (+4) |
-| `auditd_config.action_mail_acct` | string | _str | R9 | `"root"` | RHEL-09-653070: action_mail_acct as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653070 |
-| `auditd_config.admin_space_left` | string |  | R9 | `"5%"` | RHEL-09-653045: admin_space_left as written in /etc/audit/auditd.conf, with its % sign (null when missing or commented out) | R9: RHEL-09-653045 |
-| `auditd_config.admin_space_left_action` | string | _kw | R9 | `"SINGLE"` | RHEL-09-653050: admin_space_left_action as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653050 |
-| `auditd_config.disk_error_action` | string | _kw | R9 OL8 | `"HALT"` | RHEL-09-653020: disk_error_action as configured in /etc/audit/auditd.conf | R9: RHEL-09-653020<br>OL8: OL08-00-030040 |
-| `auditd_config.disk_full_action` | string | _kw | R9 OL9 OL8 | `"SYSLOG"` | RHEL-09-653025: disk_full_action as configured in /etc/audit/auditd.conf | R9: RHEL-09-653025<br>OL9: OL09-00-000765<br>OL8: OL08-00-030060 |
-| `auditd_config.freq` | number | _num | R9 | `100` | RHEL-09-653095: freq as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653095 |
-| `auditd_config.local_events` | string | _kw | R9 | `"yes"` | RHEL-09-653075: local_events as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653075 |
-| `auditd_config.log_file` | string | _str | R9 OL9 OL8 R10 | `"/var/log/audit/audit.log"` | RHEL-09-231030: the audit data path is the directory of auditd.conf log_file; it must be its own mount | R9: RHEL-09-231030<br>OL9: OL09-00-000002<br>OL8: OL08-00-010542<br>R10: RHEL-10-000520 |
-| `auditd_config.log_format` | string | _kw | R9 | `"ENRICHED"` | RHEL-09-653100: log_format as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653100 |
+| `audit_rules_file` | array of string |  | R9 OL8 AL9 | `["-D", "-b 8192", "-f 2", "--loginuid-immutable", "-e 2"]` | RHEL-09-654265: the uncommented lines of /etc/audit/audit.rules (input.audit_rules_file): the -f lines | R9: RHEL-09-654265, RHEL-09-654270, RHEL-09-654275<br>OL8: OL08-00-030000, OL08-00-030150, OL08-00-030171, OL08-00-030200, OL08-00-030360 … (+4)<br>AL9: ALMA-09-004970, ALMA-09-005080, ALMA-09-005190, ALMA-09-005300, ALMA-09-005410 … (+14) |
+| `auditd_config.action_mail_acct` | string | _str | R9 AL9 | `"root"` | RHEL-09-653070: action_mail_acct as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653070<br>AL9: ALMA-09-053810 |
+| `auditd_config.admin_space_left` | string |  | R9 AL9 | `"5%"` | RHEL-09-653045: admin_space_left as written in /etc/audit/auditd.conf, with its % sign (null when missing or commented out) | R9: RHEL-09-653045<br>AL9: ALMA-09-053260 |
+| `auditd_config.admin_space_left_action` | string | _kw | R9 AL9 | `"SINGLE"` | RHEL-09-653050: admin_space_left_action as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653050<br>AL9: ALMA-09-053370 |
+| `auditd_config.disk_error_action` | string | _kw | R9 OL8 AL9 | `"HALT"` | RHEL-09-653020: disk_error_action as configured in /etc/audit/auditd.conf | R9: RHEL-09-653020<br>OL8: OL08-00-030040<br>AL9: ALMA-09-054030 |
+| `auditd_config.disk_full_action` | string | _kw | R9 OL9 OL8 AL9 | `"SYSLOG"` | RHEL-09-653025: disk_full_action as configured in /etc/audit/auditd.conf | R9: RHEL-09-653025<br>OL9: OL09-00-000765<br>OL8: OL08-00-030060<br>AL9: ALMA-09-054140 |
+| `auditd_config.freq` | number | _num | R9 AL9 | `100` | RHEL-09-653095: freq as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653095<br>AL9: ALMA-09-054690 |
+| `auditd_config.local_events` | string | _kw | R9 AL9 | `"yes"` | RHEL-09-653075: local_events as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653075<br>AL9: ALMA-09-045670 |
+| `auditd_config.log_file` | string | _str | R9 OL9 OL8 R10 AL9 | `"/var/log/audit/audit.log"` | RHEL-09-231030: the audit data path is the directory of auditd.conf log_file; it must be its own mount | R9: RHEL-09-231030<br>OL9: OL09-00-000002<br>OL8: OL08-00-010542<br>R10: RHEL-10-000520<br>AL9: ALMA-09-051940 |
+| `auditd_config.log_format` | string | _kw | R9 AL9 | `"ENRICHED"` | RHEL-09-653100: log_format as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653100<br>AL9: ALMA-09-046880 |
 | `auditd_config.log_group` | string | _str |  | `"auditlog"` |  | R9: RHEL-09-653080 |
 | `auditd_config.max_log_file_action` | string | _kw | R9 OL9 | `"ROTATE"` | RHEL-09-653055: max_log_file_action as configured in /etc/audit/auditd.conf | R9: RHEL-09-653055<br>OL9: OL09-00-000770 |
-| `auditd_config.name_format` | string | _kw | R9 | `"hostname"` | RHEL-09-653060: name_format as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653060 |
-| `auditd_config.overflow_action` | string | _kw | R9 | `"SYSLOG"` | RHEL-09-653065: overflow_action as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653065 |
-| `auditd_config.space_left` | string |  | R9 | `"25%"` | RHEL-09-653035: space_left as written in /etc/audit/auditd.conf, with its % sign (null when missing or commented out) | R9: RHEL-09-653035 |
-| `auditd_config.space_left_action` | string | _kw | R9 OL9 OL8 R10 | `"EMAIL"` | RHEL-09-653040: space_left_action as configured in /etc/audit/auditd.conf | R9: RHEL-09-653040<br>OL9: OL09-00-000870<br>OL8: OL08-00-030731<br>R10: RHEL-10-500205 |
+| `auditd_config.name_format` | string | _kw | R9 AL9 | `"hostname"` | RHEL-09-653060: name_format as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653060<br>AL9: ALMA-09-052270 |
+| `auditd_config.num_logs` | number | _num | AL9 | `5` | ALMA-09-054580: input.auditd_config.num_logs: the uncommented num_logs value of /etc/audit/auditd.conf, a whole JSON number | AL9: ALMA-09-054580 |
+| `auditd_config.overflow_action` | string | _kw | R9 AL9 | `"SYSLOG"` | RHEL-09-653065: overflow_action as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653065<br>AL9: ALMA-09-052380 |
+| `auditd_config.space_left` | string |  | R9 AL9 | `"25%"` | RHEL-09-653035: space_left as written in /etc/audit/auditd.conf, with its % sign (null when missing or commented out) | R9: RHEL-09-653035<br>AL9: ALMA-09-053480 |
+| `auditd_config.space_left_action` | string | _kw | R9 OL9 OL8 R10 AL9 | `"EMAIL"` | RHEL-09-653040: space_left_action as configured in /etc/audit/auditd.conf | R9: RHEL-09-653040<br>OL9: OL09-00-000870<br>OL8: OL08-00-030731<br>R10: RHEL-10-500205<br>AL9: ALMA-09-053590 |
 | `auditd_config.write_logs` | string | _kw | R9 | `"yes"` | RHEL-09-653105: write_logs as configured in /etc/audit/auditd.conf (null when missing or commented out) | R9: RHEL-09-653105 |
 | `bluetooth_adapter_present` | boolean |  |  | `false` |  | OL8: OL08-00-040111 |
-| `boot_firmware` | string | _kw |  | `"bios"` |  | R9: RHEL-09-231105<br>OL8: OL08-00-010140, OL08-00-010150 |
+| `boot_firmware` | string | _kw |  | `"bios"` |  | R9: RHEL-09-231105<br>OL8: OL08-00-010140, OL08-00-010150<br>AL9: ALMA-09-026200 |
 | `chrony_conf.cmdport` | number/string | _str | R9 | `"0"` | RHEL-09-252030: the cmdport directive as configured in /etc/chrony.conf (grep -w cmdport; null when missing or commented out) | R9: RHEL-09-252030 |
 | `chrony_conf.port` | number/string | _str | R9 | `"0"` | RHEL-09-252025: the port directive as configured in /etc/chrony.conf (grep -w port; null when missing or commented out) | R9: RHEL-09-252025 |
-| `chrony_conf.sources` | array of object |  | R9 | `[{"directive": "server", "address": "0.us.pool.ntp.mil", "m…` | RHEL-09-252020: uncommented server / pool / peer lines of /etc/chrony.conf: input.chrony_conf.sources[{directive, address, maxpoll}] (maxpo… | R9: RHEL-09-252020 |
-| `chrony_conf.sources[].address` | string |  |  | `"0.us.pool.ntp.mil"` |  | R9: RHEL-09-252020 |
-| `chrony_conf.sources[].directive` | string |  |  | `"server"` |  | R9: RHEL-09-252020 |
-| `chrony_conf.sources[].maxpoll` | number |  |  | `16` |  | R9: RHEL-09-252020 |
+| `chrony_conf.sources` | array of object |  | R9 AL9 | `[{"directive": "server", "address": "0.us.pool.ntp.mil", "m…` | RHEL-09-252020: uncommented server / pool / peer lines of /etc/chrony.conf: input.chrony_conf.sources[{directive, address, maxpoll}] (maxpo… | R9: RHEL-09-252020<br>AL9: ALMA-09-055350 |
+| `chrony_conf.sources[].address` | string |  |  | `"0.us.pool.ntp.mil"` |  | R9: RHEL-09-252020<br>AL9: ALMA-09-055350 |
+| `chrony_conf.sources[].directive` | string |  |  | `"server"` |  | R9: RHEL-09-252020<br>AL9: ALMA-09-055350 |
+| `chrony_conf.sources[].maxpoll` | number |  |  | `16` |  | R9: RHEL-09-252020<br>AL9: ALMA-09-055350 |
+| `chronyd_effective.cmdport` | number/string | _str | AL9 | `"0"` | ALMA-09-028510: input.chronyd_effective.cmdport: chronyd -p \| grep -w cmdport (null when not printed) | AL9: ALMA-09-028510 |
+| `chronyd_effective.port` | number/string | _str | AL9 | `"0"` | ALMA-09-028620: input.chronyd_effective.port: chronyd -p \| grep -w port (null when not printed) | AL9: ALMA-09-028620 |
 | `coredump_conf.ProcessSizeMax` | string | _str | R9 | `"0"` | RHEL-09-213085: ProcessSizeMax as configured in /etc/systemd/coredump.conf (grep -i; null when missing or commented out) | R9: RHEL-09-213085 |
 | `coredump_conf.Storage` | string | _str | R9 | `"none"` | RHEL-09-213090: Storage as configured in /etc/systemd/coredump.conf (grep -i; null when missing or commented out) | R9: RHEL-09-213090 |
 | `cpuinfo.flags` | array of string |  | R9 | `["flags : fpu vme de pse nx lm", "flags : fpu vme de pse nx…` | RHEL-09-213110: input.cpuinfo.flags: the flags lines of /proc/cpuinfo (grep ^flags), one string per processor; input.grub.kernel_args as ab… | R9: RHEL-09-213110 |
-| `crypto_backends` | array of object |  | R9 OL9 R10 | `[{"name": "openssh.config", "is_symlink": true, "target": "…` | RHEL-09-672020: update-crypto-policies --check output and the back-end symlinks (input.crypto_backends[{name, is_symlink, target}]) | R9: RHEL-09-672020<br>OL9: OL09-00-000242<br>R10: RHEL-10-300090 |
-| `crypto_backends[].is_symlink` | boolean |  |  | `true` |  | R9: RHEL-09-672020<br>OL9: OL09-00-000242<br>R10: RHEL-10-300090 |
-| `crypto_backends[].name` | string |  |  | `"openssh.config"` |  | R9: RHEL-09-672020<br>OL9: OL09-00-000242<br>R10: RHEL-10-300090 |
-| `crypto_backends[].target` | string |  |  | `"/usr/share/crypto-policies/FIPS/openssh.txt"` |  | R9: RHEL-09-672020<br>OL9: OL09-00-000242<br>R10: RHEL-10-300090 |
-| `crypto_policy` | string | _str | R9 OL9 OL8 R10 | `"FIPS"` | RHEL-09-215105: systemwide crypto policy FIPS; CURRENT.pol hash list and min_rsa_size | R9: RHEL-09-215105<br>OL9: OL09-00-000241<br>OL8: OL08-00-010182<br>R10: RHEL-10-300010 |
+| `crypto_backends` | array of object |  | R9 OL9 R10 AL9 | `[{"name": "openssh.config", "is_symlink": true, "target": "…` | RHEL-09-672020: update-crypto-policies --check output and the back-end symlinks (input.crypto_backends[{name, is_symlink, target}]) | R9: RHEL-09-672020<br>OL9: OL09-00-000242<br>R10: RHEL-10-300090<br>AL9: ALMA-09-039290 |
+| `crypto_backends[].is_symlink` | boolean |  |  | `true` |  | R9: RHEL-09-672020<br>OL9: OL09-00-000242<br>R10: RHEL-10-300090<br>AL9: ALMA-09-039290 |
+| `crypto_backends[].name` | string |  |  | `"openssh.config"` |  | R9: RHEL-09-672020<br>OL9: OL09-00-000242<br>R10: RHEL-10-300090<br>AL9: ALMA-09-039290 |
+| `crypto_backends[].target` | string |  |  | `"/usr/share/crypto-policies/FIPS/openssh.txt"` |  | R9: RHEL-09-672020<br>OL9: OL09-00-000242<br>R10: RHEL-10-300090<br>AL9: ALMA-09-039290 |
+| `crypto_policy` | string | _str | R9 OL9 OL8 R10 AL9 | `"FIPS"` | RHEL-09-215105: systemwide crypto policy FIPS; CURRENT.pol hash list and min_rsa_size | R9: RHEL-09-215105<br>OL9: OL09-00-000241<br>OL8: OL08-00-010182<br>R10: RHEL-10-300010<br>AL9: ALMA-09-040060 |
 | `crypto_policy_check.is_applied` | string | _str | OL8 | `"The configured policy is applied"` | OL08-00-010183: output of update-crypto-policies --is-applied (OL 8; RHEL 9 runs --check and lists the back-ends) | OL8: OL08-00-010183 |
-| `crypto_policy_check.output` | string | _str | R9 R10 | `"The configured policy matches the generated policy"` | RHEL-09-672020: update-crypto-policies --check output and the back-end symlinks (input.crypto_backends[{name, is_symlink, target}]) | R9: RHEL-09-672020<br>R10: RHEL-10-300090 |
+| `crypto_policy_check.output` | string | _str | R9 R10 AL9 | `"The configured policy matches the generated policy"` | RHEL-09-672020: update-crypto-policies --check output and the back-end symlinks (input.crypto_backends[{name, is_symlink, target}]) | R9: RHEL-09-672020<br>R10: RHEL-10-300090<br>AL9: ALMA-09-039290 |
 | `crypto_policy_check.pass_output` | string | _str | OL9 | `"The configured policy matches the generated policy\nPASS"` | OL09-00-000242: input.crypto_policy_check.pass_output: output of `update-crypto-policies --check && echo PASS`; input.crypto_backends[{name… | OL9: OL09-00-000242 |
-| `crypto_policy_state.hash` | array of string |  | R9 OL9 OL8 R10 | `["SHA2-256", "SHA2-384", "SHA2-512", "SHA2-224", "SHA3-256"…` | RHEL-09-215105: systemwide crypto policy FIPS; CURRENT.pol hash list and min_rsa_size | R9: RHEL-09-215105<br>OL9: OL09-00-000241<br>OL8: OL08-00-010182<br>R10: RHEL-10-300010 |
-| `crypto_policy_state.min_rsa_size` | number | _num | R9 OL9 OL8 R10 | `2048` | RHEL-09-215105: systemwide crypto policy FIPS; CURRENT.pol hash list and min_rsa_size | R9: RHEL-09-215105<br>OL9: OL09-00-000241<br>OL8: OL08-00-010182<br>R10: RHEL-10-300010 |
-| `dconf_db.removal_action` | array of string |  | OL9 OL8 | `["'lock-screen'"]` | OL09-00-002160: input.dconf_db.removal_action: the values of the uncommented removal-action= lines found by grep -R removal-action /etc/dco… | OL9: OL09-00-002160<br>OL8: OL08-00-020050 |
+| `crypto_policy_state.hash` | array of string |  | R9 OL9 OL8 R10 AL9 | `["SHA2-256", "SHA2-384", "SHA2-512", "SHA2-224", "SHA3-256"…` | RHEL-09-215105: systemwide crypto policy FIPS; CURRENT.pol hash list and min_rsa_size | R9: RHEL-09-215105<br>OL9: OL09-00-000241<br>OL8: OL08-00-010182<br>R10: RHEL-10-300010<br>AL9: ALMA-09-040060 |
+| `crypto_policy_state.min_rsa_size` | number | _num | R9 OL9 OL8 R10 AL9 | `2048` | RHEL-09-215105: systemwide crypto policy FIPS; CURRENT.pol hash list and min_rsa_size | R9: RHEL-09-215105<br>OL9: OL09-00-000241<br>OL8: OL08-00-010182<br>R10: RHEL-10-300010<br>AL9: ALMA-09-040060 |
+| `dconf_db.removal_action` | array of string |  | OL9 OL8 AL9 | `["'lock-screen'"]` | OL09-00-002160: input.dconf_db.removal_action: the values of the uncommented removal-action= lines found by grep -R removal-action /etc/dco… | OL9: OL09-00-002160<br>OL8: OL08-00-020050<br>AL9: ALMA-09-002000 |
 | `dconf_local.logout` | array of string |  | OL8 | `["''"]` | OL08-00-040171: input.dconf_local.logout: values of uncommented logout= lines in /etc/dconf/db/local.d/*; the rule title applies it only wh… | OL8: OL08-00-040171 |
-| `dconf_locks.automount_open` | array of string |  | R9 | `["/org/gnome/desktop/media-handling/automount-open"]` | RHEL-09-271025: lines returned by grep 'automount-open' /etc/dconf/db/<db>.d/locks/* for the system-db named in /etc/dconf/profile/user (in… | R9: RHEL-09-271025 |
-| `dconf_outdated_databases` | array |  | R9 | `[]` | RHEL-09-271090: output lines of the check's dconf_needs_update function (a database whose mtime is below its newest keyfile's); no GUI inst… | R9: RHEL-09-271090 |
-| `device_file_labels.device_t` | array of object |  | R9 | `[]` | RHEL-09-232260: find /dev -context *:device_t:* / *:unlabeled_t:* \( -type c -o -type b \) -printf "%p %Z\n": input.device_file_labels.{dev… | R9: RHEL-09-232260 |
-| `device_file_labels.device_t[].context` | string |  |  | `"system_u:object_r:device_t:s0"` |  | R9: RHEL-09-232260 |
-| `device_file_labels.device_t[].path` | string |  |  | `"/dev/vmci"` |  | R9: RHEL-09-232260 |
-| `device_file_labels.unlabeled_t` | array |  | R9 | `[]` | RHEL-09-232260: find /dev -context *:device_t:* / *:unlabeled_t:* \( -type c -o -type b \) -printf "%p %Z\n": input.device_file_labels.{dev… | R9: RHEL-09-232260 |
-| `disk_encryption.filesystems` | array of object |  | R9 | `[{"mount": "/", "device": "/dev/mapper/rhel-root", "crypt":…` | RHEL-09-231190: input.disk_encryption.filesystems[{mount, device, crypt: [{name, type}]}]: each persistent file system and the crypt-type p… | R9: RHEL-09-231190 |
-| `disk_encryption.filesystems[].crypt` | array of object |  |  | `[{"name": "luks-b74f6910", "type": "LUKS2"}]` |  | R9: RHEL-09-231190 |
-| `disk_encryption.filesystems[].crypt[].name` | string |  |  | `"luks-b74f6910"` |  | R9: RHEL-09-231190 |
-| `disk_encryption.filesystems[].crypt[].type` | string |  |  | `"LUKS2"` |  | R9: RHEL-09-231190 |
-| `disk_encryption.filesystems[].device` | string |  |  | `"/dev/mapper/rhel-root"` |  | R9: RHEL-09-231190 |
-| `disk_encryption.filesystems[].mount` | string |  |  | `"/"` |  | R9: RHEL-09-231190 |
+| `dconf_locks.automount_open` | array of string |  | R9 AL9 | `["/org/gnome/desktop/media-handling/automount-open"]` | RHEL-09-271025: lines returned by grep 'automount-open' /etc/dconf/db/<db>.d/locks/* for the system-db named in /etc/dconf/profile/user (in… | R9: RHEL-09-271025<br>AL9: ALMA-09-035000 |
+| `dconf_outdated_databases` | array |  | R9 AL9 | `[]` | RHEL-09-271090: output lines of the check's dconf_needs_update function (a database whose mtime is below its newest keyfile's); no GUI inst… | R9: RHEL-09-271090<br>AL9: ALMA-09-021910 |
+| `device_file_labels.device_t` | array of object |  | R9 AL9 | `[]` | RHEL-09-232260: find /dev -context *:device_t:* / *:unlabeled_t:* \( -type c -o -type b \) -printf "%p %Z\n": input.device_file_labels.{dev… | R9: RHEL-09-232260<br>AL9: ALMA-09-022020 |
+| `device_file_labels.device_t[].context` | string |  |  | `"system_u:object_r:device_t:s0"` |  | R9: RHEL-09-232260<br>AL9: ALMA-09-022020 |
+| `device_file_labels.device_t[].path` | string |  |  | `"/dev/vmci"` |  | R9: RHEL-09-232260<br>AL9: ALMA-09-022020 |
+| `device_file_labels.unlabeled_t` | array |  | R9 AL9 | `[]` | RHEL-09-232260: find /dev -context *:device_t:* / *:unlabeled_t:* \( -type c -o -type b \) -printf "%p %Z\n": input.device_file_labels.{dev… | R9: RHEL-09-232260<br>AL9: ALMA-09-022020 |
+| `disk_encryption.filesystems` | array of object |  | R9 AL9 | `[{"mount": "/", "device": "/dev/mapper/rhel-root", "crypt":…` | RHEL-09-231190: input.disk_encryption.filesystems[{mount, device, crypt: [{name, type}]}]: each persistent file system and the crypt-type p… | R9: RHEL-09-231190<br>AL9: ALMA-09-041600 |
+| `disk_encryption.filesystems[].crypt` | array of object |  |  | `[{"name": "luks-b74f6910", "type": "LUKS2"}]` |  | R9: RHEL-09-231190<br>AL9: ALMA-09-041600 |
+| `disk_encryption.filesystems[].crypt[].name` | string |  |  | `"luks-b74f6910"` |  | R9: RHEL-09-231190<br>AL9: ALMA-09-041600 |
+| `disk_encryption.filesystems[].crypt[].type` | string |  |  | `"LUKS2"` |  | R9: RHEL-09-231190<br>AL9: ALMA-09-041600 |
+| `disk_encryption.filesystems[].device` | string |  |  | `"/dev/mapper/rhel-root"` |  | R9: RHEL-09-231190<br>AL9: ALMA-09-041600 |
+| `disk_encryption.filesystems[].mount` | string |  |  | `"/"` |  | R9: RHEL-09-231190<br>AL9: ALMA-09-041600 |
 | `dnf_config.clean_requirements_on_remove` | string |  | R9 | `"True"` | RHEL-09-214035: clean_requirements_on_remove as written in /etc/dnf/dnf.conf (grep -i; null when missing or commented out) | R9: RHEL-09-214035 |
-| `dnf_config.gpgcheck` | string | _str | R9 OL9 | `"1"` | RHEL-09-214015: gpgcheck as written in /etc/dnf/dnf.conf (grep -w gpgcheck; null when missing or commented out) | R9: RHEL-09-214015<br>OL9: OL09-00-000497 |
-| `dnf_config.localpkg_gpgcheck` | number/string | _str | R9 OL9 OL8 R10 | `"1"` | RHEL-09-214020: localpkg_gpgcheck as written in /etc/dnf/dnf.conf | R9: RHEL-09-214020<br>OL9: OL09-00-000496<br>OL8: OL08-00-010371<br>R10: RHEL-10-001040 |
-| `dnf_repolist` | array of object |  | R9 | `[{"id": "rhel-9-for-x86_64-appstream-rpms", "name": "Red Ha…` | RHEL-09-215035: the repositories printed by dnf repolist: [{id, name}] (the enabled ones; not the .repo files, which also list disabled rep… | R9: RHEL-09-215035 |
-| `dnf_repolist[].id` | string |  |  | `"rhel-9-for-x86_64-appstream-rpms"` |  | R9: RHEL-09-215035 |
-| `dnf_repolist[].name` | string |  |  | `"Red Hat Enterprise Linux 9 for x86_64 - AppStream (RPMs)"` |  | R9: RHEL-09-215035 |
-| `duplicate_gids` | array |  | R9 OL9 R10 | `[]` | RHEL-09-411110: GIDs printed by cut -d : -f 3 /etc/group \| uniq -d | R9: RHEL-09-411110<br>OL9: OL09-00-003006<br>R10: RHEL-10-600470 |
-| `duplicate_uid_accounts` | array of object |  | R9 OL9 OL8 R10 | `[]` | RHEL-09-411030: accounts printed by awk -F: 'list[$3]++{print $1, $3}' /etc/passwd, each {name, uid, interactive} | R9: RHEL-09-411030<br>OL9: OL09-00-003001<br>OL8: OL08-00-020240<br>R10: RHEL-10-600130 |
-| `duplicate_uid_accounts[].interactive` | boolean |  |  | `false` |  | R9: RHEL-09-411030<br>OL9: OL09-00-003001<br>OL8: OL08-00-020240<br>R10: RHEL-10-600130 |
-| `duplicate_uid_accounts[].name` | string |  |  | `"toor"` |  | R9: RHEL-09-411030<br>OL9: OL09-00-003001<br>OL8: OL08-00-020240<br>R10: RHEL-10-600130 |
-| `duplicate_uid_accounts[].uid` | number |  |  | `0` |  | R9: RHEL-09-411030<br>OL9: OL09-00-003001<br>OL8: OL08-00-020240<br>R10: RHEL-10-600130 |
-| `faillock_conf.audit` | boolean |  | R9 | `true` | RHEL-09-412045: audit option present and uncommented in /etc/security/faillock.conf (boolean) | R9: RHEL-09-412045 |
-| `faillock_conf.deny` | number | _num | R9 OL9 OL8 R10 | `3` | RHEL-09-411075: deny as configured in /etc/security/faillock.conf | R9: RHEL-09-411075<br>OL9: OL09-00-003020<br>OL8: OL08-00-020011<br>R10: RHEL-10-600410 |
-| `faillock_conf.dir` | string | _str | R9 | `"/var/log/faillock"` | RHEL-09-411105: dir as configured in /etc/security/faillock.conf (null when missing or commented out); the default /var/run/faillock does n… | R9: RHEL-09-411105 |
-| `faillock_conf.even_deny_root` | boolean |  | R9 | `true` | RHEL-09-411080: even_deny_root option present and uncommented in /etc/security/faillock.conf (boolean) | R9: RHEL-09-411080 |
-| `faillock_conf.fail_interval` | number | _num | R9 OL9 OL8 R10 | `900` | RHEL-09-411085: fail_interval as configured in /etc/security/faillock.conf | R9: RHEL-09-411085<br>OL9: OL09-00-002416<br>OL8: OL08-00-020013<br>R10: RHEL-10-600420 |
-| `faillock_conf.unlock_time` | number | _num | R9 | `0` | RHEL-09-411090: unlock_time as configured in /etc/security/faillock.conf (null when missing or commented out) | R9: RHEL-09-411090 |
-| `faillock_dir.path` | string |  |  | `"/var/log/faillock"` |  | R9: RHEL-09-431020 |
-| `faillock_dir.selinux_type` | string | _str | R9 | `"faillog_t"` | RHEL-09-431020: SELinux type from ls -Zd of the directory named by dir in /etc/security/faillock.conf (input.faillock_dir {path, selinux_ty… | R9: RHEL-09-431020 |
+| `dnf_config.gpgcheck` | string | _str | R9 OL9 AL9 | `"1"` | RHEL-09-214015: gpgcheck as written in /etc/dnf/dnf.conf (grep -w gpgcheck; null when missing or commented out) | R9: RHEL-09-214015<br>OL9: OL09-00-000497<br>AL9: ALMA-09-009590 |
+| `dnf_config.localpkg_gpgcheck` | number/string | _str | R9 OL9 OL8 R10 AL9 | `"1"` | RHEL-09-214020: localpkg_gpgcheck as written in /etc/dnf/dnf.conf | R9: RHEL-09-214020<br>OL9: OL09-00-000496<br>OL8: OL08-00-010371<br>R10: RHEL-10-001040<br>AL9: ALMA-09-009810 |
+| `dnf_config.repo_gpgcheck` | string | _str | AL9 | `"1"` | ALMA-09-009920: input.dnf_config.repo_gpgcheck (global, null when missing or commented); input.yum_repos[{name, repo_gpgcheck}] | AL9: ALMA-09-009920 |
+| `dnf_dump.clean_requirements_on_remove` | number/string |  | AL9 | `"1"` | ALMA-09-045120: input.dnf_dump.clean_requirements_on_remove: the value dnf config-manager --dump prints | AL9: ALMA-09-045120 |
+| `dnf_repolist` | array of object |  | R9 AL9 | `[{"id": "rhel-9-for-x86_64-appstream-rpms", "name": "Red Ha…` | RHEL-09-215035: the repositories printed by dnf repolist: [{id, name}] (the enabled ones; not the .repo files, which also list disabled rep… | R9: RHEL-09-215035<br>AL9: ALMA-09-004310, ALMA-09-030820 |
+| `dnf_repolist[].id` | string |  |  | `"rhel-9-for-x86_64-appstream-rpms"` |  | R9: RHEL-09-215035<br>AL9: ALMA-09-004310, ALMA-09-030820 |
+| `dnf_repolist[].name` | string |  |  | `"Red Hat Enterprise Linux 9 for x86_64 - AppStream (RPMs)"` |  | R9: RHEL-09-215035<br>AL9: ALMA-09-004310, ALMA-09-030820 |
+| `dnf_security_updates` | array |  | AL9 | `[]` | ALMA-09-024330: input.dnf_security_updates: the advisory lines dnf updateinfo list updates security prints | AL9: ALMA-09-024330 |
+| `duplicate_gids` | array |  | R9 OL9 R10 AL9 | `[]` | RHEL-09-411110: GIDs printed by cut -d : -f 3 /etc/group \| uniq -d | R9: RHEL-09-411110<br>OL9: OL09-00-003006<br>R10: RHEL-10-600470<br>AL9: ALMA-09-032910 |
+| `duplicate_uid_accounts` | array of object |  | R9 OL9 OL8 R10 AL9 | `[]` | RHEL-09-411030: accounts printed by awk -F: 'list[$3]++{print $1, $3}' /etc/passwd, each {name, uid, interactive} | R9: RHEL-09-411030<br>OL9: OL09-00-003001<br>OL8: OL08-00-020240<br>R10: RHEL-10-600130<br>AL9: ALMA-09-033020 |
+| `duplicate_uid_accounts[].interactive` | boolean |  |  | `false` |  | R9: RHEL-09-411030<br>OL9: OL09-00-003001<br>OL8: OL08-00-020240<br>R10: RHEL-10-600130<br>AL9: ALMA-09-033020 |
+| `duplicate_uid_accounts[].name` | string |  |  | `"toor"` |  | R9: RHEL-09-411030<br>OL9: OL09-00-003001<br>OL8: OL08-00-020240<br>R10: RHEL-10-600130<br>AL9: ALMA-09-033020 |
+| `duplicate_uid_accounts[].uid` | number |  |  | `0` |  | R9: RHEL-09-411030<br>OL9: OL09-00-003001<br>OL8: OL08-00-020240<br>R10: RHEL-10-600130<br>AL9: ALMA-09-033020 |
+| `faillock_conf.audit` | boolean |  | R9 AL9 | `true` | RHEL-09-412045: audit option present and uncommented in /etc/security/faillock.conf (boolean) | R9: RHEL-09-412045<br>AL9: ALMA-09-008050 |
+| `faillock_conf.deny` | number | _num | R9 OL9 OL8 R10 AL9 | `3` | RHEL-09-411075: deny as configured in /etc/security/faillock.conf | R9: RHEL-09-411075<br>OL9: OL09-00-003020<br>OL8: OL08-00-020011<br>R10: RHEL-10-600410<br>AL9: ALMA-09-007500 |
+| `faillock_conf.dir` | string | _str | R9 AL9 | `"/var/log/faillock"` | RHEL-09-411105: dir as configured in /etc/security/faillock.conf (null when missing or commented out); the default /var/run/faillock does n… | R9: RHEL-09-411105<br>AL9: ALMA-09-008270 |
+| `faillock_conf.even_deny_root` | boolean |  | R9 AL9 | `true` | RHEL-09-411080: even_deny_root option present and uncommented in /etc/security/faillock.conf (boolean) | R9: RHEL-09-411080<br>AL9: ALMA-09-007610 |
+| `faillock_conf.fail_interval` | number | _num | R9 OL9 OL8 R10 AL9 | `900` | RHEL-09-411085: fail_interval as configured in /etc/security/faillock.conf | R9: RHEL-09-411085<br>OL9: OL09-00-002416<br>OL8: OL08-00-020013<br>R10: RHEL-10-600420<br>AL9: ALMA-09-007720 |
+| `faillock_conf.unlock_time` | number | _num | R9 AL9 | `0` | RHEL-09-411090: unlock_time as configured in /etc/security/faillock.conf (null when missing or commented out) | R9: RHEL-09-411090<br>AL9: ALMA-09-008160 |
+| `faillock_dir.path` | string |  |  | `"/var/log/faillock"` |  | R9: RHEL-09-431020<br>AL9: ALMA-09-008380 |
+| `faillock_dir.selinux_type` | string | _str | R9 AL9 | `"faillog_t"` | RHEL-09-431020: SELinux type from ls -Zd of the directory named by dir in /etc/security/faillock.conf (input.faillock_dir {path, selinux_ty… | R9: RHEL-09-431020<br>AL9: ALMA-09-008380 |
 | `fapolicyd.compiled_rules` | array of string |  | R9 | `["allow perm=any uid=0 : dir=/var/tmp/", "allow perm=open a…` | RHEL-09-433016: permissive as configured in /etc/fapolicyd/fapolicyd.conf; the uncommented rules of /etc/fapolicyd/compiled.rules in file o… | R9: RHEL-09-433016 |
 | `fapolicyd.permissive` | number/string | _str | R9 | `"0"` | RHEL-09-433016: permissive as configured in /etc/fapolicyd/fapolicyd.conf; the uncommented rules of /etc/fapolicyd/compiled.rules in file o… | R9: RHEL-09-433016 |
 | `file_permissions.audit_config_files` | array of object |  | R9 | `[{"path": "/etc/audit/auditd.conf", "mode": "600"}]` | RHEL-09-653110: stat -c '%a %n' of /etc/audit/rules.d/*.rules, /etc/audit/audit.rules and /etc/audit/auditd.conf: [{path, mode}] | R9: RHEL-09-653110 |
@@ -143,116 +151,120 @@ Platforms: R9 = RHEL 9, OL9 = Oracle Linux 9, OL8 = Oracle Linux 8, R10 = RHEL 1
 | `file_permissions.audit_log_files` | array of object |  | R9 | `[{"path": "/var/log/audit/audit.log", "mode": "600"}]` | RHEL-09-653090: find <directory of auditd.conf log_file> -type f -exec stat -c '%a %n': [{path, mode}] | R9: RHEL-09-653090 |
 | `file_permissions.audit_log_files[].mode` | string |  |  | `"600"` |  | R9: RHEL-09-653090 |
 | `file_permissions.audit_log_files[].path` | string |  |  | `"/var/log/audit/audit.log"` |  | R9: RHEL-09-653090 |
-| `file_permissions.audit_tools` | array of object |  | R9 | `[{"path": "/sbin/auditctl", "mode": "755", "owner": "root",…` | RHEL-09-232035: mode of each audit tool (stat -c on /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd … | R9: RHEL-09-232035, RHEL-09-232220, RHEL-09-232225 |
-| `file_permissions.audit_tools[].group` | string |  |  | `"root"` |  | R9: RHEL-09-232035, RHEL-09-232220, RHEL-09-232225 |
-| `file_permissions.audit_tools[].mode` | string |  |  | `"755"` |  | R9: RHEL-09-232035, RHEL-09-232220, RHEL-09-232225 |
-| `file_permissions.audit_tools[].owner` | string |  |  | `"root"` |  | R9: RHEL-09-232035, RHEL-09-232220, RHEL-09-232225 |
-| `file_permissions.audit_tools[].path` | string |  |  | `"/sbin/auditctl"` |  | R9: RHEL-09-232035, RHEL-09-232220, RHEL-09-232225 |
-| `file_permissions.cron_config` | array of object |  | R9 | `[{"path": "/etc/cron.d", "owner": "root", "group": "root"},…` | RHEL-09-232230: stat -c "%U %n" /etc/cron*: input.file_permissions.cron_config[{path, owner, group}] | R9: RHEL-09-232230, RHEL-09-232235 |
-| `file_permissions.cron_config[].group` | string |  |  | `"root"` |  | R9: RHEL-09-232230, RHEL-09-232235 |
-| `file_permissions.cron_config[].owner` | string |  |  | `"root"` |  | R9: RHEL-09-232230, RHEL-09-232235 |
-| `file_permissions.cron_config[].path` | string |  |  | `"/etc/cron.d"` |  | R9: RHEL-09-232230, RHEL-09-232235 |
+| `file_permissions.audit_tools` | array of object |  | R9 AL9 | `[{"path": "/sbin/auditctl", "mode": "755", "owner": "root",…` | RHEL-09-232035: mode of each audit tool (stat -c on /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd … | R9: RHEL-09-232035, RHEL-09-232220, RHEL-09-232225<br>AL9: ALMA-09-056230, ALMA-09-056340, ALMA-09-056560 |
+| `file_permissions.audit_tools[].group` | string |  |  | `"root"` |  | R9: RHEL-09-232035, RHEL-09-232220, RHEL-09-232225<br>AL9: ALMA-09-056230, ALMA-09-056340, ALMA-09-056560 |
+| `file_permissions.audit_tools[].mode` | string |  |  | `"755"` |  | R9: RHEL-09-232035, RHEL-09-232220, RHEL-09-232225<br>AL9: ALMA-09-056230, ALMA-09-056340, ALMA-09-056560 |
+| `file_permissions.audit_tools[].owner` | string |  |  | `"root"` |  | R9: RHEL-09-232035, RHEL-09-232220, RHEL-09-232225<br>AL9: ALMA-09-056230, ALMA-09-056340, ALMA-09-056560 |
+| `file_permissions.audit_tools[].path` | string |  |  | `"/sbin/auditctl"` |  | R9: RHEL-09-232035, RHEL-09-232220, RHEL-09-232225<br>AL9: ALMA-09-056230, ALMA-09-056340, ALMA-09-056560 |
+| `file_permissions.cron_config` | array of object |  | R9 AL9 | `[{"path": "/etc/cron.d", "owner": "root", "group": "root"},…` | RHEL-09-232230: stat -c "%U %n" /etc/cron*: input.file_permissions.cron_config[{path, owner, group}] | R9: RHEL-09-232230, RHEL-09-232235<br>AL9: ALMA-09-011790, ALMA-09-011900 |
+| `file_permissions.cron_config[].group` | string |  |  | `"root"` |  | R9: RHEL-09-232230, RHEL-09-232235<br>AL9: ALMA-09-011790, ALMA-09-011900 |
+| `file_permissions.cron_config[].owner` | string |  |  | `"root"` |  | R9: RHEL-09-232230, RHEL-09-232235<br>AL9: ALMA-09-011790, ALMA-09-011900 |
+| `file_permissions.cron_config[].path` | string |  |  | `"/etc/cron.d"` |  | R9: RHEL-09-232230, RHEL-09-232235<br>AL9: ALMA-09-011790, ALMA-09-011900 |
 | `file_permissions.cron_rpm_verify_deviations` | array |  | R9 | `[]` | RHEL-09-232040: lines of rpm --verify cronie crontabs \| awk '! ($2 == "c" && $1 ~ /^.\..\.\.\.\..\./) {print $0}' | R9: RHEL-09-232040 |
 | `file_permissions.etc_audit_dir.group` | string | _str | R9 | `"root"` | RHEL-09-232104: group of /etc/audit/ (stat -c "%G %n" /etc/audit/) | R9: RHEL-09-232104 |
 | `file_permissions.etc_audit_dir.owner` | string | _str | R9 | `"root"` | RHEL-09-232103: owner of /etc/audit/ (stat -c "%U %n" /etc/audit/) | R9: RHEL-09-232103 |
-| `file_permissions.etc_group.group` | string | _str | R9 | `"root"` | RHEL-09-232095: group of /etc/group (stat -c "%G %n" /etc/group) | R9: RHEL-09-232095 |
-| `file_permissions.etc_group.mode` | string |  | R9 OL9 R10 | `"0644"` | RHEL-09-232055: mode of /etc/group (stat -c %a) as an octal string | R9: RHEL-09-232055<br>OL9: OL09-00-002536<br>R10: RHEL-10-400245 |
-| `file_permissions.etc_group.owner` | string | _str | R9 | `"root"` | RHEL-09-232090: owner of /etc/group (stat -c "%U %n" /etc/group) | R9: RHEL-09-232090 |
-| `file_permissions.etc_group_backup.group` | string | _str | R9 | `"root"` | RHEL-09-232105: group of /etc/group- (stat -c "%G %n" /etc/group-) | R9: RHEL-09-232105 |
-| `file_permissions.etc_group_backup.mode` | string |  | R9 | `"0644"` | RHEL-09-232060: mode of /etc/group- (stat -c %a) as an octal string | R9: RHEL-09-232060 |
-| `file_permissions.etc_group_backup.owner` | string | _str | R9 | `"root"` | RHEL-09-232100: owner of /etc/group- (stat -c "%U %n" /etc/group-) | R9: RHEL-09-232100 |
-| `file_permissions.etc_gshadow.group` | string | _str | R9 | `"root"` | RHEL-09-232115: group of /etc/gshadow (stat -c "%G %n" /etc/gshadow) | R9: RHEL-09-232115 |
-| `file_permissions.etc_gshadow.mode` | string |  | R9 OL9 R10 | `"0000"` | RHEL-09-232065: mode of /etc/gshadow (stat -c %a) as an octal string | R9: RHEL-09-232065<br>OL9: OL09-00-002542<br>R10: RHEL-10-400255 |
-| `file_permissions.etc_gshadow.owner` | string | _str | R9 OL9 | `"root"` | RHEL-09-232110: owner of /etc/gshadow (stat -c "%U %n" /etc/gshadow) | R9: RHEL-09-232110<br>OL9: OL09-00-002540 |
-| `file_permissions.etc_gshadow_backup.group` | string | _str | R9 | `"root"` | RHEL-09-232125: group of /etc/gshadow- (stat -c "%G %n" /etc/gshadow-) | R9: RHEL-09-232125 |
-| `file_permissions.etc_gshadow_backup.mode` | string |  | R9 | `"0000"` | RHEL-09-232070: mode of /etc/gshadow- (stat -c %a) as an octal string | R9: RHEL-09-232070 |
-| `file_permissions.etc_gshadow_backup.owner` | string | _str | R9 | `"root"` | RHEL-09-232120: owner of /etc/gshadow- (stat -c "%U %n" /etc/gshadow-) | R9: RHEL-09-232120 |
-| `file_permissions.etc_passwd.group` | string | _str | R9 | `"root"` | RHEL-09-232135: group of /etc/passwd (stat -c "%G %n" /etc/passwd) | R9: RHEL-09-232135 |
-| `file_permissions.etc_passwd.mode` | string |  | R9 OL9 R10 | `"0644"` | RHEL-09-232075: mode of /etc/passwd (stat -c %a) as an octal string | R9: RHEL-09-232075<br>OL9: OL09-00-002548<br>R10: RHEL-10-400265 |
-| `file_permissions.etc_passwd.owner` | string | _str | R9 | `"root"` | RHEL-09-232130: owner of /etc/passwd (stat -c "%U %n" /etc/passwd) | R9: RHEL-09-232130 |
-| `file_permissions.etc_passwd_backup.group` | string | _str | R9 | `"root"` | RHEL-09-232145: group of /etc/passwd- (stat -c "%G %n" /etc/passwd-) | R9: RHEL-09-232145 |
-| `file_permissions.etc_passwd_backup.mode` | string |  | R9 | `"0644"` | RHEL-09-232080: mode of /etc/passwd- (stat -c %a) as an octal string | R9: RHEL-09-232080 |
-| `file_permissions.etc_passwd_backup.owner` | string | _str | R9 | `"root"` | RHEL-09-232140: owner of /etc/passwd- (stat -c "%U %n" /etc/passwd-) | R9: RHEL-09-232140 |
-| `file_permissions.etc_shadow.group` | string | _str | R9 | `"root"` | RHEL-09-232155: group of /etc/shadow (stat -c "%G %n" /etc/shadow) | R9: RHEL-09-232155 |
-| `file_permissions.etc_shadow.mode` | string |  | R9 OL9 R10 | `"0000"` | RHEL-09-232270: mode of /etc/shadow (stat -c %a) as an octal string | R9: RHEL-09-232270<br>OL9: OL09-00-002555<br>R10: RHEL-10-400295 |
-| `file_permissions.etc_shadow.owner` | string | _str | R9 OL9 | `"root"` | RHEL-09-232150: owner of /etc/shadow (stat -c "%U %n" /etc/shadow) | R9: RHEL-09-232150<br>OL9: OL09-00-002552 |
-| `file_permissions.etc_shadow_backup.group` | string | _str | R9 | `"root"` | RHEL-09-232165: group of /etc/shadow- (stat -c "%G %n" /etc/shadow-) | R9: RHEL-09-232165 |
-| `file_permissions.etc_shadow_backup.mode` | string |  | R9 | `"0000"` | RHEL-09-232085: mode of /etc/shadow- (stat -c %a) as an octal string | R9: RHEL-09-232085 |
-| `file_permissions.etc_shadow_backup.owner` | string | _str | R9 | `"root"` | RHEL-09-232160: owner of /etc/shadow- (stat -c "%U %n" /etc/shadow-) | R9: RHEL-09-232160 |
-| `file_permissions.grub_cfg.group` | string | _str | R9 | `"root"` | RHEL-09-212025: group of /boot/grub2/grub.cfg (stat -c "%G %n" /boot/grub2/grub.cfg) | R9: RHEL-09-212025 |
-| `file_permissions.grub_cfg.owner` | string | _str | R9 | `"root"` | RHEL-09-212030: owner of /boot/grub2/grub.cfg (stat -c "%U %n" /boot/grub2/grub.cfg) | R9: RHEL-09-212030 |
+| `file_permissions.etc_group.group` | string | _str | R9 AL9 | `"root"` | RHEL-09-232095: group of /etc/group (stat -c "%G %n" /etc/group) | R9: RHEL-09-232095<br>AL9: ALMA-09-013000 |
+| `file_permissions.etc_group.mode` | string |  | R9 OL9 R10 AL9 | `"0644"` | RHEL-09-232055: mode of /etc/group (stat -c %a) as an octal string | R9: RHEL-09-232055<br>OL9: OL09-00-002536<br>R10: RHEL-10-400245<br>AL9: ALMA-09-013220 |
+| `file_permissions.etc_group.owner` | string | _str | R9 AL9 | `"root"` | RHEL-09-232090: owner of /etc/group (stat -c "%U %n" /etc/group) | R9: RHEL-09-232090<br>AL9: ALMA-09-013110 |
+| `file_permissions.etc_group_backup.group` | string | _str | R9 AL9 | `"root"` | RHEL-09-232105: group of /etc/group- (stat -c "%G %n" /etc/group-) | R9: RHEL-09-232105<br>AL9: ALMA-09-012670 |
+| `file_permissions.etc_group_backup.mode` | string |  | R9 AL9 | `"0644"` | RHEL-09-232060: mode of /etc/group- (stat -c %a) as an octal string | R9: RHEL-09-232060<br>AL9: ALMA-09-012890 |
+| `file_permissions.etc_group_backup.owner` | string | _str | R9 AL9 | `"root"` | RHEL-09-232100: owner of /etc/group- (stat -c "%U %n" /etc/group-) | R9: RHEL-09-232100<br>AL9: ALMA-09-012780 |
+| `file_permissions.etc_gshadow.group` | string | _str | R9 AL9 | `"root"` | RHEL-09-232115: group of /etc/gshadow (stat -c "%G %n" /etc/gshadow) | R9: RHEL-09-232115<br>AL9: ALMA-09-013990 |
+| `file_permissions.etc_gshadow.mode` | string |  | R9 OL9 R10 AL9 | `"0000"` | RHEL-09-232065: mode of /etc/gshadow (stat -c %a) as an octal string | R9: RHEL-09-232065<br>OL9: OL09-00-002542<br>R10: RHEL-10-400255<br>AL9: ALMA-09-014210 |
+| `file_permissions.etc_gshadow.owner` | string | _str | R9 OL9 AL9 | `"root"` | RHEL-09-232110: owner of /etc/gshadow (stat -c "%U %n" /etc/gshadow) | R9: RHEL-09-232110<br>OL9: OL09-00-002540<br>AL9: ALMA-09-014100 |
+| `file_permissions.etc_gshadow_backup.group` | string | _str | R9 AL9 | `"root"` | RHEL-09-232125: group of /etc/gshadow- (stat -c "%G %n" /etc/gshadow-) | R9: RHEL-09-232125<br>AL9: ALMA-09-013660 |
+| `file_permissions.etc_gshadow_backup.mode` | string |  | R9 AL9 | `"0000"` | RHEL-09-232070: mode of /etc/gshadow- (stat -c %a) as an octal string | R9: RHEL-09-232070<br>AL9: ALMA-09-013880 |
+| `file_permissions.etc_gshadow_backup.owner` | string | _str | R9 AL9 | `"root"` | RHEL-09-232120: owner of /etc/gshadow- (stat -c "%U %n" /etc/gshadow-) | R9: RHEL-09-232120<br>AL9: ALMA-09-013770 |
+| `file_permissions.etc_passwd.group` | string | _str | R9 AL9 | `"root"` | RHEL-09-232135: group of /etc/passwd (stat -c "%G %n" /etc/passwd) | R9: RHEL-09-232135<br>AL9: ALMA-09-016300 |
+| `file_permissions.etc_passwd.mode` | string |  | R9 OL9 R10 AL9 | `"0644"` | RHEL-09-232075: mode of /etc/passwd (stat -c %a) as an octal string | R9: RHEL-09-232075<br>OL9: OL09-00-002548<br>R10: RHEL-10-400265<br>AL9: ALMA-09-016520 |
+| `file_permissions.etc_passwd.owner` | string | _str | R9 AL9 | `"root"` | RHEL-09-232130: owner of /etc/passwd (stat -c "%U %n" /etc/passwd) | R9: RHEL-09-232130<br>AL9: ALMA-09-016410 |
+| `file_permissions.etc_passwd_backup.group` | string | _str | R9 AL9 | `"root"` | RHEL-09-232145: group of /etc/passwd- (stat -c "%G %n" /etc/passwd-) | R9: RHEL-09-232145<br>AL9: ALMA-09-015970 |
+| `file_permissions.etc_passwd_backup.mode` | string |  | R9 AL9 | `"0644"` | RHEL-09-232080: mode of /etc/passwd- (stat -c %a) as an octal string | R9: RHEL-09-232080<br>AL9: ALMA-09-016190 |
+| `file_permissions.etc_passwd_backup.owner` | string | _str | R9 AL9 | `"root"` | RHEL-09-232140: owner of /etc/passwd- (stat -c "%U %n" /etc/passwd-) | R9: RHEL-09-232140<br>AL9: ALMA-09-016080 |
+| `file_permissions.etc_shadow.group` | string | _str | R9 AL9 | `"root"` | RHEL-09-232155: group of /etc/shadow (stat -c "%G %n" /etc/shadow) | R9: RHEL-09-232155<br>AL9: ALMA-09-016960 |
+| `file_permissions.etc_shadow.mode` | string |  | R9 OL9 R10 AL9 | `"0000"` | RHEL-09-232270: mode of /etc/shadow (stat -c %a) as an octal string | R9: RHEL-09-232270<br>OL9: OL09-00-002555<br>R10: RHEL-10-400295<br>AL9: ALMA-09-017180 |
+| `file_permissions.etc_shadow.owner` | string | _str | R9 OL9 AL9 | `"root"` | RHEL-09-232150: owner of /etc/shadow (stat -c "%U %n" /etc/shadow) | R9: RHEL-09-232150<br>OL9: OL09-00-002552<br>AL9: ALMA-09-017070 |
+| `file_permissions.etc_shadow_backup.group` | string | _str | R9 AL9 | `"root"` | RHEL-09-232165: group of /etc/shadow- (stat -c "%G %n" /etc/shadow-) | R9: RHEL-09-232165<br>AL9: ALMA-09-016630 |
+| `file_permissions.etc_shadow_backup.mode` | string |  | R9 AL9 | `"0000"` | RHEL-09-232085: mode of /etc/shadow- (stat -c %a) as an octal string | R9: RHEL-09-232085<br>AL9: ALMA-09-016850 |
+| `file_permissions.etc_shadow_backup.owner` | string | _str | R9 AL9 | `"root"` | RHEL-09-232160: owner of /etc/shadow- (stat -c "%U %n" /etc/shadow-) | R9: RHEL-09-232160<br>AL9: ALMA-09-016740 |
+| `file_permissions.grub_cfg.group` | string | _str | R9 AL9 | `"root"` | RHEL-09-212025: group of /boot/grub2/grub.cfg (stat -c "%G %n" /boot/grub2/grub.cfg) | R9: RHEL-09-212025<br>AL9: ALMA-09-013330 |
+| `file_permissions.grub_cfg.owner` | string | _str | R9 AL9 | `"root"` | RHEL-09-212030: owner of /boot/grub2/grub.cfg (stat -c "%U %n" /boot/grub2/grub.cfg) | R9: RHEL-09-212030<br>AL9: ALMA-09-013440 |
 | `file_permissions.home_dirs_uid_1000` | array of object |  | OL8 | `[{"path": "/home/disauser", "mode": "700"}]` | OL08-00-010730: input.file_permissions.home_dirs_uid_1000 [{path, mode}]: users with UID >= 1000 other than nobody (OL 8's awk; RHEL 9 excl… | OL8: OL08-00-010730 |
 | `file_permissions.home_dirs_uid_1000[].mode` | string |  |  | `"700"` |  | OL8: OL08-00-010730 |
 | `file_permissions.home_dirs_uid_1000[].path` | string |  |  | `"/home/disauser"` |  | OL8: OL08-00-010730 |
-| `file_permissions.init_files_more_permissive_than_0740` | array |  | R9 | `[]` | RHEL-09-232045: output of find /home /root -maxdepth 2 -type f -name '.*' -perm /037 | R9: RHEL-09-232045 |
-| `file_permissions.interactive_home_dirs` | array of object |  | R9 OL9 R10 | `[{"path": "/home/disauser", "mode": "700"}]` | RHEL-09-232050: stat -L -c '%a %n' of each interactive user's home directory: [{path, mode}] | R9: RHEL-09-232050<br>OL9: OL09-00-002515<br>R10: RHEL-10-400240 |
-| `file_permissions.interactive_home_dirs[].mode` | string |  |  | `"700"` |  | R9: RHEL-09-232050<br>OL9: OL09-00-002515<br>R10: RHEL-10-400240 |
-| `file_permissions.interactive_home_dirs[].path` | string |  |  | `"/home/disauser"` |  | R9: RHEL-09-232050<br>OL9: OL09-00-002515<br>R10: RHEL-10-400240 |
+| `file_permissions.init_files_more_permissive_than_0740` | array |  | R9 AL9 | `[]` | RHEL-09-232045: output of find /home /root -maxdepth 2 -type f -name '.*' -perm /037 | R9: RHEL-09-232045<br>AL9: ALMA-09-022130 |
+| `file_permissions.interactive_home_dirs` | array of object |  | R9 OL9 R10 AL9 | `[{"path": "/home/disauser", "mode": "700"}]` | RHEL-09-232050: stat -L -c '%a %n' of each interactive user's home directory: [{path, mode}] | R9: RHEL-09-232050<br>OL9: OL09-00-002515<br>R10: RHEL-10-400240<br>AL9: ALMA-09-015310 |
+| `file_permissions.interactive_home_dirs[].mode` | string |  |  | `"700"` |  | R9: RHEL-09-232050<br>OL9: OL09-00-002515<br>R10: RHEL-10-400240<br>AL9: ALMA-09-015310 |
+| `file_permissions.interactive_home_dirs[].path` | string |  |  | `"/home/disauser"` |  | R9: RHEL-09-232050<br>OL9: OL09-00-002515<br>R10: RHEL-10-400240<br>AL9: ALMA-09-015310 |
 | `file_permissions.library_dir_files_group_or_world_writable` | array |  | R10 | `[]` | RHEL-10-400215: input.file_permissions.library_dir_files_group_or_world_writable: the offender list of the RHEL 10 find command (every file… | R10: RHEL-10-400215 |
 | `file_permissions.library_dir_files_not_owned_by_root` | array |  | R10 | `[]` | RHEL-10-400110: input.file_permissions.library_dir_files_not_owned_by_root: the offender list of the RHEL 10 find command (every file, not … | R10: RHEL-10-400110 |
-| `file_permissions.library_dirs_group_or_world_writable` | array |  | R9 | `[]` | RHEL-09-232015: output of find -L /lib /lib64 /usr/lib /usr/lib64 -perm /022 -type d | R9: RHEL-09-232015 |
-| `file_permissions.library_dirs_not_group_owned_by_root` | array of object |  | R9 | `[]` | RHEL-09-232215: find /lib /lib64 /usr/lib /usr/lib64 ! -group root -type d -exec stat -c "%G %g %n": input.file_permissions.library_dirs_no… | R9: RHEL-09-232215 |
-| `file_permissions.library_dirs_not_group_owned_by_root[].gid` | number |  |  | `5` |  | R9: RHEL-09-232215 |
-| `file_permissions.library_dirs_not_group_owned_by_root[].group` | string |  |  | `"tty"` |  | R9: RHEL-09-232215 |
-| `file_permissions.library_dirs_not_group_owned_by_root[].path` | string |  |  | `"/usr/bin/write"` |  | R9: RHEL-09-232215 |
-| `file_permissions.library_dirs_not_owned_by_root` | array |  | R9 | `[]` | RHEL-09-232210: output of find /lib /lib64 /usr/lib /usr/lib64 ! -user root -type d | R9: RHEL-09-232210 |
-| `file_permissions.library_files_group_or_world_writable` | array |  | R9 OL9 OL8 | `[]` | RHEL-09-232020: output of find /lib /lib64 /usr/lib /usr/lib64 -type f -name '*.so*' -perm /022 | R9: RHEL-09-232020<br>OL9: OL09-00-002525<br>OL8: OL08-00-010330 |
-| `file_permissions.library_files_not_group_owned_by_root` | array |  | R9 | `[]` | RHEL-09-232205: output of find /lib /lib64 /usr/lib /usr/lib64 -type f -name '*.so*' ! -group root | R9: RHEL-09-232205 |
-| `file_permissions.library_files_not_owned_by_root` | array |  | R9 OL9 OL8 | `[]` | RHEL-09-232200: output of find /lib /lib64 /usr/lib /usr/lib64 -type f -name '*.so*' ! -user root | R9: RHEL-09-232200<br>OL9: OL09-00-002524<br>OL8: OL08-00-010340 |
-| `file_permissions.ssh_private_host_keys` | array of object |  | R9 | `[{"path": "/etc/ssh/ssh_host_ed25519_key", "mode": "600"}]` | RHEL-09-255120: stat -c "%a %n" /etc/ssh/*_key: input.file_permissions.ssh_private_host_keys [{path, mode}] | R9: RHEL-09-255120 |
-| `file_permissions.ssh_private_host_keys[].mode` | string |  |  | `"600"` |  | R9: RHEL-09-255120 |
-| `file_permissions.ssh_private_host_keys[].path` | string |  |  | `"/etc/ssh/ssh_host_ed25519_key"` |  | R9: RHEL-09-255120 |
-| `file_permissions.ssh_public_host_keys` | array of object |  | R9 | `[{"path": "/etc/ssh/ssh_host_ed25519_key.pub", "mode": "644…` | RHEL-09-255125: stat -c "%a %n" /etc/ssh/*.pub: input.file_permissions.ssh_public_host_keys [{path, mode}] | R9: RHEL-09-255125 |
-| `file_permissions.ssh_public_host_keys[].mode` | string |  |  | `"644"` |  | R9: RHEL-09-255125 |
-| `file_permissions.ssh_public_host_keys[].path` | string |  |  | `"/etc/ssh/ssh_host_ed25519_key.pub"` |  | R9: RHEL-09-255125 |
-| `file_permissions.sshd_config_paths` | array of object |  | R9 | `[{"path": "/etc/ssh/sshd_config", "owner": "root", "group":…` | RHEL-09-255105: find /etc/ssh/sshd_config /etc/ssh/sshd_config.d -exec stat -c "%G %n": input.file_permissions.sshd_config_paths [{path, ow… | R9: RHEL-09-255105, RHEL-09-255110 |
-| `file_permissions.sshd_config_paths[].group` | string |  |  | `"root"` |  | R9: RHEL-09-255105, RHEL-09-255110 |
-| `file_permissions.sshd_config_paths[].owner` | string |  |  | `"root"` |  | R9: RHEL-09-255105, RHEL-09-255110 |
-| `file_permissions.sshd_config_paths[].path` | string |  |  | `"/etc/ssh/sshd_config"` |  | R9: RHEL-09-255105, RHEL-09-255110 |
-| `file_permissions.system_commands_group_or_world_writable` | array of string |  | R9 OL9 OL8 R10 | `[]` | RHEL-09-232010: output of find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin -perm /022 | R9: RHEL-09-232010<br>OL9: OL09-00-002506<br>OL8: OL08-00-010300<br>R10: RHEL-10-400205 |
-| `file_permissions.system_commands_not_group_owned_by_root` | array of object |  | R9 | `[]` | RHEL-09-232195: find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin ! -group root -exec stat -L -c "%G %g %n"… | R9: RHEL-09-232195 |
-| `file_permissions.system_commands_not_group_owned_by_root[].gid` | number |  |  | `5` |  | R9: RHEL-09-232195 |
-| `file_permissions.system_commands_not_group_owned_by_root[].group` | string |  |  | `"tty"` |  | R9: RHEL-09-232195 |
-| `file_permissions.system_commands_not_group_owned_by_root[].path` | string |  |  | `"/usr/bin/write"` |  | R9: RHEL-09-232195 |
-| `file_permissions.system_commands_not_owned_by_root` | array |  | R9 | `[]` | RHEL-09-232190: output of find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin ! -user root | R9: RHEL-09-232190 |
-| `file_permissions.ungrouped_files` | array |  | R9 OL9 OL8 R10 | `[]` | RHEL-09-232250: files found by find <local mounts> -xdev -nogroup | R9: RHEL-09-232250<br>OL9: OL09-00-002511<br>OL8: OL08-00-010790<br>R10: RHEL-10-400285 |
-| `file_permissions.unowned_files` | array |  | R9 OL9 OL8 R10 | `[]` | RHEL-09-232255: files found by find <local mounts> -xdev -nouser | R9: RHEL-09-232255<br>OL9: OL09-00-002512<br>OL8: OL08-00-010780<br>R10: RHEL-10-400290 |
-| `file_permissions.var_log.group` | string | _str | R9 | `"root"` | RHEL-09-232175: group of /var/log (stat -c "%G %n" /var/log) | R9: RHEL-09-232175 |
-| `file_permissions.var_log.mode` | string |  | R9 | `"0755"` | RHEL-09-232025: mode of /var/log (stat -c %a) as an octal string | R9: RHEL-09-232025 |
-| `file_permissions.var_log.owner` | string | _str | R9 | `"root"` | RHEL-09-232170: owner of /var/log (stat -c "%U %n" /var/log) | R9: RHEL-09-232170 |
-| `file_permissions.var_log_messages.group` | string | _str | R9 | `"root"` | RHEL-09-232185: group of /var/log/messages (stat -c "%G %n" /var/log/messages) | R9: RHEL-09-232185 |
-| `file_permissions.var_log_messages.mode` | string |  | R9 | `"0640"` | RHEL-09-232030: mode of /var/log/messages (stat -c %a) as an octal string | R9: RHEL-09-232030 |
-| `file_permissions.var_log_messages.owner` | string | _str | R9 | `"root"` | RHEL-09-232180: owner of /var/log/messages (stat -c "%U %n" /var/log/messages) | R9: RHEL-09-232180 |
+| `file_permissions.library_dirs_group_or_world_writable` | array |  | R9 AL9 | `[]` | RHEL-09-232015: output of find -L /lib /lib64 /usr/lib /usr/lib64 -perm /022 -type d | R9: RHEL-09-232015<br>AL9: ALMA-09-010800 |
+| `file_permissions.library_dirs_not_group_owned_by_root` | array of object |  | R9 AL9 | `[]` | RHEL-09-232215: find /lib /lib64 /usr/lib /usr/lib64 ! -group root -type d -exec stat -c "%G %g %n": input.file_permissions.library_dirs_no… | R9: RHEL-09-232215<br>AL9: ALMA-09-010580 |
+| `file_permissions.library_dirs_not_group_owned_by_root[].gid` | number |  |  | `5` |  | R9: RHEL-09-232215<br>AL9: ALMA-09-010580 |
+| `file_permissions.library_dirs_not_group_owned_by_root[].group` | string |  |  | `"tty"` |  | R9: RHEL-09-232215<br>AL9: ALMA-09-010580 |
+| `file_permissions.library_dirs_not_group_owned_by_root[].path` | string |  |  | `"/usr/bin/write"` |  | R9: RHEL-09-232215<br>AL9: ALMA-09-010580 |
+| `file_permissions.library_dirs_not_owned_by_root` | array |  | R9 AL9 | `[]` | RHEL-09-232210: output of find /lib /lib64 /usr/lib /usr/lib64 ! -user root -type d | R9: RHEL-09-232210<br>AL9: ALMA-09-010690 |
+| `file_permissions.library_files_group_or_world_writable` | array |  | R9 OL9 OL8 AL9 | `[]` | RHEL-09-232020: output of find /lib /lib64 /usr/lib /usr/lib64 -type f -name '*.so*' -perm /022 | R9: RHEL-09-232020<br>OL9: OL09-00-002525<br>OL8: OL08-00-010330<br>AL9: ALMA-09-011130 |
+| `file_permissions.library_files_not_group_owned_by_root` | array |  | R9 AL9 | `[]` | RHEL-09-232205: output of find /lib /lib64 /usr/lib /usr/lib64 -type f -name '*.so*' ! -group root | R9: RHEL-09-232205<br>AL9: ALMA-09-010910 |
+| `file_permissions.library_files_not_owned_by_root` | array |  | R9 OL9 OL8 AL9 | `[]` | RHEL-09-232200: output of find /lib /lib64 /usr/lib /usr/lib64 -type f -name '*.so*' ! -user root | R9: RHEL-09-232200<br>OL9: OL09-00-002524<br>OL8: OL08-00-010340<br>AL9: ALMA-09-011020 |
+| `file_permissions.ssh_private_host_keys` | array of object |  | R9 AL9 | `[{"path": "/etc/ssh/ssh_host_ed25519_key", "mode": "600"}]` | RHEL-09-255120: stat -c "%a %n" /etc/ssh/*_key: input.file_permissions.ssh_private_host_keys [{path, mode}] | R9: RHEL-09-255120<br>AL9: ALMA-09-020920 |
+| `file_permissions.ssh_private_host_keys[].mode` | string |  |  | `"600"` |  | R9: RHEL-09-255120<br>AL9: ALMA-09-020920 |
+| `file_permissions.ssh_private_host_keys[].path` | string |  |  | `"/etc/ssh/ssh_host_ed25519_key"` |  | R9: RHEL-09-255120<br>AL9: ALMA-09-020920 |
+| `file_permissions.ssh_public_host_keys` | array of object |  | R9 AL9 | `[{"path": "/etc/ssh/ssh_host_ed25519_key.pub", "mode": "644…` | RHEL-09-255125: stat -c "%a %n" /etc/ssh/*.pub: input.file_permissions.ssh_public_host_keys [{path, mode}] | R9: RHEL-09-255125<br>AL9: ALMA-09-021030 |
+| `file_permissions.ssh_public_host_keys[].mode` | string |  |  | `"644"` |  | R9: RHEL-09-255125<br>AL9: ALMA-09-021030 |
+| `file_permissions.ssh_public_host_keys[].path` | string |  |  | `"/etc/ssh/ssh_host_ed25519_key.pub"` |  | R9: RHEL-09-255125<br>AL9: ALMA-09-021030 |
+| `file_permissions.sshd_config_paths` | array of object |  | R9 AL9 | `[{"path": "/etc/ssh/sshd_config", "owner": "root", "group":…` | RHEL-09-255105: find /etc/ssh/sshd_config /etc/ssh/sshd_config.d -exec stat -c "%G %n": input.file_permissions.sshd_config_paths [{path, ow… | R9: RHEL-09-255105, RHEL-09-255110<br>AL9: ALMA-09-020480, ALMA-09-020590 |
+| `file_permissions.sshd_config_paths[].group` | string |  |  | `"root"` |  | R9: RHEL-09-255105, RHEL-09-255110<br>AL9: ALMA-09-020480, ALMA-09-020590 |
+| `file_permissions.sshd_config_paths[].owner` | string |  |  | `"root"` |  | R9: RHEL-09-255105, RHEL-09-255110<br>AL9: ALMA-09-020480, ALMA-09-020590 |
+| `file_permissions.sshd_config_paths[].path` | string |  |  | `"/etc/ssh/sshd_config"` |  | R9: RHEL-09-255105, RHEL-09-255110<br>AL9: ALMA-09-020480, ALMA-09-020590 |
+| `file_permissions.system_commands_group_or_world_writable` | array of string |  | R9 OL9 OL8 R10 AL9 | `[]` | RHEL-09-232010: output of find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin -perm /022 | R9: RHEL-09-232010<br>OL9: OL09-00-002506<br>OL8: OL08-00-010300<br>R10: RHEL-10-400205<br>AL9: ALMA-09-010470 |
+| `file_permissions.system_commands_not_group_owned_by_root` | array of object |  | R9 AL9 | `[]` | RHEL-09-232195: find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin ! -group root -exec stat -L -c "%G %g %n"… | R9: RHEL-09-232195<br>AL9: ALMA-09-010250 |
+| `file_permissions.system_commands_not_group_owned_by_root[].gid` | number |  |  | `5` |  | R9: RHEL-09-232195<br>AL9: ALMA-09-010250 |
+| `file_permissions.system_commands_not_group_owned_by_root[].group` | string |  |  | `"tty"` |  | R9: RHEL-09-232195<br>AL9: ALMA-09-010250 |
+| `file_permissions.system_commands_not_group_owned_by_root[].path` | string |  |  | `"/usr/bin/write"` |  | R9: RHEL-09-232195<br>AL9: ALMA-09-010250 |
+| `file_permissions.system_commands_not_owned_by_root` | array |  | R9 AL9 | `[]` | RHEL-09-232190: output of find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin ! -user root | R9: RHEL-09-232190<br>AL9: ALMA-09-010360 |
+| `file_permissions.ungrouped_files` | array |  | R9 OL9 OL8 R10 AL9 | `[]` | RHEL-09-232250: files found by find <local mounts> -xdev -nogroup | R9: RHEL-09-232250<br>OL9: OL09-00-002511<br>OL8: OL08-00-010790<br>R10: RHEL-10-400285<br>AL9: ALMA-09-012450 |
+| `file_permissions.unowned_files` | array |  | R9 OL9 OL8 R10 AL9 | `[]` | RHEL-09-232255: files found by find <local mounts> -xdev -nouser | R9: RHEL-09-232255<br>OL9: OL09-00-002512<br>OL8: OL08-00-010780<br>R10: RHEL-10-400290<br>AL9: ALMA-09-012560 |
+| `file_permissions.var_log.group` | string | _str | R9 AL9 | `"root"` | RHEL-09-232175: group of /var/log (stat -c "%G %n" /var/log) | R9: RHEL-09-232175<br>AL9: ALMA-09-043910 |
+| `file_permissions.var_log.mode` | string |  | R9 AL9 | `"0755"` | RHEL-09-232025: mode of /var/log (stat -c %a) as an octal string | R9: RHEL-09-232025<br>AL9: ALMA-09-044460 |
+| `file_permissions.var_log.owner` | string | _str | R9 AL9 | `"root"` | RHEL-09-232170: owner of /var/log (stat -c "%U %n" /var/log) | R9: RHEL-09-232170<br>AL9: ALMA-09-044350 |
+| `file_permissions.var_log_messages.group` | string | _str | R9 AL9 | `"root"` | RHEL-09-232185: group of /var/log/messages (stat -c "%G %n" /var/log/messages) | R9: RHEL-09-232185<br>AL9: ALMA-09-044020 |
+| `file_permissions.var_log_messages.mode` | string |  | R9 AL9 | `"0640"` | RHEL-09-232030: mode of /var/log/messages (stat -c %a) as an octal string | R9: RHEL-09-232030<br>AL9: ALMA-09-044240 |
+| `file_permissions.var_log_messages.owner` | string | _str | R9 AL9 | `"root"` | RHEL-09-232180: owner of /var/log/messages (stat -c "%U %n" /var/log/messages) | R9: RHEL-09-232180<br>AL9: ALMA-09-044130 |
 | `file_permissions.world_writable_dirs_owned_by_uid_1000_plus` | array of string |  | R9 | `[]` | RHEL-09-232240: output of find / -xdev -type d -perm -0002 -uid +999 -exec stat -c "%U, %u, %A, %n" | R9: RHEL-09-232240 |
-| `file_permissions.world_writable_dirs_without_sticky_bit` | array |  | R9 | `[]` | RHEL-09-232245: output of find / -type d \( -perm -0002 -a ! -perm -1000 \) -print | R9: RHEL-09-232245 |
-| `filesystem_mounts` | array of object |  | R9 OL9 R10 | `[{"mount": "/tmp", "device": "/dev/mapper/rhel-tmp", "fstyp…` | RHEL-09-231015: the mount table (findmnt / mount): a separate entry for /tmp | R9: RHEL-09-231010, RHEL-09-231015, RHEL-09-231020, RHEL-09-231025, RHEL-09-231030 … (+24)<br>OL9: OL09-00-000002, OL09-00-000004, OL09-00-000006, OL09-00-002070, OL09-00-002071, OL09-00-002072<br>R10: RHEL-10-000520, RHEL-10-000540, RHEL-10-000560, RHEL-10-400355, RHEL-10-400360, RHEL-10-400365 |
-| `filesystem_mounts[].device` | string |  |  | `"/dev/mapper/rhel-tmp"` |  | R9: RHEL-09-231010, RHEL-09-231015, RHEL-09-231020, RHEL-09-231025, RHEL-09-231030 … (+24)<br>OL9: OL09-00-000002, OL09-00-000004, OL09-00-000006, OL09-00-002070, OL09-00-002071, OL09-00-002072<br>R10: RHEL-10-000520, RHEL-10-000540, RHEL-10-000560, RHEL-10-400355, RHEL-10-400360, RHEL-10-400365 |
-| `filesystem_mounts[].fstype` | string |  |  | `"xfs"` |  | R9: RHEL-09-231010, RHEL-09-231015, RHEL-09-231020, RHEL-09-231025, RHEL-09-231030 … (+24)<br>OL9: OL09-00-000002, OL09-00-000004, OL09-00-000006, OL09-00-002070, OL09-00-002071, OL09-00-002072<br>R10: RHEL-10-000520, RHEL-10-000540, RHEL-10-000560, RHEL-10-400355, RHEL-10-400360, RHEL-10-400365 |
-| `filesystem_mounts[].mount` | string |  |  | `"/tmp"` |  | R9: RHEL-09-231010, RHEL-09-231015, RHEL-09-231020, RHEL-09-231025, RHEL-09-231030 … (+24)<br>OL9: OL09-00-000002, OL09-00-000004, OL09-00-000006, OL09-00-002070, OL09-00-002071, OL09-00-002072<br>R10: RHEL-10-000520, RHEL-10-000540, RHEL-10-000560, RHEL-10-400355, RHEL-10-400360, RHEL-10-400365 |
-| `filesystem_mounts[].options` | array of string |  |  | `["rw", "nodev", "nosuid", "noexec"]` |  | R9: RHEL-09-231010, RHEL-09-231015, RHEL-09-231020, RHEL-09-231025, RHEL-09-231030 … (+24)<br>OL9: OL09-00-000002, OL09-00-000004, OL09-00-000006, OL09-00-002070, OL09-00-002071, OL09-00-002072<br>R10: RHEL-10-000520, RHEL-10-000540, RHEL-10-000560, RHEL-10-400355, RHEL-10-400360, RHEL-10-400365 |
-| `fips.fips_enabled` | string | _str | R9 OL8 R10 | `"1"` | RHEL-09-671010: content of /proc/sys/crypto/fips_enabled must be 1 | R9: RHEL-09-211035, RHEL-09-671010<br>OL8: OL08-00-010020<br>R10: RHEL-10-000500 |
-| `fips.mode_setup_check` | string | _str | OL9 OL8 | `"FIPS mode is enabled."` | OL09-00-000070: output of fips-mode-setup --check (OL 9; RHEL 9 reads /proc/sys/crypto/fips_enabled) | OL9: OL09-00-000070<br>OL8: OL08-00-010020 |
+| `file_permissions.world_writable_dirs_without_sticky_bit` | array |  | R9 AL9 | `[]` | RHEL-09-232245: output of find / -type d \( -perm -0002 -a ! -perm -1000 \) -print | R9: RHEL-09-232245<br>AL9: ALMA-09-042260 |
+| `filesystem_mounts` | array of object |  | R9 OL9 R10 AL9 | `[{"mount": "/tmp", "device": "/dev/mapper/rhel-tmp", "fstyp…` | RHEL-09-231015: the mount table (findmnt / mount): a separate entry for /tmp | R9: RHEL-09-231010, RHEL-09-231015, RHEL-09-231020, RHEL-09-231025, RHEL-09-231030 … (+24)<br>OL9: OL09-00-000002, OL09-00-000004, OL09-00-000006, OL09-00-002070, OL09-00-002071, OL09-00-002072<br>R10: RHEL-10-000520, RHEL-10-000540, RHEL-10-000560, RHEL-10-400355, RHEL-10-400360, RHEL-10-400365<br>AL9: ALMA-09-014870, ALMA-09-014980, ALMA-09-023780, ALMA-09-025100, ALMA-09-025320 … (+24) |
+| `filesystem_mounts[].device` | string |  |  | `"/dev/mapper/rhel-tmp"` |  | R9: RHEL-09-231010, RHEL-09-231015, RHEL-09-231020, RHEL-09-231025, RHEL-09-231030 … (+24)<br>OL9: OL09-00-000002, OL09-00-000004, OL09-00-000006, OL09-00-002070, OL09-00-002071, OL09-00-002072<br>R10: RHEL-10-000520, RHEL-10-000540, RHEL-10-000560, RHEL-10-400355, RHEL-10-400360, RHEL-10-400365<br>AL9: ALMA-09-014870, ALMA-09-014980, ALMA-09-023780, ALMA-09-025100, ALMA-09-025320 … (+24) |
+| `filesystem_mounts[].fstype` | string |  |  | `"xfs"` |  | R9: RHEL-09-231010, RHEL-09-231015, RHEL-09-231020, RHEL-09-231025, RHEL-09-231030 … (+24)<br>OL9: OL09-00-000002, OL09-00-000004, OL09-00-000006, OL09-00-002070, OL09-00-002071, OL09-00-002072<br>R10: RHEL-10-000520, RHEL-10-000540, RHEL-10-000560, RHEL-10-400355, RHEL-10-400360, RHEL-10-400365<br>AL9: ALMA-09-014870, ALMA-09-014980, ALMA-09-023780, ALMA-09-025100, ALMA-09-025320 … (+24) |
+| `filesystem_mounts[].mount` | string |  |  | `"/tmp"` |  | R9: RHEL-09-231010, RHEL-09-231015, RHEL-09-231020, RHEL-09-231025, RHEL-09-231030 … (+24)<br>OL9: OL09-00-000002, OL09-00-000004, OL09-00-000006, OL09-00-002070, OL09-00-002071, OL09-00-002072<br>R10: RHEL-10-000520, RHEL-10-000540, RHEL-10-000560, RHEL-10-400355, RHEL-10-400360, RHEL-10-400365<br>AL9: ALMA-09-014870, ALMA-09-014980, ALMA-09-023780, ALMA-09-025100, ALMA-09-025320 … (+24) |
+| `filesystem_mounts[].options` | array of string |  |  | `["rw", "nodev", "nosuid", "noexec"]` |  | R9: RHEL-09-231010, RHEL-09-231015, RHEL-09-231020, RHEL-09-231025, RHEL-09-231030 … (+24)<br>OL9: OL09-00-000002, OL09-00-000004, OL09-00-000006, OL09-00-002070, OL09-00-002071, OL09-00-002072<br>R10: RHEL-10-000520, RHEL-10-000540, RHEL-10-000560, RHEL-10-400355, RHEL-10-400360, RHEL-10-400365<br>AL9: ALMA-09-014870, ALMA-09-014980, ALMA-09-023780, ALMA-09-025100, ALMA-09-025320 … (+24) |
+| `fips.fips_enabled` | string | _str | R9 OL8 R10 | `"1"` | RHEL-09-671010: content of /proc/sys/crypto/fips_enabled must be 1 | R9: RHEL-09-211035, RHEL-09-671010<br>OL8: OL08-00-010020<br>R10: RHEL-10-000500<br>AL9: ALMA-09-024550 |
+| `fips.mode_setup_check` | string | _str | OL9 OL8 AL9 | `"FIPS mode is enabled."` | OL09-00-000070: output of fips-mode-setup --check (OL 9; RHEL 9 reads /proc/sys/crypto/fips_enabled) | OL9: OL09-00-000070<br>OL8: OL08-00-010020<br>AL9: ALMA-09-004420 |
+| `firewalld.active_zone_targets` | array of object |  | AL9 | `[{"zone": "public", "target_runtime": "DROP", "target_perma…` | ALMA-09-018830: input.firewalld.active_zone_targets[{zone, target_runtime, target_permanent}]: for each zone of firewall-cmd --get-active-z… | AL9: ALMA-09-018830 |
+| `firewalld.active_zone_targets[].target_permanent` | string |  |  | `"DROP"` |  | AL9: ALMA-09-018830 |
+| `firewalld.active_zone_targets[].target_runtime` | string |  |  | `"DROP"` |  | AL9: ALMA-09-018830 |
+| `firewalld.active_zone_targets[].zone` | string |  |  | `"public"` |  | AL9: ALMA-09-018830 |
 | `firewalld.active_zones` | array of string |  | R9 | `["drop"]` | RHEL-09-251020: firewall-cmd --get-active-zones (zone names; empty when none or firewalld is not running) and the target of the default zon… | R9: RHEL-09-251020 |
 | `firewalld.default_zone.target_permanent` | string | _str | R9 | `"DROP"` | RHEL-09-251020: firewall-cmd --get-active-zones (zone names; empty when none or firewalld is not running) and the target of the default zon… | R9: RHEL-09-251020 |
 | `firewalld.default_zone.target_runtime` | string | _str | R9 | `"DROP"` | RHEL-09-251020: firewall-cmd --get-active-zones (zone names; empty when none or firewalld is not running) and the target of the default zon… | R9: RHEL-09-251020 |
 | `firewalld.zone_services` | array of string |  | R9 | `["drop (active)", "  services: ssh"]` | RHEL-09-251035: document review: the lines of firewall-cmd --list-all-zones \| grep -e "active" -e "services" are collected for the reviewe… | R9: RHEL-09-251035 |
-| `firewalld_conf.FirewallBackend` | string | _str | R9 | `"nftables"` | RHEL-09-251030: FirewallBackend as configured in /etc/firewalld/firewalld.conf (null when missing or commented out) | R9: RHEL-09-251030 |
-| `fstab` | array of object |  | R9 OL8 | `[{"mount_point": "/", "fs_type": "xfs", "options": "default…` | RHEL-09-231065: NFS entries of /etc/fstab (grep nfs /etc/fstab) must carry nodev; no NFS entry is Not Applicable | R9: RHEL-09-231065, RHEL-09-231070, RHEL-09-231075<br>OL8: OL08-00-010541, OL08-00-010542, OL08-00-010543, OL08-00-010570, OL08-00-010590 |
-| `fstab[].fs_type` | string |  |  | `"xfs"` |  | R9: RHEL-09-231065, RHEL-09-231070, RHEL-09-231075<br>OL8: OL08-00-010541, OL08-00-010542, OL08-00-010543, OL08-00-010570, OL08-00-010590 |
-| `fstab[].mount_point` | string |  |  | `"/"` |  | R9: RHEL-09-231065, RHEL-09-231070, RHEL-09-231075<br>OL8: OL08-00-010541, OL08-00-010542, OL08-00-010543, OL08-00-010570, OL08-00-010590 |
-| `fstab[].options` | string |  |  | `"defaults"` |  | R9: RHEL-09-231065, RHEL-09-231070, RHEL-09-231075<br>OL8: OL08-00-010541, OL08-00-010542, OL08-00-010543, OL08-00-010570, OL08-00-010590 |
+| `firewalld_conf.FirewallBackend` | string | _str | R9 AL9 | `"nftables"` | RHEL-09-251030: FirewallBackend as configured in /etc/firewalld/firewalld.conf (null when missing or commented out) | R9: RHEL-09-251030<br>AL9: ALMA-09-042370 |
+| `fstab` | array of object |  | R9 OL8 AL9 | `[{"mount_point": "/", "fs_type": "xfs", "options": "default…` | RHEL-09-231065: NFS entries of /etc/fstab (grep nfs /etc/fstab) must carry nodev; no NFS entry is Not Applicable | R9: RHEL-09-231065, RHEL-09-231070, RHEL-09-231075<br>OL8: OL08-00-010541, OL08-00-010542, OL08-00-010543, OL08-00-010570, OL08-00-010590<br>AL9: ALMA-09-023120, ALMA-09-023230, ALMA-09-023450 |
+| `fstab[].fs_type` | string |  |  | `"xfs"` |  | R9: RHEL-09-231065, RHEL-09-231070, RHEL-09-231075<br>OL8: OL08-00-010541, OL08-00-010542, OL08-00-010543, OL08-00-010570, OL08-00-010590<br>AL9: ALMA-09-023120, ALMA-09-023230, ALMA-09-023450 |
+| `fstab[].mount_point` | string |  |  | `"/"` |  | R9: RHEL-09-231065, RHEL-09-231070, RHEL-09-231075<br>OL8: OL08-00-010541, OL08-00-010542, OL08-00-010543, OL08-00-010570, OL08-00-010590<br>AL9: ALMA-09-023120, ALMA-09-023230, ALMA-09-023450 |
+| `fstab[].options` | string |  |  | `"defaults"` |  | R9: RHEL-09-231065, RHEL-09-231070, RHEL-09-231075<br>OL8: OL08-00-010541, OL08-00-010542, OL08-00-010543, OL08-00-010570, OL08-00-010590<br>AL9: ALMA-09-023120, ALMA-09-023230, ALMA-09-023450 |
 | `ftpd_packages` | array of string |  | OL8 | `[]` | OL08-00-040360: input.ftpd_packages: installed package names matching ftpd | OL8: OL08-00-040360 |
-| `gdm_custom_conf.AutomaticLoginEnable` | string | _kw | R9 | `"false"` | RHEL-09-271040: AutomaticLoginEnable as set (uncommented) in /etc/gdm/custom.conf, null when not set; no GUI installed is Not Applicable | R9: RHEL-09-271040 |
-| `gnome.automount_open` | boolean/string |  | R9 | `"false"` | RHEL-09-271020: gsettings get org.gnome.desktop.media-handling automount-open; no GUI installed is Not Applicable | R9: RHEL-09-271020 |
+| `gdm_custom_conf.AutomaticLoginEnable` | string | _kw | R9 AL9 | `"false"` | RHEL-09-271040: AutomaticLoginEnable as set (uncommented) in /etc/gdm/custom.conf, null when not set; no GUI installed is Not Applicable | R9: RHEL-09-271040<br>AL9: ALMA-09-015420 |
+| `gnome.automount_open` | boolean/string |  | R9 AL9 | `"false"` | RHEL-09-271020: gsettings get org.gnome.desktop.media-handling automount-open; no GUI installed is Not Applicable | R9: RHEL-09-271020<br>AL9: ALMA-09-034890 |
 | `gnome.autorun_never` | boolean/string |  | R9 | `"true"` | RHEL-09-271030: gsettings get org.gnome.desktop.media-handling autorun-never; no GUI installed is Not Applicable | R9: RHEL-09-271030 |
 | `gnome.banner_message_enable` | boolean/string |  | R9 | `"true"` | RHEL-09-271010: gsettings get org.gnome.login-screen banner-message-enable; no GUI installed is Not Applicable | R9: RHEL-09-271010 |
 | `gnome.banner_message_text` | string |  | R9 | `"'You are accessing a U.S. Government (USG) Information Sys…` | RHEL-09-271011: gsettings get org.gnome.login-screen banner-message-text, compared with the banner text of the check; no GUI installed is N… | R9: RHEL-09-271011 |
 | `gnome.disable_restart_buttons` | boolean/string |  | R9 | `"true"` | RHEL-09-271095: gsettings get org.gnome.login-screen disable-restart-buttons; no GUI installed is Not Applicable | R9: RHEL-09-271095 |
-| `gnome.disable_user_list` | boolean/string |  | R9 | `"true"` | RHEL-09-271115: gsettings get org.gnome.login-screen disable-user-list; no GUI installed is Not Applicable | R9: RHEL-09-271115 |
-| `gnome.media_keys_logout` | string | _str | R9 OL9 R10 | `"['']"` | RHEL-09-271105: gsettings get org.gnome.settings-daemon.plugins.media-keys logout; no GUI installed is Not Applicable | R9: RHEL-09-271105<br>OL9: OL09-00-002107<br>R10: RHEL-10-700830 |
-| `gnome.screensaver_lock_delay` | number/string |  | R9 | `"uint32 5"` | RHEL-09-271075: gsettings get org.gnome.desktop.screensaver lock-delay ("uint32 <n>"); no GUI installed is Not Applicable | R9: RHEL-09-271075 |
+| `gnome.disable_user_list` | boolean/string |  | R9 AL9 | `"true"` | RHEL-09-271115: gsettings get org.gnome.login-screen disable-user-list; no GUI installed is Not Applicable | R9: RHEL-09-271115<br>AL9: ALMA-09-014430 |
+| `gnome.media_keys_logout` | string | _str | R9 OL9 R10 AL9 | `"['']"` | RHEL-09-271105: gsettings get org.gnome.settings-daemon.plugins.media-keys logout; no GUI installed is Not Applicable | R9: RHEL-09-271105<br>OL9: OL09-00-002107<br>R10: RHEL-10-700830<br>AL9: ALMA-09-012230 |
+| `gnome.screensaver_lock_delay` | number/string |  | R9 AL9 | `"uint32 5"` | RHEL-09-271075: gsettings get org.gnome.desktop.screensaver lock-delay ("uint32 <n>"); no GUI installed is Not Applicable | R9: RHEL-09-271075<br>AL9: ALMA-09-001450 |
 | `gnome.screensaver_lock_enabled` | boolean/string |  | R9 | `"true"` | RHEL-09-271055: gsettings get org.gnome.desktop.screensaver lock-enabled; no GUI installed is Not Applicable | R9: RHEL-09-271055 |
-| `gnome.session_idle_delay` | number/string |  | R9 | `"uint32 600"` | RHEL-09-271065: gsettings get org.gnome.desktop.session idle-delay ("uint32 <n>"); no GUI installed is Not Applicable | R9: RHEL-09-271065 |
+| `gnome.session_idle_delay` | number/string |  | R9 AL9 | `"uint32 600"` | RHEL-09-271065: gsettings get org.gnome.desktop.session idle-delay ("uint32 <n>"); no GUI installed is Not Applicable | R9: RHEL-09-271065<br>AL9: ALMA-09-001120 |
 | `gnome.smartcard_removal_action` | string | _str | R9 | `"'lock-screen'"` | RHEL-09-271045: gsettings get org.gnome.settings-daemon.peripherals.smartcard removal-action; no GUI is Not Applicable | R9: RHEL-09-271045 |
 | `gnome_writable.autorun_never` | boolean/string |  | R9 | `"false"` | RHEL-09-271035: gsettings writable org.gnome.desktop.media-handling autorun-never; no GUI installed is Not Applicable | R9: RHEL-09-271035 |
 | `gnome_writable.banner_message_enable` | boolean/string |  | R9 | `"false"` | RHEL-09-271015: gsettings writable org.gnome.login-screen banner-message-enable; no GUI installed is Not Applicable | R9: RHEL-09-271015 |
@@ -263,40 +275,40 @@ Platforms: R9 = RHEL 9, OL9 = Oracle Linux 9, OL8 = Oracle Linux 8, R10 = RHEL 1
 | `gnome_writable.screensaver_picture_uri` | boolean/string |  | R9 | `"false"` | RHEL-09-271085: gsettings writable org.gnome.desktop.screensaver picture-uri; no GUI installed is Not Applicable | R9: RHEL-09-271085 |
 | `gnome_writable.session_idle_delay` | boolean/string |  | R9 | `"false"` | RHEL-09-271070: gsettings writable org.gnome.desktop.session idle-delay; no GUI installed is Not Applicable | R9: RHEL-09-271070 |
 | `gnome_writable.smartcard_removal_action` | boolean/string |  | R9 | `"false"` | RHEL-09-271050: gsettings writable org.gnome.settings-daemon.peripherals.smartcard removal-action; no GUI installed is Not Applicable | R9: RHEL-09-271050 |
-| `grub.default_cmdline_linux` | string | _str | R9 | `"root=/dev/mapper/rhel-root ro audit=1 vsyscall=none page_p…` | RHEL-09-212035: vsyscall=none in every boot entry's args (grubby --info=ALL) and in the uncommented GRUB_CMDLINE_LINUX of /etc/default/grub | R9: RHEL-09-212035, RHEL-09-212040, RHEL-09-212045, RHEL-09-212050, RHEL-09-212055 |
+| `grub.default_cmdline_linux` | string | _str | R9 AL9 | `"root=/dev/mapper/rhel-root ro audit=1 vsyscall=none page_p…` | RHEL-09-212035: vsyscall=none in every boot entry's args (grubby --info=ALL) and in the uncommented GRUB_CMDLINE_LINUX of /etc/default/grub | R9: RHEL-09-212035, RHEL-09-212040, RHEL-09-212045, RHEL-09-212050, RHEL-09-212055<br>AL9: ALMA-09-024110, ALMA-09-025650, ALMA-09-044680, ALMA-09-044790, ALMA-09-047980 |
 | `grub.efi_user_cfg_password` | string | _str | OL8 | `"grub.pbkdf2.sha512.10000.ABCD"` | OL08-00-010140: GRUB2_PASSWORD in /boot/efi/EFI/redhat/user.cfg (UEFI) | OL8: OL08-00-010140 |
-| `grub.kernel_args` | array of string |  | R9 | `["root=/dev/mapper/rhel-root ro audit=1 vsyscall=none page_…` | RHEL-09-212015: input.grub.kernel_args: the args value of every boot entry printed by grubby --info=ALL, one string per entry | R9: RHEL-09-212015, RHEL-09-212035, RHEL-09-212040, RHEL-09-212050, RHEL-09-212055 … (+2) |
+| `grub.kernel_args` | array of string |  | R9 AL9 | `["root=/dev/mapper/rhel-root ro audit=1 vsyscall=none page_…` | RHEL-09-212015: input.grub.kernel_args: the args value of every boot entry printed by grubby --info=ALL, one string per entry | R9: RHEL-09-212015, RHEL-09-212035, RHEL-09-212040, RHEL-09-212050, RHEL-09-212055 … (+2)<br>AL9: ALMA-09-013550, ALMA-09-024110, ALMA-09-025650, ALMA-09-044680, ALMA-09-047980, ALMA-09-051830 |
 | `grub.kernelopts` | string | _str | OL8 | `"root=/dev/mapper/ol-root ro crashkernel=auto fips=1 boot=U…` | OL08-00-010020: fips-mode-setup --check, the kernelopts of grub2-editenv list, and /proc/sys/crypto/fips_enabled | OL8: OL08-00-010020 |
-| `grub.superusers` | string | _kw | R9 | `"bootmgr9"` | RHEL-09-212020: the value of set superusers= in /etc/grub2.cfg (grep -A1 superusers; null when not set); the common names the check lists a… | R9: RHEL-09-212020 |
-| `grub.user_cfg_password` | string | _str | R9 OL9 OL8 R10 | `"grub.pbkdf2.sha512.10000.ABCDEF"` | RHEL-09-212010: the GRUB2_PASSWORD value from /boot/grub2/user.cfg, else /boot/efi/EFI/redhat/user.cfg (null if absent or commented) | R9: RHEL-09-212010<br>OL9: OL09-00-001115<br>OL8: OL08-00-010150<br>R10: RHEL-10-600000 |
-| `gui_installed` | boolean |  |  | `false` |  | R9: RHEL-09-271010, RHEL-09-271011, RHEL-09-271015, RHEL-09-271020, RHEL-09-271025 … (+18)<br>OL9: OL09-00-002107, OL09-00-002160<br>OL8: OL08-00-020050, OL08-00-040171<br>R10: RHEL-10-700830 |
+| `grub.superusers` | string | _kw | R9 AL9 | `"bootmgr9"` | RHEL-09-212020: the value of set superusers= in /etc/grub2.cfg (grep -A1 superusers; null when not set); the common names the check lists a… | R9: RHEL-09-212020<br>AL9: ALMA-09-006400 |
+| `grub.user_cfg_password` | string | _str | R9 OL9 OL8 R10 AL9 | `"grub.pbkdf2.sha512.10000.ABCDEF"` | RHEL-09-212010: the GRUB2_PASSWORD value from /boot/grub2/user.cfg, else /boot/efi/EFI/redhat/user.cfg (null if absent or commented) | R9: RHEL-09-212010<br>OL9: OL09-00-001115<br>OL8: OL08-00-010150<br>R10: RHEL-10-600000<br>AL9: ALMA-09-006290 |
+| `gui_installed` | boolean |  |  | `false` |  | R9: RHEL-09-271010, RHEL-09-271011, RHEL-09-271015, RHEL-09-271020, RHEL-09-271025 … (+18)<br>OL9: OL09-00-002107, OL09-00-002160<br>OL8: OL08-00-020050, OL08-00-040171<br>R10: RHEL-10-700830<br>AL9: ALMA-09-001120, ALMA-09-001450, ALMA-09-002000, ALMA-09-012230, ALMA-09-014430 … (+4) |
 | `home_dir_mount_points` | array of string |  | OL8 | `["/home"]` | OL08-00-010570: input.home_dir_mount_points: the fstab mount points holding the home directories of users with UID >= 1000 (not nobody); ea… | OL8: OL08-00-010570, OL08-00-010590 |
-| `interactive_shadow_hashes` | array of object |  | R9 | `[{"name": "nsauser", "hash": "$6$"}, {"name": "svcacct", "h…` | RHEL-09-671015: for each interactive user, the /etc/shadow password field cut to its scheme prefix ("$6$", "$y$", "!", "*"; the hash itself… | R9: RHEL-09-671015 |
-| `interactive_shadow_hashes[].hash` | string |  |  | `"$6$"` |  | R9: RHEL-09-671015 |
-| `interactive_shadow_hashes[].name` | string |  |  | `"nsauser"` |  | R9: RHEL-09-671015 |
-| `interactive_users` | array of object |  | R9 | `[{"name": "disauser", "uid": 1000, "primary_gid": 1002, "sh…` | RHEL-09-411060: home (field 6 of /etc/passwd) of each entry of input.interactive_users | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070 |
-| `interactive_users[].home` | string |  |  | `"/home/disauser"` |  | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070 |
-| `interactive_users[].home_exists` | boolean |  |  | `true` |  | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070 |
-| `interactive_users[].home_gid` | number |  |  | `1002` |  | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070 |
-| `interactive_users[].name` | string |  |  | `"disauser"` |  | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070 |
-| `interactive_users[].primary_gid` | number |  |  | `1002` |  | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070 |
-| `interactive_users[].shell` | string |  |  | `"/bin/bash"` |  | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070 |
-| `interactive_users[].uid` | number |  |  | `1000` |  | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070 |
-| `ipsec.conn_lines` | array of string |  |  | `[]` |  | R9: RHEL-09-252045 |
-| `ipsec.include_lines` | array of string |  | R9 | `["include /etc/crypto-policies/back-ends/libreswan.config"]` | RHEL-09-671020: input.packages.libreswan; the lines of /etc/ipsec.conf and /etc/ipsec.d/*.conf that contain include (grep include), with th… | R9: RHEL-09-671020 |
+| `interactive_shadow_hashes` | array of object |  | R9 AL9 | `[{"name": "nsauser", "hash": "$6$"}, {"name": "svcacct", "h…` | RHEL-09-671015: for each interactive user, the /etc/shadow password field cut to its scheme prefix ("$6$", "$y$", "!", "*"; the hash itself… | R9: RHEL-09-671015<br>AL9: ALMA-09-037640 |
+| `interactive_shadow_hashes[].hash` | string |  |  | `"$6$"` |  | R9: RHEL-09-671015<br>AL9: ALMA-09-037640 |
+| `interactive_shadow_hashes[].name` | string |  |  | `"nsauser"` |  | R9: RHEL-09-671015<br>AL9: ALMA-09-037640 |
+| `interactive_users` | array of object |  | R9 AL9 | `[{"name": "disauser", "uid": 1000, "primary_gid": 1002, "sh…` | RHEL-09-411060: home (field 6 of /etc/passwd) of each entry of input.interactive_users | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070<br>AL9: ALMA-09-014650, ALMA-09-014760, ALMA-09-015090 |
+| `interactive_users[].home` | string |  |  | `"/home/disauser"` |  | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070<br>AL9: ALMA-09-014650, ALMA-09-014760, ALMA-09-015090 |
+| `interactive_users[].home_exists` | boolean |  |  | `true` |  | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070<br>AL9: ALMA-09-014650, ALMA-09-014760, ALMA-09-015090 |
+| `interactive_users[].home_gid` | number |  |  | `1002` |  | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070<br>AL9: ALMA-09-014650, ALMA-09-014760, ALMA-09-015090 |
+| `interactive_users[].name` | string |  |  | `"disauser"` |  | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070<br>AL9: ALMA-09-014650, ALMA-09-014760, ALMA-09-015090 |
+| `interactive_users[].primary_gid` | number |  |  | `1002` |  | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070<br>AL9: ALMA-09-014650, ALMA-09-014760, ALMA-09-015090 |
+| `interactive_users[].shell` | string |  |  | `"/bin/bash"` |  | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070<br>AL9: ALMA-09-014650, ALMA-09-014760, ALMA-09-015090 |
+| `interactive_users[].uid` | number |  |  | `1000` |  | R9: RHEL-09-411060, RHEL-09-411065, RHEL-09-411070<br>AL9: ALMA-09-014650, ALMA-09-014760, ALMA-09-015090 |
+| `ipsec.conn_lines` | array of string |  |  | `[]` |  | R9: RHEL-09-252045<br>AL9: ALMA-09-019270 |
+| `ipsec.include_lines` | array of string |  | R9 AL9 | `["include /etc/crypto-policies/back-ends/libreswan.config"]` | RHEL-09-671020: input.packages.libreswan; the lines of /etc/ipsec.conf and /etc/ipsec.d/*.conf that contain include (grep include), with th… | R9: RHEL-09-671020<br>AL9: ALMA-09-003870 |
 | `ipv6_disabled` | boolean |  |  | `true` |  | R9: RHEL-09-254010, RHEL-09-254015, RHEL-09-254020, RHEL-09-254025, RHEL-09-254030 … (+2)<br>OL9: OL09-00-006041, OL09-00-006042<br>OL8: OL08-00-040240, OL08-00-040280 |
 | `kernel_info.uek_release` | number | _num |  | `7` |  | OL8: OL08-00-010372 |
-| `kernel_params["fs.protected_hardlinks"]` | number/string | _str | R9 | `"1"` | RHEL-09-213030: runtime fs.protected_hardlinks (sysctl) | R9: RHEL-09-213030 |
-| `kernel_params["fs.protected_symlinks"]` | number/string | _str | R9 | `"1"` | RHEL-09-213035: runtime fs.protected_symlinks (sysctl) | R9: RHEL-09-213035 |
-| `kernel_params["kernel.core_pattern"]` | string | _str | R9 | `"\|/bin/false"` | RHEL-09-213040: runtime kernel.core_pattern (sysctl) | R9: RHEL-09-213040, RHEL-09-213085, RHEL-09-213090, RHEL-09-213095, RHEL-09-213100 |
-| `kernel_params["kernel.dmesg_restrict"]` | number/string | _str | R9 OL9 OL8 R10 | `"1"` | RHEL-09-213010: runtime kernel.dmesg_restrict (sysctl) | R9: RHEL-09-213010<br>OL9: OL09-00-002406<br>OL8: OL08-00-010375<br>R10: RHEL-10-701030 |
-| `kernel_params["kernel.kexec_load_disabled"]` | number/string | _str | R9 OL9 OL8 R10 | `"1"` | RHEL-09-213020: runtime kernel.kexec_load_disabled (sysctl) | R9: RHEL-09-213020<br>OL9: OL09-00-002428<br>OL8: OL08-00-010372<br>R10: RHEL-10-701050 |
-| `kernel_params["kernel.kptr_restrict"]` | number/string | _str | R9 | `"1"` | RHEL-09-213025: runtime kernel.kptr_restrict (sysctl) | R9: RHEL-09-213025 |
-| `kernel_params["kernel.perf_event_paranoid"]` | number/string | _str | R9 OL9 OL8 R10 | `"2"` | RHEL-09-213015: runtime kernel.perf_event_paranoid (sysctl) | R9: RHEL-09-213015<br>OL9: OL09-00-002407<br>OL8: OL08-00-010376<br>R10: RHEL-10-701040 |
-| `kernel_params["kernel.randomize_va_space"]` | string | _str | R9 OL9 OL8 R10 | `"2"` | RHEL-09-213070: runtime value (sysctl) and every value configured in the sysctl.d / sysctl.conf files the check greps | R9: RHEL-09-213070<br>OL9: OL09-00-002423<br>OL8: OL08-00-010430<br>R10: RHEL-10-701130 |
-| `kernel_params["kernel.unprivileged_bpf_disabled"]` | number/string | _str | R9 OL9 OL8 R10 | `"1"` | RHEL-09-213075: runtime kernel.unprivileged_bpf_disabled (sysctl) | R9: RHEL-09-213075<br>OL9: OL09-00-002409<br>OL8: OL08-00-040281<br>R10: RHEL-10-800030 |
-| `kernel_params["kernel.yama.ptrace_scope"]` | number/string | _str | R9 OL9 OL8 | `"1"` | RHEL-09-213080: runtime kernel.yama.ptrace_scope (sysctl) | R9: RHEL-09-213080<br>OL9: OL09-00-002410<br>OL8: OL08-00-040282 |
-| `kernel_params["net.core.bpf_jit_harden"]` | number/string | _str | R9 OL9 OL8 R10 | `"2"` | RHEL-09-251045: runtime net.core.bpf_jit_harden (sysctl) | R9: RHEL-09-251045<br>OL9: OL09-00-002430<br>OL8: OL08-00-040286<br>R10: RHEL-10-800050 |
+| `kernel_params["fs.protected_hardlinks"]` | number/string | _str | R9 AL9 | `"1"` | RHEL-09-213030: runtime fs.protected_hardlinks (sysctl) | R9: RHEL-09-213030<br>AL9: ALMA-09-007060 |
+| `kernel_params["fs.protected_symlinks"]` | number/string | _str | R9 AL9 | `"1"` | RHEL-09-213035: runtime fs.protected_symlinks (sysctl) | R9: RHEL-09-213035<br>AL9: ALMA-09-007170 |
+| `kernel_params["kernel.core_pattern"]` | string | _str | R9 AL9 | `"\|/bin/false"` | RHEL-09-213040: runtime kernel.core_pattern (sysctl) | R9: RHEL-09-213040, RHEL-09-213085, RHEL-09-213090, RHEL-09-213095, RHEL-09-213100<br>AL9: ALMA-09-011240, ALMA-09-011680 |
+| `kernel_params["kernel.dmesg_restrict"]` | number/string | _str | R9 OL9 OL8 R10 AL9 | `"1"` | RHEL-09-213010: runtime kernel.dmesg_restrict (sysctl) | R9: RHEL-09-213010<br>OL9: OL09-00-002406<br>OL8: OL08-00-010375<br>R10: RHEL-10-701030<br>AL9: ALMA-09-041050 |
+| `kernel_params["kernel.kexec_load_disabled"]` | number/string | _str | R9 OL9 OL8 R10 AL9 | `"1"` | RHEL-09-213020: runtime kernel.kexec_load_disabled (sysctl) | R9: RHEL-09-213020<br>OL9: OL09-00-002428<br>OL8: OL08-00-010372<br>R10: RHEL-10-701050<br>AL9: ALMA-09-010140 |
+| `kernel_params["kernel.kptr_restrict"]` | number/string | _str | R9 AL9 | `"1"` | RHEL-09-213025: runtime kernel.kptr_restrict (sysctl) | R9: RHEL-09-213025<br>AL9: ALMA-09-040830 |
+| `kernel_params["kernel.perf_event_paranoid"]` | number/string | _str | R9 OL9 OL8 R10 AL9 | `"2"` | RHEL-09-213015: runtime kernel.perf_event_paranoid (sysctl) | R9: RHEL-09-213015<br>OL9: OL09-00-002407<br>OL8: OL08-00-010376<br>R10: RHEL-10-701040<br>AL9: ALMA-09-041160 |
+| `kernel_params["kernel.randomize_va_space"]` | string | _str | R9 OL9 OL8 R10 AL9 | `"2"` | RHEL-09-213070: runtime value (sysctl) and every value configured in the sysctl.d / sysctl.conf files the check greps | R9: RHEL-09-213070<br>OL9: OL09-00-002423<br>OL8: OL08-00-010430<br>R10: RHEL-10-701130<br>AL9: ALMA-09-044900 |
+| `kernel_params["kernel.unprivileged_bpf_disabled"]` | number/string | _str | R9 OL9 OL8 R10 AL9 | `"1"` | RHEL-09-213075: runtime kernel.unprivileged_bpf_disabled (sysctl) | R9: RHEL-09-213075<br>OL9: OL09-00-002409<br>OL8: OL08-00-040281<br>R10: RHEL-10-800030<br>AL9: ALMA-09-040720 |
+| `kernel_params["kernel.yama.ptrace_scope"]` | number/string | _str | R9 OL9 OL8 AL9 | `"1"` | RHEL-09-213080: runtime kernel.yama.ptrace_scope (sysctl) | R9: RHEL-09-213080<br>OL9: OL09-00-002410<br>OL8: OL08-00-040282<br>AL9: ALMA-09-040940 |
+| `kernel_params["net.core.bpf_jit_harden"]` | number/string | _str | R9 OL9 OL8 R10 AL9 | `"2"` | RHEL-09-251045: runtime net.core.bpf_jit_harden (sysctl) | R9: RHEL-09-251045<br>OL9: OL09-00-002430<br>OL8: OL08-00-040286<br>R10: RHEL-10-800050<br>AL9: ALMA-09-021800 |
 | `kernel_params["net.ipv4.conf.all.accept_redirects"]` | number/string | _str | R9 OL9 OL8 R10 | `"0"` | RHEL-09-253015: runtime net.ipv4.conf.all.accept_redirects (sysctl) | R9: RHEL-09-253015<br>OL9: OL09-00-006020<br>OL8: OL08-00-040279<br>R10: RHEL-10-800090 |
 | `kernel_params["net.ipv4.conf.all.accept_source_route"]` | number/string | _str | R9 OL9 OL8 R10 | `"0"` | RHEL-09-253020: runtime net.ipv4.conf.all.accept_source_route (sysctl) | R9: RHEL-09-253020<br>OL9: OL09-00-006021<br>OL8: OL08-00-040239<br>R10: RHEL-10-800100 |
 | `kernel_params["net.ipv4.conf.all.forwarding"]` | number/string | _str | R9 OL9 OL8 R10 | `"0"` | RHEL-09-253075: runtime net.ipv4.conf.all.forwarding (sysctl) | R9: RHEL-09-253075<br>OL9: OL09-00-006028<br>OL8: OL08-00-040259<br>R10: RHEL-10-800210 |
@@ -308,9 +320,9 @@ Platforms: R9 = RHEL 9, OL9 = Oracle Linux 9, OL8 = Oracle Linux 8, R10 = RHEL 1
 | `kernel_params["net.ipv4.conf.default.log_martians"]` | number/string | _str | R9 | `"1"` | RHEL-09-253030: runtime net.ipv4.conf.default.log_martians (sysctl) | R9: RHEL-09-253030 |
 | `kernel_params["net.ipv4.conf.default.rp_filter"]` | number/string | _str | R9 | `"1"` | RHEL-09-253050: runtime net.ipv4.conf.default.rp_filter (sysctl) | R9: RHEL-09-253050 |
 | `kernel_params["net.ipv4.conf.default.send_redirects"]` | number/string | _str | R9 | `"0"` | RHEL-09-253070: runtime net.ipv4.conf.default.send_redirects (sysctl) | R9: RHEL-09-253070 |
-| `kernel_params["net.ipv4.icmp_echo_ignore_broadcasts"]` | number/string | _str | R9 | `"1"` | RHEL-09-253055: runtime net.ipv4.icmp_echo_ignore_broadcasts (sysctl) | R9: RHEL-09-253055 |
-| `kernel_params["net.ipv4.icmp_ignore_bogus_error_responses"]` | number/string | _str | R9 OL9 R10 | `"1"` | RHEL-09-253060: runtime net.ipv4.icmp_ignore_bogus_error_responses (sysctl) | R9: RHEL-09-253060<br>OL9: OL09-00-006031<br>R10: RHEL-10-800180 |
-| `kernel_params["net.ipv4.tcp_syncookies"]` | number/string | _str | R9 OL9 R10 | `"1"` | RHEL-09-253010: runtime net.ipv4.tcp_syncookies (sysctl) | R9: RHEL-09-253010<br>OL9: OL09-00-006050<br>R10: RHEL-10-800080 |
+| `kernel_params["net.ipv4.icmp_echo_ignore_broadcasts"]` | number/string | _str | R9 AL9 | `"1"` | RHEL-09-253055: runtime net.ipv4.icmp_echo_ignore_broadcasts (sysctl) | R9: RHEL-09-253055<br>AL9: ALMA-09-019050 |
+| `kernel_params["net.ipv4.icmp_ignore_bogus_error_responses"]` | number/string | _str | R9 OL9 R10 AL9 | `"1"` | RHEL-09-253060: runtime net.ipv4.icmp_ignore_bogus_error_responses (sysctl) | R9: RHEL-09-253060<br>OL9: OL09-00-006031<br>R10: RHEL-10-800180<br>AL9: ALMA-09-018940 |
+| `kernel_params["net.ipv4.tcp_syncookies"]` | number/string | _str | R9 OL9 R10 AL9 | `"1"` | RHEL-09-253010: runtime net.ipv4.tcp_syncookies (sysctl) | R9: RHEL-09-253010<br>OL9: OL09-00-006050<br>R10: RHEL-10-800080<br>AL9: ALMA-09-042480 |
 | `kernel_params["net.ipv6.conf.all.accept_ra"]` | number/string | _str | R9 | `"0"` | RHEL-09-254010: runtime net.ipv6.conf.all.accept_ra (sysctl); IPv6 disabled on the system is Not Applicable (input.ipv6_disabled == true) | R9: RHEL-09-254010 |
 | `kernel_params["net.ipv6.conf.all.accept_redirects"]` | number/string | _str | R9 OL9 OL8 | `"0"` | RHEL-09-254015: runtime net.ipv6.conf.all.accept_redirects (sysctl); IPv6 disabled on the system is Not Applicable (input.ipv6_disabled == … | R9: RHEL-09-254015<br>OL9: OL09-00-006041<br>OL8: OL08-00-040280 |
 | `kernel_params["net.ipv6.conf.all.accept_source_route"]` | number/string | _str | R9 OL9 OL8 | `"0"` | RHEL-09-254020: runtime net.ipv6.conf.all.accept_source_route (sysctl); IPv6 disabled on the system is Not Applicable (input.ipv6_disabled … | R9: RHEL-09-254020<br>OL9: OL09-00-006042<br>OL8: OL08-00-040240 |
@@ -318,188 +330,205 @@ Platforms: R9 = RHEL 9, OL9 = Oracle Linux 9, OL8 = Oracle Linux 8, R10 = RHEL 1
 | `kernel_params["net.ipv6.conf.default.accept_ra"]` | number/string | _str | R9 | `"0"` | RHEL-09-254030: runtime net.ipv6.conf.default.accept_ra (sysctl); IPv6 disabled on the system is Not Applicable (input.ipv6_disabled == tru… | R9: RHEL-09-254030 |
 | `kernel_params["net.ipv6.conf.default.accept_redirects"]` | number/string | _str | R9 | `"0"` | RHEL-09-254035: runtime net.ipv6.conf.default.accept_redirects (sysctl); IPv6 disabled on the system is Not Applicable (input.ipv6_disabled… | R9: RHEL-09-254035 |
 | `kernel_params["net.ipv6.conf.default.accept_source_route"]` | number/string | _str | R9 | `"0"` | RHEL-09-254040: runtime net.ipv6.conf.default.accept_source_route (sysctl); IPv6 disabled on the system is Not Applicable (input.ipv6_disab… | R9: RHEL-09-254040 |
-| `kernel_params["user.max_user_namespaces"]` | number/string | _str | R9 | `"0"` | RHEL-09-213105: runtime user.max_user_namespaces (sysctl) | R9: RHEL-09-213105 |
+| `kernel_params["user.max_user_namespaces"]` | number/string | _str | R9 AL9 | `"0"` | RHEL-09-213105: runtime user.max_user_namespaces (sysctl) | R9: RHEL-09-213105<br>AL9: ALMA-09-023010 |
 | `libuser_conf` | object |  |  |  |  | R9: RHEL-09-611135 |
-| `libuser_conf.defaults.crypt_style` | string | _str |  | `"sha512"` |  | R9: RHEL-09-611135 |
-| `limits_conf.core` | array of object |  | R9 | `[{"domain": "*", "type": "hard", "value": "0"}]` | RHEL-09-213095: uncommented core items found by grep -rs core /etc/security/limits.conf /etc/security/limits.d/*.conf: [{domain, type, valu… | R9: RHEL-09-213095 |
-| `limits_conf.core[].domain` | string |  |  | `"*"` |  | R9: RHEL-09-213095 |
-| `limits_conf.core[].type` | string |  |  | `"hard"` |  | R9: RHEL-09-213095 |
-| `limits_conf.core[].value` | number/string |  |  | `"0"` |  | R9: RHEL-09-213095 |
-| `limits_maxlogins` | array of object |  | R9 | `[{"file": "/etc/security/limits.conf", "domain": "*", "type…` | RHEL-09-412040: uncommented maxlogins items of /etc/security/limits.conf and limits.d/*.conf: [{file, domain, type, value}] (value: a JSON … | R9: RHEL-09-412040 |
-| `limits_maxlogins[].domain` | string |  |  | `"*"` |  | R9: RHEL-09-412040 |
-| `limits_maxlogins[].file` | string |  |  | `"/etc/security/limits.conf"` |  | R9: RHEL-09-412040 |
-| `limits_maxlogins[].type` | string |  |  | `"hard"` |  | R9: RHEL-09-412040 |
-| `limits_maxlogins[].value` | number |  |  | `10` |  | R9: RHEL-09-412040 |
-| `local_accounts_with_empty_passwords` | array |  | R9 OL9 OL8 R10 | `[]` | RHEL-09-611155: accounts whose /etc/shadow password field is empty (awk -F: '!$2 {print $1}' /etc/shadow) | R9: RHEL-09-611155<br>OL9: OL09-00-001130<br>OL8: OL08-00-010121<br>R10: RHEL-10-600460 |
-| `local_interactive_users` | array of string |  | R9 | `[]` | RHEL-09-411095: local interactive accounts in /etc/passwd (UID >= 1000, interactive shell); the comparison with the authorized list is an a… | R9: RHEL-09-411095 |
-| `login_banner.issue` | string | _str | R9 OL9 OL8 R10 | `"You are accessing a U.S. Government (USG) Information Syst…` | RHEL-09-211020: content of /etc/issue, compared with the banner text in the check (whitespace runs collapsed) | R9: RHEL-09-211020<br>OL9: OL09-00-000090<br>OL8: OL08-00-010060<br>R10: RHEL-10-700040 |
-| `login_defs.CREATE_HOME` | string | _kw | R9 | `"yes"` | RHEL-09-411020: CREATE_HOME as configured in /etc/login.defs (null when missing or commented out) | R9: RHEL-09-411020 |
-| `login_defs.ENCRYPT_METHOD` | string | _str | R9 OL9 OL8 R10 | `"SHA512"` | RHEL-09-611140: ENCRYPT_METHOD as configured in /etc/login.defs (null when missing or commented out) | R9: RHEL-09-611140<br>OL9: OL09-00-001055<br>OL8: OL08-00-010110<br>R10: RHEL-10-600740 |
-| `login_defs.FAIL_DELAY` | number | _num | R9 | `4` | RHEL-09-412050: FAIL_DELAY as configured in /etc/login.defs (null when missing or commented out) | R9: RHEL-09-412050 |
-| `login_defs.UMASK` | string | _str | R9 | `"077"` | RHEL-09-412065: UMASK as configured in /etc/login.defs, a string so the leading zero survives (null when missing or commented out) | R9: RHEL-09-412065 |
-| `logind_conf.StopIdleSessionSec` | number/string | _str | R9 | `"600"` | RHEL-09-412080: effective (last uncommented) StopIdleSessionSec from systemd-analyze cat-config systemd/logind.conf; a cloud-hosted system … | R9: RHEL-09-412080 |
+| `libuser_conf.defaults.crypt_style` | string | _str | AL9 | `"sha512"` | ALMA-09-037310: input.libuser_conf.defaults.crypt_style: uncommented crypt_style of the [defaults] section of /etc/libuser.conf | R9: RHEL-09-611135<br>AL9: ALMA-09-037310 |
+| `limits_conf.core` | array of object |  | R9 AL9 | `[{"domain": "*", "type": "hard", "value": "0"}]` | RHEL-09-213095: uncommented core items found by grep -rs core /etc/security/limits.conf /etc/security/limits.d/*.conf: [{domain, type, valu… | R9: RHEL-09-213095<br>AL9: ALMA-09-011240 |
+| `limits_conf.core[].domain` | string |  |  | `"*"` |  | R9: RHEL-09-213095<br>AL9: ALMA-09-011240 |
+| `limits_conf.core[].type` | string |  |  | `"hard"` |  | R9: RHEL-09-213095<br>AL9: ALMA-09-011240 |
+| `limits_conf.core[].value` | number/string |  |  | `"0"` |  | R9: RHEL-09-213095<br>AL9: ALMA-09-011240 |
+| `limits_maxlogins` | array of object |  | R9 AL9 | `[{"file": "/etc/security/limits.conf", "domain": "*", "type…` | RHEL-09-412040: uncommented maxlogins items of /etc/security/limits.conf and limits.d/*.conf: [{file, domain, type, value}] (value: a JSON … | R9: RHEL-09-412040<br>AL9: ALMA-09-001010 |
+| `limits_maxlogins[].domain` | string |  |  | `"*"` |  | R9: RHEL-09-412040<br>AL9: ALMA-09-001010 |
+| `limits_maxlogins[].file` | string |  |  | `"/etc/security/limits.conf"` |  | R9: RHEL-09-412040<br>AL9: ALMA-09-001010 |
+| `limits_maxlogins[].type` | string |  |  | `"hard"` |  | R9: RHEL-09-412040<br>AL9: ALMA-09-001010 |
+| `limits_maxlogins[].value` | number |  |  | `10` |  | R9: RHEL-09-412040<br>AL9: ALMA-09-001010 |
+| `local_accounts_with_empty_passwords` | array |  | R9 OL9 OL8 R10 AL9 | `[]` | RHEL-09-611155: accounts whose /etc/shadow password field is empty (awk -F: '!$2 {print $1}' /etc/shadow) | R9: RHEL-09-611155<br>OL9: OL09-00-001130<br>OL8: OL08-00-010121<br>R10: RHEL-10-600460<br>AL9: ALMA-09-015860 |
+| `local_interactive_users` | array of string |  | R9 AL9 | `[]` | RHEL-09-411095: local interactive accounts in /etc/passwd (UID >= 1000, interactive shell); the comparison with the authorized list is an a… | R9: RHEL-09-411095<br>AL9: ALMA-09-017950 |
+| `login_banner.issue` | string | _str | R9 OL9 OL8 R10 AL9 | `"You are accessing a U.S. Government (USG) Information Syst…` | RHEL-09-211020: content of /etc/issue, compared with the banner text in the check (whitespace runs collapsed) | R9: RHEL-09-211020<br>OL9: OL09-00-000090<br>OL8: OL08-00-010060<br>R10: RHEL-10-700040<br>AL9: ALMA-09-008710 |
+| `login_defs.CREATE_HOME` | string | _kw | R9 AL9 | `"yes"` | RHEL-09-411020: CREATE_HOME as configured in /etc/login.defs (null when missing or commented out) | R9: RHEL-09-411020<br>AL9: ALMA-09-014540 |
+| `login_defs.ENCRYPT_METHOD` | string | _str | R9 OL9 OL8 R10 AL9 | `"SHA512"` | RHEL-09-611140: ENCRYPT_METHOD as configured in /etc/login.defs (null when missing or commented out) | R9: RHEL-09-611140<br>OL9: OL09-00-001055<br>OL8: OL08-00-010110<br>R10: RHEL-10-600740<br>AL9: ALMA-09-037420 |
+| `login_defs.FAIL_DELAY` | number | _num | R9 AL9 | `4` | RHEL-09-412050: FAIL_DELAY as configured in /etc/login.defs (null when missing or commented out) | R9: RHEL-09-412050<br>AL9: ALMA-09-015640 |
+| `login_defs.UMASK` | string | _str | R9 AL9 | `"077"` | RHEL-09-412065: UMASK as configured in /etc/login.defs, a string so the leading zero survives (null when missing or commented out) | R9: RHEL-09-412065<br>AL9: ALMA-09-017620 |
+| `logind_conf.StopIdleSessionSec` | number/string | _str | R9 AL9 | `"600"` | RHEL-09-412080: effective (last uncommented) StopIdleSessionSec from systemd-analyze cat-config systemd/logind.conf; a cloud-hosted system … | R9: RHEL-09-412080<br>AL9: ALMA-09-040500 |
 | `mail_aliases.postmaster` | string | _str | R9 | `"root"` | RHEL-09-252060: the value of the uncommented postmaster entry of /etc/aliases (grep "postmaster:\s*root$"; null when there is none) | R9: RHEL-09-252060 |
-| `modprobe` | object |  |  |  |  | R9: RHEL-09-213045, RHEL-09-213050, RHEL-09-213055, RHEL-09-213060, RHEL-09-213065 … (+3)<br>OL9: OL09-00-000046, OL09-00-000047<br>OL8: OL08-00-040026, OL08-00-040080, OL08-00-040111<br>R10: RHEL-10-700850, RHEL-10-700860 |
-| `modprobe.atm` | object |  | R9 |  | RHEL-09-213045: uncommented modprobe lines for atm: input.modprobe["atm"] = {install: <command>, blacklisted: bool} | R9: RHEL-09-213045 |
-| `modprobe.atm.blacklisted` | boolean |  |  | `true` |  | R9: RHEL-09-213045 |
-| `modprobe.atm.install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-213045 |
-| `modprobe.bluetooth` | object |  | R9 OL9 OL8 R10 |  | RHEL-09-291035: uncommented modprobe lines for bluetooth: input.modprobe["bluetooth"] = {install: <command>, blacklisted: bool} | R9: RHEL-09-291035<br>OL9: OL09-00-000046<br>OL8: OL08-00-040111<br>R10: RHEL-10-700860 |
-| `modprobe.bluetooth.blacklisted` | boolean |  |  | `true` |  | R9: RHEL-09-291035<br>OL9: OL09-00-000046<br>OL8: OL08-00-040111<br>R10: RHEL-10-700860 |
-| `modprobe.bluetooth.install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-291035<br>OL9: OL09-00-000046<br>OL8: OL08-00-040111<br>R10: RHEL-10-700860 |
-| `modprobe.can` | object |  | R9 |  | RHEL-09-213050: uncommented modprobe lines for can: input.modprobe["can"] = {install: <command>, blacklisted: bool} | R9: RHEL-09-213050 |
-| `modprobe.can.blacklisted` | boolean |  |  | `true` |  | R9: RHEL-09-213050 |
-| `modprobe.can.install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-213050 |
+| `modprobe` | object |  |  |  |  | R9: RHEL-09-213045, RHEL-09-213050, RHEL-09-213055, RHEL-09-213060, RHEL-09-213065 … (+3)<br>OL9: OL09-00-000046, OL09-00-000047<br>OL8: OL08-00-040026, OL08-00-040080, OL08-00-040111<br>R10: RHEL-10-700850, RHEL-10-700860<br>AL9: ALMA-09-029610, ALMA-09-029720, ALMA-09-029830, ALMA-09-030050, ALMA-09-030270, ALMA-09-031370 |
+| `modprobe.atm` | object |  | R9 AL9 |  | RHEL-09-213045: uncommented modprobe lines for atm: input.modprobe["atm"] = {install: <command>, blacklisted: bool} | R9: RHEL-09-213045<br>AL9: ALMA-09-029610 |
+| `modprobe.atm.blacklisted` | boolean |  |  | `true` |  | R9: RHEL-09-213045<br>AL9: ALMA-09-029610 |
+| `modprobe.atm.install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-213045<br>AL9: ALMA-09-029610 |
+| `modprobe.bluetooth` | object |  | R9 OL9 OL8 R10 AL9 |  | RHEL-09-291035: uncommented modprobe lines for bluetooth: input.modprobe["bluetooth"] = {install: <command>, blacklisted: bool} | R9: RHEL-09-291035<br>OL9: OL09-00-000046<br>OL8: OL08-00-040111<br>R10: RHEL-10-700860<br>AL9: ALMA-09-029720 |
+| `modprobe.bluetooth.blacklisted` | boolean |  |  | `true` |  | R9: RHEL-09-291035<br>OL9: OL09-00-000046<br>OL8: OL08-00-040111<br>R10: RHEL-10-700860<br>AL9: ALMA-09-029720 |
+| `modprobe.bluetooth.install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-291035<br>OL9: OL09-00-000046<br>OL8: OL08-00-040111<br>R10: RHEL-10-700860<br>AL9: ALMA-09-029720 |
+| `modprobe.can` | object |  | R9 AL9 |  | RHEL-09-213050: uncommented modprobe lines for can: input.modprobe["can"] = {install: <command>, blacklisted: bool} | R9: RHEL-09-213050<br>AL9: ALMA-09-029830 |
+| `modprobe.can.blacklisted` | boolean |  |  | `true` |  | R9: RHEL-09-213050<br>AL9: ALMA-09-029830 |
+| `modprobe.can.install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-213050<br>AL9: ALMA-09-029830 |
 | `modprobe.cramfs` | object |  | R9 |  | RHEL-09-231195: uncommented modprobe lines for cramfs: input.modprobe["cramfs"] = {install: <command>, blacklisted: bool} | R9: RHEL-09-231195 |
-| `modprobe.cramfs.blacklisted` | boolean |  |  | `true` |  | R9: RHEL-09-231195 |
-| `modprobe.cramfs.install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-231195 |
+| `modprobe.cramfs.blacklisted` | boolean |  | AL9 | `true` | ALMA-09-029940: input.modprobe["cramfs"].blacklisted: an uncommented blacklist cramfs line (grep cramfs /etc/modprobe.conf /etc/modprobe.d/… | R9: RHEL-09-231195<br>AL9: ALMA-09-029940 |
+| `modprobe.cramfs.install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-231195<br>AL9: ALMA-09-029940 |
 | `modprobe["firewire-core"]` | object |  | R9 OL9 OL8 |  | RHEL-09-213055: uncommented modprobe lines for firewire-core: input.modprobe["firewire-core"] = {install: <command>, blacklisted: bool} | R9: RHEL-09-213055<br>OL9: OL09-00-000042<br>OL8: OL08-00-040026 |
 | `modprobe["firewire-core"].blacklisted` | boolean |  |  | `true` |  | R9: RHEL-09-213055<br>OL9: OL09-00-000042<br>OL8: OL08-00-040026 |
 | `modprobe["firewire-core"].install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-213055<br>OL9: OL09-00-000042<br>OL8: OL08-00-040026 |
-| `modprobe.sctp` | object |  | R9 |  | RHEL-09-213060: uncommented modprobe lines for sctp: input.modprobe["sctp"] = {install: <command>, blacklisted: bool} | R9: RHEL-09-213060 |
-| `modprobe.sctp.blacklisted` | boolean |  |  | `true` |  | R9: RHEL-09-213060 |
-| `modprobe.sctp.install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-213060 |
-| `modprobe.tipc` | object |  | R9 |  | RHEL-09-213065: uncommented modprobe lines for tipc: input.modprobe["tipc"] = {install: <command>, blacklisted: bool} | R9: RHEL-09-213065 |
-| `modprobe.tipc.blacklisted` | boolean |  |  | `true` |  | R9: RHEL-09-213065 |
-| `modprobe.tipc.install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-213065 |
-| `modprobe["usb-storage"]` | object |  | R9 OL9 OL8 R10 |  | RHEL-09-291010: uncommented modprobe lines for usb-storage: input.modprobe["usb-storage"] = {install: <command>, blacklisted: bool} | R9: RHEL-09-291010<br>OL9: OL09-00-000047<br>OL8: OL08-00-040080<br>R10: RHEL-10-700850 |
-| `modprobe["usb-storage"].blacklisted` | boolean |  |  | `true` |  | R9: RHEL-09-291010<br>OL9: OL09-00-000047<br>OL8: OL08-00-040080<br>R10: RHEL-10-700850 |
-| `modprobe["usb-storage"].install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-291010<br>OL9: OL09-00-000047<br>OL8: OL08-00-040080<br>R10: RHEL-10-700850 |
-| `named.include_lines` | array of string |  | R9 | `["include \"/etc/crypto-policies/back-ends/bind.config\";"]` | RHEL-09-672050: input.packages.bind; the lines of /etc/named.conf that contain include (grep include), with the file name prefix removed | R9: RHEL-09-672050 |
-| `networkmanager.main.dns` | string | _str | R9 | `"none"` | RHEL-09-252040: dns key under [main] in NetworkManager --print-config (null when the key does not exist) | R9: RHEL-09-252040 |
+| `modprobe.sctp` | object |  | R9 AL9 |  | RHEL-09-213060: uncommented modprobe lines for sctp: input.modprobe["sctp"] = {install: <command>, blacklisted: bool} | R9: RHEL-09-213060<br>AL9: ALMA-09-030050 |
+| `modprobe.sctp.blacklisted` | boolean |  |  | `true` |  | R9: RHEL-09-213060<br>AL9: ALMA-09-030050 |
+| `modprobe.sctp.install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-213060<br>AL9: ALMA-09-030050 |
+| `modprobe.squashfs.blacklisted` | boolean |  | AL9 | `true` | ALMA-09-030160: input.modprobe["squashfs"].blacklisted: an uncommented blacklist squashfs line (grep squashfs /etc/modprobe.conf /etc/modpr… | AL9: ALMA-09-030160 |
+| `modprobe.squashfs.install` | string |  |  | `"/bin/false"` |  | AL9: ALMA-09-030160 |
+| `modprobe.tipc` | object |  | R9 AL9 |  | RHEL-09-213065: uncommented modprobe lines for tipc: input.modprobe["tipc"] = {install: <command>, blacklisted: bool} | R9: RHEL-09-213065<br>AL9: ALMA-09-030270 |
+| `modprobe.tipc.blacklisted` | boolean |  |  | `true` |  | R9: RHEL-09-213065<br>AL9: ALMA-09-030270 |
+| `modprobe.tipc.install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-213065<br>AL9: ALMA-09-030270 |
+| `modprobe.udf.blacklisted` | boolean |  | AL9 | `true` | ALMA-09-030380: input.modprobe["udf"].blacklisted: an uncommented blacklist udf line (grep udf /etc/modprobe.conf /etc/modprobe.d/*) | AL9: ALMA-09-030380 |
+| `modprobe.udf.install` | string |  |  | `"/bin/false"` |  | AL9: ALMA-09-030380 |
+| `modprobe["usb-storage"]` | object |  | R9 OL9 OL8 R10 AL9 |  | RHEL-09-291010: uncommented modprobe lines for usb-storage: input.modprobe["usb-storage"] = {install: <command>, blacklisted: bool} | R9: RHEL-09-291010<br>OL9: OL09-00-000047<br>OL8: OL08-00-040080<br>R10: RHEL-10-700850<br>AL9: ALMA-09-031370 |
+| `modprobe["usb-storage"].blacklisted` | boolean |  |  | `true` |  | R9: RHEL-09-291010<br>OL9: OL09-00-000047<br>OL8: OL08-00-040080<br>R10: RHEL-10-700850<br>AL9: ALMA-09-031370 |
+| `modprobe["usb-storage"].install` | string |  |  | `"/bin/false"` |  | R9: RHEL-09-291010<br>OL9: OL09-00-000047<br>OL8: OL08-00-040080<br>R10: RHEL-10-700850<br>AL9: ALMA-09-031370 |
+| `named.include_lines` | array of string |  | R9 AL9 | `["include \"/etc/crypto-policies/back-ends/bind.config\";"]` | RHEL-09-672050: input.packages.bind; the lines of /etc/named.conf that contain include (grep include), with the file name prefix removed | R9: RHEL-09-672050<br>AL9: ALMA-09-043140 |
+| `networkmanager.main.dns` | string | _str | R9 AL9 | `"none"` | RHEL-09-252040: dns key under [main] in NetworkManager --print-config (null when the key does not exist) | R9: RHEL-09-252040<br>AL9: ALMA-09-023560 |
 | `opensc.card_drivers` | string |  | R9 | `"cac"` | RHEL-09-611160: output of opensc-tool --get-conf-entry app:default:card_drivers (comma-separated drivers; empty string when no line is retu… | R9: RHEL-09-611160 |
-| `openssh_config.Ciphers` | string |  | R9 | `"aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,a…` | RHEL-09-255064: Ciphers line of /etc/crypto-policies/back-ends/openssh.config (the SSH client back-end; null when missing or commented out) | R9: RHEL-09-255064 |
-| `openssh_config.MACs` | string |  | R9 | `"hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.co…` | RHEL-09-255070: MACs line of /etc/crypto-policies/back-ends/openssh.config (the SSH client back-end; null when missing or commented out) | R9: RHEL-09-255070 |
-| `opensshserver_config.Ciphers` | string |  | R9 OL9 OL8 R10 | `"aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,a…` | RHEL-09-255065: Ciphers line of /etc/crypto-policies/back-ends/opensshserver.config (not sshd_config) | R9: RHEL-09-255065<br>OL9: OL09-00-000254<br>OL8: OL08-00-010291<br>R10: RHEL-10-300040 |
-| `opensshserver_config.MACs` | string |  | R9 OL9 OL8 R10 | `"hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.co…` | RHEL-09-255075: MACs line of /etc/crypto-policies/back-ends/opensshserver.config (not sshd_config) | R9: RHEL-09-255075<br>OL9: OL09-00-000255<br>OL8: OL08-00-010290<br>R10: RHEL-10-300060 |
-| `openssl_cnf.lines` | array of string |  | R9 OL9 OL8 R10 | `["[ crypto_policy ]", ".include = /etc/crypto-policies/back…` | RHEL-09-672055: the lines of /etc/pki/tls/openssl.cnf must include the crypto-policy opensslcnf.config back-end | R9: RHEL-09-672055<br>OL9: OL09-00-002424<br>OL8: OL08-00-010293<br>R10: RHEL-10-300085 |
+| `openssh_config.Ciphers` | string |  | R9 AL9 | `"aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,a…` | RHEL-09-255064: Ciphers line of /etc/crypto-policies/back-ends/openssh.config (the SSH client back-end; null when missing or commented out) | R9: RHEL-09-255064<br>AL9: ALMA-09-002990 |
+| `openssh_config.MACs` | string |  | R9 AL9 | `"hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.co…` | RHEL-09-255070: MACs line of /etc/crypto-policies/back-ends/openssh.config (the SSH client back-end; null when missing or commented out) | R9: RHEL-09-255070<br>AL9: ALMA-09-003210 |
+| `opensshserver_config.Ciphers` | string |  | R9 OL9 OL8 R10 AL9 | `"aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,a…` | RHEL-09-255065: Ciphers line of /etc/crypto-policies/back-ends/opensshserver.config (not sshd_config) | R9: RHEL-09-255065<br>OL9: OL09-00-000254<br>OL8: OL08-00-010291<br>R10: RHEL-10-300040<br>AL9: ALMA-09-003320 |
+| `opensshserver_config.MACs` | string |  | R9 OL9 OL8 R10 AL9 | `"hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.co…` | RHEL-09-255075: MACs line of /etc/crypto-policies/back-ends/opensshserver.config (not sshd_config) | R9: RHEL-09-255075<br>OL9: OL09-00-000255<br>OL8: OL08-00-010290<br>R10: RHEL-10-300060<br>AL9: ALMA-09-003540 |
+| `openssl_cnf.lines` | array of string |  | R9 OL9 OL8 R10 AL9 | `["[ crypto_policy ]", ".include = /etc/crypto-policies/back…` | RHEL-09-672055: the lines of /etc/pki/tls/openssl.cnf must include the crypto-policy opensslcnf.config back-end | R9: RHEL-09-672055<br>OL9: OL09-00-002424<br>OL8: OL08-00-010293<br>R10: RHEL-10-300085<br>AL9: ALMA-09-003980 |
 | `oracle_release_key_file.fingerprints` | array of string |  | OL9 OL8 | `["3E6D 826D 3FBA B389 C2F3  8E34 BC4D 06A0 8D8B 756F", "982…` | OL09-00-000499: input.rpm_gpg_pubkeys: rpm -q --queryformat "%{SUMMARY}" gpg-pubkey; input.oracle_release_key_file.fingerprints: gpg --with… | OL9: OL09-00-000499<br>OL8: OL08-00-010019 |
+| `os_release.almalinux_release` | string | _str | AL9 | `"AlmaLinux release 9.6 (Sage Margay)"` | ALMA-09-045125: input.os_release.almalinux_release: cat /etc/almalinux-release; vendor support is a lifecycle fact the facts cannot decide,… | AL9: ALMA-09-045125 |
 | `os_release.redhat_release` | string | _str | R9 | `"Red Hat Enterprise Linux release 9.6 (Plow)"` | RHEL-09-211010: content of /etc/redhat-release; whether that minor release is still supported is an attestation (the supported set changes … | R9: RHEL-09-211010 |
 | `os_release.version_id` | string | _str |  | `"8.1"` |  | OL8: OL08-00-020011, OL08-00-020013 |
-| `packages.aide` | boolean |  | R9 OL9 OL8 R10 | `true` | RHEL-09-651015: the cron lines that run AIDE (input.aide.schedule) and how their results reach the SA | R9: RHEL-09-651010, RHEL-09-651015, RHEL-09-651025<br>OL9: OL09-00-000300, OL09-00-000301<br>OL8: OL08-00-010360<br>R10: RHEL-10-200630, RHEL-10-200633 |
-| `packages["audispd-plugins"]` | boolean |  | R9 | `true` | RHEL-09-653130: dnf list --installed audispd-plugins (input.packages["audispd-plugins"]) | R9: RHEL-09-653130 |
-| `packages.audit` | boolean |  | R9 | `true` | RHEL-09-653010: audit package installed (dnf list --installed audit) | R9: RHEL-09-653010 |
-| `packages.autofs` | boolean |  |  | `false` |  | OL8: OL08-00-040070<br>R10: RHEL-10-701210 |
-| `packages.bind` | boolean |  | R9 | `true` | RHEL-09-672050: input.packages.bind; the lines of /etc/named.conf that contain include (grep include), with the file name prefix removed | R9: RHEL-09-672050 |
-| `packages.chrony` | boolean |  | R9 | `true` | RHEL-09-252010: input.packages.chrony (dnf list --installed chrony) | R9: RHEL-09-252010 |
-| `packages["crypto-policies"]` | boolean |  | R9 | `true` | RHEL-09-215100: the crypto-policies package must be installed (dnf list --installed crypto-policies) | R9: RHEL-09-215100 |
-| `packages.fapolicyd` | boolean |  | R9 | `true` | RHEL-09-433010: fapolicyd package installed (dnf list --installed fapolicyd) | R9: RHEL-09-433010 |
-| `packages.firewalld` | boolean |  | R9 OL9 | `true` | RHEL-09-251010: input.packages.firewalld (dnf list --installed firewalld) | R9: RHEL-09-251010<br>OL9: OL09-00-000220 |
-| `packages["gnutls-utils"]` | boolean |  | R9 | `true` | RHEL-09-215080: the gnutls-utils package must be installed (dnf list --installed gnutls-utils) | R9: RHEL-09-215080 |
-| `packages.gssproxy` | boolean |  | R9 | `false` | RHEL-09-215045: the gssproxy package must not be installed (dnf list --installed gssproxy); Not Applicable on input.attest.rhel_09_215045_n… | R9: RHEL-09-215045 |
-| `packages.iprutils` | boolean |  | R9 | `false` | RHEL-09-215050: the iprutils package must not be installed (dnf list --installed iprutils) | R9: RHEL-09-215050 |
-| `packages.libreswan` | boolean |  | R9 | `true` | RHEL-09-252065: libreswan package installed (dnf list --installed libreswan); no operational need is Not Applicable (attested) | R9: RHEL-09-252065, RHEL-09-671020 |
+| `packages.aide` | boolean |  | R9 OL9 OL8 R10 AL9 | `true` | RHEL-09-651015: the cron lines that run AIDE (input.aide.schedule) and how their results reach the SA | R9: RHEL-09-651010, RHEL-09-651015, RHEL-09-651025<br>OL9: OL09-00-000300, OL09-00-000301<br>OL8: OL08-00-010360<br>R10: RHEL-10-200630, RHEL-10-200633<br>AL9: ALMA-09-045340, ALMA-09-045450, ALMA-09-056890 |
+| `packages["audispd-plugins"]` | boolean |  | R9 AL9 | `true` | RHEL-09-653130: dnf list --installed audispd-plugins (input.packages["audispd-plugins"]) | R9: RHEL-09-653130<br>AL9: ALMA-09-052160 |
+| `packages.audit` | boolean |  | R9 AL9 | `true` | RHEL-09-653010: audit package installed (dnf list --installed audit) | R9: RHEL-09-653010<br>AL9: ALMA-09-047100 |
+| `packages.autofs` | boolean |  | AL9 | `false` | ALMA-09-035550: input.packages.autofs (dnf list --installed autofs); not installed is Not Applicable | OL8: OL08-00-040070<br>R10: RHEL-10-701210<br>AL9: ALMA-09-035550 |
+| `packages.avahi` | boolean |  | AL9 | `false` | ALMA-09-031260: input.packages[<name>]: installed (dnf list --installed <name>) | AL9: ALMA-09-031260 |
+| `packages.bind` | boolean |  | R9 AL9 | `true` | RHEL-09-672050: input.packages.bind; the lines of /etc/named.conf that contain include (grep include), with the file name prefix removed | R9: RHEL-09-672050<br>AL9: ALMA-09-043140 |
+| `packages.chrony` | boolean |  | R9 AL9 | `true` | RHEL-09-252010: input.packages.chrony (dnf list --installed chrony) | R9: RHEL-09-252010<br>AL9: ALMA-09-055240 |
+| `packages["crypto-policies"]` | boolean |  | R9 AL9 | `true` | RHEL-09-215100: the crypto-policies package must be installed (dnf list --installed crypto-policies) | R9: RHEL-09-215100<br>AL9: ALMA-09-039840 |
+| `packages.cups` | boolean |  | AL9 | `false` | ALMA-09-029390: input.packages[<name>]: installed (dnf list --installed <name>) | AL9: ALMA-09-029390 |
+| `packages.fapolicyd` | boolean |  | R9 AL9 | `true` | RHEL-09-433010: fapolicyd package installed (dnf list --installed fapolicyd) | R9: RHEL-09-433010<br>AL9: ALMA-09-028400 |
+| `packages.firewalld` | boolean |  | R9 OL9 AL9 | `true` | RHEL-09-251010: input.packages.firewalld (dnf list --installed firewalld) | R9: RHEL-09-251010<br>OL9: OL09-00-000220<br>AL9: ALMA-09-031700 |
+| `packages.ftp` | boolean |  | AL9 | `false` | ALMA-09-037750: rpm -qa \| grep ftp: the check names the vsftpd server and the ftp client packages | AL9: ALMA-09-037750 |
+| `packages["gnutls-utils"]` | boolean |  | R9 AL9 | `true` | RHEL-09-215080: the gnutls-utils package must be installed (dnf list --installed gnutls-utils) | R9: RHEL-09-215080<br>AL9: ALMA-09-022240 |
+| `packages.gssproxy` | boolean |  | R9 AL9 | `false` | RHEL-09-215045: the gssproxy package must not be installed (dnf list --installed gssproxy); Not Applicable on input.attest.rhel_09_215045_n… | R9: RHEL-09-215045<br>AL9: ALMA-09-029500 |
+| `packages.iprutils` | boolean |  | R9 AL9 | `false` | RHEL-09-215050: the iprutils package must not be installed (dnf list --installed iprutils) | R9: RHEL-09-215050<br>AL9: ALMA-09-028730 |
+| `packages.libreswan` | boolean |  | R9 AL9 | `true` | RHEL-09-252065: libreswan package installed (dnf list --installed libreswan); no operational need is Not Applicable (attested) | R9: RHEL-09-252065, RHEL-09-671020<br>AL9: ALMA-09-003870, ALMA-09-039510 |
 | `packages.libuser` | boolean |  | R9 | `true` | RHEL-09-611135: uncommented crypt_style of the [defaults] section of /etc/libuser.conf, read when libuser is installed; not installed is No… | R9: RHEL-09-611135 |
-| `packages["nfs-utils"]` | boolean |  | R9 OL9 R10 | `false` | RHEL-09-215025: the nfs-utils package must not be installed (dnf list --installed nfs-utils) | R9: RHEL-09-215025<br>OL9: OL09-00-000100<br>R10: RHEL-10-200010 |
+| `packages["nfs-utils"]` | boolean |  | R9 OL9 R10 AL9 | `false` | RHEL-09-215025: the nfs-utils package must not be installed (dnf list --installed nfs-utils) | R9: RHEL-09-215025<br>OL9: OL09-00-000100<br>R10: RHEL-10-200010<br>AL9: ALMA-09-030600 |
 | `packages["nss-tools"]` | boolean |  | R9 | `true` | RHEL-09-215085: the nss-tools package must be installed (dnf list --installed nss-tools) | R9: RHEL-09-215085 |
-| `packages.opensc` | boolean |  | R9 | `true` | RHEL-09-611185: opensc package installed (dnf list --installed opensc) | R9: RHEL-09-611185 |
-| `packages["openssh-clients"]` | boolean |  | R9 | `true` | RHEL-09-255020: openssh-clients package installed (dnf list --installed openssh-clients) | R9: RHEL-09-255020 |
-| `packages["openssh-server"]` | boolean |  | R9 | `true` | RHEL-09-255010: openssh-server package installed (dnf list --installed openssh-server) | R9: RHEL-09-255010 |
-| `packages["openssl-pkcs11"]` | boolean |  | R9 | `true` | RHEL-09-215075: the openssl-pkcs11 package must be installed (dnf list --installed openssl-pkcs11); Not Applicable on input.attest.rhel_09_… | R9: RHEL-09-215075 |
-| `packages["pcsc-lite"]` | boolean |  | R9 | `true` | RHEL-09-611175: pcsc-lite package installed (dnf list --installed pcsc-lite); an approved alternate MFA method is Not Applicable | R9: RHEL-09-611175 |
-| `packages.policycoreutils` | boolean |  | R9 | `true` | RHEL-09-431025: policycoreutils package installed (dnf list --installed policycoreutils) | R9: RHEL-09-431025 |
-| `packages["policycoreutils-python-utils"]` | boolean |  | R9 | `true` | RHEL-09-431030: policycoreutils-python-utils package installed (dnf list --installed policycoreutils-python-utils) | R9: RHEL-09-431030 |
-| `packages.postfix` | boolean |  | R9 | `true` | RHEL-09-215101: the postfix package must be installed (dnf list --installed postfix); Not Applicable on input.attest.rhel_09_215101_other_n… | R9: RHEL-09-215101, RHEL-09-252050 |
-| `packages["rng-tools"]` | boolean |  | R9 | `true` | RHEL-09-215090: the rng-tools package must be installed (dnf list --installed rng-tools) | R9: RHEL-09-215090 |
-| `packages.rsyslog` | boolean |  | R9 OL9 OL8 R10 | `true` | RHEL-09-652010: rsyslog package installed | R9: RHEL-09-652010<br>OL9: OL09-00-000350<br>OL8: OL08-00-030670<br>R10: RHEL-10-200640 |
-| `packages["rsyslog-gnutls"]` | boolean |  | R9 | `true` | RHEL-09-652015: rsyslog-gnutls package installed (dnf list --installed rsyslog-gnutls) | R9: RHEL-09-652015 |
-| `packages["s-nail"]` | boolean |  | R9 | `true` | RHEL-09-215095: the s-nail package must be installed (dnf list --installed s-nail) | R9: RHEL-09-215095 |
-| `packages.sendmail` | boolean |  | R9 OL8 | `false` | RHEL-09-215020: the sendmail package must not be installed (dnf list --installed sendmail) | R9: RHEL-09-215020<br>OL8: OL08-00-040002 |
+| `packages.opensc` | boolean |  | R9 AL9 | `true` | RHEL-09-611185: opensc package installed (dnf list --installed opensc) | R9: RHEL-09-611185<br>AL9: ALMA-09-033350 |
+| `packages["openssh-clients"]` | boolean |  | R9 AL9 | `true` | RHEL-09-255020: openssh-clients package installed (dnf list --installed openssh-clients) | R9: RHEL-09-255020<br>AL9: ALMA-09-042700 |
+| `packages["openssh-server"]` | boolean |  | R9 AL9 | `true` | RHEL-09-255010: openssh-server package installed (dnf list --installed openssh-server) | R9: RHEL-09-255010<br>AL9: ALMA-09-042920 |
+| `packages["openssl-pkcs11"]` | boolean |  | R9 AL9 | `true` | RHEL-09-215075: the openssl-pkcs11 package must be installed (dnf list --installed openssl-pkcs11); Not Applicable on input.attest.rhel_09_… | R9: RHEL-09-215075<br>AL9: ALMA-09-034010 |
+| `packages["pcsc-lite"]` | boolean |  | R9 AL9 | `true` | RHEL-09-611175: pcsc-lite package installed (dnf list --installed pcsc-lite); an approved alternate MFA method is Not Applicable | R9: RHEL-09-611175<br>AL9: ALMA-09-033570 |
+| `packages.policycoreutils` | boolean |  | R9 AL9 | `true` | RHEL-09-431025: policycoreutils package installed (dnf list --installed policycoreutils) | R9: RHEL-09-431025<br>AL9: ALMA-09-042040 |
+| `packages["policycoreutils-python-utils"]` | boolean |  | R9 AL9 | `true` | RHEL-09-431030: policycoreutils-python-utils package installed (dnf list --installed policycoreutils-python-utils) | R9: RHEL-09-431030<br>AL9: ALMA-09-024440 |
+| `packages.postfix` | boolean |  | R9 AL9 | `true` | RHEL-09-215101: the postfix package must be installed (dnf list --installed postfix); Not Applicable on input.attest.rhel_09_215101_other_n… | R9: RHEL-09-215101, RHEL-09-252050<br>AL9: ALMA-09-006845, ALMA-09-019490, ALMA-09-053920 |
+| `packages.quagga` | boolean |  | AL9 | `false` | ALMA-09-028840: input.packages[<name>]: installed (dnf list --installed <name>) | AL9: ALMA-09-028840 |
+| `packages["rng-tools"]` | boolean |  | R9 AL9 | `true` | RHEL-09-215090: the rng-tools package must be installed (dnf list --installed rng-tools) | R9: RHEL-09-215090<br>AL9: ALMA-09-024660 |
+| `packages.rsh` | boolean |  | AL9 | `false` | ALMA-09-030710: input.packages[<name>]: installed (dnf list --installed <name>) | AL9: ALMA-09-030710 |
+| `packages.rsyslog` | boolean |  | R9 OL9 OL8 R10 AL9 | `true` | RHEL-09-652010: rsyslog package installed | R9: RHEL-09-652010<br>OL9: OL09-00-000350<br>OL8: OL08-00-030670<br>R10: RHEL-10-200640<br>AL9: ALMA-09-052930 |
+| `packages["rsyslog-gnutls"]` | boolean |  | R9 AL9 | `true` | RHEL-09-652015: rsyslog-gnutls package installed (dnf list --installed rsyslog-gnutls) | R9: RHEL-09-652015<br>AL9: ALMA-09-039620 |
+| `packages["s-nail"]` | boolean |  | R9 AL9 | `true` | RHEL-09-215095: the s-nail package must be installed (dnf list --installed s-nail) | R9: RHEL-09-215095<br>AL9: ALMA-09-009260 |
+| `packages.sendmail` | boolean |  | R9 OL8 AL9 | `false` | RHEL-09-215020: the sendmail package must not be installed (dnf list --installed sendmail) | R9: RHEL-09-215020<br>OL8: OL08-00-040002<br>AL9: ALMA-09-028950 |
 | `packages["subscription-manager"]` | boolean |  | R9 | `true` | RHEL-09-215010: the subscription-manager package must be installed (dnf list --installed subscription-manager); Not Applicable on input.att… | R9: RHEL-09-215010 |
-| `packages.sudo` | boolean |  | R9 | `true` | RHEL-09-432010: sudo package installed (dnf list --installed sudo) | R9: RHEL-09-432010 |
-| `packages["telnet-server"]` | boolean |  | R9 OL9 OL8 R10 | `false` | RHEL-09-215040: the telnet-server package must not be installed (dnf list --installed telnet-server) | R9: RHEL-09-215040<br>OL9: OL09-00-000110<br>OL8: OL08-00-040000<br>R10: RHEL-10-200020 |
-| `packages["tftp-server"]` | boolean |  | R9 OL9 OL8 R10 | `true` | RHEL-09-215060: if tftp-server is installed, tftp.service ExecStart must carry -s; not installed is Not Applicable | R9: RHEL-09-215060<br>OL9: OL09-00-000135, OL09-00-002426<br>OL8: OL08-00-040190, OL08-00-040350<br>R10: RHEL-10-800310 |
-| `packages.tuned` | boolean |  | R9 OL9 | `false` | RHEL-09-215055: the tuned package must not be installed (dnf list --installed tuned) | R9: RHEL-09-215055<br>OL9: OL09-00-000125 |
-| `packages.usbguard` | boolean |  | R9 | `true` | RHEL-09-291015: usbguard package installed (dnf list installed usbguard); SA evidence of another blocking method is an attestation | R9: RHEL-09-291015 |
-| `packages.vsftpd` | boolean |  | R9 OL9 R10 | `false` | RHEL-09-215015: the vsftpd package must not be installed (input.packages.vsftpd == false) | R9: RHEL-09-215015<br>OL9: OL09-00-000130<br>R10: RHEL-10-200090 |
-| `packages["xorg-x11-server-common"]` | boolean |  | R9 | `false` | RHEL-09-215070: the xorg-x11-server-common package must not be installed (dnf list --installed xorg-x11-server-common) | R9: RHEL-09-215070 |
-| `pam.password_auth.pam_unix_password_lines` | array of string |  | R9 | `["password    sufficient    pam_unix.so sha512 shadow use_a…` | RHEL-09-671025: the lines of /etc/pam.d/password-auth that match ^password.*pam_unix.so (grep '^password.*pam_unix.so') | R9: RHEL-09-671025 |
-| `pam_d` | object |  |  |  |  | R9: RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 … (+5) |
-| `pam_d["password-auth"]` | array of string |  | R9 | `["auth required pam_env.so", "auth required pam_faillock.so…` | RHEL-09-611025: uncommented lines of /etc/pam.d/system-auth and /etc/pam.d/password-auth carrying nullok (case-insensitive) | R9: RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 … (+5) |
-| `pam_d.su` | array of string |  | R9 | `["auth sufficient pam_rootok.so", "auth required pam_wheel.…` | RHEL-09-432035: uncommented lines of /etc/pam.d/su (input.pam_d.su) naming pam_wheel.so | R9: RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035, RHEL-09-611040 … (+4) |
-| `pam_d.sudo` | array of string |  | R9 | `["auth include system-auth", "account include system-auth",…` | RHEL-09-611145: uncommented lines of /etc/pam.d/sudo (input.pam_d.sudo) naming pam_succeed_if | R9: RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035, RHEL-09-611040 … (+4) |
-| `pam_d["system-auth"]` | array of string |  | R9 | `["auth required pam_env.so", "auth required pam_faillock.so…` | RHEL-09-611025: uncommented lines of /etc/pam.d/system-auth and /etc/pam.d/password-auth carrying nullok (case-insensitive) | R9: RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 … (+5) |
+| `packages.sudo` | boolean |  | R9 AL9 | `true` | RHEL-09-432010: sudo package installed (dnf list --installed sudo) | R9: RHEL-09-432010<br>AL9: ALMA-09-006840 |
+| `packages.telnet` | boolean |  | AL9 | `false` | ALMA-09-037860: rpm -qa \| grep telnet: the check names the telnet-server server and the telnet client packages | AL9: ALMA-09-037860 |
+| `packages["telnet-server"]` | boolean |  | R9 OL9 OL8 R10 AL9 | `false` | RHEL-09-215040: the telnet-server package must not be installed (dnf list --installed telnet-server) | R9: RHEL-09-215040<br>OL9: OL09-00-000110<br>OL8: OL08-00-040000<br>R10: RHEL-10-200020<br>AL9: ALMA-09-037860 |
+| `packages.tftp` | boolean |  | AL9 | `false` | ALMA-09-029170: input.packages[<name>]: installed (dnf list --installed <name>) | AL9: ALMA-09-029170 |
+| `packages["tftp-server"]` | boolean |  | R9 OL9 OL8 R10 AL9 | `true` | RHEL-09-215060: if tftp-server is installed, tftp.service ExecStart must carry -s; not installed is Not Applicable | R9: RHEL-09-215060<br>OL9: OL09-00-000135, OL09-00-002426<br>OL8: OL08-00-040190, OL08-00-040350<br>R10: RHEL-10-800310<br>AL9: ALMA-09-021690 |
+| `packages.tuned` | boolean |  | R9 OL9 AL9 | `false` | RHEL-09-215055: the tuned package must not be installed (dnf list --installed tuned) | R9: RHEL-09-215055<br>OL9: OL09-00-000125<br>AL9: ALMA-09-030930 |
+| `packages.usbguard` | boolean |  | R9 AL9 | `true` | RHEL-09-291015: usbguard package installed (dnf list installed usbguard); SA evidence of another blocking method is an attestation | R9: RHEL-09-291015<br>AL9: ALMA-09-035210 |
+| `packages.vsftpd` | boolean |  | R9 OL9 R10 AL9 | `false` | RHEL-09-215015: the vsftpd package must not be installed (input.packages.vsftpd == false) | R9: RHEL-09-215015<br>OL9: OL09-00-000130<br>R10: RHEL-10-200090<br>AL9: ALMA-09-037750 |
+| `packages["xorg-x11-server-common"]` | boolean |  | R9 AL9 | `false` | RHEL-09-215070: the xorg-x11-server-common package must not be installed (dnf list --installed xorg-x11-server-common) | R9: RHEL-09-215070<br>AL9: ALMA-09-031040 |
+| `packages.ypserv` | boolean |  | AL9 | `false` | ALMA-09-031150: input.packages[<name>]: installed (dnf list --installed <name>) | AL9: ALMA-09-031150 |
+| `pam.password_auth.pam_unix_password_lines` | array of string |  | R9 AL9 | `["password    sufficient    pam_unix.so sha512 shadow use_a…` | RHEL-09-671025: the lines of /etc/pam.d/password-auth that match ^password.*pam_unix.so (grep '^password.*pam_unix.so') | R9: RHEL-09-671025<br>AL9: ALMA-09-037530 |
+| `pam_d` | object |  |  |  |  | R9: RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 … (+5)<br>AL9: ALMA-09-007830, ALMA-09-007940, ALMA-09-008380, ALMA-09-015750, ALMA-09-032140 … (+2) |
+| `pam_d["password-auth"]` | array of string |  | R9 AL9 | `["auth required pam_env.so", "auth required pam_faillock.so…` | RHEL-09-611025: uncommented lines of /etc/pam.d/system-auth and /etc/pam.d/password-auth carrying nullok (case-insensitive) | R9: RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 … (+5)<br>AL9: ALMA-09-007830, ALMA-09-007940, ALMA-09-008380, ALMA-09-015750, ALMA-09-032140 … (+2) |
+| `pam_d.su` | array of string |  | R9 AL9 | `["auth sufficient pam_rootok.so", "auth required pam_wheel.…` | RHEL-09-432035: uncommented lines of /etc/pam.d/su (input.pam_d.su) naming pam_wheel.so | R9: RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035, RHEL-09-611040 … (+4)<br>AL9: ALMA-09-007830, ALMA-09-007940, ALMA-09-015750, ALMA-09-032140, ALMA-09-032470, ALMA-09-037200 |
+| `pam_d.sudo` | array of string |  | R9 AL9 | `["auth include system-auth", "account include system-auth",…` | RHEL-09-611145: uncommented lines of /etc/pam.d/sudo (input.pam_d.sudo) naming pam_succeed_if | R9: RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035, RHEL-09-611040 … (+4)<br>AL9: ALMA-09-007830, ALMA-09-007940, ALMA-09-015750, ALMA-09-032140, ALMA-09-032470, ALMA-09-037200 |
+| `pam_d["system-auth"]` | array of string |  | R9 AL9 | `["auth required pam_env.so", "auth required pam_faillock.so…` | RHEL-09-611025: uncommented lines of /etc/pam.d/system-auth and /etc/pam.d/password-auth carrying nullok (case-insensitive) | R9: RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 … (+5)<br>AL9: ALMA-09-007830, ALMA-09-007940, ALMA-09-008380, ALMA-09-015750, ALMA-09-032140 … (+2) |
 | `password_policy.dcredit` | number | _num | R9 OL9 R10 | `-1` | RHEL-09-611070: effective dcredit from /etc/security/pwquality.conf and pwquality.conf.d/*.conf | R9: RHEL-09-611070<br>OL9: OL09-00-001020<br>R10: RHEL-10-600310 |
 | `password_policy.dictcheck` | number | _num | R9 | `1` | RHEL-09-611105: effective dictcheck from /etc/security/pwquality.conf and pwquality.conf.d/*.conf (null when missing or commented out) | R9: RHEL-09-611105 |
 | `password_policy.difok` | number | _num | R9 | `8` | RHEL-09-611115: effective difok from /etc/security/pwquality.conf and pwquality.conf.d/*.conf | R9: RHEL-09-611115 |
-| `password_policy.enforce_for_root` | boolean |  | R9 | `true` | RHEL-09-611060: enforce_for_root option present and uncommented in /etc/security/pwquality.conf or pwquality.conf.d/*.conf (boolean) | R9: RHEL-09-611060 |
-| `password_policy.inactive_days` | number | _num | R9 OL9 R10 | `35` | RHEL-09-411050: INACTIVE as configured in /etc/default/useradd | R9: RHEL-09-411050<br>OL9: OL09-00-003065<br>R10: RHEL-10-600160 |
+| `password_policy.enforce_for_root` | boolean |  | R9 AL9 | `true` | RHEL-09-611060: enforce_for_root option present and uncommented in /etc/security/pwquality.conf or pwquality.conf.d/*.conf (boolean) | R9: RHEL-09-611060<br>AL9: ALMA-09-036100 |
+| `password_policy.inactive_days` | number | _num | R9 OL9 R10 AL9 | `35` | RHEL-09-411050: INACTIVE as configured in /etc/default/useradd | R9: RHEL-09-411050<br>OL9: OL09-00-003065<br>R10: RHEL-10-600160<br>AL9: ALMA-09-035660 |
 | `password_policy.lcredit` | number | _num | R9 OL9 R10 | `-1` | RHEL-09-611065: effective lcredit from /etc/security/pwquality.conf and pwquality.conf.d/*.conf | R9: RHEL-09-611065<br>OL9: OL09-00-001015<br>R10: RHEL-10-600240 |
-| `password_policy.maxclassrepeat` | number | _num | R9 | `4` | RHEL-09-611120: effective maxclassrepeat from /etc/security/pwquality.conf and pwquality.conf.d/*.conf | R9: RHEL-09-611120 |
-| `password_policy.maxdays` | number | _num | R9 OL9 OL8 R10 | `180` | RHEL-09-411010: PASS_MAX_DAYS as configured in /etc/login.defs | R9: RHEL-09-411010<br>OL9: OL09-00-001095<br>OL8: OL08-00-020200<br>R10: RHEL-10-600100 |
-| `password_policy.maxrepeat` | number | _num | R9 | `3` | RHEL-09-611125: effective maxrepeat from /etc/security/pwquality.conf and pwquality.conf.d/*.conf | R9: RHEL-09-611125 |
-| `password_policy.minclass` | number | _num | R9 | `4` | RHEL-09-611130: effective minclass from /etc/security/pwquality.conf and pwquality.conf.d/*.conf | R9: RHEL-09-611130 |
-| `password_policy.mindays` | number | _num | R9 OL9 OL8 R10 | `1` | RHEL-09-611075: PASS_MIN_DAYS as configured in /etc/login.defs | R9: RHEL-09-611075<br>OL9: OL09-00-001085<br>OL8: OL08-00-020190<br>R10: RHEL-10-600210 |
+| `password_policy.maxclassrepeat` | number | _num | R9 AL9 | `4` | RHEL-09-611120: effective maxclassrepeat from /etc/security/pwquality.conf and pwquality.conf.d/*.conf | R9: RHEL-09-611120<br>AL9: ALMA-09-036980 |
+| `password_policy.maxdays` | number | _num | R9 OL9 OL8 R10 AL9 | `180` | RHEL-09-411010: PASS_MAX_DAYS as configured in /etc/login.defs | R9: RHEL-09-411010<br>OL9: OL09-00-001095<br>OL8: OL08-00-020200<br>R10: RHEL-10-600100<br>AL9: ALMA-09-038080 |
+| `password_policy.maxrepeat` | number | _num | R9 AL9 | `3` | RHEL-09-611125: effective maxrepeat from /etc/security/pwquality.conf and pwquality.conf.d/*.conf | R9: RHEL-09-611125<br>AL9: ALMA-09-036870 |
+| `password_policy.minclass` | number | _num | R9 AL9 | `4` | RHEL-09-611130: effective minclass from /etc/security/pwquality.conf and pwquality.conf.d/*.conf | R9: RHEL-09-611130<br>AL9: ALMA-09-036760 |
+| `password_policy.mindays` | number | _num | R9 OL9 OL8 R10 AL9 | `1` | RHEL-09-611075: PASS_MIN_DAYS as configured in /etc/login.defs | R9: RHEL-09-611075<br>OL9: OL09-00-001085<br>OL8: OL08-00-020190<br>R10: RHEL-10-600210<br>AL9: ALMA-09-038300 |
 | `password_policy.minlen` | number | _num | R9 OL9 R10 | `15` | RHEL-09-611090: effective minlen from /etc/security/pwquality.conf and pwquality.conf.d/*.conf | R9: RHEL-09-611090<br>OL9: OL09-00-001105<br>R10: RHEL-10-600220 |
 | `password_policy.ocredit` | number | _num | R9 OL9 R10 | `-1` | RHEL-09-611100: effective ocredit from /etc/security/pwquality.conf and pwquality.conf.d/*.conf | R9: RHEL-09-611100<br>OL9: OL09-00-001120<br>R10: RHEL-10-600230 |
 | `password_policy.retry` | number | _num | R9 | `3` | RHEL-09-611010: effective retry from /etc/security/pwquality.conf and pwquality.conf.d/*.conf (null when missing or commented out) | R9: RHEL-09-611010 |
 | `password_policy.ucredit` | number | _num | R9 OL9 R10 | `-1` | RHEL-09-611110: effective ucredit from /etc/security/pwquality.conf and pwquality.conf.d/*.conf | R9: RHEL-09-611110<br>OL9: OL09-00-001005<br>R10: RHEL-10-600250 |
-| `postfix.root_alias` | string | _str | R9 | `"isso"` | RHEL-09-653125: output of postmap -q root <each map of postconf alias_maps>; an empty string when no alias is set | R9: RHEL-09-653125 |
-| `postfix.smtpd_client_restrictions` | string | _str |  | `"permit_mynetworks,reject"` |  | R9: RHEL-09-252050 |
-| `profile_tmout` | array of object |  | R9 | `[{"file": "/etc/profile.d/tmout.sh", "value": 600}]` | RHEL-09-412035: uncommented TMOUT assignments in /etc/profile and /etc/profile.d/*.sh: [{file, value}] (value: the seconds as a JSON number… | R9: RHEL-09-412035 |
-| `profile_tmout[].file` | string |  |  | `"/etc/profile.d/tmout.sh"` |  | R9: RHEL-09-412035 |
-| `profile_tmout[].value` | number/string |  |  | `600` |  | R9: RHEL-09-412035 |
-| `promiscuous_interfaces` | array of string |  | R9 OL9 OL8 R10 | `[]` | RHEL-09-251040: interfaces flagged PROMISC by ip link | R9: RHEL-09-251040<br>OL9: OL09-00-006004<br>OL8: OL08-00-040330<br>R10: RHEL-10-800020 |
-| `pwck_no_group_accounts` | array of object |  | R9 | `[]` | RHEL-09-411045: accounts pwck -r reports with "no group <gid>", each {name, gid, interactive} | R9: RHEL-09-411045 |
-| `pwck_no_group_accounts[].gid` | number |  |  | `990` |  | R9: RHEL-09-411045 |
-| `pwck_no_group_accounts[].interactive` | boolean |  |  | `false` |  | R9: RHEL-09-411045 |
-| `pwck_no_group_accounts[].name` | string |  |  | `"svc"` |  | R9: RHEL-09-411045 |
+| `postfix.root_alias` | string | _str | R9 AL9 | `"isso"` | RHEL-09-653125: output of postmap -q root <each map of postconf alias_maps>; an empty string when no alias is set | R9: RHEL-09-653125<br>AL9: ALMA-09-053920 |
+| `postfix.smtpd_client_restrictions` | string | _str |  | `"permit_mynetworks,reject"` |  | R9: RHEL-09-252050<br>AL9: ALMA-09-019490 |
+| `profile_tmout` | array of object |  | R9 AL9 | `[{"file": "/etc/profile.d/tmout.sh", "value": 600}]` | RHEL-09-412035: uncommented TMOUT assignments in /etc/profile and /etc/profile.d/*.sh: [{file, value}] (value: the seconds as a JSON number… | R9: RHEL-09-412035<br>AL9: ALMA-09-001890 |
+| `profile_tmout[].file` | string |  |  | `"/etc/profile.d/tmout.sh"` |  | R9: RHEL-09-412035<br>AL9: ALMA-09-001890 |
+| `profile_tmout[].value` | number/string |  |  | `600` |  | R9: RHEL-09-412035<br>AL9: ALMA-09-001890 |
+| `promiscuous_interfaces` | array of string |  | R9 OL9 OL8 R10 AL9 | `[]` | RHEL-09-251040: interfaces flagged PROMISC by ip link | R9: RHEL-09-251040<br>OL9: OL09-00-006004<br>OL8: OL08-00-040330<br>R10: RHEL-10-800020<br>AL9: ALMA-09-019710 |
+| `pwck_no_group_accounts` | array of object |  | R9 AL9 | `[]` | RHEL-09-411045: accounts pwck -r reports with "no group <gid>", each {name, gid, interactive} | R9: RHEL-09-411045<br>AL9: ALMA-09-033130 |
+| `pwck_no_group_accounts[].gid` | number |  |  | `990` |  | R9: RHEL-09-411045<br>AL9: ALMA-09-033130 |
+| `pwck_no_group_accounts[].interactive` | boolean |  |  | `false` |  | R9: RHEL-09-411045<br>AL9: ALMA-09-033130 |
+| `pwck_no_group_accounts[].name` | string |  |  | `"svc"` |  | R9: RHEL-09-411045<br>AL9: ALMA-09-033130 |
 | `pwquality_values` | object |  |  |  |  | OL8: OL08-00-020110, OL08-00-020120, OL08-00-020130, OL08-00-020230, OL08-00-020280 |
-| `pwquality_values.dcredit` | array of number |  | OL8 | `[-1]` | OL08-00-020130: every dcredit = value line found by grep -r dcredit /etc/security/pwquality.conf* (conflicting results are a finding) | OL8: OL08-00-020130 |
-| `pwquality_values.lcredit` | array of number |  | OL8 | `[-1]` | OL08-00-020120: every lcredit = value line found by grep -r lcredit /etc/security/pwquality.conf* (conflicting results are a finding) | OL8: OL08-00-020120 |
-| `pwquality_values.minlen` | array of number |  | OL8 | `[15]` | OL08-00-020230: every minlen = value line found by grep -r minlen /etc/security/pwquality.conf* (conflicting results are a finding) | OL8: OL08-00-020230 |
-| `pwquality_values.ocredit` | array of number |  | OL8 | `[-1]` | OL08-00-020280: every ocredit = value line found by grep -r ocredit /etc/security/pwquality.conf* (conflicting results are a finding) | OL8: OL08-00-020280 |
-| `pwquality_values.ucredit` | array of number |  | OL8 | `[-1]` | OL08-00-020110: every ucredit = value line found by grep -r ucredit /etc/security/pwquality.conf* (conflicting results are a finding) | OL8: OL08-00-020110 |
+| `pwquality_values.dcredit` | array of number/array of number/string/array of string |  | OL8 AL9 | `[-1]` | OL08-00-020130: every dcredit = value line found by grep -r dcredit /etc/security/pwquality.conf* (conflicting results are a finding) | OL8: OL08-00-020130<br>AL9: ALMA-09-036650 |
+| `pwquality_values.difok` | array of number/string/array of string |  | AL9 | `["8"]` | ALMA-09-037090: input.pwquality_values.difok: every uncommented value grep -r difok /etc/security/pwquality.conf* returns | AL9: ALMA-09-037090 |
+| `pwquality_values.lcredit` | array of number/array of number/string/array of string |  | OL8 AL9 | `[-1]` | OL08-00-020120: every lcredit = value line found by grep -r lcredit /etc/security/pwquality.conf* (conflicting results are a finding) | OL8: OL08-00-020120<br>AL9: ALMA-09-035770 |
+| `pwquality_values.minlen` | array of number/array of number/string/array of string |  | OL8 AL9 | `[15]` | OL08-00-020230: every minlen = value line found by grep -r minlen /etc/security/pwquality.conf* (conflicting results are a finding) | OL8: OL08-00-020230<br>AL9: ALMA-09-036540 |
+| `pwquality_values.ocredit` | array of number/array of number/string/array of string |  | OL8 AL9 | `[-1]` | OL08-00-020280: every ocredit = value line found by grep -r ocredit /etc/security/pwquality.conf* (conflicting results are a finding) | OL8: OL08-00-020280<br>AL9: ALMA-09-036320 |
+| `pwquality_values.ucredit` | array of number/array of number/string/array of string |  | OL8 AL9 | `[-1]` | OL08-00-020110: every ucredit = value line found by grep -r ucredit /etc/security/pwquality.conf* (conflicting results are a finding) | OL8: OL08-00-020110<br>AL9: ALMA-09-036210 |
 | `redhat_release_key_file.fingerprints` | array of string |  | R9 R10 | `["567E 347A D004 4ADE 55BA  8A5F 199E 2F91 FD43 1D51", "7E4…` | RHEL-09-214010: installed gpg-pubkey summaries and the fingerprints in /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release (null if the file is mis… | R9: RHEL-09-214010<br>R10: RHEL-10-001020 |
-| `removable_media_fstab` | array of object |  | R9 | `[{"mount_point": "/mnt/usbflash", "fs_type": "vfat", "optio…` | RHEL-09-231080: input.removable_media_fstab: the /etc/fstab entries that refer to removable media (USB, optical, flash), [{mount_point, fs_… | R9: RHEL-09-231080, RHEL-09-231085, RHEL-09-231090 |
-| `removable_media_fstab[].fs_type` | string |  |  | `"vfat"` |  | R9: RHEL-09-231080, RHEL-09-231085, RHEL-09-231090 |
-| `removable_media_fstab[].mount_point` | string |  |  | `"/mnt/usbflash"` |  | R9: RHEL-09-231080, RHEL-09-231085, RHEL-09-231090 |
-| `removable_media_fstab[].options` | string |  |  | `"noauto,owner,ro,nosuid,nodev,noexec"` |  | R9: RHEL-09-231080, RHEL-09-231085, RHEL-09-231090 |
-| `resolv_conf.nameservers` | array of string |  | R9 | `["ns1.example.mil", "ns2.example.mil"]` | RHEL-09-252035: the value of each uncommented nameserver line of /etc/resolv.conf, in file order; a cloud platform whose provider gives a s… | R9: RHEL-09-252035 |
-| `rpm_gpg_pubkeys` | array of string |  | R9 OL9 OL8 R10 | `["Red Hat, Inc. (release key 2) <security@redhat.com> publi…` | RHEL-09-214010: installed gpg-pubkey summaries and the fingerprints in /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release (null if the file is mis… | R9: RHEL-09-214010<br>OL9: OL09-00-000499<br>OL8: OL08-00-010019<br>R10: RHEL-10-001020 |
-| `rpm_verify.hash_mismatch_files` | array |  | R9 | `[]` | RHEL-09-214030: output lines of rpm -Va --noconfig \| awk '$1 ~ /..5/ && $2 != "c"' | R9: RHEL-09-214030 |
+| `removable_media_fstab` | array of object |  | R9 AL9 | `[{"mount_point": "/mnt/usbflash", "fs_type": "vfat", "optio…` | RHEL-09-231080: input.removable_media_fstab: the /etc/fstab entries that refer to removable media (USB, optical, flash), [{mount_point, fs_… | R9: RHEL-09-231080, RHEL-09-231085, RHEL-09-231090<br>AL9: ALMA-09-022680, ALMA-09-022790, ALMA-09-022900 |
+| `removable_media_fstab[].fs_type` | string |  |  | `"vfat"` |  | R9: RHEL-09-231080, RHEL-09-231085, RHEL-09-231090<br>AL9: ALMA-09-022680, ALMA-09-022790, ALMA-09-022900 |
+| `removable_media_fstab[].mount_point` | string |  |  | `"/mnt/usbflash"` |  | R9: RHEL-09-231080, RHEL-09-231085, RHEL-09-231090<br>AL9: ALMA-09-022680, ALMA-09-022790, ALMA-09-022900 |
+| `removable_media_fstab[].options` | string |  |  | `"noauto,owner,ro,nosuid,nodev,noexec"` |  | R9: RHEL-09-231080, RHEL-09-231085, RHEL-09-231090<br>AL9: ALMA-09-022680, ALMA-09-022790, ALMA-09-022900 |
+| `resolv_conf.nameservers` | array of string |  | R9 AL9 | `["ns1.example.mil", "ns2.example.mil"]` | RHEL-09-252035: the value of each uncommented nameserver line of /etc/resolv.conf, in file order; a cloud platform whose provider gives a s… | R9: RHEL-09-252035<br>AL9: ALMA-09-023670 |
+| `rpm_gpg_key_files["RPM-GPG-KEY-AlmaLinux-9"].fingerprints` | array of string |  | AL9 | `["BF18 AC28 7617 8908 D6E7  1267 D36C B86C B86B 3716"]` | ALMA-09-009700: input.rpm_gpg_pubkeys: rpm -q --queryformat "%{SUMMARY}\n" gpg-pubkey; input.rpm_gpg_key_files[<file>].fingerprints: gpg -q… | AL9: ALMA-09-009700 |
+| `rpm_gpg_key_files["RPM-GPG-KEY-TuxCare"].fingerprints` | array of string |  | AL9 | `["FAD7 8590 81D0 738B 7A82  8496 D07B F2A0 8D50 EB66"]` | ALMA-09-009700: input.rpm_gpg_pubkeys: rpm -q --queryformat "%{SUMMARY}\n" gpg-pubkey; input.rpm_gpg_key_files[<file>].fingerprints: gpg -q… | AL9: ALMA-09-009700 |
+| `rpm_gpg_pubkeys` | array of string |  | R9 OL9 OL8 R10 AL9 | `["Red Hat, Inc. (release key 2) <security@redhat.com> publi…` | RHEL-09-214010: installed gpg-pubkey summaries and the fingerprints in /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release (null if the file is mis… | R9: RHEL-09-214010<br>OL9: OL09-00-000499<br>OL8: OL08-00-010019<br>R10: RHEL-10-001020<br>AL9: ALMA-09-009700 |
+| `rpm_qa` | array of string |  | AL9 | `["gnutls-3.7.6-23.el9_2.tuxcare.3.x86_64", "nettle-3.8-3.el…` | ALMA-09-004320: input.rpm_qa: the package list `rpm -qa` prints (name-version-release.arch); openssl-libs and nss-tools do not match the ch… | AL9: ALMA-09-004320, ALMA-09-019600 |
+| `rpm_verify.hash_mismatch_files` | array |  | R9 AL9 | `[]` | RHEL-09-214030: output lines of rpm -Va --noconfig \| awk '$1 ~ /..5/ && $2 != "c"' | R9: RHEL-09-214030<br>AL9: ALMA-09-024000 |
 | `rpm_verify["openssh-server"]` | array of string |  | R9 | `["S.5....T.  c /etc/ssh/sshd_config"]` | RHEL-09-255115: the output lines of rpm --verify openssh-server (input.rpm_verify["openssh-server"]); the policy applies the check's awk fi… | R9: RHEL-09-255115 |
-| `rsyslog.config_lines` | array of string |  | R9 | `["$DefaultNetstreamDriver gtls", "$ActionSendStreamDriverMo…` | RHEL-09-652025: rsyslog sockets from ss -tulnp \| grep rsyslog (input.rsyslog.listening_sockets) and the uncommented rsyslog configuration … | R9: RHEL-09-652025, RHEL-09-652030, RHEL-09-652040, RHEL-09-652045, RHEL-09-652050 … (+2) |
-| `rsyslog.listening_sockets` | array of string |  | R9 | `[]` | RHEL-09-652025: rsyslog sockets from ss -tulnp \| grep rsyslog (input.rsyslog.listening_sockets) and the uncommented rsyslog configuration … | R9: RHEL-09-652025, RHEL-09-652030, RHEL-09-652040, RHEL-09-652045, RHEL-09-652050 … (+2) |
+| `rsyslog.config_lines` | array of string |  | R9 AL9 | `["$DefaultNetstreamDriver gtls", "$ActionSendStreamDriverMo…` | RHEL-09-652025: rsyslog sockets from ss -tulnp \| grep rsyslog (input.rsyslog.listening_sockets) and the uncommented rsyslog configuration … | R9: RHEL-09-652025, RHEL-09-652030, RHEL-09-652040, RHEL-09-652045, RHEL-09-652050 … (+2)<br>AL9: ALMA-09-002880, ALMA-09-025760, ALMA-09-025870, ALMA-09-052600, ALMA-09-052710 … (+2) |
+| `rsyslog.listening_sockets` | array of string |  | R9 AL9 | `[]` | RHEL-09-652025: rsyslog sockets from ss -tulnp \| grep rsyslog (input.rsyslog.listening_sockets) and the uncommented rsyslog configuration … | R9: RHEL-09-652025, RHEL-09-652030, RHEL-09-652040, RHEL-09-652045, RHEL-09-652050 … (+2)<br>AL9: ALMA-09-002880, ALMA-09-025760, ALMA-09-025870, ALMA-09-052600, ALMA-09-052710 … (+2) |
 | `secureboot_enabled` | boolean |  |  | `true` |  | OL8: OL08-00-010372 |
 | `selinux.config_selinux` | string | _kw | R9 OL9 R10 | `"enforcing"` | RHEL-09-431010: SELinux enforcing at runtime (getenforce) and at boot (SELINUX= in /etc/selinux/config) | R9: RHEL-09-431010<br>OL9: OL09-00-000060<br>R10: RHEL-10-700420 |
 | `selinux.config_selinuxtype` | string | _str | OL8 | `"targeted"` | OL08-00-010450: Loaded policy name (sestatus) and the uncommented SELINUXTYPE in /etc/selinux/config | OL8: OL08-00-010450 |
-| `selinux.getenforce` | string | _kw | R9 OL9 OL8 R10 | `"Enforcing"` | RHEL-09-431010: SELinux enforcing at runtime (getenforce) and at boot (SELINUX= in /etc/selinux/config) | R9: RHEL-09-431010, RHEL-09-431020<br>OL9: OL09-00-000060<br>OL8: OL08-00-010170<br>R10: RHEL-10-700420 |
-| `selinux.policy` | string | _str | R9 OL9 OL8 R10 | `"targeted"` | RHEL-09-431015: Loaded policy name from sestatus | R9: RHEL-09-431015, RHEL-09-431020<br>OL9: OL09-00-000065<br>OL8: OL08-00-010450<br>R10: RHEL-10-700400 |
-| `services.auditd` | string | _kw | R9 OL9 OL8 R10 | `"active"` | RHEL-09-653015: systemctl is-active auditd | R9: RHEL-09-653015<br>OL9: OL09-00-000441<br>OL8: OL08-00-030181<br>R10: RHEL-10-200661 |
-| `services.chronyd` | string | _kw | R9 | `"active"` | RHEL-09-252015: systemctl is-active chronyd | R9: RHEL-09-252015 |
-| `services.fapolicyd` | string | _kw | R9 | `"active"` | RHEL-09-433015: systemctl is-active fapolicyd | R9: RHEL-09-433015 |
-| `services.firewalld` | string | _kw | R9 OL9 OL8 R10 | `"active"` | RHEL-09-251015: systemctl is-active firewalld | R9: RHEL-09-251015<br>OL9: OL09-00-000221<br>OL8: OL08-00-040101<br>R10: RHEL-10-200531 |
-| `services.ipsec` | string | _kw | R9 | `"inactive"` | RHEL-09-252045: systemctl is-active ipsec; when active, the lines of grep -rni conn /etc/ipsec.conf /etc/ipsec.d/ (input.ipsec.conn_lines) | R9: RHEL-09-252045 |
-| `services.kdump` | string | _kw | R9 | `"inactive"` | RHEL-09-213115: LoadState of kdump.service (systemctl show kdump) and systemctl is-active kdump | R9: RHEL-09-213115 |
-| `services["pcscd.socket"]` | string | _kw | R9 | `"active"` | RHEL-09-611180: systemctl is-active pcscd.socket | R9: RHEL-09-611180 |
-| `services.rngd` | string | _kw | R9 | `"active"` | RHEL-09-211035: systemctl is-active rngd; kernel FIPS mode enabled (/proc/sys/crypto/fips_enabled = 1) is Not Applicable | R9: RHEL-09-211035 |
-| `services.rsyslog` | string | _kw | R9 OL9 OL8 R10 | `"active"` | RHEL-09-652020: systemctl is-active rsyslog | R9: RHEL-09-652020<br>OL9: OL09-00-000351<br>OL8: OL08-00-010561<br>R10: RHEL-10-200641 |
+| `selinux.getenforce` | string | _kw | R9 OL9 OL8 R10 | `"Enforcing"` | RHEL-09-431010: SELinux enforcing at runtime (getenforce) and at boot (SELINUX= in /etc/selinux/config) | R9: RHEL-09-431010, RHEL-09-431020<br>OL9: OL09-00-000060<br>OL8: OL08-00-010170<br>R10: RHEL-10-700420<br>AL9: ALMA-09-008380 |
+| `selinux.policy` | string | _str | R9 OL9 OL8 R10 AL9 | `"targeted"` | RHEL-09-431015: Loaded policy name from sestatus | R9: RHEL-09-431015, RHEL-09-431020<br>OL9: OL09-00-000065<br>OL8: OL08-00-010450<br>R10: RHEL-10-700400<br>AL9: ALMA-09-008380, ALMA-09-045230 |
+| `services.auditd` | string | _kw | R9 OL9 OL8 R10 AL9 | `"active"` | RHEL-09-653015: systemctl is-active auditd | R9: RHEL-09-653015<br>OL9: OL09-00-000441<br>OL8: OL08-00-030181<br>R10: RHEL-10-200661<br>AL9: ALMA-09-054910 |
+| `services.chronyd` | string | _kw | R9 AL9 | `"active"` | RHEL-09-252015: systemctl is-active chronyd | R9: RHEL-09-252015<br>AL9: ALMA-09-055130 |
+| `services.fapolicyd` | string | _kw | R9 AL9 | `"active"` | RHEL-09-433015: systemctl is-active fapolicyd | R9: RHEL-09-433015<br>AL9: ALMA-09-028290 |
+| `services.firewalld` | string | _kw | R9 OL9 OL8 R10 AL9 | `"active"` | RHEL-09-251015: systemctl is-active firewalld | R9: RHEL-09-251015<br>OL9: OL09-00-000221<br>OL8: OL08-00-040101<br>R10: RHEL-10-200531<br>AL9: ALMA-09-018720 |
+| `services.ipsec` | string | _kw | R9 AL9 | `"inactive"` | RHEL-09-252045: systemctl is-active ipsec; when active, the lines of grep -rni conn /etc/ipsec.conf /etc/ipsec.d/ (input.ipsec.conn_lines) | R9: RHEL-09-252045<br>AL9: ALMA-09-019270 |
+| `services.kdump` | string | _kw | R9 AL9 | `"inactive"` | RHEL-09-213115: LoadState of kdump.service (systemctl show kdump) and systemctl is-active kdump | R9: RHEL-09-213115<br>AL9: ALMA-09-022350 |
+| `services["pcscd.socket"]` | string | _kw | R9 AL9 | `"active"` | RHEL-09-611180: systemctl is-active pcscd.socket | R9: RHEL-09-611180<br>AL9: ALMA-09-033460 |
+| `services.rngd` | string | _kw | R9 AL9 | `"active"` | RHEL-09-211035: systemctl is-active rngd; kernel FIPS mode enabled (/proc/sys/crypto/fips_enabled = 1) is Not Applicable | R9: RHEL-09-211035<br>AL9: ALMA-09-024550 |
+| `services.rsyslog` | string | _kw | R9 OL9 OL8 R10 AL9 | `"active"` | RHEL-09-652020: systemctl is-active rsyslog | R9: RHEL-09-652020<br>OL9: OL09-00-000351<br>OL8: OL08-00-010561<br>R10: RHEL-10-200641<br>AL9: ALMA-09-053150 |
 | `services.sshd` | string | _kw | R9 OL9 OL8 | `"active"` | RHEL-09-255015: systemctl is-active sshd | R9: RHEL-09-255015<br>OL9: OL09-00-000251<br>OL8: OL08-00-040160 |
-| `services["systemd-journald"]` | string | _kw | R9 | `"active"` | RHEL-09-211040: systemctl is-active systemd-journald | R9: RHEL-09-211040 |
-| `services.usbguard` | string | _kw | R9 | `"active"` | RHEL-09-291020: systemctl is-active usbguard; SA evidence of another blocking method is an attestation | R9: RHEL-09-291020 |
-| `shadow_maxdays_out_of_range` | array of object |  | R9 | `[]` | RHEL-09-411015: accounts printed by awk -F: '$5 > 180' and awk -F: '$5 <= 0' on /etc/shadow, each {name, max_days, system_account} | R9: RHEL-09-411015 |
-| `shadow_maxdays_out_of_range[].max_days` | string |  |  | `"99999"` |  | R9: RHEL-09-411015 |
-| `shadow_maxdays_out_of_range[].name` | string |  |  | `"bin"` |  | R9: RHEL-09-411015 |
-| `shadow_maxdays_out_of_range[].system_account` | boolean |  |  | `true` |  | R9: RHEL-09-411015 |
-| `shadow_min_age_below_one` | array of object |  | R9 | `[]` | RHEL-09-611080: accounts printed by awk -F: '$4 < 1 {printf "%s %d\n", $1, $4}' /etc/shadow, each {name, min_days, system_account} | R9: RHEL-09-611080 |
-| `shadow_min_age_below_one[].min_days` | number |  |  | `0` |  | R9: RHEL-09-611080 |
-| `shadow_min_age_below_one[].name` | string |  |  | `"bin"` |  | R9: RHEL-09-611080 |
-| `shadow_min_age_below_one[].system_account` | boolean |  |  | `true` |  | R9: RHEL-09-611080 |
+| `services["systemd-journald"]` | string | _kw | R9 AL9 | `"active"` | RHEL-09-211040: systemctl is-active systemd-journald | R9: RHEL-09-211040<br>AL9: ALMA-09-041490 |
+| `services.usbguard` | string | _kw | R9 AL9 | `"active"` | RHEL-09-291020: systemctl is-active usbguard; SA evidence of another blocking method is an attestation | R9: RHEL-09-291020<br>AL9: ALMA-09-035220 |
+| `shadow_maxdays_out_of_range` | array of object |  | R9 AL9 | `[]` | RHEL-09-411015: accounts printed by awk -F: '$5 > 180' and awk -F: '$5 <= 0' on /etc/shadow, each {name, max_days, system_account} | R9: RHEL-09-411015<br>AL9: ALMA-09-037970 |
+| `shadow_maxdays_out_of_range[].max_days` | string |  |  | `"99999"` |  | R9: RHEL-09-411015<br>AL9: ALMA-09-037970 |
+| `shadow_maxdays_out_of_range[].name` | string |  |  | `"bin"` |  | R9: RHEL-09-411015<br>AL9: ALMA-09-037970 |
+| `shadow_maxdays_out_of_range[].system_account` | boolean |  |  | `true` |  | R9: RHEL-09-411015<br>AL9: ALMA-09-037970 |
+| `shadow_min_age_below_one` | array of object |  | R9 AL9 | `[]` | RHEL-09-611080: accounts printed by awk -F: '$4 < 1 {printf "%s %d\n", $1, $4}' /etc/shadow, each {name, min_days, system_account} | R9: RHEL-09-611080<br>AL9: ALMA-09-038190 |
+| `shadow_min_age_below_one[].min_days` | number |  |  | `0` |  | R9: RHEL-09-611080<br>AL9: ALMA-09-038190 |
+| `shadow_min_age_below_one[].name` | string |  |  | `"bin"` |  | R9: RHEL-09-611080<br>AL9: ALMA-09-038190 |
+| `shadow_min_age_below_one[].system_account` | boolean |  |  | `true` |  | R9: RHEL-09-611080<br>AL9: ALMA-09-038190 |
 | `shell_umask.etc_bashrc` | array of string |  | R9 | `["077"]` | RHEL-09-412055: the values of the uncommented umask commands in /etc/bashrc, as written (e.g. ["077"]); empty when none | R9: RHEL-09-412055 |
 | `shell_umask.etc_csh_cshrc` | array of string |  | R9 | `["077"]` | RHEL-09-412060: the values of the uncommented umask commands in /etc/csh.cshrc, as written (e.g. ["077"]); empty when none | R9: RHEL-09-412060 |
 | `shell_umask.etc_profile` | array of string |  | R9 | `["077"]` | RHEL-09-412070: the values of the uncommented umask commands in /etc/profile, as written (e.g. ["077"]); empty when none | R9: RHEL-09-412070 |
-| `shosts_equiv_files` | array |  | R9 | `[]` | RHEL-09-252070: files found by find / -name shosts.equiv | R9: RHEL-09-252070 |
-| `shosts_files` | array |  | R9 | `[]` | RHEL-09-252075: files found by find / -name .shosts | R9: RHEL-09-252075 |
+| `shosts_equiv_files` | array |  | R9 AL9 | `[]` | RHEL-09-252070: files found by find / -name shosts.equiv | R9: RHEL-09-252070<br>AL9: ALMA-09-020150 |
+| `shosts_files` | array |  | R9 AL9 | `[]` | RHEL-09-252075: files found by find / -name .shosts | R9: RHEL-09-252075<br>AL9: ALMA-09-020040 |
 | `ssh_banner_file.exists` | boolean |  | OL9 R10 | `true` | OL09-00-000256: Banner keyword in the sshd configuration; input.ssh_banner_file.exists: the file it names exists | OL9: OL09-00-000256<br>R10: RHEL-10-700010 |
 | `ssh_banner_file.text` | string | _str | OL8 | `"You are accessing a U.S. Government (USG) Information Syst…` | OL08-00-010040: input.sshd_config_lines.Banner (every Banner line sshd reads) and input.ssh_banner_file.text (the file it names) | OL8: OL08-00-010040 |
 | `ssh_config.Banner` | string | _kw | R9 OL9 R10 | `"/etc/issue"` | RHEL-09-255025: effective sshd Banner keyword (sshd -T or the config files sshd -dd reads) | R9: RHEL-09-255025<br>OL9: OL09-00-000256<br>R10: RHEL-10-700010 |
 | `ssh_config.ClientAliveCountMax` | number | _num | R9 OL9 | `1` | RHEL-09-255095: effective sshd ClientAliveCountMax (sshd -T) | R9: RHEL-09-255095<br>OL9: OL09-00-002346 |
 | `ssh_config.ClientAliveInterval` | number | _num | R9 OL9 | `600` | RHEL-09-255100: effective sshd ClientAliveInterval (sshd -T) | R9: RHEL-09-255100, RHEL-09-412080<br>OL9: OL09-00-002347 |
-| `ssh_config.GSSAPIAuthentication` | string | _kw | R9 | `"no"` | RHEL-09-255135: sshd GSSAPIAuthentication as set (uncommented) in sshd_config / sshd_config.d, the check's grep; null when no line sets it | R9: RHEL-09-255135 |
+| `ssh_config.GSSAPIAuthentication` | string | _kw | R9 AL9 | `"no"` | RHEL-09-255135: sshd GSSAPIAuthentication as set (uncommented) in sshd_config / sshd_config.d, the check's grep; null when no line sets it | R9: RHEL-09-255135<br>AL9: ALMA-09-009370 |
 | `ssh_config.HostbasedAuthentication` | string | _kw | R9 OL9 | `"no"` | RHEL-09-255080: effective sshd HostbasedAuthentication (case-insensitive) must be no | R9: RHEL-09-255080<br>OL9: OL09-00-002357 |
 | `ssh_config.IgnoreRhosts` | string | _kw | R9 OL9 | `"yes"` | RHEL-09-255145: effective sshd IgnoreRhosts (case-insensitive) must be yes | R9: RHEL-09-255145<br>OL9: OL09-00-002348 |
 | `ssh_config.IgnoreUserKnownHosts` | string | _kw | R9 OL9 | `"yes"` | RHEL-09-255150: effective sshd IgnoreUserKnownHosts (case-insensitive) must be yes | R9: RHEL-09-255150<br>OL9: OL09-00-002349 |
-| `ssh_config.KerberosAuthentication` | string | _kw | R9 | `"no"` | RHEL-09-255140: sshd KerberosAuthentication as set (uncommented) in sshd_config / sshd_config.d, the check's grep; null when no line sets it | R9: RHEL-09-255140 |
+| `ssh_config.KerberosAuthentication` | string | _kw | R9 AL9 | `"no"` | RHEL-09-255140: sshd KerberosAuthentication as set (uncommented) in sshd_config / sshd_config.d, the check's grep; null when no line sets it | R9: RHEL-09-255140<br>AL9: ALMA-09-009480 |
 | `ssh_config.LogLevel` | string | _kw | R9 | `"verbose"` | RHEL-09-255030: sshd LogLevel as set (uncommented) in sshd_config / sshd_config.d, the check's grep; null when no line sets it | R9: RHEL-09-255030 |
 | `ssh_config.PermitEmptyPasswords` | string | _kw | R9 OL9 | `"no"` | RHEL-09-255040: effective sshd PermitEmptyPasswords (case-insensitive) must be no | R9: RHEL-09-255040<br>OL9: OL09-00-002343 |
 | `ssh_config.PermitRootLogin` | string | _kw | R9 OL9 | `"no"` | RHEL-09-255045: effective sshd PermitRootLogin (case-insensitive) must be no | R9: RHEL-09-255045<br>OL9: OL09-00-002345 |
@@ -511,7 +540,7 @@ Platforms: R9 = RHEL 9, OL9 = Oracle Linux 9, OL8 = Oracle Linux 8, R10 = RHEL 1
 | `ssh_config.UsePAM` | string | _kw | R9 OL9 R10 | `"yes"` | RHEL-09-255050: effective sshd UsePAM (case-insensitive) must be yes | R9: RHEL-09-255050<br>OL9: OL09-00-002344<br>R10: RHEL-10-600640 |
 | `ssh_config.X11Forwarding` | string | _kw | R9 OL9 | `"no"` | RHEL-09-255155: effective sshd X11Forwarding | R9: RHEL-09-255155<br>OL9: OL09-00-002350 |
 | `ssh_config.X11UseLocalhost` | string | _kw | R9 | `"yes"` | RHEL-09-255175: sshd X11UseLocalhost as set (uncommented) in sshd_config / sshd_config.d, the check's grep; null when no line sets it | R9: RHEL-09-255175 |
-| `ssh_private_keys_without_passphrase` | array of string |  | R9 | `[]` | RHEL-09-611190: paths of the private keys for which ssh-keygen -y -f <key> printed the public key without a passphrase prompt; an approved … | R9: RHEL-09-611190 |
+| `ssh_private_keys_without_passphrase` | array of string |  | R9 AL9 | `[]` | RHEL-09-611190: paths of the private keys for which ssh-keygen -y -f <key> printed the public key without a passphrase prompt; an approved … | R9: RHEL-09-611190<br>AL9: ALMA-09-038850 |
 | `sshd_config_files` | object |  |  |  |  | R10: RHEL-10-700530, RHEL-10-700540, RHEL-10-700550, RHEL-10-700560, RHEL-10-700570 … (+5) |
 | `sshd_config_files.ClientAliveCountMax` | array of object |  | R10 | `[{"file": "/etc/ssh/sshd_config.d/10-stig.conf", "value": "…` | RHEL-10-700660: ClientAliveCountMax: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700660 |
 | `sshd_config_files.ClientAliveCountMax[].file` | string |  |  | `"/etc/ssh/sshd_config.d/10-stig.conf"` |  | R10: RHEL-10-700660 |
@@ -553,78 +582,104 @@ Platforms: R9 = RHEL 9, OL9 = Oracle Linux 9, OL8 = Oracle Linux 8, R10 = RHEL 1
 | `sshd_config_lines.PrintLastLog` | array of string |  | OL8 | `["yes"]` | OL08-00-020350: PrintLastLog lines sshd reads | OL8: OL08-00-020350 |
 | `sshd_config_lines.StrictModes` | array of string |  | OL8 | `["yes"]` | OL08-00-010500: StrictModes lines sshd reads | OL8: OL08-00-010500 |
 | `sshd_config_lines.X11Forwarding` | array of string |  | OL8 | `["no"]` | OL08-00-040340: X11Forwarding lines sshd reads | OL8: OL08-00-040340 |
-| `sshd_runtime` | object |  |  |  |  | R10: RHEL-10-700530, RHEL-10-700540, RHEL-10-700550, RHEL-10-700560, RHEL-10-700570 … (+5) |
-| `sshd_runtime.clientalivecountmax` | string |  | R10 | `"1"` | RHEL-10-700660: ClientAliveCountMax: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700660 |
-| `sshd_runtime.clientaliveinterval` | string |  | R10 | `"600"` | RHEL-10-700930: ClientAliveInterval: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700930 |
-| `sshd_runtime.hostbasedauthentication` | string |  | R10 | `"no"` | RHEL-10-700630: HostbasedAuthentication: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700630 |
-| `sshd_runtime.ignorerhosts` | string |  | R10 | `"yes"` | RHEL-10-700530: IgnoreRhosts: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700530 |
-| `sshd_runtime.ignoreuserknownhosts` | string |  | R10 | `"yes"` | RHEL-10-700540: IgnoreUserKnownHosts: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700540 |
-| `sshd_runtime.permitemptypasswords` | string |  | R10 | `"no"` | RHEL-10-700610: PermitEmptyPasswords: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700610 |
-| `sshd_runtime.permitrootlogin` | string |  | R10 | `"no"` | RHEL-10-700620: PermitRootLogin: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700620 |
-| `sshd_runtime.printlastlog` | string |  | R10 | `"yes"` | RHEL-10-700570: PrintLastLog: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700570 |
-| `sshd_runtime.strictmodes` | string |  | R10 | `"yes"` | RHEL-10-700560: StrictModes: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700560 |
-| `sshd_runtime.x11forwarding` | string |  | R10 | `"no"` | RHEL-10-700550: X11Forwarding: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700550 |
-| `sssd.cache_credentials_values` | array of string |  | R9 | `["true"]` | RHEL-09-631020: every uncommented cache_credentials value in /etc/sssd/sssd.conf and conf.d (empty list when the option is missing); offlin… | R9: RHEL-09-631020 |
-| `sssd.certificate_verification` | string |  | R9 OL9 OL8 R10 | `"ocsp_dgst=sha512"` | RHEL-09-611170: certificate_verification from the [sssd] section of sssd.conf / conf.d (uncommented) | R9: RHEL-09-611170<br>OL9: OL09-00-000930<br>OL8: OL08-00-010400<br>R10: RHEL-10-701230 |
-| `sssd.certmap_rules` | array of object |  | R9 R10 | `[{"section": "certmap/testing.test/rule_name", "matchrule":…` | RHEL-09-631015: [certmap/...] sections of sssd.conf and conf.d: [{section, matchrule, maprule, domains}] | R9: RHEL-09-631015<br>R10: RHEL-10-701280 |
-| `sssd.certmap_rules[].domains` | string |  |  | `"testing.test"` |  | R9: RHEL-09-631015<br>R10: RHEL-10-701280 |
-| `sssd.certmap_rules[].maprule` | string |  |  | `"(userCertificate;binary={cert!bin})"` |  | R9: RHEL-09-631015<br>R10: RHEL-10-701280 |
-| `sssd.certmap_rules[].matchrule` | string |  |  | `"<SAN>.*EDIPI@mil"` |  | R9: RHEL-09-631015<br>R10: RHEL-10-701280 |
-| `sssd.certmap_rules[].section` | string |  |  | `"certmap/testing.test/rule_name"` |  | R9: RHEL-09-631015<br>R10: RHEL-10-701280 |
-| `sssd.offline_credentials_expiration` | number/string | _str |  | `"1"` |  | R9: RHEL-09-631020 |
-| `sssd.pam_cert_auth` | string | _kw | R9 R10 | `"True"` | RHEL-09-611165: pam_cert_auth as configured in /etc/sssd/sssd.conf or /etc/sssd/conf.d/ (null when missing or commented out) | R9: RHEL-09-611165<br>R10: RHEL-10-701220 |
+| `sshd_include_lines` | array of object |  | AL9 | `[{"file": "/etc/ssh/sshd_config", "value": "/etc/ssh/sshd_c…` | ALMA-09-003100: input.sshd_include_lines[{file, value}]: uncommented Include lines of /etc/ssh/sshd_config and /etc/ssh/sshd_config.d/* (gr… | AL9: ALMA-09-003100, ALMA-09-003430 |
+| `sshd_include_lines[].file` | string |  |  | `"/etc/ssh/sshd_config"` |  | AL9: ALMA-09-003100, ALMA-09-003430 |
+| `sshd_include_lines[].value` | string |  |  | `"/etc/ssh/sshd_config.d/*.conf"` |  | AL9: ALMA-09-003100, ALMA-09-003430 |
+| `sshd_redhat_conf.exists` | boolean |  | AL9 | `true` | ALMA-09-003100: input.sshd_include_lines[{file, value}]: uncommented Include lines of /etc/ssh/sshd_config and /etc/ssh/sshd_config.d/* (gr… | AL9: ALMA-09-003100, ALMA-09-003430 |
+| `sshd_runtime` | object |  |  |  |  | R10: RHEL-10-700530, RHEL-10-700540, RHEL-10-700550, RHEL-10-700560, RHEL-10-700570 … (+5)<br>AL9: ALMA-09-002770, ALMA-09-003650, ALMA-09-020810, ALMA-09-021140, ALMA-09-021250 … (+11) |
+| `sshd_runtime.clientalivecountmax` | string |  | R10 AL9 | `"1"` | RHEL-10-700660: ClientAliveCountMax: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700660<br>AL9: ALMA-09-040170 |
+| `sshd_runtime.clientaliveinterval` | string |  | R10 AL9 | `"600"` | RHEL-10-700930: ClientAliveInterval: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700930<br>AL9: ALMA-09-040170, ALMA-09-040500 |
+| `sshd_runtime.hostbasedauthentication` | string |  | R10 AL9 | `"no"` | RHEL-10-700630: HostbasedAuthentication: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700630<br>AL9: ALMA-09-020810 |
+| `sshd_runtime.ignorerhosts` | string |  | R10 AL9 | `"yes"` | RHEL-10-700530: IgnoreRhosts: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700530<br>AL9: ALMA-09-021360 |
+| `sshd_runtime.ignoreuserknownhosts` | string |  | R10 AL9 | `"yes"` | RHEL-10-700540: IgnoreUserKnownHosts: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700540<br>AL9: ALMA-09-021140 |
+| `sshd_runtime.loglevel` | string |  | AL9 | `"verbose"` | ALMA-09-002770: input.sshd_runtime.loglevel: sshd -T \| grep loglevel | AL9: ALMA-09-002770 |
+| `sshd_runtime.permitemptypasswords` | string |  | R10 AL9 | `"no"` | RHEL-10-700610: PermitEmptyPasswords: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700610<br>AL9: ALMA-09-034120 |
+| `sshd_runtime.permitrootlogin` | string |  | R10 AL9 | `"no"` | RHEL-10-700620: PermitRootLogin: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700620<br>AL9: ALMA-09-034780 |
+| `sshd_runtime.permituserenvironment` | string |  | AL9 | `"no"` | ALMA-09-043030: input.sshd_runtime.permituserenvironment: sshd -T \| grep permituserenvironment | AL9: ALMA-09-043030 |
+| `sshd_runtime.printlastlog` | string |  | R10 AL9 | `"yes"` | RHEL-10-700570: PrintLastLog: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700570<br>AL9: ALMA-09-021250 |
+| `sshd_runtime.pubkeyauthentication` | string |  | AL9 | `"yes"` | ALMA-09-033240: input.sshd_runtime.pubkeyauthentication: sshd -T \| grep pubkeyauthentication | AL9: ALMA-09-033240 |
+| `sshd_runtime.rekeylimit` | string |  | AL9 | `"1073741824 3600"` | ALMA-09-003650: input.sshd_runtime.rekeylimit: sshd -T \| grep rekeylimit ("<bytes> <seconds>") | AL9: ALMA-09-003650 |
+| `sshd_runtime.strictmodes` | string |  | R10 AL9 | `"yes"` | RHEL-10-700560: StrictModes: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700560<br>AL9: ALMA-09-024770 |
+| `sshd_runtime.usepam` | string |  | AL9 | `"yes"` | ALMA-09-040390: input.sshd_runtime.usepam: sshd -T \| grep usepam | AL9: ALMA-09-040390 |
+| `sshd_runtime.x11forwarding` | string |  | R10 AL9 | `"no"` | RHEL-10-700550: X11Forwarding: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700550<br>AL9: ALMA-09-021470 |
+| `sshd_runtime.x11uselocalhost` | string |  | AL9 | `"yes"` | ALMA-09-021580: input.sshd_runtime.x11uselocalhost: sshd -T \| grep x11uselocalhost | AL9: ALMA-09-021580 |
+| `sssd.cache_credentials_values` | array of string |  | R9 AL9 | `["true"]` | RHEL-09-631020: every uncommented cache_credentials value in /etc/sssd/sssd.conf and conf.d (empty list when the option is missing); offlin… | R9: RHEL-09-631020<br>AL9: ALMA-09-038630 |
+| `sssd.certificate_verification` | string |  | R9 OL9 OL8 R10 AL9 | `"ocsp_dgst=sha512"` | RHEL-09-611170: certificate_verification from the [sssd] section of sssd.conf / conf.d (uncommented) | R9: RHEL-09-611170<br>OL9: OL09-00-000930<br>OL8: OL08-00-010400<br>R10: RHEL-10-701230<br>AL9: ALMA-09-033680 |
+| `sssd.certmap_rules` | array of object |  | R9 R10 AL9 | `[{"section": "certmap/testing.test/rule_name", "matchrule":…` | RHEL-09-631015: [certmap/...] sections of sssd.conf and conf.d: [{section, matchrule, maprule, domains}] | R9: RHEL-09-631015<br>R10: RHEL-10-701280<br>AL9: ALMA-09-038960 |
+| `sssd.certmap_rules[].domains` | string |  |  | `"testing.test"` |  | R9: RHEL-09-631015<br>R10: RHEL-10-701280<br>AL9: ALMA-09-038960 |
+| `sssd.certmap_rules[].maprule` | string |  |  | `"(userCertificate;binary={cert!bin})"` |  | R9: RHEL-09-631015<br>R10: RHEL-10-701280<br>AL9: ALMA-09-038960 |
+| `sssd.certmap_rules[].matchrule` | string |  |  | `"<SAN>.*EDIPI@mil"` |  | R9: RHEL-09-631015<br>R10: RHEL-10-701280<br>AL9: ALMA-09-038960 |
+| `sssd.certmap_rules[].section` | string |  |  | `"certmap/testing.test/rule_name"` |  | R9: RHEL-09-631015<br>R10: RHEL-10-701280<br>AL9: ALMA-09-038960 |
+| `sssd.offline_credentials_expiration` | number/string | _str |  | `"1"` |  | R9: RHEL-09-631020<br>AL9: ALMA-09-038630 |
+| `sssd.pam_cert_auth` | string | _kw | R9 R10 AL9 | `"True"` | RHEL-09-611165: pam_cert_auth as configured in /etc/sssd/sssd.conf or /etc/sssd/conf.d/ (null when missing or commented out) | R9: RHEL-09-611165<br>R10: RHEL-10-701220<br>AL9: ALMA-09-033790 |
 | `sssd_ca_db` | object |  |  |  |  | R9: RHEL-09-631010<br>OL8: OL08-00-010090<br>R10: RHEL-10-701270 |
-| `sssd_ca_db.certificates` | array of object |  | R9 OL9 OL8 R10 | `[{"issuer_rdns": [["C", "US"], ["O", "U.S. Government"], ["…` | RHEL-09-631010: certificates in /etc/sssd/pki/sssd_auth_ca_db.pem: issuer / subject RDNs and validity dates | R9: RHEL-09-631010<br>OL9: OL09-00-000900<br>OL8: OL08-00-010090<br>R10: RHEL-10-701270 |
-| `sssd_ca_db.certificates[].issuer_rdns` | array of array of string |  |  | `[["C", "US"], ["O", "U.S. Government"], ["OU", "DoD"], ["OU…` |  | R9: RHEL-09-631010<br>OL9: OL09-00-000900<br>OL8: OL08-00-010090<br>R10: RHEL-10-701270 |
-| `sssd_ca_db.certificates[].not_after` | string |  |  | `"2099-12-30T18:46:41Z"` |  | R9: RHEL-09-631010<br>OL9: OL09-00-000900<br>OL8: OL08-00-010090<br>R10: RHEL-10-701270 |
-| `sssd_ca_db.certificates[].not_before` | string |  |  | `"2012-03-20T18:46:41Z"` |  | R9: RHEL-09-631010<br>OL9: OL09-00-000900<br>OL8: OL08-00-010090<br>R10: RHEL-10-701270 |
-| `sssd_ca_db.certificates[].subject_rdns` | array of array of string |  |  | `[["C", "US"], ["O", "U.S. Government"], ["OU", "DoD"], ["OU…` |  | R9: RHEL-09-631010<br>OL9: OL09-00-000900<br>OL8: OL08-00-010090<br>R10: RHEL-10-701270 |
+| `sssd_ca_db.certificates` | array of object |  | R9 OL9 OL8 R10 AL9 | `[{"issuer_rdns": [["C", "US"], ["O", "U.S. Government"], ["…` | RHEL-09-631010: certificates in /etc/sssd/pki/sssd_auth_ca_db.pem: issuer / subject RDNs and validity dates | R9: RHEL-09-631010<br>OL9: OL09-00-000900<br>OL8: OL08-00-010090<br>R10: RHEL-10-701270<br>AL9: ALMA-09-039070 |
+| `sssd_ca_db.certificates[].issuer_rdns` | array of array of string |  |  | `[["C", "US"], ["O", "U.S. Government"], ["OU", "DoD"], ["OU…` |  | R9: RHEL-09-631010<br>OL9: OL09-00-000900<br>OL8: OL08-00-010090<br>R10: RHEL-10-701270<br>AL9: ALMA-09-039070 |
+| `sssd_ca_db.certificates[].not_after` | string |  |  | `"2099-12-30T18:46:41Z"` |  | R9: RHEL-09-631010<br>OL9: OL09-00-000900<br>OL8: OL08-00-010090<br>R10: RHEL-10-701270<br>AL9: ALMA-09-039070 |
+| `sssd_ca_db.certificates[].not_before` | string |  |  | `"2012-03-20T18:46:41Z"` |  | R9: RHEL-09-631010<br>OL9: OL09-00-000900<br>OL8: OL08-00-010090<br>R10: RHEL-10-701270<br>AL9: ALMA-09-039070 |
+| `sssd_ca_db.certificates[].subject_rdns` | array of array of string |  |  | `[["C", "US"], ["O", "U.S. Government"], ["OU", "DoD"], ["OU…` |  | R9: RHEL-09-631010<br>OL9: OL09-00-000900<br>OL8: OL08-00-010090<br>R10: RHEL-10-701270<br>AL9: ALMA-09-039070 |
 | `sssd_conf_file.certmap_rules` | array of object |  | OL9 OL8 | `[{"section": "certmap/testing.test/rule_name", "matchrule":…` | OL09-00-000910: input.sssd_conf_file.certmap_rules: [certmap/...] sections of /etc/sssd/sssd.conf (OL 9 reads that file only) | OL9: OL09-00-000910<br>OL8: OL08-00-020090 |
 | `sssd_conf_file.certmap_rules[].domains` | string |  |  | `"testing.test"` |  | OL9: OL09-00-000910<br>OL8: OL08-00-020090 |
 | `sssd_conf_file.certmap_rules[].maprule` | string |  |  | `"(userCertificate;binary={cert!bin})"` |  | OL9: OL09-00-000910<br>OL8: OL08-00-020090 |
 | `sssd_conf_file.certmap_rules[].matchrule` | string |  |  | `"<SAN>.*EDIPI@mil"` |  | OL9: OL09-00-000910<br>OL8: OL08-00-020090 |
 | `sssd_conf_file.certmap_rules[].section` | string |  |  | `"certmap/testing.test/rule_name"` |  | OL9: OL09-00-000910<br>OL8: OL08-00-020090 |
 | `sssd_conf_file.pam_cert_auth` | string | _kw | OL9 | `"True"` | OL09-00-000925: pam_cert_auth as written in /etc/sssd/sssd.conf itself (OL 9 greps that file only; RHEL 9 also reads conf.d) | OL9: OL09-00-000925 |
-| `sudoers.lines` | array of object |  | R9 | `[{"file": "/etc/sudoers", "line": "Defaults timestamp_timeo…` | RHEL-09-432015: uncommented timestamp_timeout lines of /etc/sudoers and /etc/sudoers.d/* (input.sudoers.lines[{file, line}]) | R9: RHEL-09-431016, RHEL-09-432015, RHEL-09-432020, RHEL-09-432025, RHEL-09-432030, RHEL-09-611085 |
-| `sudoers.lines[].file` | string |  |  | `"/etc/sudoers"` |  | R9: RHEL-09-431016, RHEL-09-432015, RHEL-09-432020, RHEL-09-432025, RHEL-09-432030, RHEL-09-611085 |
-| `sudoers.lines[].line` | string |  |  | `"Defaults timestamp_timeout=0"` |  | R9: RHEL-09-431016, RHEL-09-432015, RHEL-09-432020, RHEL-09-432025, RHEL-09-432030, RHEL-09-611085 |
-| `sulogin_lines["emergency.service"].drop_ins` | array of string |  | R9 | `[]` | RHEL-09-611195: lines returned by grep sulogin on /usr/lib/systemd/system/emergency.service (unit_file) and /etc/systemd/system/emergency.s… | R9: RHEL-09-611195 |
-| `sulogin_lines["emergency.service"].unit_file` | array of string |  | R9 | `["ExecStart=-/usr/lib/systemd/systemd-sulogin-shell emergen…` | RHEL-09-611195: lines returned by grep sulogin on /usr/lib/systemd/system/emergency.service (unit_file) and /etc/systemd/system/emergency.s… | R9: RHEL-09-611195 |
-| `sulogin_lines["rescue.service"].drop_ins` | array of string |  | R9 | `[]` | RHEL-09-611200: lines returned by grep sulogin on /usr/lib/systemd/system/rescue.service (unit_file) and /etc/systemd/system/rescue.service… | R9: RHEL-09-611200 |
-| `sulogin_lines["rescue.service"].unit_file` | array of string |  | R9 | `["ExecStart=-/usr/lib/systemd/systemd-sulogin-shell rescue"]` | RHEL-09-611200: lines returned by grep sulogin on /usr/lib/systemd/system/rescue.service (unit_file) and /etc/systemd/system/rescue.service… | R9: RHEL-09-611200 |
-| `sysctl_config["kernel.randomize_va_space"]` | array of string |  | R9 OL9 OL8 R10 | `["2"]` | RHEL-09-213070: runtime value (sysctl) and every value configured in the sysctl.d / sysctl.conf files the check greps | R9: RHEL-09-213070<br>OL9: OL09-00-002423<br>OL8: OL08-00-010430<br>R10: RHEL-10-701130 |
-| `system_accounts_with_interactive_shell` | array |  | R9 | `[]` | RHEL-09-411035: output of awk -F: '(($3 > 0 && $3 < 1000) && $1 !~ /^(halt\|sync\|shutdown)$/ && $7 !~ /(nologin\|false)$/) {print $1 ":" $… | R9: RHEL-09-411035 |
-| `systemd.default_target` | string | _str | R9 | `"multi-user.target"` | RHEL-09-211030: output of systemctl get-default | R9: RHEL-09-211030 |
+| `sudoers.lines` | array of object |  | R9 AL9 | `[{"file": "/etc/sudoers", "line": "Defaults timestamp_timeo…` | RHEL-09-432015: uncommented timestamp_timeout lines of /etc/sudoers and /etc/sudoers.d/* (input.sudoers.lines[{file, line}]) | R9: RHEL-09-431016, RHEL-09-432015, RHEL-09-432020, RHEL-09-432025, RHEL-09-432030, RHEL-09-611085<br>AL9: ALMA-09-017290, ALMA-09-017400, ALMA-09-031920, ALMA-09-032030, ALMA-09-032250 |
+| `sudoers.lines[].file` | string |  |  | `"/etc/sudoers"` |  | R9: RHEL-09-431016, RHEL-09-432015, RHEL-09-432020, RHEL-09-432025, RHEL-09-432030, RHEL-09-611085<br>AL9: ALMA-09-017290, ALMA-09-017400, ALMA-09-031920, ALMA-09-032030, ALMA-09-032250 |
+| `sudoers.lines[].line` | string |  |  | `"Defaults timestamp_timeout=0"` |  | R9: RHEL-09-431016, RHEL-09-432015, RHEL-09-432020, RHEL-09-432025, RHEL-09-432030, RHEL-09-611085<br>AL9: ALMA-09-017290, ALMA-09-017400, ALMA-09-031920, ALMA-09-032030, ALMA-09-032250 |
+| `sulogin_lines["emergency.service"].drop_ins` | array of string |  | R9 | `[]` | RHEL-09-611195: lines returned by grep sulogin on /usr/lib/systemd/system/emergency.service (unit_file) and /etc/systemd/system/emergency.s… | R9: RHEL-09-611195<br>AL9: ALMA-09-006180 |
+| `sulogin_lines["emergency.service"].unit_file` | array of string |  | R9 AL9 | `["ExecStart=-/usr/lib/systemd/systemd-sulogin-shell emergen…` | RHEL-09-611195: lines returned by grep sulogin on /usr/lib/systemd/system/emergency.service (unit_file) and /etc/systemd/system/emergency.s… | R9: RHEL-09-611195<br>AL9: ALMA-09-006180 |
+| `sulogin_lines["rescue.service"].drop_ins` | array of string |  | R9 | `[]` | RHEL-09-611200: lines returned by grep sulogin on /usr/lib/systemd/system/rescue.service (unit_file) and /etc/systemd/system/rescue.service… | R9: RHEL-09-611200<br>AL9: ALMA-09-006510 |
+| `sulogin_lines["rescue.service"].unit_file` | array of string |  | R9 AL9 | `["ExecStart=-/usr/lib/systemd/systemd-sulogin-shell rescue"]` | RHEL-09-611200: lines returned by grep sulogin on /usr/lib/systemd/system/rescue.service (unit_file) and /etc/systemd/system/rescue.service… | R9: RHEL-09-611200<br>AL9: ALMA-09-006510 |
+| `sysctl_config["fs.protected_hardlinks"]` | array of string |  | AL9 | `["1"]` | ALMA-09-007060: input.kernel_params["fs.protected_hardlinks"]: sysctl fs.protected_hardlinks; input.sysctl_config["fs.protected_hardlinks"]… | AL9: ALMA-09-007060 |
+| `sysctl_config["fs.protected_symlinks"]` | array of string |  | AL9 | `["1"]` | ALMA-09-007170: input.kernel_params["fs.protected_symlinks"]: sysctl fs.protected_symlinks; input.sysctl_config["fs.protected_symlinks"]: i… | AL9: ALMA-09-007170 |
+| `sysctl_config["kernel.core_pattern"]` | array of string |  | AL9 | `["\|/bin/false"]` | ALMA-09-011680: input.kernel_params["kernel.core_pattern"]: sysctl kernel.core_pattern; input.sysctl_config["kernel.core_pattern"]: its unc… | AL9: ALMA-09-011680 |
+| `sysctl_config["kernel.dmesg_restrict"]` | array of string |  | AL9 | `["1"]` | ALMA-09-041050: input.kernel_params["kernel.dmesg_restrict"]: sysctl kernel.dmesg_restrict; input.sysctl_config["kernel.dmesg_restrict"]: i… | AL9: ALMA-09-041050 |
+| `sysctl_config["kernel.kexec_load_disabled"]` | array of string |  | AL9 | `["1"]` | ALMA-09-010140: input.kernel_params["kernel.kexec_load_disabled"]: sysctl kernel.kexec_load_disabled; input.sysctl_config["kernel.kexec_loa… | AL9: ALMA-09-010140 |
+| `sysctl_config["kernel.kptr_restrict"]` | array of string |  | AL9 | `["1"]` | ALMA-09-040830: input.kernel_params["kernel.kptr_restrict"]: sysctl kernel.kptr_restrict; input.sysctl_config["kernel.kptr_restrict"]: its … | AL9: ALMA-09-040830 |
+| `sysctl_config["kernel.perf_event_paranoid"]` | array of string |  | AL9 | `["2"]` | ALMA-09-041160: input.kernel_params["kernel.perf_event_paranoid"]: sysctl kernel.perf_event_paranoid; input.sysctl_config["kernel.perf_even… | AL9: ALMA-09-041160 |
+| `sysctl_config["kernel.randomize_va_space"]` | array of string |  | R9 OL9 OL8 R10 AL9 | `["2"]` | RHEL-09-213070: runtime value (sysctl) and every value configured in the sysctl.d / sysctl.conf files the check greps | R9: RHEL-09-213070<br>OL9: OL09-00-002423<br>OL8: OL08-00-010430<br>R10: RHEL-10-701130<br>AL9: ALMA-09-044900 |
+| `sysctl_config["kernel.unprivileged_bpf_disabled"]` | array of string |  | AL9 | `["1"]` | ALMA-09-040720: input.kernel_params["kernel.unprivileged_bpf_disabled"]: sysctl kernel.unprivileged_bpf_disabled; input.sysctl_config["kern… | AL9: ALMA-09-040720 |
+| `sysctl_config["kernel.yama.ptrace_scope"]` | array of string |  | AL9 | `["1"]` | ALMA-09-040940: input.kernel_params["kernel.yama.ptrace_scope"]: sysctl kernel.yama.ptrace_scope; input.sysctl_config["kernel.yama.ptrace_s… | AL9: ALMA-09-040940 |
+| `sysctl_config["net.core.bpf_jit_harden"]` | array of string |  | AL9 | `["2"]` | ALMA-09-021800: input.kernel_params["net.core.bpf_jit_harden"]: sysctl net.core.bpf_jit_harden; input.sysctl_config["net.core.bpf_jit_harde… | AL9: ALMA-09-021800 |
+| `sysctl_config["net.ipv4.tcp_syncookies"]` | array of string |  | AL9 | `["1"]` | ALMA-09-042480: input.kernel_params["net.ipv4.tcp_syncookies"]: sysctl net.ipv4.tcp_syncookies; input.sysctl_config["net.ipv4.tcp_syncookie… | AL9: ALMA-09-042480 |
+| `sysctl_config["user.max_user_namespaces"]` | array of string |  | AL9 | `["0"]` | ALMA-09-023010: input.kernel_params["user.max_user_namespaces"]: sysctl user.max_user_namespaces; input.sysctl_config["user.max_user_namesp… | AL9: ALMA-09-023010 |
+| `system_accounts_with_interactive_shell` | array |  | R9 AL9 | `[]` | RHEL-09-411035: output of awk -F: '(($3 > 0 && $3 < 1000) && $1 !~ /^(halt\|sync\|shutdown)$/ && $7 !~ /(nologin\|false)$/) {print $1 ":" $… | R9: RHEL-09-411035<br>AL9: ALMA-09-024990 |
+| `systemd.default_target` | string | _str | R9 AL9 | `"multi-user.target"` | RHEL-09-211030: output of systemctl get-default | R9: RHEL-09-211030<br>AL9: ALMA-09-014320 |
+| `systemd_cat_config["systemd/coredump.conf"].ProcessSizeMax` | array of string |  | AL9 | `["0"]` | ALMA-09-011570: input.systemd_cat_config["systemd/coredump.conf"].ProcessSizeMax: every uncommented value systemd-analyze cat-config system… | AL9: ALMA-09-006620, ALMA-09-011460, ALMA-09-011570 |
+| `systemd_cat_config["systemd/coredump.conf"].Storage` | array of string |  | AL9 | `["none"]` | ALMA-09-011460: input.systemd_cat_config["systemd/coredump.conf"].Storage: every uncommented value systemd-analyze cat-config systemd/cored… | AL9: ALMA-09-006620, ALMA-09-011460, ALMA-09-011570 |
+| `systemd_cat_config["systemd/system.conf"].CtrlAltDelBurstAction` | array of string |  | AL9 | `["none"]` | ALMA-09-006620: input.systemd_cat_config["systemd/system.conf"].CtrlAltDelBurstAction: every uncommented value systemd-analyze cat-config s… | AL9: ALMA-09-006620, ALMA-09-011460, ALMA-09-011570 |
 | `systemd_system_conf.CtrlAltDelBurstAction` | string | _str | R9 | `"none"` | RHEL-09-211045: CtrlAltDelBurstAction as configured under /etc/systemd/system* (grep -iR; null when missing or commented out) | R9: RHEL-09-211045 |
-| `systemd_units["ctrl-alt-del.target"].load_state` | string | _kw | R9 OL9 OL8 R10 | `"masked"` | RHEL-09-211050: ctrl-alt-del.target load state (systemctl show -p LoadState) must be masked | R9: RHEL-09-211050<br>OL9: OL09-00-002413<br>OL8: OL08-00-040170<br>R10: RHEL-10-700960 |
-| `systemd_units["debug-shell.service"].load_state` | string | _kw | R9 | `"masked"` | RHEL-09-211055: debug-shell.service load state (systemctl show -p LoadState): masked, or not-found when the unit does not exist | R9: RHEL-09-211055 |
-| `systemd_units["kdump.service"].load_state` | string | _kw | R9 | `"masked"` | RHEL-09-213115: LoadState of kdump.service (systemctl show kdump) and systemctl is-active kdump | R9: RHEL-09-213115 |
-| `systemd_units["systemd-coredump.socket"].load_state` | string | _kw | R9 | `"masked"` | RHEL-09-213100: systemd-coredump.socket load state (systemctl show -p LoadState): masked, or not-found when the unit does not exist | R9: RHEL-09-213100 |
-| `temporary_accounts` | array of object |  | R9 | `[{"name": "tempuser", "expires": "2020-01-04"}]` | RHEL-09-411040: the organization's temporary accounts with their expiration date (chage -l -i <name>, "Account expires": YYYY-MM-DD or neve… | R9: RHEL-09-411040 |
-| `temporary_accounts[].expires` | string |  |  | `"2020-01-04"` |  | R9: RHEL-09-411040 |
-| `temporary_accounts[].name` | string |  |  | `"tempuser"` |  | R9: RHEL-09-411040 |
+| `systemd_units["ctrl-alt-del.target"].load_state` | string | _kw | R9 OL9 OL8 R10 AL9 | `"masked"` | RHEL-09-211050: ctrl-alt-del.target load state (systemctl show -p LoadState) must be masked | R9: RHEL-09-211050<br>OL9: OL09-00-002413<br>OL8: OL08-00-040170<br>R10: RHEL-10-700960<br>AL9: ALMA-09-006730 |
+| `systemd_units["debug-shell.service"].load_state` | string | _kw | R9 AL9 | `"masked"` | RHEL-09-211055: debug-shell.service load state (systemctl show -p LoadState): masked, or not-found when the unit does not exist | R9: RHEL-09-211055<br>AL9: ALMA-09-006950 |
+| `systemd_units["kdump.service"].load_state` | string | _kw | R9 AL9 | `"masked"` | RHEL-09-213115: LoadState of kdump.service (systemctl show kdump) and systemctl is-active kdump | R9: RHEL-09-213115<br>AL9: ALMA-09-022350 |
+| `systemd_units["systemd-coredump.socket"].load_state` | string | _kw | R9 AL9 | `"masked"` | RHEL-09-213100: systemd-coredump.socket load state (systemctl show -p LoadState): masked, or not-found when the unit does not exist | R9: RHEL-09-213100<br>AL9: ALMA-09-011350 |
+| `temporary_accounts` | array of object |  | R9 AL9 | `[{"name": "tempuser", "expires": "2020-01-04"}]` | RHEL-09-411040: the organization's temporary accounts with their expiration date (chage -l -i <name>, "Account expires": YYYY-MM-DD or neve… | R9: RHEL-09-411040<br>AL9: ALMA-09-004750 |
+| `temporary_accounts[].expires` | string |  |  | `"2020-01-04"` |  | R9: RHEL-09-411040<br>AL9: ALMA-09-004750 |
+| `temporary_accounts[].name` | string |  |  | `"tempuser"` |  | R9: RHEL-09-411040<br>AL9: ALMA-09-004750 |
 | `tftp.execstart` | string | _str |  | `"/usr/sbin/in.tftpd -s /var/lib/tftpboot"` |  | R9: RHEL-09-215060<br>OL8: OL08-00-040350 |
-| `tftp.unit_execstart` | string | _str |  | `"ExecStart=/usr/sbin/in.tftpd -s /var/lib/tftpboot"` |  | OL9: OL09-00-002426<br>R10: RHEL-10-800310 |
-| `uid_zero_accounts` | array of string |  | R9 | `["root"]` | RHEL-09-411100: account names printed by awk -F: '$3 == 0 {print $1}' /etc/passwd | R9: RHEL-09-411100 |
+| `tftp.unit_execstart` | string | _str |  | `"ExecStart=/usr/sbin/in.tftpd -s /var/lib/tftpboot"` |  | OL9: OL09-00-002426<br>R10: RHEL-10-800310<br>AL9: ALMA-09-021690 |
+| `uid_zero_accounts` | array of string |  | R9 AL9 | `["root"]` | RHEL-09-411100: account names printed by awk -F: '$3 == 0 {print $1}' /etc/passwd | R9: RHEL-09-411100<br>AL9: ALMA-09-023890 |
 | `unit_enabled.autofs` | string | _kw | R9 OL9 OL8 R10 | `"masked"` | RHEL-09-231040: systemctl is-enabled autofs (input.unit_enabled[<unit>] is that command's output) | R9: RHEL-09-231040<br>OL9: OL09-00-002000<br>OL8: OL08-00-040070<br>R10: RHEL-10-701210 |
 | `unit_enabled.rsyslog` | string | _kw | OL8 | `"enabled"` | OL08-00-010561: systemctl is-enabled rsyslog and systemctl is-active rsyslog | OL8: OL08-00-010561 |
-| `usb_peripherals` | array |  |  | `[]` |  | R9: RHEL-09-291015, RHEL-09-291020, RHEL-09-291025, RHEL-09-291030 |
+| `usb_peripherals` | array |  |  | `[]` |  | R9: RHEL-09-291015, RHEL-09-291020, RHEL-09-291025, RHEL-09-291030<br>AL9: ALMA-09-035210, ALMA-09-035220, ALMA-09-035440 |
 | `usbguard_daemon_conf.AuditBackend` | string | _str | R9 | `"LinuxAudit"` | RHEL-09-291025: AuditBackend as set (uncommented) in /etc/usbguard/usbguard-daemon.conf, null when not set | R9: RHEL-09-291025 |
-| `usbguard_rules` | array of string |  | R9 | `["1: allow id 1d6b:0001 serial \"0000:00:01.2\""]` | RHEL-09-291030: output lines of usbguard list-rules (null when the command returns an error); a virtual machine with no USB peripherals is … | R9: RHEL-09-291030 |
-| `user_init_files.path_statements` | array of object |  | R9 | `[{"file": "/home/disauser/.bash_profile", "home": "/home/di…` | RHEL-09-411055: uncommented PATH= statements in the interactive users' initialization files (find <home> -maxdepth 2 -type f -name '.[^.]*'… | R9: RHEL-09-411055 |
-| `user_init_files.path_statements[].entries` | array of string |  |  | `["$HOME/.local/bin", "$HOME/bin", "$PATH"]` |  | R9: RHEL-09-411055 |
-| `user_init_files.path_statements[].file` | string |  |  | `"/home/disauser/.bash_profile"` |  | R9: RHEL-09-411055 |
-| `user_init_files.path_statements[].home` | string |  |  | `"/home/disauser"` |  | R9: RHEL-09-411055 |
-| `user_init_files.umask_statements` | array of object |  | R9 | `[{"file": "/home/disauser/.bashrc", "umask": "077"}]` | RHEL-09-411025: uncommented umask statements in the interactive users' initialization files (find <home> -maxdepth 2 -type f -name '.[^.]*'… | R9: RHEL-09-411025 |
-| `user_init_files.umask_statements[].file` | string |  |  | `"/home/disauser/.bashrc"` |  | R9: RHEL-09-411025 |
-| `user_init_files.umask_statements[].umask` | string |  |  | `"077"` |  | R9: RHEL-09-411025 |
-| `virtual_machine` | boolean |  |  | `true` |  | R9: RHEL-09-291015, RHEL-09-291020, RHEL-09-291025, RHEL-09-291030 |
-| `wireless_interfaces` | array of string |  | R9 OL9 OL8 R10 | `[]` | RHEL-09-291040: configured wireless devices (nmcli device status, TYPE wifi); no physical radio is Not Applicable | R9: RHEL-09-291040<br>OL9: OL09-00-006001<br>OL8: OL08-00-040110<br>R10: RHEL-10-700870 |
-| `wireless_radios_present` | boolean |  |  | `false` |  | R9: RHEL-09-291040<br>OL9: OL09-00-006001<br>OL8: OL08-00-040110<br>R10: RHEL-10-700870 |
-| `yum_repos` | array of object |  | R9 OL9 OL8 R10 | `[{"file": "/etc/yum.repos.d/redhat.repo", "name": "rhel-9-f…` | RHEL-09-214025: gpgcheck as written in each /etc/yum.repos.d/*.repo section (input.yum_repos[{file, name, gpgcheck}]) | R9: RHEL-09-214025<br>OL9: OL09-00-000498<br>OL8: OL08-00-010370<br>R10: RHEL-10-001050 |
+| `usbguard_rules` | array of string |  | R9 AL9 | `["1: allow id 1d6b:0001 serial \"0000:00:01.2\""]` | RHEL-09-291030: output lines of usbguard list-rules (null when the command returns an error); a virtual machine with no USB peripherals is … | R9: RHEL-09-291030<br>AL9: ALMA-09-035440 |
+| `user_init_files.path_statements` | array of object |  | R9 AL9 | `[{"file": "/home/disauser/.bash_profile", "home": "/home/di…` | RHEL-09-411055: uncommented PATH= statements in the interactive users' initialization files (find <home> -maxdepth 2 -type f -name '.[^.]*'… | R9: RHEL-09-411055<br>AL9: ALMA-09-015200 |
+| `user_init_files.path_statements[].entries` | array of string |  |  | `["$HOME/.local/bin", "$HOME/bin", "$PATH"]` |  | R9: RHEL-09-411055<br>AL9: ALMA-09-015200 |
+| `user_init_files.path_statements[].file` | string |  |  | `"/home/disauser/.bash_profile"` |  | R9: RHEL-09-411055<br>AL9: ALMA-09-015200 |
+| `user_init_files.path_statements[].home` | string |  |  | `"/home/disauser"` |  | R9: RHEL-09-411055<br>AL9: ALMA-09-015200 |
+| `user_init_files.umask_statements` | array of object |  | R9 AL9 | `[{"file": "/home/disauser/.bashrc", "umask": "077"}]` | RHEL-09-411025: uncommented umask statements in the interactive users' initialization files (find <home> -maxdepth 2 -type f -name '.[^.]*'… | R9: RHEL-09-411025<br>AL9: ALMA-09-017510 |
+| `user_init_files.umask_statements[].file` | string |  |  | `"/home/disauser/.bashrc"` |  | R9: RHEL-09-411025<br>AL9: ALMA-09-017510 |
+| `user_init_files.umask_statements[].umask` | string |  |  | `"077"` |  | R9: RHEL-09-411025<br>AL9: ALMA-09-017510 |
+| `virtual_machine` | boolean |  |  | `true` |  | R9: RHEL-09-291015, RHEL-09-291020, RHEL-09-291025, RHEL-09-291030<br>AL9: ALMA-09-035210, ALMA-09-035220, ALMA-09-035440 |
+| `wireless_interfaces` | array of string |  | R9 OL9 OL8 R10 AL9 | `[]` | RHEL-09-291040: configured wireless devices (nmcli device status, TYPE wifi); no physical radio is Not Applicable | R9: RHEL-09-291040<br>OL9: OL09-00-006001<br>OL8: OL08-00-040110<br>R10: RHEL-10-700870<br>AL9: ALMA-09-043250 |
+| `wireless_radios_present` | boolean |  |  | `false` |  | R9: RHEL-09-291040<br>OL9: OL09-00-006001<br>OL8: OL08-00-040110<br>R10: RHEL-10-700870<br>AL9: ALMA-09-043250 |
+| `yum_repos` | array of object |  | R9 OL9 OL8 R10 AL9 | `[{"file": "/etc/yum.repos.d/redhat.repo", "name": "rhel-9-f…` | RHEL-09-214025: gpgcheck as written in each /etc/yum.repos.d/*.repo section (input.yum_repos[{file, name, gpgcheck}]) | R9: RHEL-09-214025<br>OL9: OL09-00-000498<br>OL8: OL08-00-010370<br>R10: RHEL-10-001050<br>AL9: ALMA-09-009920, ALMA-09-010030 |
 | `yum_repos[].file` | string |  |  | `"/etc/yum.repos.d/redhat.repo"` |  | R9: RHEL-09-214025<br>R10: RHEL-10-001050 |
-| `yum_repos[].gpgcheck` | number/string |  |  | `"1"` |  | R9: RHEL-09-214025<br>OL9: OL09-00-000498<br>OL8: OL08-00-010370<br>R10: RHEL-10-001050 |
-| `yum_repos[].name` | string |  |  | `"rhel-9-for-x86_64-baseos-rpms"` |  | R9: RHEL-09-214025<br>OL9: OL09-00-000498<br>OL8: OL08-00-010370<br>R10: RHEL-10-001050 |
+| `yum_repos[].gpgcheck` | number/string |  |  | `"1"` |  | R9: RHEL-09-214025<br>OL9: OL09-00-000498<br>OL8: OL08-00-010370<br>R10: RHEL-10-001050<br>AL9: ALMA-09-009920, ALMA-09-010030 |
+| `yum_repos[].name` | string |  |  | `"rhel-9-for-x86_64-baseos-rpms"` |  | R9: RHEL-09-214025<br>OL9: OL09-00-000498<br>OL8: OL08-00-010370<br>R10: RHEL-10-001050<br>AL9: ALMA-09-009920, ALMA-09-010030 |
+| `yum_repos[].repo_gpgcheck` | string |  |  | `"1"` |  | AL9: ALMA-09-009920, ALMA-09-010030 |
 
 ## Attestation keys
 
@@ -632,6 +687,85 @@ Each is `input.attest.<key> == true`; the rule id is in the key.
 
 | Key | Platforms |
 |---|---|
+| `alma_09_006845_other_notification` | AL9 |
+| `alma_09_007830_included_pam_config` | AL9 |
+| `alma_09_007940_included_pam_config` | AL9 |
+| `alma_09_009370_gssapi_documented` | AL9 |
+| `alma_09_009480_kerberos_documented` | AL9 |
+| `alma_09_009590_gpg_process` | AL9 |
+| `alma_09_009810_gpg_process` | AL9 |
+| `alma_09_009920_repo_exception_documented` | AL9 |
+| `alma_09_011240_core_dumps_documented` | AL9 |
+| `alma_09_011350_core_dumps_documented` | AL9 |
+| `alma_09_011460_core_dumps_documented` | AL9 |
+| `alma_09_011570_core_dumps_documented` | AL9 |
+| `alma_09_011680_core_dumps_documented` | AL9 |
+| `alma_09_014320_gui_required` | AL9 |
+| `alma_09_015200_path_documented` | AL9 |
+| `alma_09_015750_included_pam_config` | AL9 |
+| `alma_09_017950_accounts_authorized` | AL9 |
+| `alma_09_018060_other_tool` | AL9 |
+| `alma_09_018170_other_tool` | AL9 |
+| `alma_09_019270_tunnels_approved` | AL9 |
+| `alma_09_019490_restrictions_documented` | AL9 |
+| `alma_09_019710_promisc_approved` | AL9 |
+| `alma_09_021470_x11_documented` | AL9 |
+| `alma_09_022020_vm_device_files` | AL9 |
+| `alma_09_023010_containers_in_use` | AL9 |
+| `alma_09_023560_other_resolver_approved` | AL9 |
+| `alma_09_025650_vsyscall_documented` | AL9 |
+| `alma_09_025760_cron_test_logged` | AL9 |
+| `alma_09_025870_log_aggregation_server` | AL9 |
+| `alma_09_025870_other_log_tool` | AL9 |
+| `alma_09_028730_iprutils_documented` | AL9 |
+| `alma_09_028840_quagga_documented` | AL9 |
+| `alma_09_029500_gssproxy_documented` | AL9 |
+| `alma_09_029500_nfs_authorized` | AL9 |
+| `alma_09_029610_atm_documented` | AL9 |
+| `alma_09_029720_bluetooth_documented` | AL9 |
+| `alma_09_029830_can_documented` | AL9 |
+| `alma_09_029940_cramfs_documented` | AL9 |
+| `alma_09_030050_sctp_documented` | AL9 |
+| `alma_09_030160_squashfs_documented` | AL9 |
+| `alma_09_030270_tipc_documented` | AL9 |
+| `alma_09_030380_udf_documented` | AL9 |
+| `alma_09_030930_tuned_documented` | AL9 |
+| `alma_09_031040_gui_documented` | AL9 |
+| `alma_09_031370_usb_storage_documented` | AL9 |
+| `alma_09_032030_nopasswd_mfa_documented` | AL9 |
+| `alma_09_033240_alternate_mfa` | AL9 |
+| `alma_09_033570_alternate_mfa` | AL9 |
+| `alma_09_033680_alternate_mfa` | AL9 |
+| `alma_09_033680_status_checking` | AL9 |
+| `alma_09_033790_alternate_mfa` | AL9 |
+| `alma_09_034010_alternate_mfa` | AL9 |
+| `alma_09_034890_automount_documented` | AL9 |
+| `alma_09_035210_peripherals_blocked` | AL9 |
+| `alma_09_035220_peripherals_blocked` | AL9 |
+| `alma_09_035440_peripherals_blocked` | AL9 |
+| `alma_09_035550_autofs_documented` | AL9 |
+| `alma_09_038630_no_smart_card_auth` | AL9 |
+| `alma_09_038960_alternate_mfa` | AL9 |
+| `alma_09_038960_certificate_mapping` | AL9 |
+| `alma_09_039510_no_operational_need` | AL9 |
+| `alma_09_040500_cloud_hosted` | AL9 |
+| `alma_09_041600_encryption_evidence` | AL9 |
+| `alma_09_041600_no_os_encryption_approved` | AL9 |
+| `alma_09_043250_wireless_approved` | AL9 |
+| `alma_09_045125_release_supported` | AL9 |
+| `alma_09_045340_other_tool` | AL9 |
+| `alma_09_045450_notification` | AL9 |
+| `alma_09_045450_other_tool` | AL9 |
+| `alma_09_052050_audit_capacity_sufficient` | AL9 |
+| `alma_09_052380_audit_offload` | AL9 |
+| `alma_09_052600_offload_encrypted` | AL9 |
+| `alma_09_053040_offload_documented` | AL9 |
+| `alma_09_053370_realtime_alerts` | AL9 |
+| `alma_09_053590_realtime_alerts` | AL9 |
+| `alma_09_053810_failure_notification` | AL9 |
+| `alma_09_053920_postfix_not_used_remotely` | AL9 |
+| `alma_09_055350_authoritative_time_source` | AL9 |
+| `alma_09_056890_other_mechanism` | AL9 |
 | `ol08_00_010090_alternate_mfa` | OL8 |
 | `ol08_00_010360_notification` | OL8 |
 | `ol08_00_010360_other_tool` | OL8 |
@@ -1565,3 +1699,401 @@ Each is `input.attest.<key> == true`; the rule id is in the key.
 | RHEL-10-800190 | network | `kernel_params["net.ipv4.conf.all.send_redirects"]` | net.ipv4.conf.all.send_redirects must be 0, or the setting must be documented with the ISSO as an operational requirement (input.attest.rhel_10_800190_redirect… |
 | RHEL-10-800210 | network | `kernel_params["net.ipv4.conf.all.forwarding"]` | net.ipv4.conf.all.forwarding must be 0, or the setting must be documented with the ISSO as an operational requirement (input.attest.rhel_10_800210_router_docum… |
 | RHEL-10-800310 | services | `packages["tftp-server"]` | tftp-server is installed: the ExecStart line of `systemctl cat tftp.service` must carry -s, or TFTP must be documented as mission critical with the ISSO (input… |
+
+## AlmaLinux 9 rules (393)
+
+| Rule | Section | Required evidence | The check requires |
+|---|---|---|---|
+| ALMA-09-001010 | account_auth | `limits_maxlogins` | every uncommented maxlogins item in /etc/security/limits.conf and limits.d/*.conf must be 10 or less (at least one item; missing, commented out or greater than… |
+| ALMA-09-001120 | configuration_management | `gnome.session_idle_delay` | gsettings get org.gnome.desktop.session idle-delay must return 600 or less and not 0 |
+| ALMA-09-001450 | configuration_management | `gnome.screensaver_lock_delay` | gsettings get org.gnome.desktop.screensaver lock-delay must return 5 or less |
+| ALMA-09-001890 | account_auth | `profile_tmout` | a script in /etc/profile.d/ must set TMOUT to 600 or less (uncommented) |
+| ALMA-09-002000 | pki_crypto | `dconf_db.removal_action` | an uncommented removal-action='lock-screen' must be set in the dconf database files (/etc/dconf/db/*) |
+| ALMA-09-002770 | ssh_config | `sshd_runtime.loglevel` | sshd -T must print loglevel verbose (any other value is a finding) |
+| ALMA-09-002880 | software_integrity | `rsyslog.config_lines` | auth.*, authpriv.* and daemon.* must each be logged by an uncommented rule in /etc/rsyslog.conf or /etc/rsyslog.d/ |
+| ALMA-09-002990 | ssh_config | `openssh_config.Ciphers` | Ciphers in /etc/crypto-policies/back-ends/openssh.config must list only aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes128-ctr (missing or comment… |
+| ALMA-09-003100 | ssh_config | `sshd_include_lines`, `sshd_redhat_conf.exists` | /etc/ssh/sshd_config must Include /etc/ssh/sshd_config.d/*.conf, the files sshd reads must Include /etc/crypto-policies/back-ends/opensshserver.config, and /et… |
+| ALMA-09-003210 | ssh_config | `openssh_config.MACs` | MACs in /etc/crypto-policies/back-ends/openssh.config must list only hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512 |
+| ALMA-09-003320 | ssh_config | `opensshserver_config.Ciphers` | Ciphers in /etc/crypto-policies/back-ends/opensshserver.config must list only aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr |
+| ALMA-09-003430 | ssh_config | `sshd_include_lines`, `sshd_redhat_conf.exists` | /etc/ssh/sshd_config must Include /etc/ssh/sshd_config.d/*.conf, the files sshd reads must Include /etc/crypto-policies/back-ends/opensshserver.config, and /et… |
+| ALMA-09-003540 | ssh_config | `opensshserver_config.MACs` | MACs in /etc/crypto-policies/back-ends/opensshserver.config must list only hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-… |
+| ALMA-09-003650 | ssh_config | `sshd_runtime.rekeylimit` | sshd -T must print rekeylimit with a maximum data amount and a maximum time, both above 0 |
+| ALMA-09-003870 | pki_crypto | `packages.libreswan`, `ipsec.include_lines` | /etc/ipsec.conf or /etc/ipsec.d/*.conf must contain include /etc/crypto-policies/back-ends/libreswan.config when the libreswan package is installed |
+| ALMA-09-003980 | pki_crypto | `openssl_cnf.lines` | /etc/pki/tls/openssl.cnf must include /etc/crypto-policies/back-ends/opensslcnf.config (uncommented) |
+| ALMA-09-004310 | software_integrity | `dnf_repolist` | dnf repolist (the enabled repositories) must include the tuxcare-esu repository |
+| ALMA-09-004320 | pki_crypto | `rpm_qa` | rpm -qa \| grep -E '^(gnutls\|nettle\|nss\|openssl\|libgcrypt\|kernel)-[0-9]+' \| grep -v tuxcare must return nothing (every such package is the TuxCare FIPS b… |
+| ALMA-09-004420 | configuration_management | `fips.mode_setup_check` | fips-mode-setup --check must report 'FIPS mode is enabled.' |
+| ALMA-09-004750 | account_auth | `temporary_accounts` | every temporary account must have an account expiration date set, no more than 72 hours ahead (chage -l) |
+| ALMA-09-004970 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /etc/sudoers with perm wa |
+| ALMA-09-005080 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /etc/group with perm wa |
+| ALMA-09-005190 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /etc/gshadow with perm wa |
+| ALMA-09-005300 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /etc/security/opasswd with perm wa |
+| ALMA-09-005410 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /etc/passwd with perm wa |
+| ALMA-09-005960 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /etc/shadow with perm wa |
+| ALMA-09-006070 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /etc/sudoers.d/ with perm wa |
+| ALMA-09-006180 | account_auth | `sulogin_lines["emergency.service"].unit_file` | /usr/lib/systemd/system/emergency.service must carry ExecStart=-/usr/lib/systemd/systemd-sulogin-shell emergency (uncommented) |
+| ALMA-09-006290 | configuration_management | `grub.user_cfg_password` | GRUB2_PASSWORD in /boot/grub2/user.cfg must begin with grub.pbkdf2.sha512 |
+| ALMA-09-006400 | configuration_management | `grub.superusers` | set superusers= in /etc/grub2.cfg must name an account that is not root, admin or administrator |
+| ALMA-09-006510 | account_auth | `sulogin_lines["rescue.service"].unit_file` | /usr/lib/systemd/system/rescue.service must carry ExecStart=-/usr/lib/systemd/systemd-sulogin-shell rescue (uncommented) |
+| ALMA-09-006620 | configuration_management | `systemd_cat_config["systemd/system.conf"].CtrlAltDelBurstAction` | CtrlAltDelBurstAction must be none in every uncommented line systemd-analyze cat-config systemd/system.conf prints |
+| ALMA-09-006730 | configuration_management | `systemd_units["ctrl-alt-del.target"].load_state` | ctrl-alt-del.target must be masked (systemctl status: Loaded: masked) |
+| ALMA-09-006840 | account_auth | `packages.sudo` | the sudo package must be installed |
+| ALMA-09-006845 | software_integrity | `packages.postfix` | the postfix package must be installed |
+| ALMA-09-006950 | configuration_management | `systemd_units["debug-shell.service"].load_state` | debug-shell.service must be masked (systemctl status: Loaded: masked), not loaded and unmasked |
+| ALMA-09-007060 | configuration_management | `kernel_params["fs.protected_hardlinks"]`, `sysctl_config["fs.protected_hardlinks"]` | fs.protected_hardlinks must be 1 at runtime (sysctl) and in the last value systemd-sysctl --cat-config applies |
+| ALMA-09-007170 | configuration_management | `kernel_params["fs.protected_symlinks"]`, `sysctl_config["fs.protected_symlinks"]` | fs.protected_symlinks must be 1 at runtime (sysctl) and in the last value systemd-sysctl --cat-config applies |
+| ALMA-09-007280 | audit_logging | `audit_rules` | execve must be audited for b32 and b64 with -C uid!=euid -F euid=0 and -C gid!=egid -F egid=0 (all four rules) |
+| ALMA-09-007500 | account_auth | `faillock_conf.deny` | deny in /etc/security/faillock.conf must be 1 to 3 (not 0) |
+| ALMA-09-007610 | account_auth | `faillock_conf.even_deny_root` | /etc/security/faillock.conf must carry an uncommented even_deny_root line (the root account locks after failed logons) |
+| ALMA-09-007720 | account_auth | `faillock_conf.fail_interval` | fail_interval in /etc/security/faillock.conf must be 900 or less (not 0) |
+| ALMA-09-007830 | account_auth | `pam_d["system-auth"]` | /etc/pam.d/system-auth must carry pam_faillock.so with its preauth line before pam_unix.so, or the SA must demonstrate that the configuration is in a PAM file … |
+| ALMA-09-007940 | account_auth | `pam_d["password-auth"]` | /etc/pam.d/password-auth must carry pam_faillock.so with its preauth line before pam_unix.so, or the SA must demonstrate that the configuration is in a PAM fil… |
+| ALMA-09-008050 | account_auth | `faillock_conf.audit` | /etc/security/faillock.conf must carry an uncommented audit line (the user name is logged on a failed logon) |
+| ALMA-09-008160 | account_auth | `faillock_conf.unlock_time` | unlock_time in /etc/security/faillock.conf must be 0 (locked until an administrator releases the account) |
+| ALMA-09-008270 | account_auth | `faillock_conf.dir` | dir in /etc/security/faillock.conf must name a nondefault tally directory (not /var/run/faillock), e.g. /var/log/faillock |
+| ALMA-09-008380 | configuration_management | `faillock_dir.selinux_type` | the faillock tally directory (dir in /etc/security/faillock.conf) must have the SELinux context type faillog_t |
+| ALMA-09-008710 | configuration_management | `login_banner.issue` | /etc/issue must contain exactly the Standard Mandatory DoW Notice and Consent Banner (whitespace aside) |
+| ALMA-09-009260 | software_integrity | `packages["s-nail"]` | the s-nail package must be installed |
+| ALMA-09-009370 | ssh_config | `ssh_config.GSSAPIAuthentication` | sshd GSSAPIAuthentication must be set to no (missing or commented out is a finding), unless the use of GSSAPI authentication is documented with the ISSO (input… |
+| ALMA-09-009480 | ssh_config | `ssh_config.KerberosAuthentication` | sshd KerberosAuthentication must be set to no (missing or commented out is a finding), unless the use of Kerberos authentication is documented with the ISSO (i… |
+| ALMA-09-009590 | software_integrity | `dnf_config.gpgcheck` | gpgcheck in /etc/dnf/dnf.conf must be 1, or an approved GPG verification process must be attested (input.attest.alma_09_009590_gpg_process) |
+| ALMA-09-009700 | software_integrity | `rpm_gpg_pubkeys`, `rpm_gpg_key_files["RPM-GPG-KEY-AlmaLinux-9"].fingerprints`, `rpm_gpg_key_files["RPM-GPG-KEY-TuxCare"].fingerprints` | the AlmaLinux OS 9 and TuxCare signing keys must be installed (rpm -q gpg-pubkey summaries), and /etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9 and RPM-GPG-KEY-TuxCa… |
+| ALMA-09-009810 | software_integrity | `dnf_config.localpkg_gpgcheck` | localpkg_gpgcheck in /etc/dnf/dnf.conf must be 1, or an approved GPG verification process must be attested (input.attest.alma_09_009810_gpg_process) |
+| ALMA-09-009920 | software_integrity | `dnf_config.repo_gpgcheck`, `yum_repos` | repo_gpgcheck in /etc/dnf/dnf.conf must be 1, and no repository in /etc/yum.repos.d/*.repo may set repo_gpgcheck=0 unless the ISSO has a documented requirement… |
+| ALMA-09-010030 | software_integrity | `yum_repos` | every repository in /etc/yum.repos.d/*.repo must set gpgcheck = 1 |
+| ALMA-09-010140 | software_integrity | `kernel_params["kernel.kexec_load_disabled"]`, `sysctl_config["kernel.kexec_load_disabled"]` | kernel.kexec_load_disabled must be 1 at runtime (sysctl) and in every value systemd-sysctl --cat-config applies |
+| ALMA-09-010250 | file_permissions | `file_permissions.system_commands_not_group_owned_by_root` | every system command in /bin, /sbin, /usr/bin, /usr/sbin, /usr/libexec, /usr/local/bin, /usr/local/sbin must be group-owned by root or a system account group (… |
+| ALMA-09-010360 | file_permissions | `file_permissions.system_commands_not_owned_by_root` | every system command in /bin, /sbin, /usr/bin, /usr/sbin, /usr/libexec, /usr/local/bin, /usr/local/sbin must be owned by root |
+| ALMA-09-010470 | file_permissions | `file_permissions.system_commands_group_or_world_writable` | no system command in /bin, /sbin, /usr/bin, /usr/sbin, /usr/libexec, /usr/local/bin, /usr/local/sbin may be group- or world-writable |
+| ALMA-09-010580 | file_permissions | `file_permissions.library_dirs_not_group_owned_by_root` | every directory under /lib, /lib64, /usr/lib, /usr/lib64 must be group-owned by root or a system account group (GID below 1000) |
+| ALMA-09-010690 | file_permissions | `file_permissions.library_dirs_not_owned_by_root` | every directory under /lib, /lib64, /usr/lib, /usr/lib64 must be owned by root |
+| ALMA-09-010800 | file_permissions | `file_permissions.library_dirs_group_or_world_writable` | no directory under /lib, /lib64, /usr/lib, /usr/lib64 may be group- or world-writable |
+| ALMA-09-010910 | file_permissions | `file_permissions.library_files_not_group_owned_by_root` | every shared library file (*.so*) in /lib, /lib64, /usr/lib, /usr/lib64 must be group-owned by root |
+| ALMA-09-011020 | file_permissions | `file_permissions.library_files_not_owned_by_root` | every shared library file (*.so*) in /lib, /lib64, /usr/lib, /usr/lib64 must be owned by root |
+| ALMA-09-011130 | file_permissions | `file_permissions.library_files_group_or_world_writable` | no shared library file (*.so*) in /lib, /lib64, /usr/lib, /usr/lib64 may be group- or world-writable |
+| ALMA-09-011240 | configuration_management | `limits_conf.core` | /etc/security/limits.conf or limits.d/*.conf must carry an uncommented core item and every core item must be 0; a missing item is accepted only when the need f… |
+| ALMA-09-011350 | configuration_management | `systemd_units["systemd-coredump.socket"].load_state` | systemd-coredump.socket must be masked (systemctl status: Loaded: masked), not loaded and unmasked, or the need for core dumps must be documented with the ISSO… |
+| ALMA-09-011460 | configuration_management | `systemd_cat_config["systemd/coredump.conf"].Storage` | Storage must be none in every uncommented line systemd-analyze cat-config systemd/coredump.conf prints, or the need for core dumps must be documented with the … |
+| ALMA-09-011570 | configuration_management | `systemd_cat_config["systemd/coredump.conf"].ProcessSizeMax` | ProcessSizeMax must be 0 in every uncommented line systemd-analyze cat-config systemd/coredump.conf prints, or the need for core dumps must be documented with … |
+| ALMA-09-011680 | configuration_management | `kernel_params["kernel.core_pattern"]`, `sysctl_config["kernel.core_pattern"]` | kernel.core_pattern must be \|/bin/false at runtime (sysctl) and in the last value systemd-sysctl --cat-config applies, or the need for core dumps must be docu… |
+| ALMA-09-011790 | file_permissions | `file_permissions.cron_config` | every /etc/cron* file and directory must be group-owned by root |
+| ALMA-09-011900 | file_permissions | `file_permissions.cron_config` | every /etc/cron* file and directory must be owned by root |
+| ALMA-09-012230 | configuration_management | `gnome.media_keys_logout` | gsettings get org.gnome.settings-daemon.plugins.media-keys logout must return [''] (no logout key sequence) |
+| ALMA-09-012450 | file_permissions | `file_permissions.ungrouped_files` | no local file or directory may lack a valid group |
+| ALMA-09-012560 | file_permissions | `file_permissions.unowned_files` | no local file or directory may lack a valid owner |
+| ALMA-09-012670 | file_permissions | `file_permissions.etc_group_backup.group` | /etc/group- must be group-owned by root |
+| ALMA-09-012780 | file_permissions | `file_permissions.etc_group_backup.owner` | /etc/group- must be owned by root |
+| ALMA-09-012890 | file_permissions | `file_permissions.etc_group_backup.mode` | /etc/group- must have mode 0644 or less permissive |
+| ALMA-09-013000 | file_permissions | `file_permissions.etc_group.group` | /etc/group must be group-owned by root |
+| ALMA-09-013110 | file_permissions | `file_permissions.etc_group.owner` | /etc/group must be owned by root |
+| ALMA-09-013220 | file_permissions | `file_permissions.etc_group.mode` | /etc/group must have mode 0644 or less permissive |
+| ALMA-09-013330 | file_permissions | `file_permissions.grub_cfg.group` | /boot/grub2/grub.cfg must have group root |
+| ALMA-09-013440 | file_permissions | `file_permissions.grub_cfg.owner` | /boot/grub2/grub.cfg must have owner root |
+| ALMA-09-013550 | configuration_management | `grub.kernel_args` | no boot entry (grubby --info=ALL, args) may carry systemd.confirm_spawn |
+| ALMA-09-013660 | file_permissions | `file_permissions.etc_gshadow_backup.group` | /etc/gshadow- must be group-owned by root |
+| ALMA-09-013770 | file_permissions | `file_permissions.etc_gshadow_backup.owner` | /etc/gshadow- must be owned by root |
+| ALMA-09-013880 | file_permissions | `file_permissions.etc_gshadow_backup.mode` | /etc/gshadow- must have mode 0000 |
+| ALMA-09-013990 | file_permissions | `file_permissions.etc_gshadow.group` | /etc/gshadow must be group-owned by root |
+| ALMA-09-014100 | file_permissions | `file_permissions.etc_gshadow.owner` | /etc/gshadow must be owned by root |
+| ALMA-09-014210 | file_permissions | `file_permissions.etc_gshadow.mode` | /etc/gshadow must have mode 0000 |
+| ALMA-09-014320 | configuration_management | `systemd.default_target` | systemctl get-default must return multi-user.target, or the ISSO must have a documented requirement for a graphical user interface (input.attest.alma_09_014320… |
+| ALMA-09-014430 | configuration_management | `gnome.disable_user_list` | gsettings get org.gnome.login-screen disable-user-list must return true |
+| ALMA-09-014540 | account_auth | `login_defs.CREATE_HOME` | CREATE_HOME in /etc/login.defs must be yes |
+| ALMA-09-014650 | account_auth | `interactive_users` | the home directory assigned to every local interactive user must exist (pwck -r reports none missing) |
+| ALMA-09-014760 | file_permissions | `interactive_users` | the home directory of every local interactive user (UID >= 1000, shell not nologin or false) must be group-owned by the user's primary GID |
+| ALMA-09-014870 | configuration_management | `filesystem_mounts` | /home must be a separate file system mounted with noexec (home directories under / are a finding) |
+| ALMA-09-014980 | configuration_management | `filesystem_mounts` | a separate file system must be mounted on /home |
+| ALMA-09-015090 | account_auth | `interactive_users` | every local interactive user (UID >= 1000, shell not nologin) must have a home directory defined in /etc/passwd |
+| ALMA-09-015200 | account_auth | `user_init_files.path_statements` | PATH statements in local interactive user initialization files may only add directories inside the user's home directory, unless documented with the ISSO as an… |
+| ALMA-09-015310 | file_permissions | `file_permissions.interactive_home_dirs` | the home directory of every local interactive user (UID >= 1000, login shell not nologin) must have mode 0750 or less permissive |
+| ALMA-09-015420 | configuration_management | `gdm_custom_conf.AutomaticLoginEnable` | AutomaticLoginEnable in /etc/gdm/custom.conf must be set to false |
+| ALMA-09-015640 | account_auth | `login_defs.FAIL_DELAY` | FAIL_DELAY in /etc/login.defs must be 4 or greater |
+| ALMA-09-015750 | account_auth | `pam_d["system-auth"]`, `pam_d["password-auth"]` | /etc/pam.d/system-auth and /etc/pam.d/password-auth must not carry the nullok option, or the SA must demonstrate that the configuration is in a PAM file includ… |
+| ALMA-09-015860 | account_auth | `local_accounts_with_empty_passwords` | no /etc/shadow entry may have an empty password field |
+| ALMA-09-015970 | file_permissions | `file_permissions.etc_passwd_backup.group` | /etc/passwd- must be group-owned by root |
+| ALMA-09-016080 | file_permissions | `file_permissions.etc_passwd_backup.owner` | /etc/passwd- must be owned by root |
+| ALMA-09-016190 | file_permissions | `file_permissions.etc_passwd_backup.mode` | /etc/passwd- must have mode 0644 or less permissive |
+| ALMA-09-016300 | file_permissions | `file_permissions.etc_passwd.group` | /etc/passwd must be group-owned by root |
+| ALMA-09-016410 | file_permissions | `file_permissions.etc_passwd.owner` | /etc/passwd must be owned by root |
+| ALMA-09-016520 | file_permissions | `file_permissions.etc_passwd.mode` | /etc/passwd must have mode 0644 or less permissive |
+| ALMA-09-016630 | file_permissions | `file_permissions.etc_shadow_backup.group` | /etc/shadow- must be group-owned by root |
+| ALMA-09-016740 | file_permissions | `file_permissions.etc_shadow_backup.owner` | /etc/shadow- must be owned by root |
+| ALMA-09-016850 | file_permissions | `file_permissions.etc_shadow_backup.mode` | /etc/shadow- must have mode 0000 |
+| ALMA-09-016960 | file_permissions | `file_permissions.etc_shadow.group` | /etc/shadow must be group-owned by root |
+| ALMA-09-017070 | file_permissions | `file_permissions.etc_shadow.owner` | /etc/shadow must be owned by root |
+| ALMA-09-017180 | file_permissions | `file_permissions.etc_shadow.mode` | /etc/shadow must have mode 0000 |
+| ALMA-09-017290 | account_auth | `sudoers.lines` | /etc/sudoers and /etc/sudoers.d/* must not carry ALL ALL=(ALL) ALL or ALL ALL=(ALL:ALL) ALL, or their NOPASSWD equivalents |
+| ALMA-09-017400 | account_auth | `sudoers.lines` | Defaults !targetpw, Defaults !rootpw and Defaults !runaspw must all be defined, in a single file among /etc/sudoers and /etc/sudoers.d/* |
+| ALMA-09-017510 | account_auth | `user_init_files.umask_statements` | no local interactive user initialization file may set a umask less restrictive than 077 |
+| ALMA-09-017620 | account_auth | `login_defs.UMASK` | UMASK in /etc/login.defs must be 077 |
+| ALMA-09-017950 | account_auth | `local_interactive_users` | every local interactive user account in /etc/passwd must be on the list authorized by the SA or ISSO: the accounts found must be compared with that list and at… |
+| ALMA-09-018060 | software_integrity | `aide.rule_lines` | every uncommented selection line in /etc/aide.conf must use the acl rule, or another file integrity tool checking ACLs must be attested (input.attest.alma_09_0… |
+| ALMA-09-018170 | software_integrity | `aide.rule_lines` | every uncommented selection line in /etc/aide.conf must use sha512, or another tool using FIPS 140-3 hashes must be attested (input.attest.alma_09_018170_other… |
+| ALMA-09-018720 | network | `services.firewalld` | firewalld must be active (systemctl is-active firewalld) |
+| ALMA-09-018830 | network | `firewalld.active_zone_targets` | at least one firewalld zone must be active, and the runtime and permanent targets of every active zone must be DROP |
+| ALMA-09-018940 | network | `kernel_params["net.ipv4.icmp_ignore_bogus_error_responses"]` | net.ipv4.icmp_ignore_bogus_error_responses must be 1 |
+| ALMA-09-019050 | network | `kernel_params["net.ipv4.icmp_echo_ignore_broadcasts"]` | net.ipv4.icmp_echo_ignore_broadcasts must be 1 |
+| ALMA-09-019270 | network | `services.ipsec` | the ipsec service must not be active, or no IPsec connection (conn) may be configured, or the configured tunnels must be documented with the ISSO (input.attest… |
+| ALMA-09-019490 | services | `packages.postfix` | postfix is installed: postconf -n smtpd_client_restrictions must list only permit_mynetworks and reject, or the additional entries must be documented with the … |
+| ALMA-09-019600 | pki_crypto | `rpm_qa` | the TuxCare build of the nss-tools package must be installed (dnf list --installed nss-tools shows a .tuxcare release) |
+| ALMA-09-019710 | network | `promiscuous_interfaces` | no interface may be in promiscuous mode unless approved by the ISSO and documented (input.attest.alma_09_019710_promisc_approved) |
+| ALMA-09-020040 | ssh_config | `shosts_files` | no .shosts file may exist on the system |
+| ALMA-09-020150 | ssh_config | `shosts_equiv_files` | no shosts.equiv file may exist on the system |
+| ALMA-09-020480 | file_permissions | `file_permissions.sshd_config_paths` | /etc/ssh/sshd_config, /etc/ssh/sshd_config.d and every file in it must have group root |
+| ALMA-09-020590 | file_permissions | `file_permissions.sshd_config_paths` | /etc/ssh/sshd_config, /etc/ssh/sshd_config.d and every file in it must have owner root |
+| ALMA-09-020810 | ssh_config | `sshd_runtime.hostbasedauthentication` | sshd -T must print hostbasedauthentication no (any other value is a finding) |
+| ALMA-09-020920 | file_permissions | `file_permissions.ssh_private_host_keys` | every /etc/ssh/ssh_host*key file must have mode 0600 or less permissive |
+| ALMA-09-021030 | file_permissions | `file_permissions.ssh_public_host_keys` | every /etc/ssh/ssh_host*key.pub file must have mode 0644 or less permissive |
+| ALMA-09-021140 | ssh_config | `sshd_runtime.ignoreuserknownhosts` | sshd -T must print ignoreuserknownhosts yes (no is a finding) |
+| ALMA-09-021250 | ssh_config | `sshd_runtime.printlastlog` | sshd -T must print printlastlog yes (no is a finding) |
+| ALMA-09-021360 | ssh_config | `sshd_runtime.ignorerhosts` | sshd -T must print ignorerhosts yes (no is a finding) |
+| ALMA-09-021470 | ssh_config | `sshd_runtime.x11forwarding` | sshd -T must print x11forwarding no (yes is a finding), unless documented with the ISSO (input.attest.alma_09_021470_x11_documented) |
+| ALMA-09-021580 | ssh_config | `sshd_runtime.x11uselocalhost` | sshd -T must print x11uselocalhost yes (no is a finding) |
+| ALMA-09-021690 | services | `packages["tftp-server"]` | tftp-server is installed: the ExecStart line of `systemctl cat tftp` (input.tftp.unit_execstart) must carry the -s option |
+| ALMA-09-021800 | configuration_management | `kernel_params["net.core.bpf_jit_harden"]`, `sysctl_config["net.core.bpf_jit_harden"]` | net.core.bpf_jit_harden must be 2 at runtime (sysctl) and in the last value systemd-sysctl --cat-config applies |
+| ALMA-09-021910 | configuration_management | `dconf_outdated_databases` | no dconf database under /etc/dconf/db may be older than its keyfiles (<db>.d/*) |
+| ALMA-09-022020 | file_permissions | `device_file_labels.device_t`, `device_file_labels.unlabeled_t` | no character or block device file may carry the device_t or unlabeled_t SELinux type; device_t files a virtual machine needs (such as /dev/vmci) are allowed wh… |
+| ALMA-09-022130 | file_permissions | `file_permissions.init_files_more_permissive_than_0740` | no local initialization file (dot file up to two levels under /home and /root) may have a mode more permissive than 0740 |
+| ALMA-09-022240 | pki_crypto | `packages["gnutls-utils"]` | the gnutls-utils package must be installed |
+| ALMA-09-022350 | services | `systemd_units["kdump.service"].load_state`, `services.kdump` | kdump.service must be masked (systemctl show kdump: LoadState=masked); a service that is loaded or active and not masked is a finding |
+| ALMA-09-022680 | configuration_management | `removable_media_fstab` | every /etc/fstab file system that refers to removable media must carry the nodev option |
+| ALMA-09-022790 | configuration_management | `removable_media_fstab` | every /etc/fstab file system that refers to removable media must carry the noexec option |
+| ALMA-09-022900 | configuration_management | `removable_media_fstab` | every /etc/fstab file system that refers to removable media must carry the nosuid option |
+| ALMA-09-023010 | configuration_management | `kernel_params["user.max_user_namespaces"]`, `sysctl_config["user.max_user_namespaces"]` | user.max_user_namespaces must be 0 at runtime (sysctl) and in the last value systemd-sysctl --cat-config applies |
+| ALMA-09-023120 | configuration_management | `fstab` | every NFS entry in /etc/fstab must carry the nodev option |
+| ALMA-09-023230 | configuration_management | `fstab` | every NFS entry in /etc/fstab must carry the noexec option |
+| ALMA-09-023450 | configuration_management | `fstab` | every NFS entry in /etc/fstab must carry the nosuid option |
+| ALMA-09-023560 | network | `networkmanager.main.dns` | the dns key in the [main] section of NetworkManager --print-config must be none or default, or a DNS resolver other than NetworkManager must be documented and … |
+| ALMA-09-023670 | network | `resolv_conf.nameservers` | /etc/resolv.conf must carry at least two uncommented nameserver lines |
+| ALMA-09-023780 | configuration_management | `filesystem_mounts` | every mount of a /dev device on a mount point other than / must carry the nodev option |
+| ALMA-09-023890 | account_auth | `uid_zero_accounts` | no account other than root may have UID 0 in /etc/passwd |
+| ALMA-09-024000 | software_integrity | `rpm_verify.hash_mismatch_files` | rpm -Va --noconfig must report no non-configuration file whose hash differs from the RPM database |
+| ALMA-09-024110 | configuration_management | `grub.kernel_args`, `grub.default_cmdline_linux` | every boot entry (grubby --info=ALL, args) and GRUB_CMDLINE_LINUX in /etc/default/grub must carry page_poison=1 |
+| ALMA-09-024330 | software_integrity | `dnf_security_updates` | dnf updateinfo list updates security must list no security update that is not installed |
+| ALMA-09-024440 | configuration_management | `packages["policycoreutils-python-utils"]` | the policycoreutils-python-utils package must be installed |
+| ALMA-09-024550 | services | `services.rngd` | rngd must be active (systemctl is-active rngd) |
+| ALMA-09-024660 | software_integrity | `packages["rng-tools"]` | the rng-tools package must be installed |
+| ALMA-09-024770 | ssh_config | `sshd_runtime.strictmodes` | sshd -T must print strictmodes yes (no or no output is a finding) |
+| ALMA-09-024990 | account_auth | `system_accounts_with_interactive_shell` | no system account (UID 1 to 999, other than halt, sync and shutdown) may have a login shell other than nologin or false |
+| ALMA-09-025100 | configuration_management | `filesystem_mounts` | a separate file system must be mounted on /tmp |
+| ALMA-09-025320 | configuration_management | `filesystem_mounts` | a separate file system must be mounted on /var/log |
+| ALMA-09-025430 | configuration_management | `filesystem_mounts` | a separate file system must be mounted on /var |
+| ALMA-09-025540 | configuration_management | `filesystem_mounts` | a separate file system must be mounted on /var/tmp |
+| ALMA-09-025650 | configuration_management | `grub.kernel_args`, `grub.default_cmdline_linux` | every boot entry (grubby --info=ALL, args) and GRUB_CMDLINE_LINUX in /etc/default/grub must carry vsyscall=none, or the use of virtual system calls must be doc… |
+| ALMA-09-025760 | software_integrity | `rsyslog.config_lines` | an uncommented rsyslog rule must log cron.* to /var/log/cron, or the functional test (logger -p cron.info, then grep /var/log/cron) must show the message logge… |
+| ALMA-09-025870 | software_integrity | `rsyslog.listening_sockets`, `rsyslog.config_lines` | rsyslog must not listen for remote messages (ss -tulnp shows no rsyslog socket, or no uncommented imtcp / imudp / imrelp / ServerRun line in /etc/rsyslog.conf … |
+| ALMA-09-025980 | configuration_management | `filesystem_mounts` | /home must be a separate file system mounted with nosuid (home directories under / are a finding) |
+| ALMA-09-026090 | configuration_management | `filesystem_mounts` | /home must be a separate file system mounted with nodev (home directories under / are a finding) |
+| ALMA-09-026200 | configuration_management | `filesystem_mounts` | /boot/efi must be mounted with the nosuid option |
+| ALMA-09-026310 | configuration_management | `filesystem_mounts` | /boot must be mounted with the nodev option (no /boot entry in the mount table is a finding) |
+| ALMA-09-026420 | configuration_management | `filesystem_mounts` | /boot must be mounted with the nosuid option (no /boot entry in the mount table is a finding) |
+| ALMA-09-026530 | configuration_management | `filesystem_mounts` | /dev/shm must be mounted with the nodev option (no /dev/shm entry in the mount table is a finding) |
+| ALMA-09-026640 | configuration_management | `filesystem_mounts` | /dev/shm must be mounted with the noexec option (no /dev/shm entry in the mount table is a finding) |
+| ALMA-09-026750 | configuration_management | `filesystem_mounts` | /dev/shm must be mounted with the nosuid option (no /dev/shm entry in the mount table is a finding) |
+| ALMA-09-026860 | configuration_management | `filesystem_mounts` | /tmp must be mounted with the nodev option (no /tmp entry in the mount table is a finding) |
+| ALMA-09-026970 | configuration_management | `filesystem_mounts` | /tmp must be mounted with the noexec option (no /tmp entry in the mount table is a finding) |
+| ALMA-09-027080 | configuration_management | `filesystem_mounts` | /tmp must be mounted with the nosuid option (no /tmp entry in the mount table is a finding) |
+| ALMA-09-027190 | configuration_management | `filesystem_mounts` | the /var/log/audit file system must be mounted with the nodev option (mount \| grep /var/log/audit) |
+| ALMA-09-027300 | configuration_management | `filesystem_mounts` | the /var/log/audit file system must be mounted with the noexec option (mount \| grep /var/log/audit) |
+| ALMA-09-027410 | configuration_management | `filesystem_mounts` | the /var/log/audit file system must be mounted with the nosuid option (mount \| grep /var/log/audit) |
+| ALMA-09-027520 | configuration_management | `filesystem_mounts` | /var/log must be mounted with the nodev option (no /var/log entry in the mount table is a finding) |
+| ALMA-09-027630 | configuration_management | `filesystem_mounts` | the /var/log file system must be mounted with the noexec option (mount \| grep /var/log) |
+| ALMA-09-027740 | configuration_management | `filesystem_mounts` | the /var/log file system must be mounted with the nosuid option (mount \| grep /var/log) |
+| ALMA-09-027850 | configuration_management | `filesystem_mounts` | /var must be mounted with the nodev option (no /var entry in the mount table is a finding) |
+| ALMA-09-027960 | configuration_management | `filesystem_mounts` | the /var/tmp file system must be mounted with the nodev option (mount \| grep /var/tmp) |
+| ALMA-09-028070 | configuration_management | `filesystem_mounts` | the /var/tmp file system must be mounted with the noexec option (mount \| grep /var/tmp) |
+| ALMA-09-028180 | configuration_management | `filesystem_mounts` | the /var/tmp file system must be mounted with the nosuid option (mount \| grep /var/tmp) |
+| ALMA-09-028290 | software_integrity | `services.fapolicyd` | fapolicyd must be active (systemctl is-active fapolicyd) |
+| ALMA-09-028400 | software_integrity | `packages.fapolicyd` | the fapolicyd package must be installed |
+| ALMA-09-028510 | services | `chronyd_effective.cmdport` | chronyd -p must print cmdport 0 (disables remote management of chronyd); not set or missing is a finding |
+| ALMA-09-028620 | services | `chronyd_effective.port` | chronyd -p must print port 0 (disables chronyd acting as a server); not set or missing is a finding |
+| ALMA-09-028730 | services | `packages.iprutils` | the iprutils package must not be installed, or its use must be documented with the ISSO as an operational requirement (input.attest.alma_09_028730_iprutils_doc… |
+| ALMA-09-028840 | services | `packages.quagga` | the quagga package must not be installed, unless its use is documented with the ISSO as an operational requirement (input.attest.alma_09_028840_quagga_document… |
+| ALMA-09-028950 | services | `packages.sendmail` | the sendmail package must not be installed |
+| ALMA-09-029170 | services | `packages.tftp` | the tftp package must not be installed |
+| ALMA-09-029390 | services | `packages.cups` | the cups package must not be installed |
+| ALMA-09-029500 | services | `packages.gssproxy` | the gssproxy package must not be installed, or its use must be documented with the ISSO as an operational requirement (input.attest.alma_09_029500_gssproxy_doc… |
+| ALMA-09-029610 | configuration_management | `modprobe.atm` | /etc/modprobe.conf or /etc/modprobe.d/* must carry uncommented 'install atm /bin/false' and 'blacklist atm', or its use must be documented with the ISSO (input… |
+| ALMA-09-029720 | network | `modprobe.bluetooth` | /etc/modprobe.conf or /etc/modprobe.d/* must carry uncommented 'install bluetooth /bin/false' and 'blacklist bluetooth', or its use must be documented with the… |
+| ALMA-09-029830 | configuration_management | `modprobe.can` | /etc/modprobe.conf or /etc/modprobe.d/* must carry uncommented 'install can /bin/false' and 'blacklist can', or its use must be documented with the ISSO (input… |
+| ALMA-09-029940 | configuration_management | `modprobe.cramfs.blacklisted` | /etc/modprobe.conf or /etc/modprobe.d/* must carry an uncommented 'blacklist cramfs', or its use must be documented with the ISSO as an operational requirement… |
+| ALMA-09-030050 | configuration_management | `modprobe.sctp` | /etc/modprobe.conf or /etc/modprobe.d/* must carry uncommented 'install sctp /bin/false' and 'blacklist sctp', or its use must be documented with the ISSO (inp… |
+| ALMA-09-030160 | configuration_management | `modprobe.squashfs.blacklisted` | /etc/modprobe.conf or /etc/modprobe.d/* must carry an uncommented 'blacklist squashfs', or its use must be documented with the ISSO as an operational requireme… |
+| ALMA-09-030270 | configuration_management | `modprobe.tipc` | /etc/modprobe.conf or /etc/modprobe.d/* must carry uncommented 'install tipc /bin/false' and 'blacklist tipc', or its use must be documented with the ISSO (inp… |
+| ALMA-09-030380 | configuration_management | `modprobe.udf.blacklisted` | /etc/modprobe.conf or /etc/modprobe.d/* must carry an uncommented 'blacklist udf', or its use must be documented with the ISSO as an operational requirement (i… |
+| ALMA-09-030600 | services | `packages["nfs-utils"]` | the nfs-utils package must not be installed |
+| ALMA-09-030710 | services | `packages.rsh` | the rsh package must not be installed |
+| ALMA-09-030820 | software_integrity | `dnf_repolist` | dnf repolist must show no repository with epel in its id or name |
+| ALMA-09-030930 | services | `packages.tuned` | the tuned package must not be installed, or its use must be documented with the ISSO as an operational requirement (input.attest.alma_09_030930_tuned_documente… |
+| ALMA-09-031040 | services | `packages["xorg-x11-server-common"]` | the xorg-x11-server-common package must not be installed, or the use of a graphical user interface must be documented with the ISSO as an operational requireme… |
+| ALMA-09-031150 | services | `packages.ypserv` | the ypserv package must not be installed |
+| ALMA-09-031260 | services | `packages.avahi` | the avahi package must not be installed |
+| ALMA-09-031370 | configuration_management | `modprobe["usb-storage"]` | /etc/modprobe.conf or /etc/modprobe.d/* must carry uncommented 'install usb-storage /bin/false' and 'blacklist usb-storage', or its use must be documented with… |
+| ALMA-09-031700 | network | `packages.firewalld` | the firewalld package must be installed |
+| ALMA-09-031920 | account_auth | `sudoers.lines` | no uncommented line of /etc/sudoers or /etc/sudoers.d/* may contain !authenticate |
+| ALMA-09-032030 | account_auth | `sudoers.lines` | no uncommented line of /etc/sudoers or /etc/sudoers.d/* may contain NOPASSWD, unless documented with the ISSO as an organizationally defined administrative gro… |
+| ALMA-09-032140 | account_auth | `pam_d.sudo` | /etc/pam.d/sudo must not contain pam_succeed_if |
+| ALMA-09-032250 | account_auth | `sudoers.lines` | exactly one of /etc/sudoers and the /etc/sudoers.d/ files must set timestamp_timeout, and every such line must be Defaults timestamp_timeout=0 |
+| ALMA-09-032470 | account_auth | `pam_d.su` | /etc/pam.d/su must carry an uncommented pam_wheel.so line (auth required pam_wheel.so use_uid) |
+| ALMA-09-032910 | account_auth | `duplicate_gids` | no GID may appear twice in /etc/group |
+| ALMA-09-033020 | account_auth | `duplicate_uid_accounts` | no interactive account in /etc/passwd may share its UID with another account |
+| ALMA-09-033130 | account_auth | `pwck_no_group_accounts` | pwck -r must not report 'no group' for any interactive user |
+| ALMA-09-033240 | ssh_config | `sshd_runtime.pubkeyauthentication` | sshd -T must print pubkeyauthentication yes (no or missing is a finding) |
+| ALMA-09-033350 | pki_crypto | `packages.opensc` | the opensc package must be installed |
+| ALMA-09-033460 | pki_crypto | `services["pcscd.socket"]` | pcscd.socket must be active (systemctl is-active pcscd.socket) |
+| ALMA-09-033570 | pki_crypto | `packages["pcsc-lite"]` | the pcsc-lite package must be installed |
+| ALMA-09-033680 | pki_crypto | `sssd.certificate_verification` | certificate_verification in the [sssd] section must carry the option ocsp_dgst=sha512 and neither no_ocsp nor no_verification, or the SA must show how certific… |
+| ALMA-09-033790 | account_auth | `sssd.pam_cert_auth` | pam_cert_auth = True must be set (uncommented) in /etc/sssd/sssd.conf or /etc/sssd/conf.d/ |
+| ALMA-09-034010 | pki_crypto | `packages["openssl-pkcs11"]` | the openssl-pkcs11 package must be installed |
+| ALMA-09-034120 | ssh_config | `sshd_runtime.permitemptypasswords` | sshd -T must print permitemptypasswords no (yes or missing is a finding) |
+| ALMA-09-034780 | ssh_config | `sshd_runtime.permitrootlogin` | sshd -T must not print permitrootlogin yes or without-password (prohibit-password) |
+| ALMA-09-034890 | configuration_management | `gnome.automount_open` | gsettings get org.gnome.desktop.media-handling automount-open must return false, unless documented with the ISSO as an operational requirement (input.attest.al… |
+| ALMA-09-035000 | configuration_management | `dconf_locks.automount_open` | a lock file of the system dconf database (/etc/dconf/db/<system-db>.d/locks/*) must carry /org/gnome/desktop/media-handling/automount-open |
+| ALMA-09-035210 | configuration_management | `packages.usbguard` | the usbguard package must be installed, or the SA must show how unauthorized peripherals are blocked before a connection is established (input.attest.alma_09_0… |
+| ALMA-09-035220 | configuration_management | `services.usbguard` | usbguard must be active (systemctl is-active usbguard), or the SA must show how unauthorized peripherals are blocked before a connection is established (input.… |
+| ALMA-09-035440 | configuration_management | `usbguard_rules` | usbguard list-rules must return at least one rule, or the SA must show how unauthorized peripherals are blocked before a connection is established (input.attes… |
+| ALMA-09-035550 | services | `packages.autofs` | autofs is installed: its use must be documented as an operational requirement with the ISSO (input.attest.alma_09_035550_autofs_documented) |
+| ALMA-09-035660 | account_auth | `password_policy.inactive_days` | INACTIVE in /etc/default/useradd must be 0 to 35 (not -1) |
+| ALMA-09-035770 | account_auth | `pwquality_values.lcredit` | every uncommented lcredit line of /etc/security/pwquality.conf* must set the same value, set and not positive (not set, commented out or conflicting values are… |
+| ALMA-09-036100 | account_auth | `password_policy.enforce_for_root` | /etc/security/pwquality.conf or pwquality.conf.d/*.conf must carry an uncommented enforce_for_root line (password complexity applies to root) |
+| ALMA-09-036210 | account_auth | `pwquality_values.ucredit` | every uncommented ucredit line of /etc/security/pwquality.conf* must set the same value, set and not positive (not set, commented out or conflicting values are… |
+| ALMA-09-036320 | account_auth | `pwquality_values.ocredit` | every uncommented ocredit line of /etc/security/pwquality.conf* must set the same value, set and not positive (not set, commented out or conflicting values are… |
+| ALMA-09-036540 | account_auth | `pwquality_values.minlen` | every uncommented minlen line of /etc/security/pwquality.conf* must set the same value, 15 or greater (not set, commented out or conflicting values are a findi… |
+| ALMA-09-036650 | account_auth | `pwquality_values.dcredit` | every uncommented dcredit line of /etc/security/pwquality.conf* must set the same value, set and not positive (not set, commented out or conflicting values are… |
+| ALMA-09-036760 | account_auth | `password_policy.minclass` | minclass in /etc/security/pwquality.conf(.d) must be 4 or greater |
+| ALMA-09-036870 | account_auth | `password_policy.maxrepeat` | maxrepeat in /etc/security/pwquality.conf(.d) must be set to 3 or less |
+| ALMA-09-036980 | account_auth | `password_policy.maxclassrepeat` | maxclassrepeat in /etc/security/pwquality.conf(.d) must be 1 to 4 (not 0) |
+| ALMA-09-037090 | account_auth | `pwquality_values.difok` | every uncommented difok line of /etc/security/pwquality.conf* must set the same value, 8 or greater (not set, commented out or conflicting values are a finding) |
+| ALMA-09-037200 | account_auth | `pam_d["password-auth"]`, `pam_d["system-auth"]` | the pam_unix.so password lines of /etc/pam.d/password-auth and /etc/pam.d/system-auth must both set rounds to 100000 or greater |
+| ALMA-09-037310 | account_auth | `libuser_conf.defaults.crypt_style` | crypt_style in the [defaults] section of /etc/libuser.conf must be sha512 (missing, commented out or outside [defaults] is a finding) |
+| ALMA-09-037420 | account_auth | `login_defs.ENCRYPT_METHOD` | ENCRYPT_METHOD in /etc/login.defs must be SHA512 |
+| ALMA-09-037530 | account_auth | `pam.password_auth.pam_unix_password_lines` | a password line for pam_unix.so in /etc/pam.d/password-auth must carry sha512 (uncommented) |
+| ALMA-09-037640 | account_auth | `interactive_shadow_hashes` | every interactive user's /etc/shadow password hash must begin with $6$ (hashes starting with ! or * are not evaluated) |
+| ALMA-09-037750 | services | `packages.vsftpd`, `packages.ftp` | the vsftpd package and the ftp package must not be installed |
+| ALMA-09-037860 | services | `packages["telnet-server"]`, `packages.telnet` | the telnet-server package and the telnet package must not be installed |
+| ALMA-09-037970 | account_auth | `shadow_maxdays_out_of_range` | no /etc/shadow entry other than a system account may have a maximum password age (field 5) above 180, empty, or 0 or less |
+| ALMA-09-038080 | account_auth | `password_policy.maxdays` | PASS_MAX_DAYS in /etc/login.defs must be 180 or less (and set: -1 disables the limit) |
+| ALMA-09-038190 | account_auth | `shadow_min_age_below_one` | no account other than a system account may have a minimum password lifetime below 1 day in /etc/shadow |
+| ALMA-09-038300 | account_auth | `password_policy.mindays` | PASS_MIN_DAYS in /etc/login.defs must be 1 or greater |
+| ALMA-09-038630 | pki_crypto | `sssd.cache_credentials_values` | when cache_credentials is true in /etc/sssd/sssd.conf or /etc/sssd/conf.d/, offline_credentials_expiration must be 1 |
+| ALMA-09-038850 | pki_crypto | `ssh_private_keys_without_passphrase` | every SSH private key stored on the system must be protected by a passphrase (ssh-keygen -y -f <key> must prompt for it) |
+| ALMA-09-038960 | pki_crypto | `sssd.certmap_rules` | sssd.conf / conf.d must have a [certmap/...] section mapping certificates to accounts, or the SA must show how certificates are mapped (input.attest.alma_09_03… |
+| ALMA-09-039070 | pki_crypto | `sssd_ca_db.certificates` | /etc/sssd/pki/sssd_auth_ca_db.pem must hold a self-signed DoD root CA (Issuer = Subject = C=US, O=U.S. Government, OU=DoD, OU=PKI, CN=DoD Root CA <n>) within i… |
+| ALMA-09-039290 | pki_crypto | `crypto_policy_check.output`, `crypto_backends` | update-crypto-policies --check must report the configured policy matches the generated policy, and every back-end in /etc/crypto-policies/back-ends/ except nss… |
+| ALMA-09-039510 | network | `packages.libreswan` | the libreswan package must be installed (no operational need for Libreswan is Not Applicable: input.attest.alma_09_039510_no_operational_need) |
+| ALMA-09-039620 | software_integrity | `packages["rsyslog-gnutls"]` | the rsyslog-gnutls package must be installed |
+| ALMA-09-039840 | pki_crypto | `packages["crypto-policies"]` | the crypto-policies package must be installed |
+| ALMA-09-040060 | configuration_management | `crypto_policy`, `crypto_policy_state.hash`, `crypto_policy_state.min_rsa_size` | update-crypto-policies --show must be FIPS; CURRENT.pol hash must include SHA2-256 SHA2-384 SHA2-512 SHA2-224 SHA3-256 SHA3-384 SHA3-512 SHAKE-256, nothing wit… |
+| ALMA-09-040170 | ssh_config | `sshd_runtime.clientaliveinterval`, `sshd_runtime.clientalivecountmax` | sshd -T must print clientaliveinterval 1 to 600 and clientalivecountmax 1 |
+| ALMA-09-040390 | ssh_config | `sshd_runtime.usepam` | sshd -T must print usepam yes (no or missing is a finding) |
+| ALMA-09-040500 | account_auth | `logind_conf.StopIdleSessionSec` | StopIdleSessionSec in the effective logind.conf (systemd-analyze cat-config systemd/logind.conf) must be 600 |
+| ALMA-09-040720 | configuration_management | `kernel_params["kernel.unprivileged_bpf_disabled"]`, `sysctl_config["kernel.unprivileged_bpf_disabled"]` | kernel.unprivileged_bpf_disabled must be 1 at runtime (sysctl) and in the last value systemd-sysctl --cat-config applies |
+| ALMA-09-040830 | configuration_management | `kernel_params["kernel.kptr_restrict"]`, `sysctl_config["kernel.kptr_restrict"]` | kernel.kptr_restrict must be 1 at runtime (sysctl) and in the last value systemd-sysctl --cat-config applies |
+| ALMA-09-040940 | configuration_management | `kernel_params["kernel.yama.ptrace_scope"]`, `sysctl_config["kernel.yama.ptrace_scope"]` | kernel.yama.ptrace_scope must be 1 or 2 or 3 at runtime (sysctl) and in the last value systemd-sysctl --cat-config applies |
+| ALMA-09-041050 | configuration_management | `kernel_params["kernel.dmesg_restrict"]`, `sysctl_config["kernel.dmesg_restrict"]` | kernel.dmesg_restrict must be 1 at runtime (sysctl) and in the last value systemd-sysctl --cat-config applies |
+| ALMA-09-041160 | configuration_management | `kernel_params["kernel.perf_event_paranoid"]`, `sysctl_config["kernel.perf_event_paranoid"]` | kernel.perf_event_paranoid must be 2 at runtime (sysctl) and in the last value systemd-sysctl --cat-config applies |
+| ALMA-09-041490 | audit_logging | `services["systemd-journald"]` | systemd-journald must be active (systemctl is-active systemd-journald) |
+| ALMA-09-041600 | configuration_management | `disk_encryption.filesystems` | every persistent file system except /boot and /boot/efi must sit on a crypt block device of type LUKS (lsblk --tree, cryptsetup status), or the administrator m… |
+| ALMA-09-042040 | configuration_management | `packages.policycoreutils` | the policycoreutils package must be installed |
+| ALMA-09-042260 | file_permissions | `file_permissions.world_writable_dirs_without_sticky_bit` | every world-writable directory must have the sticky bit set |
+| ALMA-09-042370 | network | `firewalld_conf.FirewallBackend` | FirewallBackend in /etc/firewalld/firewalld.conf must be nftables |
+| ALMA-09-042480 | network | `kernel_params["net.ipv4.tcp_syncookies"]`, `sysctl_config["net.ipv4.tcp_syncookies"]` | net.ipv4.tcp_syncookies must be 1 at runtime (sysctl) and in the last value systemd-sysctl --cat-config applies |
+| ALMA-09-042700 | ssh_config | `packages["openssh-clients"]` | the openssh-clients package must be installed |
+| ALMA-09-042920 | ssh_config | `packages["openssh-server"]` | the openssh-server package must be installed |
+| ALMA-09-043030 | ssh_config | `sshd_runtime.permituserenvironment` | sshd -T must print permituserenvironment no (yes or no output is a finding) |
+| ALMA-09-043140 | pki_crypto | `packages.bind`, `named.include_lines` | /etc/named.conf must contain include "/etc/crypto-policies/back-ends/bind.config"; (uncommented) when the bind package is installed |
+| ALMA-09-043250 | network | `wireless_interfaces` | no wireless interface may be configured unless documented and approved by the ISSO (input.attest.alma_09_043250_wireless_approved) |
+| ALMA-09-043910 | file_permissions | `file_permissions.var_log.group` | /var/log must be group-owned by root |
+| ALMA-09-044020 | file_permissions | `file_permissions.var_log_messages.group` | /var/log/messages must be group-owned by root |
+| ALMA-09-044130 | file_permissions | `file_permissions.var_log_messages.owner` | /var/log/messages must be owned by root |
+| ALMA-09-044240 | file_permissions | `file_permissions.var_log_messages.mode` | /var/log/messages must have mode 0640 or less permissive |
+| ALMA-09-044350 | file_permissions | `file_permissions.var_log.owner` | /var/log must be owned by root |
+| ALMA-09-044460 | file_permissions | `file_permissions.var_log.mode` | /var/log must have mode 0755 or less permissive |
+| ALMA-09-044680 | configuration_management | `grub.kernel_args`, `grub.default_cmdline_linux` | every boot entry (grubby --info=ALL, args) and GRUB_CMDLINE_LINUX in /etc/default/grub must carry pti=on |
+| ALMA-09-044790 | configuration_management | `grub.default_cmdline_linux` | GRUB_CMDLINE_LINUX in /etc/default/grub must carry init_on_free=1 (uncommented) |
+| ALMA-09-044900 | configuration_management | `kernel_params["kernel.randomize_va_space"]`, `sysctl_config["kernel.randomize_va_space"]` | kernel.randomize_va_space must be 2 at runtime (sysctl) and in the last value systemd-sysctl --cat-config applies |
+| ALMA-09-045120 | software_integrity | `dnf_dump.clean_requirements_on_remove` | dnf config-manager --dump must print clean_requirements_on_remove = 1 |
+| ALMA-09-045125 | configuration_management | `os_release.almalinux_release` | /etc/almalinux-release must name an AlmaLinux 9 release and the SA must attest that this release is vendor supported (input.attest.alma_09_045125_release_suppo… |
+| ALMA-09-045230 | configuration_management | `selinux.policy` | sestatus Loaded policy name must be targeted |
+| ALMA-09-045340 | configuration_management | `packages.aide`, `aide.check_output` | the aide package must be installed and initialized (aide --check must not report "Couldn't open file /var/lib/aide/aide.db.gz for reading"), or the SA must att… |
+| ALMA-09-045450 | configuration_management | `packages.aide`, `aide.schedule` | a cron job (/etc/cron.*, /etc/crontab, /var/spool/cron/root) must run aide --check and notify designated personnel (mail in the job, or input.attest.alma_09_04… |
+| ALMA-09-045670 | audit_logging | `auditd_config.local_events` | local_events in /etc/audit/auditd.conf must be yes |
+| ALMA-09-046000 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/sbin/init |
+| ALMA-09-046220 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/sbin/poweroff |
+| ALMA-09-046330 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/sbin/reboot |
+| ALMA-09-046440 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/sbin/shutdown |
+| ALMA-09-046660 | audit_logging | `audit_rules` | init_module, finit_module and delete_module must be audited for both b32 and b64 |
+| ALMA-09-046770 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /var/log/tallylog with perm wa |
+| ALMA-09-046880 | audit_logging | `auditd_config.log_format` | log_format in /etc/audit/auditd.conf must be enriched |
+| ALMA-09-047100 | audit_logging | `packages.audit` | the audit package must be installed |
+| ALMA-09-047540 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /var/log/lastlog with perm wa |
+| ALMA-09-047650 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/bin/mount |
+| ALMA-09-047760 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/bin/umount |
+| ALMA-09-047870 | audit_logging | `audit_rules` | the umount2 system call must be audited by loaded always,exit rules for both b32 and b64 (auid>=1000, auid!=unset) |
+| ALMA-09-047980 | configuration_management | `grub.kernel_args`, `grub.default_cmdline_linux` | every boot entry (grubby --info=ALL, args) and GRUB_CMDLINE_LINUX in /etc/default/grub must carry audit=1 |
+| ALMA-09-048090 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry b32 and b64 always,exit rules for open, creat, truncate, ftruncate, openat and open_by_handle_at with exit=-EPERM and with ex… |
+| ALMA-09-048200 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /usr/bin/chacl with perm x |
+| ALMA-09-048310 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /usr/bin/chage with perm x |
+| ALMA-09-048420 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /usr/bin/chcon with perm x |
+| ALMA-09-048530 | audit_logging | `audit_rules` | chmod, fchmod and fchmodat must be audited for both b32 and b64 |
+| ALMA-09-048640 | audit_logging | `audit_rules` | chown, fchown, fchownat and lchown must be audited for both b32 and b64 |
+| ALMA-09-048750 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/bin/chsh |
+| ALMA-09-048860 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/bin/crontab |
+| ALMA-09-048865 | audit_logging | `audit_rules` | loaded audit rules must watch /etc/cron.d and /var/spool/cron for write and attribute change (perm wa) |
+| ALMA-09-048970 | audit_logging | `audit_rules` | rename, unlink, rmdir, renameat and unlinkat must be audited for both b32 and b64 |
+| ALMA-09-049080 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /var/log/faillock with perm wa |
+| ALMA-09-049190 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/bin/gpasswd |
+| ALMA-09-049300 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/bin/kmod |
+| ALMA-09-049410 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/bin/newgrp |
+| ALMA-09-049520 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/bin/passwd |
+| ALMA-09-049630 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/sbin/postdrop |
+| ALMA-09-049740 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/sbin/postqueue |
+| ALMA-09-049850 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /usr/bin/su with perm x (-a always,exit -F path= form) |
+| ALMA-09-049960 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /usr/bin/sudo with perm x (-a always,exit -F path= form) |
+| ALMA-09-050070 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/sbin/semanage |
+| ALMA-09-050180 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/bin/setfacl |
+| ALMA-09-050290 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/sbin/setfiles |
+| ALMA-09-050400 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/sbin/setsebool |
+| ALMA-09-050510 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/bin/ssh-agent |
+| ALMA-09-050620 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/libexec/openssh/ssh-keysign |
+| ALMA-09-050730 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/bin/sudoedit |
+| ALMA-09-050840 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/sbin/pam_timestamp_check |
+| ALMA-09-050950 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/sbin/unix_chkpwd |
+| ALMA-09-051060 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must carry an uncommented rule auditing /usr/sbin/unix_update with perm x |
+| ALMA-09-051170 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/sbin/userhelper |
+| ALMA-09-051280 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/sbin/usermod |
+| ALMA-09-051285 | audit_logging | `audit_rules` | a loaded audit rule must audit execution (perm x) of /usr/sbin/useradd |
+| ALMA-09-051390 | audit_logging | `audit_rules` | setxattr, fsetxattr, lsetxattr, removexattr, fremovexattr and lremovexattr must be audited for both b32 and b64 |
+| ALMA-09-051830 | audit_logging | `grub.kernel_args` | every boot entry that sets audit_backlog_limit (grubby --info=ALL, args) must set it to 8192 or more |
+| ALMA-09-051940 | configuration_management | `filesystem_mounts`, `auditd_config.log_file` | the directory of auditd log_file (the audit data path) must be a separate mounted file system |
+| ALMA-09-052050 | audit_logging | (attestation / Not Applicable facts only) | the partition holding the audit log (log_file in /etc/audit/auditd.conf; df -h) must be reviewed and attested as large enough for at least one week of audit re… |
+| ALMA-09-052160 | audit_logging | `packages["audispd-plugins"]` | the audispd-plugins package must be installed |
+| ALMA-09-052270 | audit_logging | `auditd_config.name_format` | name_format in /etc/audit/auditd.conf must be hostname or fqd or numeric |
+| ALMA-09-052380 | audit_logging | `auditd_config.overflow_action` | overflow_action in /etc/audit/auditd.conf must be syslog or single or halt, or the SA must attest that the audit logs are off-loaded to a different system or m… |
+| ALMA-09-052490 | audit_logging | `audit_plugins.syslog.active` | active in /etc/audit/plugins.d/syslog.conf must be yes (uncommented) |
+| ALMA-09-052600 | software_integrity | `rsyslog.config_lines` | the uncommented $ActionSendStreamDriverAuthMode lines of /etc/rsyslog.conf and /etc/rsyslog.d/*.conf must set x509/name (missing or commented out is a finding)… |
+| ALMA-09-052710 | software_integrity | `rsyslog.config_lines` | the uncommented $ActionSendStreamDriverMode lines of /etc/rsyslog.conf and /etc/rsyslog.d/*.conf must set 1 (missing or commented out is a finding) |
+| ALMA-09-052820 | software_integrity | `rsyslog.config_lines` | the uncommented $DefaultNetstreamDriver lines of /etc/rsyslog.conf and /etc/rsyslog.d/*.conf must set gtls (missing or commented out is a finding) |
+| ALMA-09-052930 | software_integrity | `packages.rsyslog` | the rsyslog package must be installed |
+| ALMA-09-053040 | software_integrity | `rsyslog.config_lines` | an uncommented rsyslog line in /etc/rsyslog.conf or /etc/rsyslog.d/*.conf must forward over TCP (@@host), or the SA must show how audit logs are off-loaded to … |
+| ALMA-09-053150 | software_integrity | `services.rsyslog` | rsyslog must be active (systemctl is-active rsyslog) |
+| ALMA-09-053260 | audit_logging | `auditd_config.admin_space_left` | admin_space_left in /etc/audit/auditd.conf must be 5% of the audit storage volume (written as a percentage) |
+| ALMA-09-053370 | audit_logging | `auditd_config.admin_space_left_action` | admin_space_left_action in /etc/audit/auditd.conf must be single, or the SA must attest that real-time alerts to the SA and ISSO are configured for 95 percent … |
+| ALMA-09-053480 | audit_logging | `auditd_config.space_left` | space_left in /etc/audit/auditd.conf must be 25% or more of the audit storage volume (written as a percentage) |
+| ALMA-09-053590 | audit_logging | `auditd_config.space_left_action` | space_left_action in /etc/audit/auditd.conf must be EMAIL, or the SA must attest that real-time alerts to the SA and ISSO are configured at 75 percent of audit… |
+| ALMA-09-053810 | audit_logging | `auditd_config.action_mail_acct` | action_mail_acct in /etc/audit/auditd.conf must be root, or the SA must attest that the SA and ISSO are notified of an audit processing failure another way, e.… |
+| ALMA-09-053920 | audit_logging | `postfix.root_alias` | the Postfix alias maps must hold an alias for root (postmap -q root <alias_maps> returns one) |
+| ALMA-09-054030 | audit_logging | `auditd_config.disk_error_action` | disk_error_action in /etc/audit/auditd.conf must be SYSLOG, SINGLE or HALT (commented out or missing is a finding) |
+| ALMA-09-054140 | audit_logging | `auditd_config.disk_full_action` | disk_full_action in /etc/audit/auditd.conf must be SYSLOG or SINGLE or HALT (commented out or missing is a finding) |
+| ALMA-09-054580 | audit_logging | `auditd_config.num_logs` | num_logs in /etc/audit/auditd.conf must be between 2 and 99 |
+| ALMA-09-054690 | audit_logging | `auditd_config.freq` | freq in /etc/audit/auditd.conf must be between 1 and 100 |
+| ALMA-09-054910 | audit_logging | `services.auditd` | auditd.service must be active (running) |
+| ALMA-09-055130 | services | `services.chronyd` | chronyd must be active (systemctl is-active chronyd) |
+| ALMA-09-055240 | services | `packages.chrony` | the chrony package must be installed |
+| ALMA-09-055350 | services | `chrony_conf.sources` | an uncommented time source line in /etc/chrony.conf must set maxpoll, no maxpoll may exceed 16, a server must be configured, and it must be attested as an auth… |
+| ALMA-09-056230 | file_permissions | `file_permissions.audit_tools` | every audit tool (auditctl, aureport, ausearch, autrace, auditd, rsyslogd and augenrules under /sbin) must be group-owned by root |
+| ALMA-09-056340 | file_permissions | `file_permissions.audit_tools` | every audit tool (auditctl, aureport, ausearch, autrace, auditd, rsyslogd and augenrules under /sbin) must be owned by root |
+| ALMA-09-056560 | file_permissions | `file_permissions.audit_tools` | no audit tool (auditctl, aureport, ausearch, autrace, auditd, rsyslogd and augenrules under /sbin) may have a mode more permissive than 0755 |
+| ALMA-09-056780 | audit_logging | `audit_rules_file` | /etc/audit/audit.rules must contain --loginuid-immutable (uncommented) |
+| ALMA-09-056890 | software_integrity | `packages.aide`, `aide.audit_tool_lines` | AIDE must be installed and /etc/aide.conf must carry a selection line including sha512 for each of /usr/sbin/auditctl, auditd, ausearch, aureport, autrace and … |
+| ALMA-09-057110 | audit_logging | `audit_rules_file` | the last uncommented line of /etc/audit/audit.rules must be -e 2 |

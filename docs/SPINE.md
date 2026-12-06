@@ -1,7 +1,7 @@
 # The Compliance Spine
 
-**Version:** v1.0
-**Date:** 2026-12-04
+**Version:** v1.1
+**Date:** 2026-12-05
 **Authors:** Tim Coulter (Red Hat) with Claude (Anthropic)
 
 A technical check is run once, on the system it applies to. Its result is then reported against every standard
@@ -35,21 +35,30 @@ RHEL-09-411075       AC-7                NIST 800-53 AC-7, FedRAMP AC-7, 800-171
 
 ## What is measured
 
-Counted from `crosswalk/` at library main on 2026-12-04.
+Counted from `crosswalk/` on 2026-12-05, after 37 STIGs were added.
 
 | Measure | Value |
 |---|---|
-| STIG rules on the spine | 4,610 |
-| STIG platforms | 23 (Linux, Windows, databases, containers, network, virtualisation, web) |
-| Distinct 800-53 base controls those rules reach | 65, in 11 control families |
-| Rule-to-control pairs | 5,738 (675 rules map to more than one control) |
-| Controls checked on 20 or more of the 23 platforms | 14 |
-| Controls checked on all 23 platforms | 3: AU-12, CM-7, IA-5 |
-| Controls with the most rules | CM-6 (917), AU-12 (733), CM-7 (410), MA-4 (319), AU-3 (309), IA-5 (302) |
+| STIG rules on the spine | 6,803 |
+| STIG platforms | 60 (Linux, Windows, macOS, directory and DNS, databases, containers, network, virtualisation, web and application servers, browsers and office software, automation) |
+| Distinct 800-53 base controls those rules reach | 76, in 11 control families |
+| Rule-to-control pairs | 8,315 (907 rules map to more than one control) |
+| Controls checked on 20 or more of the 60 platforms | 36 |
+| Controls checked on 40 or more | 6: CM-6 (53), CM-7 (51), IA-5 (45), AU-3 (45), AU-12 (44), SC-5 (42) |
+| Controls checked on all 60 platforms | none |
+| Controls with the most rules | CM-6 (1,271), AU-12 (904), CM-7 (667), AU-3 (415), IA-5 (408), MA-4 (397) |
 
-The first measurement, in September 2026, covered 2,767 rules on 15 platforms and also found 65 controls. Adding
-eight platforms and 1,843 rules did not add a control. That stability is the pattern: STIGs for very different
-technologies check the same small set of controls.
+The set of controls is small, and it grows slowly. The first measurement, in September 2026, covered 2,767 rules on
+15 platforms and found 65 controls. Eight more platforms and 1,843 more rules, all operating systems, databases and
+containers, added none. The 37 STIGs added in December 2026 brought 2,193 more rules and eleven more controls,
+because they cover technology the earlier ones did not: DNS servers (SC-20, SC-21), routers (SC-47), intrusion
+prevention (SI-4), browsers and office software (SC-18), and six controls with one to nine rules each (AC-23, AC-24,
+CM-1, CM-8, SI-13, SI-17). So the pattern is this: STIGs for one kind of technology check the same controls, and a
+new kind of technology adds a few.
+
+DISA reuses rule ids within a product family. Where two STIGs give one id different controls, the second STIG's
+mapping is held under its own name and read for reports that name their benchmark; see
+[`crosswalk/README.md`](../crosswalk/README.md).
 
 Framework maps on the spine (`crosswalk/framework_maps/data.json`), each generated from the publisher's own file
 and pinned by sha256:
@@ -65,7 +74,7 @@ and pinned by sha256:
 | ISO/IEC 27001:2022 | `iso_27001_2022` | 91 Annex A controls and 30 clauses |
 
 A separate lookup, `crosswalk/attack_800_53`, maps 109 controls to the 470 MITRE ATT&CK Enterprise techniques they
-mitigate (Center for Threat-Informed Defense, ATT&CK v16.1). The 65 spine controls reach 467 of those 470.
+mitigate (Center for Threat-Informed Defense, ATT&CK v16.1). The 76 spine controls reach all 470.
 
 ## Where the library uses it today
 
@@ -98,8 +107,8 @@ Unreadable results, or results supplied when the spine is not loaded, produce a 
 
 ## What the spine does not do
 
-- **It does not cover a framework.** The STIGs reach 65 base controls. The NIST Moderate baseline has 177 base
-  controls, and the spine addresses 54 of them. The rest are policy, process, personnel and physical controls that
+- **It does not cover a framework.** The STIGs reach 76 base controls. The NIST Moderate baseline has 177 base
+  controls, and the spine addresses 60 of them. The rest are policy, process, personnel and physical controls that
   need other evidence.
 - **It works at base-control level.** An enhancement such as AC-2(1) never gets a verdict from STIG results.
 - **A mapping is a relationship, not an equivalence.** NIST says so of its own ISO table, and the library keeps
@@ -116,9 +125,9 @@ the three NIST-published maps:
 
 | Map | Framework ids | Reached by at least one STIG rule | Can read satisfied | Module reads it |
 |---|---|---|---|---|
-| `nist_800_171_r3` | 97 | 42 | 26 | yes |
-| `iso_27001_2022` | 121 | 38 | 11 | yes, the 91 Annex A ids; the 30 clause ids are listed only |
-| `nist_csf_2_0` | 106 | 30 | 2 | yes |
+| `nist_800_171_r3` | 97 | 46 | 27 | yes |
+| `iso_27001_2022` | 121 | 50 | 13 | yes, the 91 Annex A ids; the 30 clause ids are listed only |
+| `nist_csf_2_0` | 106 | 38 | 2 | yes |
 
 Reach counts the framework ids a rule can speak to. It is not a count of ids that are met.
 

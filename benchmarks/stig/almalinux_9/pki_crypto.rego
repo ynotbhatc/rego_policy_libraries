@@ -5,6 +5,15 @@
 #   framework: stig_almalinux_9
 #   source: disa
 #   domains: [linux]
+#   coverage:
+#     checks: 19
+#     cited: 18
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.almalinux_9.pki_crypto
 
 # DISA STIG for AlmaLinux OS 9 - PKI and Cryptography Module

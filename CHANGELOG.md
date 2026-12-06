@@ -8,6 +8,41 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — 37 DISA STIGs, generated from the October 2026 compilation (2026-12-05)
+Red Hat Ansible Automation Controller (Application Server and Web Server), AlmaLinux OS 9, Apple macOS 26, Active
+Directory Domain and Forest, Windows Server DNS, IIS 10.0 Server and Site, Apache Tomcat 9, JBoss EAP 6.3, MongoDB
+Enterprise Advanced 7.x, MariaDB Enterprise 10.x, Google Chrome, Microsoft Edge, Office 365 ProPlus, Cisco NX-OS Switch
+(NDM, L2S, RTR), Cisco ASA (NDM, Firewall, VPN, IPS), Juniper EX Switches (NDM, L2S, RTR), Juniper Router (NDM, RTR),
+Juniper SRX (NDM, ALG, VPN, IDPS) and F5 BIG-IP TMOS (NDM, ALG, Firewall, DNS, VPN). Directories, releases and
+generators are in `benchmarks/stig/README.md`.
+- 2,206 of the 2,252 rules are implemented: every rule of 36 STIGs, and 393 of AlmaLinux's 439. Each is written
+  against its own check text, as a check on collected facts or, where DISA's check is a documentation or interview
+  review, a named attestation. Every rule has pass, fail and evidence-missing tests; absent, null, wrongly typed or
+  partly collected evidence leaves a rule Open.
+- After the build, every high-severity rule and a seeded sample of the rest were re-read against DISA's text by a
+  reviewer that did not write them, and every reused AlmaLinux rule was compared with both check texts. The defects
+  found (34 in AlmaLinux's reuse of RHEL 9 logic, about 40 elsewhere) were fixed at the generators.
+- **Not_Applicable where DISA's text is silent (Cisco, Juniper, F5):** a rule that governs a protocol, feature or
+  role the device does not have reports `Not_Applicable`, on evidence of a whole, well-formed configuration. This is
+  the library's reading; each module header lists the rule ids (223 in all).
+- None of these modules has been run against a real device or host. Collectors are not shipped yet; each module
+  header names the Ansible module or command that returns every fact.
+
+### Changed — the 800-53 spine: 6,803 rules, 60 platforms, 76 base controls (2026-12-05)
+- 2,229 of the new rules join the spine through DISA's CCI list (2025-01-23). Eleven controls are new to it: SC-18,
+  SC-20, SC-21, SC-47, SI-4, AC-23, AC-24, CM-1, CM-8, SI-13 and SI-17. The earlier statement that more platforms
+  add no controls held for operating systems, databases and containers; network, DNS and browser STIGs add some.
+  `docs/SPINE.md` (v1.1), the README and `crosswalk/README.md` carry the new measurements.
+- Reach of the NIST-published maps: SP 800-171 Rev 3 46 of 97 requirements (was 42), ISO/IEC 27001:2022 50 of 121
+  (was 38), CSF 2.0 38 of 106 (was 30). The Moderate baseline: 60 of 177 base controls (was 54).
+- **Rule ids shared between STIGs.** DISA reuses rule ids within a product family: 35 ids are in both the Cisco IOS XE
+  Router NDM and the NX-OS Switch NDM STIG, four with different CCIs. `crosswalk/stig_800_53/data.json` gains
+  `overrides[<benchmark>][<rule id>]`, and `crosswalk.correlation` reads it for a report or finding that names its
+  benchmark in `benchmark`. Without the field the map is read, as before. The Cisco NX-OS and ASA reports carry the
+  field. `tools/stig_generators/gen_crosswalk.py --add` writes the overrides.
+- `converters/exports/crosswalk_csv`: `platform_prefix` in `stig_to_800_53.csv` is the owning STIG where the join
+  records one, and a shared rule id has one row per STIG (6,807 rows).
+
 ### Changed — ISO/IEC 27001:2022 (`iso27001`) and NIST CSF 2.0 (`nist.csf.main`) read benchmark results through the spine (2026-12-05)
 **Stricter when benchmark results are supplied; unchanged when they are not.** Both modules now accept
 `input.reports` and `input.findings` in the shapes `crosswalk.correlation` reads, with the rule SP 800-171 Rev 3

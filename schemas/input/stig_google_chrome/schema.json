@@ -1,0 +1,626 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig_google_chrome/schema.json",
+ "title": "Input facts for stig_google_chrome",
+ "description": "Facts the module in benchmarks/stig/google_chrome/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig_google_chrome",
+ "x-entrypoint": "data.stig_google_chrome.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/google_chrome/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.google_chrome_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in rules.rego.",
+   "type": "object",
+   "properties": {
+    "dtbc_0004_ao_approved_popup_exceptions": {
+     "description": "Read in rules.rego."
+    },
+    "dtbc_0006_extension_allowlist_approved": {
+     "description": "Read in rules.rego."
+    },
+    "dtbc_0007_search_provider_name_approved": {
+     "description": "Read in rules.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "dtbc_0008_search_url_approved": {
+     "description": "Read in rules.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "dtbc_0065_allowlist_entries_approved": {
+     "description": "Read in rules.rego."
+    },
+    "system_on_siprnet": {
+     "description": "Read in rules.rego."
+    }
+   }
+  },
+  "chrome": {
+   "description": "Read in rules.rego.",
+   "type": "object",
+   "properties": {
+    "oldest_supported_source": {
+     "description": "Read in rules.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "Google published release and support data (example)"
+     ]
+    },
+    "oldest_supported_version": {
+     "description": "Read in rules.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "130.0.6723.0"
+     ]
+    },
+    "version": {
+     "description": "Read in rules.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "131.0.6778.86"
+     ]
+    }
+   }
+  },
+  "registry": {
+   "description": "Read in lib.rego, rules.rego.",
+   "type": "object",
+   "properties": {
+    "HKLM\\software\\policies\\google\\chrome": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "AllowDeletingBrowserHistory": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "AutofillAddressEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "AutofillCreditCardEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "AutoplayAllowed": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "BackgroundModeEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "BrowserGuestModeEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "CloudPrintProxyEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "CreateThemesSettings": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "DefaultCookiesSetting": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          4
+         ]
+        },
+        "DefaultGeolocationSetting": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "DefaultPopupsSetting": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "DefaultSearchProviderEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "DefaultSearchProviderName": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "Example Encrypted"
+         ]
+        },
+        "DefaultSearchProviderSearchURL": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "https://search.example.com/search?q={searchTerms}"
+         ]
+        },
+        "DefaultWebBluetoothGuardSetting": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "DefaultWebUsbGuardSetting": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "DevToolsGenAiSettings": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "DeveloperToolsAvailability": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "DownloadRestrictions": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "EnableMediaRouter": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "EnableOnlineRevocationChecks": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "GenAILocalFoundationalModelSettings": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "HelpMeWriteSettings": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "HistorySearchSettings": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "ImportAutofillFormData": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "ImportSavedPasswords": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "IncognitoModeAvailability": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "MetricsReportingEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "NetworkPredictionOptions": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "PasswordManagerEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "PromptForDownloadLocation": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "QuicAllowed": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "RemoteAccessHostFirewallTraversal": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "SafeBrowsingExtendedReportingEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "SafeBrowsingProtectionLevel": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "SavingBrowserHistoryDisabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "SearchSuggestEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "SyncDisabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "TabCompareSettings": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "UrlKeyedAnonymizedDataCollectionEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "WebRtcEventLogCollectionAllowed": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\policies\\google\\chrome\\autoplayallowlist": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      }
+     }
+    },
+    "HKLM\\software\\policies\\google\\chrome\\extensioninstallallowlist": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "oiigbmnaadbkfbmpbfijlflahbdbdgdf"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\policies\\google\\chrome\\extensioninstallblocklist": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "*"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\policies\\google\\chrome\\urlblocklist": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "javascript://*"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_google_chrome_complete.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "host01.example.com"
+     ]
+    }
+   }
+  },
+  "user_hives": {
+   "description": "Read in lib.rego."
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.dtbc_0004_ao_approved_popup_exceptions",
+  "attest.dtbc_0006_extension_allowlist_approved",
+  "attest.dtbc_0007_search_provider_name_approved",
+  "attest.dtbc_0008_search_url_approved",
+  "attest.dtbc_0065_allowlist_entries_approved",
+  "attest.system_on_siprnet",
+  "chrome",
+  "chrome.oldest_supported_source",
+  "chrome.oldest_supported_version",
+  "chrome.version",
+  "registry",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"]",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].exists",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.AllowDeletingBrowserHistory",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.AutofillAddressEnabled",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.AutofillCreditCardEnabled",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.AutoplayAllowed",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.BackgroundModeEnabled",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.BrowserGuestModeEnabled",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.CloudPrintProxyEnabled",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.CreateThemesSettings",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.DefaultCookiesSetting",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.DefaultGeolocationSetting",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.DefaultPopupsSetting",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.DefaultSearchProviderEnabled",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.DefaultSearchProviderName",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.DefaultSearchProviderSearchURL",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.DefaultWebBluetoothGuardSetting",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.DefaultWebUsbGuardSetting",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.DevToolsGenAiSettings",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.DeveloperToolsAvailability",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.DownloadRestrictions",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.EnableMediaRouter",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.EnableOnlineRevocationChecks",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.GenAILocalFoundationalModelSettings",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.HelpMeWriteSettings",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.HistorySearchSettings",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.ImportAutofillFormData",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.ImportSavedPasswords",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.IncognitoModeAvailability",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.MetricsReportingEnabled",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.NetworkPredictionOptions",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.PasswordManagerEnabled",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.PromptForDownloadLocation",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.QuicAllowed",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.RemoteAccessHostFirewallTraversal",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.SafeBrowsingExtendedReportingEnabled",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.SafeBrowsingProtectionLevel",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.SavingBrowserHistoryDisabled",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.SearchSuggestEnabled",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.SyncDisabled",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.TabCompareSettings",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.UrlKeyedAnonymizedDataCollectionEnabled",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\"].values.WebRtcEventLogCollectionAllowed",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\\autoplayallowlist\"]",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\\autoplayallowlist\"].exists",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\\extensioninstallallowlist\"]",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\\extensioninstallallowlist\"].exists",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\\extensioninstallallowlist\"].values",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\\extensioninstallallowlist\"].values[\"1\"]",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\\extensioninstallblocklist\"]",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\\extensioninstallblocklist\"].exists",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\\extensioninstallblocklist\"].values",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\\extensioninstallblocklist\"].values[\"1\"]",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\\urlblocklist\"]",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\\urlblocklist\"].exists",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\\urlblocklist\"].values",
+  "registry[\"HKLM\\software\\policies\\google\\chrome\\urlblocklist\"].values[\"1\"]",
+  "system_info",
+  "system_info.hostname",
+  "user_hives"
+ ]
+}

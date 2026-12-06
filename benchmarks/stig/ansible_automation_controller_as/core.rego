@@ -5,6 +5,15 @@
 #   framework: stig_ansible_automation_controller_as
 #   source: disa
 #   domains: [aap, ansible, linux]
+#   coverage:
+#     checks: 16
+#     cited: 16
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.ansible_automation_controller_as.core
 
 # DISA STIG — Red Hat Ansible Automation Controller Application Server Security Technical Implementation Guide

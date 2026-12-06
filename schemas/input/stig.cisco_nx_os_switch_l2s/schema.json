@@ -1,0 +1,401 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.cisco_nx_os_switch_l2s/schema.json",
+ "title": "Input facts for stig.cisco_nx_os_switch_l2s",
+ "description": "Facts the module in benchmarks/stig/cisco_nx_os_switch_l2s/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.cisco_nx_os_switch_l2s",
+ "x-entrypoint": "data.stig.cisco_nx_os_switch_l2s.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/cisco_nx_os_switch_l2s/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.cisco_nx_os_switch_l2s_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "config": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "lines": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "interface Ethernet1/2"
+      ]
+     },
+     "examples": [
+      [
+       "interface Ethernet1/2",
+       "  dot1x pae authenticator",
+       "  dot1x port-control auto"
+      ]
+     ]
+    },
+    "sections": {
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "aaa group server radius RADIUS_SERVERS": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "server 192.0.2.10"
+        ]
+       },
+       "examples": [
+        [
+         "server 192.0.2.10",
+         "server 192.0.2.11"
+        ]
+       ]
+      },
+      "interface Ethernet1/1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "switchport"
+        ]
+       },
+       "examples": [
+        [
+         "switchport",
+         "switchport mode trunk",
+         "switchport trunk native vlan 44"
+        ]
+       ]
+      },
+      "interface Ethernet1/2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "dot1x pae authenticator"
+        ]
+       },
+       "examples": [
+        [
+         "dot1x pae authenticator",
+         "dot1x port-control auto",
+         "dot1x host-mode single-host"
+        ]
+       ]
+      },
+      "interface Ethernet1/4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "spanning-tree guard root"
+        ]
+       },
+       "examples": [
+        [
+         "spanning-tree guard root",
+         "spanning-tree bpduguard enable",
+         "switchport block unicast"
+        ]
+       ]
+      },
+      "interface Ethernet1/5": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "shutdown"
+        ]
+       },
+       "examples": [
+        [
+         "shutdown",
+         "switchport access vlan 999"
+        ]
+       ]
+      },
+      "interface Vlan44": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "description Management VLAN"
+        ]
+       },
+       "examples": [
+        [
+         "description Management VLAN",
+         "ip address 192.0.2.1/24"
+        ]
+       ]
+      },
+      "monitor session 1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "source interface Ethernet1/66 both"
+        ]
+       },
+       "examples": [
+        [
+         "source interface Ethernet1/66 both",
+         "destination interface Ethernet1/68",
+         "no shut"
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "declared": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "access_interfaces": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet1/2"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet1/2",
+       "Ethernet1/4"
+      ]
+     ]
+    },
+    "access_layer_interfaces": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet1/2"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet1/2",
+       "Ethernet1/4"
+      ]
+     ]
+    },
+    "fiber_neighbor_interfaces": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet1/1"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet1/1"
+      ]
+     ]
+    },
+    "host_facing_interfaces": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet1/2"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet1/2"
+      ]
+     ]
+    },
+    "inactive_vlan": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      999
+     ]
+    },
+    "trunks_requiring_default_vlan": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
+    },
+    "untrusted_access_interfaces": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet1/2"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet1/2",
+       "Ethernet1/4"
+      ]
+     ]
+    },
+    "unused_interfaces": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet1/5"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet1/5"
+      ]
+     ]
+    },
+    "user_vlans": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "number",
+      "x-type-source": "fixture",
+      "examples": [
+       10
+      ]
+     },
+     "examples": [
+      [
+       10,
+       11
+      ]
+     ]
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in core.rego."
+   },
+   "x-variable-key": "<name>"
+  },
+  "facts": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "aaa_servers_online": {
+     "description": "Read in core.rego."
+    },
+    "vtp": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "password_configured": {
+       "description": "Read in core.rego."
+      }
+     }
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_cisco_nx_os_switch_l2s_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "config",
+  "config.lines",
+  "config.sections",
+  "config.sections[\"aaa group server radius RADIUS_SERVERS\"]",
+  "config.sections[\"interface Ethernet1/1\"]",
+  "config.sections[\"interface Ethernet1/2\"]",
+  "config.sections[\"interface Ethernet1/4\"]",
+  "config.sections[\"interface Ethernet1/5\"]",
+  "config.sections[\"interface Vlan44\"]",
+  "config.sections[\"monitor session 1\"]",
+  "declared",
+  "declared.access_interfaces",
+  "declared.access_layer_interfaces",
+  "declared.fiber_neighbor_interfaces",
+  "declared.host_facing_interfaces",
+  "declared.inactive_vlan",
+  "declared.trunks_requiring_default_vlan",
+  "declared.untrusted_access_interfaces",
+  "declared.unused_interfaces",
+  "declared.user_vlans",
+  "facts",
+  "facts.aaa_servers_online",
+  "facts.vtp",
+  "facts.vtp.password_configured",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

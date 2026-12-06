@@ -5,6 +5,15 @@
 #   framework: stig_apache_tomcat_9
 #   source: disa
 #   domains: [web-server, linux]
+#   coverage:
+#     checks: 79
+#     cited: 79
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.apache_tomcat_9.core
 
 # DISA STIG — Apache Tomcat Application Server 9 Security Technical Implementation Guide

@@ -1,0 +1,1652 @@
+{
+ "catalog": {
+  "uuid": "fbf8522d-0e5f-5753-b744-add3c8dad01b",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_iis_10_site (DISA STIG — Microsoft IIS 10.0 Site Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_iis_10_site"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_iis_10_site-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft IIS 10.0 Site Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.iis_10_site.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/iis_10_site/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_iis_10_site-IIST-SI-000202",
+      "title": "The IIS 10.0 website session state cookie settings must be configured to Use Cookies mode.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000202"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000202"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000202_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 website session state cookie settings must be configured to Use Cookies mode."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000203",
+      "title": "A private IIS 10.0 website must only accept Secure Socket Layer (SSL) connections.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000203"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000203"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000203_stmt",
+        "name": "statement",
+        "prose": "A private IIS 10.0 website must only accept Secure Socket Layer (SSL) connections."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000204",
+      "title": "A public IIS 10.0 website must only accept Secure Socket Layer (SSL) connections when authentication is required.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000204"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000204"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000204_stmt",
+        "name": "statement",
+        "prose": "A public IIS 10.0 website must only accept Secure Socket Layer (SSL) connections when authentication is required."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000206",
+      "title": "Both the log file and Event Tracing for Windows (ETW) for each IIS 10.0 website must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000206"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000206"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000206_stmt",
+        "name": "statement",
+        "prose": "Both the log file and Event Tracing for Windows (ETW) for each IIS 10.0 website must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000208",
+      "title": "An IIS 10.0 website behind a load balancer or proxy server must produce log records containing the source client IP, and destination information.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000208"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000208"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000208_stmt",
+        "name": "statement",
+        "prose": "An IIS 10.0 website behind a load balancer or proxy server must produce log records containing the source client IP, and destination information."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000209",
+      "title": "The IIS 10.0 website must produce log records that contain sufficient information to establish the outcome (success or failure) of IIS 10.0 website events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000209"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000209"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000209_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 website must produce log records that contain sufficient information to establish the outcome (success or failure) of IIS 10.0 website events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000210",
+      "title": "The IIS 10.0 website must produce log records containing sufficient information to establish the identity of any user/subject or process associated with an event.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000210_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 website must produce log records containing sufficient information to establish the identity of any user/subject or process associated with an event."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000214",
+      "title": "The IIS 10.0 website must have Multipurpose Internet Mail Extensions (MIME) that invoke OS shell programs disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000214"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000214"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000214_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 website must have Multipurpose Internet Mail Extensions (MIME) that invoke OS shell programs disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000215",
+      "title": "Mappings to unused and vulnerable scripts on the IIS 10.0 website must be removed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000215"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000215"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000215_stmt",
+        "name": "statement",
+        "prose": "Mappings to unused and vulnerable scripts on the IIS 10.0 website must be removed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000216",
+      "title": "The IIS 10.0 website must have resource mappings set to disable the serving of certain file types.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000216"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000216"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000216_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 website must have resource mappings set to disable the serving of certain file types."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000219",
+      "title": "Each IIS 10.0 website must be assigned a default host header.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000219"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000219"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000219_stmt",
+        "name": "statement",
+        "prose": "Each IIS 10.0 website must be assigned a default host header."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000220",
+      "title": "A private IIS 10.0 website authentication mechanism must use client certificates to transmit session identifier to assure integrity.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000220_stmt",
+        "name": "statement",
+        "prose": "A private IIS 10.0 website authentication mechanism must use client certificates to transmit session identifier to assure integrity."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000221",
+      "title": "Anonymous IIS 10.0 website access accounts must be restricted.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000221"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000221"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000221_stmt",
+        "name": "statement",
+        "prose": "Anonymous IIS 10.0 website access accounts must be restricted."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000223",
+      "title": "The IIS 10.0 website must generate unique session identifiers that cannot be reliably reproduced.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000223"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000223"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000223_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 website must generate unique session identifiers that cannot be reliably reproduced."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000224",
+      "title": "The IIS 10.0 website document directory must be in a separate partition from the IIS 10.0 websites system files.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000224"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000224"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000224_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 website document directory must be in a separate partition from the IIS 10.0 websites system files."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000225",
+      "title": "The IIS 10.0 website must be configured to limit the maxURL.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000225"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000225"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000225_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 website must be configured to limit the maxURL."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000226",
+      "title": "The IIS 10.0 website must be configured to limit the size of web requests.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000226"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000226"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000226_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 website must be configured to limit the size of web requests."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000227",
+      "title": "The IIS 10.0 websites Maximum Query String limit must be configured.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000227"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000227"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000227_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 websites Maximum Query String limit must be configured."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000228",
+      "title": "Non-ASCII characters in URLs must be prohibited by any IIS 10.0 website.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000228"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000228"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000228_stmt",
+        "name": "statement",
+        "prose": "Non-ASCII characters in URLs must be prohibited by any IIS 10.0 website."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000229",
+      "title": "Double encoded URL requests must be prohibited by any IIS 10.0 website.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000229"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000229"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000229_stmt",
+        "name": "statement",
+        "prose": "Double encoded URL requests must be prohibited by any IIS 10.0 website."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000230",
+      "title": "Unlisted file extensions in URL requests must be filtered by any IIS 10.0 website.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000230"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000230"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000230_stmt",
+        "name": "statement",
+        "prose": "Unlisted file extensions in URL requests must be filtered by any IIS 10.0 website."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000231",
+      "title": "Directory Browsing on the IIS 10.0 website must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000231"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000231"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000231_stmt",
+        "name": "statement",
+        "prose": "Directory Browsing on the IIS 10.0 website must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000233",
+      "title": "Warning and error messages displayed to clients must be modified to minimize the identity of the IIS 10.0 website, patches, loaded modules, and directory paths.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000233"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000233"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000233_stmt",
+        "name": "statement",
+        "prose": "Warning and error messages displayed to clients must be modified to minimize the identity of the IIS 10.0 website, patches, loaded modules, and directory paths."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000234",
+      "title": "Debugging and trace information used to diagnose the IIS 10.0 website must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000234"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000234"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000234_stmt",
+        "name": "statement",
+        "prose": "Debugging and trace information used to diagnose the IIS 10.0 website must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000235",
+      "title": "The Idle Time-out monitor for each IIS 10.0 website must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000235"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000235"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000235_stmt",
+        "name": "statement",
+        "prose": "The Idle Time-out monitor for each IIS 10.0 website must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000236",
+      "title": "The IIS 10.0 websites connectionTimeout setting must be explicitly configured to disconnect an idle session.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000236"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000236"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000236_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 websites connectionTimeout setting must be explicitly configured to disconnect an idle session."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000237",
+      "title": "The IIS 10.0 website must provide the capability to immediately disconnect or disable remote access to the hosted applications.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000237"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000237"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000237_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 website must provide the capability to immediately disconnect or disable remote access to the hosted applications."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000238",
+      "title": "The IIS 10.0 website must use a logging mechanism configured to allocate log record storage capacity large enough to accommodate the logging requirements of the IIS 10.0 website.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000238"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000238"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000238_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 website must use a logging mechanism configured to allocate log record storage capacity large enough to accommodate the logging requirements of the IIS 10.0 website."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000239",
+      "title": "The IIS 10.0 websites must use ports, protocols, and services according to Ports, Protocols, and Services Management (PPSM) guidelines.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000239"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000239"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000239_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 websites must use ports, protocols, and services according to Ports, Protocols, and Services Management (PPSM) guidelines."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000241",
+      "title": "The IIS 10.0 website must only accept client certificates issued by DoW PKI or DoW-approved PKI Certification Authorities (CAs).",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000241"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000241"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000241_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 website must only accept client certificates issued by DoW PKI or DoW-approved PKI Certification Authorities (CAs)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000242",
+      "title": "The IIS 10.0 private website must employ cryptographic mechanisms (TLS) and require client certificates.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000242"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000242"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000242_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 private website must employ cryptographic mechanisms (TLS) and require client certificates."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000244",
+      "title": "IIS 10.0 website session IDs must be sent to the client using TLS.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000244"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000244"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000244_stmt",
+        "name": "statement",
+        "prose": "IIS 10.0 website session IDs must be sent to the client using TLS."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000246",
+      "title": "Cookies exchanged between the IIS 10.0 website and the client must have cookie properties set to prohibit client-side scripts from reading the cookie data.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000246"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000246"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000246_stmt",
+        "name": "statement",
+        "prose": "Cookies exchanged between the IIS 10.0 website and the client must have cookie properties set to prohibit client-side scripts from reading the cookie data."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000251",
+      "title": "The IIS 10.0 website must have a unique application pool.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000251"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000251"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000251_stmt",
+        "name": "statement",
+        "prose": "The IIS 10.0 website must have a unique application pool."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000252",
+      "title": "The maximum number of requests an application pool can process for each IIS 10.0 website must be explicitly set.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000252"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000252"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000252_stmt",
+        "name": "statement",
+        "prose": "The maximum number of requests an application pool can process for each IIS 10.0 website must be explicitly set."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000255",
+      "title": "The application pool for each IIS 10.0 website must have a recycle time explicitly set.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000255"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000255"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000255_stmt",
+        "name": "statement",
+        "prose": "The application pool for each IIS 10.0 website must have a recycle time explicitly set."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000258",
+      "title": "The application pools rapid fail protection for each IIS 10.0 website must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000258"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000258"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000258_stmt",
+        "name": "statement",
+        "prose": "The application pools rapid fail protection for each IIS 10.0 website must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000259",
+      "title": "The application pools rapid fail protection settings for each IIS 10.0 website must be managed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000259"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000259"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000259_stmt",
+        "name": "statement",
+        "prose": "The application pools rapid fail protection settings for each IIS 10.0 website must be managed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000261",
+      "title": "Interactive scripts on the IIS 10.0 web server must be located in unique and designated folders.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000261"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000261"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000261_stmt",
+        "name": "statement",
+        "prose": "Interactive scripts on the IIS 10.0 web server must be located in unique and designated folders."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000262",
+      "title": "Interactive scripts on the IIS 10.0 web server must have restrictive access controls.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000262"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000262"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000262_stmt",
+        "name": "statement",
+        "prose": "Interactive scripts on the IIS 10.0 web server must have restrictive access controls."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000263",
+      "title": "Backup interactive scripts on the IIS 10.0 server must be removed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000263"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000263"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000263_stmt",
+        "name": "statement",
+        "prose": "Backup interactive scripts on the IIS 10.0 server must be removed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000264",
+      "title": "The required DoW banner page must be displayed to authenticated users accessing a DoW private website.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000264"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000264"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000264_stmt",
+        "name": "statement",
+        "prose": "The required DoW banner page must be displayed to authenticated users accessing a DoW private website."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000270",
+      "title": "HTTPAPI Server version must be removed from the HTTP Response Header information.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000270"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000270"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000270_stmt",
+        "name": "statement",
+        "prose": "HTTPAPI Server version must be removed from the HTTP Response Header information."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-IIST-SI-000275",
+      "title": "The log information from the IIS 10.0 website must be protected from unauthorized modification or deletion.",
+      "props": [
+       {
+        "name": "label",
+        "value": "IIST-SI-000275"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IIST-SI-000275"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-IIST-SI-000275_stmt",
+        "name": "statement",
+        "prose": "The log information from the IIS 10.0 website must be protected from unauthorized modification or deletion."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_iis_10_site-stig_iis_10_site_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft IIS 10.0 Site Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.iis_10_site"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/iis_10_site/stig_iis_10_site_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_iis_10_site-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/iis_10_site/stig_iis_10_site_complete.rego (package stig.iis_10_site); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site"
+       }
+      ],
+      "links": [
+       {
+        "href": "#144eff17-8b06-54dc-8457-0ccb96b4d885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/iis_10_site/stig_iis_10_site_complete.rego (package stig.iis_10_site); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_iis_10_site-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/iis_10_site/stig_iis_10_site_complete.rego (package stig.iis_10_site); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.iis_10_site"
+       }
+      ],
+      "links": [
+       {
+        "href": "#144eff17-8b06-54dc-8457-0ccb96b4d885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_iis_10_site-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/iis_10_site/stig_iis_10_site_complete.rego (package stig.iis_10_site); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "9460f3b4-d1d7-5547-aa1d-0bb40d046553",
+     "title": "DISA STIG — Microsoft IIS 10.0 Site Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.iis_10_site.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/iis_10_site/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "144eff17-8b06-54dc-8457-0ccb96b4d885",
+     "title": "DISA STIG — Microsoft IIS 10.0 Site Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.iis_10_site"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/iis_10_site/stig_iis_10_site_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,5480 @@
+{
+ "catalog": {
+  "uuid": "bb236b0a-0c2d-502a-8da7-f722922e2688",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_apple_macos_26 (DISA STIG — Apple macOS 26 (Tahoe) Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_apple_macos_26"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_apple_macos_26-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Apple macOS 26 (Tahoe) Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.apple_macos_26.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/apple_macos_26/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_apple_macos_26-APPL-26-000001",
+      "title": "The macOS system must prevent Apple Watch from terminating a session lock.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000001_stmt",
+        "name": "statement",
+        "prose": "The macOS system must prevent Apple Watch from terminating a session lock."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000002",
+      "title": "The macOS system must enforce screen saver password.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000002_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enforce screen saver password."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000003",
+      "title": "The macOS system must enforce session lock no more than five seconds after screen saver is started.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000003_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enforce session lock no more than five seconds after screen saver is started."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000005",
+      "title": "The macOS system must configure user session lock when a smart token is removed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000005"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000005"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000005_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure user session lock when a smart token is removed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000007",
+      "title": "The macOS system must disable hot corners.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000007"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000007"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000007_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable hot corners."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000009",
+      "title": "The macOS system must prevent AdminHostInfo from being available at LoginWindow.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000009"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000009"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000009_stmt",
+        "name": "statement",
+        "prose": "The macOS system must prevent AdminHostInfo from being available at LoginWindow."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000012",
+      "title": "The macOS system must automatically remove or disable temporary or emergency user accounts within 72 hours.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000012_stmt",
+        "name": "statement",
+        "prose": "The macOS system must automatically remove or disable temporary or emergency user accounts within 72 hours."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000014",
+      "title": "The macOS system must enforce time synchronization.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000014_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enforce time synchronization."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000022",
+      "title": "The macOS system must limit consecutive failed login attempts to three.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000022"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000022"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000022_stmt",
+        "name": "statement",
+        "prose": "The macOS system must limit consecutive failed login attempts to three."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000023",
+      "title": "The macOS system must display a policy banner at remote login.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000023"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000023"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000023_stmt",
+        "name": "statement",
+        "prose": "The macOS system must display a policy banner at remote login."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000024",
+      "title": "The macOS system must enforce SSH to display a policy banner.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000024"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000024"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000024_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enforce SSH to display a policy banner."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000025",
+      "title": "The macOS system must display the Standard Mandatory DoW Notice and Consent Banner at the login window.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000025"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000025"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000025_stmt",
+        "name": "statement",
+        "prose": "The macOS system must display the Standard Mandatory DoW Notice and Consent Banner at the login window."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000030",
+      "title": "The macOS system must configure audit log files to not contain access control lists (ACLs).",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000030_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure audit log files to not contain access control lists (ACLs)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000031",
+      "title": "The macOS system must configure the audit log folder to not contain access control lists (ACLs).",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000031"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000031"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000031_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure the audit log folder to not contain access control lists (ACLs)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000033",
+      "title": "The macOS system must disable FileVault automatic login.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000033"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000033"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000033_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable FileVault automatic login."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000051",
+      "title": "The macOS system must configure SSHD ClientAliveInterval to 900.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000051"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000051"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000051_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure SSHD ClientAliveInterval to 900."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000052",
+      "title": "The macOS system must configure SSHD ClientAliveCountMax to 1.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000052"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000052"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000052_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure SSHD ClientAliveCountMax to 1."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000053",
+      "title": "The macOS system must set login grace time to 30.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000053"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000053"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000053_stmt",
+        "name": "statement",
+        "prose": "The macOS system must set login grace time to 30."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000054",
+      "title": "The macOS system must limit SSHD to FIPS-compliant connections.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000054"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000054"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000054_stmt",
+        "name": "statement",
+        "prose": "The macOS system must limit SSHD to FIPS-compliant connections."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000057",
+      "title": "The macOS system must limit SSH to FIPS-compliant connections.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000057"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000057"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000057_stmt",
+        "name": "statement",
+        "prose": "The macOS system must limit SSH to FIPS-compliant connections."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000060",
+      "title": "The macOS system must set account lockout time to 15 minutes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000060_stmt",
+        "name": "statement",
+        "prose": "The macOS system must set account lockout time to 15 minutes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000070",
+      "title": "The macOS system must enforce screen saver timeout.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000070_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enforce screen saver timeout."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000090",
+      "title": "The macOS system must disable login to other users' active and locked sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000090_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable login to other users' active and locked sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000100",
+      "title": "The macOS system must disable root login.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000100_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable root login."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000110",
+      "title": "The macOS system must configure the SSH ServerAliveInterval to 900.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000110_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure the SSH ServerAliveInterval to 900."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000120",
+      "title": "The macOS system must configure SSHD channel timeout to 900.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000120_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure SSHD channel timeout to 900."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000130",
+      "title": "The macOS system must configure SSHD unused connection timeout to 900.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000130_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure SSHD unused connection timeout to 900."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000140",
+      "title": "The macOS system must set SSH Active Server Alive Maximum to 0.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000140_stmt",
+        "name": "statement",
+        "prose": "The macOS system must set SSH Active Server Alive Maximum to 0."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000160",
+      "title": "The macOS system must enforce auto logout after 86400 seconds of inactivity.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000160"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000160"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000160_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enforce auto logout after 86400 seconds of inactivity."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000170",
+      "title": "The macOS system must be configured to use an authorized time server.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000170_stmt",
+        "name": "statement",
+        "prose": "The macOS system must be configured to use an authorized time server."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000180",
+      "title": "The macOS system must enable the time synchronization daemon.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000180"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000180"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000180_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enable the time synchronization daemon."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-000190",
+      "title": "The macOS system must configure sudo to log events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-000190"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-000190"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-000190_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure sudo to log events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001001",
+      "title": "The macOS system must be configured to audit all administrative action events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001001_stmt",
+        "name": "statement",
+        "prose": "The macOS system must be configured to audit all administrative action events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001002",
+      "title": "The macOS system must be configured to audit all login and logout events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001002_stmt",
+        "name": "statement",
+        "prose": "The macOS system must be configured to audit all login and logout events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001003",
+      "title": "The macOS system must enable security auditing.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001003_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enable security auditing."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001012",
+      "title": "The macOS system must configure audit log files to be owned by root.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001012_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure audit log files to be owned by root."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001013",
+      "title": "The macOS system must configure audit log folders to be owned by root.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001013"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001013"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001013_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure audit log folders to be owned by root."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001014",
+      "title": "The macOS system must configure the audit log files group to wheel.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001014_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure the audit log files group to wheel."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001015",
+      "title": "The macOS system must configure the audit log folders group to wheel.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001015_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure the audit log folders group to wheel."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001016",
+      "title": "The macOS system must configure audit log files to mode 440 or less permissive.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001016"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001016"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001016_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure audit log files to mode 440 or less permissive."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001017",
+      "title": "The macOS system must configure audit log folders to mode 700 or less permissive.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001017_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure audit log folders to mode 700 or less permissive."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001020",
+      "title": "The macOS system must be configured to audit all deletions of object attributes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001020_stmt",
+        "name": "statement",
+        "prose": "The macOS system must be configured to audit all deletions of object attributes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001021",
+      "title": "The macOS system must be configured to audit all changes of object attributes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001021"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001021"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001021_stmt",
+        "name": "statement",
+        "prose": "The macOS system must be configured to audit all changes of object attributes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001022",
+      "title": "The macOS system must be configured to audit all failed read actions on the system.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001022"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001022"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001022_stmt",
+        "name": "statement",
+        "prose": "The macOS system must be configured to audit all failed read actions on the system."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001023",
+      "title": "The macOS system must be configured to audit all failed write actions on the system.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001023"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001023"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001023_stmt",
+        "name": "statement",
+        "prose": "The macOS system must be configured to audit all failed write actions on the system."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001024",
+      "title": "The macOS system must be configured to audit all failed program execution on the system.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001024"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001024"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001024_stmt",
+        "name": "statement",
+        "prose": "The macOS system must be configured to audit all failed program execution on the system."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001029",
+      "title": "The macOS system must configure audit retention to seven days.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001029"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001029"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001029_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure audit retention to seven days."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001030",
+      "title": "The macOS system must configure audit capacity warning.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001030_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure audit capacity warning."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001031",
+      "title": "The macOS system must configure audit failure notification.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001031"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001031"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001031_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure audit failure notification."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001044",
+      "title": "The macOS system must be configured to audit all authorization and authentication events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001044"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001044"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001044_stmt",
+        "name": "statement",
+        "prose": "The macOS system must be configured to audit all authorization and authentication events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001060",
+      "title": "The macOS system must set smart card certificate trust to moderate.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001060_stmt",
+        "name": "statement",
+        "prose": "The macOS system must set smart card certificate trust to moderate."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001100",
+      "title": "The macOS system must disable root login for SSH.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001100_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable root login for SSH."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001110",
+      "title": "The macOS system must configure audit_control group to wheel.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001110_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure audit_control group to wheel."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001120",
+      "title": "The macOS system must configure audit_control owner to root.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001120_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure audit_control owner to root."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001130",
+      "title": "The macOS system must configure audit_control owner to mode 440 or less permissive.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001130_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure audit_control owner to mode 440 or less permissive."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001140",
+      "title": "The macOS system must configure audit_control to not contain access control lists (ACLs).",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001140_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure audit_control to not contain access control lists (ACLs)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-001150",
+      "title": "The macOS system must disable password authentication for SSH.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-001150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-001150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-001150_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable password authentication for SSH."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002001",
+      "title": "The macOS system must disable Server Message Block (SMB) sharing.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002001_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Server Message Block (SMB) sharing."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002003",
+      "title": "The macOS system must disable Network File System (NFS) service.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002003_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Network File System (NFS) service."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002004",
+      "title": "The macOS system must disable Location Services.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002004"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002004"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002004_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Location Services."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002005",
+      "title": "The macOS system must disable Bonjour multicast.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002005"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002005"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002005_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Bonjour multicast."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002006",
+      "title": "The macOS system must disable Unix-to-Unix Copy Protocol (UUCP) service.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002006"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002006"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002006_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Unix-to-Unix Copy Protocol (UUCP) service."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002007",
+      "title": "The macOS system must disable Internet Sharing.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002007"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002007"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002007_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Internet Sharing."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002008",
+      "title": "The macOS system must disable the built-in web server.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002008"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002008"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002008_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable the built-in web server."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002009",
+      "title": "The macOS system must disable AirDrop.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002009"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002009"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002009_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable AirDrop."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002010",
+      "title": "The macOS system must disable FaceTime.app.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002010_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable FaceTime.app."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002012",
+      "title": "The macOS system must disable the iCloud Calendar services.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002012_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable the iCloud Calendar services."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002013",
+      "title": "The macOS system must disable iCloud Reminders.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002013"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002013"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002013_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable iCloud Reminders."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002014",
+      "title": "The macOS system must disable iCloud Address Book.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002014_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable iCloud Address Book."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002015",
+      "title": "The macOS system must disable iCloud Mail.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002015_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable iCloud Mail."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002016",
+      "title": "The macOS system must disable iCloud Notes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002016"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002016"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002016_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable iCloud Notes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002017",
+      "title": "The macOS system must disable the camera.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002017_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable the camera."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002020",
+      "title": "The macOS system must disable Siri.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002020_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Siri."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002021",
+      "title": "The macOS system must disable sending diagnostic and usage data to Apple.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002021"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002021"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002021_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable sending diagnostic and usage data to Apple."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002022",
+      "title": "The macOS system must disable Remote Apple Events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002022"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002022"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002022_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Remote Apple Events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002023",
+      "title": "The macOS system must disable sending audio recordings and transcripts to Apple.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002023"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002023"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002023_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable sending audio recordings and transcripts to Apple."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002024",
+      "title": "The macOS system must disable sending search data from Spotlight to Apple.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002024"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002024"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002024_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable sending search data from Spotlight to Apple."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002035",
+      "title": "The macOS system must disable Apple ID setup during Setup Assistant.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002035"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002035"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002035_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Apple ID setup during Setup Assistant."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002036",
+      "title": "The macOS system must disable Privacy Setup services during Setup Assistant.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002036"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002036"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002036_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Privacy Setup services during Setup Assistant."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002037",
+      "title": "The macOS system must disable iCloud storage setup during Setup Assistant.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002037"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002037"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002037_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable iCloud storage setup during Setup Assistant."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002038",
+      "title": "The macOS system must disable Trivial File Transfer Protocol (TFTP) service.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002038"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002038"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002038_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Trivial File Transfer Protocol (TFTP) service."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002039",
+      "title": "The macOS system must disable Siri Setup during Setup Assistant.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002039"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002039"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002039_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Siri Setup during Setup Assistant."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002040",
+      "title": "The macOS system must disable iCloud Keychain Sync.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002040_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable iCloud Keychain Sync."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002041",
+      "title": "The macOS system must disable iCloud Document Sync.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002041"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002041"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002041_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable iCloud Document Sync."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002042",
+      "title": "The macOS system must disable iCloud Bookmarks.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002042"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002042"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002042_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable iCloud Bookmarks."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002043",
+      "title": "The macOS system must disable iCloud Photo Library.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002043"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002043"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002043_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable iCloud Photo Library."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002050",
+      "title": "The macOS system must disable Screen Sharing and Apple Remote Desktop.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002050_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Screen Sharing and Apple Remote Desktop."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002052",
+      "title": "The macOS system must disable the System Settings pane for Wallet and Apple Pay.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002052"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002052"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002052_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable the System Settings pane for Wallet and Apple Pay."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002053",
+      "title": "The macOS system must disable the system settings pane for Siri.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002053"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002053"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002053_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable the system settings pane for Siri."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002060",
+      "title": "The macOS system must apply gatekeeper settings to block applications from unidentified developers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002060_stmt",
+        "name": "statement",
+        "prose": "The macOS system must apply gatekeeper settings to block applications from unidentified developers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002062",
+      "title": "The macOS system must disable Bluetooth when no approved device is connected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002062"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002062"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002062_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Bluetooth when no approved device is connected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002063",
+      "title": "The macOS system must disable the guest account.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002063"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002063"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002063_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable the guest account."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002064",
+      "title": "The macOS system must enable gatekeeper.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002064"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002064"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002064_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enable gatekeeper."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002066",
+      "title": "The macOS system must disable unattended or automatic login to the system.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002066"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002066"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002066_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable unattended or automatic login to the system."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002068",
+      "title": "The macOS system must secure users' home folders.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002068"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002068"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002068_stmt",
+        "name": "statement",
+        "prose": "The macOS system must secure users' home folders."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002069",
+      "title": "The macOS system must require an administrator password to modify systemwide preferences.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002069"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002069"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002069_stmt",
+        "name": "statement",
+        "prose": "The macOS system must require an administrator password to modify systemwide preferences."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002080",
+      "title": "The macOS system must disable Airplay Receiver.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002080_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Airplay Receiver."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002090",
+      "title": "The macOS system must disable TouchID for unlocking the device.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002090_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable TouchID for unlocking the device."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002100",
+      "title": "The macOS system must disable Media Sharing.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002100_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Media Sharing."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002110",
+      "title": "The macOS system must disable Bluetooth Sharing.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002110_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Bluetooth Sharing."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002120",
+      "title": "The macOS system must disable AppleID and internet Account Modification.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002120_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable AppleID and internet Account Modification."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002140",
+      "title": "The macOS system must disable Content Caching service.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002140_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Content Caching service."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002150",
+      "title": "The macOS system must disable iCloud Desktop and Document folder sync.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002150_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable iCloud Desktop and Document folder sync."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002160",
+      "title": "The macOS system must disable iCloud Game Center.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002160"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002160"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002160_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable iCloud Game Center."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002170",
+      "title": "The macOS system must disable iCloud Private Relay.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002170_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable iCloud Private Relay."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002180",
+      "title": "The macOS system must disable Find My service.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002180"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002180"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002180_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Find My service."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002200",
+      "title": "The macOS system must disable Personalized Advertising.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002200_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Personalized Advertising."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002210",
+      "title": "The macOS system must disable sending Siri and Dictation information to Apple.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002210_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable sending Siri and Dictation information to Apple."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002220",
+      "title": "The macOS system must enforce On Device Dictation.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002220_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enforce On Device Dictation."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002230",
+      "title": "The macOS system must disable Dictation.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002230"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002230"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002230_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Dictation."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002240",
+      "title": "The macOS system must disable Printer Sharing.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002240_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Printer Sharing."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002250",
+      "title": "The macOS system must disable Remote Management.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002250"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002250"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002250_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Remote Management."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002260",
+      "title": "The macOS system must disable the Bluetooth System Settings pane.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002260"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002260"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002260_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable the Bluetooth System Settings pane."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002270",
+      "title": "The macOS system must disable the iCloud Freeform services.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002270"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002270"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002270_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable the iCloud Freeform services."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-002271",
+      "title": "The macOS system must disable iPhone Mirroring.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-002271"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-002271"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-002271_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable iPhone Mirroring."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003001",
+      "title": "The macOS system must issue or obtain public key certificates from an approved service provider.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003001_stmt",
+        "name": "statement",
+        "prose": "The macOS system must issue or obtain public key certificates from an approved service provider."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003007",
+      "title": "The macOS system must require that passwords contain a minimum of one numeric character.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003007"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003007"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003007_stmt",
+        "name": "statement",
+        "prose": "The macOS system must require that passwords contain a minimum of one numeric character."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003008",
+      "title": "The macOS system must restrict maximum password lifetime to 180 days.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003008"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003008"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003008_stmt",
+        "name": "statement",
+        "prose": "The macOS system must restrict maximum password lifetime to 180 days."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003010",
+      "title": "The macOS system must require a minimum password length of 14 characters.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003010_stmt",
+        "name": "statement",
+        "prose": "The macOS system must require a minimum password length of 14 characters."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003011",
+      "title": "The macOS system must require that passwords contain a minimum of one special character.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003011"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003011"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003011_stmt",
+        "name": "statement",
+        "prose": "The macOS system must require that passwords contain a minimum of one special character."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003012",
+      "title": "The macOS system must disable password hints.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003012_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable password hints."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003014",
+      "title": "The macOS system must remove password hints from user accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003014_stmt",
+        "name": "statement",
+        "prose": "The macOS system must remove password hints from user accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003020",
+      "title": "The macOS system must enforce smart card authentication.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003020_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enforce smart card authentication."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003030",
+      "title": "The macOS system must allow smart card authentication.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003030_stmt",
+        "name": "statement",
+        "prose": "The macOS system must allow smart card authentication."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003050",
+      "title": "The macOS system must enforce multifactor authentication for login.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003050_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enforce multifactor authentication for login."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003051",
+      "title": "The macOS system must enforce multifactor authentication for the su command.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003051"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003051"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003051_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enforce multifactor authentication for the su command."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003052",
+      "title": "The macOS system must enforce multifactor authentication for privilege escalation through the sudo command.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003052"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003052"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003052_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enforce multifactor authentication for privilege escalation through the sudo command."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003060",
+      "title": "The macOS system must require that passwords contain a minimum of one lowercase character and one uppercase character.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003060_stmt",
+        "name": "statement",
+        "prose": "The macOS system must require that passwords contain a minimum of one lowercase character and one uppercase character."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003070",
+      "title": "The macOS system must set minimum password lifetime to 24 hours.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003070_stmt",
+        "name": "statement",
+        "prose": "The macOS system must set minimum password lifetime to 24 hours."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-003080",
+      "title": "The macOS system must disable accounts after 35 days of inactivity.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-003080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-003080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-003080_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable accounts after 35 days of inactivity."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-004001",
+      "title": "The macOS system must configure Apple System Log (ASL) files owned by root and group to wheel.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-004001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-004001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-004001_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure Apple System Log (ASL) files owned by root and group to wheel."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-004002",
+      "title": "The macOS system must configure Apple System Log (ASL) files to mode 640 or less permissive.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-004002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-004002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-004002_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure Apple System Log (ASL) files to mode 640 or less permissive."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-004022",
+      "title": "The macOS system must require users to reauthenticate for privilege escalation when using the \"sudo\" command.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-004022"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-004022"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-004022_stmt",
+        "name": "statement",
+        "prose": "The macOS system must require users to reauthenticate for privilege escalation when using the \"sudo\" command."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-004030",
+      "title": "The macOS system must configure system log files owned by root and group to wheel.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-004030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-004030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-004030_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure system log files owned by root and group to wheel."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-004040",
+      "title": "The macOS system must configure system log files to mode 640 or less permissive.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-004040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-004040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-004040_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure system log files to mode 640 or less permissive."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-004050",
+      "title": "The macOS system must configure install.log retention to 365.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-004050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-004050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-004050_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure install.log retention to 365."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-004060",
+      "title": "The macOS system must configure sudoers timestamp type.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-004060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-004060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-004060_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure sudoers timestamp type."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005001",
+      "title": "The macOS system must ensure System Integrity Protection (SIP) is enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005001_stmt",
+        "name": "statement",
+        "prose": "The macOS system must ensure System Integrity Protection (SIP) is enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005020",
+      "title": "The macOS system must enforce FileVault.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005020_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enforce FileVault."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005050",
+      "title": "The macOS system must enable macOS Application Firewall.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005050_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enable macOS Application Firewall."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005052",
+      "title": "The macOS system must configure the login window to prompt for username and password.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005052"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005052"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005052_stmt",
+        "name": "statement",
+        "prose": "The macOS system must configure the login window to prompt for username and password."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005054",
+      "title": "The macOS system must disable the TouchID prompt during Setup Assistant.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005054"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005054"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005054_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable the TouchID prompt during Setup Assistant."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005055",
+      "title": "The macOS system must disable the Screen Time prompt during Setup Assistant.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005055"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005055"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005055_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable the Screen Time prompt during Setup Assistant."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005056",
+      "title": "The macOS system must disable Unlock with Apple Watch during Setup Assistant.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005056"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005056"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005056_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Unlock with Apple Watch during Setup Assistant."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005058",
+      "title": "The macOS system must disable Handoff.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005058"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005058"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005058_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Handoff."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005060",
+      "title": "The macOS system must disable proximity-based password sharing requests.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005060_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable proximity-based password sharing requests."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005061",
+      "title": "The macOS system must disable Erase Content and Settings.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005061"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005061"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005061_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Erase Content and Settings."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005070",
+      "title": "The macOS system must enable Authenticated Root.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005070_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enable Authenticated Root."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005080",
+      "title": "The macOS system must prohibit user installation of software into /users/.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005080_stmt",
+        "name": "statement",
+        "prose": "The macOS system must prohibit user installation of software into /users/."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005090",
+      "title": "The macOS system must authorize USB devices before allowing connection.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005090_stmt",
+        "name": "statement",
+        "prose": "The macOS system must authorize USB devices before allowing connection."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005100",
+      "title": "The macOS system must ensure Secure Boot level is set to \"full\".",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005100_stmt",
+        "name": "statement",
+        "prose": "The macOS system must ensure Secure Boot level is set to \"full\"."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005110",
+      "title": "The macOS system must enforce enrollment in Mobile Device Management (MDM).",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005110_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enforce enrollment in Mobile Device Management (MDM)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005120",
+      "title": "The macOS system must enable Recovery Lock.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005120_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enable Recovery Lock."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005130",
+      "title": "The macOS system must enforce installation of XProtect Remediator and Gatekeeper updates automatically.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005130_stmt",
+        "name": "statement",
+        "prose": "The macOS system must enforce installation of XProtect Remediator and Gatekeeper updates automatically."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005140",
+      "title": "The macOS system must disable Genmoji AI Creation.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005140_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Genmoji AI Creation."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005150",
+      "title": "The macOS system must disable Apple Intelligence Image Playground.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005150_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Apple Intelligence Image Playground."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005160",
+      "title": "The macOS system must disable Apple Intelligence Writing Tools.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005160"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005160"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005160_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Apple Intelligence Writing Tools."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-005170",
+      "title": "The macOS system must disable Apple Intelligence during Setup Assistant.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-005170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-005170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-005170_stmt",
+        "name": "statement",
+        "prose": "The macOS system must disable Apple Intelligence during Setup Assistant."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-006000",
+      "title": "The macOS system must be a version supported by the vendor.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-006000"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-006000"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-006000_stmt",
+        "name": "statement",
+        "prose": "The macOS system must be a version supported by the vendor."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-APPL-26-999999",
+      "title": "The macOS system must install security-relevant software updates within 30 days unless the time period is directed by an authoritative source (e.g., IAVM, CTOs, DTMs, STIGs).",
+      "props": [
+       {
+        "name": "label",
+        "value": "APPL-26-999999"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APPL-26-999999"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a5f38199-a139-57b5-bc8e-c0fed44469c6",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-APPL-26-999999_stmt",
+        "name": "statement",
+        "prose": "The macOS system must install security-relevant software updates within 30 days unless the time period is directed by an authoritative source (e.g., IAVM, CTOs, DTMs, STIGs)."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_apple_macos_26-stig_apple_macos_26_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Apple macOS 26 (Tahoe) Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.apple_macos_26"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/apple_macos_26/stig_apple_macos_26_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_apple_macos_26-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/apple_macos_26/stig_apple_macos_26_complete.rego (package stig.apple_macos_26); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26"
+       }
+      ],
+      "links": [
+       {
+        "href": "#55ebdea8-0e6c-5c85-8901-da5045f86c29",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/apple_macos_26/stig_apple_macos_26_complete.rego (package stig.apple_macos_26); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apple_macos_26-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/apple_macos_26/stig_apple_macos_26_complete.rego (package stig.apple_macos_26); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apple_macos_26"
+       }
+      ],
+      "links": [
+       {
+        "href": "#55ebdea8-0e6c-5c85-8901-da5045f86c29",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apple_macos_26-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/apple_macos_26/stig_apple_macos_26_complete.rego (package stig.apple_macos_26); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "a5f38199-a139-57b5-bc8e-c0fed44469c6",
+     "title": "DISA STIG — Apple macOS 26 (Tahoe) Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.apple_macos_26.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/apple_macos_26/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "55ebdea8-0e6c-5c85-8901-da5045f86c29",
+     "title": "DISA STIG — Apple macOS 26 (Tahoe) Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.apple_macos_26"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/apple_macos_26/stig_apple_macos_26_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

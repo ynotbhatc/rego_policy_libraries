@@ -5,6 +5,15 @@
 #   framework: stig_jboss_eap_6_3
 #   source: disa
 #   domains: [web-server, linux]
+#   coverage:
+#     checks: 2
+#     cited: 2
+#     density: orchestrator
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.jboss_eap_6_3
 
 # DISA STIG — JBoss Enterprise Application Platform 6.3 Security Technical Implementation Guide — Master Aggregator

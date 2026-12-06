@@ -1,0 +1,2974 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.office_365_proplus/schema.json",
+ "title": "Input facts for stig.office_365_proplus",
+ "description": "Facts the module in benchmarks/stig/office_365_proplus/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.office_365_proplus",
+ "x-entrypoint": "data.stig.office_365_proplus.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/office_365_proplus/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.office_365_proplus_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in rules_ou.rego.",
+   "type": "object",
+   "properties": {
+    "o365_ou_000006_junk_email_protection_level": {
+     "description": "Read in rules_ou.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "outlook_client_not_used": {
+     "description": "Read in rules_ou.rego."
+    }
+   }
+  },
+  "office": {
+   "description": "Read in lib.rego, rules_co.rego.",
+   "type": "object",
+   "properties": {
+    "installed_programs": {
+     "description": "Read in lib.rego, rules_co.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "application": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "word"
+        ]
+       },
+       "executable": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "winword.exe"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "registry": {
+   "description": "Read in lib.rego, rules_co.rego, rules_other.rego.",
+   "type": "object",
+   "properties": {
+    "HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_addon_management": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "excel.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "outlook.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "winword.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_http_username_password_disable": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "excel.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "outlook.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "winword.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_localmachine_lockdown": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "excel.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "outlook.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "winword.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_mime_handling": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "excel.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "outlook.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "winword.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_mime_sniffing": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "excel.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "outlook.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "winword.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_object_caching": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "excel.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "outlook.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "winword.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_restrict_activexinstall": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "excel.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "outlook.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "winword.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_restrict_filedownload": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "excel.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "outlook.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "winword.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_securityband": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "excel.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "outlook.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "winword.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_unc_savedfilecheck": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "excel.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "outlook.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "winword.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_validate_navigate_url": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "excel.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "outlook.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "winword.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_window_restrictions": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "excel.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "outlook.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "winword.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_zone_elevation": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "excel.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "outlook.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "winword.exe": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\microsoft\\office\\common\\com compatibility": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "COMMENT": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "Block all Flash activation"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\policies\\microsoft\\office\\16.0\\lync": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "disablehttpconnect": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "enablesiphighsecuritymode": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_office_365_proplus_complete.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "host01.example.com"
+     ]
+    }
+   }
+  },
+  "user_hives": {
+   "description": "Read in lib.rego, rules_co.rego, rules_ex.rego, rules_other.rego and 3 more.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "registry": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\access\\security": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "NoTBPromptUnsignedAddin": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "blockcontentexecutionfrominternet": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "vbawarnings": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\portal": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "linkpublishingdisabled": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\security": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "DRMEncryptProperty": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "OpenXMLEncryption": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "Microsoft Enhanced RSA and AES Cryptographic Provider,AES 256,256"
+            ]
+           },
+           "defaultencryption12": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "Microsoft Enhanced RSA and AES Cryptographic Provider,AES 256,256"
+            ]
+           },
+           "macroruntimescanscope": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\security\\trusted locations": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "allow user locations": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\excel": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "noextensibilitycustomizationfromdocument": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\outlook": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "noextensibilitycustomizationfromdocument": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\word": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "noextensibilitycustomizationfromdocument": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\trustcenter": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "trustbar": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\internet": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "donotloadpictures": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\options": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "disableautorepublish": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "disableautorepublishwarning": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "extractdatadisableui": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\options\\binaryoptions": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "fupdateext_78_1": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "blockcontentexecutionfrominternet": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "excelbypassencryptedmacroscan": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "extensionhardening": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "notbpromptunsignedaddin": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "vbawarnings": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             3
+            ]
+           },
+           "webservicefunctionwarnings": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\external content": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "disableddeserverlaunch": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "disableddeserverlookup": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "enableblockunsecurequeryfiles": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "DBaseFiles": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "DifandSylkFiles": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "OpenInProtectedView": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "XL2Macros": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "XL2Worksheets": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "XL3Macros": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "XL3Worksheets": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "XL4Macros": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "XL4Workbooks": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "XL4Worksheets": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "XL9597WorkbooksandTemplates": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "htmlandxmlssfiles": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "xl95workbooks": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\filevalidation": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "DisableEditFromPV": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "enableonload": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "openinprotectedview": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\protectedview": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "DisableAttachmentsInPV": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "DisableInternetFilesInPV": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "DisableUnsafeLocationsInPV": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "enabledatabasefileprotectedview": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\trusted locations": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "AllowNetworkLocations": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\ms project\\security": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "notbpromptunsignedaddin": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "vbawarnings": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             3
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\ms project\\security\\trusted locations": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "allownetworklocations": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "disallowattachmentcustomization": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\options\\general": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "msgformat": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\options\\mail": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "Internet": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "JunkMailEnableLinks": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\rpc": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "enablerpcencryption": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "EnableOneOffFormScripts": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "PromptOOMFormulaAccess": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "ShowLevel1Attach": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "adminsecuritymode": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             3
+            ]
+           },
+           "allowactivexoneoffforms": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "allowuserstolowerattachments": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "authenticationservice": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             16
+            ]
+           },
+           "level": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             3
+            ]
+           },
+           "minenckey": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             168
+            ]
+           },
+           "promptoomaddressbookaccess": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "promptoomaddressinformationaccess": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "promptoomcustomaction": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "promptoommeetingtaskrequestresponse": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "promptoomsaveas": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "promptoomsend": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "publicfolderscript": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "publishtogaldisabled": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "sharedfolderscript": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "usecrlchasing": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "warnaboutinvalid": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\\fileextensionsremovelevel1": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           false
+          ]
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\\fileextensionsremovelevel2": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           false
+          ]
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "PowerPointBypassEncryptedMacroScan": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "blockcontentexecutionfrominternet": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "notbpromptunsignedaddin": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "runprograms": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "vbawarnings": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             3
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\fileblock": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "OpenInProtectedView": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "binaryfiles": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\filevalidation": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "DisableEditFromPV": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "EnableOnLoad": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "openinprotectedview": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\protectedview": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "DisableAttachmentsInPV": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "DisableInternetFilesInPV": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "DisableUnsafeLocationsInPV": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\trusted locations": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "AllowNetworkLocations": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\publisher\\security": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "notbpromptunsignedaddin": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "vbawarnings": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             3
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "blockcontentexecutionfrominternet": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "notbpromptunsignedaddin": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "vbawarnings": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             3
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\\fileblock": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "visio2000files": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "visio2003files": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "visio50andearlierfiles": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\\trusted locations": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "allownetworklocations": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "WordBypassEncryptedMacroScan": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "blockcontentexecutionfrominternet": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "notbpromptunsignedaddin": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "vbawarnings": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             3
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\fileblock": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "OpenInProtectedView": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "Word2000Files": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "Word2Files": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "word2003files": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "word2007files": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "word60files": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "word95files": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "word97files": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "wordxpfiles": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\filevalidation": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "DisableEditFromPV": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "enableonload": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           },
+           "openinprotectedview": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\protectedview": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "disableattachmentsinpv": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "disableinternetfilesinpv": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           },
+           "disableunsafelocationsinpv": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\trusted locations": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "allownetworklocations": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\common\\clienttelemetry": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "SendTelemetry": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             3
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\common\\security": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "AutomationSecurity": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           },
+           "UFIControls": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             6
+            ]
+           },
+           "automationsecuritypublisher": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             2
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\office\\common\\smart tag": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "neverloadmanifests": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       },
+       "HKCU\\software\\policies\\microsoft\\vba\\security": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "exists": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "values": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "LoadControlsInForms": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             1
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "sid": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "S-1-5-21-1000000000-1000000000-1000000000-1001"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.o365_ou_000006_junk_email_protection_level",
+  "attest.outlook_client_not_used",
+  "office",
+  "office.installed_programs",
+  "office.installed_programs[].application",
+  "office.installed_programs[].executable",
+  "registry",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_addon_management\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_addon_management\"].exists",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_addon_management\"].values",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_addon_management\"].values[\"excel.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_addon_management\"].values[\"outlook.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_addon_management\"].values[\"winword.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_http_username_password_disable\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_http_username_password_disable\"].exists",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_http_username_password_disable\"].values",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_http_username_password_disable\"].values[\"excel.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_http_username_password_disable\"].values[\"outlook.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_http_username_password_disable\"].values[\"winword.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_localmachine_lockdown\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_localmachine_lockdown\"].exists",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_localmachine_lockdown\"].values",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_localmachine_lockdown\"].values[\"excel.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_localmachine_lockdown\"].values[\"outlook.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_localmachine_lockdown\"].values[\"winword.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_mime_handling\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_mime_handling\"].exists",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_mime_handling\"].values",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_mime_handling\"].values[\"excel.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_mime_handling\"].values[\"outlook.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_mime_handling\"].values[\"winword.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_mime_sniffing\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_mime_sniffing\"].exists",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_mime_sniffing\"].values",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_mime_sniffing\"].values[\"excel.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_mime_sniffing\"].values[\"outlook.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_mime_sniffing\"].values[\"winword.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_object_caching\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_object_caching\"].exists",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_object_caching\"].values",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_object_caching\"].values[\"excel.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_object_caching\"].values[\"outlook.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_object_caching\"].values[\"winword.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_restrict_activexinstall\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_restrict_activexinstall\"].exists",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_restrict_activexinstall\"].values",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_restrict_activexinstall\"].values[\"excel.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_restrict_activexinstall\"].values[\"outlook.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_restrict_activexinstall\"].values[\"winword.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_restrict_filedownload\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_restrict_filedownload\"].exists",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_restrict_filedownload\"].values",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_restrict_filedownload\"].values[\"excel.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_restrict_filedownload\"].values[\"outlook.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_restrict_filedownload\"].values[\"winword.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_securityband\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_securityband\"].exists",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_securityband\"].values",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_securityband\"].values[\"excel.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_securityband\"].values[\"outlook.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_securityband\"].values[\"winword.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_unc_savedfilecheck\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_unc_savedfilecheck\"].exists",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_unc_savedfilecheck\"].values",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_unc_savedfilecheck\"].values[\"excel.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_unc_savedfilecheck\"].values[\"outlook.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_unc_savedfilecheck\"].values[\"winword.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_validate_navigate_url\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_validate_navigate_url\"].exists",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_validate_navigate_url\"].values",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_validate_navigate_url\"].values[\"excel.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_validate_navigate_url\"].values[\"outlook.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_validate_navigate_url\"].values[\"winword.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_window_restrictions\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_window_restrictions\"].exists",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_window_restrictions\"].values",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_window_restrictions\"].values[\"excel.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_window_restrictions\"].values[\"outlook.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_window_restrictions\"].values[\"winword.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_zone_elevation\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_zone_elevation\"].exists",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_zone_elevation\"].values",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_zone_elevation\"].values[\"excel.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_zone_elevation\"].values[\"outlook.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\internet explorer\\main\\featurecontrol\\feature_zone_elevation\"].values[\"winword.exe\"]",
+  "registry[\"HKLM\\software\\microsoft\\office\\common\\com compatibility\"]",
+  "registry[\"HKLM\\software\\microsoft\\office\\common\\com compatibility\"].exists",
+  "registry[\"HKLM\\software\\microsoft\\office\\common\\com compatibility\"].values",
+  "registry[\"HKLM\\software\\microsoft\\office\\common\\com compatibility\"].values.COMMENT",
+  "registry[\"HKLM\\software\\policies\\microsoft\\office\\16.0\\lync\"]",
+  "registry[\"HKLM\\software\\policies\\microsoft\\office\\16.0\\lync\"].exists",
+  "registry[\"HKLM\\software\\policies\\microsoft\\office\\16.0\\lync\"].values",
+  "registry[\"HKLM\\software\\policies\\microsoft\\office\\16.0\\lync\"].values.disablehttpconnect",
+  "registry[\"HKLM\\software\\policies\\microsoft\\office\\16.0\\lync\"].values.enablesiphighsecuritymode",
+  "system_info",
+  "system_info.hostname",
+  "user_hives",
+  "user_hives[].registry",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\access\\security\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\access\\security\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\access\\security\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\access\\security\"].values.NoTBPromptUnsignedAddin",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\access\\security\"].values.blockcontentexecutionfrominternet",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\access\\security\"].values.vbawarnings",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\portal\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\portal\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\portal\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\portal\"].values.linkpublishingdisabled",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\security\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\security\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\security\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\security\"].values.DRMEncryptProperty",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\security\"].values.OpenXMLEncryption",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\security\"].values.defaultencryption12",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\security\"].values.macroruntimescanscope",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\security\\trusted locations\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\security\\trusted locations\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\security\\trusted locations\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\security\\trusted locations\"].values[\"allow user locations\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\excel\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\excel\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\excel\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\excel\"].values.noextensibilitycustomizationfromdocument",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\outlook\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\outlook\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\outlook\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\outlook\"].values.noextensibilitycustomizationfromdocument",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\word\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\word\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\word\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\toolbars\\word\"].values.noextensibilitycustomizationfromdocument",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\trustcenter\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\trustcenter\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\trustcenter\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\common\\trustcenter\"].values.trustbar",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\internet\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\internet\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\internet\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\internet\"].values.donotloadpictures",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\options\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\options\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\options\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\options\"].values.disableautorepublish",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\options\"].values.disableautorepublishwarning",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\options\"].values.extractdatadisableui",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\options\\binaryoptions\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\options\\binaryoptions\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\options\\binaryoptions\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\options\\binaryoptions\"].values.fupdateext_78_1",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\"].values.blockcontentexecutionfrominternet",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\"].values.excelbypassencryptedmacroscan",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\"].values.extensionhardening",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\"].values.notbpromptunsignedaddin",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\"].values.vbawarnings",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\"].values.webservicefunctionwarnings",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\external content\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\external content\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\external content\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\external content\"].values.disableddeserverlaunch",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\external content\"].values.disableddeserverlookup",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\external content\"].values.enableblockunsecurequeryfiles",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].values.DBaseFiles",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].values.DifandSylkFiles",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].values.OpenInProtectedView",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].values.XL2Macros",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].values.XL2Worksheets",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].values.XL3Macros",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].values.XL3Worksheets",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].values.XL4Macros",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].values.XL4Workbooks",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].values.XL4Worksheets",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].values.XL9597WorkbooksandTemplates",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].values.htmlandxmlssfiles",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\fileblock\"].values.xl95workbooks",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\filevalidation\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\filevalidation\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\filevalidation\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\filevalidation\"].values.DisableEditFromPV",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\filevalidation\"].values.enableonload",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\filevalidation\"].values.openinprotectedview",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\protectedview\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\protectedview\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\protectedview\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\protectedview\"].values.DisableAttachmentsInPV",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\protectedview\"].values.DisableInternetFilesInPV",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\protectedview\"].values.DisableUnsafeLocationsInPV",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\protectedview\"].values.enabledatabasefileprotectedview",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\trusted locations\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\trusted locations\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\trusted locations\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\excel\\security\\trusted locations\"].values.AllowNetworkLocations",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\ms project\\security\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\ms project\\security\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\ms project\\security\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\ms project\\security\"].values.notbpromptunsignedaddin",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\ms project\\security\"].values.vbawarnings",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\ms project\\security\\trusted locations\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\ms project\\security\\trusted locations\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\ms project\\security\\trusted locations\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\ms project\\security\\trusted locations\"].values.allownetworklocations",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\"].values.disallowattachmentcustomization",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\options\\general\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\options\\general\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\options\\general\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\options\\general\"].values.msgformat",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\options\\mail\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\options\\mail\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\options\\mail\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\options\\mail\"].values.Internet",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\options\\mail\"].values.JunkMailEnableLinks",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\rpc\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\rpc\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\rpc\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\rpc\"].values.enablerpcencryption",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.EnableOneOffFormScripts",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.PromptOOMFormulaAccess",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.ShowLevel1Attach",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.adminsecuritymode",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.allowactivexoneoffforms",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.allowuserstolowerattachments",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.authenticationservice",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.level",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.minenckey",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.promptoomaddressbookaccess",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.promptoomaddressinformationaccess",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.promptoomcustomaction",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.promptoommeetingtaskrequestresponse",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.promptoomsaveas",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.promptoomsend",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.publicfolderscript",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.publishtogaldisabled",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.sharedfolderscript",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.usecrlchasing",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\"].values.warnaboutinvalid",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\\fileextensionsremovelevel1\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\\fileextensionsremovelevel1\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\\fileextensionsremovelevel2\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\outlook\\security\\fileextensionsremovelevel2\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\"].values.PowerPointBypassEncryptedMacroScan",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\"].values.blockcontentexecutionfrominternet",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\"].values.notbpromptunsignedaddin",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\"].values.runprograms",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\"].values.vbawarnings",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\fileblock\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\fileblock\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\fileblock\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\fileblock\"].values.OpenInProtectedView",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\fileblock\"].values.binaryfiles",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\filevalidation\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\filevalidation\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\filevalidation\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\filevalidation\"].values.DisableEditFromPV",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\filevalidation\"].values.EnableOnLoad",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\filevalidation\"].values.openinprotectedview",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\protectedview\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\protectedview\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\protectedview\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\protectedview\"].values.DisableAttachmentsInPV",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\protectedview\"].values.DisableInternetFilesInPV",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\protectedview\"].values.DisableUnsafeLocationsInPV",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\trusted locations\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\trusted locations\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\trusted locations\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\powerpoint\\security\\trusted locations\"].values.AllowNetworkLocations",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\publisher\\security\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\publisher\\security\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\publisher\\security\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\publisher\\security\"].values.notbpromptunsignedaddin",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\publisher\\security\"].values.vbawarnings",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\"].values.blockcontentexecutionfrominternet",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\"].values.notbpromptunsignedaddin",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\"].values.vbawarnings",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\\fileblock\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\\fileblock\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\\fileblock\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\\fileblock\"].values.visio2000files",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\\fileblock\"].values.visio2003files",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\\fileblock\"].values.visio50andearlierfiles",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\\trusted locations\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\\trusted locations\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\\trusted locations\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\visio\\security\\trusted locations\"].values.allownetworklocations",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\"].values.WordBypassEncryptedMacroScan",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\"].values.blockcontentexecutionfrominternet",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\"].values.notbpromptunsignedaddin",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\"].values.vbawarnings",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\fileblock\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\fileblock\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\fileblock\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\fileblock\"].values.OpenInProtectedView",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\fileblock\"].values.Word2000Files",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\fileblock\"].values.Word2Files",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\fileblock\"].values.word2003files",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\fileblock\"].values.word2007files",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\fileblock\"].values.word60files",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\fileblock\"].values.word95files",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\fileblock\"].values.word97files",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\fileblock\"].values.wordxpfiles",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\filevalidation\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\filevalidation\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\filevalidation\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\filevalidation\"].values.DisableEditFromPV",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\filevalidation\"].values.enableonload",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\filevalidation\"].values.openinprotectedview",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\protectedview\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\protectedview\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\protectedview\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\protectedview\"].values.disableattachmentsinpv",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\protectedview\"].values.disableinternetfilesinpv",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\protectedview\"].values.disableunsafelocationsinpv",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\trusted locations\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\trusted locations\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\trusted locations\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\16.0\\word\\security\\trusted locations\"].values.allownetworklocations",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\common\\clienttelemetry\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\common\\clienttelemetry\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\common\\clienttelemetry\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\common\\clienttelemetry\"].values.SendTelemetry",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\common\\security\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\common\\security\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\common\\security\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\common\\security\"].values.AutomationSecurity",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\common\\security\"].values.UFIControls",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\common\\security\"].values.automationsecuritypublisher",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\common\\smart tag\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\common\\smart tag\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\common\\smart tag\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\office\\common\\smart tag\"].values.neverloadmanifests",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\vba\\security\"]",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\vba\\security\"].exists",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\vba\\security\"].values",
+  "user_hives[].registry[\"HKCU\\software\\policies\\microsoft\\vba\\security\"].values.LoadControlsInForms",
+  "user_hives[].sid"
+ ]
+}

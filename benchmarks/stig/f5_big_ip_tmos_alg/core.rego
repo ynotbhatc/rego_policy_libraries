@@ -5,6 +5,15 @@
 #   framework: stig_f5_big_ip_tmos_alg
 #   source: disa
 #   domains: [network]
+#   coverage:
+#     checks: 37
+#     cited: 37
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.f5_big_ip_tmos_alg.core
 
 # DISA STIG — F5 BIG-IP TMOS ALG Security Technical Implementation Guide

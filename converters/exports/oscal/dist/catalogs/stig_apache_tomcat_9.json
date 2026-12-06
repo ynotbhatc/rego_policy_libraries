@@ -1,0 +1,2807 @@
+{
+ "catalog": {
+  "uuid": "d5a32b27-2194-59c6-b848-65749f20ca17",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_apache_tomcat_9 (DISA STIG — Apache Tomcat Application Server 9 Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_apache_tomcat_9"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_apache_tomcat_9-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Apache Tomcat Application Server 9 Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.apache_tomcat_9.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/apache_tomcat_9/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000010",
+      "title": "The number of allowed simultaneous sessions to the manager application must be limited.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000010_stmt",
+        "name": "statement",
+        "prose": "The number of allowed simultaneous sessions to the manager application must be limited."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000030",
+      "title": "HTTP Strict Transport Security (HSTS) must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000030_stmt",
+        "name": "statement",
+        "prose": "HTTP Strict Transport Security (HSTS) must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000050",
+      "title": "AccessLogValve must be configured for each application context.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000050_stmt",
+        "name": "statement",
+        "prose": "AccessLogValve must be configured for each application context."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000060",
+      "title": "Default password for keystore must be changed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000060_stmt",
+        "name": "statement",
+        "prose": "Default password for keystore must be changed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000070",
+      "title": "Cookies must have secure flag set.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000070_stmt",
+        "name": "statement",
+        "prose": "Cookies must have secure flag set."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000080",
+      "title": "Cookies must have http-only flag set.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000080_stmt",
+        "name": "statement",
+        "prose": "Cookies must have http-only flag set."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000090",
+      "title": "DefaultServlet must be set to readonly for PUT and DELETE.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000090_stmt",
+        "name": "statement",
+        "prose": "DefaultServlet must be set to readonly for PUT and DELETE."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000100",
+      "title": "Connectors must be secured.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000100_stmt",
+        "name": "statement",
+        "prose": "Connectors must be secured."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000170",
+      "title": "Tomcat servers behind a proxy or load balancer must log client IP.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000170_stmt",
+        "name": "statement",
+        "prose": "Tomcat servers behind a proxy or load balancer must log client IP."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000180",
+      "title": "AccessLogValve must be configured per each virtual host.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000180"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000180"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000180_stmt",
+        "name": "statement",
+        "prose": "AccessLogValve must be configured per each virtual host."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000240",
+      "title": "Date and time of events must be logged.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000240_stmt",
+        "name": "statement",
+        "prose": "Date and time of events must be logged."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000250",
+      "title": "Remote hostname must be logged.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000250"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000250"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000250_stmt",
+        "name": "statement",
+        "prose": "Remote hostname must be logged."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000260",
+      "title": "HTTP status code must be logged.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000260"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000260"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000260_stmt",
+        "name": "statement",
+        "prose": "HTTP status code must be logged."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000270",
+      "title": "The first line of request must be logged.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000270"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000270"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000270_stmt",
+        "name": "statement",
+        "prose": "The first line of request must be logged."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000360",
+      "title": "$CATALINA_BASE/logs folder permissions must be set to 750.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000360"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000360"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000360_stmt",
+        "name": "statement",
+        "prose": "$CATALINA_BASE/logs folder permissions must be set to 750."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000361",
+      "title": "Files in the $CATALINA_BASE/logs/ folder must have their permissions set to 640.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000361"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000361"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000361_stmt",
+        "name": "statement",
+        "prose": "Files in the $CATALINA_BASE/logs/ folder must have their permissions set to 640."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000370",
+      "title": "Files in the $CATALINA_BASE/conf/ folder must have their permissions set to 640.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000370"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000370"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000370_stmt",
+        "name": "statement",
+        "prose": "Files in the $CATALINA_BASE/conf/ folder must have their permissions set to 640."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000371",
+      "title": "$CATALINA_BASE/conf folder permissions must be set to 750.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000371"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000371"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000371_stmt",
+        "name": "statement",
+        "prose": "$CATALINA_BASE/conf folder permissions must be set to 750."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000380",
+      "title": "Jar files in the $CATALINA_HOME/bin/ folder must have their permissions set to 640.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000380"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000380"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000380_stmt",
+        "name": "statement",
+        "prose": "Jar files in the $CATALINA_HOME/bin/ folder must have their permissions set to 640."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000390",
+      "title": "$CATALINA_HOME/bin folder permissions must be set to 750.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000390"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000390"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000390_stmt",
+        "name": "statement",
+        "prose": "$CATALINA_HOME/bin folder permissions must be set to 750."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000450",
+      "title": "Tomcat user UMASK must be set to 0027.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000450"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000450"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000450_stmt",
+        "name": "statement",
+        "prose": "Tomcat user UMASK must be set to 0027."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000470",
+      "title": "Stack tracing must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000470"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000470"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000470_stmt",
+        "name": "statement",
+        "prose": "Stack tracing must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000490",
+      "title": "The shutdown port must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000490"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000490"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000490_stmt",
+        "name": "statement",
+        "prose": "The shutdown port must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000500",
+      "title": "Unapproved connectors must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000500"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000500"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000500_stmt",
+        "name": "statement",
+        "prose": "Unapproved connectors must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000510",
+      "title": "DefaultServlet debug parameter must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000510"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000510"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000510_stmt",
+        "name": "statement",
+        "prose": "DefaultServlet debug parameter must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000520",
+      "title": "DefaultServlet directory listings parameter must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000520"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000520"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000520_stmt",
+        "name": "statement",
+        "prose": "DefaultServlet directory listings parameter must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000530",
+      "title": "The deployXML attribute must be set to false in hosted environments.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000530"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000530"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000530_stmt",
+        "name": "statement",
+        "prose": "The deployXML attribute must be set to false in hosted environments."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000540",
+      "title": "Autodeploy must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000540"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000540"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000540_stmt",
+        "name": "statement",
+        "prose": "Autodeploy must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000550",
+      "title": "xpoweredBy attribute must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000550"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000550"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000550_stmt",
+        "name": "statement",
+        "prose": "xpoweredBy attribute must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000560",
+      "title": "Example applications must be removed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000560"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000560"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000560_stmt",
+        "name": "statement",
+        "prose": "Example applications must be removed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000570",
+      "title": "Tomcat default ROOT web application must be removed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000570"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000570"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000570_stmt",
+        "name": "statement",
+        "prose": "Tomcat default ROOT web application must be removed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000580",
+      "title": "Documentation must be removed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000580"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000580"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000580_stmt",
+        "name": "statement",
+        "prose": "Documentation must be removed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000590",
+      "title": "Applications in privileged mode must be approved by the ISSO.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000590"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000590"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000590_stmt",
+        "name": "statement",
+        "prose": "Applications in privileged mode must be approved by the ISSO."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000600",
+      "title": "Tomcat management applications must use LDAP realm authentication.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000600"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000600"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000600_stmt",
+        "name": "statement",
+        "prose": "Tomcat management applications must use LDAP realm authentication."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000610",
+      "title": "JMX authentication must be secured.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000610"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000610"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000610_stmt",
+        "name": "statement",
+        "prose": "JMX authentication must be secured."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000630",
+      "title": "TLS must be enabled on JMX.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000630"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000630"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000630_stmt",
+        "name": "statement",
+        "prose": "TLS must be enabled on JMX."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000690",
+      "title": "LDAP authentication must be secured.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000690"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000690"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000690_stmt",
+        "name": "statement",
+        "prose": "LDAP authentication must be secured."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000700",
+      "title": "DoW root CA certificates must be installed in Tomcat trust store.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000700"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000700"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000700_stmt",
+        "name": "statement",
+        "prose": "DoW root CA certificates must be installed in Tomcat trust store."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000710",
+      "title": "Keystore file must be protected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000710"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000710"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000710_stmt",
+        "name": "statement",
+        "prose": "Keystore file must be protected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000750",
+      "title": "Tomcat must use FIPS-validated ciphers on secured connectors.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000750"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000750"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000750_stmt",
+        "name": "statement",
+        "prose": "Tomcat must use FIPS-validated ciphers on secured connectors."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000780",
+      "title": "Access to JMX management interface must be restricted.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000780"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000780"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000780_stmt",
+        "name": "statement",
+        "prose": "Access to JMX management interface must be restricted."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000790",
+      "title": "Access to Tomcat manager application must be restricted.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000790"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000790"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000790_stmt",
+        "name": "statement",
+        "prose": "Access to Tomcat manager application must be restricted."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000800",
+      "title": "Tomcat servers must mutually authenticate proxy or load balancer connections.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000800"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000800"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000800_stmt",
+        "name": "statement",
+        "prose": "Tomcat servers must mutually authenticate proxy or load balancer connections."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000820",
+      "title": "Tomcat must be configured to limit data exposure between applications.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000820"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000820"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000820_stmt",
+        "name": "statement",
+        "prose": "Tomcat must be configured to limit data exposure between applications."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000860",
+      "title": "Clusters must operate on a trusted network.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000860"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000860"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000860_stmt",
+        "name": "statement",
+        "prose": "Clusters must operate on a trusted network."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000920",
+      "title": "ErrorReportValve showServerInfo must be set to false.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000920"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000920"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000920_stmt",
+        "name": "statement",
+        "prose": "ErrorReportValve showServerInfo must be set to false."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000930",
+      "title": "Default error pages for manager application must be customized.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000930"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000930"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000930_stmt",
+        "name": "statement",
+        "prose": "Default error pages for manager application must be customized."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000940",
+      "title": "ErrorReportValve showReport must be set to false.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000940"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000940"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000940_stmt",
+        "name": "statement",
+        "prose": "ErrorReportValve showReport must be set to false."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-000970",
+      "title": "Idle timeout for the management application must be set to 10 minutes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-000970"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-000970"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-000970_stmt",
+        "name": "statement",
+        "prose": "Idle timeout for the management application must be set to 10 minutes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001020",
+      "title": "LockOutRealms must be used for management of Tomcat.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001020_stmt",
+        "name": "statement",
+        "prose": "LockOutRealms must be used for management of Tomcat."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001030",
+      "title": "LockOutRealms failureCount attribute must be set to 5 failed logins for admin users.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001030_stmt",
+        "name": "statement",
+        "prose": "LockOutRealms failureCount attribute must be set to 5 failed logins for admin users."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001040",
+      "title": "LockOutRealms lockOutTime attribute must be set to 600 seconds (10 minutes) for admin users.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001040_stmt",
+        "name": "statement",
+        "prose": "LockOutRealms lockOutTime attribute must be set to 600 seconds (10 minutes) for admin users."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001050",
+      "title": "Tomcat user account must be set to nologin.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001050_stmt",
+        "name": "statement",
+        "prose": "Tomcat user account must be set to nologin."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001060",
+      "title": "Tomcat user account must be a non-privileged user.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001060_stmt",
+        "name": "statement",
+        "prose": "Tomcat user account must be a non-privileged user."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001080",
+      "title": "Application user name must be logged.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001080_stmt",
+        "name": "statement",
+        "prose": "Application user name must be logged."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001200",
+      "title": "$CATALINA_HOME folder must be owned by the root user, group tomcat.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001200_stmt",
+        "name": "statement",
+        "prose": "$CATALINA_HOME folder must be owned by the root user, group tomcat."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001220",
+      "title": "$CATALINA_BASE/conf/ folder must be owned by root, group tomcat.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001220_stmt",
+        "name": "statement",
+        "prose": "$CATALINA_BASE/conf/ folder must be owned by root, group tomcat."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001250",
+      "title": "$CATALINA_BASE/logs/ folder must be owned by tomcat user, group tomcat.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001250"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001250"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001250_stmt",
+        "name": "statement",
+        "prose": "$CATALINA_BASE/logs/ folder must be owned by tomcat user, group tomcat."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001260",
+      "title": "$CATALINA_BASE/temp/ folder must be owned by tomcat user, group tomcat.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001260"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001260"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001260_stmt",
+        "name": "statement",
+        "prose": "$CATALINA_BASE/temp/ folder must be owned by tomcat user, group tomcat."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001270",
+      "title": "$CATALINA_BASE/temp folder permissions must be set to 750.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001270"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001270"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001270_stmt",
+        "name": "statement",
+        "prose": "$CATALINA_BASE/temp folder permissions must be set to 750."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001280",
+      "title": "$CATALINA_BASE/work/ folder must be owned by tomcat user, group tomcat.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001280"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001280"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001280_stmt",
+        "name": "statement",
+        "prose": "$CATALINA_BASE/work/ folder must be owned by tomcat user, group tomcat."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001320",
+      "title": "Multifactor certificate-based tokens (CAC) must be used when accessing the management interface.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001320"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001320"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001320_stmt",
+        "name": "statement",
+        "prose": "Multifactor certificate-based tokens (CAC) must be used when accessing the management interface."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001430",
+      "title": "Certificates in the trust store must be issued/signed by an approved CA.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001430"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001430"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001430_stmt",
+        "name": "statement",
+        "prose": "Certificates in the trust store must be issued/signed by an approved CA."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001460",
+      "title": "The application server, when categorized as a high availability system within RMF, must be in a high-availability (HA) cluster.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001460"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001460"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001460_stmt",
+        "name": "statement",
+        "prose": "The application server, when categorized as a high availability system within RMF, must be in a high-availability (HA) cluster."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001470",
+      "title": "Tomcat server must be patched for security vulnerabilities.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001470"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001470"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001470_stmt",
+        "name": "statement",
+        "prose": "Tomcat server must be patched for security vulnerabilities."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001560",
+      "title": "AccessLogValve must be configured for Catalina engine.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001560"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001560"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001560_stmt",
+        "name": "statement",
+        "prose": "AccessLogValve must be configured for Catalina engine."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001590",
+      "title": "Changes to $CATALINA_HOME/bin/ folder must be logged.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001590"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001590"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001590_stmt",
+        "name": "statement",
+        "prose": "Changes to $CATALINA_HOME/bin/ folder must be logged."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001591",
+      "title": "Changes to $CATALINA_BASE/conf/ folder must be logged.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001591"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001591"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001591_stmt",
+        "name": "statement",
+        "prose": "Changes to $CATALINA_BASE/conf/ folder must be logged."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001592",
+      "title": "Changes to $CATALINA_HOME/lib/ folder must be logged.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001592"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001592"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001592_stmt",
+        "name": "statement",
+        "prose": "Changes to $CATALINA_HOME/lib/ folder must be logged."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001640",
+      "title": "Application servers must use NIST-approved or NSA-approved key management technology and processes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001640"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001640"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001640_stmt",
+        "name": "statement",
+        "prose": "Application servers must use NIST-approved or NSA-approved key management technology and processes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001660",
+      "title": "STRICT_SERVLET_COMPLIANCE must be set to true.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001660"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001660"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001660_stmt",
+        "name": "statement",
+        "prose": "STRICT_SERVLET_COMPLIANCE must be set to true."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001670",
+      "title": "RECYCLE_FACADES must be set to true.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001670"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001670"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001670_stmt",
+        "name": "statement",
+        "prose": "RECYCLE_FACADES must be set to true."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001680",
+      "title": "ALLOW_BACKSLASH must be set to false.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001680"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001680"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001680_stmt",
+        "name": "statement",
+        "prose": "ALLOW_BACKSLASH must be set to false."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001690",
+      "title": "ENFORCE_ENCODING_IN_GET_WRITER must be set to true.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001690"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001690"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001690_stmt",
+        "name": "statement",
+        "prose": "ENFORCE_ENCODING_IN_GET_WRITER must be set to true."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001700",
+      "title": "Tomcat users in a management role must be approved by the ISSO.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001700"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001700"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001700_stmt",
+        "name": "statement",
+        "prose": "Tomcat users in a management role must be approved by the ISSO."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001710",
+      "title": "Hosted applications must be documented in the system security plan.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001710"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001710"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001710_stmt",
+        "name": "statement",
+        "prose": "Hosted applications must be documented in the system security plan."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001720",
+      "title": "Connectors must be approved by the ISSO.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001720"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001720"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001720_stmt",
+        "name": "statement",
+        "prose": "Connectors must be approved by the ISSO."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001730",
+      "title": "Connector address attribute must be set.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001730"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001730"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001730_stmt",
+        "name": "statement",
+        "prose": "Connector address attribute must be set."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-TCAT-AS-001731",
+      "title": "The application server must alert the system administrator (SA) and information system security offer (ISSO), at a minimum, in the event of a log processing failure.",
+      "props": [
+       {
+        "name": "label",
+        "value": "TCAT-AS-001731"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "TCAT-AS-001731"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a29a5425-440a-5980-83cb-599613b9a885",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-TCAT-AS-001731_stmt",
+        "name": "statement",
+        "prose": "The application server must alert the system administrator (SA) and information system security offer (ISSO), at a minimum, in the event of a log processing failure."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_apache_tomcat_9-stig_apache_tomcat_9_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Apache Tomcat Application Server 9 Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.apache_tomcat_9"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/apache_tomcat_9/stig_apache_tomcat_9_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_apache_tomcat_9-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/apache_tomcat_9/stig_apache_tomcat_9_complete.rego (package stig.apache_tomcat_9); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e8790a8e-5277-5f33-b479-ff8c54d26cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/apache_tomcat_9/stig_apache_tomcat_9_complete.rego (package stig.apache_tomcat_9); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_apache_tomcat_9-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/apache_tomcat_9/stig_apache_tomcat_9_complete.rego (package stig.apache_tomcat_9); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.apache_tomcat_9"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e8790a8e-5277-5f33-b479-ff8c54d26cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_apache_tomcat_9-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/apache_tomcat_9/stig_apache_tomcat_9_complete.rego (package stig.apache_tomcat_9); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "a29a5425-440a-5980-83cb-599613b9a885",
+     "title": "DISA STIG — Apache Tomcat Application Server 9 Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.apache_tomcat_9.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/apache_tomcat_9/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "e8790a8e-5277-5f33-b479-ff8c54d26cdc",
+     "title": "DISA STIG — Apache Tomcat Application Server 9 Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.apache_tomcat_9"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/apache_tomcat_9/stig_apache_tomcat_9_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,4 +1,4 @@
-"""Reviewed logic table for gen_almalinux9.py (DISA STIG for Cloud Linux AlmaLinux OS 9, V1R8; catalog cl_almalinux_os_9).
+"""Reviewed logic table for `gen_rhel9.py almalinux_9` (DISA STIG for Cloud Linux AlmaLinux OS 9, V1R8; catalog cl_almalinux_os_9).
 
 Built 2026-12-05 rule by rule against the AlmaLinux OS 9 V1R8 check text (tools/stig_generators/catalogs/
 cl_almalinux_os_9.json). `T.reuse(alma_id, src_id)` only where the AlmaLinux check is the same check as the reviewed

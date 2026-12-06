@@ -5,6 +5,15 @@
 #   framework: stig_almalinux_9
 #   source: disa
 #   domains: [linux]
+#   coverage:
+#     checks: 93
+#     cited: 92
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.almalinux_9.configuration_management
 
 # DISA STIG for AlmaLinux OS 9 - Configuration Management Module

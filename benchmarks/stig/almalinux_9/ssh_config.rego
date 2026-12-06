@@ -5,6 +5,15 @@
 #   framework: stig_almalinux_9
 #   source: disa
 #   domains: [linux]
+#   coverage:
+#     checks: 28
+#     cited: 27
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.almalinux_9.ssh_config
 
 # DISA STIG for AlmaLinux OS 9 - SSH Configuration Module

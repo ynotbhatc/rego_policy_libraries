@@ -1,0 +1,234 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.f5_big_ip_tmos_vpn/schema.json",
+ "title": "Input facts for stig.f5_big_ip_tmos_vpn",
+ "description": "Facts the module in benchmarks/stig/f5_big_ip_tmos_vpn/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.f5_big_ip_tmos_vpn",
+ "x-entrypoint": "data.stig.f5_big_ip_tmos_vpn.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/f5_big_ip_tmos_vpn/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.f5_big_ip_tmos_vpn_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "ipsec_algorithms_nsa_approved_for_nss": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "bigip": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "ipsec": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "ike_peers": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "/Common/peer_site_b": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "lifetime": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            480
+           ]
+          },
+          "phase1_encrypt_algorithm": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "aes256"
+           ]
+          },
+          "phase1_hash_algorithm": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "sha384"
+           ]
+          },
+          "phase1_perfect_forward_secrecy": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "modp4096"
+           ]
+          },
+          "prf": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "sha384"
+           ]
+          },
+          "version": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "v2"
+            ]
+           },
+           "examples": [
+            [
+             "v2"
+            ]
+           ]
+          }
+         }
+        }
+       }
+      },
+      "manual_security_associations": {
+       "description": "Read in core.rego.",
+       "type": "object"
+      },
+      "policies": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "/Common/ipsec_site_b": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "ike_phase2_auth_algorithm": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "sha384"
+           ]
+          },
+          "ike_phase2_encrypt_algorithm": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "aes256"
+           ]
+          },
+          "ike_phase2_lifetime": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            480
+           ]
+          },
+          "ike_phase2_perfect_forward_secrecy": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "modp4096"
+           ]
+          },
+          "protocol": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "esp"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "collection_status": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "manual_security_associations": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in core.rego."
+   },
+   "x-variable-key": "<name>"
+  },
+  "site": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "ike_phase1_lifetime_odv": {
+     "description": "Read in core.rego."
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_f5_big_ip_tmos_vpn_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.ipsec_algorithms_nsa_approved_for_nss",
+  "bigip",
+  "bigip.ipsec",
+  "bigip.ipsec.ike_peers",
+  "bigip.ipsec.ike_peers[\"/Common/peer_site_b\"]",
+  "bigip.ipsec.ike_peers[\"/Common/peer_site_b\"].lifetime",
+  "bigip.ipsec.ike_peers[\"/Common/peer_site_b\"].phase1_encrypt_algorithm",
+  "bigip.ipsec.ike_peers[\"/Common/peer_site_b\"].phase1_hash_algorithm",
+  "bigip.ipsec.ike_peers[\"/Common/peer_site_b\"].phase1_perfect_forward_secrecy",
+  "bigip.ipsec.ike_peers[\"/Common/peer_site_b\"].prf",
+  "bigip.ipsec.ike_peers[\"/Common/peer_site_b\"].version",
+  "bigip.ipsec.manual_security_associations",
+  "bigip.ipsec.policies",
+  "bigip.ipsec.policies[\"/Common/ipsec_site_b\"]",
+  "bigip.ipsec.policies[\"/Common/ipsec_site_b\"].ike_phase2_auth_algorithm",
+  "bigip.ipsec.policies[\"/Common/ipsec_site_b\"].ike_phase2_encrypt_algorithm",
+  "bigip.ipsec.policies[\"/Common/ipsec_site_b\"].ike_phase2_lifetime",
+  "bigip.ipsec.policies[\"/Common/ipsec_site_b\"].ike_phase2_perfect_forward_secrecy",
+  "bigip.ipsec.policies[\"/Common/ipsec_site_b\"].protocol",
+  "collection_status",
+  "collection_status.manual_security_associations",
+  "site",
+  "site.ike_phase1_lifetime_odv",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

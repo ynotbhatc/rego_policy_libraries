@@ -1,0 +1,386 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.cisco_asa_ndm/schema.json",
+ "title": "Input facts for stig.cisco_asa_ndm",
+ "description": "Facts the module in benchmarks/stig/cisco_asa_ndm/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.cisco_asa_ndm",
+ "x-entrypoint": "data.stig.cisco_asa_ndm.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/cisco_asa_ndm/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.cisco_asa_ndm_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "config_backup_by_management_tool": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "fxos_ntp_authentication_verified": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "fxos_ntp_redundant_sources_verified": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "unnecessary_services_reviewed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "config": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "lines": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "logging enable"
+      ]
+     },
+     "examples": [
+      [
+       "logging enable",
+       "logging timestamp",
+       "logging buffered informational"
+      ]
+     ]
+    },
+    "sections": {
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "aaa-server RADIUS_GROUP (inside) host 192.0.2.10": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "key *****"
+        ]
+       },
+       "examples": [
+        [
+         "key *****"
+        ]
+       ]
+      },
+      "aaa-server RADIUS_GROUP (inside) host 192.0.2.11": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "key *****"
+        ]
+       },
+       "examples": [
+        [
+         "key *****"
+        ]
+       ]
+      },
+      "event manager applet BACKUP_CONFIG": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "event syslog id 111010"
+        ]
+       },
+       "examples": [
+        [
+         "event syslog id 111010",
+         "action 1 cli command \"copy /noconfirm startup-config scp://backup@192.0.2.30/asa.cfg\"",
+         "action 2 syslog priority informational msg \"Configuration backup was executed\""
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "config_all": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "lines": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "quota management-session 2"
+      ]
+     },
+     "examples": [
+      [
+       "quota management-session 2",
+       "console timeout 5",
+       "http server idle-timeout 5"
+      ]
+     ]
+    }
+   }
+  },
+  "declared": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "approved_ca_organizations": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "U.S. Government"
+      ]
+     },
+     "examples": [
+      [
+       "U.S. Government"
+      ]
+     ]
+    },
+    "firepower_chassis": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "management_networks": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "192.0.2.0/24"
+      ]
+     },
+     "examples": [
+      [
+       "192.0.2.0/24"
+      ]
+     ]
+    },
+    "max_management_sessions": {
+     "description": "Read in core.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      2
+     ]
+    },
+    "required_services": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "ssh"
+      ]
+     },
+     "examples": [
+      [
+       "ssh",
+       "http",
+       "snmp"
+      ]
+     ]
+    },
+    "separate_idps": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "supported_releases": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "9.20(3)"
+      ]
+     },
+     "examples": [
+      [
+       "9.20(3)",
+       "9.22(1)"
+      ]
+     ]
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in core.rego."
+   },
+   "x-variable-key": "<name>"
+  },
+  "facts": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "ca_certificates": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "issuer_cn": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "DoD Root CA 6"
+        ]
+       },
+       "issuer_o": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "U.S. Government"
+        ]
+       },
+       "issuer_ou": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "PKI"
+        ]
+       },
+       "trustpoint": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ASA_ID"
+        ]
+       }
+      }
+     }
+    },
+    "context_mode": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "single"
+     ]
+    },
+    "version": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "9.20(3)"
+     ]
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_cisco_asa_ndm_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.config_backup_by_management_tool",
+  "attest.fxos_ntp_authentication_verified",
+  "attest.fxos_ntp_redundant_sources_verified",
+  "attest.unnecessary_services_reviewed",
+  "config",
+  "config.lines",
+  "config.sections",
+  "config.sections[\"aaa-server RADIUS_GROUP (inside) host 192.0.2.10\"]",
+  "config.sections[\"aaa-server RADIUS_GROUP (inside) host 192.0.2.11\"]",
+  "config.sections[\"event manager applet BACKUP_CONFIG\"]",
+  "config_all",
+  "config_all.lines",
+  "declared",
+  "declared.approved_ca_organizations",
+  "declared.firepower_chassis",
+  "declared.management_networks",
+  "declared.max_management_sessions",
+  "declared.required_services",
+  "declared.separate_idps",
+  "declared.supported_releases",
+  "facts",
+  "facts.ca_certificates",
+  "facts.ca_certificates[].issuer_cn",
+  "facts.ca_certificates[].issuer_o",
+  "facts.ca_certificates[].issuer_ou",
+  "facts.ca_certificates[].trustpoint",
+  "facts.context_mode",
+  "facts.version",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

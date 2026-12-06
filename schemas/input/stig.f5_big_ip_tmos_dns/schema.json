@@ -1,0 +1,549 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.f5_big_ip_tmos_dns/schema.json",
+ "title": "Input facts for stig.f5_big_ip_tmos_dns",
+ "description": "Facts the module in benchmarks/stig/f5_big_ip_tmos_dns/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.f5_big_ip_tmos_dns",
+ "x-entrypoint": "data.stig.f5_big_ip_tmos_dns.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/f5_big_ip_tmos_dns/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.f5_big_ip_tmos_dns_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "bigip": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "dns": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "dnssec_keys": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "/Common/ksk_example": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "algorithm": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "rsasha256"
+           ]
+          },
+          "key_type": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "ksk"
+           ]
+          },
+          "signature_validity_period": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            604800
+           ]
+          }
+         }
+        },
+        "/Common/zsk_example": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "algorithm": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "rsasha256"
+           ]
+          },
+          "key_type": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "zsk"
+           ]
+          },
+          "signature_validity_period": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            604800
+           ]
+          }
+         }
+        }
+       }
+      },
+      "dnssec_zones": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "example.com": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "key_signing_keys": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "/Common/ksk_example"
+            ]
+           },
+           "examples": [
+            [
+             "/Common/ksk_example"
+            ]
+           ]
+          },
+          "zone_signing_keys": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "/Common/zsk_example"
+            ]
+           },
+           "examples": [
+            [
+             "/Common/zsk_example"
+            ]
+           ]
+          }
+         }
+        }
+       }
+      },
+      "listeners": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "/Common/dns_listener": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "profile": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "/Common/dns_auth"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "nameservers": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "/Common/ns_secondary": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "tsig_key": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "/Common/tsig_xfr"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "profiles": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "/Common/dns_auth": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "enable_cache": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "no"
+           ]
+          },
+          "enable_dnssec": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "yes"
+           ]
+          },
+          "use_local_bind": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "no"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "root_hints_ns": {
+       "description": "Read in core.rego."
+      },
+      "zonerunner_zones": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "example.com"
+        ]
+       },
+       "examples": [
+        [
+         "example.com"
+        ]
+       ]
+      },
+      "zones": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "example.com": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "server_tsig_key": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "/Common/tsig_xfr"
+           ]
+          },
+          "transfer_clients": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "/Common/ns_secondary"
+            ]
+           },
+           "examples": [
+            [
+             "/Common/ns_secondary"
+            ]
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "dos": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "device_protection": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "dns": {
+         "description": "Read in core.rego.",
+         "type": "object",
+         "properties": {
+          "dynamic_signatures": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "enabled"
+           ]
+          },
+          "vectors": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "tcp-syn-flood": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "object",
+             "properties": {
+              "state": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "string",
+               "x-type-source": "fixture",
+               "examples": [
+                "mitigate"
+               ]
+              }
+             }
+            },
+            "udp-flood": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "object",
+             "properties": {
+              "state": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "string",
+               "x-type-source": "fixture",
+               "examples": [
+                "mitigate"
+               ]
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "ltm": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "virtual_servers": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "/Common/dns_listener_vs": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "ip_protocol": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "udp"
+           ]
+          },
+          "port": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            53
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "collection_status": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "virtual_servers": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "zonerunner_zones": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in core.rego."
+   },
+   "x-variable-key": "<name>"
+  },
+  "site": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "approved_zone_transfer_clients": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "/Common/ns_secondary"
+      ]
+     },
+     "examples": [
+      [
+       "/Common/ns_secondary"
+      ]
+     ]
+    },
+    "authoritative_listeners": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "/Common/dns_listener"
+      ]
+     },
+     "examples": [
+      [
+       "/Common/dns_listener"
+      ]
+     ]
+    },
+    "custom_root_hints": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "roles": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "authoritative_dns": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "dns_recursion": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "zone_transfer_from_non_bigip": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_f5_big_ip_tmos_dns_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "bigip",
+  "bigip.dns",
+  "bigip.dns.dnssec_keys",
+  "bigip.dns.dnssec_keys[\"/Common/ksk_example\"]",
+  "bigip.dns.dnssec_keys[\"/Common/ksk_example\"].algorithm",
+  "bigip.dns.dnssec_keys[\"/Common/ksk_example\"].key_type",
+  "bigip.dns.dnssec_keys[\"/Common/ksk_example\"].signature_validity_period",
+  "bigip.dns.dnssec_keys[\"/Common/zsk_example\"]",
+  "bigip.dns.dnssec_keys[\"/Common/zsk_example\"].algorithm",
+  "bigip.dns.dnssec_keys[\"/Common/zsk_example\"].key_type",
+  "bigip.dns.dnssec_keys[\"/Common/zsk_example\"].signature_validity_period",
+  "bigip.dns.dnssec_zones",
+  "bigip.dns.dnssec_zones[\"example.com\"]",
+  "bigip.dns.dnssec_zones[\"example.com\"].key_signing_keys",
+  "bigip.dns.dnssec_zones[\"example.com\"].zone_signing_keys",
+  "bigip.dns.listeners",
+  "bigip.dns.listeners[\"/Common/dns_listener\"]",
+  "bigip.dns.listeners[\"/Common/dns_listener\"].profile",
+  "bigip.dns.nameservers",
+  "bigip.dns.nameservers[\"/Common/ns_secondary\"]",
+  "bigip.dns.nameservers[\"/Common/ns_secondary\"].tsig_key",
+  "bigip.dns.profiles",
+  "bigip.dns.profiles[\"/Common/dns_auth\"]",
+  "bigip.dns.profiles[\"/Common/dns_auth\"].enable_cache",
+  "bigip.dns.profiles[\"/Common/dns_auth\"].enable_dnssec",
+  "bigip.dns.profiles[\"/Common/dns_auth\"].use_local_bind",
+  "bigip.dns.root_hints_ns",
+  "bigip.dns.zonerunner_zones",
+  "bigip.dns.zones",
+  "bigip.dns.zones[\"example.com\"]",
+  "bigip.dns.zones[\"example.com\"].server_tsig_key",
+  "bigip.dns.zones[\"example.com\"].transfer_clients",
+  "bigip.dos",
+  "bigip.dos.device_protection",
+  "bigip.dos.device_protection.dns",
+  "bigip.dos.device_protection.dns.dynamic_signatures",
+  "bigip.dos.device_protection.dns.vectors",
+  "bigip.dos.device_protection.dns.vectors[\"tcp-syn-flood\"]",
+  "bigip.dos.device_protection.dns.vectors[\"tcp-syn-flood\"].state",
+  "bigip.dos.device_protection.dns.vectors[\"udp-flood\"]",
+  "bigip.dos.device_protection.dns.vectors[\"udp-flood\"].state",
+  "bigip.ltm",
+  "bigip.ltm.virtual_servers",
+  "bigip.ltm.virtual_servers[\"/Common/dns_listener_vs\"]",
+  "bigip.ltm.virtual_servers[\"/Common/dns_listener_vs\"].ip_protocol",
+  "bigip.ltm.virtual_servers[\"/Common/dns_listener_vs\"].port",
+  "collection_status",
+  "collection_status.virtual_servers",
+  "collection_status.zonerunner_zones",
+  "site",
+  "site.approved_zone_transfer_clients",
+  "site.authoritative_listeners",
+  "site.custom_root_hints",
+  "site.roles",
+  "site.roles.authoritative_dns",
+  "site.roles.dns_recursion",
+  "site.zone_transfer_from_non_bigip",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

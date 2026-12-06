@@ -5,6 +5,15 @@
 #   framework: stig_cisco_asa_vpn
 #   source: disa
 #   domains: [network, cisco]
+#   coverage:
+#     checks: 45
+#     cited: 45
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.cisco_asa_vpn.core
 
 # DISA STIG — Cisco ASA VPN Security Technical Implementation Guide

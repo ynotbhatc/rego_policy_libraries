@@ -5,6 +5,15 @@
 #   framework: stig_almalinux_9
 #   source: disa
 #   domains: [linux]
+#   coverage:
+#     checks: 9
+#     cited: 2
+#     density: orchestrator
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.almalinux_9
 
 # DISA STIG for AlmaLinux OS 9 - Master Aggregator
@@ -16,7 +25,7 @@ package stig.almalinux_9
 #            POST http://localhost:8181/v1/data/stig/almalinux_9/main/compliance_report  (fail-closed alias)
 
 # Implemented: 393 of 439 V1R8 rules, each from the reviewed table almalinux9_rules.py
-# (tools/stig_generators/gen_almalinux9.py). The remaining 46 are tracked follow-up, not silent absence.
+# (tools/stig_generators/gen_rhel9.py almalinux_9). The remaining 46 are tracked follow-up, not silent absence.
 
 import rego.v1
 

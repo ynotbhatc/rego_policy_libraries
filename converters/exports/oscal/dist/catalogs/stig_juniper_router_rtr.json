@@ -1,0 +1,3368 @@
+{
+ "catalog": {
+  "uuid": "f8d423ca-e550-5cab-94d6-ed58eb86d7af",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_juniper_router_rtr (DISA STIG — Juniper Router RTR Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_juniper_router_rtr"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_juniper_router_rtr-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Juniper Router RTR Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.juniper_router_rtr.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/juniper_router_rtr/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000010",
+      "title": "The Juniper router must be configured to enforce approved authorizations for controlling the flow of information within the network based on organization-defined information flow control policies.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000010_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to enforce approved authorizations for controlling the flow of information within the network based on organization-defined information flow control policies."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000020",
+      "title": "The Juniper router must be configured to implement message authentication for all control plane protocols.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000020_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to implement message authentication for all control plane protocols."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000030",
+      "title": "The Juniper router must be configured to use keys with a duration not exceeding 180 days for authenticating routing protocol messages.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000030_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to use keys with a duration not exceeding 180 days for authenticating routing protocol messages."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000040",
+      "title": "The Juniper router must be configured to use encryption for routing protocol authentication.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000040_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to use encryption for routing protocol authentication."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000050",
+      "title": "The Juniper router must be configured to authenticate all routing protocol messages using NIST-validated FIPS 140-2 message authentication code algorithm.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000050_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to authenticate all routing protocol messages using NIST-validated FIPS 140-2 message authentication code algorithm."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000060",
+      "title": "The Juniper router must be configured to have all inactive interfaces disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000060_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to have all inactive interfaces disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000070",
+      "title": "The Juniper router must be configured to have all non-essential capabilities disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000070_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to have all non-essential capabilities disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000120",
+      "title": "The Juniper router must be configured to protect against or limit the effects of denial-of-service (DoS) attacks by employing control plane protection.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000120_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to protect against or limit the effects of denial-of-service (DoS) attacks by employing control plane protection."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000130",
+      "title": "The Juniper router must be configured to restrict traffic destined to itself.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000130_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to restrict traffic destined to itself."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000140",
+      "title": "The Juniper router must be configured to drop all fragmented Internet Control Message Protocol (ICMP) packets destined to itself.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000140_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to drop all fragmented Internet Control Message Protocol (ICMP) packets destined to itself."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000150",
+      "title": "The Juniper router must be configured to have Gratuitous ARP disabled on all external interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000150_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to have Gratuitous ARP disabled on all external interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000170",
+      "title": "The Juniper router must be configured to have Internet Control Message Protocol (ICMP) unreachable messages disabled on all external interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000170_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to have Internet Control Message Protocol (ICMP) unreachable messages disabled on all external interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000180",
+      "title": "The Juniper router must be configured to have Internet Control Message Protocol (ICMP) mask reply messages disabled on all external interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000180"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000180"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000180_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to have Internet Control Message Protocol (ICMP) mask reply messages disabled on all external interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000190",
+      "title": "The Juniper router must be configured to have Internet Control Message Protocol (ICMP) redirect messages disabled on all external interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000190"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000190"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000190_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to have Internet Control Message Protocol (ICMP) redirect messages disabled on all external interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000200",
+      "title": "The Juniper router must be configured to log all packets that have been dropped.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000200_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to log all packets that have been dropped."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000210",
+      "title": "The Juniper router must be configured to produce audit records containing information to establish where the events occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000210_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to produce audit records containing information to establish where the events occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000220",
+      "title": "The Juniper router must be configured to produce audit records containing information to establish the source of the events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000220_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to produce audit records containing information to establish the source of the events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000230",
+      "title": "The Juniper router must be configured to disable the auxiliary port unless it is connected to a secured modem providing encryption and authentication.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000230"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000230"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000230_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to disable the auxiliary port unless it is connected to a secured modem providing encryption and authentication."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000235",
+      "title": "The Juniper router must not be configured to use IPv6 Site Local Unicast addresses.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000235"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000235"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000235_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must not be configured to use IPv6 Site Local Unicast addresses."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000240",
+      "title": "The Juniper perimeter router must be configured to deny network traffic by default and allow network traffic by exception.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000240_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to deny network traffic by default and allow network traffic by exception."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000250",
+      "title": "The Juniper perimeter router must be configured to enforce approved authorizations for controlling the flow of information between interconnected networks in accordance with applicable policy.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000250"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000250"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000250_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to enforce approved authorizations for controlling the flow of information between interconnected networks in accordance with applicable policy."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000260",
+      "title": "The Juniper perimeter router must be configured to only allow incoming communications from authorized sources to be routed to authorized destinations.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000260"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000260"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000260_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to only allow incoming communications from authorized sources to be routed to authorized destinations."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000270",
+      "title": "The Juniper perimeter router must be configured to block inbound packets with source Bogon IP address prefixes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000270"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000270"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000270_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to block inbound packets with source Bogon IP address prefixes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000280",
+      "title": "The Juniper perimeter router must be configured to protect an enclave connected to an approved gateway by using an inbound filter that only permits packets with destination addresses within the site's",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000280"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000280"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000280_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to protect an enclave connected to an approved gateway by using an inbound filter that only permits packets with destination addresses within the site's address space."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000290",
+      "title": "The Juniper perimeter router must be configured to not be a Border Gateway Protocol (BGP) peer to an approved gateway service provider.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000290"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000290"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000290_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to not be a Border Gateway Protocol (BGP) peer to an approved gateway service provider."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000300",
+      "title": "The Juniper perimeter router must be configured to not redistribute static routes to an alternate gateway service provider into BGP or an IGP peering with the NIPRNet or to other autonomous systems.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000300_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to not redistribute static routes to an alternate gateway service provider into BGP or an IGP peering with the NIPRNet or to other autonomous systems."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000310",
+      "title": "The Juniper perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unic",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000310"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000310"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000310_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path For"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000320",
+      "title": "The Juniper perimeter router must be configured to filter traffic destined to the enclave in accordance with the guidelines contained in DoD Instruction 8551.1.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000320"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000320"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000320_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to filter traffic destined to the enclave in accordance with the guidelines contained in DoD Instruction 8551.1."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000330",
+      "title": "The Juniper perimeter router must be configured to filter ingress traffic at the external interface on an inbound direction.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000330"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000330"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000330_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to filter ingress traffic at the external interface on an inbound direction."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000340",
+      "title": "The Juniper perimeter router must be configured to filter egress traffic at the internal interface on an inbound direction.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000340"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000340"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000340_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to filter egress traffic at the internal interface on an inbound direction."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000350",
+      "title": "The Juniper perimeter router must be configured to block all packets with any IP options.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000350"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000350"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000350_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to block all packets with any IP options."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000360",
+      "title": "The Juniper perimeter router must be configured to have Link Layer Discovery Protocol (LLDP) disabled on all external interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000360"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000360"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000360_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to have Link Layer Discovery Protocol (LLDP) disabled on all external interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000370",
+      "title": "The Juniper perimeter router must be configured to have Proxy ARP disabled on all external interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000370"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000370"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000370_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to have Proxy ARP disabled on all external interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000380",
+      "title": "The Juniper perimeter router must be configured to block all outbound management traffic.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000380"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000380"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000380_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to block all outbound management traffic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000381",
+      "title": "The Juniper perimeter router must be configured to suppress Router Advertisements on all external IPv6-enabled interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000381"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000381"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000381_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to suppress Router Advertisements on all external IPv6-enabled interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000382",
+      "title": "The Juniper perimeter router must be configured drop IPv6 packets with a Routing Header type 0, 1, or 3255.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000382"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000382"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000382_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured drop IPv6 packets with a Routing Header type 0, 1, or 3255."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000383",
+      "title": "The Juniper perimeter router must be configured to drop IPv6 packets containing a Hop-by-Hop header with invalid option type values.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000383"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000383"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000383_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to drop IPv6 packets containing a Hop-by-Hop header with invalid option type values."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000384",
+      "title": "The Juniper perimeter router must be configured to drop IPv6 packets containing a Destination Option header with invalid option type values.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000384"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000384"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000384_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to drop IPv6 packets containing a Destination Option header with invalid option type values."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000385",
+      "title": "The Juniper perimeter router must be configured to drop IPv6 packets containing an extension header with the Endpoint Identification option.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000385"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000385"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000385_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to drop IPv6 packets containing an extension header with the Endpoint Identification option."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000386",
+      "title": "The Juniper perimeter router must be configured to drop IPv6 packets containing the NSAP address option within Destination Option header.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000386"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000386"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000386_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to drop IPv6 packets containing the NSAP address option within Destination Option header."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000387",
+      "title": "The Juniper perimeter router must be configured to drop IPv6 packets containing a Hop-by-Hop or Destination Option extension header with an undefined option type.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000387"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000387"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000387_stmt",
+        "name": "statement",
+        "prose": "The Juniper perimeter router must be configured to drop IPv6 packets containing a Hop-by-Hop or Destination Option extension header with an undefined option type."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000390",
+      "title": "The Juniper out-of-band management (OOBM) gateway router must be configured to transport management traffic to the Network Operations Center (NOC) via dedicated circuit, MPLS/VPN service, or IPsec tun",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000390"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000390"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000390_stmt",
+        "name": "statement",
+        "prose": "The Juniper out-of-band management (OOBM) gateway router must be configured to transport management traffic to the Network Operations Center (NOC) via dedicated circuit, MPLS/VPN service, or IPsec tunnel."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000400",
+      "title": "The Juniper out-of-band management (OOBM) gateway router must be configured to forward only authorized management traffic to the Network Operations Center (NOC).",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000400"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000400"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000400_stmt",
+        "name": "statement",
+        "prose": "The Juniper out-of-band management (OOBM) gateway router must be configured to forward only authorized management traffic to the Network Operations Center (NOC)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000410",
+      "title": "The Juniper out-of-band management (OOBM) gateway router must be configured to have separate IGP instances for the managed network and management network.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000410"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000410"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000410_stmt",
+        "name": "statement",
+        "prose": "The Juniper out-of-band management (OOBM) gateway router must be configured to have separate IGP instances for the managed network and management network."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000420",
+      "title": "The Juniper out-of-band management (OOBM) gateway router must be configured to not redistribute routes between the management network routing domain and the managed network routing domain.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000420"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000420"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000420_stmt",
+        "name": "statement",
+        "prose": "The Juniper out-of-band management (OOBM) gateway router must be configured to not redistribute routes between the management network routing domain and the managed network routing domain."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000430",
+      "title": "The Juniper out-of-band management (OOBM) gateway router must be configured to block any traffic destined to itself that is not sourced from the OOBM network or the NOC.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000430"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000430"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000430_stmt",
+        "name": "statement",
+        "prose": "The Juniper out-of-band management (OOBM) gateway router must be configured to block any traffic destined to itself that is not sourced from the OOBM network or the NOC."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000440",
+      "title": "The Juniper router must be configured to only permit management traffic that ingresses and egresses the OOBM interface.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000440"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000440"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000440_stmt",
+        "name": "statement",
+        "prose": "The Juniper router must be configured to only permit management traffic that ingresses and egresses the OOBM interface."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000450",
+      "title": "The Juniper router providing connectivity to the NOC must be configured to forward all in-band management traffic via an IPsec tunnel.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000450"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000450"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000450_stmt",
+        "name": "statement",
+        "prose": "The Juniper router providing connectivity to the NOC must be configured to forward all in-band management traffic via an IPsec tunnel."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000460",
+      "title": "The Juniper BGP router must be configured to enable the Generalized TTL Security Mechanism (GTSM).",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000460"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000460"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000460_stmt",
+        "name": "statement",
+        "prose": "The Juniper BGP router must be configured to enable the Generalized TTL Security Mechanism (GTSM)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000470",
+      "title": "The Juniper BGP router must be configured to use a unique key for each autonomous system (AS) that it peers with.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000470"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000470"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000470_stmt",
+        "name": "statement",
+        "prose": "The Juniper BGP router must be configured to use a unique key for each autonomous system (AS) that it peers with."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000480",
+      "title": "The Juniper BGP router must be configured to reject inbound route advertisements for any Bogon prefixes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000480"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000480"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000480_stmt",
+        "name": "statement",
+        "prose": "The Juniper BGP router must be configured to reject inbound route advertisements for any Bogon prefixes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000490",
+      "title": "The Juniper BGP router must be configured to reject inbound route advertisements for any prefixes belonging to the local autonomous system (AS).",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000490"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000490"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000490_stmt",
+        "name": "statement",
+        "prose": "The Juniper BGP router must be configured to reject inbound route advertisements for any prefixes belonging to the local autonomous system (AS)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000500",
+      "title": "The Juniper BGP router must be configured to reject inbound route advertisements from a customer edge (CE) Juniper router for prefixes that are not allocated to that customer.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000500"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000500"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000500_stmt",
+        "name": "statement",
+        "prose": "The Juniper BGP router must be configured to reject inbound route advertisements from a customer edge (CE) Juniper router for prefixes that are not allocated to that customer."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000510",
+      "title": "The Juniper BGP router must be configured to reject outbound route advertisements for any prefixes that do not belong to any customers or the local autonomous system (AS).",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000510"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000510"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000510_stmt",
+        "name": "statement",
+        "prose": "The Juniper BGP router must be configured to reject outbound route advertisements for any prefixes that do not belong to any customers or the local autonomous system (AS)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000520",
+      "title": "The Juniper BGP router must be configured to reject outbound route advertisements for any prefixes belonging to the IP core.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000520"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000520"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000520_stmt",
+        "name": "statement",
+        "prose": "The Juniper BGP router must be configured to reject outbound route advertisements for any prefixes belonging to the IP core."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000530",
+      "title": "The Juniper BGP router must be configured to reject route advertisements from BGP peers that do not list their autonomous system (AS) number as the first AS in the AS_PATH attribute.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000530"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000530"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000530_stmt",
+        "name": "statement",
+        "prose": "The Juniper BGP router must be configured to reject route advertisements from BGP peers that do not list their autonomous system (AS) number as the first AS in the AS_PATH attribute."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000535",
+      "title": "The Juniper BGP router must be configured to reject route advertisements from CE routers with an originating AS in the AS_PATH attribute that does not belong to that customer.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000535"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000535"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000535_stmt",
+        "name": "statement",
+        "prose": "The Juniper BGP router must be configured to reject route advertisements from CE routers with an originating AS in the AS_PATH attribute that does not belong to that customer."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000540",
+      "title": "The Juniper BGP router must be configured to use the maximum prefixes feature to protect against route table flooding and prefix de-aggregation attacks.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000540"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000540"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000540_stmt",
+        "name": "statement",
+        "prose": "The Juniper BGP router must be configured to use the maximum prefixes feature to protect against route table flooding and prefix de-aggregation attacks."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000550",
+      "title": "The Juniper BGP router must be configured to limit the prefix size on any inbound route advertisement to /24 or the least significant prefixes issued to the customer.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000550"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000550"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000550_stmt",
+        "name": "statement",
+        "prose": "The Juniper BGP router must be configured to limit the prefix size on any inbound route advertisement to /24 or the least significant prefixes issued to the customer."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000560",
+      "title": "The Juniper BGP router must be configured to use its loopback address as the source address for iBGP peering sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000560"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000560"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000560_stmt",
+        "name": "statement",
+        "prose": "The Juniper BGP router must be configured to use its loopback address as the source address for iBGP peering sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000570",
+      "title": "The Juniper MPLS router must be configured to use its loopback address as the source address for LDP peering sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000570"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000570"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000570_stmt",
+        "name": "statement",
+        "prose": "The Juniper MPLS router must be configured to use its loopback address as the source address for LDP peering sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000580",
+      "title": "The Juniper MPLS router must be configured to synchronize IGP and LDP to minimize packet loss when an IGP adjacency is established prior to LDP peers completing label exchange.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000580"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000580"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000580_stmt",
+        "name": "statement",
+        "prose": "The Juniper MPLS router must be configured to synchronize IGP and LDP to minimize packet loss when an IGP adjacency is established prior to LDP peers completing label exchange."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000590",
+      "title": "The Juniper MPLS router with RSVP-TE enabled must be configured to enable refresh reduction features.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000590"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000590"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000590_stmt",
+        "name": "statement",
+        "prose": "The Juniper MPLS router with RSVP-TE enabled must be configured to enable refresh reduction features."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000600",
+      "title": "The Juniper MPLS router must be configured to have TTL Propagation disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000600"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000600"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000600_stmt",
+        "name": "statement",
+        "prose": "The Juniper MPLS router must be configured to have TTL Propagation disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000610",
+      "title": "The Juniper PE router must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all M",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000610"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000610"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000610_stmt",
+        "name": "statement",
+        "prose": "The Juniper PE router must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all MPLS L3VPNs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000620",
+      "title": "The Juniper PE router must be configured to have each Virtual Routing and Forwarding (VRF) instance with the appropriate Route Target (RT).",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000620"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000620"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000620_stmt",
+        "name": "statement",
+        "prose": "The Juniper PE router must be configured to have each Virtual Routing and Forwarding (VRF) instance with the appropriate Route Target (RT)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000630",
+      "title": "The Juniper PE router must be configured to have each VRF with the appropriate Route Distinguisher (RD).",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000630"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000630"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000630_stmt",
+        "name": "statement",
+        "prose": "The Juniper PE router must be configured to have each VRF with the appropriate Route Distinguisher (RD)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000640",
+      "title": "The Juniper PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual ci",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000640"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000640"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000640_stmt",
+        "name": "statement",
+        "prose": "The Juniper PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit (VC) informati"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000650",
+      "title": "The Juniper PE router providing MPLS Virtual Private Wire Service (VPWS) must be configured to have the appropriate virtual circuit identification (VC ID) for each attachment circuit.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000650"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000650"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000650_stmt",
+        "name": "statement",
+        "prose": "The Juniper PE router providing MPLS Virtual Private Wire Service (VPWS) must be configured to have the appropriate virtual circuit identification (VC ID) for each attachment circuit."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000660",
+      "title": "The Juniper PE router providing Virtual Private LAN Services (VPLS) must be configured to have all attachment circuits defined to the routing instance with the globally unique VPLS ID assigned for eac",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000660"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000660"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000660_stmt",
+        "name": "statement",
+        "prose": "The Juniper PE router providing Virtual Private LAN Services (VPLS) must be configured to have all attachment circuits defined to the routing instance with the globally unique VPLS ID assigned for each customer VLAN."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000680",
+      "title": "The Juniper PE router providing Virtual Private LAN Services (VPLS) must be configured to have traffic storm control thresholds on CE-facing interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000680"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000680"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000680_stmt",
+        "name": "statement",
+        "prose": "The Juniper PE router providing Virtual Private LAN Services (VPLS) must be configured to have traffic storm control thresholds on CE-facing interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000690",
+      "title": "The Juniper PE router must be configured to implement Protocol Independent Multicast (PIM) snooping for each Virtual Private LAN Services (VPLS) bridge domain.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000690"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000690"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000690_stmt",
+        "name": "statement",
+        "prose": "The Juniper PE router must be configured to implement Protocol Independent Multicast (PIM) snooping for each Virtual Private LAN Services (VPLS) bridge domain."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000700",
+      "title": "The Juniper PE router must be configured to limit the number of MAC addresses it can learn for each Virtual Private LAN Services (VPLS) bridge domain.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000700"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000700"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000700_stmt",
+        "name": "statement",
+        "prose": "The Juniper PE router must be configured to limit the number of MAC addresses it can learn for each Virtual Private LAN Services (VPLS) bridge domain."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000710",
+      "title": "The Juniper PE router must be configured to block any traffic that is destined to IP core infrastructure.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000710"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000710"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000710_stmt",
+        "name": "statement",
+        "prose": "The Juniper PE router must be configured to block any traffic that is destined to IP core infrastructure."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000720",
+      "title": "The Juniper PE router must be configured with Unicast Reverse Path Forwarding (uRPF) loose mode enabled on all CE-facing interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000720"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000720"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000720_stmt",
+        "name": "statement",
+        "prose": "The Juniper PE router must be configured with Unicast Reverse Path Forwarding (uRPF) loose mode enabled on all CE-facing interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000730",
+      "title": "The Juniper PE router must be configured to ignore or block all packets with any IP options.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000730"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000730"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000730_stmt",
+        "name": "statement",
+        "prose": "The Juniper PE router must be configured to ignore or block all packets with any IP options."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000740",
+      "title": "The Juniper PE router must be configured to enforce a Quality-of-Service (QoS) policy in accordance with the QoS GIG Technical Profile.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000740"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000740"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000740_stmt",
+        "name": "statement",
+        "prose": "The Juniper PE router must be configured to enforce a Quality-of-Service (QoS) policy in accordance with the QoS GIG Technical Profile."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000750",
+      "title": "The Juniper P router must be configured to enforce a Quality-of-Service (QoS) policy in accordance with the QoS GIG Technical Profile.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000750"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000750"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000750_stmt",
+        "name": "statement",
+        "prose": "The Juniper P router must be configured to enforce a Quality-of-Service (QoS) policy in accordance with the QoS GIG Technical Profile."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000770",
+      "title": "The Juniper PE router must be configured to enforce a Quality-of-Service (QoS) policy to limit the effects of packet flooding denial-of-service (DoS) attacks.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000770"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000770"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000770_stmt",
+        "name": "statement",
+        "prose": "The Juniper PE router must be configured to enforce a Quality-of-Service (QoS) policy to limit the effects of packet flooding denial-of-service (DoS) attacks."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000780",
+      "title": "The Juniper multicast router must be configured to disable Protocol Independent Multicast (PIM) on all interfaces that are not required to support multicast routing.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000780"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000780"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000780_stmt",
+        "name": "statement",
+        "prose": "The Juniper multicast router must be configured to disable Protocol Independent Multicast (PIM) on all interfaces that are not required to support multicast routing."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000790",
+      "title": "The Juniper multicast router must be configured to bind a Protocol Independent Multicast (PIM) neighbor filter to interfaces that have PIM enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000790"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000790"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000790_stmt",
+        "name": "statement",
+        "prose": "The Juniper multicast router must be configured to bind a Protocol Independent Multicast (PIM) neighbor filter to interfaces that have PIM enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000800",
+      "title": "The Juniper multicast edge router must be configured to establish boundaries for administratively scoped multicast traffic.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000800"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000800"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000800_stmt",
+        "name": "statement",
+        "prose": "The Juniper multicast edge router must be configured to establish boundaries for administratively scoped multicast traffic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000810",
+      "title": "The Juniper multicast Rendezvous Point (RP) router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Ind",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000810"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000810"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000810_stmt",
+        "name": "statement",
+        "prose": "The Juniper multicast Rendezvous Point (RP) router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast ("
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000820",
+      "title": "The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable mult",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000820"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000820"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000820_stmt",
+        "name": "statement",
+        "prose": "The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sou"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000830",
+      "title": "The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the Designated Juniper router (DR) for any undesirable ",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000830"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000830"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000830_stmt",
+        "name": "statement",
+        "prose": "The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the Designated Juniper router (DR) for any undesirable multicast groups."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000840",
+      "title": "The Juniper multicast Rendezvous Point (RP) must be configured to rate limit the number of Protocol Independent Multicast (PIM) Register messages.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000840"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000840"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000840_stmt",
+        "name": "statement",
+        "prose": "The Juniper multicast Rendezvous Point (RP) must be configured to rate limit the number of Protocol Independent Multicast (PIM) Register messages."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000850",
+      "title": "The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join on",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000850"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000850"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000850_stmt",
+        "name": "statement",
+        "prose": "The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups "
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000860",
+      "title": "The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a ",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000860"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000860"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000860_stmt",
+        "name": "statement",
+        "prose": "The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000870",
+      "title": "The Juniper multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Hos",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000870"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000870"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000870_stmt",
+        "name": "statement",
+        "prose": "The Juniper multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000880",
+      "title": "The Juniper multicast Designated Router (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where An",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000880"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000880"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000880_stmt",
+        "name": "statement",
+        "prose": "The Juniper multicast Designated Router (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast ("
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000890",
+      "title": "The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to only accept MSDP packets from known MSDP peers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000890"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000890"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000890_stmt",
+        "name": "statement",
+        "prose": "The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to only accept MSDP packets from known MSDP peers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000900",
+      "title": "The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to authenticate all received MSDP packets.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000900"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000900"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000900_stmt",
+        "name": "statement",
+        "prose": "The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to authenticate all received MSDP packets."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000910",
+      "title": "The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to filter received source-active multicast advertisements for any undesirable multicast groups and sources.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000910"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000910"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000910_stmt",
+        "name": "statement",
+        "prose": "The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to filter received source-active multicast advertisements for any undesirable multicast groups and sources."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000920",
+      "title": "The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multic",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000920"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000920"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000920_stmt",
+        "name": "statement",
+        "prose": "The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and grou"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000930",
+      "title": "The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to limit the amount of source-active messages it accepts on per-peer basis.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000930"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000930"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000930_stmt",
+        "name": "statement",
+        "prose": "The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to limit the amount of source-active messages it accepts on per-peer basis."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-JUNI-RT-000940",
+      "title": "The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to use its loopback address as the source address when originating MSDP traffic.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUNI-RT-000940"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUNI-RT-000940"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-JUNI-RT-000940_stmt",
+        "name": "statement",
+        "prose": "The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to use its loopback address as the source address when originating MSDP traffic."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_juniper_router_rtr-stig_juniper_router_rtr_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Juniper Router RTR Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.juniper_router_rtr"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/juniper_router_rtr/stig_juniper_router_rtr_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_juniper_router_rtr-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/juniper_router_rtr/stig_juniper_router_rtr_complete.rego (package stig.juniper_router_rtr); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr"
+       }
+      ],
+      "links": [
+       {
+        "href": "#21f56dac-ed0e-56fa-ab05-77cd879a3a37",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/juniper_router_rtr/stig_juniper_router_rtr_complete.rego (package stig.juniper_router_rtr); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_router_rtr-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/juniper_router_rtr/stig_juniper_router_rtr_complete.rego (package stig.juniper_router_rtr); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_router_rtr"
+       }
+      ],
+      "links": [
+       {
+        "href": "#21f56dac-ed0e-56fa-ab05-77cd879a3a37",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_router_rtr-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/juniper_router_rtr/stig_juniper_router_rtr_complete.rego (package stig.juniper_router_rtr); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "72b15f65-b2f6-5040-b9f2-c1a788b9e52a",
+     "title": "DISA STIG — Juniper Router RTR Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.juniper_router_rtr.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/juniper_router_rtr/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "21f56dac-ed0e-56fa-ab05-77cd879a3a37",
+     "title": "DISA STIG — Juniper Router RTR Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.juniper_router_rtr"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/juniper_router_rtr/stig_juniper_router_rtr_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

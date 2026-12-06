@@ -1,0 +1,662 @@
+{
+ "catalog": {
+  "uuid": "78993782-b13e-5f2b-a910-aea6a91bd61e",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_f5_big_ip_tmos_fw (DISA STIG — F5 BIG-IP TMOS Firewall Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_f5_big_ip_tmos_fw"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_f5_big_ip_tmos_fw-core",
+    "class": "rego-module",
+    "title": "DISA STIG — F5 BIG-IP TMOS Firewall Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.f5_big_ip_tmos_fw.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/f5_big_ip_tmos_fw/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300001",
+      "title": "The F5 BIG-IP appliance that filters traffic from the VPN access points must be configured with organization-defined filtering rules that apply to the monitoring of remote access traffic.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-FW-300001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-FW-300001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300001_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance that filters traffic from the VPN access points must be configured with organization-defined filtering rules that apply to the monitoring of remote access traffic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300002",
+      "title": "The F5 BIG-IP appliance must be configured to use filters that use packet headers and packet attributes, including source and destination IP addresses and ports, to prevent the flow of unauthorized or",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-FW-300002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-FW-300002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300002_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to use filters that use packet headers and packet attributes, including source and destination IP addresses and ports, to prevent the flow of unauthorized or suspicious traffic "
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300005",
+      "title": "The F5 BIG-IP appliance must generate traffic log entries containing information to establish the details of the event, including success or failure of the application of the firewall rule.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-FW-300005"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-FW-300005"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300005_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must generate traffic log entries containing information to establish the details of the event, including success or failure of the application of the firewall rule."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300012",
+      "title": "In the event that communication with the central audit server is lost, the F5 BIG-IP appliance must continue to queue traffic log records locally.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-FW-300012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-FW-300012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300012_stmt",
+        "name": "statement",
+        "prose": "In the event that communication with the central audit server is lost, the F5 BIG-IP appliance must continue to queue traffic log records locally."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300013",
+      "title": "The F5 BIG-IP appliance must be configured to use TCP when sending log records to the central audit server.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-FW-300013"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-FW-300013"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300013_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to use TCP when sending log records to the central audit server."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300015",
+      "title": "The F5 BIG-IP appliance must be configured to restrict itself from accepting outbound packets that contain an illegitimate address in the source address field via an egress filter or by enabling Unica",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-FW-300015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-FW-300015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300015_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to restrict itself from accepting outbound packets that contain an illegitimate address in the source address field via an egress filter or by enabling Unicast Reverse Path Forw"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300017",
+      "title": "The F5 BIG-IP appliance must employ filters that prevent or limit the effects of all types of commonly known denial-of-service (DoS) attacks, including flooding, packet sweeps, and unauthorized port s",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-FW-300017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-FW-300017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300017_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must employ filters that prevent or limit the effects of all types of commonly known denial-of-service (DoS) attacks, including flooding, packet sweeps, and unauthorized port scanning."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300020",
+      "title": "The F5 BIG-IP appliance must deny network communications traffic by default and allow network communications traffic by exception (i.e., deny all, permit by exception).",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-FW-300020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-FW-300020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300020_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must deny network communications traffic by default and allow network communications traffic by exception (i.e., deny all, permit by exception)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300021",
+      "title": "The F5 BIG-IP appliance must generate an alert that can be forwarded to, at a minimum, the information system security officer (ISSO) and information system security manager (ISSM) when denial-of-serv",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-FW-300021"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-FW-300021"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300021_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must generate an alert that can be forwarded to, at a minimum, the information system security officer (ISSO) and information system security manager (ISSM) when denial-of-service (DoS) incidents "
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300028",
+      "title": "The F5 BIG-IP appliance must be configured to inspect all inbound and outbound traffic at the application layer.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-FW-300028"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-FW-300028"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300028_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to inspect all inbound and outbound traffic at the application layer."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300029",
+      "title": "The F5 BIG-IP appliance must be configured to filter inbound traffic on all external interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-FW-300029"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-FW-300029"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300029_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to filter inbound traffic on all external interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300030",
+      "title": "The F5 BIG-IP appliance must be configured to filter outbound traffic on all internal interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-FW-300030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-FW-300030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300030_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to filter outbound traffic on all internal interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300031",
+      "title": "The F5 BIG-IP appliance must be configured to block all outbound management traffic.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-FW-300031"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-FW-300031"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300031_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to block all outbound management traffic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300033",
+      "title": "The BIG-IP appliance perimeter firewall must be configured to filter traffic destined to the enclave in accordance with the specific traffic that is approved and registered in the Ports, Protocols, an",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-FW-300033"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-FW-300033"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-F5BI-FW-300033_stmt",
+        "name": "statement",
+        "prose": "The BIG-IP appliance perimeter firewall must be configured to filter traffic destined to the enclave in accordance with the specific traffic that is approved and registered in the Ports, Protocols, and Services Managemen"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_f5_big_ip_tmos_fw-stig_f5_big_ip_tmos_fw_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — F5 BIG-IP TMOS Firewall Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.f5_big_ip_tmos_fw"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/f5_big_ip_tmos_fw/stig_f5_big_ip_tmos_fw_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_f5_big_ip_tmos_fw-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/f5_big_ip_tmos_fw/stig_f5_big_ip_tmos_fw_complete.rego (package stig.f5_big_ip_tmos_fw); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fd650b51-e04d-587f-85d6-ddf0e56b20ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/f5_big_ip_tmos_fw/stig_f5_big_ip_tmos_fw_complete.rego (package stig.f5_big_ip_tmos_fw); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_fw-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/f5_big_ip_tmos_fw/stig_f5_big_ip_tmos_fw_complete.rego (package stig.f5_big_ip_tmos_fw); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_fw"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fd650b51-e04d-587f-85d6-ddf0e56b20ce",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_fw-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/f5_big_ip_tmos_fw/stig_f5_big_ip_tmos_fw_complete.rego (package stig.f5_big_ip_tmos_fw); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "416cd2d4-e011-5506-9fcd-e68900f9d1dd",
+     "title": "DISA STIG — F5 BIG-IP TMOS Firewall Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.f5_big_ip_tmos_fw.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/f5_big_ip_tmos_fw/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "fd650b51-e04d-587f-85d6-ddf0e56b20ce",
+     "title": "DISA STIG — F5 BIG-IP TMOS Firewall Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.f5_big_ip_tmos_fw"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/f5_big_ip_tmos_fw/stig_f5_big_ip_tmos_fw_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

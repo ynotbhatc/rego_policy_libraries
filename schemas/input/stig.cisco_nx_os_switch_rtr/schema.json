@@ -1,0 +1,201 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.cisco_nx_os_switch_rtr/schema.json",
+ "title": "Input facts for stig.cisco_nx_os_switch_rtr",
+ "description": "Input paths referenced in the sources of benchmarks/stig/cisco_nx_os_switch_rtr/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "x-framework-key": "stig.cisco_nx_os_switch_rtr",
+ "x-entrypoint": "data.stig.cisco_nx_os_switch_rtr.main.compliance_report",
+ "x-derivation": "paths-only",
+ "x-source": [
+  "benchmarks/stig/cisco_nx_os_switch_rtr/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "properties": {
+    "acls_match_information_flow_policy": {
+     "description": "Read in core.rego."
+    },
+    "bgp_unique_key_per_peer_as": {
+     "description": "Read in core.rego."
+    },
+    "ce_inbound_prefix_lists_match_customer_allocations": {
+     "description": "Read in core.rego."
+    },
+    "ce_outbound_prefix_lists_customer_and_local_as_only": {
+     "description": "Read in core.rego."
+    },
+    "copp_classification_and_rates_reviewed": {
+     "description": "Read in core.rego."
+    },
+    "external_acl_matches_interconnection_policy": {
+     "description": "Read in core.rego."
+    },
+    "external_acl_per_dodi_8551_1": {
+     "description": "Read in core.rego."
+    },
+    "external_acl_sources_and_destinations_authorized": {
+     "description": "Read in core.rego."
+    },
+    "msdp_sa_export_policy_filters_local_sources": {
+     "description": "Read in core.rego."
+    },
+    "msdp_sa_import_policy_blocks_undesirable_sources": {
+     "description": "Read in core.rego."
+    },
+    "qos_policy_per_gig_technical_profile": {
+     "description": "Read in core.rego."
+    },
+    "vpws_vcids_match_remote_pe": {
+     "description": "Read in core.rego."
+    }
+   }
+  },
+  "config": {
+   "description": "Read in core.rego.",
+   "properties": {
+    "lines": {
+     "description": "Read in core.rego."
+    },
+    "sections": {
+     "description": "Read in core.rego."
+    }
+   }
+  },
+  "declared": {
+   "description": "Read in core.rego.",
+   "properties": {
+    "ce_bgp_neighbors": {
+     "description": "Read in core.rego."
+    },
+    "ce_facing_interfaces": {
+     "description": "Read in core.rego."
+    },
+    "ce_interface_vrfs": {
+     "description": "Read in core.rego."
+    },
+    "core_prefixes": {
+     "description": "Read in core.rego."
+    },
+    "external_interfaces": {
+     "description": "Read in core.rego."
+    },
+    "internal_interfaces": {
+     "description": "Read in core.rego."
+    },
+    "local_as_prefixes": {
+     "description": "Read in core.rego."
+    },
+    "msdp_peering_interfaces": {
+     "description": "Read in core.rego."
+    },
+    "multicast_boundary_interfaces": {
+     "description": "Read in core.rego."
+    },
+    "multicast_host_interfaces": {
+     "description": "Read in core.rego."
+    },
+    "multicast_mode": {
+     "description": "Read in core.rego."
+    },
+    "multicast_rp": {
+     "description": "Read in core.rego."
+    },
+    "oobm_link_interfaces": {
+     "description": "Read in core.rego."
+    },
+    "pim_interfaces": {
+     "description": "Read in core.rego."
+    },
+    "qos_interfaces": {
+     "description": "Read in core.rego."
+    },
+    "vpls_ce_interfaces": {
+     "description": "Read in core.rego."
+    },
+    "vpls_vpn_ids": {
+     "description": "Read in core.rego."
+    },
+    "vpws_vcids": {
+     "description": "Read in core.rego."
+    },
+    "vrf_ngfw_segmentation": {
+     "description": "Read in core.rego."
+    },
+    "vrf_route_distinguishers": {
+     "description": "Read in core.rego."
+    },
+    "vrf_route_targets": {
+     "description": "Read in core.rego."
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in core.rego."
+   },
+   "x-variable-key": "<name>"
+  },
+  "facts": {
+   "description": "Read in core.rego.",
+   "properties": {
+    "aaa_servers_online": {
+     "description": "Read in core.rego."
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_cisco_nx_os_switch_rtr_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.acls_match_information_flow_policy",
+  "attest.bgp_unique_key_per_peer_as",
+  "attest.ce_inbound_prefix_lists_match_customer_allocations",
+  "attest.ce_outbound_prefix_lists_customer_and_local_as_only",
+  "attest.copp_classification_and_rates_reviewed",
+  "attest.external_acl_matches_interconnection_policy",
+  "attest.external_acl_per_dodi_8551_1",
+  "attest.external_acl_sources_and_destinations_authorized",
+  "attest.msdp_sa_export_policy_filters_local_sources",
+  "attest.msdp_sa_import_policy_blocks_undesirable_sources",
+  "attest.qos_policy_per_gig_technical_profile",
+  "attest.vpws_vcids_match_remote_pe",
+  "config",
+  "config.lines",
+  "config.sections",
+  "declared",
+  "declared.ce_bgp_neighbors",
+  "declared.ce_facing_interfaces",
+  "declared.ce_interface_vrfs",
+  "declared.core_prefixes",
+  "declared.external_interfaces",
+  "declared.internal_interfaces",
+  "declared.local_as_prefixes",
+  "declared.msdp_peering_interfaces",
+  "declared.multicast_boundary_interfaces",
+  "declared.multicast_host_interfaces",
+  "declared.multicast_mode",
+  "declared.multicast_rp",
+  "declared.oobm_link_interfaces",
+  "declared.pim_interfaces",
+  "declared.qos_interfaces",
+  "declared.vpls_ce_interfaces",
+  "declared.vpls_vpn_ids",
+  "declared.vpws_vcids",
+  "declared.vrf_ngfw_segmentation",
+  "declared.vrf_route_distinguishers",
+  "declared.vrf_route_targets",
+  "facts",
+  "facts.aaa_servers_online",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

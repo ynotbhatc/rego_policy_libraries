@@ -5,6 +5,15 @@
 #   framework: stig_microsoft_edge
 #   source: disa
 #   domains: [windows, endpoint]
+#   coverage:
+#     checks: 61
+#     cited: 61
+#     density: sized
+#     basis: size
+#     tested: true
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.microsoft_edge.rules
 
 # DISA STIG — Microsoft Edge Security Technical Implementation Guide

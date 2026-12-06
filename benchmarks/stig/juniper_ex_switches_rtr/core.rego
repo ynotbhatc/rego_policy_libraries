@@ -5,6 +5,15 @@
 #   framework: stig_juniper_ex_switches_rtr
 #   source: disa
 #   domains: [network]
+#   coverage:
+#     checks: 102
+#     cited: 102
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.juniper_ex_switches_rtr.core
 
 # DISA STIG — Juniper EX Series Switches Router Security Technical Implementation Guide

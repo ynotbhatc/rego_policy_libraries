@@ -5,6 +5,15 @@
 #   framework: stig_jboss_eap_6_3
 #   source: disa
 #   domains: [web-server, linux]
+#   coverage:
+#     checks: 67
+#     cited: 67
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.jboss_eap_6_3.core
 
 # DISA STIG — JBoss Enterprise Application Platform 6.3 Security Technical Implementation Guide

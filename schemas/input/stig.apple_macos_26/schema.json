@@ -1,0 +1,2839 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.apple_macos_26/schema.json",
+ "title": "Input facts for stig.apple_macos_26",
+ "description": "Facts the module in benchmarks/stig/apple_macos_26/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.apple_macos_26",
+ "x-entrypoint": "data.stig.apple_macos_26.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/apple_macos_26/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.apple_macos_26_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "camera_disconnected_covered_or_physically_disabled": {
+     "description": "Read in core.rego."
+    },
+    "temporary_accounts_disabled_within_72_hours": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "collected_at_epoch": {
+   "description": "Read in core.rego.",
+   "type": "number",
+   "x-type-source": "fixture",
+   "examples": [
+    1796428800
+   ]
+  },
+  "collection_status": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "asl_files": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "audit_log_files": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "home_dirs": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "newsyslog_files": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in core.rego."
+   },
+   "x-variable-key": "<name>"
+  },
+  "macos": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "asl_install_log": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "all_max": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "config_files": {
+       "description": "Read in core.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "ttl_days": {
+       "description": "Read in core.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
+      }
+     }
+    },
+    "audit_condition": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "AUC_AUDITING"
+     ]
+    },
+    "audit_control": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "expire_after": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "7d"
+       ]
+      },
+      "flags": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "lo"
+        ]
+       },
+       "examples": [
+        [
+         "lo",
+         "aa",
+         "ad"
+        ]
+       ]
+      },
+      "minfree": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "25"
+       ]
+      }
+     }
+    },
+    "authorizationdb": {
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "system.login.screensaver": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "rule": {
+         "description": "Read in core.rego.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "authenticate-session-owner"
+          ]
+         },
+         "examples": [
+          [
+           "authenticate-session-owner"
+          ]
+         ]
+        }
+       }
+      },
+      "system.preferences": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "authenticate_user": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "admin"
+         ]
+        },
+        "session_owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "shared": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "system.preferences.energysaver": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "authenticate_user": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "admin"
+         ]
+        },
+        "session_owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "shared": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "system.preferences.network": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "authenticate_user": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "admin"
+         ]
+        },
+        "session_owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "shared": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "system.preferences.printing": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "authenticate_user": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "admin"
+         ]
+        },
+        "session_owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "shared": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "system.preferences.sharing": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "authenticate_user": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "admin"
+         ]
+        },
+        "session_owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "shared": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "system.preferences.softwareupdate": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "authenticate_user": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "admin"
+         ]
+        },
+        "session_owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "shared": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "system.preferences.startupdisk": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "authenticate_user": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "admin"
+         ]
+        },
+        "session_owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "shared": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "system.preferences.timemachine": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "authenticate_user": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "admin"
+         ]
+        },
+        "session_owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "shared": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      }
+     },
+     "additionalProperties": {
+      "description": "Read in core.rego."
+     },
+     "x-variable-key": "<r>"
+    },
+    "console_user_bluetooth": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "PrefKeyServicesEnabled": {
+       "description": "Read in core.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      }
+     }
+    },
+    "csrutil_status": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "System Integrity Protection status: enabled."
+     ]
+    },
+    "cupsctl": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "_share_printers": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "0"
+       ]
+      }
+     }
+    },
+    "fdesetup_status": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "FileVault is On."
+     ]
+    },
+    "files": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "asl_files": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "group": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "wheel"
+          ]
+         },
+         "mode": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "640"
+          ]
+         },
+         "owner": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "root"
+          ]
+         },
+         "path": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "/var/log/asl"
+          ]
+         }
+        }
+       }
+      },
+      "audit_control_file": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "acl": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "group_gid": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "mode": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "440"
+         ]
+        },
+        "owner_uid": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "path": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/etc/security/audit_control"
+         ]
+        }
+       }
+      },
+      "audit_log_dir": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "acl": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "group_gid": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "mode": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "700"
+         ]
+        },
+        "owner_uid": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "path": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/var/audit"
+         ]
+        }
+       }
+      },
+      "audit_log_files": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "acl": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           false
+          ]
+         },
+         "group_gid": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "number",
+          "x-type-source": "fixture",
+          "examples": [
+           0
+          ]
+         },
+         "mode": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "440"
+          ]
+         },
+         "owner_uid": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "number",
+          "x-type-source": "fixture",
+          "examples": [
+           0
+          ]
+         },
+         "path": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "/var/audit/20261201000000.20261202000000"
+          ]
+         }
+        }
+       }
+      },
+      "home_dirs": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "mode": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "700"
+          ]
+         },
+         "path": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "/System/Volumes/Data/Users/admin1"
+          ]
+         }
+        }
+       }
+      },
+      "newsyslog_files": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "group": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "wheel"
+          ]
+         },
+         "mode": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "640"
+          ]
+         },
+         "owner": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "root"
+          ]
+         },
+         "path": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "/var/log/system.log"
+          ]
+         }
+        }
+       }
+      },
+      "policy_banner_paths": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "/Library/Security/PolicyBanner.rtf"
+        ]
+       },
+       "examples": [
+        [
+         "/Library/Security/PolicyBanner.rtf"
+        ]
+       ]
+      },
+      "var_audit_dir": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "acl": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "group_gid": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "mode": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "700"
+         ]
+        },
+        "owner_uid": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "path": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/var/audit"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "files_text": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "audit_warn_lines": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "#!/bin/sh"
+        ]
+       },
+       "examples": [
+        [
+         "#!/bin/sh",
+         "logger -s -p security.warning \"audit warning: $@\" > /dev/console"
+        ]
+       ]
+      },
+      "etc_banner": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture"
+      }
+     }
+    },
+    "hardware": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "apple_silicon": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "camera_present": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "launchd": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "print_disabled": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "com.apple.AEServer": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "disabled"
+         ]
+        },
+        "com.apple.screensharing": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "disabled"
+         ]
+        },
+        "com.apple.smbd": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "disabled"
+         ]
+        },
+        "com.apple.tftpd": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "disabled"
+         ]
+        },
+        "com.apple.uucp": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "disabled"
+         ]
+        },
+        "org.apache.httpd": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "disabled"
+         ]
+        }
+       },
+       "additionalProperties": {
+        "description": "Read in core.rego."
+       },
+       "x-variable-key": "<label>"
+      },
+      "system_loaded": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "com.apple.timed"
+        ]
+       },
+       "examples": [
+        [
+         "com.apple.timed",
+         "com.apple.auditd"
+        ]
+       ]
+      }
+     }
+    },
+    "loginwindow_adminhostinfo_integer": {
+     "description": "Read in core.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      -1
+     ]
+    },
+    "mdm_enrollment": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "Yes (User Approved)"
+     ]
+    },
+    "nfsd": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "running": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "service": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "disabled"
+       ]
+      }
+     }
+    },
+    "pam": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "login": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "auth       sufficient     pam_smartcard.so"
+        ]
+       },
+       "examples": [
+        [
+         "auth       sufficient     pam_smartcard.so",
+         "auth       optional       pam_krb5.so use_kcminit",
+         "auth       required       pam_deny.so"
+        ]
+       ]
+      },
+      "su": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "auth       sufficient     pam_smartcard.so"
+        ]
+       },
+       "examples": [
+        [
+         "auth       sufficient     pam_smartcard.so",
+         "auth       required       pam_rootok.so"
+        ]
+       ]
+      },
+      "sudo": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "auth       sufficient     pam_smartcard.so"
+        ]
+       },
+       "examples": [
+        [
+         "auth       sufficient     pam_smartcard.so",
+         "auth       optional       pam_krb5.so use_kcminit",
+         "auth       required       pam_deny.so"
+        ]
+       ]
+      }
+     }
+    },
+    "policy_banner_text": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture"
+    },
+    "prefs": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      ".GlobalPreferences": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "com.apple.autologout.AutoLogOutDelay": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          86400
+         ]
+        }
+       }
+      },
+      "com.apple.Accessibility": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "AXSAudioDonationSiriImprovementEnabled": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "com.apple.MCX": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "DisableGuestAccount": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "EnableGuestAccount": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "dontAllowFDEDisable": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "forceInternetSharingOff": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "timeServer": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "time.example.com"
+         ]
+        }
+       }
+      },
+      "com.apple.MCXBluetooth": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "DisableBluetooth": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
+      "com.apple.SetupAssistant.managed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "SkipSetupItems": {
+         "description": "Read in core.rego.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "AppleID"
+          ]
+         },
+         "examples": [
+          [
+           "AppleID",
+           "Privacy",
+           "iCloudStorage"
+          ]
+         ]
+        },
+        "skipSetupItems": {
+         "description": "Read in core.rego."
+        }
+       }
+      },
+      "com.apple.SoftwareUpdate": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "ConfigDataInstall": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
+      "com.apple.SubmitDiagInfo": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "AutoSubmit": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "com.apple.applicationaccess": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "allowAccountModification": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowActivityContinuation": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowAirDrop": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowAirPlayIncomingRequests": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowApplePersonalizedAdvertising": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowAssistant": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowAutoUnlock": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowCamera": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowCloudAddressBook": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowCloudBookmarks": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowCloudCalendar": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowCloudDesktopAndDocuments": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowCloudDocumentSync": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowCloudFreeform": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowCloudKeychainSync": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowCloudMail": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowCloudNotes": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowCloudPhotoLibrary": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowCloudPrivateRelay": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowCloudReminders": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowContentCaching": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowDiagnosticSubmission": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowDictation": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowEraseContentAndSettings": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowFindMyDevice": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowFindMyFriends": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowFingerprintForUnlock": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowGameCenter": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowGenmoji": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowImagePlayground": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowMediaSharing": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowMediaSharingModification": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowPasswordProximityRequests": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowUSBRestrictedMode": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "allowWritingTools": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "allowiPhoneMirroring": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "forceOnDeviceOnlyDictation": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
+      "com.apple.applicationaccess.new": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "familyControlsEnabled": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "pathBlackList": {
+         "description": "Read in core.rego.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "/Applications/FaceTime.app"
+          ]
+         },
+         "examples": [
+          [
+           "/Applications/FaceTime.app",
+           "/Users/"
+          ]
+         ]
+        }
+       }
+      },
+      "com.apple.assistant.support": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "Search Queries Data Sharing Status": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "Siri Data Sharing Opt-In Status": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        }
+       }
+      },
+      "com.apple.dock": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "wvous-bl-corner": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "wvous-br-corner": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "wvous-tl-corner": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "wvous-tr-corner": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        }
+       }
+      },
+      "com.apple.icloud.managed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "DisableFMMiCloudSetting": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
+      "com.apple.locationd": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "LocationServicesEnabled": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "com.apple.loginwindow": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "DisableFDEAutoLogin": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RetriesUntilHint": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "SHOWFULLNAME": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "com.apple.login.mcx.DisableAutoLoginClient": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
+      "com.apple.mDNSResponder": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "NoMulticastAdvertisements": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
+      "com.apple.screensaver": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "askForPassword": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "askForPasswordDelay": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          5
+         ]
+        },
+        "idleTime": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          900
+         ]
+        }
+       }
+      },
+      "com.apple.security.firewall": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "EnableFirewall": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
+      "com.apple.security.smartcard": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "allowSmartCard": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "checkCertificateTrust": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "enforceSmartCard": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "tokenRemovalAction": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      },
+      "com.apple.systempolicy.control": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "AllowIdentifiedDevelopers": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "EnableAssessment": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
+      "com.apple.systempreferences": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "DisabledSystemSettings": {
+         "description": "Read in core.rego.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "com.apple.WalletSettingsExtension"
+          ]
+         },
+         "examples": [
+          [
+           "com.apple.WalletSettingsExtension",
+           "com.apple.Siri-Settings.extension",
+           "com.apple.BluetoothSettings"
+          ]
+         ]
+        }
+       }
+      },
+      "com.apple.timed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "TMAutomaticTimeOnlyEnabled": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      }
+     }
+    },
+    "product_version": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "26.1"
+     ]
+    },
+    "pwpolicy": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "autoEnableInSeconds": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         900
+        ]
+       },
+       "examples": [
+        [
+         900
+        ]
+       ]
+      },
+      "password_patterns": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "policyAttributePassword matches '.{14,}+'"
+        ]
+       },
+       "examples": [
+        [
+         "policyAttributePassword matches '.{14,}+'",
+         "policyAttributePassword matches '(.*[^a-zA-Z0-9].*){1,}'",
+         "policyAttributePassword matches '^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).*$'"
+        ]
+       ]
+      },
+      "policyAttributeExpiresEveryNDays": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         180
+        ]
+       },
+       "examples": [
+        [
+         180
+        ]
+       ]
+      },
+      "policyAttributeInactiveDays": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         35
+        ]
+       },
+       "examples": [
+        [
+         35
+        ]
+       ]
+      },
+      "policyAttributeMaximumFailedAuthentications": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         3
+        ]
+       },
+       "examples": [
+        [
+         3
+        ]
+       ]
+      },
+      "policyAttributeMinimumLifetimeHours": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         24
+        ]
+       },
+       "examples": [
+        [
+         24
+        ]
+       ]
+      },
+      "policy_identifiers": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "com.apple.policy.legacy.requiresAlpha"
+        ]
+       },
+       "examples": [
+        [
+         "com.apple.policy.legacy.requiresAlpha",
+         "com.apple.policy.legacy.requireAlphanumeric"
+        ]
+       ]
+      }
+     },
+     "additionalProperties": {
+      "description": "Read in core.rego."
+     },
+     "x-variable-key": "<attr>"
+    },
+    "security_info": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "AuthenticatedRootVolumeEnabled": {
+       "description": "Read in core.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "IsRecoveryLockEnabled": {
+       "description": "Read in core.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "RemoteDesktopEnabled": {
+       "description": "Read in core.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "SecureBootLevel": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "full"
+       ]
+      }
+     }
+    },
+    "softwareupdate_last_full_successful_date": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-11-20 08:15:02 +0000"
+     ]
+    },
+    "ssh_g_by_user": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "admin1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "casignaturealgorithms": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "ecdsa-sha2-nistp256,sk-ecdsa-sha2-nistp256@openssh.com"
+         ]
+        },
+        "ciphers": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "aes128-gcm@openssh.com"
+         ]
+        },
+        "hostbasedacceptedalgorithms": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "ecdsa-sha2-nistp256,ecdsa-sha2-nistp256-cert-v01@openssh.com"
+         ]
+        },
+        "hostkeyalgorithms": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "ecdsa-sha2-nistp256-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp256,sk-ecdsa-sha2-nistp256@openssh.com"
+         ]
+        },
+        "kexalgorithms": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "ecdh-sha2-nistp256"
+         ]
+        },
+        "macs": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "hmac-sha2-256-etm@openssh.com,hmac-sha2-256"
+         ]
+        },
+        "pubkeyacceptedalgorithms": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "ecdsa-sha2-nistp256,ecdsa-sha2-nistp256-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com"
+         ]
+        },
+        "serveralivecountmax": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "serveraliveinterval": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "900"
+         ]
+        }
+       }
+      }
+     },
+     "additionalProperties": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "properties": {
+       "serveralivecountmax": {
+        "description": "Read in core.rego."
+       },
+       "serveraliveinterval": {
+        "description": "Read in core.rego."
+       }
+      },
+      "additionalProperties": {
+       "description": "Read in core.rego."
+      },
+      "x-variable-key": "<k>"
+     },
+     "x-variable-key": "<u>"
+    },
+    "sshd_g": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "banner": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/etc/banner"
+       ]
+      },
+      "casignaturealgorithms": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ecdsa-sha2-nistp256,sk-ecdsa-sha2-nistp256@openssh.com"
+       ]
+      },
+      "channeltimeout": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "900"
+       ]
+      },
+      "ciphers": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "aes128-gcm@openssh.com"
+       ]
+      },
+      "clientalivecountmax": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "1"
+       ]
+      },
+      "clientaliveinterval": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "900"
+       ]
+      },
+      "hostbasedacceptedalgorithms": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ecdsa-sha2-nistp256,ecdsa-sha2-nistp256-cert-v01@openssh.com"
+       ]
+      },
+      "hostkeyalgorithms": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ecdsa-sha2-nistp256-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp256,sk-ecdsa-sha2-nistp256@openssh.com"
+       ]
+      },
+      "kbdinteractiveauthentication": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "no"
+       ]
+      },
+      "kexalgorithms": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ecdh-sha2-nistp256"
+       ]
+      },
+      "logingracetime": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "30"
+       ]
+      },
+      "macs": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "hmac-sha2-256-etm@openssh.com,hmac-sha2-256"
+       ]
+      },
+      "passwordauthentication": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "no"
+       ]
+      },
+      "permitrootlogin": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "no"
+       ]
+      },
+      "pubkeyacceptedalgorithms": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ecdsa-sha2-nistp256,ecdsa-sha2-nistp256-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com"
+       ]
+      },
+      "unusedconnectiontimeout": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "900"
+       ]
+      }
+     }
+    },
+    "sudo_v": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Sudoers policy plugin version 1.9.17"
+      ]
+     },
+     "examples": [
+      [
+       "Sudoers policy plugin version 1.9.17",
+       "Log when a command is allowed by sudoers",
+       "Authentication timestamp timeout: 0.0 minutes"
+      ]
+     ]
+    },
+    "system_keychain_cert_labels": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Example Root CA 3"
+      ]
+     },
+     "examples": [
+      [
+       "Example Root CA 3",
+       "Example Issuing CA 1"
+      ]
+     ]
+    },
+    "users": {
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "_spotlight": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "hint": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          ""
+         ]
+        },
+        "shell": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/usr/bin/false"
+         ]
+        },
+        "uid": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          89
+         ]
+        }
+       }
+      },
+      "admin1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "hint": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          ""
+         ]
+        },
+        "shell": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/bin/zsh"
+         ]
+        },
+        "uid": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          501
+         ]
+        }
+       }
+      },
+      "root": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "hint": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          ""
+         ]
+        },
+        "shell": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/usr/bin/false"
+         ]
+        },
+        "uid": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "site": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "approved_certificate_authorities": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Example Root CA 3"
+      ]
+     },
+     "examples": [
+      [
+       "Example Root CA 3"
+      ]
+     ]
+    },
+    "authorized_time_servers": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "time.example.com"
+      ]
+     },
+     "examples": [
+      [
+       "time.example.com"
+      ]
+     ]
+    },
+    "supported_macos_versions": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "26"
+      ]
+     },
+     "examples": [
+      [
+       "26"
+      ]
+     ]
+    },
+    "temporary_or_emergency_accounts_defined": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_apple_macos_26_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.camera_disconnected_covered_or_physically_disabled",
+  "attest.temporary_accounts_disabled_within_72_hours",
+  "collected_at_epoch",
+  "collection_status",
+  "collection_status.asl_files",
+  "collection_status.audit_log_files",
+  "collection_status.home_dirs",
+  "collection_status.newsyslog_files",
+  "macos",
+  "macos.asl_install_log",
+  "macos.asl_install_log.all_max",
+  "macos.asl_install_log.config_files",
+  "macos.asl_install_log.ttl_days",
+  "macos.audit_condition",
+  "macos.audit_control",
+  "macos.audit_control.exists",
+  "macos.audit_control.expire_after",
+  "macos.audit_control.flags",
+  "macos.audit_control.minfree",
+  "macos.authorizationdb",
+  "macos.authorizationdb[\"system.login.screensaver\"]",
+  "macos.authorizationdb[\"system.login.screensaver\"].rule",
+  "macos.authorizationdb[\"system.preferences\"]",
+  "macos.authorizationdb[\"system.preferences\"].authenticate_user",
+  "macos.authorizationdb[\"system.preferences\"].group",
+  "macos.authorizationdb[\"system.preferences\"].session_owner",
+  "macos.authorizationdb[\"system.preferences\"].shared",
+  "macos.authorizationdb[\"system.preferences.energysaver\"]",
+  "macos.authorizationdb[\"system.preferences.energysaver\"].authenticate_user",
+  "macos.authorizationdb[\"system.preferences.energysaver\"].group",
+  "macos.authorizationdb[\"system.preferences.energysaver\"].session_owner",
+  "macos.authorizationdb[\"system.preferences.energysaver\"].shared",
+  "macos.authorizationdb[\"system.preferences.network\"]",
+  "macos.authorizationdb[\"system.preferences.network\"].authenticate_user",
+  "macos.authorizationdb[\"system.preferences.network\"].group",
+  "macos.authorizationdb[\"system.preferences.network\"].session_owner",
+  "macos.authorizationdb[\"system.preferences.network\"].shared",
+  "macos.authorizationdb[\"system.preferences.printing\"]",
+  "macos.authorizationdb[\"system.preferences.printing\"].authenticate_user",
+  "macos.authorizationdb[\"system.preferences.printing\"].group",
+  "macos.authorizationdb[\"system.preferences.printing\"].session_owner",
+  "macos.authorizationdb[\"system.preferences.printing\"].shared",
+  "macos.authorizationdb[\"system.preferences.sharing\"]",
+  "macos.authorizationdb[\"system.preferences.sharing\"].authenticate_user",
+  "macos.authorizationdb[\"system.preferences.sharing\"].group",
+  "macos.authorizationdb[\"system.preferences.sharing\"].session_owner",
+  "macos.authorizationdb[\"system.preferences.sharing\"].shared",
+  "macos.authorizationdb[\"system.preferences.softwareupdate\"]",
+  "macos.authorizationdb[\"system.preferences.softwareupdate\"].authenticate_user",
+  "macos.authorizationdb[\"system.preferences.softwareupdate\"].group",
+  "macos.authorizationdb[\"system.preferences.softwareupdate\"].session_owner",
+  "macos.authorizationdb[\"system.preferences.softwareupdate\"].shared",
+  "macos.authorizationdb[\"system.preferences.startupdisk\"]",
+  "macos.authorizationdb[\"system.preferences.startupdisk\"].authenticate_user",
+  "macos.authorizationdb[\"system.preferences.startupdisk\"].group",
+  "macos.authorizationdb[\"system.preferences.startupdisk\"].session_owner",
+  "macos.authorizationdb[\"system.preferences.startupdisk\"].shared",
+  "macos.authorizationdb[\"system.preferences.timemachine\"]",
+  "macos.authorizationdb[\"system.preferences.timemachine\"].authenticate_user",
+  "macos.authorizationdb[\"system.preferences.timemachine\"].group",
+  "macos.authorizationdb[\"system.preferences.timemachine\"].session_owner",
+  "macos.authorizationdb[\"system.preferences.timemachine\"].shared",
+  "macos.console_user_bluetooth",
+  "macos.console_user_bluetooth.PrefKeyServicesEnabled",
+  "macos.csrutil_status",
+  "macos.cupsctl",
+  "macos.cupsctl._share_printers",
+  "macos.fdesetup_status",
+  "macos.files",
+  "macos.files.asl_files",
+  "macos.files.asl_files[].group",
+  "macos.files.asl_files[].mode",
+  "macos.files.asl_files[].owner",
+  "macos.files.asl_files[].path",
+  "macos.files.audit_control_file",
+  "macos.files.audit_control_file.acl",
+  "macos.files.audit_control_file.group_gid",
+  "macos.files.audit_control_file.mode",
+  "macos.files.audit_control_file.owner_uid",
+  "macos.files.audit_control_file.path",
+  "macos.files.audit_log_dir",
+  "macos.files.audit_log_dir.acl",
+  "macos.files.audit_log_dir.group_gid",
+  "macos.files.audit_log_dir.mode",
+  "macos.files.audit_log_dir.owner_uid",
+  "macos.files.audit_log_dir.path",
+  "macos.files.audit_log_files",
+  "macos.files.audit_log_files[].acl",
+  "macos.files.audit_log_files[].group_gid",
+  "macos.files.audit_log_files[].mode",
+  "macos.files.audit_log_files[].owner_uid",
+  "macos.files.audit_log_files[].path",
+  "macos.files.home_dirs",
+  "macos.files.home_dirs[].mode",
+  "macos.files.home_dirs[].path",
+  "macos.files.newsyslog_files",
+  "macos.files.newsyslog_files[].group",
+  "macos.files.newsyslog_files[].mode",
+  "macos.files.newsyslog_files[].owner",
+  "macos.files.newsyslog_files[].path",
+  "macos.files.policy_banner_paths",
+  "macos.files.var_audit_dir",
+  "macos.files.var_audit_dir.acl",
+  "macos.files.var_audit_dir.group_gid",
+  "macos.files.var_audit_dir.mode",
+  "macos.files.var_audit_dir.owner_uid",
+  "macos.files.var_audit_dir.path",
+  "macos.files_text",
+  "macos.files_text.audit_warn_lines",
+  "macos.files_text.etc_banner",
+  "macos.hardware",
+  "macos.hardware.apple_silicon",
+  "macos.hardware.camera_present",
+  "macos.launchd",
+  "macos.launchd.print_disabled",
+  "macos.launchd.print_disabled[\"com.apple.AEServer\"]",
+  "macos.launchd.print_disabled[\"com.apple.screensharing\"]",
+  "macos.launchd.print_disabled[\"com.apple.smbd\"]",
+  "macos.launchd.print_disabled[\"com.apple.tftpd\"]",
+  "macos.launchd.print_disabled[\"com.apple.uucp\"]",
+  "macos.launchd.print_disabled[\"org.apache.httpd\"]",
+  "macos.launchd.system_loaded",
+  "macos.loginwindow_adminhostinfo_integer",
+  "macos.mdm_enrollment",
+  "macos.nfsd",
+  "macos.nfsd.running",
+  "macos.nfsd.service",
+  "macos.pam",
+  "macos.pam.login",
+  "macos.pam.su",
+  "macos.pam.sudo",
+  "macos.policy_banner_text",
+  "macos.prefs",
+  "macos.prefs[\".GlobalPreferences\"]",
+  "macos.prefs[\".GlobalPreferences\"][\"com.apple.autologout.AutoLogOutDelay\"]",
+  "macos.prefs[\"com.apple.Accessibility\"]",
+  "macos.prefs[\"com.apple.Accessibility\"].AXSAudioDonationSiriImprovementEnabled",
+  "macos.prefs[\"com.apple.MCX\"]",
+  "macos.prefs[\"com.apple.MCX\"].DisableGuestAccount",
+  "macos.prefs[\"com.apple.MCX\"].EnableGuestAccount",
+  "macos.prefs[\"com.apple.MCX\"].dontAllowFDEDisable",
+  "macos.prefs[\"com.apple.MCX\"].forceInternetSharingOff",
+  "macos.prefs[\"com.apple.MCX\"].timeServer",
+  "macos.prefs[\"com.apple.MCXBluetooth\"]",
+  "macos.prefs[\"com.apple.MCXBluetooth\"].DisableBluetooth",
+  "macos.prefs[\"com.apple.SetupAssistant.managed\"]",
+  "macos.prefs[\"com.apple.SetupAssistant.managed\"].SkipSetupItems",
+  "macos.prefs[\"com.apple.SetupAssistant.managed\"].skipSetupItems",
+  "macos.prefs[\"com.apple.SoftwareUpdate\"]",
+  "macos.prefs[\"com.apple.SoftwareUpdate\"].ConfigDataInstall",
+  "macos.prefs[\"com.apple.SubmitDiagInfo\"]",
+  "macos.prefs[\"com.apple.SubmitDiagInfo\"].AutoSubmit",
+  "macos.prefs[\"com.apple.applicationaccess\"]",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowAccountModification",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowActivityContinuation",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowAirDrop",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowAirPlayIncomingRequests",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowApplePersonalizedAdvertising",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowAssistant",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowAutoUnlock",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowCamera",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowCloudAddressBook",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowCloudBookmarks",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowCloudCalendar",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowCloudDesktopAndDocuments",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowCloudDocumentSync",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowCloudFreeform",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowCloudKeychainSync",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowCloudMail",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowCloudNotes",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowCloudPhotoLibrary",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowCloudPrivateRelay",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowCloudReminders",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowContentCaching",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowDiagnosticSubmission",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowDictation",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowEraseContentAndSettings",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowFindMyDevice",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowFindMyFriends",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowFingerprintForUnlock",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowGameCenter",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowGenmoji",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowImagePlayground",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowMediaSharing",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowMediaSharingModification",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowPasswordProximityRequests",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowUSBRestrictedMode",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowWritingTools",
+  "macos.prefs[\"com.apple.applicationaccess\"].allowiPhoneMirroring",
+  "macos.prefs[\"com.apple.applicationaccess\"].forceOnDeviceOnlyDictation",
+  "macos.prefs[\"com.apple.applicationaccess.new\"]",
+  "macos.prefs[\"com.apple.applicationaccess.new\"].familyControlsEnabled",
+  "macos.prefs[\"com.apple.applicationaccess.new\"].pathBlackList",
+  "macos.prefs[\"com.apple.assistant.support\"]",
+  "macos.prefs[\"com.apple.assistant.support\"][\"Search Queries Data Sharing Status\"]",
+  "macos.prefs[\"com.apple.assistant.support\"][\"Siri Data Sharing Opt-In Status\"]",
+  "macos.prefs[\"com.apple.dock\"]",
+  "macos.prefs[\"com.apple.dock\"][\"wvous-bl-corner\"]",
+  "macos.prefs[\"com.apple.dock\"][\"wvous-br-corner\"]",
+  "macos.prefs[\"com.apple.dock\"][\"wvous-tl-corner\"]",
+  "macos.prefs[\"com.apple.dock\"][\"wvous-tr-corner\"]",
+  "macos.prefs[\"com.apple.icloud.managed\"]",
+  "macos.prefs[\"com.apple.icloud.managed\"].DisableFMMiCloudSetting",
+  "macos.prefs[\"com.apple.locationd\"]",
+  "macos.prefs[\"com.apple.locationd\"].LocationServicesEnabled",
+  "macos.prefs[\"com.apple.loginwindow\"]",
+  "macos.prefs[\"com.apple.loginwindow\"].DisableFDEAutoLogin",
+  "macos.prefs[\"com.apple.loginwindow\"].RetriesUntilHint",
+  "macos.prefs[\"com.apple.loginwindow\"].SHOWFULLNAME",
+  "macos.prefs[\"com.apple.loginwindow\"][\"com.apple.login.mcx.DisableAutoLoginClient\"]",
+  "macos.prefs[\"com.apple.mDNSResponder\"]",
+  "macos.prefs[\"com.apple.mDNSResponder\"].NoMulticastAdvertisements",
+  "macos.prefs[\"com.apple.screensaver\"]",
+  "macos.prefs[\"com.apple.screensaver\"].askForPassword",
+  "macos.prefs[\"com.apple.screensaver\"].askForPasswordDelay",
+  "macos.prefs[\"com.apple.screensaver\"].idleTime",
+  "macos.prefs[\"com.apple.security.firewall\"]",
+  "macos.prefs[\"com.apple.security.firewall\"].EnableFirewall",
+  "macos.prefs[\"com.apple.security.smartcard\"]",
+  "macos.prefs[\"com.apple.security.smartcard\"].allowSmartCard",
+  "macos.prefs[\"com.apple.security.smartcard\"].checkCertificateTrust",
+  "macos.prefs[\"com.apple.security.smartcard\"].enforceSmartCard",
+  "macos.prefs[\"com.apple.security.smartcard\"].tokenRemovalAction",
+  "macos.prefs[\"com.apple.systempolicy.control\"]",
+  "macos.prefs[\"com.apple.systempolicy.control\"].AllowIdentifiedDevelopers",
+  "macos.prefs[\"com.apple.systempolicy.control\"].EnableAssessment",
+  "macos.prefs[\"com.apple.systempreferences\"]",
+  "macos.prefs[\"com.apple.systempreferences\"].DisabledSystemSettings",
+  "macos.prefs[\"com.apple.timed\"]",
+  "macos.prefs[\"com.apple.timed\"].TMAutomaticTimeOnlyEnabled",
+  "macos.product_version",
+  "macos.pwpolicy",
+  "macos.pwpolicy.autoEnableInSeconds",
+  "macos.pwpolicy.password_patterns",
+  "macos.pwpolicy.policyAttributeExpiresEveryNDays",
+  "macos.pwpolicy.policyAttributeInactiveDays",
+  "macos.pwpolicy.policyAttributeMaximumFailedAuthentications",
+  "macos.pwpolicy.policyAttributeMinimumLifetimeHours",
+  "macos.pwpolicy.policy_identifiers",
+  "macos.security_info",
+  "macos.security_info.AuthenticatedRootVolumeEnabled",
+  "macos.security_info.IsRecoveryLockEnabled",
+  "macos.security_info.RemoteDesktopEnabled",
+  "macos.security_info.SecureBootLevel",
+  "macos.softwareupdate_last_full_successful_date",
+  "macos.ssh_g_by_user",
+  "macos.ssh_g_by_user.admin1",
+  "macos.ssh_g_by_user.admin1.casignaturealgorithms",
+  "macos.ssh_g_by_user.admin1.ciphers",
+  "macos.ssh_g_by_user.admin1.hostbasedacceptedalgorithms",
+  "macos.ssh_g_by_user.admin1.hostkeyalgorithms",
+  "macos.ssh_g_by_user.admin1.kexalgorithms",
+  "macos.ssh_g_by_user.admin1.macs",
+  "macos.ssh_g_by_user.admin1.pubkeyacceptedalgorithms",
+  "macos.ssh_g_by_user.admin1.serveralivecountmax",
+  "macos.ssh_g_by_user.admin1.serveraliveinterval",
+  "macos.ssh_g_by_user[\"<u>\"].serveralivecountmax",
+  "macos.ssh_g_by_user[\"<u>\"].serveraliveinterval",
+  "macos.sshd_g",
+  "macos.sshd_g.banner",
+  "macos.sshd_g.casignaturealgorithms",
+  "macos.sshd_g.channeltimeout",
+  "macos.sshd_g.ciphers",
+  "macos.sshd_g.clientalivecountmax",
+  "macos.sshd_g.clientaliveinterval",
+  "macos.sshd_g.hostbasedacceptedalgorithms",
+  "macos.sshd_g.hostkeyalgorithms",
+  "macos.sshd_g.kbdinteractiveauthentication",
+  "macos.sshd_g.kexalgorithms",
+  "macos.sshd_g.logingracetime",
+  "macos.sshd_g.macs",
+  "macos.sshd_g.passwordauthentication",
+  "macos.sshd_g.permitrootlogin",
+  "macos.sshd_g.pubkeyacceptedalgorithms",
+  "macos.sshd_g.unusedconnectiontimeout",
+  "macos.sudo_v",
+  "macos.system_keychain_cert_labels",
+  "macos.users",
+  "macos.users._spotlight",
+  "macos.users._spotlight.hint",
+  "macos.users._spotlight.shell",
+  "macos.users._spotlight.uid",
+  "macos.users.admin1",
+  "macos.users.admin1.hint",
+  "macos.users.admin1.shell",
+  "macos.users.admin1.uid",
+  "macos.users.root",
+  "macos.users.root.hint",
+  "macos.users.root.shell",
+  "macos.users.root.uid",
+  "site",
+  "site.approved_certificate_authorities",
+  "site.authorized_time_servers",
+  "site.supported_macos_versions",
+  "site.temporary_or_emergency_accounts_defined",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

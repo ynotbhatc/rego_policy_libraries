@@ -5,6 +5,15 @@
 #   framework: stig_juniper_ex_switches_ndm
 #   source: disa
 #   domains: [network]
+#   coverage:
+#     checks: 55
+#     cited: 55
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.juniper_ex_switches_ndm.core
 
 # DISA STIG — Juniper EX Series Switches Network Device Management Security Technical Implementation Guide

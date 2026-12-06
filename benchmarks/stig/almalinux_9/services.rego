@@ -5,6 +5,15 @@
 #   framework: stig_almalinux_9
 #   source: disa
 #   domains: [linux]
+#   coverage:
+#     checks: 25
+#     cited: 24
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.almalinux_9.services
 
 # DISA STIG for AlmaLinux OS 9 - Services Module

@@ -1,0 +1,1462 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.mariadb_enterprise_10/schema.json",
+ "title": "Input facts for stig.mariadb_enterprise_10",
+ "description": "Facts the module in benchmarks/stig/mariadb_enterprise_10/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.mariadb_enterprise_10",
+ "x-entrypoint": "data.stig.mariadb_enterprise_10.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/mariadb_enterprise_10/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.mariadb_enterprise_10_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "mariadb_at_latest_version": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_at_rest_encryption_by_disk_or_filesystem": {
+     "description": "Read in core.rego."
+    },
+    "mariadb_at_rest_encryption_not_required": {
+     "description": "Read in core.rego."
+    },
+    "mariadb_audit_covers_privileged_actions": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_disk_space_managed_fifo": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_failure_realtime_alert": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_filter_modifiers_authorized": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_filters_log_desired_actions_per_user": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_filters_meet_org_requirements": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_log_permissions_meet_org_standard": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_record_on_denied_privilege_retrieval_observed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_record_on_failed_privilege_add_observed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_record_on_failed_privilege_delete_observed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_record_on_failed_privilege_modify_observed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_record_on_failed_security_object_delete_observed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_record_on_privilege_add_observed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_record_on_privilege_delete_observed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_record_on_privilege_modify_observed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_record_on_security_object_delete_observed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_record_on_show_grants_observed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_records_contain_event_type": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_records_contain_user_information": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_space_procedures_exist_and_followed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_storage_75_percent_warning": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_audit_storage_capacity_meets_requirements": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_availability_outweighs_complete_audit_trail": {
+     "description": "Read in core.rego."
+    },
+    "mariadb_category_tracking_not_required": {
+     "description": "Read in core.rego."
+    },
+    "mariadb_certificates_issued_by_dow_approved_pki": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_config_change_denial_audited": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_configuration_change_privileges_restricted": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_connect_and_disconnect_logged_observed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_connect_disconnect_and_invalid_login_logged_observed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_connect_logged_observed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_database_file_owner_is_dba_and_readers_authorized": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_dbms_managed_accounts_documented_and_approved": {
+     "description": "Read in core.rego."
+    },
+    "mariadb_definer_security_elevation_documented_and_bounded": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_deployed_unclassified": {
+     "description": "Read in core.rego."
+    },
+    "mariadb_development_only_system": {
+     "description": "Read in core.rego."
+    },
+    "mariadb_discretionary_access_control_per_documentation": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_dynamic_code_execution_justified": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_dynamic_code_injection_protected": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_enterprise_release_not_eol": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_input_validation_implemented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_install_account_restricted": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_installed_plugins_documented_and_authorized": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_invalid_input_handling_documented_and_logged": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_local_infile_and_file_grant_privileges_per_security_guide": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_logic_module_privileges_documented_and_approved": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_max_user_connections_within_documented_limits": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_no_information_requiring_at_rest_protection": {
+     "description": "Read in core.rego."
+    },
+    "mariadb_no_strict_transmission_integrity_requirement": {
+     "description": "Read in core.rego."
+    },
+    "mariadb_nonadmin_roles_lack_admin_privileges": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_nsa_approved_encryption_devices": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_object_access_auditing_in_place": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_object_privileges_and_definers_authorized": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_os_centralized_syslog": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_pki_certificate_path_validation_configured": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_pki_issuer_subject_mapped_to_users": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_plugin_install_rights_authorized_and_changes_monitored": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_ports_permitted_by_ppsm": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_privileged_functions_protected": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_privileges_match_documented_permissions": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_production_data_transfer_controlled": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_reauthentication_enforced": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_reception_protected": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_security_labeling_not_required": {
+     "description": "Read in core.rego."
+    },
+    "mariadb_security_labels_in_process_maintained": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_security_labels_in_storage_maintained": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_security_labels_in_transmission_maintained": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_session_timeouts_per_security_procedures": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_shared_accounts_individually_authenticated": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_software_directories_dedicated": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_structure_privileges_and_datadir_restricted": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_third_party_stored_passwords_encrypted": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_transmission_preparation_protected": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_user_audit_filters_in_place": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mariadb_users_trained_on_password_prompt": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "mariadb": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "audit_filters": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "filtername": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "default"
+        ]
+       },
+       "rule": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "connect_event": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "ALL"
+          ]
+         },
+         "query_event": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "ALL"
+          ]
+         },
+         "table_event": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "ALL"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "collection_status": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "audit_filters": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ok"
+       ]
+      },
+      "data_entries": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ok"
+       ]
+      },
+      "databases": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ok"
+       ]
+      },
+      "ssl_files": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ok"
+       ]
+      },
+      "users": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ok"
+       ]
+      }
+     }
+    },
+    "databases": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "information_schema"
+      ]
+     },
+     "examples": [
+      [
+       "information_schema",
+       "mysql",
+       "performance_schema"
+      ]
+     ]
+    },
+    "files": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "data_entries": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "group": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "mysql"
+          ]
+         },
+         "mode": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "0600"
+          ]
+         },
+         "owner": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "mysql"
+          ]
+         },
+         "path": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "/var/lib/mysql/ibdata1"
+          ]
+         }
+        }
+       }
+      },
+      "my_cnf": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "root"
+         ]
+        },
+        "mode": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0644"
+         ]
+        },
+        "owner": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "root"
+         ]
+        },
+        "path": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/etc/my.cnf"
+         ]
+        }
+       }
+      },
+      "ssl": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "group": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "mysql"
+          ]
+         },
+         "mode": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "0400"
+          ]
+         },
+         "owner": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "mysql"
+          ]
+         },
+         "path": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "/etc/my.cnf.d/certs/ca.pem"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "packages": {
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "MariaDB-client": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "10.6.25_21-1.el9"
+        ]
+       },
+       "examples": [
+        [
+         "10.6.25_21-1.el9"
+        ]
+       ]
+      },
+      "MariaDB-server": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "10.6.25_21-1.el9"
+        ]
+       },
+       "examples": [
+        [
+         "10.6.25_21-1.el9"
+        ]
+       ]
+      }
+     }
+    },
+    "plugins": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "file_key_management": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ACTIVE"
+       ]
+      },
+      "pam": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ACTIVE"
+       ]
+      },
+      "server_audit": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ACTIVE"
+       ]
+      },
+      "simple_password_check": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ACTIVE"
+       ]
+      }
+     },
+     "additionalProperties": {
+      "description": "Read in core.rego."
+     },
+     "x-variable-key": "<name>"
+    },
+    "session_status": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "Ssl_cipher": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "TLS_AES_256_GCM_SHA384"
+       ]
+      }
+     }
+    },
+    "status": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "Server_audit_active": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ON"
+       ]
+      }
+     }
+    },
+    "users": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "host": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "localhost"
+        ]
+       },
+       "is_role": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "N"
+        ]
+       },
+       "max_user_connections": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         10
+        ]
+       },
+       "plugin": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "pam"
+        ]
+       },
+       "ssl_type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "X509"
+        ]
+       },
+       "user": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "dba_jdoe"
+        ]
+       }
+      }
+     }
+    },
+    "variables": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "aria_encrypt_tables": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ON"
+       ]
+      },
+      "default_password_lifetime": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "60"
+       ]
+      },
+      "encrypt_binlog": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ON"
+       ]
+      },
+      "encrypt_tmp_disk_tables": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ON"
+       ]
+      },
+      "encrypt_tmp_files": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ON"
+       ]
+      },
+      "have_openssl": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "YES"
+       ]
+      },
+      "have_ssl": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "YES"
+       ]
+      },
+      "idle_transaction_timeout": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "600"
+       ]
+      },
+      "innodb_encrypt_log": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ON"
+       ]
+      },
+      "innodb_encrypt_tables": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ON"
+       ]
+      },
+      "log_bin": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ON"
+       ]
+      },
+      "max_statement_time": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "300.000000"
+       ]
+      },
+      "require_secure_transport": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ON"
+       ]
+      },
+      "server_audit_output_type": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "SYSLOG"
+       ]
+      },
+      "simple_password_check_digits": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "1"
+       ]
+      },
+      "simple_password_check_letters_same_case": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "1"
+       ]
+      },
+      "simple_password_check_minimal_length": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "15"
+       ]
+      },
+      "simple_password_check_other_characters": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "1"
+       ]
+      },
+      "ssl_ca": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/etc/my.cnf.d/certs/ca.pem"
+       ]
+      },
+      "ssl_cert": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/etc/my.cnf.d/certs/server-cert.pem"
+       ]
+      },
+      "ssl_crlpath": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        ""
+       ]
+      },
+      "ssl_key": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "/etc/my.cnf.d/certs/server-key.pem"
+       ]
+      },
+      "system_time_zone": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "UTC"
+       ]
+      },
+      "tcp_keepalive_interval": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "75"
+       ]
+      },
+      "tcp_keepalive_probes": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "9"
+       ]
+      },
+      "tcp_keepalive_time": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "7200"
+       ]
+      },
+      "tcp_nodelay": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ON"
+       ]
+      },
+      "time_zone": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "SYSTEM"
+       ]
+      },
+      "version": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "10.6.25-21-MariaDB-enterprise-log"
+       ]
+      },
+      "version_ssl_library": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "OpenSSL 3.2.2 4 Jun 2024"
+       ]
+      }
+     },
+     "additionalProperties": {
+      "description": "Read in core.rego."
+     },
+     "x-variable-key": "<n>"
+    }
+   }
+  },
+  "os": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "crypto_fips_enabled": {
+     "description": "Read in core.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    },
+    "openssl_fips_provider_active": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "pam_mariadb_config_present": {
+     "description": "Read in core.rego."
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_mariadb_enterprise_10_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.mariadb_at_latest_version",
+  "attest.mariadb_at_rest_encryption_by_disk_or_filesystem",
+  "attest.mariadb_at_rest_encryption_not_required",
+  "attest.mariadb_audit_covers_privileged_actions",
+  "attest.mariadb_audit_disk_space_managed_fifo",
+  "attest.mariadb_audit_failure_realtime_alert",
+  "attest.mariadb_audit_filter_modifiers_authorized",
+  "attest.mariadb_audit_filters_log_desired_actions_per_user",
+  "attest.mariadb_audit_filters_meet_org_requirements",
+  "attest.mariadb_audit_log_permissions_meet_org_standard",
+  "attest.mariadb_audit_record_on_denied_privilege_retrieval_observed",
+  "attest.mariadb_audit_record_on_failed_privilege_add_observed",
+  "attest.mariadb_audit_record_on_failed_privilege_delete_observed",
+  "attest.mariadb_audit_record_on_failed_privilege_modify_observed",
+  "attest.mariadb_audit_record_on_failed_security_object_delete_observed",
+  "attest.mariadb_audit_record_on_privilege_add_observed",
+  "attest.mariadb_audit_record_on_privilege_delete_observed",
+  "attest.mariadb_audit_record_on_privilege_modify_observed",
+  "attest.mariadb_audit_record_on_security_object_delete_observed",
+  "attest.mariadb_audit_record_on_show_grants_observed",
+  "attest.mariadb_audit_records_contain_event_type",
+  "attest.mariadb_audit_records_contain_user_information",
+  "attest.mariadb_audit_space_procedures_exist_and_followed",
+  "attest.mariadb_audit_storage_75_percent_warning",
+  "attest.mariadb_audit_storage_capacity_meets_requirements",
+  "attest.mariadb_availability_outweighs_complete_audit_trail",
+  "attest.mariadb_category_tracking_not_required",
+  "attest.mariadb_certificates_issued_by_dow_approved_pki",
+  "attest.mariadb_config_change_denial_audited",
+  "attest.mariadb_configuration_change_privileges_restricted",
+  "attest.mariadb_connect_and_disconnect_logged_observed",
+  "attest.mariadb_connect_disconnect_and_invalid_login_logged_observed",
+  "attest.mariadb_connect_logged_observed",
+  "attest.mariadb_database_file_owner_is_dba_and_readers_authorized",
+  "attest.mariadb_dbms_managed_accounts_documented_and_approved",
+  "attest.mariadb_definer_security_elevation_documented_and_bounded",
+  "attest.mariadb_deployed_unclassified",
+  "attest.mariadb_development_only_system",
+  "attest.mariadb_discretionary_access_control_per_documentation",
+  "attest.mariadb_dynamic_code_execution_justified",
+  "attest.mariadb_dynamic_code_injection_protected",
+  "attest.mariadb_enterprise_release_not_eol",
+  "attest.mariadb_input_validation_implemented",
+  "attest.mariadb_install_account_restricted",
+  "attest.mariadb_installed_plugins_documented_and_authorized",
+  "attest.mariadb_invalid_input_handling_documented_and_logged",
+  "attest.mariadb_local_infile_and_file_grant_privileges_per_security_guide",
+  "attest.mariadb_logic_module_privileges_documented_and_approved",
+  "attest.mariadb_max_user_connections_within_documented_limits",
+  "attest.mariadb_no_information_requiring_at_rest_protection",
+  "attest.mariadb_no_strict_transmission_integrity_requirement",
+  "attest.mariadb_nonadmin_roles_lack_admin_privileges",
+  "attest.mariadb_nsa_approved_encryption_devices",
+  "attest.mariadb_object_access_auditing_in_place",
+  "attest.mariadb_object_privileges_and_definers_authorized",
+  "attest.mariadb_os_centralized_syslog",
+  "attest.mariadb_pki_certificate_path_validation_configured",
+  "attest.mariadb_pki_issuer_subject_mapped_to_users",
+  "attest.mariadb_plugin_install_rights_authorized_and_changes_monitored",
+  "attest.mariadb_ports_permitted_by_ppsm",
+  "attest.mariadb_privileged_functions_protected",
+  "attest.mariadb_privileges_match_documented_permissions",
+  "attest.mariadb_production_data_transfer_controlled",
+  "attest.mariadb_reauthentication_enforced",
+  "attest.mariadb_reception_protected",
+  "attest.mariadb_security_labeling_not_required",
+  "attest.mariadb_security_labels_in_process_maintained",
+  "attest.mariadb_security_labels_in_storage_maintained",
+  "attest.mariadb_security_labels_in_transmission_maintained",
+  "attest.mariadb_session_timeouts_per_security_procedures",
+  "attest.mariadb_shared_accounts_individually_authenticated",
+  "attest.mariadb_software_directories_dedicated",
+  "attest.mariadb_structure_privileges_and_datadir_restricted",
+  "attest.mariadb_third_party_stored_passwords_encrypted",
+  "attest.mariadb_transmission_preparation_protected",
+  "attest.mariadb_user_audit_filters_in_place",
+  "attest.mariadb_users_trained_on_password_prompt",
+  "mariadb",
+  "mariadb.audit_filters",
+  "mariadb.audit_filters[].filtername",
+  "mariadb.audit_filters[].rule",
+  "mariadb.audit_filters[].rule.connect_event",
+  "mariadb.audit_filters[].rule.query_event",
+  "mariadb.audit_filters[].rule.table_event",
+  "mariadb.collection_status",
+  "mariadb.collection_status.audit_filters",
+  "mariadb.collection_status.data_entries",
+  "mariadb.collection_status.databases",
+  "mariadb.collection_status.ssl_files",
+  "mariadb.collection_status.users",
+  "mariadb.databases",
+  "mariadb.files",
+  "mariadb.files.data_entries",
+  "mariadb.files.data_entries[].group",
+  "mariadb.files.data_entries[].mode",
+  "mariadb.files.data_entries[].owner",
+  "mariadb.files.data_entries[].path",
+  "mariadb.files.my_cnf",
+  "mariadb.files.my_cnf.group",
+  "mariadb.files.my_cnf.mode",
+  "mariadb.files.my_cnf.owner",
+  "mariadb.files.my_cnf.path",
+  "mariadb.files.ssl",
+  "mariadb.files.ssl[].group",
+  "mariadb.files.ssl[].mode",
+  "mariadb.files.ssl[].owner",
+  "mariadb.files.ssl[].path",
+  "mariadb.packages",
+  "mariadb.packages[\"MariaDB-client\"]",
+  "mariadb.packages[\"MariaDB-server\"]",
+  "mariadb.plugins",
+  "mariadb.plugins.file_key_management",
+  "mariadb.plugins.pam",
+  "mariadb.plugins.server_audit",
+  "mariadb.plugins.simple_password_check",
+  "mariadb.session_status",
+  "mariadb.session_status.Ssl_cipher",
+  "mariadb.status",
+  "mariadb.status.Server_audit_active",
+  "mariadb.users",
+  "mariadb.users[].host",
+  "mariadb.users[].is_role",
+  "mariadb.users[].max_user_connections",
+  "mariadb.users[].plugin",
+  "mariadb.users[].ssl_type",
+  "mariadb.users[].user",
+  "mariadb.variables",
+  "mariadb.variables.aria_encrypt_tables",
+  "mariadb.variables.default_password_lifetime",
+  "mariadb.variables.encrypt_binlog",
+  "mariadb.variables.encrypt_tmp_disk_tables",
+  "mariadb.variables.encrypt_tmp_files",
+  "mariadb.variables.have_openssl",
+  "mariadb.variables.have_ssl",
+  "mariadb.variables.idle_transaction_timeout",
+  "mariadb.variables.innodb_encrypt_log",
+  "mariadb.variables.innodb_encrypt_tables",
+  "mariadb.variables.log_bin",
+  "mariadb.variables.max_statement_time",
+  "mariadb.variables.require_secure_transport",
+  "mariadb.variables.server_audit_output_type",
+  "mariadb.variables.simple_password_check_digits",
+  "mariadb.variables.simple_password_check_letters_same_case",
+  "mariadb.variables.simple_password_check_minimal_length",
+  "mariadb.variables.simple_password_check_other_characters",
+  "mariadb.variables.ssl_ca",
+  "mariadb.variables.ssl_cert",
+  "mariadb.variables.ssl_crlpath",
+  "mariadb.variables.ssl_key",
+  "mariadb.variables.system_time_zone",
+  "mariadb.variables.tcp_keepalive_interval",
+  "mariadb.variables.tcp_keepalive_probes",
+  "mariadb.variables.tcp_keepalive_time",
+  "mariadb.variables.tcp_nodelay",
+  "mariadb.variables.time_zone",
+  "mariadb.variables.version",
+  "mariadb.variables.version_ssl_library",
+  "os",
+  "os.crypto_fips_enabled",
+  "os.openssl_fips_provider_active",
+  "os.pam_mariadb_config_present",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

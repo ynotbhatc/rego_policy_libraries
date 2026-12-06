@@ -2,7 +2,7 @@
 
 > **Generated** — do not edit by hand. Refresh with `python3 scripts/coverage_report.py > COVERAGE.md`
 
-**1000 of 1083 policy files have tests (92%).** 1757 test files, 83 policies still uncovered.
+**1045 of 1232 policy files have tests (85%).** 1814 test files, 187 policies still uncovered.
 
 ## How far each framework has been validated
 
@@ -14,7 +14,7 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
   covers a subset of the benchmark; the evidence column says what is missing.
 - **experimental**: generated or new, not yet run on real evidence. Treat its results as unverified.
 
-**202 framework keys: 4 validated, 6 partial, 192 experimental.**
+**261 framework keys: 4 validated, 6 partial, 251 experimental.**
 
 | framework key | label | modules | evidence |
 |---|---|---|---|
@@ -177,11 +177,47 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `sentinel_terraform` | experimental |  |  |
 | `soc2` | experimental |  |  |
 | `sox` | experimental |  |  |
+| `stig.active_directory_domain` | experimental (unlabelled) |  |  |
+| `stig.active_directory_forest` | experimental (unlabelled) |  |  |
+| `stig.almalinux_9` | experimental (unlabelled) |  |  |
 | `stig.amazon_linux_2023` | experimental |  |  |
+| `stig.ansible_automation_controller_as` | experimental (unlabelled) |  |  |
+| `stig.ansible_automation_controller_ws` | experimental (unlabelled) |  |  |
 | `stig.apache_2_4_unix` | experimental |  |  |
+| `stig.apache_tomcat_9` | experimental (unlabelled) |  |  |
+| `stig.apple_macos_26` | experimental (unlabelled) |  |  |
+| `stig.cisco_asa_firewall` | experimental (unlabelled) |  |  |
+| `stig.cisco_asa_ips` | experimental (unlabelled) |  |  |
+| `stig.cisco_asa_ndm` | experimental (unlabelled) |  |  |
+| `stig.cisco_asa_vpn` | experimental (unlabelled) |  |  |
 | `stig.cisco_ios_xe_router` | experimental |  |  |
+| `stig.cisco_nx_os_switch_l2s` | experimental (unlabelled) |  |  |
+| `stig.cisco_nx_os_switch_ndm` | experimental (unlabelled) |  |  |
+| `stig.cisco_nx_os_switch_rtr` | experimental (unlabelled) |  |  |
+| `stig.f5_big_ip_tmos_alg` | experimental (unlabelled) |  |  |
+| `stig.f5_big_ip_tmos_dns` | experimental (unlabelled) |  |  |
+| `stig.f5_big_ip_tmos_fw` | experimental (unlabelled) |  |  |
+| `stig.f5_big_ip_tmos_ndm` | experimental (unlabelled) |  |  |
+| `stig.f5_big_ip_tmos_vpn` | experimental (unlabelled) |  |  |
+| `stig.google_chrome` | experimental (unlabelled) |  |  |
+| `stig.iis_10_server` | experimental (unlabelled) |  |  |
+| `stig.iis_10_site` | experimental (unlabelled) |  |  |
+| `stig.jboss_eap_6_3` | experimental (unlabelled) |  |  |
+| `stig.juniper_ex_switches_l2s` | experimental (unlabelled) |  |  |
+| `stig.juniper_ex_switches_ndm` | experimental (unlabelled) |  |  |
+| `stig.juniper_ex_switches_rtr` | experimental (unlabelled) |  |  |
+| `stig.juniper_router_ndm` | experimental (unlabelled) |  |  |
+| `stig.juniper_router_rtr` | experimental (unlabelled) |  |  |
+| `stig.juniper_srx_sg_alg` | experimental (unlabelled) |  |  |
+| `stig.juniper_srx_sg_idps` | experimental (unlabelled) |  |  |
+| `stig.juniper_srx_sg_ndm` | experimental (unlabelled) |  |  |
+| `stig.juniper_srx_sg_vpn` | experimental (unlabelled) |  |  |
 | `stig.kubernetes` | experimental |  |  |
+| `stig.mariadb_enterprise_10` | experimental (unlabelled) |  |  |
+| `stig.microsoft_edge` | experimental (unlabelled) |  |  |
+| `stig.mongodb_enterprise_7` | experimental (unlabelled) |  |  |
 | `stig.ms_sql_2016` | experimental |  |  |
+| `stig.office_365_proplus` | experimental (unlabelled) |  |  |
 | `stig.openshift_4` | experimental |  |  |
 | `stig.oracle_database_19c` | experimental |  |  |
 | `stig.oracle_linux_8` | experimental |  |  |
@@ -200,11 +236,34 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `stig.windows_server_2019` | experimental |  |  |
 | `stig.windows_server_2022` | experimental |  |  |
 | `stig.windows_server_2025` | experimental |  |  |
+| `stig.windows_server_dns` | experimental (unlabelled) |  |  |
 | `stig_amazon_linux_2023` | experimental |  |  |
+| `stig_ansible_automation_controller_as` | experimental (unlabelled) |  |  |
+| `stig_ansible_automation_controller_ws` | experimental (unlabelled) |  |  |
 | `stig_apache_2_4` | experimental |  |  |
+| `stig_apache_tomcat_9` | experimental (unlabelled) |  |  |
+| `stig_apple_macos_26` | experimental (unlabelled) |  |  |
 | `stig_cisco_ios_xe_router` | experimental |  |  |
+| `stig_f5_big_ip_tmos_alg` | experimental (unlabelled) |  |  |
+| `stig_f5_big_ip_tmos_dns` | experimental (unlabelled) |  |  |
+| `stig_f5_big_ip_tmos_fw` | experimental (unlabelled) |  |  |
+| `stig_f5_big_ip_tmos_ndm` | experimental (unlabelled) |  |  |
+| `stig_f5_big_ip_tmos_vpn` | experimental (unlabelled) |  |  |
+| `stig_google_chrome` | experimental (unlabelled) |  |  |
+| `stig_jboss_eap_6_3` | experimental (unlabelled) |  |  |
+| `stig_juniper_ex_switches_l2s` | experimental (unlabelled) |  |  |
+| `stig_juniper_ex_switches_ndm` | experimental (unlabelled) |  |  |
+| `stig_juniper_ex_switches_rtr` | experimental (unlabelled) |  |  |
+| `stig_juniper_router_ndm` | experimental (unlabelled) |  |  |
+| `stig_juniper_router_rtr` | experimental (unlabelled) |  |  |
+| `stig_juniper_srx_sg_alg` | experimental (unlabelled) |  |  |
+| `stig_juniper_srx_sg_idps` | experimental (unlabelled) |  |  |
+| `stig_juniper_srx_sg_ndm` | experimental (unlabelled) |  |  |
+| `stig_juniper_srx_sg_vpn` | experimental (unlabelled) |  |  |
 | `stig_kubernetes` | experimental |  |  |
+| `stig_microsoft_edge` | experimental (unlabelled) |  |  |
 | `stig_ms_sql_2016` | experimental |  |  |
+| `stig_office_365_proplus` | experimental (unlabelled) |  |  |
 | `stig_openshift_4` | experimental |  |  |
 | `stig_postgresql_16` | experimental |  |  |
 | `stig_rhel8` | experimental |  |  |
@@ -240,8 +299,8 @@ took so two people do not write the same test.
 
 | area | policies without tests |
 |---|---|
+| `benchmarks/stig` | 124 |
 | `benchmarks/cis` | 35 |
-| `benchmarks/stig` | 20 |
 | `frameworks/federal` | 8 |
 | `benchmarks/sap` | 4 |
 | `frameworks/privacy` | 3 |
@@ -448,9 +507,54 @@ took so two people do not write the same test.
 
 </details>
 
+<details><summary><code>benchmarks/stig/active_directory_domain</code> — 2 file(s)</summary>
+
+- `core.rego`
+- `stig_active_directory_domain_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/active_directory_forest</code> — 2 file(s)</summary>
+
+- `core.rego`
+- `stig_active_directory_forest_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/almalinux_9</code> — 10 file(s)</summary>
+
+- `account_auth.rego`
+- `audit_logging.rego`
+- `configuration_management.rego`
+- `file_permissions.rego`
+- `network.rego`
+- `pki_crypto.rego`
+- `services.rego`
+- `software_integrity.rego`
+- `ssh_config.rego`
+- `stig_almalinux_9_complete.rego`
+
+</details>
+
 <details><summary><code>benchmarks/stig/amazon_linux_2023</code> — 1 file(s)</summary>
 
 - `stig_amazon_linux_2023_key_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/ansible_automation_controller_as</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_ansible_automation_controller_as_key_main.rego`
+- `stig_ansible_automation_controller_as_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/ansible_automation_controller_ws</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_ansible_automation_controller_ws_key_main.rego`
+- `stig_ansible_automation_controller_ws_main.rego`
 
 </details>
 
@@ -460,9 +564,216 @@ took so two people do not write the same test.
 
 </details>
 
+<details><summary><code>benchmarks/stig/apache_tomcat_9</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_apache_tomcat_9_key_main.rego`
+- `stig_apache_tomcat_9_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/apple_macos_26</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_apple_macos_26_key_main.rego`
+- `stig_apple_macos_26_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/cisco_asa_firewall</code> — 2 file(s)</summary>
+
+- `core.rego`
+- `stig_cisco_asa_firewall_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/cisco_asa_ips</code> — 2 file(s)</summary>
+
+- `core.rego`
+- `stig_cisco_asa_ips_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/cisco_asa_ndm</code> — 2 file(s)</summary>
+
+- `core.rego`
+- `stig_cisco_asa_ndm_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/cisco_asa_vpn</code> — 2 file(s)</summary>
+
+- `core.rego`
+- `stig_cisco_asa_vpn_main.rego`
+
+</details>
+
 <details><summary><code>benchmarks/stig/cisco_ios_xe_router</code> — 1 file(s)</summary>
 
 - `stig_cisco_ios_xe_router_key_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/cisco_nx_os_switch_l2s</code> — 2 file(s)</summary>
+
+- `core.rego`
+- `stig_cisco_nx_os_switch_l2s_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/cisco_nx_os_switch_ndm</code> — 2 file(s)</summary>
+
+- `core.rego`
+- `stig_cisco_nx_os_switch_ndm_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/cisco_nx_os_switch_rtr</code> — 2 file(s)</summary>
+
+- `core.rego`
+- `stig_cisco_nx_os_switch_rtr_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/f5_big_ip_tmos_alg</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_f5_big_ip_tmos_alg_key_main.rego`
+- `stig_f5_big_ip_tmos_alg_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/f5_big_ip_tmos_dns</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_f5_big_ip_tmos_dns_key_main.rego`
+- `stig_f5_big_ip_tmos_dns_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/f5_big_ip_tmos_fw</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_f5_big_ip_tmos_fw_key_main.rego`
+- `stig_f5_big_ip_tmos_fw_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/f5_big_ip_tmos_ndm</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_f5_big_ip_tmos_ndm_key_main.rego`
+- `stig_f5_big_ip_tmos_ndm_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/f5_big_ip_tmos_vpn</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_f5_big_ip_tmos_vpn_key_main.rego`
+- `stig_f5_big_ip_tmos_vpn_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/google_chrome</code> — 3 file(s)</summary>
+
+- `lib.rego`
+- `stig_google_chrome_key_main.rego`
+- `stig_google_chrome_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/iis_10_server</code> — 2 file(s)</summary>
+
+- `core.rego`
+- `stig_iis_10_server_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/iis_10_site</code> — 2 file(s)</summary>
+
+- `core.rego`
+- `stig_iis_10_site_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/jboss_eap_6_3</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_jboss_eap_6_3_key_main.rego`
+- `stig_jboss_eap_6_3_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/juniper_ex_switches_l2s</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_juniper_ex_switches_l2s_key_main.rego`
+- `stig_juniper_ex_switches_l2s_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/juniper_ex_switches_ndm</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_juniper_ex_switches_ndm_key_main.rego`
+- `stig_juniper_ex_switches_ndm_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/juniper_ex_switches_rtr</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_juniper_ex_switches_rtr_key_main.rego`
+- `stig_juniper_ex_switches_rtr_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/juniper_router_ndm</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_juniper_router_ndm_key_main.rego`
+- `stig_juniper_router_ndm_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/juniper_router_rtr</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_juniper_router_rtr_key_main.rego`
+- `stig_juniper_router_rtr_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/juniper_srx_sg_alg</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_juniper_srx_sg_alg_key_main.rego`
+- `stig_juniper_srx_sg_alg_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/juniper_srx_sg_idps</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_juniper_srx_sg_idps_key_main.rego`
+- `stig_juniper_srx_sg_idps_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/juniper_srx_sg_ndm</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_juniper_srx_sg_ndm_key_main.rego`
+- `stig_juniper_srx_sg_ndm_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/juniper_srx_sg_vpn</code> — 3 file(s)</summary>
+
+- `core.rego`
+- `stig_juniper_srx_sg_vpn_key_main.rego`
+- `stig_juniper_srx_sg_vpn_main.rego`
 
 </details>
 
@@ -472,9 +783,39 @@ took so two people do not write the same test.
 
 </details>
 
+<details><summary><code>benchmarks/stig/mariadb_enterprise_10</code> — 2 file(s)</summary>
+
+- `core.rego`
+- `stig_mariadb_enterprise_10_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/microsoft_edge</code> — 3 file(s)</summary>
+
+- `lib.rego`
+- `stig_microsoft_edge_key_main.rego`
+- `stig_microsoft_edge_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/mongodb_enterprise_7</code> — 2 file(s)</summary>
+
+- `core.rego`
+- `stig_mongodb_enterprise_7_main.rego`
+
+</details>
+
 <details><summary><code>benchmarks/stig/ms_sql_2016</code> — 1 file(s)</summary>
 
 - `stig_ms_sql_2016_key_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/office_365_proplus</code> — 3 file(s)</summary>
+
+- `lib.rego`
+- `stig_office_365_proplus_key_main.rego`
+- `stig_office_365_proplus_main.rego`
 
 </details>
 
@@ -555,6 +896,13 @@ took so two people do not write the same test.
 <details><summary><code>benchmarks/stig/windows_server_2025</code> — 1 file(s)</summary>
 
 - `stig_windows_server_2025_key_main.rego`
+
+</details>
+
+<details><summary><code>benchmarks/stig/windows_server_dns</code> — 2 file(s)</summary>
+
+- `core.rego`
+- `stig_windows_server_dns_main.rego`
 
 </details>
 

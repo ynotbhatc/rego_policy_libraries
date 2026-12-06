@@ -5,6 +5,15 @@
 #   framework: stig_google_chrome
 #   source: disa
 #   domains: [windows, endpoint]
+#   coverage:
+#     checks: 46
+#     cited: 46
+#     density: sized
+#     basis: size
+#     tested: true
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.google_chrome.rules
 
 # DISA STIG — Google Chrome Current Windows Security Technical Implementation Guide

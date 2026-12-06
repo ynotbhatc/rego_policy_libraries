@@ -5,6 +5,15 @@
 #   framework: stig_windows_server_dns
 #   source: disa
 #   domains: [windows, network]
+#   coverage:
+#     checks: 80
+#     cited: 80
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.windows_server_dns.core
 
 # DISA STIG — Microsoft Windows Server Domain Name System (DNS) Security Technical Implementation Guide

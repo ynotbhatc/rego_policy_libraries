@@ -14,6 +14,15 @@
 #   framework: stig_apache_tomcat_9
 #   source: disa
 #   domains: [web-server, linux]
+#   coverage:
+#     checks: 0
+#     cited: 0
+#     density: orchestrator
+#     basis: role
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.apache_tomcat_9.main
 
 import data.stig.apache_tomcat_9

@@ -15,11 +15,11 @@
  "mapping": {
   "label_is_800_53_controls": 75,
   "nist_module_controls_mapped": 546,
-  "stig_catalog_controls": 1930,
-  "stig_catalog_controls_not_in_map": 335,
-  "stig_controls_mapped": 1595,
-  "stig_map_rules": 4610,
-  "stig_map_rules_without_catalog_control": 3015,
+  "stig_catalog_controls": 4230,
+  "stig_catalog_controls_not_in_map": 452,
+  "stig_controls_mapped": 3778,
+  "stig_map_rules": 6803,
+  "stig_map_rules_without_catalog_control": 3034,
   "nist_ids_with_a_check": 548
  },
  "baselines": {

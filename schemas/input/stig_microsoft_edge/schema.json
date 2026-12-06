@@ -1,0 +1,722 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig_microsoft_edge/schema.json",
+ "title": "Input facts for stig_microsoft_edge",
+ "description": "Facts the module in benchmarks/stig/microsoft_edge/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig_microsoft_edge",
+ "x-entrypoint": "data.stig_microsoft_edge.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/microsoft_edge/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.microsoft_edge_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in rules.rego.",
+   "type": "object",
+   "properties": {
+    "edge_00_000004_allowlist_entries_approved": {
+     "description": "Read in rules.rego."
+    },
+    "edge_00_000039_allowlist_entries_approved": {
+     "description": "Read in rules.rego."
+    },
+    "edge_00_000042_allowlist_entries_approved": {
+     "description": "Read in rules.rego."
+    },
+    "edge_00_000064_allowlist_entries_approved": {
+     "description": "Read in rules.rego."
+    },
+    "system_on_siprnet": {
+     "description": "Read in rules.rego."
+    }
+   }
+  },
+  "edge": {
+   "description": "Read in rules.rego.",
+   "type": "object",
+   "properties": {
+    "oldest_supported_source": {
+     "description": "Read in rules.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "Microsoft published release and support data (example)"
+     ]
+    },
+    "oldest_supported_version": {
+     "description": "Read in rules.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "130.0.6723.0"
+     ]
+    },
+    "version": {
+     "description": "Read in rules.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "131.0.6778.86"
+     ]
+    }
+   }
+  },
+  "registry": {
+   "description": "Read in lib.rego, rules.rego.",
+   "type": "object",
+   "properties": {
+    "HKLM\\software\\policies\\microsoft\\edge": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "AllowDeletingBrowserHistory": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "AlternateErrorPagesEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "AuthSchemes": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "ntlm,negotiate"
+         ]
+        },
+        "AutofillAddressEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "AutofillCreditCardEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "AutoplayAllowed": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "BackgroundModeEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "BrowserGuestModeEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "BuiltInDnsClientEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "ComposeInlineEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "ConfigureFriendlyURLFormat": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "ConfigureShare": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "DefaultCookiesSetting": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          4
+         ]
+        },
+        "DefaultGeolocationSetting": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "DefaultPopupsSetting": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "DefaultWebBluetoothGuardSetting": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "DefaultWebUsbGuardSetting": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "DeveloperToolsAvailability": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "DownloadRestrictions": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "EdgeCollectionsEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "EnableMediaRouter": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "EnableOnlineRevocationChecks": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "HubsSidebarEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "ImportAutofillFormData": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "ImportBrowserSettings": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "ImportCookies": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "ImportExtensions": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "ImportHistory": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "ImportHomepage": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "ImportOpenTabs": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "ImportPaymentInfo": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "ImportSavedPasswords": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "ImportSearchEngine": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "ImportShortcuts": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "InPrivateModeAvailability": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "ManagedSearchEngines": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "[{\"allow_search_engine_discovery\": false}, {\"is_default\": true, \"name\": \"Example\", \"keyword\": \"example\", \"search_url\": \"https://search.example.com/search?q={searchTerms}\"}]"
+         ]
+        },
+        "MicrosoftEditorProofingEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "NetworkPredictionOptions": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "PasswordManagerEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "PaymentMethodQueryEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "PersonalizationReportingEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "PreventSmartScreenPromptOverride": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "PreventSmartScreenPromptOverrideForFiles": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "PromptForDownloadLocation": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "ProxySettings": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "{\"ProxyMode\": \"system\"}"
+         ]
+        },
+        "QuicAllowed": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "RelaunchNotification": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "SearchSuggestEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "SitePerProcess": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "SmartScreenEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "SmartScreenPuaEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "SyncDisabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "TrackingPrevention": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          2
+         ]
+        },
+        "UserFeedbackAllowed": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        },
+        "VisualSearchEnabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          0
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\policies\\microsoft\\edge\\autoplayallowlist": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      }
+     }
+    },
+    "HKLM\\software\\policies\\microsoft\\edge\\extensioninstallallowlist": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      }
+     }
+    },
+    "HKLM\\software\\policies\\microsoft\\edge\\extensioninstallblocklist": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "values": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "*"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "HKLM\\software\\policies\\microsoft\\edge\\popupsallowedforurls": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      }
+     }
+    },
+    "HKLM\\software\\policies\\microsoft\\edge\\smartscreenallowlistdomains": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      }
+     }
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_microsoft_edge_complete.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "host01.example.com"
+     ]
+    }
+   }
+  },
+  "user_hives": {
+   "description": "Read in lib.rego."
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.edge_00_000004_allowlist_entries_approved",
+  "attest.edge_00_000039_allowlist_entries_approved",
+  "attest.edge_00_000042_allowlist_entries_approved",
+  "attest.edge_00_000064_allowlist_entries_approved",
+  "attest.system_on_siprnet",
+  "edge",
+  "edge.oldest_supported_source",
+  "edge.oldest_supported_version",
+  "edge.version",
+  "registry",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"]",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].exists",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.AllowDeletingBrowserHistory",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.AlternateErrorPagesEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.AuthSchemes",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.AutofillAddressEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.AutofillCreditCardEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.AutoplayAllowed",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.BackgroundModeEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.BrowserGuestModeEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.BuiltInDnsClientEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ComposeInlineEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ConfigureFriendlyURLFormat",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ConfigureShare",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.DefaultCookiesSetting",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.DefaultGeolocationSetting",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.DefaultPopupsSetting",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.DefaultWebBluetoothGuardSetting",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.DefaultWebUsbGuardSetting",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.DeveloperToolsAvailability",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.DownloadRestrictions",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.EdgeCollectionsEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.EnableMediaRouter",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.EnableOnlineRevocationChecks",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.HubsSidebarEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ImportAutofillFormData",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ImportBrowserSettings",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ImportCookies",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ImportExtensions",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ImportHistory",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ImportHomepage",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ImportOpenTabs",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ImportPaymentInfo",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ImportSavedPasswords",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ImportSearchEngine",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ImportShortcuts",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.InPrivateModeAvailability",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ManagedSearchEngines",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.MicrosoftEditorProofingEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.NetworkPredictionOptions",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.PasswordManagerEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.PaymentMethodQueryEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.PersonalizationReportingEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.PreventSmartScreenPromptOverride",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.PreventSmartScreenPromptOverrideForFiles",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.PromptForDownloadLocation",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.ProxySettings",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.QuicAllowed",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.RelaunchNotification",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.SearchSuggestEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.SitePerProcess",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.SmartScreenEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.SmartScreenPuaEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.SyncDisabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.TrackingPrevention",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.UserFeedbackAllowed",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\"].values.VisualSearchEnabled",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\\autoplayallowlist\"]",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\\autoplayallowlist\"].exists",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\\extensioninstallallowlist\"]",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\\extensioninstallallowlist\"].exists",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\\extensioninstallblocklist\"]",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\\extensioninstallblocklist\"].exists",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\\extensioninstallblocklist\"].values",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\\extensioninstallblocklist\"].values[\"1\"]",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\\popupsallowedforurls\"]",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\\popupsallowedforurls\"].exists",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\\smartscreenallowlistdomains\"]",
+  "registry[\"HKLM\\software\\policies\\microsoft\\edge\\smartscreenallowlistdomains\"].exists",
+  "system_info",
+  "system_info.hostname",
+  "user_hives"
+ ]
+}

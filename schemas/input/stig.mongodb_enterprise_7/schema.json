@@ -1,0 +1,1070 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.mongodb_enterprise_7/schema.json",
+ "title": "Input facts for stig.mongodb_enterprise_7",
+ "description": "Facts the module in benchmarks/stig/mongodb_enterprise_7/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.mongodb_enterprise_7",
+ "x-entrypoint": "data.stig.mongodb_enterprise_7.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/mongodb_enterprise_7/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.mongodb_enterprise_7_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "mongodb_application_error_messages_minimal": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_application_users_lack_getlog": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_at_rest_encryption_method_documented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_at_rest_encryption_outside_mongodb": {
+     "description": "Read in core.rego."
+    },
+    "mongodb_audit_filter_valid_and_meets_site_policy": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_audit_offloaded_to_central_log_management": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_audit_volume_75_percent_alert": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_audit_volume_realtime_alert": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_certificates_issued_by_dod_approved_ca": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_cli_password_tools_documented_approved_and_users_trained": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_collection_validators_match_application_requirements": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_configured_per_dod_guidance": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_dbowner_holders_authorized": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_deployed_unclassified": {
+     "description": "Read in core.rego."
+    },
+    "mongodb_development_only_system": {
+     "description": "Read in core.rego."
+    },
+    "mongodb_directories_contain_only_mongodb_content": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_interface_isolation_not_required": {
+     "description": "Read in core.rego."
+    },
+    "mongodb_no_audit_storage_exhaustion_incidents": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_no_collection_schema_validation_requirement": {
+     "description": "Read in core.rego."
+    },
+    "mongodb_no_data_requiring_at_rest_protection": {
+     "description": "Read in core.rego."
+    },
+    "mongodb_no_strict_transmission_integrity_requirement": {
+     "description": "Read in core.rego."
+    },
+    "mongodb_nonadmin_user_roles_per_documentation": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_nonorganizational_user_roles_appropriate": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_org_auth_without_ldap_mandate": {
+     "description": "Read in core.rego."
+    },
+    "mongodb_os_limits_connections": {
+     "description": "Read in core.rego."
+    },
+    "mongodb_ppsm_prohibited_protocols_disabled": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_production_data_transfer_controlled": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_rbac_denial_test_passed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_role_privileges_match_documentation": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_security_labeling_implemented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_security_labeling_not_required": {
+     "description": "Read in core.rego."
+    },
+    "mongodb_security_updates_within_policy": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_session_termination_per_documentation": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_software_change_monitoring_in_place": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_structure_modifying_roles_restricted": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_user_and_admin_functionality_separated": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_users_members_of_authorized_organizations": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_version_not_end_of_life": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "mongodb_x509_subject_maps_to_single_user": {
+     "description": "Read in core.rego."
+    }
+   }
+  },
+  "mongodb": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "admin_db_users": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "authenticationRestrictions": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "clientSource": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "127.0.0.1"
+            ]
+           },
+           "examples": [
+            [
+             "127.0.0.1"
+            ]
+           ]
+          },
+          "serverAddress": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "127.0.0.1"
+            ]
+           },
+           "examples": [
+            [
+             "127.0.0.1"
+            ]
+           ]
+          }
+         }
+        }
+       },
+       "db": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "admin"
+        ]
+       },
+       "roles": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "db": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "admin"
+           ]
+          },
+          "role": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "root"
+           ]
+          }
+         }
+        }
+       },
+       "user": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "admin0"
+        ]
+       }
+      }
+     }
+    },
+    "auth_schema_version": {
+     "description": "Read in core.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      5
+     ]
+    },
+    "cmdline_opts": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "net": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "tls": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "FIPSMode": {
+           "description": "Read in core.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
+          }
+         }
+        }
+       }
+      },
+      "security": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "redactClientLogData": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      }
+     }
+    },
+    "collection_status": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "admin_db_users": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ok"
+       ]
+      },
+      "data_dir_entries": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ok"
+       ]
+      }
+     }
+    },
+    "config": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "auditLog": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "destination": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "syslog"
+         ]
+        }
+       }
+      },
+      "net": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "maxIncomingConnections": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          500
+         ]
+        },
+        "tls": {
+         "description": "Read in core.rego.",
+         "type": "object",
+         "properties": {
+          "CAFile": {
+           "description": "Read in core.rego.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "/etc/ssl/mongodbca.pem"
+           ]
+          },
+          "FIPSMode": {
+           "description": "Read in core.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
+          },
+          "allowConnectionsWithoutCertificates": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            false
+           ]
+          },
+          "allowInvalidCertificates": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            false
+           ]
+          },
+          "certificateKeyFile": {
+           "description": "Read in core.rego.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "/etc/ssl/mongodb.pem"
+           ]
+          },
+          "mode": {
+           "description": "Read in core.rego.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "requireTLS"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "security": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "authorization": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "enabled"
+         ]
+        },
+        "javascriptEnabled": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "kmip": {
+         "description": "Read in core.rego.",
+         "type": "object",
+         "properties": {
+          "clientCertificateFile": {
+           "description": "Read in core.rego.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "/etc/ssl/kmip-client.pem"
+           ]
+          },
+          "clientCertificateSelector": {
+           "description": "Read in core.rego."
+          },
+          "port": {
+           "description": "Read in core.rego.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "5696"
+           ]
+          },
+          "serverCAFile": {
+           "description": "Read in core.rego.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "/etc/ssl/kmip-ca.pem"
+           ]
+          },
+          "serverName": {
+           "description": "Read in core.rego.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "kmip.example.com"
+           ]
+          }
+         }
+        },
+        "ldap": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "servers": {
+           "description": "Read in core.rego.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "ldap.example.com"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "setParameter": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "auditAuthorizationSuccess": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "authenticationMechanisms": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "SCRAM-SHA-256"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "files": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "audit_log_dir": {
+       "description": "Read in core.rego."
+      },
+      "config": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "mongod"
+         ]
+        },
+        "mode": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0600"
+         ]
+        },
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "mongod"
+         ]
+        },
+        "path": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/etc/mongod.conf"
+         ]
+        }
+       }
+      },
+      "data_dir": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "mongod"
+         ]
+        },
+        "mode": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0755"
+         ]
+        },
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "mongod"
+         ]
+        },
+        "path": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/var/lib/mongo"
+         ]
+        }
+       }
+      },
+      "data_dir_entries": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "group": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "mongod"
+          ]
+         },
+         "mode": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "0700"
+          ]
+         },
+         "owner": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "mongod"
+          ]
+         },
+         "path": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "/var/lib/mongo/journal"
+          ]
+         },
+         "type": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "directory"
+          ]
+         }
+        }
+       }
+      },
+      "tls_ca_file": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "mongod"
+         ]
+        },
+        "mode": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0600"
+         ]
+        },
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "mongod"
+         ]
+        },
+        "path": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/etc/ssl/mongodbca.pem"
+         ]
+        }
+       }
+      },
+      "tls_certificate_key_file": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "mongod"
+         ]
+        },
+        "mode": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0600"
+         ]
+        },
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "mongod"
+         ]
+        },
+        "path": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/etc/ssl/mongodb.pem"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "package": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "installed_via_package_manager": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "server_status": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "encryptionAtRest": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "encryptionCipherMode": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "AES256-GCM"
+         ]
+        },
+        "encryptionEnabled": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "encryptionKeyId": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "kmip-key-01"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "where_js_rejected": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in core.rego."
+   },
+   "x-variable-key": "<field>"
+  },
+  "os": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "crypto_fips_enabled": {
+     "description": "Read in core.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1
+     ]
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_mongodb_enterprise_7_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.mongodb_application_error_messages_minimal",
+  "attest.mongodb_application_users_lack_getlog",
+  "attest.mongodb_at_rest_encryption_method_documented",
+  "attest.mongodb_at_rest_encryption_outside_mongodb",
+  "attest.mongodb_audit_filter_valid_and_meets_site_policy",
+  "attest.mongodb_audit_offloaded_to_central_log_management",
+  "attest.mongodb_audit_volume_75_percent_alert",
+  "attest.mongodb_audit_volume_realtime_alert",
+  "attest.mongodb_certificates_issued_by_dod_approved_ca",
+  "attest.mongodb_cli_password_tools_documented_approved_and_users_trained",
+  "attest.mongodb_collection_validators_match_application_requirements",
+  "attest.mongodb_configured_per_dod_guidance",
+  "attest.mongodb_dbowner_holders_authorized",
+  "attest.mongodb_deployed_unclassified",
+  "attest.mongodb_development_only_system",
+  "attest.mongodb_directories_contain_only_mongodb_content",
+  "attest.mongodb_interface_isolation_not_required",
+  "attest.mongodb_no_audit_storage_exhaustion_incidents",
+  "attest.mongodb_no_collection_schema_validation_requirement",
+  "attest.mongodb_no_data_requiring_at_rest_protection",
+  "attest.mongodb_no_strict_transmission_integrity_requirement",
+  "attest.mongodb_nonadmin_user_roles_per_documentation",
+  "attest.mongodb_nonorganizational_user_roles_appropriate",
+  "attest.mongodb_org_auth_without_ldap_mandate",
+  "attest.mongodb_os_limits_connections",
+  "attest.mongodb_ppsm_prohibited_protocols_disabled",
+  "attest.mongodb_production_data_transfer_controlled",
+  "attest.mongodb_rbac_denial_test_passed",
+  "attest.mongodb_role_privileges_match_documentation",
+  "attest.mongodb_security_labeling_implemented",
+  "attest.mongodb_security_labeling_not_required",
+  "attest.mongodb_security_updates_within_policy",
+  "attest.mongodb_session_termination_per_documentation",
+  "attest.mongodb_software_change_monitoring_in_place",
+  "attest.mongodb_structure_modifying_roles_restricted",
+  "attest.mongodb_user_and_admin_functionality_separated",
+  "attest.mongodb_users_members_of_authorized_organizations",
+  "attest.mongodb_version_not_end_of_life",
+  "attest.mongodb_x509_subject_maps_to_single_user",
+  "mongodb",
+  "mongodb.admin_db_users",
+  "mongodb.admin_db_users[].authenticationRestrictions",
+  "mongodb.admin_db_users[].authenticationRestrictions[].clientSource",
+  "mongodb.admin_db_users[].authenticationRestrictions[].serverAddress",
+  "mongodb.admin_db_users[].db",
+  "mongodb.admin_db_users[].roles",
+  "mongodb.admin_db_users[].roles[].db",
+  "mongodb.admin_db_users[].roles[].role",
+  "mongodb.admin_db_users[].user",
+  "mongodb.auth_schema_version",
+  "mongodb.cmdline_opts",
+  "mongodb.cmdline_opts.net",
+  "mongodb.cmdline_opts.net.tls",
+  "mongodb.cmdline_opts.net.tls.FIPSMode",
+  "mongodb.cmdline_opts.security",
+  "mongodb.cmdline_opts.security.redactClientLogData",
+  "mongodb.collection_status",
+  "mongodb.collection_status.admin_db_users",
+  "mongodb.collection_status.data_dir_entries",
+  "mongodb.config",
+  "mongodb.config.auditLog",
+  "mongodb.config.auditLog.destination",
+  "mongodb.config.net",
+  "mongodb.config.net.maxIncomingConnections",
+  "mongodb.config.net.tls",
+  "mongodb.config.net.tls.CAFile",
+  "mongodb.config.net.tls.FIPSMode",
+  "mongodb.config.net.tls.allowConnectionsWithoutCertificates",
+  "mongodb.config.net.tls.allowInvalidCertificates",
+  "mongodb.config.net.tls.certificateKeyFile",
+  "mongodb.config.net.tls.mode",
+  "mongodb.config.security",
+  "mongodb.config.security.authorization",
+  "mongodb.config.security.javascriptEnabled",
+  "mongodb.config.security.kmip",
+  "mongodb.config.security.kmip.clientCertificateFile",
+  "mongodb.config.security.kmip.clientCertificateSelector",
+  "mongodb.config.security.kmip.port",
+  "mongodb.config.security.kmip.serverCAFile",
+  "mongodb.config.security.kmip.serverName",
+  "mongodb.config.security.ldap",
+  "mongodb.config.security.ldap.servers",
+  "mongodb.config.setParameter",
+  "mongodb.config.setParameter.auditAuthorizationSuccess",
+  "mongodb.config.setParameter.authenticationMechanisms",
+  "mongodb.files",
+  "mongodb.files.audit_log_dir",
+  "mongodb.files.config",
+  "mongodb.files.config.group",
+  "mongodb.files.config.mode",
+  "mongodb.files.config.owner",
+  "mongodb.files.config.path",
+  "mongodb.files.data_dir",
+  "mongodb.files.data_dir.group",
+  "mongodb.files.data_dir.mode",
+  "mongodb.files.data_dir.owner",
+  "mongodb.files.data_dir.path",
+  "mongodb.files.data_dir_entries",
+  "mongodb.files.data_dir_entries[].group",
+  "mongodb.files.data_dir_entries[].mode",
+  "mongodb.files.data_dir_entries[].owner",
+  "mongodb.files.data_dir_entries[].path",
+  "mongodb.files.data_dir_entries[].type",
+  "mongodb.files.tls_ca_file",
+  "mongodb.files.tls_ca_file.group",
+  "mongodb.files.tls_ca_file.mode",
+  "mongodb.files.tls_ca_file.owner",
+  "mongodb.files.tls_ca_file.path",
+  "mongodb.files.tls_certificate_key_file",
+  "mongodb.files.tls_certificate_key_file.group",
+  "mongodb.files.tls_certificate_key_file.mode",
+  "mongodb.files.tls_certificate_key_file.owner",
+  "mongodb.files.tls_certificate_key_file.path",
+  "mongodb.package",
+  "mongodb.package.installed_via_package_manager",
+  "mongodb.server_status",
+  "mongodb.server_status.encryptionAtRest",
+  "mongodb.server_status.encryptionAtRest.encryptionCipherMode",
+  "mongodb.server_status.encryptionAtRest.encryptionEnabled",
+  "mongodb.server_status.encryptionAtRest.encryptionKeyId",
+  "mongodb.where_js_rejected",
+  "os",
+  "os.crypto_fips_enabled",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

@@ -9,6 +9,15 @@
 #   framework: stig_google_chrome
 #   source: disa
 #   domains: [windows, endpoint]
+#   coverage:
+#     checks: 0
+#     cited: 0
+#     density: orchestrator
+#     basis: role
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.google_chrome.main
 
 import data.stig.google_chrome

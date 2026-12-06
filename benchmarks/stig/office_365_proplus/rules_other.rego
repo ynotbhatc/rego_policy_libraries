@@ -5,6 +5,15 @@
 #   framework: stig_office_365_proplus
 #   source: disa
 #   domains: [windows, m365]
+#   coverage:
+#     checks: 18
+#     cited: 18
+#     density: sized
+#     basis: size
+#     tested: true
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.office_365_proplus.rules_other
 
 # DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide

@@ -5,6 +5,15 @@
 #   framework: stig_f5_big_ip_tmos_dns
 #   source: disa
 #   domains: [network]
+#   coverage:
+#     checks: 12
+#     cited: 12
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.f5_big_ip_tmos_dns.core
 
 # DISA STIG — F5 BIG-IP TMOS DNS Security Technical Implementation Guide

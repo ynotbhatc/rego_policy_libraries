@@ -1,0 +1,1586 @@
+{
+ "catalog": {
+  "uuid": "50de0b9b-74a7-5158-9a3e-922ba2d3cd28",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_cisco_nx_os_switch_ndm (DISA STIG — Cisco NX OS Switch NDM Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_cisco_nx_os_switch_ndm"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_cisco_nx_os_switch_ndm-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Cisco NX OS Switch NDM Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.cisco_nx_os_switch_ndm.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/cisco_nx_os_switch_ndm/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000010",
+      "title": "The Cisco switch must be configured to limit the number of concurrent management sessions to an organization-defined number.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000010_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to limit the number of concurrent management sessions to an organization-defined number."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000090",
+      "title": "The Cisco switch must be configured to automatically audit account creation.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000090_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to automatically audit account creation."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000100",
+      "title": "The Cisco switch must be configured to automatically audit account modification.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000100_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to automatically audit account modification."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000110",
+      "title": "The Cisco switch must be configured to automatically audit account disabling actions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000110_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to automatically audit account disabling actions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000120",
+      "title": "The Cisco switch must be configured to automatically audit account removal actions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000120_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to automatically audit account removal actions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000140",
+      "title": "The Cisco switch must be configured to enforce approved authorizations for controlling the flow of management information within the device based on control policies.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000140_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to enforce approved authorizations for controlling the flow of management information within the device based on control policies."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000150",
+      "title": "The Cisco switch must be configured to enforce the limit of three consecutive invalid logon attempts, after which time it must disconnect the session.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000150_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to enforce the limit of three consecutive invalid logon attempts, after which time it must disconnect the session."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000160",
+      "title": "The Cisco switch must be configured to display the Standard Mandatory DoD Notice and Consent Banner before granting access to the device.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000160"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000160"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000160_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to display the Standard Mandatory DoD Notice and Consent Banner before granting access to the device."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000210",
+      "title": "The Cisco switch must be configured to protect against an individual falsely denying having performed organization-defined actions to be covered by non-repudiation.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000210_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to protect against an individual falsely denying having performed organization-defined actions to be covered by non-repudiation."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000290",
+      "title": "The Cisco switch must produce audit records containing information to establish where the events occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000290"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000290"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000290_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must produce audit records containing information to establish where the events occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000330",
+      "title": "The Cisco switch must be configured to generate audit records containing the full-text recording of privileged commands.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000330"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000330"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000330_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to generate audit records containing the full-text recording of privileged commands."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000470",
+      "title": "The Cisco switch must be configured to prohibit the use of all unnecessary and nonsecure functions and services.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000470"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000470"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000470_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to prohibit the use of all unnecessary and nonsecure functions and services."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000490",
+      "title": "The Cisco switch must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000490"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000490"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000490_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000530",
+      "title": "The Cisco switch must be configured to implement replay-resistant authentication mechanisms for network access to privileged accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000530"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000530"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000530_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to implement replay-resistant authentication mechanisms for network access to privileged accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000570",
+      "title": "The Cisco switch must be configured to enforce password complexity by requiring that at least one uppercase character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000570"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000570"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000570_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to enforce password complexity by requiring that at least one uppercase character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000580",
+      "title": "The Cisco switch must be configured to enforce password complexity by requiring that at least one lower-case character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000580"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000580"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000580_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to enforce password complexity by requiring that at least one lower-case character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000590",
+      "title": "The Cisco switch must be configured to enforce password complexity by requiring that at least one numeric character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000590"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000590"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000590_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to enforce password complexity by requiring that at least one numeric character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000600",
+      "title": "The Cisco switch must be configured to enforce password complexity by requiring that at least one special character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000600"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000600"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000600_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to enforce password complexity by requiring that at least one special character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000720",
+      "title": "The Cisco switch must be configured to terminate all network connections associated with device management after five minutes of inactivity.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000720"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000720"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000720_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to terminate all network connections associated with device management after five minutes of inactivity."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000880",
+      "title": "The Cisco switch must be configured to automatically audit account enabling actions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000880"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000880"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000880_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to automatically audit account enabling actions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000940",
+      "title": "The Cisco switch must be configured to audit the execution of privileged functions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000940"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000940"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000940_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to audit the execution of privileged functions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000980",
+      "title": "The Cisco switch must be configured to allocate audit record storage capacity in accordance with organization-defined audit record storage requirements.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-000980"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-000980"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-000980_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to allocate audit record storage capacity in accordance with organization-defined audit record storage requirements."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001000",
+      "title": "The Cisco switch must be configured to generate an alert for all audit failure events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001000"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001000"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001000_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to generate an alert for all audit failure events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001030",
+      "title": "The Cisco switch must be configured to synchronize its clock with the primary and secondary time sources using redundant authoritative time sources.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001030_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to synchronize its clock with the primary and secondary time sources using redundant authoritative time sources."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001050",
+      "title": "The Cisco switch must be configured to record time stamps for log records that can be mapped to Coordinated Universal Time (UTC) or Greenwich Mean Time (GMT).",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001050_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to record time stamps for log records that can be mapped to Coordinated Universal Time (UTC) or Greenwich Mean Time (GMT)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001130",
+      "title": "The Cisco switch must be configured to authenticate SNMP messages using a FIPS-validated Keyed-Hash Message Authentication Code (HMAC).",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001130_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to authenticate SNMP messages using a FIPS-validated Keyed-Hash Message Authentication Code (HMAC)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001140",
+      "title": "The Cisco switch must be configured to encrypt SNMP messages using a FIPS 140-2 approved algorithm.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001140_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to encrypt SNMP messages using a FIPS 140-2 approved algorithm."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001150",
+      "title": "The Cisco switch must be configured to authenticate Network Time Protocol (NTP) sources using authentication with FIPS-compliant algorithms.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001150_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to authenticate Network Time Protocol (NTP) sources using authentication with FIPS-compliant algorithms."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001200",
+      "title": "The Cisco switch must be configured to use FIPS-validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of remote maintenance sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001200_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to use FIPS-validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of remote maintenance sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001210",
+      "title": "The Cisco switch must be configured to implement cryptographic mechanisms to protect the confidentiality of remote maintenance sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001210_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to implement cryptographic mechanisms to protect the confidentiality of remote maintenance sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001220",
+      "title": "The Cisco switch must be configured to protect against known types of denial-of-service (DoS) attacks by employing organization-defined security safeguards.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001220_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to protect against known types of denial-of-service (DoS) attacks by employing organization-defined security safeguards."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001240",
+      "title": "The Cisco switch must be configured to generate log records when administrator privileges are modified.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001240_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to generate log records when administrator privileges are modified."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001250",
+      "title": "The Cisco switch must be configured to generate log records when administrator privileges are deleted.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001250"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001250"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001250_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to generate log records when administrator privileges are deleted."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001260",
+      "title": "The Cisco switch must be configured to generate audit records when successful/unsuccessful logon attempts occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001260"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001260"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001260_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to generate audit records when successful/unsuccessful logon attempts occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001270",
+      "title": "The Cisco switch must be configured to generate log records for privileged activities.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001270"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001270"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001270_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to generate log records for privileged activities."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001280",
+      "title": "The Cisco switch must generate audit records showing starting and ending time for administrator access to the system.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001280"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001280"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001280_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must generate audit records showing starting and ending time for administrator access to the system."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001310",
+      "title": "The Cisco switch must be configured to off-load log records onto a different system than the system being audited.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001310"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001310"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001310_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to off-load log records onto a different system than the system being audited."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001370",
+      "title": "The Cisco switch must be configured to use at least two authentication servers for the purpose of authenticating users prior to granting administrative access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001370"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001370"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001370_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to use at least two authentication servers for the purpose of authenticating users prior to granting administrative access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001410",
+      "title": "The Cisco switch must be configured to support organizational requirements to conduct backups of the configuration when changes occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001410"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001410"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001410_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to support organizational requirements to conduct backups of the configuration when changes occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001440",
+      "title": "The Cisco switch must be configured to obtain its public key certificates from an appropriate certificate policy through an approved service provider.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001440"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001440"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001440_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to obtain its public key certificates from an appropriate certificate policy through an approved service provider."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001450",
+      "title": "The Cisco switch must be configured to send log data to at least two central log servers for the purpose of forwarding alerts to the administrators and the information system security officer (ISSO).",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001450"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001450"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001450_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured to send log data to at least two central log servers for the purpose of forwarding alerts to the administrators and the information system security officer (ISSO)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001470",
+      "title": "The Cisco switch must be running an IOS release that is currently supported by Cisco Systems.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-ND-001470"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-ND-001470"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0530fe13-0285-541b-ac1d-380dde3ae45a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-CISC-ND-001470_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be running an IOS release that is currently supported by Cisco Systems."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_cisco_nx_os_switch_ndm-stig_cisco_nx_os_switch_ndm_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Cisco NX OS Switch NDM Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.cisco_nx_os_switch_ndm"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/cisco_nx_os_switch_ndm/stig_cisco_nx_os_switch_ndm_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_nx_os_switch_ndm/stig_cisco_nx_os_switch_ndm_complete.rego (package stig.cisco_nx_os_switch_ndm); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0ea078b9-6ece-5fa7-aac1-e86dc00709fc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_nx_os_switch_ndm/stig_cisco_nx_os_switch_ndm_complete.rego (package stig.cisco_nx_os_switch_ndm); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_ndm-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_nx_os_switch_ndm/stig_cisco_nx_os_switch_ndm_complete.rego (package stig.cisco_nx_os_switch_ndm); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_ndm"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0ea078b9-6ece-5fa7-aac1-e86dc00709fc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_ndm-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_nx_os_switch_ndm/stig_cisco_nx_os_switch_ndm_complete.rego (package stig.cisco_nx_os_switch_ndm); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "0530fe13-0285-541b-ac1d-380dde3ae45a",
+     "title": "DISA STIG — Cisco NX OS Switch NDM Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.cisco_nx_os_switch_ndm.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/cisco_nx_os_switch_ndm/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "0ea078b9-6ece-5fa7-aac1-e86dc00709fc",
+     "title": "DISA STIG — Cisco NX OS Switch NDM Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.cisco_nx_os_switch_ndm"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/cisco_nx_os_switch_ndm/stig_cisco_nx_os_switch_ndm_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

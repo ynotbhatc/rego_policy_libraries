@@ -5,6 +5,15 @@
 #   framework: stig_windows_server_dns
 #   source: disa
 #   domains: [windows, network]
+#   coverage:
+#     checks: 2
+#     cited: 2
+#     density: orchestrator
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.windows_server_dns
 
 # DISA STIG — Microsoft Windows Server Domain Name System (DNS) Security Technical Implementation Guide — Master Aggregator

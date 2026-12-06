@@ -1,0 +1,893 @@
+{
+ "catalog": {
+  "uuid": "b987a537-5e76-56ee-a35a-e4d08d19c63d",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_cisco_asa_firewall (DISA STIG — Cisco ASA Firewall Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_cisco_asa_firewall"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_cisco_asa_firewall-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Cisco ASA Firewall Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.cisco_asa_firewall.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/cisco_asa_firewall/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000010",
+      "title": "The Cisco ASA must be configured to filter outbound traffic, allowing only authorized ports and services.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000010_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to filter outbound traffic, allowing only authorized ports and services."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000020",
+      "title": "The Cisco ASA must immediately use updates made to policy enforcement mechanisms such as firewall rules, security policies, and security zones.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000020_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must immediately use updates made to policy enforcement mechanisms such as firewall rules, security policies, and security zones."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000030",
+      "title": "The Cisco ASA must be configured to restrict VPN traffic according to organization-defined filtering rules.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000030_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to restrict VPN traffic according to organization-defined filtering rules."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000040",
+      "title": "The Cisco ASA must be configured to generate traffic log entries containing information to establish what type of events occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000040_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate traffic log entries containing information to establish what type of events occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000050",
+      "title": "The Cisco ASA must be configured to generate traffic log entries containing information to establish when (date and time) the events occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000050_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate traffic log entries containing information to establish when (date and time) the events occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000090",
+      "title": "The Cisco ASA must be configured to queue log records locally in the event that the central audit server is down or not reachable.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000090_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to queue log records locally in the event that the central audit server is down or not reachable."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000100",
+      "title": "The Cisco ASA must be configured to use TCP when sending log records to the central audit server.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000100_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to use TCP when sending log records to the central audit server."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000130",
+      "title": "The Cisco ASA must be configured to disable or remove unnecessary network services and functions that are not used as part of its role in the architecture.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000130_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to disable or remove unnecessary network services and functions that are not used as part of its role in the architecture."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000150",
+      "title": "The Cisco ASA must be configured to enable threat detection to mitigate risks of denial-of-service (DoS) attacks.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000150_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to enable threat detection to mitigate risks of denial-of-service (DoS) attacks."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000170",
+      "title": "The Cisco ASA perimeter firewall must be configured to filter traffic destined to the enclave in accordance with the specific traffic that is approved and registered in the Ports, Protocols, and Servi",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000170_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA perimeter firewall must be configured to filter traffic destined to the enclave in accordance with the specific traffic that is approved and registered in the Ports, Protocols, and Services Management (PPSM"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000200",
+      "title": "The Cisco ASA must be configured to send log data of denied traffic to a central audit server for analysis.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000200_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to send log data of denied traffic to a central audit server for analysis."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000210",
+      "title": "The Cisco ASA must be configured to generate a real-time alert to organization-defined personnel and/or the firewall administrator in the event communication with the central audit server is lost.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000210_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate a real-time alert to organization-defined personnel and/or the firewall administrator in the event communication with the central audit server is lost."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000220",
+      "title": "The Cisco ASA must be configured to implement scanning threat detection.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000220_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to implement scanning threat detection."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000230",
+      "title": "The Cisco ASA must be configured to filter inbound traffic on all external interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000230"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000230"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000230_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to filter inbound traffic on all external interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000240",
+      "title": "The Cisco ASA must be configured to filter outbound traffic on all internal interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000240_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to filter outbound traffic on all internal interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000250",
+      "title": "The Cisco ASA perimeter firewall must be configured to block all outbound management traffic.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000250"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000250"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000250_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA perimeter firewall must be configured to block all outbound management traffic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000260",
+      "title": "The Cisco ASA must be configured to forward management traffic to the Network Operations Center (NOC) via an IPsec tunnel.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000260"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000260"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000260_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to forward management traffic to the Network Operations Center (NOC) via an IPsec tunnel."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000270",
+      "title": "The Cisco ASA must be configured to inspect all inbound and outbound traffic at the application layer.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000270"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000270"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000270_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to inspect all inbound and outbound traffic at the application layer."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000280",
+      "title": "The Cisco ASA must be configured to inspect all inbound and outbound IPv6 traffic for unknown or out-of-order extension headers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000280"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000280"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000280_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to inspect all inbound and outbound IPv6 traffic for unknown or out-of-order extension headers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000290",
+      "title": "The Cisco ASA must be configured to restrict it from accepting outbound packets that contain an illegitimate address in the source address field via an egress filter or by enabling Unicast Reverse Pat",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000290"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000290"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000290_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to restrict it from accepting outbound packets that contain an illegitimate address in the source address field via an egress filter or by enabling Unicast Reverse Path Forwarding (uRPF)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-CASA-FW-000300",
+      "title": "The Cisco ASA must be configured to generate an alert that can be forwarded to organization-defined personnel and/or the firewall administrator when denial-of-service (DoS) incidents are detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-FW-000300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-FW-000300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-CASA-FW-000300_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate an alert that can be forwarded to organization-defined personnel and/or the firewall administrator when denial-of-service (DoS) incidents are detected."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_cisco_asa_firewall-stig_cisco_asa_firewall_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Cisco ASA Firewall Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.cisco_asa_firewall"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/cisco_asa_firewall/stig_cisco_asa_firewall_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_cisco_asa_firewall-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_firewall/stig_cisco_asa_firewall_complete.rego (package stig.cisco_asa_firewall); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ab9a3a54-e263-57d8-98d8-2f40209c4c68",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_firewall/stig_cisco_asa_firewall_complete.rego (package stig.cisco_asa_firewall); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_firewall-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_firewall/stig_cisco_asa_firewall_complete.rego (package stig.cisco_asa_firewall); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_firewall"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ab9a3a54-e263-57d8-98d8-2f40209c4c68",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_firewall-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_firewall/stig_cisco_asa_firewall_complete.rego (package stig.cisco_asa_firewall); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+     "title": "DISA STIG — Cisco ASA Firewall Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.cisco_asa_firewall.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/cisco_asa_firewall/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "ab9a3a54-e263-57d8-98d8-2f40209c4c68",
+     "title": "DISA STIG — Cisco ASA Firewall Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.cisco_asa_firewall"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/cisco_asa_firewall/stig_cisco_asa_firewall_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

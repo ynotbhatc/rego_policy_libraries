@@ -1,0 +1,2840 @@
+{
+ "catalog": {
+  "uuid": "9b1737f8-9244-55c9-985f-058aaf79a5cc",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_windows_server_dns (DISA STIG — Microsoft Windows Server Domain Name System (DNS) Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_windows_server_dns"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_windows_server_dns-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Windows Server Domain Name System (DNS) Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.windows_server_dns.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/windows_server_dns/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000001",
+      "title": "The Windows DNS Server must restrict incoming dynamic update requests to known clients.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000001_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must restrict incoming dynamic update requests to known clients."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000002",
+      "title": "The Windows DNS Server must be configured to record who added/modified/deleted DNS zone information.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000002_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must be configured to record who added/modified/deleted DNS zone information."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000003",
+      "title": "The Windows DNS Server must notify the DNS administrator in the event of an error validating another DNS server's identity.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000003_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must notify the DNS administrator in the event of an error validating another DNS server's identity."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000004",
+      "title": "The Windows DNS Server log must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000004"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000004"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000004_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server log must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000006",
+      "title": "The \"Manage auditing and security log\" user right must be assigned only to authorized personnel.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000006"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000006"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000006_stmt",
+        "name": "statement",
+        "prose": "The \"Manage auditing and security log\" user right must be assigned only to authorized personnel."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000007",
+      "title": "The validity period for the Resource Record Signatures (RRSIGs) covering the Delegation Signer (DS) Resource Record (RR) for a zone's delegated children must be no less than two days and no more than ",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000007"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000007"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000007_stmt",
+        "name": "statement",
+        "prose": "The validity period for the Resource Record Signatures (RRSIGs) covering the Delegation Signer (DS) Resource Record (RR) for a zone's delegated children must be no less than two days and no more than one week."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000008",
+      "title": "The Windows DNS name servers for a zone must be geographically dispersed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000008"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000008"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000008_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS name servers for a zone must be geographically dispersed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000009",
+      "title": "The Windows DNS Server must prohibit recursion on authoritative name servers for which forwarders have not been configured for external queries.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000009"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000009"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000009_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must prohibit recursion on authoritative name servers for which forwarders have not been configured for external queries."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000010",
+      "title": "Forwarders on an authoritative Windows DNS Server, if enabled for external resolution, must forward only to an internal, non-Active Directory (AD)-integrated DNS server or to the DoW Enterprise Recurs",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000010_stmt",
+        "name": "statement",
+        "prose": "Forwarders on an authoritative Windows DNS Server, if enabled for external resolution, must forward only to an internal, non-Active Directory (AD)-integrated DNS server or to the DoW Enterprise Recursive Services (ERS)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000011",
+      "title": "The Windows DNS Server with a caching name server role must restrict recursive query responses to only the IP addresses and IP address ranges of known supported clients.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000011"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000011"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000011_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server with a caching name server role must restrict recursive query responses to only the IP addresses and IP address ranges of known supported clients."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000013",
+      "title": "The Windows DNS Server must implement cryptographic mechanisms to detect changes to information during transmission.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000013"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000013"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000013_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must implement cryptographic mechanisms to detect changes to information during transmission."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000014",
+      "title": "The validity period for the Resource Record Signatures (RRSIGs) covering a zone's DNSKEY RRSet must be no less than two days and no more than one week.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000014_stmt",
+        "name": "statement",
+        "prose": "The validity period for the Resource Record Signatures (RRSIGs) covering a zone's DNSKEY RRSet must be no less than two days and no more than one week."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000015",
+      "title": "NSEC3 must be used for all internal DNS zones.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000015_stmt",
+        "name": "statement",
+        "prose": "NSEC3 must be used for all internal DNS zones."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000016",
+      "title": "The Windows DNS Server's zone files must have NS records that point to active name servers authoritative for the domain specified in that record.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000016"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000016"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000016_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server's zone files must have NS records that point to active name servers authoritative for the domain specified in that record."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000017",
+      "title": "All authoritative name servers for a zone must be located on different network segments.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000017_stmt",
+        "name": "statement",
+        "prose": "All authoritative name servers for a zone must be located on different network segments."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000018",
+      "title": "All authoritative name servers for a zone must have the same version of zone information.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000018"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000018"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000018_stmt",
+        "name": "statement",
+        "prose": "All authoritative name servers for a zone must have the same version of zone information."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000019",
+      "title": "The Windows DNS Server must be configured to enable DNSSEC Resource Records (RRs).",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000019"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000019"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000019_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must be configured to enable DNSSEC Resource Records (RRs)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000020",
+      "title": "The digital signature algorithm used for DNSSEC-enabled zones must be FIPS-compatible.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000020_stmt",
+        "name": "statement",
+        "prose": "The digital signature algorithm used for DNSSEC-enabled zones must be FIPS-compatible."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000021",
+      "title": "For zones split between the external and internal sides of a network, the resource records (RRs) for the external hosts must be separate from the RRs for the internal hosts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000021"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000021"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000021_stmt",
+        "name": "statement",
+        "prose": "For zones split between the external and internal sides of a network, the resource records (RRs) for the external hosts must be separate from the RRs for the internal hosts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000022",
+      "title": "In a split DNS configuration between the external and internal networks, the external name server must be configured to not be reachable from inside resolvers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000022"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000022"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000022_stmt",
+        "name": "statement",
+        "prose": "In a split DNS configuration between the external and internal networks, the external name server must be configured to not be reachable from inside resolvers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000024",
+      "title": "Primary authoritative name servers must be configured to only receive zone transfer requests from specified secondary name servers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000024"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000024"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000024_stmt",
+        "name": "statement",
+        "prose": "Primary authoritative name servers must be configured to only receive zone transfer requests from specified secondary name servers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000025",
+      "title": "The Windows DNS Servers zone database files must not be accessible for edit/write by users and/or processes other than the Windows DNS Server service account and/or the DNS database administrator.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000025"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000025"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000025_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Servers zone database files must not be accessible for edit/write by users and/or processes other than the Windows DNS Server service account and/or the DNS database administrator."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000026",
+      "title": "The Windows DNS Server must implement internal/external role separation.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000026"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000026"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000026_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must implement internal/external role separation."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000027",
+      "title": "The Windows DNS Server authoritative for local zones must only point root hints to the DNS servers that host the internal root domain.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000027"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000027"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000027_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server authoritative for local zones must only point root hints to the DNS servers that host the internal root domain."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000029",
+      "title": "The Windows DNS Servers zone files must not include resource records that resolve to a fully qualified domain name residing in another zone.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000029"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000029"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000029_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Servers zone files must not include resource records that resolve to a fully qualified domain name residing in another zone."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000030",
+      "title": "The Windows DNS Server's zone files must not include CNAME records pointing to a zone with lesser security for more than six months.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000030_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server's zone files must not include CNAME records pointing to a zone with lesser security for more than six months."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000031",
+      "title": "Nonroutable IPv6 link-local scope addresses must not be configured in any zone.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000031"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000031"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000031_stmt",
+        "name": "statement",
+        "prose": "Nonroutable IPv6 link-local scope addresses must not be configured in any zone."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000032",
+      "title": "AAAA addresses must not be configured in a zone for hosts that are not dual stack.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000032"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000032"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000032_stmt",
+        "name": "statement",
+        "prose": "AAAA addresses must not be configured in a zone for hosts that are not dual stack."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000035",
+      "title": "The Windows DNS Server must uniquely identify the other DNS server before responding to a server-to-server transaction.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000035"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000035"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000035_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must uniquely identify the other DNS server before responding to a server-to-server transaction."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000036",
+      "title": "The secondary Windows DNS name servers must cryptographically authenticate zone transfers from primary name servers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000036"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000036"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000036_stmt",
+        "name": "statement",
+        "prose": "The secondary Windows DNS name servers must cryptographically authenticate zone transfers from primary name servers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000037",
+      "title": "The Windows DNS primary server must only send zone transfers to a specific list of secondary name servers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000037"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000037"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000037_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS primary server must only send zone transfers to a specific list of secondary name servers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000038",
+      "title": "The Windows DNS Server must provide its identity with returned DNS information by enabling DNSSEC and TSIG/SIG(0).",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000038"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000038"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000038_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must provide its identity with returned DNS information by enabling DNSSEC and TSIG/SIG(0)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000039",
+      "title": "The Windows DNS Server must be configured to enforce authorized access to the corresponding private key.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000039"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000039"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000039_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must be configured to enforce authorized access to the corresponding private key."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000040",
+      "title": "The Windows DNS Server key file must be owned by the account under which the Windows DNS Server service is run.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000040_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server key file must be owned by the account under which the Windows DNS Server service is run."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000042",
+      "title": "The private key corresponding to the zone signing key (ZSK) must only be stored on the name server that does support dynamic updates.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000042"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000042"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000042_stmt",
+        "name": "statement",
+        "prose": "The private key corresponding to the zone signing key (ZSK) must only be stored on the name server that does support dynamic updates."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000043",
+      "title": "The Windows DNS Server must implement a local cache of revocation data for PKI authentication.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000043"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000043"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000043_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must implement a local cache of revocation data for PKI authentication."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000044",
+      "title": "The salt value for zones signed using NSEC3 resource records (RRs) must be changed every time the zone is completely re-signed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000044"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000044"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000044_stmt",
+        "name": "statement",
+        "prose": "The salt value for zones signed using NSEC3 resource records (RRs) must be changed every time the zone is completely re-signed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000045",
+      "title": "The Windows DNS Server must include data origin with authoritative data the system returns in response to external name/address resolution queries.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000045"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000045"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000045_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must include data origin with authoritative data the system returns in response to external name/address resolution queries."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000046",
+      "title": "The Windows DNS Server's IP address must be statically defined and configured locally on the server.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000046"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000046"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000046_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server's IP address must be statically defined and configured locally on the server."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000047",
+      "title": "The Windows DNS Server must return data information in response to internal name/address resolution queries.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000047"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000047"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000047_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must return data information in response to internal name/address resolution queries."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000048",
+      "title": "The Windows DNS Server must use DNSSEC data within queries to confirm data origin to DNS resolvers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000048"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000048"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000048_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must use DNSSEC data within queries to confirm data origin to DNS resolvers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000049",
+      "title": "WINS lookups must be disabled on the Windows DNS Server.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000049"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000049"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000049_stmt",
+        "name": "statement",
+        "prose": "WINS lookups must be disabled on the Windows DNS Server."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000050",
+      "title": "The Windows DNS Server must use DNSSEC data within queries to confirm data integrity to DNS resolvers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000050_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must use DNSSEC data within queries to confirm data integrity to DNS resolvers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000051",
+      "title": "The Windows DNS Server must be configured with the Delegation Signer (DS) Resource Records (RR) carrying the signature for the RR that contains the public key of the child zone.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000051"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000051"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000051_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must be configured with the Delegation Signer (DS) Resource Records (RR) carrying the signature for the RR that contains the public key of the child zone."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000052",
+      "title": "The Windows DNS Server must enforce approved authorizations between DNS servers using digital signatures in the Resource Record Set (RRSet).",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000052"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000052"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000052_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must enforce approved authorizations between DNS servers using digital signatures in the Resource Record Set (RRSet)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000053",
+      "title": "The Name Resolution Policy Table (NRPT) must be configured in Group Policy to enforce clients to request DNSSEC validation for a domain.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000053"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000053"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000053_stmt",
+        "name": "statement",
+        "prose": "The Name Resolution Policy Table (NRPT) must be configured in Group Policy to enforce clients to request DNSSEC validation for a domain."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000054",
+      "title": "The Windows DNS Server must be configured to validate an authentication chain of parent and child domains via response data.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000054"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000054"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000054_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must be configured to validate an authentication chain of parent and child domains via response data."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000055",
+      "title": "Trust anchors must be exported from authoritative Windows DNS Servers and distributed to validating Windows DNS Servers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000055"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000055"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000055_stmt",
+        "name": "statement",
+        "prose": "Trust anchors must be exported from authoritative Windows DNS Servers and distributed to validating Windows DNS Servers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000056",
+      "title": "Automatic Update of Trust Anchors must be enabled on key rollover.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000056"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000056"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000056_stmt",
+        "name": "statement",
+        "prose": "Automatic Update of Trust Anchors must be enabled on key rollover."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000057",
+      "title": "The Windows DNS secondary servers must request data origin authentication verification from the primary server when requesting name/address resolution.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000057"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000057"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000057_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS secondary servers must request data origin authentication verification from the primary server when requesting name/address resolution."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000058",
+      "title": "The Windows DNS secondary server must request data integrity verification from the primary server when requesting name/address resolution.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000058"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000058"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000058_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS secondary server must request data integrity verification from the primary server when requesting name/address resolution."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000059",
+      "title": "The Windows DNS secondary server must validate data integrity verification on the name/address resolution responses received from primary name servers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000059"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000059"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000059_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS secondary server must validate data integrity verification on the name/address resolution responses received from primary name servers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000060",
+      "title": "The Windows DNS secondary server must validate data origin verification authentication on the name/address resolution responses received from primary name servers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000060_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS secondary server must validate data origin verification authentication on the name/address resolution responses received from primary name servers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000061",
+      "title": "The Windows DNS Server must protect the authenticity of zone transfers via transaction signing.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000061"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000061"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000061_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must protect the authenticity of zone transfers via transaction signing."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000062",
+      "title": "The Windows DNS Server must protect the authenticity of dynamic updates via transaction signing.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000062"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000062"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000062_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must protect the authenticity of dynamic updates via transaction signing."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000063",
+      "title": "The Windows DNS Server must protect the authenticity of query responses via DNSSEC.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000063"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000063"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000063_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must protect the authenticity of query responses via DNSSEC."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000064",
+      "title": "The Windows DNS Server must use an approved DoW PKI certificate authority.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000064"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000064"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000064_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must use an approved DoW PKI certificate authority."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000065",
+      "title": "The Windows DNS Server must protect secret/private cryptographic keys while at rest.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000065"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000065"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000065_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must protect secret/private cryptographic keys while at rest."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000066",
+      "title": "The Windows DNS Server must only contain zone records that have been validated annually.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000066"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000066"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000066_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must only contain zone records that have been validated annually."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000067",
+      "title": "The Windows DNS Server must restrict individuals from using it for launching denial-of-service (DoS) attacks against other information systems.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000067"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000067"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000067_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must restrict individuals from using it for launching denial-of-service (DoS) attacks against other information systems."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000068",
+      "title": "The Windows DNS Server must use DNS Notify to prevent denial of service (DoS) through increase in workload.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000068"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000068"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000068_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must use DNS Notify to prevent denial of service (DoS) through increase in workload."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000069",
+      "title": "The Windows DNS Server must protect the integrity of transmitted information.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000069"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000069"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000069_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must protect the integrity of transmitted information."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000070",
+      "title": "The Windows DNS Server must maintain the integrity of information during preparation for transmission.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000070_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must maintain the integrity of information during preparation for transmission."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000071",
+      "title": "The Windows DNS Server must maintain the integrity of information during reception.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000071"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000071"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000071_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must maintain the integrity of information during reception."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000072",
+      "title": "The Windows DNS Server must implement NIST FIPS-validated cryptography for provisioning digital signatures, generating cryptographic hashes, and protecting unclassified information requiring confident",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000072"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000072"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000072_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must implement NIST FIPS-validated cryptography for provisioning digital signatures, generating cryptographic hashes, and protecting unclassified information requiring confidentiality."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000073",
+      "title": "The Windows DNS Server must be configured to only allow zone information that reflects the environment for which it is authoritative, including IP ranges and IP versions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000073"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000073"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000073_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must be configured to only allow zone information that reflects the environment for which it is authoritative, including IP ranges and IP versions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000074",
+      "title": "The Windows DNS Server must follow procedures to re-role a secondary name server as the primary name server if the primary name server permanently loses functionality.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000074"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000074"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000074_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must follow procedures to re-role a secondary name server as the primary name server if the primary name server permanently loses functionality."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000075",
+      "title": "The DNS Name Server software must be configured to refuse queries for its version information.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000075"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000075"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000075_stmt",
+        "name": "statement",
+        "prose": "The DNS Name Server software must be configured to refuse queries for its version information."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000076",
+      "title": "The HINFO, RP, TXT, and LOC RR types must not be used in the zone SOA.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000076"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000076"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000076_stmt",
+        "name": "statement",
+        "prose": "The HINFO, RP, TXT, and LOC RR types must not be used in the zone SOA."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000077",
+      "title": "The Windows DNS Server must, when a component failure is detected, activate a notification to the system administrator.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000077"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000077"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000077_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must, when a component failure is detected, activate a notification to the system administrator."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000078",
+      "title": "The Windows DNS Server must verify the correct operation of security functions upon startup and/or restart, upon command by a user with privileged access, and/or every 30 days.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000078"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000078"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000078_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must verify the correct operation of security functions upon startup and/or restart, upon command by a user with privileged access, and/or every 30 days."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000079",
+      "title": "The Windows DNS Server must verify the correct operation of security functions upon system startup and/or restart, upon command by a user with privileged access, and/or every 30 days.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000079"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000079"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000079_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must verify the correct operation of security functions upon system startup and/or restart, upon command by a user with privileged access, and/or every 30 days."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000080",
+      "title": "The Windows DNS Server must log the event and notify the system administrator when anomalies in the operation of the signed zone transfers are discovered.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000080_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must log the event and notify the system administrator when anomalies in the operation of the signed zone transfers are discovered."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000081",
+      "title": "The Windows DNS Server must be configured to notify the information system security officer (ISSO), information system security manager (ISSM), or DNS administrator when functionality of DNSSEC/TSIG h",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000081"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000081"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000081_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server must be configured to notify the information system security officer (ISSO), information system security manager (ISSM), or DNS administrator when functionality of DNSSEC/TSIG has been removed or b"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000090",
+      "title": "A unique Transaction Signature (TSIG) key must be generated for each pair of communicating hosts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000090_stmt",
+        "name": "statement",
+        "prose": "A unique Transaction Signature (TSIG) key must be generated for each pair of communicating hosts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000092",
+      "title": "The DNS server implementation must employ strong authenticators in the establishment of nonlocal maintenance and diagnostic sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000092"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000092"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000092_stmt",
+        "name": "statement",
+        "prose": "The DNS server implementation must employ strong authenticators in the establishment of nonlocal maintenance and diagnostic sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000107",
+      "title": "The private keys corresponding to both the zone signing key (ZSK) and the key signing key (KSK) must not be kept on the DNSSEC-aware primary authoritative name server when the name server does not sup",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000107"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000107"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000107_stmt",
+        "name": "statement",
+        "prose": "The private keys corresponding to both the zone signing key (ZSK) and the key signing key (KSK) must not be kept on the DNSSEC-aware primary authoritative name server when the name server does not support dynamic updates"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000115",
+      "title": "The Windows DNS Server audit records must be backed up at least every seven days onto a different system or system component than the system or component being audited.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000115"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000115"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000115_stmt",
+        "name": "statement",
+        "prose": "The Windows DNS Server audit records must be backed up at least every seven days onto a different system or system component than the system or component being audited."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000119",
+      "title": "In a split DNS configuration, where separate name servers are used between the external and internal networks, the internal name server must be configured to not be reachable from outside resolvers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000119"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000119"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000119_stmt",
+        "name": "statement",
+        "prose": "In a split DNS configuration, where separate name servers are used between the external and internal networks, the internal name server must be configured to not be reachable from outside resolvers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-WDNS-22-000120",
+      "title": "Windows DNS response rate limiting (RRL) must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "WDNS-22-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "WDNS-22-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#34d82cec-1e82-5d72-950a-b37a49e82998",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-WDNS-22-000120_stmt",
+        "name": "statement",
+        "prose": "Windows DNS response rate limiting (RRL) must be enabled."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_windows_server_dns-stig_windows_server_dns_complete",
+    "class": "rego-module",
+    "title": "V2R6 | Release: 6 Benchmark Date: 30 Sep 2026",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.windows_server_dns"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/windows_server_dns/stig_windows_server_dns_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_windows_server_dns-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/windows_server_dns/stig_windows_server_dns_complete.rego (package stig.windows_server_dns); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3eccb108-be64-5cee-acad-6e59bff8ea39",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/windows_server_dns/stig_windows_server_dns_complete.rego (package stig.windows_server_dns); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_windows_server_dns-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/windows_server_dns/stig_windows_server_dns_complete.rego (package stig.windows_server_dns); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.windows_server_dns"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3eccb108-be64-5cee-acad-6e59bff8ea39",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_windows_server_dns-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/windows_server_dns/stig_windows_server_dns_complete.rego (package stig.windows_server_dns); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "34d82cec-1e82-5d72-950a-b37a49e82998",
+     "title": "DISA STIG — Microsoft Windows Server Domain Name System (DNS) Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.windows_server_dns.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/windows_server_dns/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "3eccb108-be64-5cee-acad-6e59bff8ea39",
+     "title": "V2R6 | Release: 6 Benchmark Date: 30 Sep 2026",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.windows_server_dns"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/windows_server_dns/stig_windows_server_dns_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

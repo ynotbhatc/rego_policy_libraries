@@ -5,6 +5,15 @@
 #   framework: stig_mongodb_enterprise_7
 #   source: disa
 #   domains: [database]
+#   coverage:
+#     checks: 2
+#     cited: 2
+#     density: orchestrator
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.mongodb_enterprise_7
 
 # DISA STIG — MongoDB Enterprise Advanced 7.x Security Technical Implementation Guide — Master Aggregator

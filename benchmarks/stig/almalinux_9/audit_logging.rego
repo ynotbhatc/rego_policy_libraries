@@ -5,6 +5,15 @@
 #   framework: stig_almalinux_9
 #   source: disa
 #   domains: [linux]
+#   coverage:
+#     checks: 75
+#     cited: 74
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.almalinux_9.audit_logging
 
 # DISA STIG for AlmaLinux OS 9 - Audit Logging Module

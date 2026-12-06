@@ -62,7 +62,15 @@ def main():
     # 2. stig_to_800_53.csv
     stig = json.loads((ROOT / "crosswalk" / "stig_800_53" / "data.json").read_text())
     src = stig["meta"].get("source", "")
-    rows = [[sid, sid.split("-")[0], ";".join(ctls), len(ctls), src] for sid, ctls in sorted(stig["map"].items())]
+    # platform label of a rule: the STIG that owns the id where the join recorded one (meta.benchmarks, for STIGs
+    # whose ids do not share one prefix or are shared with another STIG), else the id's first segment
+    owner = {i: fw[len("stig_"):] for fw, b in stig["meta"].get("benchmarks", {}).items() for i in b.get("ids", [])}
+    def platform(sid):
+        return owner.get(sid, sid.split("-")[0])
+    rows = [[sid, platform(sid), ";".join(ctls), len(ctls), src] for sid, ctls in sorted(stig["map"].items())]
+    # a rule id two STIGs share with different controls: one more row under the second STIG's own label
+    rows += [[sid, fw[len("stig_"):], ";".join(ctls), len(ctls), src]
+             for fw, ov in sorted(stig.get("overrides", {}).items()) for sid, ctls in sorted(ov.items())]
     n["stig_to_800_53.csv"] = write(out / "stig_to_800_53.csv", ["stig_rule_id", "platform_prefix", "nist_800_53", "control_count", "source"], rows)
 
     # 3. framework_to_800_53.csv
@@ -81,7 +89,11 @@ def main():
             spine[cid][key] = "yes"
     for sid, ctls in stig["map"].items():
         for c in ctls:
-            spine[c]["stig"][sid.split("-")[0]].append(sid)
+            spine[c]["stig"][platform(sid)].append(sid)
+    for fw, ov in stig.get("overrides", {}).items():
+        for sid, ctls in ov.items():
+            for c in ctls:
+                spine[c]["stig"][fw[len("stig_"):]].append(sid)
     for e in inv:
         for c in e["controls"]:
             if ID_800_53.match(c["id"]) and e["framework"] not in OVERLAY_CATALOGS:  # only ids in a real 800-53 family (CJIS "AA-1" is not one)

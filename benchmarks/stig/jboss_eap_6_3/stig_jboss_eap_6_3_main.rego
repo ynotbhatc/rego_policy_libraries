@@ -14,6 +14,15 @@
 #   framework: stig_jboss_eap_6_3
 #   source: disa
 #   domains: [web-server, linux]
+#   coverage:
+#     checks: 0
+#     cited: 0
+#     density: orchestrator
+#     basis: role
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.jboss_eap_6_3.main
 
 import data.stig.jboss_eap_6_3

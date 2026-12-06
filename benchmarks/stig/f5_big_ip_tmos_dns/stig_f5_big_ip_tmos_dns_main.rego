@@ -14,6 +14,15 @@
 #   framework: stig_f5_big_ip_tmos_dns
 #   source: disa
 #   domains: [network]
+#   coverage:
+#     checks: 0
+#     cited: 0
+#     density: orchestrator
+#     basis: role
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.f5_big_ip_tmos_dns.main
 
 import data.stig.f5_big_ip_tmos_dns

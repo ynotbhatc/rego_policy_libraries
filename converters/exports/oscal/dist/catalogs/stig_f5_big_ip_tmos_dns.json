@@ -1,0 +1,596 @@
+{
+ "catalog": {
+  "uuid": "426e7a02-8925-5b53-ba70-0975159da634",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_f5_big_ip_tmos_dns (DISA STIG — F5 BIG-IP TMOS DNS Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_f5_big_ip_tmos_dns"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_f5_big_ip_tmos_dns-core",
+    "class": "rego-module",
+    "title": "DISA STIG — F5 BIG-IP TMOS DNS Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.f5_big_ip_tmos_dns.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/f5_big_ip_tmos_dns/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300011",
+      "title": "The F5 BIG-IP DNS implementation must prohibit recursion on authoritative name servers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DN-300011"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DN-300011"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4728b57-ec5e-541a-b99d-78598e5fb9da",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300011_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP DNS implementation must prohibit recursion on authoritative name servers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300012",
+      "title": "The validity period for the RRSIGs covering a zone's DNSKEY RRSet must be no less than two days and no more than one week.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DN-300012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DN-300012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4728b57-ec5e-541a-b99d-78598e5fb9da",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300012_stmt",
+        "name": "statement",
+        "prose": "The validity period for the RRSIGs covering a zone's DNSKEY RRSet must be no less than two days and no more than one week."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300013",
+      "title": "An authoritative name server must be configured to enable DNSSEC Resource Records.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DN-300013"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DN-300013"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4728b57-ec5e-541a-b99d-78598e5fb9da",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300013_stmt",
+        "name": "statement",
+        "prose": "An authoritative name server must be configured to enable DNSSEC Resource Records."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300014",
+      "title": "Primary authoritative name servers must be configured to only receive zone transfer requests from specified secondary name servers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DN-300014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DN-300014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4728b57-ec5e-541a-b99d-78598e5fb9da",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300014_stmt",
+        "name": "statement",
+        "prose": "Primary authoritative name servers must be configured to only receive zone transfer requests from specified secondary name servers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300015",
+      "title": "The F5 BIG-IP DNS must use valid root name servers in the local root zone file.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DN-300015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DN-300015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4728b57-ec5e-541a-b99d-78598e5fb9da",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300015_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP DNS must use valid root name servers in the local root zone file."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300016",
+      "title": "The platform on which the name server software is hosted must be configured to respond to DNS traffic only.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DN-300016"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DN-300016"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4728b57-ec5e-541a-b99d-78598e5fb9da",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300016_stmt",
+        "name": "statement",
+        "prose": "The platform on which the name server software is hosted must be configured to respond to DNS traffic only."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300017",
+      "title": "The digital signature algorithm used for DNSSEC-enabled zones must be set to use RSA/SHA256 or RSA/SHA512.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DN-300017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DN-300017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4728b57-ec5e-541a-b99d-78598e5fb9da",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300017_stmt",
+        "name": "statement",
+        "prose": "The digital signature algorithm used for DNSSEC-enabled zones must be set to use RSA/SHA256 or RSA/SHA512."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300020",
+      "title": "The F5 BIG-IP DNS server implementation must validate the binding of the other DNS server's identity to the DNS information for a server-to-server transaction (e.g., zone transfer).",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DN-300020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DN-300020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4728b57-ec5e-541a-b99d-78598e5fb9da",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300020_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP DNS server implementation must validate the binding of the other DNS server's identity to the DNS information for a server-to-server transaction (e.g., zone transfer)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300028",
+      "title": "A BIG-IP DNS server implementation must provide additional data origin artifacts along with the authoritative data the system returns in response to external name/address resolution queries.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DN-300028"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DN-300028"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4728b57-ec5e-541a-b99d-78598e5fb9da",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300028_stmt",
+        "name": "statement",
+        "prose": "A BIG-IP DNS server implementation must provide additional data origin artifacts along with the authoritative data the system returns in response to external name/address resolution queries."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300030",
+      "title": "The validity period for the RRSIGs covering the DS RR for a zones delegated children must be no less than two days and no more than one week.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DN-300030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DN-300030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4728b57-ec5e-541a-b99d-78598e5fb9da",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300030_stmt",
+        "name": "statement",
+        "prose": "The validity period for the RRSIGs covering the DS RR for a zones delegated children must be no less than two days and no more than one week."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300036",
+      "title": "The F5 BIG-IP DNS implementation must protect the authenticity of communications sessions for zone transfers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DN-300036"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DN-300036"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4728b57-ec5e-541a-b99d-78598e5fb9da",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300036_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP DNS implementation must protect the authenticity of communications sessions for zone transfers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300039",
+      "title": "The F5 BIG-IP DNS server implementation must manage excess capacity, bandwidth, or other redundancy to limit the effects of information flooding types of denial-of-service (DoS) attacks.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DN-300039"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DN-300039"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_dns.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4728b57-ec5e-541a-b99d-78598e5fb9da",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_dns-F5BI-DN-300039_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP DNS server implementation must manage excess capacity, bandwidth, or other redundancy to limit the effects of information flooding types of denial-of-service (DoS) attacks."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_f5_big_ip_tmos_dns-stig_f5_big_ip_tmos_dns_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — F5 BIG-IP TMOS DNS Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.f5_big_ip_tmos_dns"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/f5_big_ip_tmos_dns/stig_f5_big_ip_tmos_dns_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_f5_big_ip_tmos_dns-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/f5_big_ip_tmos_dns/stig_f5_big_ip_tmos_dns_complete.rego (package stig.f5_big_ip_tmos_dns); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_dns"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f6ad9f40-4c7b-5571-b0aa-85b429227531",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_dns-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/f5_big_ip_tmos_dns/stig_f5_big_ip_tmos_dns_complete.rego (package stig.f5_big_ip_tmos_dns); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_dns-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/f5_big_ip_tmos_dns/stig_f5_big_ip_tmos_dns_complete.rego (package stig.f5_big_ip_tmos_dns); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_dns"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f6ad9f40-4c7b-5571-b0aa-85b429227531",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_dns-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/f5_big_ip_tmos_dns/stig_f5_big_ip_tmos_dns_complete.rego (package stig.f5_big_ip_tmos_dns); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "d4728b57-ec5e-541a-b99d-78598e5fb9da",
+     "title": "DISA STIG — F5 BIG-IP TMOS DNS Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.f5_big_ip_tmos_dns.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/f5_big_ip_tmos_dns/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "f6ad9f40-4c7b-5571-b0aa-85b429227531",
+     "title": "DISA STIG — F5 BIG-IP TMOS DNS Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.f5_big_ip_tmos_dns"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/f5_big_ip_tmos_dns/stig_f5_big_ip_tmos_dns_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

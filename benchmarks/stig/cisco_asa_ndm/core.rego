@@ -5,6 +5,15 @@
 #   framework: stig_cisco_asa_ndm
 #   source: disa
 #   domains: [network, cisco]
+#   coverage:
+#     checks: 47
+#     cited: 47
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.cisco_asa_ndm.core
 
 # DISA STIG — Cisco ASA NDM Security Technical Implementation Guide

@@ -14,6 +14,15 @@
 #   framework: stig_iis_10_site
 #   source: disa
 #   domains: [windows, web-server]
+#   coverage:
+#     checks: 0
+#     cited: 0
+#     density: orchestrator
+#     basis: role
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.iis_10_site.main
 
 import data.stig.iis_10_site

@@ -5,6 +5,15 @@
 #   framework: stig_mariadb_enterprise_10
 #   source: disa
 #   domains: [database]
+#   coverage:
+#     checks: 2
+#     cited: 2
+#     density: orchestrator
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.mariadb_enterprise_10
 
 # DISA STIG — MariaDB Enterprise 10.x Security Technical Implementation Guide — Master Aggregator

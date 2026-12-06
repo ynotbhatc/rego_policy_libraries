@@ -1,0 +1,959 @@
+{
+ "catalog": {
+  "uuid": "e8dd7838-e688-5300-8d63-723ad91efecc",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_cisco_asa_ips (DISA STIG — Cisco ASA IPS Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_cisco_asa_ips"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_cisco_asa_ips-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Cisco ASA IPS Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.cisco_asa_ips.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/cisco_asa_ips/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000040",
+      "title": "The Cisco ASA must be configured to produce audit records containing sufficient information to establish what type of event occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000040_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to produce audit records containing sufficient information to establish what type of event occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000050",
+      "title": "The Cisco ASA must be configured to produce audit records containing information to establish when the events occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000050_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to produce audit records containing information to establish when the events occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000060",
+      "title": "The Cisco ASA must be configured to produce audit records containing information to establish where the event was detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000060_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to produce audit records containing information to establish where the event was detected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000070",
+      "title": "The Cisco ASA must be configured to produce audit records containing information to establish the source of the event.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000070_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to produce audit records containing information to establish the source of the event."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000080",
+      "title": "The Cisco ASA must be configured to produce audit records containing information to establish the outcome of events associated with detected harmful or potentially harmful traffic.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000080_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to produce audit records containing information to establish the outcome of events associated with detected harmful or potentially harmful traffic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000090",
+      "title": "The Cisco ASA must be configured to log events based on policy access control rules, signatures, and anomaly analysis.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000090_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to log events based on policy access control rules, signatures, and anomaly analysis."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000110",
+      "title": "The Cisco ASA must be configured to off-load log records to a centralized log server.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000110_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to off-load log records to a centralized log server."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000120",
+      "title": "The Cisco ASA must be configured to send log records to the syslog server for specific facility and severity level.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000120_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to send log records to the syslog server for specific facility and severity level."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000130",
+      "title": "The Cisco ASA must be configured to queue log records locally In the event that the central audit server is down or not reachable.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000130_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to queue log records locally In the event that the central audit server is down or not reachable."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000180",
+      "title": "The Cisco ASA must be configured to block outbound traffic containing denial-of-service (DoS) attacks by ensuring an intrusion prevention policy has been applied to outbound communications traffic.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000180"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000180"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000180_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to block outbound traffic containing denial-of-service (DoS) attacks by ensuring an intrusion prevention policy has been applied to outbound communications traffic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000190",
+      "title": "The Cisco ASA must be configured to use Advanced Malware Protection (AMP) features to detect and block the transmission of malicious software and malware.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000190"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000190"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000190_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to use Advanced Malware Protection (AMP) features to detect and block the transmission of malicious software and malware."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000200",
+      "title": "The Cisco ASA must block any prohibited mobile code at the enclave boundary when it is detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000200_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must block any prohibited mobile code at the enclave boundary when it is detected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000240",
+      "title": "The Cisco ASA must be configured to install updates for signature definitions and vendor-provided rules.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000240_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to install updates for signature definitions and vendor-provided rules."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000260",
+      "title": "The Cisco ASA must be configured to block malicious code.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000260"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000260"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000260_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to block malicious code."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000270",
+      "title": "The Cisco ASA must be configured to block traffic from IP addresses that have a known bad reputation based on the latest reputation intelligence.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000270"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000270"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000270_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to block traffic from IP addresses that have a known bad reputation based on the latest reputation intelligence."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000280",
+      "title": "The Cisco ASA must be configured to send an alert to organization-defined personnel and/or the firewall administrator when malicious code is detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000280"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000280"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000280_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to send an alert to organization-defined personnel and/or the firewall administrator when malicious code is detected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000290",
+      "title": "The Cisco ASA must be configured to automatically install updates to signature definitions and vendor-provided rules.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000290"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000290"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000290_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to automatically install updates to signature definitions and vendor-provided rules."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000500",
+      "title": "The Cisco ASA must be configured to block inbound traffic containing unauthorized activities or conditions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000500"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000500"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000500_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to block inbound traffic containing unauthorized activities or conditions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000510",
+      "title": "The Cisco ASA must be configured to block outbound traffic containing unauthorized activities or conditions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000510"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000510"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000510_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to block outbound traffic containing unauthorized activities or conditions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000520",
+      "title": "The Cisco ASA must be configured to send an alert to organization-defined personnel and/or the firewall administrator when intrusion events are detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000520"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000520"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000520_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to send an alert to organization-defined personnel and/or the firewall administrator when intrusion events are detected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000530",
+      "title": "The Cisco ASA must be configured to send an alert to organization-defined personnel and/or the firewall administrator when threats are detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000530"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000530"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000530_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to send an alert to organization-defined personnel and/or the firewall administrator when threats are detected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000560",
+      "title": "The Cisco ASA must be configured to send an alert to organization-defined personnel and/or the firewall administrator when DoS incidents are detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000560"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000560"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000560_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to send an alert to organization-defined personnel and/or the firewall administrator when DoS incidents are detected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-CASA-IP-000570",
+      "title": "The Cisco ASA must generate an alert to organization-defined personnel and/or the firewall administrator when active propagation of malware or malicious code is detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-IP-000570"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-IP-000570"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-CASA-IP-000570_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must generate an alert to organization-defined personnel and/or the firewall administrator when active propagation of malware or malicious code is detected."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_cisco_asa_ips-stig_cisco_asa_ips_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Cisco ASA IPS Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.cisco_asa_ips"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/cisco_asa_ips/stig_cisco_asa_ips_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_cisco_asa_ips-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_ips/stig_cisco_asa_ips_complete.rego (package stig.cisco_asa_ips); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d9a69738-9453-5aba-b64f-d46db7ab8616",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_ips/stig_cisco_asa_ips_complete.rego (package stig.cisco_asa_ips); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ips-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_ips/stig_cisco_asa_ips_complete.rego (package stig.cisco_asa_ips); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ips"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d9a69738-9453-5aba-b64f-d46db7ab8616",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ips-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_ips/stig_cisco_asa_ips_complete.rego (package stig.cisco_asa_ips); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "043d0f0e-88e5-5438-9fee-a1a5a72c93a8",
+     "title": "DISA STIG — Cisco ASA IPS Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.cisco_asa_ips.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/cisco_asa_ips/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "d9a69738-9453-5aba-b64f-d46db7ab8616",
+     "title": "DISA STIG — Cisco ASA IPS Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.cisco_asa_ips"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/cisco_asa_ips/stig_cisco_asa_ips_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

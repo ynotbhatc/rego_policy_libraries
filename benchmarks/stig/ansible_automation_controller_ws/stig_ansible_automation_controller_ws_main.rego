@@ -14,6 +14,15 @@
 #   framework: stig_ansible_automation_controller_ws
 #   source: disa
 #   domains: [aap, ansible, web-server]
+#   coverage:
+#     checks: 0
+#     cited: 0
+#     density: orchestrator
+#     basis: role
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.ansible_automation_controller_ws.main
 
 import data.stig.ansible_automation_controller_ws

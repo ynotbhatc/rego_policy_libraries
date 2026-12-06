@@ -1,0 +1,1124 @@
+{
+ "catalog": {
+  "uuid": "cbf6114d-2a4b-55f1-bd6c-dc7a20132f4f",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_ansible_automation_controller_ws (DISA STIG — Red Hat Ansible Automation Controller Web Server Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_ansible_automation_controller_ws"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_ansible_automation_controller_ws-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Red Hat Ansible Automation Controller Web Server Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.ansible_automation_controller_ws.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/ansible_automation_controller_ws/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000020",
+      "title": "The Automation Controller web server must manage sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000020_stmt",
+        "name": "statement",
+        "prose": "The Automation Controller web server must manage sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000030",
+      "title": "The Automation Controller servers must use encrypted communication for all channels given the high impact of those services to an organization's infrastructure.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000030_stmt",
+        "name": "statement",
+        "prose": "The Automation Controller servers must use encrypted communication for all channels given the high impact of those services to an organization's infrastructure."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000040",
+      "title": "The Automation Controller NGINX web server must use cryptography on all remote connections.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000040_stmt",
+        "name": "statement",
+        "prose": "The Automation Controller NGINX web server must use cryptography on all remote connections."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000090",
+      "title": "The Automation Controller must generate the appropriate log records.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000090_stmt",
+        "name": "statement",
+        "prose": "The Automation Controller must generate the appropriate log records."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000230",
+      "title": "All Automation Controller NGINX front-end web server files must be verified for their integrity (e.g., checksums and hashes) before becoming part of the production web server.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000230"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000230"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000230_stmt",
+        "name": "statement",
+        "prose": "All Automation Controller NGINX front-end web server files must be verified for their integrity (e.g., checksums and hashes) before becoming part of the production web server."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000240",
+      "title": "Expansion modules must be fully reviewed, tested, and signed before they can exist on a production Automation Controller NGINX front-end web server.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000240_stmt",
+        "name": "statement",
+        "prose": "Expansion modules must be fully reviewed, tested, and signed before they can exist on a production Automation Controller NGINX front-end web server."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000250",
+      "title": "All Automation Controller NGINX front-end web servers must not perform user management for hosted applications.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000250"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000250"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000250_stmt",
+        "name": "statement",
+        "prose": "All Automation Controller NGINX front-end web servers must not perform user management for hosted applications."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000270",
+      "title": "All Automation Controller NGINX web servers must not be a proxy server for any process other than the Automation Controller application.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000270"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000270"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000270_stmt",
+        "name": "statement",
+        "prose": "All Automation Controller NGINX web servers must not be a proxy server for any process other than the Automation Controller application."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000290",
+      "title": "All Automation Controller NGINX webserver accounts not utilized by installed features (i.e., tools, utilities, specific services, etc.) must not be created and must be deleted when the web server feat",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000290"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000290"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000290_stmt",
+        "name": "statement",
+        "prose": "All Automation Controller NGINX webserver accounts not utilized by installed features (i.e., tools, utilities, specific services, etc.) must not be created and must be deleted when the web server feature is uninstalled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000310",
+      "title": "All Automation Controller NGINX web servers must have Multipurpose Internet Mail Extensions (MIME) that invoke OS shell programs disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000310"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000310"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000310_stmt",
+        "name": "statement",
+        "prose": "All Automation Controller NGINX web servers must have Multipurpose Internet Mail Extensions (MIME) that invoke OS shell programs disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000340",
+      "title": "All Automation Controller NGINX web servers must have Web Distributed Authoring (WebDAV) disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000340"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000340"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000340_stmt",
+        "name": "statement",
+        "prose": "All Automation Controller NGINX web servers must have Web Distributed Authoring (WebDAV) disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000350",
+      "title": "All Automation Controller NGINX web servers must protect system resources and privileged operations from hosted applications.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000350"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000350"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000350_stmt",
+        "name": "statement",
+        "prose": "All Automation Controller NGINX web servers must protect system resources and privileged operations from hosted applications."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000370",
+      "title": "All Automation Controller NGINX web servers must be configured to use a specified IP address and port.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000370"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000370"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000370_stmt",
+        "name": "statement",
+        "prose": "All Automation Controller NGINX web servers must be configured to use a specified IP address and port."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000400",
+      "title": "Only authenticated system administrators or the designated PKI Sponsor for an Automation Controller NGINX web server must have access to any Automation Controller NGINX web server's private key.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000400"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000400"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000400_stmt",
+        "name": "statement",
+        "prose": "Only authenticated system administrators or the designated PKI Sponsor for an Automation Controller NGINX web server must have access to any Automation Controller NGINX web server's private key."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000440",
+      "title": "All Automation Controller NGINX web server accounts accessing the directory tree, the shell, or other operating system functions and utilities must only be administrative accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000440"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000440"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000440_stmt",
+        "name": "statement",
+        "prose": "All Automation Controller NGINX web server accounts accessing the directory tree, the shell, or other operating system functions and utilities must only be administrative accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000480",
+      "title": "Cookies exchanged between any Automation Controller NGINX web server and any client, such as session cookies, must have security settings that disallow cookie access outside the originating Automation",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000480"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000480"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000480_stmt",
+        "name": "statement",
+        "prose": "Cookies exchanged between any Automation Controller NGINX web server and any client, such as session cookies, must have security settings that disallow cookie access outside the originating Automation Controller NGINX we"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000590",
+      "title": "The Automation Controller NGINX web server document directory must be in a separate partition from the web server's system files.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000590"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000590"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000590_stmt",
+        "name": "statement",
+        "prose": "The Automation Controller NGINX web server document directory must be in a separate partition from the web server's system files."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000610",
+      "title": "The Automation Controller NGINX web server must limit the character set used for data entry.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000610"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000610"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000610_stmt",
+        "name": "statement",
+        "prose": "The Automation Controller NGINX web server must limit the character set used for data entry."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000620",
+      "title": "The Automation Controller NGINX web server must display a default hosted application web page, not a directory listing, when a requested web page cannot be found.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000620"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000620"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000620_stmt",
+        "name": "statement",
+        "prose": "The Automation Controller NGINX web server must display a default hosted application web page, not a directory listing, when a requested web page cannot be found."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000640",
+      "title": "Debugging and trace information, within Automation Controller NGINX web server, used to diagnose the web server must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000640"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000640"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000640_stmt",
+        "name": "statement",
+        "prose": "Debugging and trace information, within Automation Controller NGINX web server, used to diagnose the web server must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000700",
+      "title": "Nonprivileged accounts on the hosting system must only access Automation Controller NGINX web server security-relevant information and functions through a distinct administrative account.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000700"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000700"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000700_stmt",
+        "name": "statement",
+        "prose": "Nonprivileged accounts on the hosting system must only access Automation Controller NGINX web server security-relevant information and functions through a distinct administrative account."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000780",
+      "title": "The Automation Controller NGINX web server application, libraries, and configuration files must only be accessible to privileged users.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000780"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000780"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000780_stmt",
+        "name": "statement",
+        "prose": "The Automation Controller NGINX web server application, libraries, and configuration files must only be accessible to privileged users."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000830",
+      "title": "The Automation Controller NGINX web server must be protected from being stopped by a nonprivileged user.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000830"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000830"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000830_stmt",
+        "name": "statement",
+        "prose": "The Automation Controller NGINX web server must be protected from being stopped by a nonprivileged user."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000850",
+      "title": "The Automation Controller NGINX web server must employ cryptographic mechanisms (TLS/DTLS/SSL) to prevent the unauthorized disclosure of information during transmission.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000850"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000850"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000850_stmt",
+        "name": "statement",
+        "prose": "The Automation Controller NGINX web server must employ cryptographic mechanisms (TLS/DTLS/SSL) to prevent the unauthorized disclosure of information during transmission."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000900",
+      "title": "Automation Controller NGINX web servers must maintain the confidentiality of controlled information during transmission through the use of an approved TLS version.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000900"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000900"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000900_stmt",
+        "name": "statement",
+        "prose": "Automation Controller NGINX web servers must maintain the confidentiality of controlled information during transmission through the use of an approved TLS version."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000920",
+      "title": "The Automation Controller NGINX web servers must maintain the confidentiality and integrity of information during preparation for transmission.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000920"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000920"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000920_stmt",
+        "name": "statement",
+        "prose": "The Automation Controller NGINX web servers must maintain the confidentiality and integrity of information during preparation for transmission."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000940",
+      "title": "Automation Controller NGINX web servers must install security-relevant software updates within the configured time period directed by an authoritative source (e.g., IAVM, CTOs, DTMs, and STIGs).",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000940"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000940"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000940_stmt",
+        "name": "statement",
+        "prose": "Automation Controller NGINX web servers must install security-relevant software updates within the configured time period directed by an authoritative source (e.g., IAVM, CTOs, DTMs, and STIGs)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-APWS-AT-000950",
+      "title": "All accounts installed with the Automation Controller NGINX web server's software and tools must have passwords assigned and default passwords changed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "APWS-AT-000950"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "APWS-AT-000950"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9fd472ff-5a7c-5192-9c0b-05383e943727",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-APWS-AT-000950_stmt",
+        "name": "statement",
+        "prose": "All accounts installed with the Automation Controller NGINX web server's software and tools must have passwords assigned and default passwords changed."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_ansible_automation_controller_ws-stig_ansible_automation_controller_ws_complete",
+    "class": "rego-module",
+    "title": "V2R4 | Release: 4 Benchmark Date: 30 Sep 2026",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.ansible_automation_controller_ws"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/ansible_automation_controller_ws/stig_ansible_automation_controller_ws_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_ansible_automation_controller_ws-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/ansible_automation_controller_ws/stig_ansible_automation_controller_ws_complete.rego (package stig.ansible_automation_controller_ws); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf2932b5-e35e-59e6-b07c-5a9227edbebe",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/ansible_automation_controller_ws/stig_ansible_automation_controller_ws_complete.rego (package stig.ansible_automation_controller_ws); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_ansible_automation_controller_ws-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/ansible_automation_controller_ws/stig_ansible_automation_controller_ws_complete.rego (package stig.ansible_automation_controller_ws); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.ansible_automation_controller_ws"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cf2932b5-e35e-59e6-b07c-5a9227edbebe",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_ansible_automation_controller_ws-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/ansible_automation_controller_ws/stig_ansible_automation_controller_ws_complete.rego (package stig.ansible_automation_controller_ws); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "9fd472ff-5a7c-5192-9c0b-05383e943727",
+     "title": "DISA STIG — Red Hat Ansible Automation Controller Web Server Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.ansible_automation_controller_ws.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/ansible_automation_controller_ws/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "cf2932b5-e35e-59e6-b07c-5a9227edbebe",
+     "title": "V2R4 | Release: 4 Benchmark Date: 30 Sep 2026",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.ansible_automation_controller_ws"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/ansible_automation_controller_ws/stig_ansible_automation_controller_ws_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

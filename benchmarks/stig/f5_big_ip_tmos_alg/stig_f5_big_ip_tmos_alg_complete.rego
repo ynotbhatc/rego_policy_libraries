@@ -5,6 +5,15 @@
 #   framework: stig_f5_big_ip_tmos_alg
 #   source: disa
 #   domains: [network]
+#   coverage:
+#     checks: 2
+#     cited: 2
+#     density: orchestrator
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.f5_big_ip_tmos_alg
 
 # DISA STIG — F5 BIG-IP TMOS ALG Security Technical Implementation Guide — Master Aggregator

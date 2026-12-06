@@ -5,6 +5,15 @@
 #   framework: stig_office_365_proplus
 #   source: disa
 #   domains: [windows, m365]
+#   coverage:
+#     checks: 2
+#     cited: 2
+#     density: orchestrator
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.office_365_proplus
 
 # DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — Master Aggregator

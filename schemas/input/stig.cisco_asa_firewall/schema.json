@@ -1,0 +1,484 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.cisco_asa_firewall/schema.json",
+ "title": "Input facts for stig.cisco_asa_firewall",
+ "description": "Facts the module in benchmarks/stig/cisco_asa_firewall/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.cisco_asa_firewall",
+ "x-entrypoint": "data.stig.cisco_asa_firewall.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/cisco_asa_firewall/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.cisco_asa_firewall_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "egress_acl_sources_legitimate": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "inbound_acl_ppsm_cal_reviewed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "outbound_acl_ppsm_reviewed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "snmp_trap_siem_monitored": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "unnecessary_services_reviewed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "vpn_filter_rules_reviewed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "config": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "lines": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "interface GigabitEthernet0/0"
+      ]
+     },
+     "examples": [
+      [
+       "interface GigabitEthernet0/0",
+       " nameif outside",
+       " security-level 0"
+      ]
+     ]
+    },
+    "sections": {
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "crypto ikev1 policy 10": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "authentication pre-share"
+        ]
+       },
+       "examples": [
+        [
+         "authentication pre-share",
+         "encryption aes-256",
+         "hash sha"
+        ]
+       ]
+      },
+      "group-policy DfltGrpPolicy attributes": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "vpn-filter value RESTRICT_VPN"
+        ]
+       },
+       "examples": [
+        [
+         "vpn-filter value RESTRICT_VPN"
+        ]
+       ]
+      },
+      "group-policy VPN_POLICY attributes": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "vpn-filter value RESTRICT_VPN"
+        ]
+       },
+       "examples": [
+        [
+         "vpn-filter value RESTRICT_VPN"
+        ]
+       ]
+      },
+      "interface GigabitEthernet0/0": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "nameif outside"
+        ]
+       },
+       "examples": [
+        [
+         "nameif outside",
+         "security-level 0",
+         "ip address 198.51.100.1 255.255.255.0"
+        ]
+       ]
+      },
+      "interface GigabitEthernet0/1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "nameif inside"
+        ]
+       },
+       "examples": [
+        [
+         "nameif inside",
+         "security-level 100",
+         "ip address 192.0.2.1 255.255.255.0"
+        ]
+       ]
+      },
+      "policy-map global_policy": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "class inspection_default"
+        ]
+       },
+       "examples": [
+        [
+         "class inspection_default"
+        ]
+       ]
+      },
+      "policy-map global_policy > class inspection_default": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "inspect dns"
+        ]
+       },
+       "examples": [
+        [
+         "inspect dns",
+         "inspect ftp",
+         "inspect ipv6 IPV6_MAP"
+        ]
+       ]
+      },
+      "policy-map type inspect ipv6 IPV6_MAP": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "parameters"
+        ]
+       },
+       "examples": [
+        [
+         "parameters"
+        ]
+       ]
+      },
+      "policy-map type inspect ipv6 IPV6_MAP > parameters": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match header hop-by-hop"
+        ]
+       },
+       "examples": [
+        [
+         "match header hop-by-hop",
+         "drop log"
+        ]
+       ]
+      },
+      "tunnel-group 203.0.113.1 ipsec-attributes": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ikev1 pre-shared-key *****"
+        ]
+       },
+       "examples": [
+        [
+         "ikev1 pre-shared-key *****"
+        ]
+       ]
+      },
+      "tunnel-group RA_VPN general-attributes": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "default-group-policy VPN_POLICY"
+        ]
+       },
+       "examples": [
+        [
+         "default-group-policy VPN_POLICY"
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "config_all": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "lines": {
+     "description": "Read in core.rego."
+    }
+   }
+  },
+  "declared": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "external_interfaces": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "outside"
+      ]
+     },
+     "examples": [
+      [
+       "outside"
+      ]
+     ]
+    },
+    "internal_interfaces": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "inside"
+      ]
+     },
+     "examples": [
+      [
+       "inside"
+      ]
+     ]
+    },
+    "noc_management_services": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "udp/161"
+      ]
+     },
+     "examples": [
+      [
+       "udp/161",
+       "udp/162",
+       "udp/514"
+      ]
+     ]
+    },
+    "perimeter_device_addresses": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
+    },
+    "required_services": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "ssh"
+      ]
+     },
+     "examples": [
+      [
+       "ssh",
+       "http",
+       "snmp"
+      ]
+     ]
+    },
+    "separate_idps": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in core.rego."
+   },
+   "x-variable-key": "<name>"
+  },
+  "facts": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "context_mode": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "single"
+     ]
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_cisco_asa_firewall_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.egress_acl_sources_legitimate",
+  "attest.inbound_acl_ppsm_cal_reviewed",
+  "attest.outbound_acl_ppsm_reviewed",
+  "attest.snmp_trap_siem_monitored",
+  "attest.unnecessary_services_reviewed",
+  "attest.vpn_filter_rules_reviewed",
+  "config",
+  "config.lines",
+  "config.sections",
+  "config.sections[\"crypto ikev1 policy 10\"]",
+  "config.sections[\"group-policy DfltGrpPolicy attributes\"]",
+  "config.sections[\"group-policy VPN_POLICY attributes\"]",
+  "config.sections[\"interface GigabitEthernet0/0\"]",
+  "config.sections[\"interface GigabitEthernet0/1\"]",
+  "config.sections[\"policy-map global_policy > class inspection_default\"]",
+  "config.sections[\"policy-map global_policy\"]",
+  "config.sections[\"policy-map type inspect ipv6 IPV6_MAP > parameters\"]",
+  "config.sections[\"policy-map type inspect ipv6 IPV6_MAP\"]",
+  "config.sections[\"tunnel-group 203.0.113.1 ipsec-attributes\"]",
+  "config.sections[\"tunnel-group RA_VPN general-attributes\"]",
+  "config_all",
+  "config_all.lines",
+  "declared",
+  "declared.external_interfaces",
+  "declared.internal_interfaces",
+  "declared.noc_management_services",
+  "declared.perimeter_device_addresses",
+  "declared.required_services",
+  "declared.separate_idps",
+  "facts",
+  "facts.context_mode",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

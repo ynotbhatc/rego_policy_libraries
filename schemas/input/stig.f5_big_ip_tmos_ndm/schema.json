@@ -1,0 +1,856 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.f5_big_ip_tmos_ndm/schema.json",
+ "title": "Input facts for stig.f5_big_ip_tmos_ndm",
+ "description": "Facts the module in benchmarks/stig/f5_big_ip_tmos_ndm/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.f5_big_ip_tmos_ndm",
+ "x-entrypoint": "data.stig.f5_big_ip_tmos_ndm.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/f5_big_ip_tmos_ndm/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.f5_big_ip_tmos_ndm_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "audit_storage_capacity_managed_per_ssp": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "config_backups_stored_on_separate_device": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "idle_timeout_exception_documented_and_validated": {
+     "description": "Read in core.rego."
+    },
+    "no_inactive_shared_accounts_active": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "ntp_keys_installed_on_all_ntp_peers": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "remote_role_groups_assigned_appropriate_roles": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "bigip": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "auth": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "cert_ldap": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "ocsp_responder": {
+         "description": "Read in core.rego."
+        },
+        "ocsp_response_max_age": {
+         "description": "Read in core.rego."
+        }
+       }
+      },
+      "ldap": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "servers": {
+         "description": "Read in core.rego."
+        }
+       }
+      },
+      "password_policy": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "lockout_duration": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          900
+         ]
+        },
+        "max_login_failures": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          3
+         ]
+        },
+        "minimum_length": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          15
+         ]
+        },
+        "policy_enforcement": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "enabled"
+         ]
+        },
+        "required_lowercase": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "required_numeric": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "required_special": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        },
+        "required_uppercase": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
+        }
+       }
+      },
+      "radius": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "servers": {
+         "description": "Read in core.rego.",
+         "type": "object",
+         "properties": {
+          "/Common/system_auth_name1": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "host": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "string",
+             "x-type-source": "fixture",
+             "examples": [
+              "192.0.2.31"
+             ]
+            }
+           }
+          },
+          "/Common/system_auth_name2": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "host": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "string",
+             "x-type-source": "fixture",
+             "examples": [
+              "192.0.2.32"
+             ]
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "source": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "type": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "radius"
+         ]
+        }
+       }
+      },
+      "tacacs": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "authentication": {
+         "description": "Read in core.rego."
+        },
+        "servers": {
+         "description": "Read in core.rego."
+        }
+       }
+      },
+      "users": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "admin": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "role": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "admin"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "cli": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "global_settings": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "idle_timeout": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          5
+         ]
+        }
+       }
+      }
+     }
+    },
+    "device_certificate": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "issuer": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "CN=Example Issuing CA 1,O=Example,C=US"
+       ]
+      }
+     }
+    },
+    "ltm": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "virtual_servers": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "/Common/vs_https": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "ip_protocol": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "tcp"
+           ]
+          },
+          "port": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            443
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "sys": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "daemon_log_settings": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "mcpd": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "audit": {
+           "description": "Read in core.rego.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "enabled"
+           ]
+          },
+          "log_level": {
+           "description": "Read in core.rego.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "notice"
+           ]
+          }
+         }
+        },
+        "tmm": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "os_log_level": {
+           "description": "Read in core.rego.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "informational"
+           ]
+          },
+          "ssl_log_level": {
+           "description": "Read in core.rego.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "informational"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "db": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "liveinstall_checksig": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "enable"
+         ]
+        },
+        "log_ssl_level": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "informational"
+         ]
+        },
+        "password_difok": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          8
+         ]
+        }
+       }
+      },
+      "global_settings": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "console_inactivity_timeout": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          300
+         ]
+        },
+        "gui_security_banner": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "enabled"
+         ]
+        },
+        "gui_security_banner_text": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture"
+        }
+       }
+      },
+      "httpd": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "auth_pam_dashboard_timeout": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "on"
+         ]
+        },
+        "auth_pam_idle_timeout": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          300
+         ]
+        },
+        "auth_pam_validate_ip": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "on"
+         ]
+        },
+        "max_clients": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          10
+         ]
+        }
+       }
+      },
+      "ntp": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "include_servers": {
+         "description": "Read in core.rego.",
+         "type": "object",
+         "properties": {
+          "192.0.2.41": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "key": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "number",
+             "x-type-source": "fixture",
+             "examples": [
+              1
+             ]
+            },
+            "trustedkey": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "number",
+             "x-type-source": "fixture",
+             "examples": [
+              1
+             ]
+            }
+           }
+          }
+         }
+        },
+        "keys_file_ids": {
+         "description": "Read in core.rego.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "number",
+          "x-type-source": "fixture",
+          "examples": [
+           1
+          ]
+         },
+         "examples": [
+          [
+           1
+          ]
+         ]
+        },
+        "timezone": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "UTC"
+         ]
+        }
+       }
+      },
+      "sshd": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "banner": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "enabled"
+         ]
+        },
+        "banner_text": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture"
+        },
+        "inactivity_timeout": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          300
+         ]
+        }
+       }
+      },
+      "syslog": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "remote_servers": {
+         "description": "Read in core.rego.",
+         "type": "object",
+         "properties": {
+          "/Common/syslog1": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "host": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "string",
+             "x-type-source": "fixture",
+             "examples": [
+              "192.0.2.21"
+             ]
+            },
+            "remote_port": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "number",
+             "x-type-source": "fixture",
+             "examples": [
+              514
+             ]
+            }
+           }
+          },
+          "/Common/syslog2": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "host": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "string",
+             "x-type-source": "fixture",
+             "examples": [
+              "192.0.2.22"
+             ]
+            },
+            "remote_port": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "number",
+             "x-type-source": "fixture",
+             "examples": [
+              514
+             ]
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "ucs_archives": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "weekly.ucs": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "created_epoch": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            1796256000
+           ]
+          }
+         }
+        }
+       }
+      },
+      "version": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "17.1.1.3"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "collected_at_epoch": {
+   "description": "Read in core.rego.",
+   "type": "number",
+   "x-type-source": "fixture",
+   "examples": [
+    1796428800
+   ]
+  },
+  "collection_status": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "virtual_servers": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in core.rego."
+   },
+   "x-variable-key": "<name>"
+  },
+  "site": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "approved_ca_issuers": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "CN=Example Issuing CA 1,O=Example,C=US"
+      ]
+     },
+     "examples": [
+      [
+       "CN=Example Issuing CA 1,O=Example,C=US"
+      ]
+     ]
+    },
+    "approved_ocsp_responders": {
+     "description": "Read in core.rego."
+    },
+    "backup_interval_days": {
+     "description": "Read in core.rego."
+    },
+    "httpd_max_clients_odv": {
+     "description": "Read in core.rego."
+    },
+    "ppsm_approved_ports": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "number",
+      "x-type-source": "fixture",
+      "examples": [
+       443
+      ]
+     },
+     "examples": [
+      [
+       443
+      ]
+     ]
+    },
+    "supported_tmos_versions": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "17.1"
+      ]
+     },
+     "examples": [
+      [
+       "17.1",
+       "17.5"
+      ]
+     ]
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_f5_big_ip_tmos_ndm_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.audit_storage_capacity_managed_per_ssp",
+  "attest.config_backups_stored_on_separate_device",
+  "attest.idle_timeout_exception_documented_and_validated",
+  "attest.no_inactive_shared_accounts_active",
+  "attest.ntp_keys_installed_on_all_ntp_peers",
+  "attest.remote_role_groups_assigned_appropriate_roles",
+  "bigip",
+  "bigip.auth",
+  "bigip.auth.cert_ldap",
+  "bigip.auth.cert_ldap.ocsp_responder",
+  "bigip.auth.cert_ldap.ocsp_response_max_age",
+  "bigip.auth.ldap",
+  "bigip.auth.ldap.servers",
+  "bigip.auth.password_policy",
+  "bigip.auth.password_policy.lockout_duration",
+  "bigip.auth.password_policy.max_login_failures",
+  "bigip.auth.password_policy.minimum_length",
+  "bigip.auth.password_policy.policy_enforcement",
+  "bigip.auth.password_policy.required_lowercase",
+  "bigip.auth.password_policy.required_numeric",
+  "bigip.auth.password_policy.required_special",
+  "bigip.auth.password_policy.required_uppercase",
+  "bigip.auth.radius",
+  "bigip.auth.radius.servers",
+  "bigip.auth.radius.servers[\"/Common/system_auth_name1\"]",
+  "bigip.auth.radius.servers[\"/Common/system_auth_name1\"].host",
+  "bigip.auth.radius.servers[\"/Common/system_auth_name2\"]",
+  "bigip.auth.radius.servers[\"/Common/system_auth_name2\"].host",
+  "bigip.auth.source",
+  "bigip.auth.source.type",
+  "bigip.auth.tacacs",
+  "bigip.auth.tacacs.authentication",
+  "bigip.auth.tacacs.servers",
+  "bigip.auth.users",
+  "bigip.auth.users.admin",
+  "bigip.auth.users.admin.role",
+  "bigip.cli",
+  "bigip.cli.global_settings",
+  "bigip.cli.global_settings.idle_timeout",
+  "bigip.device_certificate",
+  "bigip.device_certificate.issuer",
+  "bigip.ltm",
+  "bigip.ltm.virtual_servers",
+  "bigip.ltm.virtual_servers[\"/Common/vs_https\"]",
+  "bigip.ltm.virtual_servers[\"/Common/vs_https\"].ip_protocol",
+  "bigip.ltm.virtual_servers[\"/Common/vs_https\"].port",
+  "bigip.sys",
+  "bigip.sys.daemon_log_settings",
+  "bigip.sys.daemon_log_settings.mcpd",
+  "bigip.sys.daemon_log_settings.mcpd.audit",
+  "bigip.sys.daemon_log_settings.mcpd.log_level",
+  "bigip.sys.daemon_log_settings.tmm",
+  "bigip.sys.daemon_log_settings.tmm.os_log_level",
+  "bigip.sys.daemon_log_settings.tmm.ssl_log_level",
+  "bigip.sys.db",
+  "bigip.sys.db.liveinstall_checksig",
+  "bigip.sys.db.log_ssl_level",
+  "bigip.sys.db.password_difok",
+  "bigip.sys.global_settings",
+  "bigip.sys.global_settings.console_inactivity_timeout",
+  "bigip.sys.global_settings.gui_security_banner",
+  "bigip.sys.global_settings.gui_security_banner_text",
+  "bigip.sys.httpd",
+  "bigip.sys.httpd.auth_pam_dashboard_timeout",
+  "bigip.sys.httpd.auth_pam_idle_timeout",
+  "bigip.sys.httpd.auth_pam_validate_ip",
+  "bigip.sys.httpd.max_clients",
+  "bigip.sys.ntp",
+  "bigip.sys.ntp.include_servers",
+  "bigip.sys.ntp.include_servers[\"192.0.2.41\"]",
+  "bigip.sys.ntp.include_servers[\"192.0.2.41\"].key",
+  "bigip.sys.ntp.include_servers[\"192.0.2.41\"].trustedkey",
+  "bigip.sys.ntp.keys_file_ids",
+  "bigip.sys.ntp.timezone",
+  "bigip.sys.sshd",
+  "bigip.sys.sshd.banner",
+  "bigip.sys.sshd.banner_text",
+  "bigip.sys.sshd.inactivity_timeout",
+  "bigip.sys.syslog",
+  "bigip.sys.syslog.remote_servers",
+  "bigip.sys.syslog.remote_servers[\"/Common/syslog1\"]",
+  "bigip.sys.syslog.remote_servers[\"/Common/syslog1\"].host",
+  "bigip.sys.syslog.remote_servers[\"/Common/syslog1\"].remote_port",
+  "bigip.sys.syslog.remote_servers[\"/Common/syslog2\"]",
+  "bigip.sys.syslog.remote_servers[\"/Common/syslog2\"].host",
+  "bigip.sys.syslog.remote_servers[\"/Common/syslog2\"].remote_port",
+  "bigip.sys.ucs_archives",
+  "bigip.sys.ucs_archives[\"weekly.ucs\"]",
+  "bigip.sys.ucs_archives[\"weekly.ucs\"].created_epoch",
+  "bigip.sys.version",
+  "collected_at_epoch",
+  "collection_status",
+  "collection_status.virtual_servers",
+  "site",
+  "site.approved_ca_issuers",
+  "site.approved_ocsp_responders",
+  "site.backup_interval_days",
+  "site.httpd_max_clients_odv",
+  "site.ppsm_approved_ports",
+  "site.supported_tmos_versions",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

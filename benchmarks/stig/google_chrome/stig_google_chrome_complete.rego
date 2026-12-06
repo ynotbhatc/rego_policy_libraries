@@ -5,6 +5,15 @@
 #   framework: stig_google_chrome
 #   source: disa
 #   domains: [windows, endpoint]
+#   coverage:
+#     checks: 2
+#     cited: 2
+#     density: orchestrator
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.google_chrome
 
 # DISA STIG — Google Chrome Current Windows Security Technical Implementation Guide — Master Aggregator

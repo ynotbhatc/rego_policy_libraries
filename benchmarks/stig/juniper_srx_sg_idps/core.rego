@@ -5,6 +5,15 @@
 #   framework: stig_juniper_srx_sg_idps
 #   source: disa
 #   domains: [network]
+#   coverage:
+#     checks: 28
+#     cited: 28
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.juniper_srx_sg_idps.core
 
 # DISA STIG — Juniper SRX Services Gateway IDPS Security Technical Implementation Guide

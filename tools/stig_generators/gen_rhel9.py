@@ -56,6 +56,10 @@ PLATFORMS = {
                            forbid=("rhel_09", "RHEL-09", "ol09", "OL09", "Red Hat")),
     "rhel_10": dict(table="rhel10_rules", green="test_rhel10_green.rego", green_pkg="green_test",
                     forbid=("rhel_09", "RHEL-09", "RHEL 9")),
+    # `catalog`: the catalog key where it differs from the directory (parse_xccdf.py names it after DISA's file)
+    "almalinux_9": dict(table="almalinux9_rules", green="test_almalinux9_green.rego", green_pkg="green_test",
+                        catalog="cl_almalinux_os_9",
+                        forbid=("rhel_09", "RHEL-09", "RHEL 9", "Red Hat", "ol09", "OL09", "OL 9", "Oracle")),
 }
 SEV = {"high": "CAT I", "medium": "CAT II", "low": "CAT III"}
 LIBRARY = "October 2026 SRG-STIG library"
@@ -311,7 +315,7 @@ def generate(plat):
     tbl = importlib.import_module(cfg["table"])
     RULES, SECTION_HELPERS = tbl.RULES, tbl.SECTION_HELPERS
     OUT = os.path.join(STIG, plat)
-    cat = json.load(open(os.path.join(CATS, f"{plat}.json")))
+    cat = json.load(open(os.path.join(CATS, f"{cfg.get('catalog', plat)}.json")))
     by = {r["stig_id"]: r for r in cat["rules"]}
     missing = [sid for sid in RULES if sid not in by]
     if missing:

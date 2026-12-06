@@ -5,6 +5,15 @@
 #   framework: stig_mongodb_enterprise_7
 #   source: disa
 #   domains: [database]
+#   coverage:
+#     checks: 51
+#     cited: 51
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.mongodb_enterprise_7.core
 
 # DISA STIG — MongoDB Enterprise Advanced 7.x Security Technical Implementation Guide

@@ -9,6 +9,15 @@
 #   framework: stig_office_365_proplus
 #   source: disa
 #   domains: [windows, m365]
+#   coverage:
+#     checks: 0
+#     cited: 0
+#     density: orchestrator
+#     basis: role
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.office_365_proplus.main
 
 import data.stig.office_365_proplus
