@@ -685,7 +685,7 @@ _rt_ok_order(i, j, t, p) if {
 	not _rt_permit_may(t, p)
 }
 
-_rt_ok_order(i, i, _, _)
+_rt_ok_order(i, j, _, _) if i == j
 
 _rt_permit_may(t, p) if {
 	_rt_permits(t)
