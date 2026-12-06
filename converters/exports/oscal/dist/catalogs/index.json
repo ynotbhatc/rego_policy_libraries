@@ -2,7 +2,7 @@
  "version": "2.5.0",
  "oscal-version": "1.2.3",
  "frameworks": 197,
- "controls": 25329,
+ "controls": 25337,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -819,7 +819,7 @@
   {
    "framework": "iso27001",
    "file": "catalogs/iso27001.json",
-   "controls": 223,
+   "controls": 228,
    "modules": 6,
    "uuid": "98ec66bd-a428-5486-af43-1b9ade6989ff"
   },
@@ -945,7 +945,7 @@
   {
    "framework": "nist_cybersecurity_framework_2_0",
    "file": "catalogs/nist_cybersecurity_framework_2_0.json",
-   "controls": 149,
+   "controls": 151,
    "modules": 7,
    "uuid": "3fc49d72-c362-5d19-b64a-611cac59163d"
   },
@@ -973,7 +973,7 @@
   {
    "framework": "nist_sp_800_171",
    "file": "catalogs/nist_sp_800_171.json",
-   "controls": 270,
+   "controls": 271,
    "modules": 15,
    "uuid": "fefd414b-1c87-5d4c-8ed6-5441182bf14e"
   },

@@ -4,7 +4,7 @@ Ready-to-run compliance checks for [Open Policy Agent](https://www.openpolicyage
 
 It covers the benchmarks and regulations most teams are asked about: CIS Benchmarks and DISA STIGs for Linux, Windows, cloud, containers, databases and network gear; NIST, ISO 27001, SOC 2, PCI DSS, HIPAA, GDPR, NERC CIP, IEC 62443, FedRAMP, CMMC, the EU AI Act, and regional rules from the UK, EU, India, Japan, Singapore, Malaysia, Hong Kong and Australia. The full list is in [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md).
 
-**1,083 production-ready Rego policies** (2,834 including tests) holding **31,192 control-level checks** across 197 framework catalogs. CI recounts these numbers on every merge and fails if this line drifts. The check count is a per-file measure, not a count of distinct requirements in the standards: [what it is and is not](docs/COMPARISON.md#what-the-count-is-and-is-not). How that compares with other open libraries: [docs/COMPARISON.md](docs/COMPARISON.md).
+**1,083 production-ready Rego policies** (2,840 including tests) holding **31,208 control-level checks** across 197 framework catalogs. CI recounts these numbers on every merge and fails if this line drifts. The check count is a per-file measure, not a count of distinct requirements in the standards: [what it is and is not](docs/COMPARISON.md#what-the-count-is-and-is-not). How that compares with other open libraries: [docs/COMPARISON.md](docs/COMPARISON.md).
 
 [![control-level checks](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fynotbhatc%2Frego_policy_libraries%2Fmain%2Fdocs%2Fmetrics.json)](docs/COMPARISON.md)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
@@ -101,6 +101,22 @@ A typical report:
 }
 ```
 
+## The compliance spine
+
+A technical check is run once and its result is reported against every standard that asks for the same control. The join is a shared set of NIST SP 800-53 controls, the **spine**, built from DISA's own identifiers and each publisher's own mapping. Nothing in it is mapped by hand.
+
+- **4,610 STIG rules on 23 platforms reach 65 base controls** in 11 families. When the library grew from 15 platforms to 23, the number of controls stayed at 65.
+- **Three controls are checked on every platform** (AU-12, CM-7, IA-5) and 14 on at least 20 of the 23.
+- **Frameworks on the spine:** NIST SP 800-53 baselines, FedRAMP Rev 5, GovRAMP, TX-RAMP, NIST SP 800-171 Rev 3, NIST CSF 2.0 and ISO/IEC 27001:2022, each through the map its publisher issues.
+- **One rule in every module that reads it:** a failed benchmark check fails the framework control, whatever is declared; a passed check is recorded and never turns a control into a pass.
+- **It is not full coverage.** The spine addresses 54 of the 177 base controls in the NIST Moderate baseline. The rest need evidence a configuration check cannot give.
+
+```
+RHEL-09-411075 (account lockout)  →  AC-7  →  NIST 800-53 AC-7 · FedRAMP AC-7 · 800-171 03.01.08 · CSF PR.AA-03 · ISO 27001 A.8.5
+```
+
+What is measured, which modules use it today and which do not yet: [docs/SPINE.md](docs/SPINE.md). Data, packages and provenance: [`crosswalk/README.md`](crosswalk/README.md).
+
 ## What's inside
 
 | Domain | Policies | Coverage |
@@ -111,7 +127,7 @@ A typical report:
 | **Regulatory Frameworks** | 417 | NIST (800-53, 800-171, CSF 2.0, AI RMF, SSDF, Zero Trust), ISO 27001 and 27701, SOC 2, PCI DSS, SOX, HIPAA, GDPR, CCPA, NERC CIP, IEC 62443, FedRAMP, GovRAMP (formerly StateRAMP), TX-RAMP, CMMC, CJIS, DORA, NIS2, NY DFS, SWIFT CSP, HITRUST, TISAX, COBIT, CIS Controls v8.1, UK Cyber Essentials, BSI C5, Essential Eight, MAS TRM, APRA CPS 234, HKMA, BNM RMiT, DPDP, CERT-In, METI, SAE AS9100D, and more |
 | **Enforcement** | 22 | Gates for Ansible, Terraform, Dockerfiles, Kubernetes admission, Git approvals, AAP jobs, CI/CD pipelines, SLSA supply chain |
 | **Governance** | 28 | AI agent authorisation, MCP tool calls, EU AI Act, ISO/IEC 42001 and 42005, OIDC tokens, FinOps tagging, estate continuity |
-| **Crosswalks** | 2 | STIG ↔ NIST 800-53 and framework-to-framework maps |
+| **Crosswalks** | 2 | The [compliance spine](docs/SPINE.md): STIG ↔ NIST 800-53 and framework-to-framework maps |
 | **Threat Detection** | 2 | Cryptocurrency miner indicators |
 
 Every framework, its path and what it covers: [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md). The directory layout and ways to load it: [docs/TAXONOMY.md](docs/TAXONOMY.md). Which version of each standard is implemented and when it is next expected to change: [STANDARDS_UPDATE_REGISTRY.md](STANDARDS_UPDATE_REGISTRY.md).
@@ -125,6 +141,7 @@ Every framework, its path and what it covers: [docs/FRAMEWORKS.md](docs/FRAMEWOR
 | Judging how far to trust a framework | The label table in [COVERAGE.md](COVERAGE.md): validated, partial or experimental, with the evidence |
 | Gating CI, Terraform, containers or Ansible | [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) and [`enforcement/`](enforcement/) |
 | Writing or fixing a policy | [CONTRIBUTING.md](CONTRIBUTING.md), [CLAUDE.md](CLAUDE.md) for the house rules, `make test` |
+| Reporting one assessment against several standards | [docs/SPINE.md](docs/SPINE.md): the shared 800-53 control spine, what it reaches and what it does not |
 | Preparing an audit or an authorisation package | [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md) for scope, the OSCAL exports below for evidence |
 | Using it from another engine or format | [`converters/`](converters/) |
 | Adopting a written policy (access control, incident response and more) | [`policy_documents/`](policy_documents/README.md): reference policies whose statements trace to NIST SP 800-53 controls, and through them to the checks above |
@@ -133,7 +150,7 @@ For language models and other tools that read plain text, the site publishes a s
 
 ## Machine-readable outputs
 
-The evaluation output and the policy source generate the artefacts an authorisation package needs, validated in CI against the OSCAL 1.2.3 schemas and committed under [`converters/exports/oscal/dist/`](converters/exports/oscal/): catalogs (one per framework, 197 catalogs, 25,329 controls, each with the Rego file that evaluates it), NIST and FedRAMP profiles, a component definition, and assessment results built from any `compliance_report` run. SARIF and OCSF exports sit beside them. Control mappings come only from authoritative tables (DISA's CCI map, NIST's baselines), never by hand. [`converters/README.md`](converters/README.md) lists every packaging target, interchange format and per-engine generator (WASM, signed bundles, Ansible, SCAP, InSpec, Wazuh, CEL/Kyverno, Azure Policy, AWS Config, Steampipe, Sentinel, Sigma, Prowler).
+The evaluation output and the policy source generate the artefacts an authorisation package needs, validated in CI against the OSCAL 1.2.3 schemas and committed under [`converters/exports/oscal/dist/`](converters/exports/oscal/): catalogs (one per framework, 197 catalogs, 25,337 controls, each with the Rego file that evaluates it), NIST and FedRAMP profiles, a component definition, and assessment results built from any `compliance_report` run. SARIF and OCSF exports sit beside them. Control mappings come only from authoritative tables (DISA's CCI map, NIST's baselines), never by hand. [`converters/README.md`](converters/README.md) lists every packaging target, interchange format and per-engine generator (WASM, signed bundles, Ansible, SCAP, InSpec, Wazuh, CEL/Kyverno, Azure Policy, AWS Config, Steampipe, Sentinel, Sigma, Prowler).
 
 ## Requirements
 

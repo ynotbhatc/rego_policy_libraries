@@ -62,6 +62,13 @@
 # (03.01.01 has parts a-h; its check is three Rev 2 booleans), so a passing fact basis is not a full Rev 3
 # determination — SP 800-171A (frameworks/federal/nist/sp_800_171a) is the statement-level assessment.
 #
+# Benchmark results (optional): input.reports / input.findings in the shapes data.crosswalk.correlation reads
+# (whole STIG compliance_report objects, or a list of {stig_id, status}). They are carried through the STIG ->
+# CCI -> 800-53 spine to each requirement's source controls (map nist_800_171_r3). A gap fails the requirement
+# whatever its fact checks or attestation say; a satisfied verdict is recorded on the row and never makes a
+# requirement pass. The report then gains `benchmark_evidence` and each requirement row a `benchmark` object.
+# Without them the report is unchanged. See docs/SPINE.md and the section further down.
+#
 # Query: POST /v1/data/nist_800_171/main/compliance_report
 
 # METADATA
@@ -72,13 +79,10 @@
 #   source: nist
 #   domains: [us-federal, security-controls]
 #   coverage:
-#     checks: 52
+#     checks: 57
 #     cited: 48
-#     expected: 97
-#     found: 124
-#     scope: directory
-#     density: over
-#     basis: declared-total
+#     density: orchestrator
+#     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
@@ -86,6 +90,9 @@
 package nist_800_171.main
 
 import rego.v1
+
+import data.crosswalk.correlation as spine
+import data.crosswalk.framework_overlay as overlay
 
 source := {
 	"publication": "NIST SP 800-171 Rev 3",
@@ -1843,12 +1850,188 @@ _satisfied(id) if {
 	requirements[id]
 	_fact_evaluated(id)
 	count(_failed_facts[id]) == 0
+	not _bench_gap(id)
 }
 
 _satisfied(id) if {
 	requirements[id]
 	not _fact_evaluated(id)
 	_attested(id)
+	not _bench_gap(id)
+}
+
+# ---------------------------------------------------------------------------
+# Benchmark results through the 800-53 spine (docs/SPINE.md, crosswalk/README.md)
+# ---------------------------------------------------------------------------
+# input.reports / input.findings in the shapes data.crosswalk.correlation reads. Each Rev 3 requirement's source
+# controls are NIST's (map nist_800_171_r3 in crosswalk/framework_maps/data.json, from the CPRT export this module
+# is generated from). The rule is the one NIST SP 800-53, FedRAMP, GovRAMP and TX-RAMP apply:
+#   1. a gap on any source control fails the requirement, whatever its fact checks or attestation say;
+#   2. a satisfied verdict is recorded on the requirement's row and changes nothing else;
+#   3. a requirement no supplied rule reaches is not evaluated by benchmark and is shown as such;
+#   4. with no benchmark results in the input, the report is what it was.
+# The spine is at base-control granularity, so a requirement whose source controls include an enhancement
+# (03.01.01 -> AC-2, AC-2(3), ...) can show a gap but never reads satisfied; it reads not_covered with the
+# satisfied base controls listed. The crosswalk packages are referred to by reference only: this module loads and
+# evaluates without them, and benchmark results supplied when they are absent are a FAIL-CLOSED violation.
+
+default benchmark_supplied := false
+
+benchmark_supplied if _ = input.reports
+
+benchmark_supplied if _ = input.findings
+
+_bench_map_key := "nist_800_171_r3"
+
+_bench_map := overlay.control_evidence[_bench_map_key]
+
+default _spine_loaded := false
+
+_spine_loaded if {
+	spine.spine_loaded == true
+	is_number(spine.summary.rules_supplied)
+	count(_bench_map) > 0
+}
+
+_bench[id] := b if {
+	benchmark_supplied
+	_spine_loaded
+	some id, ev in _bench_map
+	requirements[id]
+	count(ev.spine) > 0
+	b := {
+		"status": _bench_status(ev),
+		"controls": {c: e.status | some c, e in ev.spine},
+		"controls_not_evaluated": ev.not_evaluated,
+		"rules": sort({r | some e in ev.spine; some r in e.rules}),
+		"open_rules": sort({r | some e in ev.spine; some r in e.open_rules}),
+		"not_reviewed_rules": sort({r | some e in ev.spine; some r in e.not_reviewed_rules}),
+	}
+}
+
+# gap and satisfied are the overlay's. not_reviewed and not_applicable are the spine's own verdicts, kept apart
+# from not_covered (some source control satisfied, others never evaluated). None of them is a pass.
+_bench_status(ev) := "gap" if {
+	ev.status == "gap"
+} else := "satisfied" if {
+	ev.status == "satisfied"
+} else := "not_reviewed" if {
+	some e in ev.spine
+	e.status == "not_reviewed"
+} else := "not_applicable" if {
+	count(ev.not_evaluated) == 0
+	every e in ev.spine {
+		e.status == "not_applicable"
+	}
+} else := "not_covered"
+
+_bench_gap(id) if _bench[id].status == "gap"
+
+_bench_ids_with(st) := sort([id | some id, b in _bench; b.status == st])
+
+_bench_rule_list(rules) := concat(", ", rules) if {
+	count(rules) <= 5
+} else := sprintf("%s and %d more, listed on the requirement's row", [concat(", ", array.slice(rules, 0, 5)), count(rules) - 5])
+
+violations contains msg if {
+	some id, b in _bench
+	b.status == "gap"
+	gap_controls := sort([c | some c, st in b.controls; st == "gap"])
+	msg := sprintf("NIST SP 800-171 %v %v: benchmark results show a gap on source control(s) %v: %d mapped STIG rule(s) Open (%v); the requirement fails regardless of its fact checks or attestation", [id, requirements[id].title, concat(", ", gap_controls), count(b.open_rules), _bench_rule_list(b.open_rules)])
+}
+
+violations contains "NIST SP 800-171 Rev 3: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_53/data.json and the nist_800_171_r3 map in crosswalk/framework_maps/data.json) is not loaded, so no technical verdict could be taken; this is not a passing result" if {
+	benchmark_supplied
+	not _spine_loaded
+}
+
+violations contains "NIST SP 800-171 Rev 3: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result" if {
+	benchmark_supplied
+	_spine_loaded
+	spine.summary.rules_supplied == 0
+}
+
+violations contains msg if {
+	benchmark_supplied
+	_spine_loaded
+	n := spine.summary.rules_supplied
+	is_number(n)
+	n > 0
+	count(spine.control_evidence) == 0
+	msg := sprintf("NIST SP 800-171 Rev 3: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result", [n])
+}
+
+violations contains msg if {
+	benchmark_supplied
+	_spine_loaded
+	n := spine.reports_without_facts
+	is_number(n)
+	n > 0
+	msg := sprintf("NIST SP 800-171 Rev 3: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open", [n])
+}
+
+_bench_not_evaluated := {"status": "not_evaluated", "controls": {}, "controls_not_evaluated": [], "rules": [], "open_rules": [], "not_reviewed_rules": []}
+
+_bench_row(id) := _bench[id] if {
+	_bench[id]
+} else := _bench_not_evaluated
+
+# Spine verdicts on 800-53 controls that are the source of no Rev 3 requirement: shown, never a finding here.
+_bench_source_controls := {c | some c, _ in overlay.inherited_by[_bench_map_key]}
+
+_bench_outside := sort({c | some c, _ in spine.control_evidence; not c in _bench_source_controls})
+
+_bench_rule := "A benchmark gap on any source control fails the requirement regardless of its fact checks or attestation. A satisfied benchmark verdict is recorded on the row and changes nothing else. Benchmark results never turn a requirement into a pass."
+
+# The benchmark_evidence block; absent when no benchmark results were supplied. The crosswalk's values are bound
+# in the body, so anything it cannot give falls through to the short block and the report stays defined.
+_bench_block := {
+	"supplied": true,
+	"spine_loaded": true,
+	"source": "crosswalk.framework_overlay: STIG rule id -> CCI -> NIST SP 800-53 (DISA) -> SP 800-171 Rev 3 requirement (source controls in NIST's CPRT export), base-control granularity",
+	"map": _bench_map_key,
+	"combination_rule": _bench_rule,
+	"rules_supplied": summary.rules_supplied,
+	"rules_unmapped": summary.rules_unmapped,
+	"unmapped_rules": unmapped,
+	"reports_without_facts": without_facts,
+	"requirements_reached": count(_bench),
+	"satisfied": _bench_ids_with("satisfied"),
+	"gap": _bench_ids_with("gap"),
+	"not_covered": _bench_ids_with("not_covered"),
+	"not_reviewed": _bench_ids_with("not_reviewed"),
+	"not_applicable": _bench_ids_with("not_applicable"),
+	"controls_not_a_source": _bench_outside,
+	"gap_not_a_source": [c | some c in _bench_outside; spine.control_evidence[c].status == "gap"],
+} if {
+	benchmark_supplied
+	_spine_loaded
+	summary := spine.summary
+	is_number(summary.rules_supplied)
+	is_number(summary.rules_unmapped)
+	unmapped := sort(spine.unmapped_rules)
+	without_facts := spine.reports_without_facts
+} else := {
+	"supplied": true,
+	"spine_loaded": false,
+	"map": _bench_map_key,
+	"combination_rule": _bench_rule,
+} if {
+	benchmark_supplied
+}
+
+_bench_part(_) := {} if {
+	not benchmark_supplied
+}
+
+_bench_part(id) := {"benchmark": _bench_row(id)} if {
+	benchmark_supplied
+}
+
+default _bench_report_part := {}
+
+_bench_report_part := {"benchmark_evidence": _bench_block} if {
+	benchmark_supplied
 }
 
 violations contains "NIST SP 800-171 Rev 3: FAIL-CLOSED - attestations 'input.nist_sp_800_171.requirements' were not supplied (or are not an object); this module cannot be evaluated and is reported non-compliant" if {
@@ -1911,15 +2094,18 @@ violations contains msg if {
 
 requirement_status[id] := s if {
 	some id, r in requirements
-	s := {
-		"family": r.family,
-		"title": r.title,
-		"statements": count(r.statements),
-		"basis": _basis(id),
-		"attested": _attested_bool(id),
-		"fact_checks_failed": object.get(_failed_facts, id, []),
-		"satisfied": _satisfied_bool(id),
-	}
+	s := object.union(
+		{
+			"family": r.family,
+			"title": r.title,
+			"statements": count(r.statements),
+			"basis": _basis(id),
+			"attested": _attested_bool(id),
+			"fact_checks_failed": object.get(_failed_facts, id, []),
+			"satisfied": _satisfied_bool(id),
+		},
+		_bench_part(id),
+	)
 }
 
 _basis(id) := "facts" if _fact_evaluated(id)
@@ -1949,7 +2135,9 @@ family_reports[f] := r if {
 
 _n_satisfied := count({id | some id; _ = requirements[id]; _satisfied(id)})
 
-compliance_report := {
+compliance_report := object.union(_report, _bench_report_part)
+
+_report := {
 	"framework": "NIST SP 800-171 Rev 3",
 	"standard": "NIST SP 800-171 Rev 3 — Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations",
 	"source": source,
