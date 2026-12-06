@@ -1,4 +1,5 @@
 """Cisco ASA NDM STIG V2R5: differential probes and the platform registration."""
+from gen_cisco import feature_na, CFG_LINES
 from cisco_asa_rules import ASA_CONTRACT, all_patch
 from cisco_asa_ndm_a import CA, SSH_ACCESS, BANNER, USER
 from cisco_asa_ndm_b import NDM, NDM_HELPERS_B, SNMP_USER, APPLET
@@ -103,14 +104,14 @@ PROBES = [(r, EMPTY, "Open") for r in ("CASA-ND-000090", "CASA-ND-000140", "CASA
                         ("set", "ntp authentication-key 1 md5 8 ExampleKeyOnly==", [])], "Open"),
     ("CASA-ND-001080", [("del", "ntp trusted-key 1")], "Open"),
     ("CASA-ND-001080", [("del", "ntp authenticate")], "Open"),
-    # SNMP: host without version 3, v2c user, noauth group fail; no SNMP at all passes
+    # SNMP: host without version 3, v2c user, noauth group fail; no SNMP at all is Not_Applicable
     ("CASA-ND-001050", [("del", "snmp-server host inside 192.0.2.10 version 3 FWADMIN"),
                         ("set", "snmp-server host inside 192.0.2.10", [])], "Open"),
     ("CASA-ND-001050", [("set", "snmp-server group NETOPS2 v3 noauth", [])], "Open"),
     ("CASA-ND-001070", [("set", "snmp-server group NETOPS2 v3 auth", [])], "Open"),
     ("CASA-ND-001070", [("del", SNMP_USER), ("set", SNMP_USER.replace("priv aes 256", "priv des"), [])], "Open"),
     ("CASA-ND-001050", [("del", SNMP_USER), ("del", "snmp-server group NETOPS v3 priv"),
-                        ("del", "snmp-server host inside 192.0.2.10 version 3 FWADMIN")], "Not_a_Finding"),
+                        ("del", "snmp-server host inside 192.0.2.10 version 3 FWADMIN")], "Not_Applicable"),
     # 001180: wrongly typed N/A evidence is not N/A (the line is then checked)
     ("CASA-ND-001180", [("obj", {"facts": {"context_mode": "multiple"}, "declared": {"separate_idps": "true"}})],
      "Not_a_Finding"),
@@ -137,6 +138,13 @@ PROBES = [(r, EMPTY, "Open") for r in ("CASA-ND-000090", "CASA-ND-000140", "CASA
     ("CASA-ND-001370", [("obj", {"declared": {"approved_ca_organizations": "U.S. Government"}})], "Open"),
     ("CASA-ND-001420", [("obj", {"facts": {"version": ["9.20(3)"]}})], "Open"),
 ]
+
+# ── Not_Applicable by the library's reading (DISA's text states no N/A clause): the governed feature is absent ──
+_SNMP = "`^snmp-server (host|user|group|community) `"
+for _r in ("CASA-ND-001050", "CASA-ND-001070"):
+    NDM[_r] = feature_na(NDM[_r], "SNMP", [f"_top_none({_SNMP})"], [CFG_LINES], [f"_top_has({_SNMP})"])
+NDM["CASA-ND-000140"] = feature_na(NDM["CASA-ND-000140"], "in-band management access (ssh / http / telnet)",
+                                   ["count(_asa_mgmt_lines) == 0"], [CFG_LINES], ["count(_asa_mgmt_lines) > 0"])
 
 PLATFORMS = {
     "cisco_asa_ndm": {"pkg": "cisco_asa_ndm", "platform": "Cisco ASA (NDM)", "domains": "[network, cisco]",

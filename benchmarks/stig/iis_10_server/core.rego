@@ -27,6 +27,7 @@ package stig.iis_10_server.core
 #                                      ssl_offloaded (TLS terminated at a load balancer/proxy), behind_proxy,
 #                                      hsts_at_proxy, hosts_application, approved_proxy, smtp_relay, ocsp_crl_only,
 #                                      system_to_system_only, external_auth_cert_handling, web_farm_state_server,
+#                                      sso_client_certs_not_processed_locally (SSO: client certificates not processed on IIS),
 #                                      uses_cgi
 #     input.registry[<key>][<value>] : ansible.windows.win_reg_stat values as in the Windows STIG modules; an absent key is
 #                                      collected as {} (an absent key is never assumed)

@@ -116,6 +116,7 @@
     "redhat_rpm_signing_keys_verified": true
   },
   "collection_status": {
-    "controller_users": "ok"
+    "controller_users": "ok",
+    "ldap_server_uris": "ok"
   }
 }

@@ -18,6 +18,11 @@ package stig.cisco_asa_vpn.core
 # FAIL-CLOSED: a rule whose evidence is absent is Open with detail
 # "<STIG-ID>: evidence missing — <path> not collected"; attestations are Open until
 # input.attest.<key> is true.
+# Not_Applicable by the library's reading, where DISA's check text states no N/A clause: the rule governs
+# a feature, protocol or role that the collected, well-formed evidence shows absent (or that a
+# correctly typed declaration says the device does not have). A Not_a_Finding would count toward
+# 'satisfied' on the 800-53 spine although nothing was evidenced; absent, partial or wrongly typed
+# evidence stays Open. Rules: CASA-VN-000310, CASA-VN-000390, CASA-VN-000400, CASA-VN-000410, CASA-VN-000440, CASA-VN-000450, CASA-VN-000460, CASA-VN-000660, CASA-VN-000700.
 #
 # Input contract:
 #   input.config.lines / input.config.sections : `show running-config` (cisco.asa.asa_command), see gen_cisco.py;
@@ -750,7 +755,16 @@ _asa_unrestricted(aces) if {
 	some i, a in aces
 	i < f
 	a.act == "permit"
-	_ace_full(a, _wide_proto(a), -1)
+	_ace_full_any_time(a, _wide_proto(a))
+}
+
+# a permit bound to a time-range is still unrestricted while the range is active (a timed deny is not a
+# deny-everything entry, _ace_full keeps excluding those)
+_ace_full_any_time(a, p) if _ace_full(a, p, -1)
+
+_ace_full_any_time(a, p) if {
+	a.timed
+	_ace_full(object.union(a, {"timed": false}), p, -1)
 }
 
 _wide_proto(a) := a.proto if a.proto in {"ip", "tcp", "udp", "6", "17"}
@@ -1537,6 +1551,7 @@ default na_r_casa_vn_000120 := false
 na_r_casa_vn_000120 if {
 	_collected(["config", "lines"])
 	_cfg_lines
+	_cfg_lines
 	count(_asa_trustpoints) == 0
 }
 
@@ -1583,6 +1598,7 @@ default na_r_casa_vn_000130 := false
 
 na_r_casa_vn_000130 if {
 	_collected(["config", "lines"])
+	_cfg_lines
 	_cfg_lines
 	count(_asa_trustpoints) == 0
 }
@@ -1981,16 +1997,31 @@ r_casa_vn_000310 if {
 	count(missing_r_casa_vn_000310) == 0
 	_cfg_lines
 	_secs
+	count(_asa_l2l_tgs) > 0
 	every tg in _asa_l2l_tgs {
 		_asa_peer_auth(tg)
 	}
 }
 
-status_r_casa_vn_000310 := "Not_a_Finding" if r_casa_vn_000310
+default na_r_casa_vn_000310 := false
+
+na_r_casa_vn_000310 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_asa_l2l_tgs) == 0
+}
+
+status_r_casa_vn_000310 := "Not_Applicable" if na_r_casa_vn_000310
+
+else := "Not_a_Finding" if r_casa_vn_000310
 
 else := "Open"
 
-detail_r_casa_vn_000310 := "CASA-VN-000310: Not_a_Finding" if r_casa_vn_000310
+detail_r_casa_vn_000310 := "CASA-VN-000310: Not_Applicable — site-to-site (ipsec-l2l) tunnel group not configured: requirement not applicable" if na_r_casa_vn_000310
+
+else := "CASA-VN-000310: Not_a_Finding" if r_casa_vn_000310
 
 else := sprintf("%s: evidence missing — %s not collected", ["CASA-VN-000310", concat(", ", missing_r_casa_vn_000310)]) if count(missing_r_casa_vn_000310) > 0
 
@@ -2147,16 +2178,31 @@ r_casa_vn_000390 if {
 	count(missing_r_casa_vn_000390) == 0
 	_cfg_lines
 	_secs
+	count(_asa_ra_tgs) > 0
 	every tg in _asa_ra_tgs {
 		_ra_auth_sep(tg)
 	}
 }
 
-status_r_casa_vn_000390 := "Not_a_Finding" if r_casa_vn_000390
+default na_r_casa_vn_000390 := false
+
+na_r_casa_vn_000390 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_asa_ra_tgs) == 0
+}
+
+status_r_casa_vn_000390 := "Not_Applicable" if na_r_casa_vn_000390
+
+else := "Not_a_Finding" if r_casa_vn_000390
 
 else := "Open"
 
-detail_r_casa_vn_000390 := "CASA-VN-000390: Not_a_Finding" if r_casa_vn_000390
+detail_r_casa_vn_000390 := "CASA-VN-000390: Not_Applicable — remote access VPN tunnel group not configured: requirement not applicable" if na_r_casa_vn_000390
+
+else := "CASA-VN-000390: Not_a_Finding" if r_casa_vn_000390
 
 else := sprintf("%s: evidence missing — %s not collected", ["CASA-VN-000390", concat(", ", missing_r_casa_vn_000390)]) if count(missing_r_casa_vn_000390) > 0
 
@@ -2181,16 +2227,31 @@ r_casa_vn_000400 if {
 	count(missing_r_casa_vn_000400) == 0
 	_cfg_lines
 	_secs
+	count(_asa_ra_tgs) > 0
 	every tg in _asa_ra_tgs {
 		_ra_ldaps_authz(tg)
 	}
 }
 
-status_r_casa_vn_000400 := "Not_a_Finding" if r_casa_vn_000400
+default na_r_casa_vn_000400 := false
+
+na_r_casa_vn_000400 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_asa_ra_tgs) == 0
+}
+
+status_r_casa_vn_000400 := "Not_Applicable" if na_r_casa_vn_000400
+
+else := "Not_a_Finding" if r_casa_vn_000400
 
 else := "Open"
 
-detail_r_casa_vn_000400 := "CASA-VN-000400: Not_a_Finding" if r_casa_vn_000400
+detail_r_casa_vn_000400 := "CASA-VN-000400: Not_Applicable — remote access VPN tunnel group not configured: requirement not applicable" if na_r_casa_vn_000400
+
+else := "CASA-VN-000400: Not_a_Finding" if r_casa_vn_000400
 
 else := sprintf("%s: evidence missing — %s not collected", ["CASA-VN-000400", concat(", ", missing_r_casa_vn_000400)]) if count(missing_r_casa_vn_000400) > 0
 
@@ -2215,16 +2276,31 @@ r_casa_vn_000410 if {
 	count(missing_r_casa_vn_000410) == 0
 	_cfg_lines
 	_secs
+	count(_asa_ra_tgs) > 0
 	every tg in _asa_ra_tgs {
 		_tg_cert_auth(tg)
 	}
 }
 
-status_r_casa_vn_000410 := "Not_a_Finding" if r_casa_vn_000410
+default na_r_casa_vn_000410 := false
+
+na_r_casa_vn_000410 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_asa_ra_tgs) == 0
+}
+
+status_r_casa_vn_000410 := "Not_Applicable" if na_r_casa_vn_000410
+
+else := "Not_a_Finding" if r_casa_vn_000410
 
 else := "Open"
 
-detail_r_casa_vn_000410 := "CASA-VN-000410: Not_a_Finding" if r_casa_vn_000410
+detail_r_casa_vn_000410 := "CASA-VN-000410: Not_Applicable — remote access VPN tunnel group not configured: requirement not applicable" if na_r_casa_vn_000410
+
+else := "CASA-VN-000410: Not_a_Finding" if r_casa_vn_000410
 
 else := sprintf("%s: evidence missing — %s not collected", ["CASA-VN-000410", concat(", ", missing_r_casa_vn_000410)]) if count(missing_r_casa_vn_000410) > 0
 
@@ -2249,16 +2325,31 @@ r_casa_vn_000440 if {
 	count(missing_r_casa_vn_000440) == 0
 	_cfg_lines
 	_secs
+	count(_asa_ra_tgs) > 0
 	every tg in _asa_ra_tgs {
 		_tg_cert_auth(tg)
 	}
 }
 
-status_r_casa_vn_000440 := "Not_a_Finding" if r_casa_vn_000440
+default na_r_casa_vn_000440 := false
+
+na_r_casa_vn_000440 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_asa_ra_tgs) == 0
+}
+
+status_r_casa_vn_000440 := "Not_Applicable" if na_r_casa_vn_000440
+
+else := "Not_a_Finding" if r_casa_vn_000440
 
 else := "Open"
 
-detail_r_casa_vn_000440 := "CASA-VN-000440: Not_a_Finding" if r_casa_vn_000440
+detail_r_casa_vn_000440 := "CASA-VN-000440: Not_Applicable — remote access VPN tunnel group not configured: requirement not applicable" if na_r_casa_vn_000440
+
+else := "CASA-VN-000440: Not_a_Finding" if r_casa_vn_000440
 
 else := sprintf("%s: evidence missing — %s not collected", ["CASA-VN-000440", concat(", ", missing_r_casa_vn_000440)]) if count(missing_r_casa_vn_000440) > 0
 
@@ -2283,6 +2374,7 @@ r_casa_vn_000450 if {
 	count(missing_r_casa_vn_000450) == 0
 	_cfg_lines
 	_secs
+	count(_asa_ra_tgs) > 0
 	every tg in _asa_ra_tgs {
 		_tg_val(tg, "general-attributes", `^authorization-server-group (\S+)$`)
 		_tg_has(tg, "general-attributes", `^authorization-required$`)
@@ -2290,11 +2382,25 @@ r_casa_vn_000450 if {
 	}
 }
 
-status_r_casa_vn_000450 := "Not_a_Finding" if r_casa_vn_000450
+default na_r_casa_vn_000450 := false
+
+na_r_casa_vn_000450 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_asa_ra_tgs) == 0
+}
+
+status_r_casa_vn_000450 := "Not_Applicable" if na_r_casa_vn_000450
+
+else := "Not_a_Finding" if r_casa_vn_000450
 
 else := "Open"
 
-detail_r_casa_vn_000450 := "CASA-VN-000450: Not_a_Finding" if r_casa_vn_000450
+detail_r_casa_vn_000450 := "CASA-VN-000450: Not_Applicable — remote access VPN tunnel group not configured: requirement not applicable" if na_r_casa_vn_000450
+
+else := "CASA-VN-000450: Not_a_Finding" if r_casa_vn_000450
 
 else := sprintf("%s: evidence missing — %s not collected", ["CASA-VN-000450", concat(", ", missing_r_casa_vn_000450)]) if count(missing_r_casa_vn_000450) > 0
 
@@ -2319,16 +2425,31 @@ r_casa_vn_000460 if {
 	count(missing_r_casa_vn_000460) == 0
 	_cfg_lines
 	_secs
+	count(_asa_ra_tgs) > 0
 	every tg in _asa_ra_tgs {
 		_banner_ok(tg)
 	}
 }
 
-status_r_casa_vn_000460 := "Not_a_Finding" if r_casa_vn_000460
+default na_r_casa_vn_000460 := false
+
+na_r_casa_vn_000460 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_asa_ra_tgs) == 0
+}
+
+status_r_casa_vn_000460 := "Not_Applicable" if na_r_casa_vn_000460
+
+else := "Not_a_Finding" if r_casa_vn_000460
 
 else := "Open"
 
-detail_r_casa_vn_000460 := "CASA-VN-000460: Not_a_Finding" if r_casa_vn_000460
+detail_r_casa_vn_000460 := "CASA-VN-000460: Not_Applicable — remote access VPN tunnel group not configured: requirement not applicable" if na_r_casa_vn_000460
+
+else := "CASA-VN-000460: Not_a_Finding" if r_casa_vn_000460
 
 else := sprintf("%s: evidence missing — %s not collected", ["CASA-VN-000460", concat(", ", missing_r_casa_vn_000460)]) if count(missing_r_casa_vn_000460) > 0
 
@@ -2677,16 +2798,31 @@ r_casa_vn_000660 if {
 	count(missing_r_casa_vn_000660) == 0
 	_cfg_lines
 	_secs
+	count(_asa_ra_tgs) > 0
 	every tg in _asa_ra_tgs {
 		_tg_cert_auth(tg)
 	}
 }
 
-status_r_casa_vn_000660 := "Not_a_Finding" if r_casa_vn_000660
+default na_r_casa_vn_000660 := false
+
+na_r_casa_vn_000660 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_asa_ra_tgs) == 0
+}
+
+status_r_casa_vn_000660 := "Not_Applicable" if na_r_casa_vn_000660
+
+else := "Not_a_Finding" if r_casa_vn_000660
 
 else := "Open"
 
-detail_r_casa_vn_000660 := "CASA-VN-000660: Not_a_Finding" if r_casa_vn_000660
+detail_r_casa_vn_000660 := "CASA-VN-000660: Not_Applicable — remote access VPN tunnel group not configured: requirement not applicable" if na_r_casa_vn_000660
+
+else := "CASA-VN-000660: Not_a_Finding" if r_casa_vn_000660
 
 else := sprintf("%s: evidence missing — %s not collected", ["CASA-VN-000660", concat(", ", missing_r_casa_vn_000660)]) if count(missing_r_casa_vn_000660) > 0
 
@@ -2711,6 +2847,7 @@ r_casa_vn_000700 if {
 	count(missing_r_casa_vn_000700) == 0
 	_cfg_lines
 	_secs
+	count(_asa_ra_tgs) > 0
 	allowed := _decl("authorized_split_exclude_domains")
 	every tg in _asa_ra_tgs {
 		_tg_split(tg) == "tunnelall"
@@ -2718,11 +2855,25 @@ r_casa_vn_000700 if {
 	}
 }
 
-status_r_casa_vn_000700 := "Not_a_Finding" if r_casa_vn_000700
+default na_r_casa_vn_000700 := false
+
+na_r_casa_vn_000700 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_asa_ra_tgs) == 0
+}
+
+status_r_casa_vn_000700 := "Not_Applicable" if na_r_casa_vn_000700
+
+else := "Not_a_Finding" if r_casa_vn_000700
 
 else := "Open"
 
-detail_r_casa_vn_000700 := "CASA-VN-000700: Not_a_Finding" if r_casa_vn_000700
+detail_r_casa_vn_000700 := "CASA-VN-000700: Not_Applicable — remote access VPN tunnel group not configured: requirement not applicable" if na_r_casa_vn_000700
+
+else := "CASA-VN-000700: Not_a_Finding" if r_casa_vn_000700
 
 else := sprintf("%s: evidence missing — %s not collected", ["CASA-VN-000700", concat(", ", missing_r_casa_vn_000700)]) if count(missing_r_casa_vn_000700) > 0
 

@@ -17,6 +17,10 @@ package stig.f5_big_ip_tmos_ndm.core
 # FAIL-CLOSED: a rule whose evidence is absent is Open with detail
 # "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
 # input.attest.<key> is true; Not_Applicable only on an explicit collected fact.
+# Not_Applicable by the library's reading, where DISA's check text states no N/A clause: the rule's
+# precondition (a feature or role) is declared or collected as absent, from evidence that is present and
+# correctly typed. A Not_a_Finding would count toward 'satisfied' on the 800-53 spine although nothing
+# was evidenced; absent or wrongly typed evidence stays Open. Rules: F5BI-DM-300055, F5BI-DM-300056.
 # Input contract:
 #   One evaluation per BIG-IP device. Sources: f5networks.f5_modules.bigip_device_info (gather_subset as named),
 #   iControl REST GET /mgmt/tm/<path> (ansible.builtin.uri) or `tmsh list <path> all-properties` (bigip_command);
@@ -1126,30 +1130,39 @@ default r_f5bi_dm_300055 := false
 
 r_f5bi_dm_300055 if {
 	count(missing_r_f5bi_dm_300055) == 0
-	is_string(input.bigip.auth.source.type)
-	input.bigip.auth.source.type != "cert-ldap"
-}
-
-r_f5bi_dm_300055 if {
-	count(missing_r_f5bi_dm_300055) == 0
 	input.bigip.auth.source.type == "cert-ldap"
 	x := _num(input.bigip.auth.cert_ldap.ocsp_response_max_age)
 	x > 0
 	x <= 28800
 }
 
+na_missing_r_f5bi_dm_300055 := [concat(".", p) | some p in [["bigip", "auth", "source", "type"]]; not _collected(p)]
+
+default na_r_f5bi_dm_300055 := false
+
+na_r_f5bi_dm_300055 if {
+	count(na_missing_r_f5bi_dm_300055) == 0
+	not r_f5bi_dm_300055
+	is_string(input.bigip.auth.source.type)
+	input.bigip.auth.source.type != "cert-ldap"
+}
+
 default detail_r_f5bi_dm_300055 := ""
 
 detail_r_f5bi_dm_300055 := "F5BI-DM-300055: Not_a_Finding" if r_f5bi_dm_300055
 
+detail_r_f5bi_dm_300055 := "F5BI-DM-300055: Not_Applicable — Remote - ClientCert LDAP user directory not configured: requirement not applicable" if na_r_f5bi_dm_300055
+
 detail_r_f5bi_dm_300055 := msg if {
 	not r_f5bi_dm_300055
+	not na_r_f5bi_dm_300055
 	count(missing_r_f5bi_dm_300055) > 0
 	msg := sprintf("%s: evidence missing — %s not collected", ["F5BI-DM-300055", concat(", ", missing_r_f5bi_dm_300055)])
 }
 
 detail_r_f5bi_dm_300055 := "F5BI-DM-300055: check failed — when the user directory is Remote - ClientCert LDAP, OCSP Response Max Age must be set, 1-28800 seconds (eight hours)" if {
 	not r_f5bi_dm_300055
+	not na_r_f5bi_dm_300055
 	count(missing_r_f5bi_dm_300055) == 0
 }
 
@@ -1167,16 +1180,12 @@ default status_r_f5bi_dm_300055 := "Open"
 
 status_r_f5bi_dm_300055 := "Not_a_Finding" if r_f5bi_dm_300055
 
+status_r_f5bi_dm_300055 := "Not_Applicable" if na_r_f5bi_dm_300055
+
 # F5BI-DM-300056 | V-266094 | CAT I | machine
 missing_r_f5bi_dm_300056 := [concat(".", p) | some p in [["bigip", "auth", "source", "type"]]; not _collected(p)]
 
 default r_f5bi_dm_300056 := false
-
-r_f5bi_dm_300056 if {
-	count(missing_r_f5bi_dm_300056) == 0
-	is_string(input.bigip.auth.source.type)
-	input.bigip.auth.source.type != "cert-ldap"
-}
 
 r_f5bi_dm_300056 if {
 	count(missing_r_f5bi_dm_300056) == 0
@@ -1185,18 +1194,33 @@ r_f5bi_dm_300056 if {
 	input.bigip.auth.cert_ldap.ocsp_responder in input.site.approved_ocsp_responders
 }
 
+na_missing_r_f5bi_dm_300056 := [concat(".", p) | some p in [["bigip", "auth", "source", "type"]]; not _collected(p)]
+
+default na_r_f5bi_dm_300056 := false
+
+na_r_f5bi_dm_300056 if {
+	count(na_missing_r_f5bi_dm_300056) == 0
+	not r_f5bi_dm_300056
+	is_string(input.bigip.auth.source.type)
+	input.bigip.auth.source.type != "cert-ldap"
+}
+
 default detail_r_f5bi_dm_300056 := ""
 
 detail_r_f5bi_dm_300056 := "F5BI-DM-300056: Not_a_Finding" if r_f5bi_dm_300056
 
+detail_r_f5bi_dm_300056 := "F5BI-DM-300056: Not_Applicable — Remote - ClientCert LDAP user directory not configured: requirement not applicable" if na_r_f5bi_dm_300056
+
 detail_r_f5bi_dm_300056 := msg if {
 	not r_f5bi_dm_300056
+	not na_r_f5bi_dm_300056
 	count(missing_r_f5bi_dm_300056) > 0
 	msg := sprintf("%s: evidence missing — %s not collected", ["F5BI-DM-300056", concat(", ", missing_r_f5bi_dm_300056)])
 }
 
 detail_r_f5bi_dm_300056 := "F5BI-DM-300056: check failed — when the user directory is Remote - ClientCert LDAP, the OCSP responder must be in input.site.approved_ocsp_responders (DoW-approved)" if {
 	not r_f5bi_dm_300056
+	not na_r_f5bi_dm_300056
 	count(missing_r_f5bi_dm_300056) == 0
 }
 
@@ -1213,6 +1237,8 @@ finding_r_f5bi_dm_300056 := {
 default status_r_f5bi_dm_300056 := "Open"
 
 status_r_f5bi_dm_300056 := "Not_a_Finding" if r_f5bi_dm_300056
+
+status_r_f5bi_dm_300056 := "Not_Applicable" if na_r_f5bi_dm_300056
 
 # F5BI-DM-300057 | V-266095 | CAT I | machine
 missing_r_f5bi_dm_300057 := [concat(".", p) | some p in [["bigip", "sys", "httpd", "auth_pam_idle_timeout"], ["bigip", "sys", "httpd", "auth_pam_dashboard_timeout"], ["bigip", "sys", "global_settings", "console_inactivity_timeout"], ["bigip", "cli", "global_settings", "idle_timeout"], ["bigip", "sys", "sshd", "inactivity_timeout"]]; not _collected(p)]
@@ -1288,6 +1314,7 @@ r_f5bi_dm_300060 if {
 	ages := [_num(a.created_epoch) | some a in input.bigip.sys.ucs_archives]
 	count(ages) == count(input.bigip.sys.ucs_archives)
 	_num(input.collected_at_epoch) - max(ages) <= _ok_r_f5bi_dm_300060_days * 86400
+	max(ages) <= _num(input.collected_at_epoch)
 	input.attest.config_backups_stored_on_separate_device == true
 }
 

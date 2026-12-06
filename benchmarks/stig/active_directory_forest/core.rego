@@ -30,7 +30,9 @@ package stig.active_directory_forest.core
 #     input.ad_forest.approved_time_sources     : the organization's list of external DoD time sources (host names)
 #     input.ad_forest.schema_acl                : Get-Acl "AD:CN=Schema,CN=Configuration,<root>" .Access ->
 #                                                 [{identity ("CONTOSO\Schema Admins"), access_type ("Allow"|"Deny"),
-#                                                   rights ("ReadProperty, GenericExecute")}]
+#                                                   rights ("ReadProperty, GenericExecute"), object_type (the ACE's
+#                                                   ObjectType resolved to the extended right's display name, or
+#                                                   its rightsGuid; null for an ACE without one)}]
 #     input.adcs.installed                      : bool, AD CS Certification Authority role installed (win_feature ADCS-Cert-Authority)
 #     input.adcs.templates                      : published certificate templates [{name, enrollee_supplies_subject (bool,
 #                                                 CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT), manual_approval_required (bool,
@@ -129,15 +131,45 @@ _schema_ace_ok(a) if {
 	}
 }
 
-# replication extended rights (Replicating Directory Changes *, Manage replication topology, Replication
-# Synchronization) are ExtendedRight entries; read is permitted as well
+# replication extended rights are ExtendedRight entries whose object_type names the right (display name or
+# rightsGuid). An ExtendedRight with no object_type grants EVERY extended right (Change Schema Master
+# included), so it is not "at least as restrictive". Read is permitted as well.
+_xr := {
+	"replicating directory changes": "1131f6aa-9c07-11d1-f79f-00c04fc2dcd2",
+	"replicating directory changes all": "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2",
+	"replicating directory changes in filtered set": "89e95b76-444d-4c62-991a-0facbeda640c",
+	"manage replication topology": "1131f6ac-9c07-11d1-f79f-00c04fc2dcd2",
+	"replication synchronization": "1131f6ab-9c07-11d1-f79f-00c04fc2dcd2",
+}
+
+_xr_allowed := {
+	"enterprise read-only domain controllers": {
+		"replicating directory changes", "replicating directory changes all",
+		"replicating directory changes in filtered set",
+	},
+	"administrators": object.keys(_xr),
+	"enterprise domain controllers": object.keys(_xr),
+}
+
+_xr_named(a, who) if {
+	is_string(a.object_type)
+	some n in _xr_allowed[who]
+	lower(trim_space(a.object_type)) in {n, _xr[n]}
+}
+
 _schema_ace_ok(a) if {
 	a.access_type == "Allow"
-	_short(a.identity) in {"enterprise read-only domain controllers", "administrators", "enterprise domain controllers"}
+	who := _short(a.identity)
+	who in object.keys(_xr_allowed)
 	every r in _rights(a.rights) {
 		r in (_schema_read | {"ExtendedRight"})
 	}
+	_xr_ok(a, who)
 }
+
+_xr_ok(a, _) if not "ExtendedRight" in _rights(a.rights)
+
+_xr_ok(a, who) if _xr_named(a, who)
 
 # Schema Admins: all except Full Control, Delete and Delete subtree
 _schema_ace_ok(a) if {

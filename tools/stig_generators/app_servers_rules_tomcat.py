@@ -488,12 +488,12 @@ TC_RULES.update({
                                    "a JNDIRealm must be configured (not commented out) in server.xml"),
                              ["_webapps_listed", f'not "manager" in {T}.webapps', f'not "host-manager" in {T}.webapps'],
                              U({"tomcat": {"webapps": ["app"]}}), "manager and host-manager deleted"),
-    "TCAT-AS-000610": tfact(['not "false" in {lower(v) | some v in _prop_vals("com.sun.management.jmxremote.authenticate")}',
+    "TCAT-AS-000610": tfact(['not "false" in {lower(trim(v, `"\'`)) | some v in _prop_vals("com.sun.management.jmxremote.authenticate")}',
                              "is_array(input.tomcat.unit_jvm_options)", "is_array(input.tomcat.process_args)"],
                             ["unit_jvm_options", "process_args"], {},
                             {"process_args": ["/usr/bin/java", "-Dcom.sun.management.jmxremote.authenticate=false"]},
                             "-Dcom.sun.management.jmxremote.authenticate=false must not be set"),
-    "TCAT-AS-000630": na(tfact(["_jmx_used", 'not "false" in {lower(v) | some v in _prop_vals("com.sun.management.jmxremote.ssl")}'],
+    "TCAT-AS-000630": na(tfact(["_jmx_used", 'not "false" in {lower(trim(v, `"\'`)) | some v in _prop_vals("com.sun.management.jmxremote.ssl")}'],
                                ["unit_jvm_options", "process_args"], {},
                                {"unit_jvm_options": [x for x in JVM if "jmxremote.ssl" not in x] + ["-Dcom.sun.management.jmxremote.ssl=false"]},
                                "JMX remote in use: -Dcom.sun.management.jmxremote.ssl must not be false"),
@@ -658,7 +658,13 @@ TC_RULES.update({
                             {"server_xml": el("Server", {}, [el("Host", {}, [valve(ALV, pattern="%h %l %t %r %s %b")])])},
                             "every access log Valve pattern must include %u"),
     "TCAT-AS-001200": dir_own("catalina_home", "root", "tomcat"),
-    "TCAT-AS-001220": dir_own("base_conf", "root", "tomcat", "tomcat_conf_dir_group_risk_accepted"),
+    # the ISSM risk acceptance covers the GROUP only: "Ownership must not be changed", so the owner stays root
+    "TCAT-AS-001220": (lambda s: (s.update(kind="machine+attestation") or s))(anyof(
+        dir_own("base_conf", "root", "tomcat"),
+        R([[f'{T}.dirs.base_conf.owner == "root"', "input.attest.tomcat_conf_dir_group_risk_accepted == true"]], [], {}, {}, ""),
+        bad={"tomcat": {"dirs": {"base_conf": {"owner": "nobody", "group": "tomcat"}}}},
+        expect="base_conf directory must be owned by root:tomcat (or, under ISSM risk acceptance of the group: "
+               "input.attest.tomcat_conf_dir_group_risk_accepted, owner still root)")),
     "TCAT-AS-001250": dir_own("base_logs", "tomcat", "tomcat", "tomcat_logs_dir_owner_risk_accepted"),
     "TCAT-AS-001260": dir_own("base_temp", "tomcat", "tomcat", "tomcat_temp_dir_owner_risk_accepted"),
     "TCAT-AS-001270": dir_mode("base_temp", "750", "tomcat_temp_dir_perm_risk_accepted"),
@@ -734,6 +740,12 @@ def sx(*children, **attrs):
 
 
 TC_PROBES = [
+    ("TCAT-AS-000610", U({"tomcat": {"unit_jvm_options": ['-Dcom.sun.management.jmxremote.authenticate="false"']}}), "Open"),
+    ("TCAT-AS-001220", U({"tomcat": {"dirs": {"base_conf": {"owner": "tomcat", "group": "tomcat"}}},
+                          "attest": {"tomcat_conf_dir_group_risk_accepted": True}}), "Open"),   # ownership must not change
+    ("TCAT-AS-001220", U({"tomcat": {"dirs": {"base_conf": {"owner": "root", "group": "wheel"}}},
+                          "attest": {"tomcat_conf_dir_group_risk_accepted": True}}), "Not_a_Finding"),
+    ("TCAT-AS-000630", U({"tomcat": {"unit_jvm_options": ['-Dcom.sun.management.jmxremote', '-Dcom.sun.management.jmxremote.ssl="false"']}}), "Open"),
     ("TCAT-AS-000010", U({"tomcat": {"manager_context_xml": el("Context", {}, [el("Manager", {"maxactivesessions": "10", "maxActiveSessions": "-1"})])}}), "Open"),
     ("TCAT-AS-000010", U({"tomcat": {"manager_context_xml": el("Context", {}, [])}}), "Open"),
     ("TCAT-AS-000010", RM([("tomcat", "manager_context_xml")]), "Open"),   # manager listed, its context.xml not collected

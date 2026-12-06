@@ -368,6 +368,7 @@ green_fixture := {
 		},
 	},
 	"collection_status": {
+		"modules_path_entries": "ok",
 		"sudo_privileged_users": "ok",
 		"tower_cookie_overrides": "ok",
 		"fstab": "ok",
@@ -603,6 +604,12 @@ test_r_apws_at_000240_evidence_missing_2 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000240 with input as json.remove(green_fixture, [["nginx", "modules_path_entries"]])
 	f.status == "Open"
 	contains(f.detail, "APWS-AT-000240: evidence missing — nginx.modules_path_entries")
+}
+
+test_r_apws_at_000240_evidence_missing_3 if {
+	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000240 with input as json.remove(green_fixture, [["collection_status", "modules_path_entries"]])
+	f.status == "Open"
+	contains(f.detail, "APWS-AT-000240: evidence missing — collection_status.modules_path_entries")
 }
 
 test_r_apws_at_000250_pass if {
@@ -1159,137 +1166,147 @@ test_differential_14_r_apws_at_000030 if {
 	f.status == "Open"
 }
 
-test_differential_15_r_apws_at_000230 if {
+test_differential_15_r_apws_at_000030 if {
+	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000030 with input as object.union(green_fixture, {"controller": {"databases": {"default": {"PORT": "5432", "OPTIONS": {"sslmode": "require"}}}}})
+	f.status == "Open"
+}
+
+test_differential_16_r_apws_at_000230 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000230 with input as object.union(green_fixture, {"host": {"aide": {"check_rc": 4}}, "attest": {"aide_reported_changes_authorized": true}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_16_r_apws_at_000230 if {
+test_differential_17_r_apws_at_000230 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000230 with input as object.union(green_fixture, {"host": {"aide": {"check_rc": 17}}, "attest": {"aide_reported_changes_authorized": true}})
 	f.status == "Open"
 }
 
-test_differential_17_r_apws_at_000230 if {
+test_differential_18_r_apws_at_000230 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000230 with input as object.union(green_fixture, {"host": {"aide": {"check_rc": false}}})
 	f.status == "Open"
 }
 
-test_differential_18_r_apws_at_000240 if {
+test_differential_19_r_apws_at_000240 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000240 with input as object.union(green_fixture, {"nginx": {"directives": [{"directive": "user", "args": ["nginx"], "file": "/etc/nginx/nginx.conf"}, {"directive": "error_log", "args": ["/dev/stderr", "warn"], "file": "/etc/nginx/nginx.conf"}, {"directive": "include", "args": ["/etc/nginx/mime.types"], "file": "/etc/nginx/nginx.conf"}, {"directive": "charset", "args": ["utf-8"], "file": "/etc/nginx/nginx.conf"}, {"directive": "autoindex", "args": ["off"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:443", "ssl"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:80"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate", "args": ["/etc/tower/tower.cert"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate_key", "args": ["/etc/tower/tower.key"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_protocols", "args": ["TLSv1.2"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_ciphers", "args": ["PROFILE=SYSTEM"], "file": "/etc/nginx/nginx.conf"}, {"directive": "proxy_pass", "args": ["http://daphne"], "file": "/etc/nginx/nginx.conf"}, {"directive": "uwsgi_pass", "args": ["uwsgi"], "file": "/etc/nginx/nginx.conf"}, {"directive": "load_module", "args": ["modules/ngx_http_perl_module.so"], "file": "/etc/nginx/nginx.conf"}]}})
 	f.status == "Open"
 }
 
-test_differential_19_r_apws_at_000270 if {
+test_differential_20_r_apws_at_000240 if {
+	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000240 with input as json.remove(green_fixture, [["collection_status", "modules_path_entries"]])
+	f.status == "Open"
+}
+
+test_differential_21_r_apws_at_000270 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000270 with input as object.union(green_fixture, {"nginx": {"upstreams": {"daphne": [["unix:/var/run/tower/daphne.sock"], ["198.51.100.5:8051"]], "uwsgi": [["unix:/var/run/tower/uwsgi.sock"]]}}})
 	f.status == "Open"
 }
 
-test_differential_20_r_apws_at_000340 if {
+test_differential_22_r_apws_at_000340 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000340 with input as object.union(green_fixture, {"nginx": {"build_module_args": ["add-dynamic-module=/build/nginx-dav-ext-module"]}})
 	f.status == "Open"
 }
 
-test_differential_21_r_apws_at_000370 if {
+test_differential_23_r_apws_at_000370 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000370 with input as object.union(green_fixture, {"nginx": {"directives": [{"directive": "user", "args": ["nginx"], "file": "/etc/nginx/nginx.conf"}, {"directive": "error_log", "args": ["/dev/stderr", "warn"], "file": "/etc/nginx/nginx.conf"}, {"directive": "include", "args": ["/etc/nginx/mime.types"], "file": "/etc/nginx/nginx.conf"}, {"directive": "charset", "args": ["utf-8"], "file": "/etc/nginx/nginx.conf"}, {"directive": "autoindex", "args": ["off"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:443", "ssl"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:80"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate", "args": ["/etc/tower/tower.cert"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate_key", "args": ["/etc/tower/tower.key"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_protocols", "args": ["TLSv1.2"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_ciphers", "args": ["PROFILE=SYSTEM"], "file": "/etc/nginx/nginx.conf"}, {"directive": "proxy_pass", "args": ["http://daphne"], "file": "/etc/nginx/nginx.conf"}, {"directive": "uwsgi_pass", "args": ["uwsgi"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["443", "ssl"], "file": "/etc/nginx/nginx.conf"}]}})
 	f.status == "Open"
 }
 
-test_differential_22_r_apws_at_000370 if {
+test_differential_24_r_apws_at_000370 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000370 with input as object.union(green_fixture, {"nginx": {"directives": [{"directive": "user", "args": ["nginx"], "file": "/etc/nginx/nginx.conf"}, {"directive": "error_log", "args": ["/dev/stderr", "warn"], "file": "/etc/nginx/nginx.conf"}, {"directive": "include", "args": ["/etc/nginx/mime.types"], "file": "/etc/nginx/nginx.conf"}, {"directive": "charset", "args": ["utf-8"], "file": "/etc/nginx/nginx.conf"}, {"directive": "autoindex", "args": ["off"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:443", "ssl"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:80"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate", "args": ["/etc/tower/tower.cert"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate_key", "args": ["/etc/tower/tower.key"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_protocols", "args": ["TLSv1.2"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_ciphers", "args": ["PROFILE=SYSTEM"], "file": "/etc/nginx/nginx.conf"}, {"directive": "proxy_pass", "args": ["http://daphne"], "file": "/etc/nginx/nginx.conf"}, {"directive": "uwsgi_pass", "args": ["uwsgi"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["[::]:443", "ssl"], "file": "/etc/nginx/nginx.conf"}]}})
 	f.status == "Open"
 }
 
-test_differential_23_r_apws_at_000370 if {
+test_differential_25_r_apws_at_000370 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000370 with input as object.union(green_fixture, {"nginx": {"directives": [{"directive": "user", "args": ["nginx"], "file": "/etc/nginx/nginx.conf"}, {"directive": "error_log", "args": ["/dev/stderr", "warn"], "file": "/etc/nginx/nginx.conf"}, {"directive": "include", "args": ["/etc/nginx/mime.types"], "file": "/etc/nginx/nginx.conf"}, {"directive": "charset", "args": ["utf-8"], "file": "/etc/nginx/nginx.conf"}, {"directive": "autoindex", "args": ["off"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:443", "ssl"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:80"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate", "args": ["/etc/tower/tower.cert"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate_key", "args": ["/etc/tower/tower.key"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_protocols", "args": ["TLSv1.2"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_ciphers", "args": ["PROFILE=SYSTEM"], "file": "/etc/nginx/nginx.conf"}, {"directive": "proxy_pass", "args": ["http://daphne"], "file": "/etc/nginx/nginx.conf"}, {"directive": "uwsgi_pass", "args": ["uwsgi"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["*:80"], "file": "/etc/nginx/nginx.conf"}]}})
 	f.status == "Open"
 }
 
-test_differential_24_r_apws_at_000400 if {
+test_differential_26_r_apws_at_000400 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000400 with input as object.union(green_fixture, {"nginx": {"ssl_certificate_key_file": {"path": "/etc/tower/tower.key", "mode": "0400", "owner": "root", "group": "root"}}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_25_r_apws_at_000400 if {
+test_differential_27_r_apws_at_000400 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000400 with input as object.union(green_fixture, {"nginx": {"ssl_certificate_key_file": {"path": "/etc/tower/tower.key", "mode": "0600", "owner": "awx", "group": "awx"}}})
 	f.status == "Open"
 }
 
-test_differential_26_r_apws_at_000440 if {
+test_differential_28_r_apws_at_000440 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000440 with input as json.remove(green_fixture, [["collection_status", "sudo_privileged_users"]])
 	f.status == "Open"
 }
 
-test_differential_27_r_apws_at_000640 if {
+test_differential_29_r_apws_at_000640 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000640 with input as object.union(green_fixture, {"nginx": {"directives": [{"directive": "user", "args": ["nginx"], "file": "/etc/nginx/nginx.conf"}, {"directive": "error_log", "args": ["/dev/stderr", "warn"], "file": "/etc/nginx/nginx.conf"}, {"directive": "include", "args": ["/etc/nginx/mime.types"], "file": "/etc/nginx/nginx.conf"}, {"directive": "charset", "args": ["utf-8"], "file": "/etc/nginx/nginx.conf"}, {"directive": "autoindex", "args": ["off"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:443", "ssl"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:80"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate", "args": ["/etc/tower/tower.cert"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate_key", "args": ["/etc/tower/tower.key"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_protocols", "args": ["TLSv1.2"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_ciphers", "args": ["PROFILE=SYSTEM"], "file": "/etc/nginx/nginx.conf"}, {"directive": "proxy_pass", "args": ["http://daphne"], "file": "/etc/nginx/nginx.conf"}, {"directive": "uwsgi_pass", "args": ["uwsgi"], "file": "/etc/nginx/nginx.conf"}, {"directive": "error_log", "args": ["/dev/stdout", "error"], "file": "/etc/nginx/nginx.conf"}]}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_28_r_apws_at_000640 if {
+test_differential_30_r_apws_at_000640 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000640 with input as object.union(green_fixture, {"nginx": {"directives": [{"directive": "user", "args": ["nginx"], "file": "/etc/nginx/nginx.conf"}, {"directive": "include", "args": ["/etc/nginx/mime.types"], "file": "/etc/nginx/nginx.conf"}, {"directive": "charset", "args": ["utf-8"], "file": "/etc/nginx/nginx.conf"}, {"directive": "autoindex", "args": ["off"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:443", "ssl"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:80"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate", "args": ["/etc/tower/tower.cert"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate_key", "args": ["/etc/tower/tower.key"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_protocols", "args": ["TLSv1.2"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_ciphers", "args": ["PROFILE=SYSTEM"], "file": "/etc/nginx/nginx.conf"}, {"directive": "proxy_pass", "args": ["http://daphne"], "file": "/etc/nginx/nginx.conf"}, {"directive": "uwsgi_pass", "args": ["uwsgi"], "file": "/etc/nginx/nginx.conf"}]}})
 	f.status == "Open"
 }
 
-test_differential_29_r_apws_at_000700 if {
+test_differential_31_r_apws_at_000700 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000700 with input as object.union(green_fixture, {"host": {"files": {"/var/lib/awx/public/static": {"mode": "0755", "owner": "root", "group": "root"}}}})
 	f.status == "Open"
 }
 
-test_differential_30_r_apws_at_000780 if {
+test_differential_32_r_apws_at_000780 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000780 with input as object.union(green_fixture, {"host": {"nginx_conf_files": []}})
 	f.status == "Open"
 }
 
-test_differential_31_r_apws_at_000830 if {
+test_differential_33_r_apws_at_000830 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000830 with input as object.union(green_fixture, {"host": {"supervisord_programs": {"program:awx-dispatcher": {"autostart": "true", "autorestart": "true"}, "program:awx-uwsgi": {"autostart": "true", "autorestart": "true"}, "program:awx-daphne": {"autostart": "true", "autorestart": "false"}, "program:awx-rsyslogd": {"autostart": "true", "autorestart": "true"}}}})
 	f.status == "Open"
 }
 
-test_differential_32_r_apws_at_000830 if {
+test_differential_34_r_apws_at_000830 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000830 with input as json.remove(green_fixture, [["host", "supervisord_programs", "program:awx-rsyslogd"]])
 	f.status == "Open"
 }
 
-test_differential_33_r_apws_at_000830 if {
+test_differential_35_r_apws_at_000830 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000830 with input as object.union(green_fixture, {"host": {"services": {"nginx.service": {"state": "running", "status": "disabled"}}}})
 	f.status == "Open"
 }
 
-test_differential_34_r_apws_at_000850 if {
+test_differential_36_r_apws_at_000850 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000850 with input as object.union(green_fixture, {"nginx": {"servers": [{"listen": [["192.0.2.10:80"]], "return": ["301", "http://$host$request_uri"], "rewrite": []}]}})
 	f.status == "Open"
 }
 
-test_differential_35_r_apws_at_000850 if {
+test_differential_37_r_apws_at_000850 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000850 with input as object.union(green_fixture, {"nginx": {"servers": [{"listen": [["192.0.2.10:80"]], "return": null, "rewrite": [["^", "https://$host$request_uri?", "permanent"]]}]}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_36_r_apws_at_000850 if {
+test_differential_38_r_apws_at_000850 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000850 with input as object.union(green_fixture, {"nginx": {"servers": [{"listen": [["192.0.2.10:80"]], "return": ["444"], "rewrite": []}]}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_37_r_apws_at_000850 if {
+test_differential_39_r_apws_at_000850 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000850 with input as object.union(green_fixture, {"nginx": {"servers": [{"listen": [["192.0.2.10:80"]], "return": null, "rewrite": []}]}, "attest": {"nginx_plain_listeners_org_approved_handling": true}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_38_r_apws_at_000900 if {
+test_differential_40_r_apws_at_000900 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000900 with input as object.union(green_fixture, {"nginx": {"directives": [{"directive": "user", "args": ["nginx"], "file": "/etc/nginx/nginx.conf"}, {"directive": "error_log", "args": ["/dev/stderr", "warn"], "file": "/etc/nginx/nginx.conf"}, {"directive": "include", "args": ["/etc/nginx/mime.types"], "file": "/etc/nginx/nginx.conf"}, {"directive": "charset", "args": ["utf-8"], "file": "/etc/nginx/nginx.conf"}, {"directive": "autoindex", "args": ["off"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:443", "ssl"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:80"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate", "args": ["/etc/tower/tower.cert"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate_key", "args": ["/etc/tower/tower.key"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_protocols", "args": ["TLSv1.2"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_ciphers", "args": ["PROFILE=SYSTEM"], "file": "/etc/nginx/nginx.conf"}, {"directive": "proxy_pass", "args": ["http://daphne"], "file": "/etc/nginx/nginx.conf"}, {"directive": "uwsgi_pass", "args": ["uwsgi"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_protocols", "args": ["TLSv1.3"], "file": "/etc/nginx/nginx.conf"}]}})
 	f.status == "Open"
 }
 
-test_differential_39_r_apws_at_000920 if {
+test_differential_41_r_apws_at_000920 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000920 with input as object.union(green_fixture, {"nginx": {"conf_path": "/opt/nginx/nginx.conf"}})
 	f.status == "Open"
 }
 
-test_differential_40_r_apws_at_000920 if {
+test_differential_42_r_apws_at_000920 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000920 with input as object.union(green_fixture, {"nginx": {"directives": [{"directive": "user", "args": ["nginx"], "file": "/etc/nginx/nginx.conf"}, {"directive": "error_log", "args": ["/dev/stderr", "warn"], "file": "/etc/nginx/nginx.conf"}, {"directive": "include", "args": ["/etc/nginx/mime.types"], "file": "/etc/nginx/nginx.conf"}, {"directive": "charset", "args": ["utf-8"], "file": "/etc/nginx/nginx.conf"}, {"directive": "autoindex", "args": ["off"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:443", "ssl"], "file": "/etc/nginx/nginx.conf"}, {"directive": "listen", "args": ["192.0.2.10:80"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate", "args": ["/etc/tower/tower.cert"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_certificate_key", "args": ["/etc/tower/tower.key"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_protocols", "args": ["TLSv1.2"], "file": "/etc/nginx/nginx.conf"}, {"directive": "ssl_ciphers", "args": ["PROFILE=SYSTEM"], "file": "/etc/nginx/nginx.conf"}, {"directive": "proxy_pass", "args": ["http://daphne"], "file": "/etc/nginx/nginx.conf"}, {"directive": "uwsgi_pass", "args": ["uwsgi"], "file": "/etc/nginx/nginx.conf"}, {"directive": "load_module", "args": ["modules/ngx_http_perl_module.so"], "file": "/etc/nginx/nginx.conf"}]}})
 	f.status == "Open"
 }
 
-test_differential_41_r_apws_at_000950 if {
+test_differential_43_r_apws_at_000950 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000950 with input as object.union(green_fixture, {"host": {"getent_passwd": {"root": ["x", "0", "0", "root", "/root", "/bin/bash"], "nginx": ["x", "990", "988", "", "/var/lib/nginx", "/usr/sbin/nologin"], "awx": ["x", "991", "989", "", "/var/lib/awx", "/bin/bash"]}}})
 	f.status == "Not_a_Finding"
 }

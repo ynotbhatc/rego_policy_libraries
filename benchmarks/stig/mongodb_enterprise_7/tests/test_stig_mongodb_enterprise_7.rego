@@ -873,7 +873,8 @@ test_r_md7x_00_006400_not_applicable if {
 	fs := mongodb_enterprise_7.core.findings with input as object.union(green_fixture, {"attest": {"mongodb_security_labeling_not_required": true}})
 	some f in fs
 	f.stig_id == "MD7X-00-006400"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mongodb_security_labeling_not_required")
 }
 
 test_r_md7x_00_006700_pass if {
@@ -994,7 +995,8 @@ test_r_md7x_00_007700_not_applicable if {
 	fs := mongodb_enterprise_7.core.findings with input as object.union(json.remove(green_fixture, ["mongodb/config"]), {"attest": {"mongodb_development_only_system": true}})
 	some f in fs
 	f.stig_id == "MD7X-00-007700"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mongodb_development_only_system")
 }
 
 test_r_md7x_00_007800_pass if {
@@ -1054,7 +1056,8 @@ test_r_md7x_00_008300_not_applicable if {
 	fs := mongodb_enterprise_7.core.findings with input as object.union(json.remove(green_fixture, ["mongodb/cmdline_opts"]), {"attest": {"mongodb_deployed_unclassified": true}})
 	some f in fs
 	f.stig_id == "MD7X-00-008300"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mongodb_deployed_unclassified")
 }
 
 test_r_md7x_00_008400_pass if {
@@ -1099,7 +1102,8 @@ test_r_md7x_00_008500_not_applicable if {
 	fs := mongodb_enterprise_7.core.findings with input as object.union(json.remove(green_fixture, ["mongodb/config"]), {"attest": {"mongodb_no_data_requiring_at_rest_protection": true}})
 	some f in fs
 	f.stig_id == "MD7X-00-008500"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mongodb_no_data_requiring_at_rest_protection")
 }
 
 test_r_md7x_00_008800_pass if {
@@ -1129,7 +1133,8 @@ test_r_md7x_00_008800_not_applicable if {
 	fs := mongodb_enterprise_7.core.findings with input as object.union(json.remove(green_fixture, ["mongodb/config"]), {"attest": {"mongodb_no_strict_transmission_integrity_requirement": true}})
 	some f in fs
 	f.stig_id == "MD7X-00-008800"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mongodb_no_strict_transmission_integrity_requirement")
 }
 
 test_r_md7x_00_008900_pass if {
@@ -1159,7 +1164,8 @@ test_r_md7x_00_008900_not_applicable if {
 	fs := mongodb_enterprise_7.core.findings with input as object.union(json.remove(green_fixture, ["mongodb/config"]), {"attest": {"mongodb_no_strict_transmission_integrity_requirement": true}})
 	some f in fs
 	f.stig_id == "MD7X-00-008900"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mongodb_no_strict_transmission_integrity_requirement")
 }
 
 test_r_md7x_00_009000_pass if {
@@ -1181,7 +1187,8 @@ test_r_md7x_00_009000_not_applicable if {
 	fs := mongodb_enterprise_7.core.findings with input as object.union(green_fixture, {"attest": {"mongodb_no_collection_schema_validation_requirement": true}})
 	some f in fs
 	f.stig_id == "MD7X-00-009000"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mongodb_no_collection_schema_validation_requirement")
 }
 
 test_r_md7x_00_009100_pass if {

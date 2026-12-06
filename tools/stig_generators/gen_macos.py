@@ -657,8 +657,11 @@ MAC.update({
     "APPL-26-005160": pref(AA, "allowWritingTools", False),
     "APPL-26-005170": skip("Intelligence"),
     "APPL-26-999999": fact(['d := split(trim_space(input.macos.softwareupdate_last_full_successful_date), " ")[0]',
-                            'last := time.parse_ns("2006-01-02", d) / 1000000000',
-                            "last >= _num(input.collected_at_epoch) - (30 * 86400)"],
+                            # DISA's `date -j -f %Y-%m-%d` keeps the current time of day, so the test is whole days:
+                            # an update on day 30 before collection passes, day 31 fails
+                            'last_day := floor(time.parse_ns("2006-01-02", d) / (86400 * 1000000000))',
+                            "now_day := floor(_num(input.collected_at_epoch) / 86400)",
+                            "now_day - last_day <= 30"],
                            [("macos", "softwareupdate_last_full_successful_date"), ("collected_at_epoch",)],
                            {"macos": {"softwareupdate_last_full_successful_date": "2026-11-20 08:15:02 +0000"},
                             "collected_at_epoch": 1796428800},
@@ -705,7 +708,12 @@ MAC["APPL-26-004050"]["cases"] = [({"macos": {"asl_install_log": {"ttl_days": 36
 MAC["APPL-26-999999"]["cases"] = [({"macos": {"softwareupdate_last_full_successful_date": "2026-11-05 00:00:00 +0000"}},
                                    "Not_a_Finding"),
                                   ({"macos": {"softwareupdate_last_full_successful_date": "2026-11-04 23:59:59 +0000"}},
-                                   "Open")]
+                                   "Open"),
+                                  # collected at 10:00 on 2026-12-05: day 30 (2026-11-05) still passes, day 31 fails
+                                  ({"macos": {"softwareupdate_last_full_successful_date": "2026-11-05 00:00:00 +0000"},
+                                    "collected_at_epoch": 1796428800 + 36000}, "Not_a_Finding"),
+                                  ({"macos": {"softwareupdate_last_full_successful_date": "2026-11-04 08:15:02 +0000"},
+                                    "collected_at_epoch": 1796428800 + 36000}, "Open")]
 
 CONTRACT = """
 One evaluation per Mac. Collected with ansible.builtin.command / ansible.builtin.shell (macOS has no fact module for

@@ -2071,277 +2071,297 @@ test_r_tcat_as_001731_fail if {
 	contains(f.detail, "TCAT-AS-001731: not attested")
 }
 
-test_differential_01_r_tcat_as_000010 if {
+test_differential_01_r_tcat_as_000610 if {
+	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000610 with input as object.union(green_fixture, {"tomcat": {"unit_jvm_options": ["-Dcom.sun.management.jmxremote.authenticate=\"false\""]}})
+	f.status == "Open"
+}
+
+test_differential_02_r_tcat_as_001220 if {
+	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001220 with input as object.union(green_fixture, {"tomcat": {"dirs": {"base_conf": {"owner": "tomcat", "group": "tomcat"}}}, "attest": {"tomcat_conf_dir_group_risk_accepted": true}})
+	f.status == "Open"
+}
+
+test_differential_03_r_tcat_as_001220 if {
+	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001220 with input as object.union(green_fixture, {"tomcat": {"dirs": {"base_conf": {"owner": "root", "group": "wheel"}}}, "attest": {"tomcat_conf_dir_group_risk_accepted": true}})
+	f.status == "Not_a_Finding"
+}
+
+test_differential_04_r_tcat_as_000630 if {
+	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000630 with input as object.union(green_fixture, {"tomcat": {"unit_jvm_options": ["-Dcom.sun.management.jmxremote", "-Dcom.sun.management.jmxremote.ssl=\"false\""]}})
+	f.status == "Open"
+}
+
+test_differential_05_r_tcat_as_000010 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000010 with input as object.union(green_fixture, {"tomcat": {"manager_context_xml": {"tag": "Context", "attrs": {}, "text": "", "children": [{"tag": "Manager", "attrs": {"maxactivesessions": "10", "maxActiveSessions": "-1"}, "text": "", "children": []}]}}})
 	f.status == "Open"
 }
 
-test_differential_02_r_tcat_as_000010 if {
+test_differential_06_r_tcat_as_000010 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000010 with input as object.union(green_fixture, {"tomcat": {"manager_context_xml": {"tag": "Context", "attrs": {}, "text": "", "children": []}}})
 	f.status == "Open"
 }
 
-test_differential_03_r_tcat_as_000010 if {
+test_differential_07_r_tcat_as_000010 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000010 with input as json.remove(green_fixture, [["tomcat", "manager_context_xml"]])
 	f.status == "Open"
 }
 
-test_differential_04_r_tcat_as_000050 if {
+test_differential_08_r_tcat_as_000050 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000050 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Host", "attrs": {}, "text": "", "children": [{"tag": "Context", "attrs": {}, "text": "", "children": [{"tag": "Valve", "attrs": {"className": "org.apache.catalina.valves.ErrorReportValve"}, "text": "", "children": []}]}]}]}}})
 	f.status == "Open"
 }
 
-test_differential_05_r_tcat_as_000100 if {
+test_differential_09_r_tcat_as_000100 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000100 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Connector", "attrs": {"protocol": "AJP/1.3", "port": "8009"}, "text": "", "children": []}, {"tag": "Connector", "attrs": {"port": "8443", "secure": "true", "scheme": "https"}, "text": "", "children": []}]}}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_06_r_tcat_as_000100 if {
+test_differential_10_r_tcat_as_000100 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000100 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Connector", "attrs": {"port": "8443", "secure": "true", "scheme": "http"}, "text": "", "children": []}]}}})
 	f.status == "Open"
 }
 
-test_differential_07_r_tcat_as_000170 if {
+test_differential_11_r_tcat_as_000170 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000170 with input as object.union(green_fixture, {"org_policy": {"tomcat_behind_proxy": "false"}})
 	f.status == "Open"
 }
 
-test_differential_08_r_tcat_as_000240 if {
+test_differential_12_r_tcat_as_000240 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000240 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Engine", "attrs": {}, "text": "", "children": [{"tag": "Valve", "attrs": {"className": "org.apache.catalina.valves.AccessLogValve", "pattern": "common"}, "text": "", "children": []}]}]}}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_09_r_tcat_as_000240 if {
+test_differential_13_r_tcat_as_000240 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000240 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Engine", "attrs": {}, "text": "", "children": [{"tag": "Valve", "attrs": {"className": "org.apache.catalina.valves.AccessLogValve"}, "text": "", "children": []}]}]}}})
 	f.status == "Open"
 }
 
-test_differential_10_r_tcat_as_000270 if {
+test_differential_14_r_tcat_as_000270 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000270 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Engine", "attrs": {}, "text": "", "children": [{"tag": "Valve", "attrs": {"className": "org.apache.catalina.valves.AccessLogValve", "pattern": "%h %l %t %u %r %s %b"}, "text": "", "children": []}]}]}}})
 	f.status == "Open"
 }
 
-test_differential_11_r_tcat_as_000360 if {
+test_differential_15_r_tcat_as_000360 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000360 with input as object.union(green_fixture, {"tomcat": {"dirs": {"base_logs": {"mode": "0700"}}}})
 	f.status == "Open"
 }
 
-test_differential_12_r_tcat_as_000360 if {
+test_differential_16_r_tcat_as_000360 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000360 with input as object.union(green_fixture, {"tomcat": {"dirs": {"base_logs": {"mode": "02750"}}}})
 	f.status == "Open"
 }
 
-test_differential_13_r_tcat_as_000360 if {
+test_differential_17_r_tcat_as_000360 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000360 with input as object.union(green_fixture, {"tomcat": {"dirs": {"base_logs": {"mode": "0700"}}}, "attest": {"tomcat_logs_dir_perm_risk_accepted": true}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_14_r_tcat_as_000361 if {
+test_differential_18_r_tcat_as_000361 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000361 with input as object.union(green_fixture, {"tomcat": {"file_lists": {"base_logs_files": []}}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_15_r_tcat_as_000361 if {
+test_differential_19_r_tcat_as_000361 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000361 with input as json.remove(green_fixture, [["collection_status", "file_lists"]])
 	f.status == "Open"
 }
 
-test_differential_16_r_tcat_as_000370 if {
+test_differential_20_r_tcat_as_000370 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000370 with input as object.union(green_fixture, {"tomcat": {"file_lists": {"base_conf_files": [{"path": "/opt/tomcat/conf/server.xml", "mode": "0600", "owner": "root", "group": "tomcat"}]}}})
 	f.status == "Open"
 }
 
-test_differential_17_r_tcat_as_000450 if {
+test_differential_21_r_tcat_as_000450 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000450 with input as object.union(green_fixture, {"tomcat": {"unit": {"UMask": "027"}}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_18_r_tcat_as_000450 if {
+test_differential_22_r_tcat_as_000450 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000450 with input as object.union(green_fixture, {"tomcat": {"unit": {"UMask": "0077"}}})
 	f.status == "Open"
 }
 
-test_differential_19_r_tcat_as_000470 if {
+test_differential_23_r_tcat_as_000470 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000470 with input as object.union(green_fixture, {"tomcat": {"app_web_xmls": {"app": {"tag": "web-app", "attrs": {}, "text": "", "children": [{"tag": "Connector", "attrs": {"allowTrace": "TRUE"}, "text": "", "children": []}]}}}})
 	f.status == "Open"
 }
 
-test_differential_20_r_tcat_as_000490 if {
+test_differential_24_r_tcat_as_000490 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000490 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {"port": "8005"}, "text": "", "children": []}}})
 	f.status == "Open"
 }
 
-test_differential_21_r_tcat_as_000510 if {
+test_differential_25_r_tcat_as_000510 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000510 with input as object.union(green_fixture, {"tomcat": {"web_xml": {"tag": "web-app", "attrs": {}, "text": "", "children": [{"tag": "servlet", "attrs": {}, "text": "", "children": [{"tag": "servlet-class", "attrs": {}, "text": "org.apache.catalina.servlets.DefaultServlet", "children": []}]}]}}})
 	f.status == "Open"
 }
 
-test_differential_22_r_tcat_as_000530 if {
+test_differential_26_r_tcat_as_000530 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000530 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Host", "attrs": {"name": "localhost"}, "text": "", "children": []}]}}})
 	f.status == "Open"
 }
 
-test_differential_23_r_tcat_as_000530 if {
+test_differential_27_r_tcat_as_000530 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000530 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Host", "attrs": {"name": "localhost"}, "text": "", "children": []}]}, "security_manager_enabled": true}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_24_r_tcat_as_000540 if {
+test_differential_28_r_tcat_as_000540 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000540 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Host", "attrs": {"name": "localhost", "autoDeploy": "true"}, "text": "", "children": []}]}}, "attest": {"tomcat_autodeploy_issm_approved": true}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_25_r_tcat_as_000560 if {
+test_differential_29_r_tcat_as_000560 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000560 with input as json.remove(green_fixture, [["collection_status", "webapps"]])
 	f.status == "Open"
 }
 
-test_differential_26_r_tcat_as_000590 if {
+test_differential_30_r_tcat_as_000590 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000590 with input as object.union(green_fixture, {"tomcat": {"context_xml": {"tag": "Context", "attrs": {"Privileged": "true"}, "text": "", "children": []}}})
 	f.status == "Open"
 }
 
-test_differential_27_r_tcat_as_000590 if {
+test_differential_31_r_tcat_as_000590 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000590 with input as object.union(green_fixture, {"tomcat": {"context_xml": {"tag": "Context", "attrs": {"privileged": "true"}, "text": "", "children": []}}, "attest": {"tomcat_privileged_apps_isso_approved": true}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_28_r_tcat_as_000600 if {
+test_differential_32_r_tcat_as_000600 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000600 with input as object.union(green_fixture, {"tomcat": {"webapps": ["app", "host-manager"], "server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": []}}})
 	f.status == "Open"
 }
 
-test_differential_29_r_tcat_as_000610 if {
+test_differential_33_r_tcat_as_000610 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000610 with input as object.union(green_fixture, {"tomcat": {"unit_jvm_options": ["-Dcom.sun.management.jmxremote.authenticate=FALSE"]}})
 	f.status == "Open"
 }
 
-test_differential_30_r_tcat_as_000630 if {
+test_differential_34_r_tcat_as_000630 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000630 with input as object.union(green_fixture, {"tomcat": {"process_args": ["/usr/bin/java", "-Dcom.sun.management.jmxremote.ssl=false"]}})
 	f.status == "Open"
 }
 
-test_differential_31_r_tcat_as_000630 if {
+test_differential_35_r_tcat_as_000630 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000630 with input as object.union(json.remove(green_fixture, [["tomcat", "process_args"]]), {"tomcat": {"unit_jvm_options": []}})
 	f.status == "Open"
 }
 
-test_differential_32_r_tcat_as_000690 if {
+test_differential_36_r_tcat_as_000690 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000690 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Engine", "attrs": {}, "text": "", "children": [{"tag": "Realm", "attrs": {"className": "org.apache.catalina.realm.JNDIRealm"}, "text": "", "children": []}]}]}}})
 	f.status == "Open"
 }
 
-test_differential_33_r_tcat_as_000700 if {
+test_differential_37_r_tcat_as_000700 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000700 with input as object.union(green_fixture, {"tomcat": {"truststore_issuers": ["CN=DoD Root CA 3, OU=PKI, OU=DoD, O=Example Corp, C=US"]}})
 	f.status == "Open"
 }
 
-test_differential_34_r_tcat_as_000710 if {
+test_differential_38_r_tcat_as_000710 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000710 with input as object.union(green_fixture, {"tomcat": {"keystore_file": {"path": "/opt/tomcat-evil/k.jks", "mode": "0640", "owner": "root", "group": "tomcat"}}})
 	f.status == "Open"
 }
 
-test_differential_35_r_tcat_as_000750 if {
+test_differential_39_r_tcat_as_000750 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000750 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Listener", "attrs": {"className": "org.apache.catalina.core.AprLifecycleListener", "FIPSMode": "yes"}, "text": "", "children": []}]}}})
 	f.status == "Open"
 }
 
-test_differential_36_r_tcat_as_000780 if {
+test_differential_40_r_tcat_as_000780 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000780 with input as object.union(green_fixture, {"tomcat": {"unit_jvm_options": ["-Dorg.apache.catalina.connector.RECYCLE_FACADES=true", "-Dorg.apache.catalina.STRICT_SERVLET_COMPLIANCE=true", "-Dorg.apache.catalina.connector.Response.ENFORCE_ENCODING_IN_GET_WRITER=true", "-Djavax.net.ssl.trustStore=/opt/tomcat/conf/truststore.jks"], "process_args": ["/usr/bin/java", "-Dcom.sun.management.jmxremote.port=9010"]}})
 	f.status == "Open"
 }
 
-test_differential_37_r_tcat_as_000790 if {
+test_differential_41_r_tcat_as_000790 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000790 with input as object.union(green_fixture, {"tomcat": {"manager_context_xml": {"tag": "Context", "attrs": {}, "text": "", "children": [{"tag": "Valve", "attrs": {"className": "org.apache.catalina.valves.RemoteAddrValve"}, "text": "", "children": []}]}}})
 	f.status == "Open"
 }
 
-test_differential_38_r_tcat_as_000800 if {
+test_differential_42_r_tcat_as_000800 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000800 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Connector", "attrs": {"address": "192.0.2.99", "clientAuth": "false"}, "text": "", "children": []}]}}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_39_r_tcat_as_001030 if {
+test_differential_43_r_tcat_as_001030 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001030 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Engine", "attrs": {}, "text": "", "children": [{"tag": "Realm", "attrs": {"className": "org.apache.catalina.realm.LockOutRealm", "lockOutTime": "600"}, "text": "", "children": []}]}]}}})
 	f.status == "Open"
 }
 
-test_differential_40_r_tcat_as_001050 if {
+test_differential_44_r_tcat_as_001050 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001050 with input as object.union(green_fixture, {"host": {"getent_passwd": {"root": ["x", "0", "0", "root", "/root", "/bin/bash"], "tomcat": ["x", "1001", "1001", "", "/opt/tomcat", "/bin/false"]}}})
 	f.status == "Open"
 }
 
-test_differential_41_r_tcat_as_001060 if {
+test_differential_45_r_tcat_as_001060 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001060 with input as object.union(green_fixture, {"tomcat": {"service_user": "tomcat"}, "host": {"getent_passwd": {"root": ["x", "0", "0", "root", "/root", "/bin/bash"], "tomcat": ["x", "53", "53", "", "/opt/tomcat", "/sbin/nologin"]}}})
 	f.status == "Open"
 }
 
-test_differential_42_r_tcat_as_001060 if {
+test_differential_46_r_tcat_as_001060 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001060 with input as object.union(green_fixture, {"tomcat": {"service_user": "root"}, "attest": {"tomcat_privileged_uid_documented_approved": true}})
 	f.status == "Open"
 }
 
-test_differential_43_r_tcat_as_001060 if {
+test_differential_47_r_tcat_as_001060 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001060 with input as object.union(green_fixture, {"host": {"getent_passwd": {"root": ["x", "0", "0", "root", "/root", "/bin/bash"], "tomcat": ["x", true, "53", "", "/opt/tomcat", "/sbin/nologin"]}}})
 	f.status == "Open"
 }
 
-test_differential_44_r_tcat_as_001470 if {
+test_differential_48_r_tcat_as_001470 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001470 with input as object.union(green_fixture, {"tomcat": {"version": "9.0.97.0"}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_45_r_tcat_as_001470 if {
+test_differential_49_r_tcat_as_001470 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001470 with input as object.union(green_fixture, {"tomcat": {"version": "9.0.96.0"}})
 	f.status == "Open"
 }
 
-test_differential_46_r_tcat_as_001470 if {
+test_differential_50_r_tcat_as_001470 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001470 with input as object.union(green_fixture, {"tomcat": {"version": "10.1.30"}})
 	f.status == "Open"
 }
 
-test_differential_47_r_tcat_as_001590 if {
+test_differential_51_r_tcat_as_001590 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001590 with input as object.union(green_fixture, {"host": {"audit_rules": ["-w /opt/tomcat/bin -p w -k tomcat"]}})
 	f.status == "Open"
 }
 
-test_differential_48_r_tcat_as_001670 if {
+test_differential_52_r_tcat_as_001670 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001670 with input as object.union(green_fixture, {"tomcat": {"process_args": ["/usr/bin/java", "-Dorg.apache.catalina.connector.RECYCLE_FACADES=false"]}})
 	f.status == "Open"
 }
 
-test_differential_49_r_tcat_as_001680 if {
+test_differential_53_r_tcat_as_001680 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001680 with input as object.union(green_fixture, {"tomcat": {"unit_jvm_options": "-Dorg.apache.catalina.connector.CoyoteAdapter.ALLOW_BACKSLASH=true"}})
 	f.status == "Open"
 }
 
-test_differential_50_r_tcat_as_001680 if {
+test_differential_54_r_tcat_as_001680 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001680 with input as object.union(green_fixture, {"tomcat": {"catalina_properties": {"org.apache.catalina.connector.CoyoteAdapter.ALLOW_BACKSLASH": true}}})
 	f.status == "Open"
 }
 
-test_differential_51_r_tcat_as_000470 if {
+test_differential_55_r_tcat_as_000470 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000470 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Connector", "attrs": {"port": "8443", "allowTrace": "false", "AllowTrace": "true"}, "text": "", "children": []}]}}})
 	f.status == "Open"
 }
 
-test_differential_52_r_tcat_as_000550 if {
+test_differential_56_r_tcat_as_000550 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000550 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Connector", "attrs": {"port": "8443", "xpoweredBy": "false", "XPoweredBy": "true"}, "text": "", "children": []}]}}})
 	f.status == "Open"
 }
 
-test_differential_53_r_tcat_as_000590 if {
+test_differential_57_r_tcat_as_000590 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000590 with input as object.union(green_fixture, {"tomcat": {"context_xml": {"tag": "Context", "attrs": {"privileged": "false", "Privileged": "true"}, "text": "", "children": []}}})
 	f.status == "Open"
 }
 
-test_differential_54_r_tcat_as_000800 if {
+test_differential_58_r_tcat_as_000800 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000800 with input as object.union(green_fixture, {"tomcat": {"server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": [{"tag": "Connector", "attrs": {"address": "192.0.2.99", "Address": "192.0.2.20", "clientAuth": "false"}, "text": "", "children": []}]}}})
 	f.status == "Open"
 }
 
-test_differential_55_r_tcat_as_001680 if {
+test_differential_59_r_tcat_as_001680 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001680 with input as object.union(green_fixture, {"tomcat": {"unit_jvm_options": ["-Dorg.apache.catalina.connector.RECYCLE_FACADES=true", "-Dorg.apache.catalina.STRICT_SERVLET_COMPLIANCE=true", "-Dorg.apache.catalina.connector.Response.ENFORCE_ENCODING_IN_GET_WRITER=true", "-Dcom.sun.management.jmxremote", "-Dcom.sun.management.jmxremote.authenticate=true", "-Dcom.sun.management.jmxremote.ssl=true", "-Dcom.sun.management.jmxremote.host=192.0.2.30", "-Djavax.net.ssl.trustStore=/opt/tomcat/conf/truststore.jks", "-Dorg.apache.catalina.connector.CoyoteAdapter.ALLOW_BACKSLASH=true"]}})
 	f.status == "Open"
 }

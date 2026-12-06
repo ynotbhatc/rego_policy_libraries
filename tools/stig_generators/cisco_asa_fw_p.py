@@ -1,4 +1,5 @@
 """Cisco ASA Firewall STIG V2R1: differential probes and the platform registration."""
+from gen_cisco import feature_na, CFG_LINES, CFG_SECS
 from cisco_asa_rules import ASA_CONTRACT
 from cisco_asa_fw_a import INSIDE, INSIDE_LINES
 from cisco_asa_fw_b import FW, FW_HELPERS_B
@@ -31,6 +32,7 @@ PROBES = [(r, EMPTY, "Open") for r in ("CASA-FW-000010", "CASA-FW-000020", "CASA
     ("CASA-FW-000010", first(ANY), "Open"),
     ("CASA-FW-000010", [("set", ANY, [])], "Not_a_Finding"),               # after deny ip any any log: never reached
     ("CASA-FW-000010", first("access-list INSIDE_IN extended permit tcp any any"), "Open"),
+    ("CASA-FW-000010", first("access-list INSIDE_IN extended permit ip any any time-range WORK"), "Open"),  # timed permit-all
     ("CASA-FW-000010", [("del", "access-group INSIDE_IN in interface inside"),
                         ("set", "access-group INSIDE_IN global", [])], "Not_a_Finding"),   # global ACL applies
     ("CASA-FW-000010", [("obj", {"declared": {"internal_interfaces": ["dmz"]}})], "Open"),  # no such nameif
@@ -98,6 +100,10 @@ PROBES = [(r, EMPTY, "Open") for r in ("CASA-FW-000010", "CASA-FW-000020", "CASA
     ("CASA-FW-000030", [("set", "webvpn", ["enable outside", "anyconnect enable"])], "Not_a_Finding"),  # inherits Dflt
     ("CASA-FW-000020", [("set", "asp rule-engine transactional-commit nat", [])], "Not_a_Finding"),
 ]
+
+# ── Not_Applicable by the library's reading (DISA's text states no N/A clause): no VPN tunnel group configured ──
+FW["CASA-FW-000030"] = feature_na(FW["CASA-FW-000030"], "VPN tunnel group", ["count(_asa_vpn_tgs) == 0"],
+                                  [CFG_LINES, CFG_SECS], ["count(_asa_vpn_tgs) > 0"])
 
 PLATFORMS = {
     "cisco_asa_firewall": {"pkg": "cisco_asa_firewall", "platform": "Cisco ASA (Firewall)", "domains": "[network, cisco]",

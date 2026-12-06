@@ -52,7 +52,7 @@ controller web container). Controller settings: as the Application Server STIG (
   input.host.fstab                           : /etc/fstab entries [{src, mountpoint, fstype}]
   input.org_policy.max_sessions_per_user     : the organization-defined session maximum
   input.collection_status.<query>            : "ok" when a list query ran (nginx_conf_files, sudo_privileged_users,
-                                               tower_cookie_overrides, fstab)
+                                               tower_cookie_overrides, fstab, modules_path_entries)
   input.attest.<key>                         : organizational attestations (see each rule)
 """
 
@@ -98,7 +98,8 @@ _server_secured(s) if {
 	rw[2] in {"permanent", "redirect"}
 }
 
-_nonlocal_db(c) if not object.get(c, "HOST", "") in {"127.0.0.1", "localhost", ""}
+# DISA's c.get("HOST") not in ("127.0.0.1", "localhost", ""): an absent HOST (None) is NOT local
+_nonlocal_db(c) if not object.get(c, "HOST", null) in {"127.0.0.1", "localhost", ""}
 
 _db_tls_ok(c) if not _nonlocal_db(c)
 
@@ -246,10 +247,11 @@ WS_RULES = {
                             bad={"host": {"aide": {"check_rc": 4}}},
                             expect="aide --check reports no changes (exit 0), or every reported change was reviewed and is "
                                    "authorized (input.attest.aide_reported_changes_authorized); an AIDE error is a finding"),
-    "APWS-AT-000240": ngx(['count(_dirs("load_module")) == 0', "is_array(input.nginx.modules_path_entries)",
-                           "count(input.nginx.modules_path_entries) == 0"],
-                          ["directives", "modules_path_entries"], {"modules_path_entries": ["ngx_http_perl_module.so"]},
-                          "no load_module directive and an empty NGINX modules directory", NGINX_GREEN),
+    "APWS-AT-000240": ran(ngx(['count(_dirs("load_module")) == 0', "is_array(input.nginx.modules_path_entries)",
+                               "count(input.nginx.modules_path_entries) == 0"],
+                              ["directives", "modules_path_entries"], {"modules_path_entries": ["ngx_http_perl_module.so"]},
+                              "no load_module directive and an empty NGINX modules directory", NGINX_GREEN),
+                          "modules_path_entries"),   # an empty listing proves nothing unless the ls ran
     "APWS-AT-000250": fact(["some a in input.controller.authenticators", "a.enabled == true", "is_string(a.type)", 'not endswith(lower(a.type), "local")'],
                            [("controller", "authenticators")],
                            {"controller": {"authenticators": [{"name": "Enterprise LDAP", "type": "ansible_base.authentication.authenticator_plugins.ldap", "enabled": True}]}},
@@ -415,10 +417,12 @@ WS_PROBES = [
     ("APWS-AT-000030", U({"controller": {"databases": {"default": {"HOST": "db.example.com", "PORT": "5432", "OPTIONS": {"sslmode": "require"}}}}}), "Open"),
     ("APWS-AT-000030", U({"controller": {"databases": {"default": {"HOST": "localhost", "PORT": "5432", "OPTIONS": {}}}}}), "Not_a_Finding"),
     ("APWS-AT-000030", U({"controller": {"db_server_ssl": False}}), "Open"),
+    ("APWS-AT-000030", U({"controller": {"databases": {"default": {"PORT": "5432", "OPTIONS": {"sslmode": "require"}}}}}), "Open"),
     ("APWS-AT-000230", U({"host": {"aide": {"check_rc": 4}}, "attest": {"aide_reported_changes_authorized": True}}), "Not_a_Finding"),
     ("APWS-AT-000230", U({"host": {"aide": {"check_rc": 17}}, "attest": {"aide_reported_changes_authorized": True}}), "Open"),
     ("APWS-AT-000230", U({"host": {"aide": {"check_rc": False}}}), "Open"),
     ("APWS-AT-000240", U({"nginx": with_dirs(d("load_module", "modules/ngx_http_perl_module.so"))}), "Open"),
+    ("APWS-AT-000240", RM([("collection_status", "modules_path_entries")]), "Open"),
     ("APWS-AT-000270", U({"nginx": {"upstreams": {"daphne": [["unix:/var/run/tower/daphne.sock"], ["198.51.100.5:8051"]],
                                                   "uwsgi": [["unix:/var/run/tower/uwsgi.sock"]]}}}), "Open"),
     ("APWS-AT-000340", U({"nginx": {"build_module_args": ["add-dynamic-module=/build/nginx-dav-ext-module"]}}), "Open"),

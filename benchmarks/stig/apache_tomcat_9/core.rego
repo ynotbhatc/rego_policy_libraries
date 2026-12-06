@@ -1498,7 +1498,7 @@ default r_tcat_as_000610 := false
 
 r_tcat_as_000610 if {
 	count(missing_r_tcat_as_000610) == 0
-	not "false" in {lower(v) | some v in _prop_vals("com.sun.management.jmxremote.authenticate")}
+	not "false" in {lower(trim(v, `"'`)) | some v in _prop_vals("com.sun.management.jmxremote.authenticate")}
 	is_array(input.tomcat.unit_jvm_options)
 	is_array(input.tomcat.process_args)
 }
@@ -1531,7 +1531,7 @@ default r_tcat_as_000630 := false
 r_tcat_as_000630 if {
 	count(missing_r_tcat_as_000630) == 0
 	_jmx_used
-	not "false" in {lower(v) | some v in _prop_vals("com.sun.management.jmxremote.ssl")}
+	not "false" in {lower(trim(v, `"'`)) | some v in _prop_vals("com.sun.management.jmxremote.ssl")}
 }
 
 default na_r_tcat_as_000630 := false
@@ -2277,6 +2277,7 @@ r_tcat_as_001220 if {
 
 r_tcat_as_001220 if {
 	count(missing_r_tcat_as_001220) == 0
+	input.tomcat.dirs.base_conf.owner == "root"
 	input.attest.tomcat_conf_dir_group_risk_accepted == true
 }
 
@@ -2288,7 +2289,7 @@ detail_r_tcat_as_001220 := "TCAT-AS-001220: Not_a_Finding" if r_tcat_as_001220
 
 else := sprintf("%s: evidence missing — %s not collected", ["TCAT-AS-001220", concat(", ", missing_r_tcat_as_001220)]) if count(missing_r_tcat_as_001220) > 0
 
-else := "TCAT-AS-001220: check failed — base_conf directory must be owned by root:tomcat (or ISSM risk acceptance: input.attest.tomcat_conf_dir_group_risk_accepted)"
+else := "TCAT-AS-001220: check failed — base_conf directory must be owned by root:tomcat (or, under ISSM risk acceptance of the group: input.attest.tomcat_conf_dir_group_risk_accepted, owner still root)"
 
 finding_r_tcat_as_001220 := {
 	"vuln_id": "V-222987",

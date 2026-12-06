@@ -80,3 +80,14 @@ test_shipped_overrides_for_nx_os_ndm if {
 		data.crosswalk.stig_800_53.map[rule] != ctls
 	}
 }
+
+# A STIG that has overrides must name itself in its report, or its shared rule ids fall back to the map and land
+# on another STIG's controls. tools/stig_generators/gen_crosswalk.py --add writes the overrides; this is the check
+# that the STIG's generator emits the field.
+test_every_benchmark_with_overrides_names_itself_in_its_report if {
+	every fw, _ in data.crosswalk.stig_800_53.overrides {
+		pkg := trim_prefix(fw, "stig_")
+		rep := data.stig[pkg].main.compliance_report with input as {}
+		rep.benchmark == fw
+	}
+}

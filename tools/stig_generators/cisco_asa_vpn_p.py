@@ -1,4 +1,5 @@
 """Cisco ASA VPN STIG V2R2: differential probes and the platform registration."""
+from gen_cisco import feature_na, CFG_LINES, CFG_SECS
 from cisco_asa_rules import ASA_CONTRACT
 from cisco_asa_vpn_c import P1E
 from cisco_asa_vpn_d import VN, VPN_HELPERS_D, GA, WA, SHORT_BANNER
@@ -98,6 +99,14 @@ PROBES = [(r, EMPTY, "Open") for r in ("CASA-VN-000150", "CASA-VN-000170", "CASA
     ("CASA-VN-000550", [("obj", {"config_all": {"lines": ["ssl server-version tlsv1.2 dtlsv1", "ssl cipher tlsv1.2 fips"]}})],
      "Open"),
 ]
+
+# ── Not_Applicable by the library's reading (DISA's text states no N/A clause): no tunnel group of the kind governed ──
+for _r in ("CASA-VN-000390", "CASA-VN-000400", "CASA-VN-000410", "CASA-VN-000440", "CASA-VN-000450", "CASA-VN-000460",
+           "CASA-VN-000660", "CASA-VN-000700"):
+    VN[_r] = feature_na(VN[_r], "remote access VPN tunnel group", ["count(_asa_ra_tgs) == 0"], [CFG_LINES, CFG_SECS],
+                        ["count(_asa_ra_tgs) > 0"])
+VN["CASA-VN-000310"] = feature_na(VN["CASA-VN-000310"], "site-to-site (ipsec-l2l) tunnel group",
+                                  ["count(_asa_l2l_tgs) == 0"], [CFG_LINES, CFG_SECS], ["count(_asa_l2l_tgs) > 0"])
 
 PLATFORMS = {
     "cisco_asa_vpn": {"pkg": "cisco_asa_vpn", "platform": "Cisco ASA (VPN)", "domains": "[network, cisco]", "unit": " ",

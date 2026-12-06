@@ -38,6 +38,7 @@ green_fixture := {
 				"identity": "EXAMPLE\\Enterprise Read-only Domain Controllers",
 				"access_type": "Allow",
 				"rights": "ExtendedRight",
+				"object_type": "Replicating Directory Changes",
 			},
 			{
 				"identity": "EXAMPLE\\Schema Admins",
@@ -48,11 +49,13 @@ green_fixture := {
 				"identity": "BUILTIN\\Administrators",
 				"access_type": "Allow",
 				"rights": "ExtendedRight",
+				"object_type": "1131f6ac-9c07-11d1-f79f-00c04fc2dcd2",
 			},
 			{
 				"identity": "EXAMPLE\\Enterprise Domain Controllers",
 				"access_type": "Allow",
 				"rights": "ExtendedRight",
+				"object_type": "Replication Synchronization",
 			},
 		],
 	},
@@ -284,7 +287,7 @@ test_r_ds00_3140_ad_pass if {
 }
 
 test_r_ds00_3140_ad_fail if {
-	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"ad_forest": {"schema_admins": [], "directory_service": {"distinguishedName": "CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=example,DC=com", "dsHeuristics": "0000000001"}, "host_is_root_pdc_emulator": true, "approved_time_sources": ["tick.example.mil", "tock.example.mil"], "schema_acl": [{"identity": "NT AUTHORITY\\Authenticated Users", "access_type": "Allow", "rights": "GenericRead"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "GenericAll"}, {"identity": "EXAMPLE\\Enterprise Read-only Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight"}, {"identity": "EXAMPLE\\Schema Admins", "access_type": "Allow", "rights": "CreateChild, Self, WriteProperty, GenericRead, WriteDacl, WriteOwner, ExtendedRight"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "ExtendedRight"}, {"identity": "EXAMPLE\\Enterprise Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight"}, {"identity": "EXAMPLE\\Domain Users", "access_type": "Allow", "rights": "WriteProperty"}]}})
+	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"ad_forest": {"schema_admins": [], "directory_service": {"distinguishedName": "CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=example,DC=com", "dsHeuristics": "0000000001"}, "host_is_root_pdc_emulator": true, "approved_time_sources": ["tick.example.mil", "tock.example.mil"], "schema_acl": [{"identity": "NT AUTHORITY\\Authenticated Users", "access_type": "Allow", "rights": "GenericRead"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "GenericAll"}, {"identity": "EXAMPLE\\Enterprise Read-only Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "Replicating Directory Changes"}, {"identity": "EXAMPLE\\Schema Admins", "access_type": "Allow", "rights": "CreateChild, Self, WriteProperty, GenericRead, WriteDacl, WriteOwner, ExtendedRight"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "1131f6ac-9c07-11d1-f79f-00c04fc2dcd2"}, {"identity": "EXAMPLE\\Enterprise Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "Replication Synchronization"}, {"identity": "EXAMPLE\\Domain Users", "access_type": "Allow", "rights": "WriteProperty"}]}})
 	some f in fs
 	f.stig_id == "DS00.3140_AD"
 	f.status == "Open"
@@ -335,27 +338,48 @@ test_probe_05_r_ad_0295 if {
 }
 
 test_probe_06_r_ds00_3140_ad if {
-	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"ad_forest": {"schema_admins": [], "directory_service": {"distinguishedName": "CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=example,DC=com", "dsHeuristics": "0000000001"}, "host_is_root_pdc_emulator": true, "approved_time_sources": ["tick.example.mil", "tock.example.mil"], "schema_acl": [{"identity": "NT AUTHORITY\\Authenticated Users", "access_type": "Allow", "rights": "GenericRead"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "GenericAll"}, {"identity": "EXAMPLE\\Enterprise Read-only Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight"}, {"identity": "EXAMPLE\\Schema Admins", "access_type": "Allow", "rights": "GenericAll"}]}})
+	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"ad_forest": {"schema_admins": [], "directory_service": {"distinguishedName": "CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=example,DC=com", "dsHeuristics": "0000000001"}, "host_is_root_pdc_emulator": true, "approved_time_sources": ["tick.example.mil", "tock.example.mil"], "schema_acl": [{"identity": "NT AUTHORITY\\Authenticated Users", "access_type": "Allow", "rights": "GenericRead"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "GenericAll"}, {"identity": "EXAMPLE\\Enterprise Read-only Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "Replicating Directory Changes"}, {"identity": "EXAMPLE\\Schema Admins", "access_type": "Allow", "rights": "GenericAll"}]}})
 	some f in fs
 	f.stig_id == "DS00.3140_AD"
 	f.status == "Open"
 }
 
 test_probe_07_r_ds00_3140_ad if {
-	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"ad_forest": {"schema_admins": [], "directory_service": {"distinguishedName": "CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=example,DC=com", "dsHeuristics": "0000000001"}, "host_is_root_pdc_emulator": true, "approved_time_sources": ["tick.example.mil", "tock.example.mil"], "schema_acl": [{"identity": "NT AUTHORITY\\Authenticated Users", "access_type": "Allow", "rights": "GenericRead"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "GenericAll"}, {"identity": "EXAMPLE\\Enterprise Read-only Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight"}, {"identity": "EXAMPLE\\Schema Admins", "access_type": "Allow", "rights": "CreateChild, Self, WriteProperty, GenericRead, WriteDacl, WriteOwner, ExtendedRight"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "ExtendedRight"}, {"identity": "EXAMPLE\\Enterprise Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight"}, {"identity": "Everyone", "access_type": "Deny", "rights": "GenericAll"}]}})
+	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"ad_forest": {"schema_admins": [], "directory_service": {"distinguishedName": "CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=example,DC=com", "dsHeuristics": "0000000001"}, "host_is_root_pdc_emulator": true, "approved_time_sources": ["tick.example.mil", "tock.example.mil"], "schema_acl": [{"identity": "NT AUTHORITY\\Authenticated Users", "access_type": "Allow", "rights": "GenericRead"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "GenericAll"}, {"identity": "EXAMPLE\\Enterprise Read-only Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "Replicating Directory Changes"}, {"identity": "EXAMPLE\\Schema Admins", "access_type": "Allow", "rights": "CreateChild, Self, WriteProperty, GenericRead, WriteDacl, WriteOwner, ExtendedRight"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "1131f6ac-9c07-11d1-f79f-00c04fc2dcd2"}, {"identity": "EXAMPLE\\Enterprise Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "Replication Synchronization"}, {"identity": "Everyone", "access_type": "Deny", "rights": "GenericAll"}]}})
 	some f in fs
 	f.stig_id == "DS00.3140_AD"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_08_r_ad_3145_ad if {
+test_probe_08_r_ds00_3140_ad if {
+	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"ad_forest": {"schema_admins": [], "directory_service": {"distinguishedName": "CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=example,DC=com", "dsHeuristics": "0000000001"}, "host_is_root_pdc_emulator": true, "approved_time_sources": ["tick.example.mil", "tock.example.mil"], "schema_acl": [{"identity": "NT AUTHORITY\\Authenticated Users", "access_type": "Allow", "rights": "GenericRead"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "GenericAll"}, {"identity": "EXAMPLE\\Enterprise Read-only Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "Replicating Directory Changes"}, {"identity": "EXAMPLE\\Schema Admins", "access_type": "Allow", "rights": "CreateChild, Self, WriteProperty, GenericRead, WriteDacl, WriteOwner, ExtendedRight"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "1131f6ac-9c07-11d1-f79f-00c04fc2dcd2"}, {"identity": "EXAMPLE\\Enterprise Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "Replication Synchronization"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "ExtendedRight", "object_type": null}]}})
+	some f in fs
+	f.stig_id == "DS00.3140_AD"
+	f.status == "Open"
+}
+
+test_probe_09_r_ds00_3140_ad if {
+	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"ad_forest": {"schema_admins": [], "directory_service": {"distinguishedName": "CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=example,DC=com", "dsHeuristics": "0000000001"}, "host_is_root_pdc_emulator": true, "approved_time_sources": ["tick.example.mil", "tock.example.mil"], "schema_acl": [{"identity": "NT AUTHORITY\\Authenticated Users", "access_type": "Allow", "rights": "GenericRead"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "GenericAll"}, {"identity": "EXAMPLE\\Enterprise Read-only Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "Replicating Directory Changes"}, {"identity": "EXAMPLE\\Schema Admins", "access_type": "Allow", "rights": "CreateChild, Self, WriteProperty, GenericRead, WriteDacl, WriteOwner, ExtendedRight"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "1131f6ac-9c07-11d1-f79f-00c04fc2dcd2"}, {"identity": "EXAMPLE\\Enterprise Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "Replication Synchronization"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "Change Schema Master"}]}})
+	some f in fs
+	f.stig_id == "DS00.3140_AD"
+	f.status == "Open"
+}
+
+test_probe_10_r_ds00_3140_ad if {
+	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"ad_forest": {"schema_admins": [], "directory_service": {"distinguishedName": "CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=example,DC=com", "dsHeuristics": "0000000001"}, "host_is_root_pdc_emulator": true, "approved_time_sources": ["tick.example.mil", "tock.example.mil"], "schema_acl": [{"identity": "NT AUTHORITY\\Authenticated Users", "access_type": "Allow", "rights": "GenericRead"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "GenericAll"}, {"identity": "EXAMPLE\\Enterprise Read-only Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "Replicating Directory Changes"}, {"identity": "EXAMPLE\\Schema Admins", "access_type": "Allow", "rights": "CreateChild, Self, WriteProperty, GenericRead, WriteDacl, WriteOwner, ExtendedRight"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "1131f6ac-9c07-11d1-f79f-00c04fc2dcd2"}, {"identity": "EXAMPLE\\Enterprise Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "Replication Synchronization"}, {"identity": "EXAMPLE\\Enterprise Read-only Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "Manage Replication Topology"}]}})
+	some f in fs
+	f.stig_id == "DS00.3140_AD"
+	f.status == "Open"
+}
+
+test_probe_11_r_ad_3145_ad if {
 	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"adcs": {"templates": [{"name": "T", "enrollee_supplies_subject": true}]}})
 	some f in fs
 	f.stig_id == "AD.3145_AD"
 	f.status == "Open"
 }
 
-test_probe_09_r_ad_3145_ad if {
+test_probe_12_r_ad_3145_ad if {
 	fs := active_directory_forest.core.findings with input as json.remove(green_fixture, ["collection_status/adcs_templates"])
 	some f in fs
 	f.stig_id == "AD.3145_AD"

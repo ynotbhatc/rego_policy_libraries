@@ -18,6 +18,11 @@ package stig.cisco_nx_os_switch_ndm.core
 # FAIL-CLOSED: a rule whose evidence is absent is Open with detail
 # "<STIG-ID>: evidence missing — <path> not collected"; attestations are Open until
 # input.attest.<key> is true.
+# Not_Applicable by the library's reading, where DISA's check text states no N/A clause: the rule governs
+# a feature, protocol or role that the collected, well-formed evidence shows absent (or that a
+# correctly typed declaration says the device does not have). A Not_a_Finding would count toward
+# 'satisfied' on the 800-53 spine although nothing was evidenced; absent, partial or wrongly typed
+# evidence stays Open. Rules: CISC-ND-001130, CISC-ND-001140.
 # Findings by DISA's own text (always Open): CISC-ND-001150.
 #
 # Input contract:
@@ -416,12 +421,16 @@ _nx_dot1x_port(k) if {
 	_kid_none(k, `^dot1x host-mode multi-host$`)
 }
 
-_nx_dot1x_port(k) if _kid_has(k, `^dot1x mac-auth-bypass(\s|$)`)
+# MAB is the 802.1x fallback: it authenticates only on a port under port-control auto (a port left at the default
+# force-authorized forwards everything whatever MAB says), and never in host-mode multi-host
+_nx_dot1x_port(k) if {
+	_kid_has(k, `^dot1x mac-auth-bypass(\s|$)`)
+	_kid_has(k, `^dot1x port-control auto$`)
+	_kid_none(k, `^dot1x host-mode multi-host$`)
+}
 
-# a port exempt as an 802.1x / MAB port
+# a port exempt as an 802.1x / MAB port (both need port-control auto to authenticate anything)
 _nx_dot1x_exempt(k) if _kid_has(k, `^dot1x port-control auto$`)
-
-_nx_dot1x_exempt(k) if _kid_has(k, `^dot1x mac-auth-bypass(\s|$)`)
 
 _nx_dot1x_global if {
 	g := _cap(`^aaa authentication dot1x default group (\S+)$`, _top_matching(`^aaa authentication dot1x default group \S+$`)[0])
@@ -1343,14 +1352,27 @@ default r_cisc_nd_001130 := false
 r_cisc_nd_001130 if {
 	count(missing_r_cisc_nd_001130) == 0
 	_cfg_lines
+	_top_has(`^snmp-server (user|host|community) `)
 	_nx_snmp_auth_ok
 }
 
-status_r_cisc_nd_001130 := "Not_a_Finding" if r_cisc_nd_001130
+default na_r_cisc_nd_001130 := false
+
+na_r_cisc_nd_001130 if {
+	_collected(["config", "lines"])
+	_cfg_lines
+	_top_none(`^snmp-server (user|host|community) `)
+}
+
+status_r_cisc_nd_001130 := "Not_Applicable" if na_r_cisc_nd_001130
+
+else := "Not_a_Finding" if r_cisc_nd_001130
 
 else := "Open"
 
-detail_r_cisc_nd_001130 := "CISC-ND-001130: Not_a_Finding" if r_cisc_nd_001130
+detail_r_cisc_nd_001130 := "CISC-ND-001130: Not_Applicable — SNMP not configured: requirement not applicable" if na_r_cisc_nd_001130
+
+else := "CISC-ND-001130: Not_a_Finding" if r_cisc_nd_001130
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-ND-001130", concat(", ", missing_r_cisc_nd_001130)]) if count(missing_r_cisc_nd_001130) > 0
 
@@ -1374,14 +1396,27 @@ default r_cisc_nd_001140 := false
 r_cisc_nd_001140 if {
 	count(missing_r_cisc_nd_001140) == 0
 	_cfg_lines
+	_top_has(`^snmp-server (user|host|community) `)
 	_nx_snmp_priv_ok
 }
 
-status_r_cisc_nd_001140 := "Not_a_Finding" if r_cisc_nd_001140
+default na_r_cisc_nd_001140 := false
+
+na_r_cisc_nd_001140 if {
+	_collected(["config", "lines"])
+	_cfg_lines
+	_top_none(`^snmp-server (user|host|community) `)
+}
+
+status_r_cisc_nd_001140 := "Not_Applicable" if na_r_cisc_nd_001140
+
+else := "Not_a_Finding" if r_cisc_nd_001140
 
 else := "Open"
 
-detail_r_cisc_nd_001140 := "CISC-ND-001140: Not_a_Finding" if r_cisc_nd_001140
+detail_r_cisc_nd_001140 := "CISC-ND-001140: Not_Applicable — SNMP not configured: requirement not applicable" if na_r_cisc_nd_001140
+
+else := "CISC-ND-001140: Not_a_Finding" if r_cisc_nd_001140
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-ND-001140", concat(", ", missing_r_cisc_nd_001140)]) if count(missing_r_cisc_nd_001140) > 0
 
@@ -1807,6 +1842,7 @@ default na_r_cisc_nd_001440 := false
 
 na_r_cisc_nd_001440 if {
 	_collected(["config", "lines"])
+	_cfg_lines
 	_top_none(`^crypto ca trustpoint `)
 }
 

@@ -6691,8 +6691,9 @@ default r_appl_26_999999 := false
 r_appl_26_999999 if {
 	count(missing_r_appl_26_999999) == 0
 	d := split(trim_space(input.macos.softwareupdate_last_full_successful_date), " ")[0]
-	last := time.parse_ns("2006-01-02", d) / 1000000000
-	last >= _num(input.collected_at_epoch) - (30 * 86400)
+	last_day := floor(time.parse_ns("2006-01-02", d) / (86400 * 1000000000))
+	now_day := floor(_num(input.collected_at_epoch) / 86400)
+	now_day - last_day <= 30
 }
 
 default detail_r_appl_26_999999 := ""

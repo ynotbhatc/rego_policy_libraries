@@ -19,7 +19,9 @@ facts from microsoft.ad modules / the ActiveDirectory PowerShell module via ansi
   input.ad_forest.approved_time_sources     : the organization's list of external DoD time sources (host names)
   input.ad_forest.schema_acl                : Get-Acl "AD:CN=Schema,CN=Configuration,<root>" .Access ->
                                               [{identity ("CONTOSO\\Schema Admins"), access_type ("Allow"|"Deny"),
-                                                rights ("ReadProperty, GenericExecute")}]
+                                                rights ("ReadProperty, GenericExecute"), object_type (the ACE's
+                                                ObjectType resolved to the extended right's display name, or
+                                                its rightsGuid; null for an ACE without one)}]
   input.adcs.installed                      : bool, AD CS Certification Authority role installed (win_feature ADCS-Cert-Authority)
   input.adcs.templates                      : published certificate templates [{name, enrollee_supplies_subject (bool,
                                               CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT), manual_approval_required (bool,
@@ -39,11 +41,14 @@ FOREST_GREEN = {
         "schema_acl": [
             {"identity": "NT AUTHORITY\\Authenticated Users", "access_type": "Allow", "rights": "GenericRead"},
             {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "GenericAll"},
-            {"identity": "EXAMPLE\\Enterprise Read-only Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight"},
+            {"identity": "EXAMPLE\\Enterprise Read-only Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight",
+             "object_type": "Replicating Directory Changes"},
             {"identity": "EXAMPLE\\Schema Admins", "access_type": "Allow",
              "rights": "CreateChild, Self, WriteProperty, GenericRead, WriteDacl, WriteOwner, ExtendedRight"},
-            {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "ExtendedRight"},
-            {"identity": "EXAMPLE\\Enterprise Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight"},
+            {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "ExtendedRight",
+             "object_type": "1131f6ac-9c07-11d1-f79f-00c04fc2dcd2"},
+            {"identity": "EXAMPLE\\Enterprise Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight",
+             "object_type": "Replication Synchronization"},
         ],
     },
     "w32time": {"type": "NTP", "ntp_server": "tick.example.mil,0x9 tock.example.mil,0x9"},
@@ -93,15 +98,43 @@ _schema_ace_ok(a) if {
 	}
 }
 
-# replication extended rights (Replicating Directory Changes *, Manage replication topology, Replication
-# Synchronization) are ExtendedRight entries; read is permitted as well
+# replication extended rights are ExtendedRight entries whose object_type names the right (display name or
+# rightsGuid). An ExtendedRight with no object_type grants EVERY extended right (Change Schema Master
+# included), so it is not "at least as restrictive". Read is permitted as well.
+_xr := {
+	"replicating directory changes": "1131f6aa-9c07-11d1-f79f-00c04fc2dcd2",
+	"replicating directory changes all": "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2",
+	"replicating directory changes in filtered set": "89e95b76-444d-4c62-991a-0facbeda640c",
+	"manage replication topology": "1131f6ac-9c07-11d1-f79f-00c04fc2dcd2",
+	"replication synchronization": "1131f6ab-9c07-11d1-f79f-00c04fc2dcd2",
+}
+
+_xr_allowed := {
+	"enterprise read-only domain controllers": {"replicating directory changes", "replicating directory changes all",
+		"replicating directory changes in filtered set"},
+	"administrators": object.keys(_xr),
+	"enterprise domain controllers": object.keys(_xr),
+}
+
+_xr_named(a, who) if {
+	is_string(a.object_type)
+	some n in _xr_allowed[who]
+	lower(trim_space(a.object_type)) in {n, _xr[n]}
+}
+
 _schema_ace_ok(a) if {
 	a.access_type == "Allow"
-	_short(a.identity) in {"enterprise read-only domain controllers", "administrators", "enterprise domain controllers"}
+	who := _short(a.identity)
+	who in object.keys(_xr_allowed)
 	every r in _rights(a.rights) {
 		r in _schema_read | {"ExtendedRight"}
 	}
+	_xr_ok(a, who)
 }
+
+_xr_ok(a, _) if not "ExtendedRight" in _rights(a.rights)
+
+_xr_ok(a, who) if _xr_named(a, who)
 
 # Schema Admins: all except Full Control, Delete and Delete subtree
 _schema_ace_ok(a) if {
@@ -165,6 +198,13 @@ FOREST_PROBES = [
         {"identity": "EXAMPLE\\Schema Admins", "access_type": "Allow", "rights": "GenericAll"}])), "Open"),
     ("DS00.3140_AD", lambda g: U(mutate(g, "ad_forest.schema_acl", lambda l: l + [
         {"identity": "Everyone", "access_type": "Deny", "rights": "GenericAll"}])), "Not_a_Finding"),
+    ("DS00.3140_AD", lambda g: U(mutate(g, "ad_forest.schema_acl", lambda l: l + [
+        {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "ExtendedRight", "object_type": None}])), "Open"),
+    ("DS00.3140_AD", lambda g: U(mutate(g, "ad_forest.schema_acl", lambda l: l + [
+        {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "ExtendedRight", "object_type": "Change Schema Master"}])), "Open"),
+    ("DS00.3140_AD", lambda g: U(mutate(g, "ad_forest.schema_acl", lambda l: l + [
+        {"identity": "EXAMPLE\\Enterprise Read-only Domain Controllers", "access_type": "Allow", "rights": "ExtendedRight",
+         "object_type": "Manage Replication Topology"}])), "Open"),
     ("AD.3145_AD", U({"adcs": {"templates": [{"name": "T", "enrollee_supplies_subject": True}]}}), "Open"),
     ("AD.3145_AD", "json.remove(green_fixture, [\"collection_status/adcs_templates\"])", "Open"),
 ]
@@ -457,7 +497,10 @@ DOMAIN = {
     "AD.0190": R([], ["ad.trusts", "collection_status.trusts"],
                  lambda g: setv(g, "ad.trusts.0.sid_history_disabled", False),
                  "every outgoing trust must have SID filtering (quarantine) enabled, and every outgoing forest trust SID history disabled",
-                 per={"list": "ad.trusts", "ok": [["_trust_sid_ok(x)"]], "empty": "trusts"}),
+                 per={"list": "ad.trusts", "ok": [["_trust_sid_ok(x)"]], "empty": "trusts"},
+                 # DISA: "If no trusts exist, this is NA."
+                 na=[["is_array(input.ad.trusts)", 'input.collection_status.trusts == "ok"', "count(input.ad.trusts) == 0"]],
+                 na_patch={"ad": {"trusts": []}}, na_expect="no trusts exist"),
     "AD.0200": R([], ["ad.trusts", "collection_status.trusts"],
                  lambda g: setv(g, "ad.trusts.0.selective_authentication", False),
                  "Selective Authentication must be enabled on every outgoing forest trust",
@@ -543,7 +586,8 @@ DOMAIN_PROBES = [
     ("AD.0160", U({"ad": {"domain": {"domain_mode": "2016"}}}), "Open"),
     ("AD.0190", U({"ad": {"trusts": [{"name": "in.example.net", "trust_type": "External", "direction": "Inbound"}]}}), "Not_a_Finding"),
     ("AD.0190", U({"ad": {"trusts": [{"name": "ext.example.net", "trust_type": "External", "direction": "Outbound", "sid_filtering_enabled": False}]}}), "Open", "ext.example.net"),
-    ("AD.0190", U({"ad": {"trusts": []}}), "Not_a_Finding"),
+    ("AD.0190", U({"ad": {"trusts": []}}), "Not_Applicable"),
+    ("AD.0190", "json.remove(object.union(green_fixture, {\"ad\": {\"trusts\": []}}), [\"collection_status/trusts\"])", "Open"),
     ("AD.0190", "json.remove(object.union(green_fixture, {\"ad\": {\"trusts\": []}}), [\"collection_status/trusts\"])", "Open"),
     ("DS00.3230_AD", lambda g: U(setv(g, "ad.site_links.0.replication_frequency_minutes", "180")), "Not_a_Finding"),
     ("DS00.3230_AD", lambda g: U(setv(g, "ad.site_links.0.replication_frequency_minutes", 0)), "Open"),

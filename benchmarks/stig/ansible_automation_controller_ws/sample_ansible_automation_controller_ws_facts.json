@@ -358,6 +358,7 @@
     }
   },
   "collection_status": {
+    "modules_path_entries": "ok",
     "sudo_privileged_users": "ok",
     "tower_cookie_overrides": "ok",
     "fstab": "ok",

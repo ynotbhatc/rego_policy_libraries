@@ -3,7 +3,7 @@
 Role-scoped rules (BGP, MPLS, PE, multicast, MSDP) carry no Not Applicable clause in DISA's text, so they are evaluated
 over what is configured: a switch with no BGP neighbors has nothing to filter and the rule is Not_a_Finding.
 """
-from gen_cisco import R, both, attest, plus_attest, top_line, no_top, cfg, CFG_LINES, CFG_SECS
+from gen_cisco import R, both, attest, plus_attest, top_line, no_top, cfg, CFG_LINES, CFG_SECS, feature_na, decl_na
 from cisco_nxos_rules import NX_HELPERS, NX_CONTRACT, COPP_SPEC
 
 RTR_HELPERS = r'''
@@ -455,7 +455,7 @@ BGP_CFG = cfg((BGP, ["router-id 192.0.2.250"]),
 
 RTR_HELPERS += r'''
 # internal interface: strict uRPF, or an inbound egress filter naming specific sources
-_internal_src_ok(k) if _kid_has(k, `^ip verify unicast source reachable-via rx( allow-default)?$`)
+_internal_src_ok(k) if _kid_has(k, `^ip verify unicast source reachable-via rx$`)
 
 _internal_src_ok(k) if _specific_sources(_intf_acl(k, "in"))
 
@@ -485,12 +485,24 @@ _drops_logged(a) if {
 	regex.match(`^(deny ip any any log|permit ip any any)$`, es[count(es) - 1])
 }
 
-# inbound ACL that permits only specific traffic and denies the rest
+# "any" written either way (NX-OS also accepts 0.0.0.0/0)
+_any_addr(w) if w in {"any", "0.0.0.0/0"}
+
+# inbound ACL that permits only specific traffic and denies the rest: no entry permits all IP from anywhere to
+# anywhere, whatever options follow (log, ...)
 _default_deny(a) if {
 	_acl_ends_deny_all(a)
 	every e in _acl(a) {
-		not regex.match(`^permit ip any any$`, e)
+		not _permit_all(e)
 	}
+}
+
+_permit_all(e) if {
+	ws := _words(e)
+	ws[0] == "permit"
+	ws[1] == "ip"
+	_any_addr(ws[2])
+	_any_addr(ws[3])
 }
 
 # egress filter: every permit names a source other than "any"
@@ -505,7 +517,7 @@ _src_specific(e) if not startswith(e, "permit ")
 
 _src_specific(e) if {
 	startswith(e, "permit ")
-	_words(e)[2] != "any"
+	not _any_addr(_words(e)[2])
 }
 
 # outbound ACL drops management traffic: a deny for each port precedes any permit of that port or of all IP
@@ -963,7 +975,7 @@ RTR.update({
                         [("delc", "ip access-list BLOCK_TO_CORE", "10 deny ip any 192.0.2.0/24 log")],
                         "the inbound ACL of every CE-facing / external interface denies and logs traffic to every IP core "
                         "prefix before any permit", obj=d("core_prefixes", "ce_facing_interfaces")),
-    "CISC-RT-000740": R([each_decl("ce_facing_interfaces", ["_kid_has(k, `^ip verify unicast source reachable-via any( allow-default)?$`)"])],
+    "CISC-RT-000740": R([each_decl("ce_facing_interfaces", ["_kid_has(k, `^ip verify unicast source reachable-via any$`)"])],
                         ev("ce_facing_interfaces"), INTF_CE,
                         [("delc", CE, "ip verify unicast source reachable-via any")],
                         "uRPF loose mode (reachable-via any) on every CE-facing interface", obj=d("ce_facing_interfaces")),
@@ -1118,6 +1130,114 @@ RTR.update({
                         "every MSDP peer uses a loopback (with an address) as connect-source"),
 })
 
+# ── Not_Applicable by the library's reading (DISA's text states no N/A clause): the governed feature, protocol or role
+# is absent from the well-formed running config, or a correctly typed declaration says the device has none ──
+RTR_HELPERS += r"""
+# any routing protocol configured (a router process or an interface running one)
+_rp_present if _top_has(`^router (bgp|ospf|ospfv3|eigrp|isis|rip) `)
+
+_rp_present if count(_intfs_with(`^ip(v6)? router `)) > 0
+
+_vpls_bds := _sec_keys(`^bridge-domain [0-9]+$`)
+"""
+
+_BOTH = [CFG_LINES, CFG_SECS]
+
+
+def _drop_alts(sid, *absent_lines):
+    """remove the alternatives that passed on the feature's absence (the N/A clause takes their place)"""
+    RTR[sid]["alts"] = [a for a in RTR[sid]["alts"] if not any(x in a for x in absent_lines)]
+
+
+def _fna(sid, feature, absent, present, ev=None):
+    RTR[sid] = feature_na(RTR[sid], feature, absent, ev or [e for e in _BOTH if e in RTR[sid]["ev"]], present)
+
+
+_RP_ABSENT = ["_top_none(`^router (bgp|ospf|ospfv3|eigrp|isis|rip) `)", "count(_intfs_with(`^ip(v6)? router `)) == 0"]
+for _r in ("CISC-RT-000020", "CISC-RT-000040", "CISC-RT-000050"):
+    _fna(_r, "routing protocol", _RP_ABSENT, ["_rp_present"], _BOTH)
+    # a routing protocol the checks do not read (OSPFv3, IPv6 interface routing) cannot pass unexamined: fail closed
+    RTR[_r]["alts"] = [a + ["_top_none(`^router ospfv3 `)", "count(_intfs_with(`^ipv6 router `)) == 0"]
+                       for a in RTR[_r]["alts"]]
+    RTR[_r]["expect"] += "; OSPFv3 / IPv6 interface routing is not read by this check and fails it (review by hand)"
+for _r in ("CISC-RT-000470", "CISC-RT-000540"):
+    _fna(_r, "BGP", ["_no_bgp"], ["_top_has(`^router bgp `)"])
+for _r in ("CISC-RT-000490", "CISC-RT-000500", "CISC-RT-000530", "CISC-RT-000560", "CISC-RT-000570"):
+    _fna(_r, "eBGP peer", ["_bgp_readable", "count(_ebgp) == 0"], ["count(_ebgp) > 0"], _BOTH)
+_drop_alts("CISC-RT-000590", "not _mpls_ldp")
+_drop_alts("CISC-RT-000600", "not _mpls_ldp")
+for _r in ("CISC-RT-000590", "CISC-RT-000600"):
+    _fna(_r, "MPLS LDP", ["not _mpls_ldp"], ["_mpls_ldp"], _BOTH)
+_drop_alts("CISC-RT-000610", "count(_intfs_with(`^mpls traffic-eng tunnels$`)) == 0")
+_fna("CISC-RT-000610", "MPLS RSVP-TE", ["count(_intfs_with(`^mpls traffic-eng tunnels$`)) == 0"],
+     ["count(_intfs_with(`^mpls traffic-eng tunnels$`)) > 0"], _BOTH)
+_drop_alts("CISC-RT-000620", "not _mpls")
+_fna("CISC-RT-000620", "MPLS", ["not _mpls"], ["_mpls"], _BOTH)
+_drop_alts("CISC-RT-000630", "count(_vrfs) == 0")
+for _r in ("CISC-RT-000630", "CISC-RT-000640"):
+    _fna(_r, "VRF", ["count(_vrfs) == 0"], ["count(_vrfs) > 0"], _BOTH)
+_fna("CISC-RT-000670", "VPWS (l2vpn xconnect)", ["count(_xconnects) == 0"], ["count(_xconnects) > 0"], _BOTH)
+_fna("CISC-RT-000680", "VPLS (l2vpn vfi)", ["count(_vfis) == 0"], ["count(_vfis) > 0"], _BOTH)
+for _r in ("CISC-RT-000710", "CISC-RT-000720"):
+    _fna(_r, "VPLS bridge domain", ["count(_vpls_bds) == 0"], ["count(_vpls_bds) > 0"], _BOTH)
+_fna("CISC-RT-000800", "PIM", ["count(_pim_intfs) == 0"], ["count(_pim_intfs) > 0"], _BOTH)
+_drop_alts("CISC-RT-000890", "_top_none(`^feature pim$`)")
+_fna("CISC-RT-000890", "PIM", ["_top_none(`^feature pim$`)"], ["_top_has(`^feature pim$`)"], [CFG_LINES])
+_drop_alts("CISC-RT-000900", "count(_msdp_peers) == 0")
+for _r in ("CISC-RT-000900", "CISC-RT-000910", "CISC-RT-000920", "CISC-RT-000930", "CISC-RT-000940", "CISC-RT-000950"):
+    _fna(_r, "MSDP", ["count(_msdp_peers) == 0"], ["count(_msdp_peers) > 0"],
+         [e for e in _BOTH if e in RTR[_r]["ev"]] or [CFG_LINES])
+# the shared fixture has no MPLS TE, VPWS, VPLS: those rules are Not_Applicable on it and tested with their own passing case
+_PC = {
+    "CISC-RT-000610": ([("addc", INT, "mpls traffic-eng tunnels"), ("set", "ip rsvp", ["signaling refresh reduction"])],
+                       [("del", "ip rsvp")]),
+    "CISC-RT-000670": ([("set", "l2vpn xconnect context VC55", ["member Ethernet2/9", "member Pseudowire55"]),
+                        ("set", "interface Pseudowire55", ["neighbor 192.0.2.40 55"]),
+                        ("obj", {"declared": {"vpws_vcids": {"VC55": "55"}}})],
+                       [("sub", "interface Pseudowire55", "neighbor 192.0.2.40 55", "neighbor 192.0.2.40 56")]),
+    "CISC-RT-000680": ([("set", "l2vpn vfi context CUST1_VPLS", ["vpn id 100"]), ("set", "bridge-domain 100", ["member vfi CUST1_VPLS"]),
+                        ("obj", {"declared": {"vpls_vpn_ids": {"CUST1_VPLS": 100}}})],
+                       [("sub", "l2vpn vfi context CUST1_VPLS", "vpn id 100", "vpn id 999")]),
+    "CISC-RT-000700": ([("set", "interface Ethernet2/5", ["no switchport", "storm-control broadcast level 50.00"]),
+                        ("obj", {"declared": {"vpls_ce_interfaces": ["Ethernet2/5"]}})],
+                       [("delc", "interface Ethernet2/5", "storm-control broadcast level 50.00")]),
+    "CISC-RT-000710": ([("set", "bridge-domain 100", ["member vfi CUST1_VPLS"])],
+                       [("addc", "bridge-domain 100", "no ip igmp snooping")]),
+    "CISC-RT-000720": ([("set", "bridge-domain 100", ["member vfi CUST1_VPLS", "mac limit maximum addresses 1000"])],
+                       [("delc", "bridge-domain 100", "mac limit maximum addresses 1000")]),
+}
+for _r, (_pc, _bad) in _PC.items():
+    RTR[_r].update(pass_case=_pc, bad=_bad, green_na=True)
+# the multicast RP role declared not held
+for _r in ("CISC-RT-000820", "CISC-RT-000830", "CISC-RT-000840"):
+    _drop_alts(_r, '_decl_bool("multicast_rp") == false')
+    RTR[_r] = feature_na(RTR[_r], "multicast RP role (input.declared.multicast_rp false)",
+                         ['_decl_bool("multicast_rp") == false'],
+                         [e for e in _BOTH if e in RTR[_r]["ev"]] + [("declared", "multicast_rp")], ["_rp_role"],
+                         [("obj", {"declared": {"multicast_rp": False}})])
+# a declared list the whole requirement ranges over, declared empty
+for _d, _f, _rs in (
+        ("external_interfaces", "external (perimeter) interface",
+         ("CISC-RT-000150", "CISC-RT-000170", "CISC-RT-000190", "CISC-RT-000240", "CISC-RT-000250", "CISC-RT-000260",
+          "CISC-RT-000270", "CISC-RT-000320", "CISC-RT-000330", "CISC-RT-000360", "CISC-RT-000370", "CISC-RT-000380",
+          "CISC-RT-000390", "CISC-RT-000391")),
+        ("internal_interfaces", "internal (perimeter) interface", ("CISC-RT-000310", "CISC-RT-000340")),
+        ("ce_bgp_neighbors", "CE BGP neighbor", ("CISC-RT-000510", "CISC-RT-000520", "CISC-RT-000550")),
+        ("ce_facing_interfaces", "CE-facing interface", ("CISC-RT-000730", "CISC-RT-000740")),
+        ("vpls_ce_interfaces", "VPLS CE-facing interface", ("CISC-RT-000700",)),
+        ("qos_interfaces", "QoS-governed interface", ("CISC-RT-000760", "CISC-RT-000770", "CISC-RT-000780")),
+        ("multicast_boundary_interfaces", "multicast boundary interface", ("CISC-RT-000810",)),
+        ("multicast_host_interfaces", "multicast host-facing interface", ("CISC-RT-000880",))):
+    for _r in _rs:
+        RTR[_r] = decl_na(RTR[_r], _d, _f)
+# ICMP fragments to the device: the perimeter interfaces it ranges over, both declared empty
+RTR["CISC-RT-000140"] = feature_na(
+    RTR["CISC-RT-000140"], "external or internal (perimeter) interface",
+    ['count(_decl("external_interfaces")) == 0', 'count(_decl("internal_interfaces")) == 0'],
+    _BOTH + [("declared", "external_interfaces"), ("declared", "internal_interfaces")],
+    ['count(_decl("external_interfaces")) + count(_decl("internal_interfaces")) > 0'],
+    [("obj", {"declared": {"external_interfaces": [], "internal_interfaces": []}})])
+
 PLATFORMS = {
     "cisco_nx_os_switch_rtr": {"pkg": "cisco_nx_os_switch_rtr", "platform": "Cisco NX-OS Switch (RTR)",
                                "domains": "[network, cisco]", "unit": "  ", "rules": RTR, "contract": NX_CONTRACT,
@@ -1130,11 +1250,24 @@ RTR_PROBES = [(r, EMPTY, "Open") for r in ("CISC-RT-000080", "CISC-RT-000160", "
                                            "CISC-RT-000640", "CISC-RT-000680", "CISC-RT-000710", "CISC-RT-000730",
                                            "CISC-RT-000236", "CISC-RT-000020")] + [
     ("CISC-RT-000240", [("addc", "ip access-list EXTERNAL_ACL", "200 permit ip any any")], "Open"),
+    ("CISC-RT-000020", [("set", "router ospfv3 1", [])], "Open"),       # an unchecked protocol cannot pass
+    ("CISC-RT-000040", [("set", "router ospfv3 1", [])], "Open"),
+    ("CISC-RT-000050", [("set", "router ospfv3 1", [])], "Open"),
+    ("CISC-RT-000740", [("sub", CE, "ip verify unicast source reachable-via any",
+                         "ip verify unicast source reachable-via any allow-default")], "Open"),   # default route passes all
+    ("CISC-RT-000240", [("sub", "ip access-list EXTERNAL_ACL", "170 permit icmp 203.0.113.1/32 203.0.113.2/32 echo",
+                         "170 permit ip any any log")], "Open"),                               # permit-all with log
+    ("CISC-RT-000240", [("sub", "ip access-list EXTERNAL_ACL", "170 permit icmp 203.0.113.1/32 203.0.113.2/32 echo",
+                         "170 permit ip 0.0.0.0/0 any")], "Open"),                             # permit-all spelled 0/0
+    ("CISC-RT-000310", [("sub", "ip access-list EGRESS_FILTER", "40 permit icmp 192.0.2.0/24 any",
+                         "40 permit icmp 0.0.0.0/0 any")], "Open"),
     ("CISC-RT-000240", [("obj", {"declared": {"external_interfaces": ["Ethernet9/9"]}})], "Open"),
     ("CISC-RT-000310", [("delc", INT, "ip access-group EGRESS_FILTER in"),
                         ("addc", INT, "ip verify unicast source reachable-via rx")], "Not_a_Finding"),
     ("CISC-RT-000310", [("delc", INT, "ip access-group EGRESS_FILTER in"),
                         ("addc", INT, "ip verify unicast source reachable-via any")], "Open"),     # loose mode
+    ("CISC-RT-000310", [("delc", INT, "ip access-group EGRESS_FILTER in"),
+                        ("addc", INT, "ip verify unicast source reachable-via rx allow-default")], "Open"),
     ("CISC-RT-000310", [("sub", "ip access-list EGRESS_FILTER", "40 permit icmp 192.0.2.0/24 any", "40 permit icmp any any")], "Open"),
     ("CISC-RT-000630", [("obj", {"declared": {"ce_interface_vrfs": ["Ethernet2/1"]}})], "Open"),    # wrong type
     ("CISC-RT-000630", [("delc", CE, "vrf member CUST1")], "Open"),
@@ -1166,7 +1299,7 @@ RTR_PROBES = [(r, EMPTY, "Open") for r in ("CISC-RT-000080", "CISC-RT-000160", "
     ("CISC-RT-000237", [("addc", EXT, "ipv6 address FEC0::2/64")], "Open"),
     ("CISC-RT-000550", [("set", "ip as-path access-list AS_PATH_CUST1 seq 20 permit .*", [])], "Open"),
     ("CISC-RT-000590", [("delc", "mpls ldp configuration", "router-id lo0")], "Not_a_Finding"),
-    ("CISC-RT-000620", [("del", "no mpls ip propagate-ttl"), ("delc", INT, "mpls ip"), ("delre", r"^feature mpls ")], "Not_a_Finding"),
+    ("CISC-RT-000620", [("del", "no mpls ip propagate-ttl"), ("delc", INT, "mpls ip"), ("delre", r"^feature mpls ")], "Not_Applicable"),
     ("CISC-RT-000660", [("set", "mpls ldp configuration", ["router-id lo0"])], "Open"),
     ("CISC-RT-000860", [("obj", {"declared": {"multicast_mode": "SSM"}})], "Open"),              # unknown mode value
     ("CISC-RT-000450", [("obj", {"declared": {"oobm_link_interfaces": "Ethernet2/7"}})], "Open"),

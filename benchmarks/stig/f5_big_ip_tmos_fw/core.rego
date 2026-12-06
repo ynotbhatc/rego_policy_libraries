@@ -143,7 +143,7 @@ missing_r_f5bi_fw_300001 := [concat(".", p) | some p in [["site", "vpn_terminate
 
 default r_f5bi_fw_300001 := false
 
-_ok_r_f5bi_fw_300001(o) if {
+_ok_r_f5bi_fw_300001_leg3(o) if {
 	some a in o.agents
 	a.type == "resource-assign"
 	some e in a.expressions
@@ -155,7 +155,7 @@ r_f5bi_fw_300001 if {
 	input.site.vpn_terminated_on_bigip == true
 	_scope(input.site.vpn_access_profiles)
 	every n in input.site.vpn_access_profiles {
-		_ok_r_f5bi_fw_300001(object.get(input.bigip.apm.access_profiles, n, null))
+		_ok_r_f5bi_fw_300001_leg3(object.get(input.bigip.apm.access_profiles, n, null))
 	}
 }
 
@@ -181,7 +181,7 @@ detail_r_f5bi_fw_300001 := msg if {
 detail_r_f5bi_fw_300001 := msg if {
 	not r_f5bi_fw_300001
 	count(missing_r_f5bi_fw_300001) == 0
-	bad := [n | some n in input.site.vpn_access_profiles; not _ok_r_f5bi_fw_300001(object.get(input.bigip.apm.access_profiles, n, null))]
+	bad := [n | some n in input.site.vpn_access_profiles; not _ok_r_f5bi_fw_300001_leg3(object.get(input.bigip.apm.access_profiles, n, null))]
 	msg := sprintf("%s: check failed — %s; failing: %s", ["F5BI-FW-300001", "VPN terminated on the BIG-IP (input.site.vpn_terminated_on_bigip true): every VPN access profile in input.site.vpn_access_profiles assigns an Access Control List in an Advanced Resource Assign agent; otherwise: Network Firewall policy rules exist and input.attest.afm_rules_monitor_remote_access_traffic", _names_or_none(bad)])
 }
 

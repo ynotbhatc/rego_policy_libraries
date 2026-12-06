@@ -18,6 +18,11 @@ package stig.cisco_asa_firewall.core
 # FAIL-CLOSED: a rule whose evidence is absent is Open with detail
 # "<STIG-ID>: evidence missing — <path> not collected"; attestations are Open until
 # input.attest.<key> is true.
+# Not_Applicable by the library's reading, where DISA's check text states no N/A clause: the rule governs
+# a feature, protocol or role that the collected, well-formed evidence shows absent (or that a
+# correctly typed declaration says the device does not have). A Not_a_Finding would count toward
+# 'satisfied' on the 800-53 spine although nothing was evidenced; absent, partial or wrongly typed
+# evidence stays Open. Rules: CASA-FW-000030.
 #
 # Input contract:
 #   input.config.lines / input.config.sections : `show running-config` (cisco.asa.asa_command), see gen_cisco.py;
@@ -757,7 +762,16 @@ _asa_unrestricted(aces) if {
 	some i, a in aces
 	i < f
 	a.act == "permit"
-	_ace_full(a, _wide_proto(a), -1)
+	_ace_full_any_time(a, _wide_proto(a))
+}
+
+# a permit bound to a time-range is still unrestricted while the range is active (a timed deny is not a
+# deny-everything entry, _ace_full keeps excluding those)
+_ace_full_any_time(a, p) if _ace_full(a, p, -1)
+
+_ace_full_any_time(a, p) if {
+	a.timed
+	_ace_full(object.union(a, {"timed": false}), p, -1)
 }
 
 _wide_proto(a) := a.proto if a.proto in {"ip", "tcp", "udp", "6", "17"}
@@ -1082,17 +1096,32 @@ r_casa_fw_000030 if {
 	count(missing_r_casa_fw_000030) == 0
 	_cfg_lines
 	_secs
+	count(_asa_vpn_tgs) > 0
 	every tg in _asa_vpn_tgs {
 		_asa_vpn_filtered(tg)
 	}
 	input.attest.vpn_filter_rules_reviewed == true
 }
 
-status_r_casa_fw_000030 := "Not_a_Finding" if r_casa_fw_000030
+default na_r_casa_fw_000030 := false
+
+na_r_casa_fw_000030 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_asa_vpn_tgs) == 0
+}
+
+status_r_casa_fw_000030 := "Not_Applicable" if na_r_casa_fw_000030
+
+else := "Not_a_Finding" if r_casa_fw_000030
 
 else := "Open"
 
-detail_r_casa_fw_000030 := "CASA-FW-000030: Not_a_Finding" if r_casa_fw_000030
+detail_r_casa_fw_000030 := "CASA-FW-000030: Not_Applicable — VPN tunnel group not configured: requirement not applicable" if na_r_casa_fw_000030
+
+else := "CASA-FW-000030: Not_a_Finding" if r_casa_fw_000030
 
 else := sprintf("%s: evidence missing — %s not collected", ["CASA-FW-000030", concat(", ", missing_r_casa_fw_000030)]) if count(missing_r_casa_fw_000030) > 0
 
@@ -1662,6 +1691,8 @@ default na_r_casa_fw_000280 := false
 na_r_casa_fw_000280 if {
 	_collected(["config", "lines"])
 	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
 	_cfg_lines
 	_secs
 	not _asa_ipv6_on

@@ -127,6 +127,7 @@ green_fixture := {
 	},
 	"collection_status": {
 		"controller_users": "ok",
+		"ldap_server_uris": "ok",
 	},
 }
 
@@ -441,6 +442,12 @@ test_r_apas_at_000055_evidence_missing_1 if {
 	contains(f.detail, "APAS-AT-000055: evidence missing — controller.ldap_server_uris")
 }
 
+test_r_apas_at_000055_evidence_missing_2 if {
+	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000055 with input as json.remove(green_fixture, [["collection_status", "ldap_server_uris"]])
+	f.status == "Open"
+	contains(f.detail, "APAS-AT-000055: evidence missing — collection_status.ldap_server_uris")
+}
+
 test_r_apas_at_000078_pass if {
 	data.stig.ansible_automation_controller_as.core.status_r_apas_at_000078 == "Not_a_Finding" with input as green_fixture
 }
@@ -677,26 +684,31 @@ test_differential_27_r_apas_at_000055 if {
 }
 
 test_differential_28_r_apas_at_000055 if {
+	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000055 with input as object.union(json.remove(green_fixture, [["collection_status", "ldap_server_uris"]]), {"controller": {"ldap_server_uris": []}})
+	f.status == "Open"
+}
+
+test_differential_29_r_apas_at_000055 if {
 	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000055 with input as object.union(green_fixture, {"controller": {"ldap_server_uris": [{"uri": "ldap://b.example.com"}]}})
 	f.status == "Open"
 }
 
-test_differential_29_r_apas_at_000047 if {
+test_differential_30_r_apas_at_000047 if {
 	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000047 with input as object.union(green_fixture, {"controller": {"authenticators": [{"name": "LDAP", "type": "ansible_base.authentication.authenticator_plugins.ldap", "enabled": false}]}})
 	f.status == "Open"
 }
 
-test_differential_30_r_apas_at_000078 if {
+test_differential_31_r_apas_at_000078 if {
 	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000078 with input as object.union(green_fixture, {"host": {"rpm_verify_nofiles": ["S.5....T.  /usr/bin/awx-manage"]}, "attest": {"rpm_verify_changes_authorized": true}})
 	f.status == "Not_a_Finding"
 }
 
-test_differential_31_r_apas_at_000093 if {
+test_differential_32_r_apas_at_000093 if {
 	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000093 with input as object.union(green_fixture, {"host": {"services": {"chronyd.service": {"state": "stopped", "status": "enabled"}}}})
 	f.status == "Open"
 }
 
-test_differential_32_r_apas_at_000122 if {
+test_differential_33_r_apas_at_000122 if {
 	f := data.stig.ansible_automation_controller_as.core.finding_r_apas_at_000122 with input as object.union(green_fixture, {"host": {"systemd_units": {"dnf-automatic.timer": {"ActiveState": "inactive"}}}})
 	f.status == "Open"
 }

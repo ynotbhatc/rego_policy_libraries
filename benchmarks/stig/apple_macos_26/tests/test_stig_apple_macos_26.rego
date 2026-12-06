@@ -4660,6 +4660,20 @@ test_r_appl_26_999999_case_02 if {
 	f.status == "Open"
 }
 
+test_r_appl_26_999999_case_03 if {
+	fs := apple_macos_26.core.findings with input as object.union(green_fixture, {"macos": {"softwareupdate_last_full_successful_date": "2026-11-05 00:00:00 +0000"}, "collected_at_epoch": 1796464800})
+	some f in fs
+	f.stig_id == "APPL-26-999999"
+	f.status == "Not_a_Finding"
+}
+
+test_r_appl_26_999999_case_04 if {
+	fs := apple_macos_26.core.findings with input as object.union(green_fixture, {"macos": {"softwareupdate_last_full_successful_date": "2026-11-04 08:15:02 +0000"}, "collected_at_epoch": 1796464800})
+	some f in fs
+	f.stig_id == "APPL-26-999999"
+	f.status == "Open"
+}
+
 test_r_appl_26_999999_evidence_missing if {
 	fs := apple_macos_26.core.findings with input as json.remove(green_fixture, ["macos/softwareupdate_last_full_successful_date"])
 	some f in fs

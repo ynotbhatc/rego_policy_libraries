@@ -149,7 +149,8 @@ def emit(key, cfg):
                     f"# {len(rules)} rules — every rule in the catalog ({cat1} CAT I): {n_mac} machine-checked,",
                     f"# {n_mix} machine-checked plus an attestation, {n_att} attestation-only (DISA's check is a",
                     f"# documentation, interview or procedure review); {n_na} carry the check's Not Applicable clause",
-                    "# as a named attestation (status Not_Applicable). Generated from DISA's XCCDF by",
+                    "# as a named attestation (status Not_Applicable where DISA writes NA, Not_a_Finding where it writes",
+                    "# \"this is not a finding\"). Generated from DISA's XCCDF by",
                     "# tools/stig_generators/gen_nosql_mariadb.py (2026-12-05); regenerate, don't hand-edit.",
                     "# FAIL-CLOSED: a rule whose evidence is absent is Open with detail",
                     '# "<STIG-ID>: evidence missing — <path> not collected"; attestations are Open until',
@@ -173,6 +174,9 @@ def emit(key, cfg):
         title = esc(" ".join(r["title"].split())[:220])
         if spec.get("na"):
             nk, nwhat = spec["na"]
+            # DISA writes some of these clauses as "this is not applicable (NA)" and others as "this is not a
+            # finding": report the status the check text names
+            na_word = "Not_Applicable" if "not applicable" in r["check"].lower() else "Not_a_Finding"
             lines += [f"default na_{ident} := false", "", f"na_{ident} if input.attest.{nk} == true", ""]
         guard = [f"\tnot na_{ident}"] if spec.get("na") else []
         lines += [f'default detail_{ident} := ""', "",
@@ -182,8 +186,8 @@ def emit(key, cfg):
                   f"\tcount(missing_{ident}) == 0", f"\tnot {ident}"] + guard + ["}", "",
                   f'detail_{ident} := "{sid}: Not_a_Finding" if {{', f"\t{ident}"] + guard + ["}", ""]
         if spec.get("na"):
-            lines += [f'detail_{ident} := "{sid}: Not_Applicable — input.attest.{nk} ({esc(nwhat)})" if na_{ident}', ""]
-            st = [f'status_{ident} := "Not_Applicable" if na_{ident}', "",
+            lines += [f'detail_{ident} := "{sid}: {na_word} — input.attest.{nk} ({esc(nwhat)})" if na_{ident}', ""]
+            st = [f'status_{ident} := "{na_word}" if na_{ident}', "",
                   f'status_{ident} := "Not_a_Finding" if {{', f"\tnot na_{ident}", f"\t{ident}", "}", "",
                   f'status_{ident} := "Open" if {{', f"\tnot na_{ident}", f"\tnot {ident}", "}", ""]
         else:
@@ -206,7 +210,7 @@ def emit(key, cfg):
             base = f"json.remove(green_fixture, [\"{'/'.join(spec['ev'][0])}\"])" if spec["ev"] else "green_fixture"
             tests += [f"test_{ident}_not_applicable if {{",
                       f"\t{F} object.union({base}, {json.dumps({'attest': {nk: True}})})", "\tsome f in fs",
-                      f'\tf.stig_id == "{sid}"', '\tf.status == "Not_Applicable"', "}", ""]
+                      f'\tf.stig_id == "{sid}"', f'\tf.status == "{na_word}"', f'\tcontains(f.detail, "{nk}")', "}", ""]
     lines += ["findings := ["] + [f"\t{f}," for f in finds] + ["]", "", "default compliant := false", "",
               'compliant if count([f | some f in findings; f.status == "Open"]) == 0']
     core = os.path.join(outdir, "core.rego")
@@ -679,7 +683,12 @@ _native_at_rest_encryption if {
 	_on(input.mariadb.variables.encrypt_tmp_disk_tables)
 }
 
-_ssl_library_fips if contains(lower(input.mariadb.variables.version_ssl_library), "fips")
+# DISA: a FIPS OpenSSL 1.x build carries "fips" in its version; OpenSSL 3.x needs an active FIPS provider
+_ssl_library_fips if {
+	is_string(input.mariadb.variables.version_ssl_library)
+	not startswith(input.mariadb.variables.version_ssl_library, "OpenSSL 3")
+	contains(lower(input.mariadb.variables.version_ssl_library), "fips")
+}
 
 _ssl_library_fips if {
 	startswith(input.mariadb.variables.version_ssl_library, "OpenSSL 3")
@@ -707,7 +716,7 @@ GV = {"mariadb": {
                   "have_openssl": "YES", "have_ssl": "YES", "version_ssl_library": "OpenSSL 3.2.2 4 Jun 2024",
                   "time_zone": "SYSTEM", "system_time_zone": "UTC", "idle_transaction_timeout": "600",
                   "ssl_ca": "/etc/my.cnf.d/certs/ca.pem", "ssl_cert": "/etc/my.cnf.d/certs/server-cert.pem",
-                  "ssl_key": "/etc/my.cnf.d/certs/server-key.pem", "server_audit_output_type": "SYSLOG",
+                  "ssl_key": "/etc/my.cnf.d/certs/server-key.pem", "ssl_crlpath": "", "server_audit_output_type": "SYSLOG",
                   "version": "10.6.25-21-MariaDB-enterprise-log"},
     "status": {"Server_audit_active": "ON"},
     "plugins": {"pam": "ACTIVE", "file_key_management": "ACTIVE", "server_audit": "ACTIVE", "simple_password_check": "ACTIVE"}}}
@@ -828,8 +837,10 @@ MARIA_RULES = {
                         {"mariadb": {"session_status": {"Ssl_cipher": ""}}}, "with PAM accounts, SSL must be in use (STATUS SSL: not \"Not in use\")"),
     "MADB-10-004000": A("mariadb_pki_certificate_path_validation_configured", "users' ssl_type and the server's SSL settings configured as expected"),
     "MADB-10-004100": ran(fact(["is_array(input.mariadb.files.ssl)", "count(input.mariadb.files.ssl) > 0",
-                                'every f in input.mariadb.files.ssl {\n\t\t_ssl_entry_ok(f)\n\t}'],
-                               ["mariadb.files.ssl"],
+                                'every f in input.mariadb.files.ssl {\n\t\t_ssl_entry_ok(f)\n\t}',
+                                # every configured ssl_ca/ssl_cert/ssl_key/ssl_crlpath was stat'ed (no pass on a partial list)
+                                'every n in ["ssl_ca", "ssl_cert", "ssl_key", "ssl_crlpath"] {\n\t\tis_string(input.mariadb.variables[n])\n\t\t_ssl_path_listed(input.mariadb.variables[n])\n\t}'],
+                               ["mariadb.files.ssl", V],
                                {"mariadb": {"files": {"ssl": [{"path": p, "mode": "0400", "owner": "mysql", "group": "mysql"} for p in
                                                               ("/etc/my.cnf.d/certs/ca.pem", "/etc/my.cnf.d/certs/server-cert.pem", "/etc/my.cnf.d/certs/server-key.pem")]}}},
                                {"mariadb": {"files": {"ssl": [{"path": "/etc/my.cnf.d/certs/server-key.pem", "mode": "0644", "owner": "mysql", "group": "mysql"}]}}},
@@ -949,6 +960,25 @@ _tz_utc if {
 
 _tz_utc if upper(input.mariadb.variables.time_zone) == "UTC"
 
+# MADB-10-004100: a configured SSL path has a stat entry (an absolute path exactly; a bare file name is relative to
+# datadir, so it matches as the last path component); "" means the variable is not set
+_ssl_path_listed(v) if not _nonempty(v)
+
+_ssl_path_listed(v) if {
+	_nonempty(v)
+	startswith(trim_space(v), "/")
+	some f in input.mariadb.files.ssl
+	f.path == trim_space(v)
+}
+
+_ssl_path_listed(v) if {
+	_nonempty(v)
+	not startswith(trim_space(v), "/")
+	some f in input.mariadb.files.ssl
+	is_string(f.path)
+	endswith(f.path, concat("/", ["", trim_space(v)]))
+}
+
 # MADB-10-004100: files user/group read only; a directory (ssl_crlpath) may also carry the search bit
 _ssl_entry_ok(f) if {
 	object.get(f, "type", "file") != "directory"
@@ -1060,17 +1090,34 @@ MARIA_PROBES = [
     ("MADB-10-011400", _FX({"query_event": "ALL", "table_event": ["READ", "WRITE"]}), "Not_a_Finding", "QUERY and TABLE"),
     ("MADB-10-005200", {"mariadb": {"variables": {"innodb_encrypt_tables": "FORCE"}}}, "Not_a_Finding", "FORCE encrypts every table"),
     ("MADB-10-008600", RM(["mariadb/plugins/file_key_management"]), "Open", "key management plugin required"),
+    ("MADB-10-004400", {"mariadb": {"variables": {"version_ssl_library": "OpenSSL 3.0.7 FIPS 1 Nov 2022"}}, "os": {"openssl_fips_provider_active": False}},
+     "Open", "OpenSSL 3 needs an active FIPS provider, a fips version string is not enough"),
     ("MADB-10-004400", {"mariadb": {"variables": {"version_ssl_library": "OpenSSL 1.1.1k  FIPS 25 Mar 2021"}}, "os": {"openssl_fips_provider_active": False}},
      "Not_a_Finding", "1.x FIPS build"),
     ("MADB-10-004400", {"os": {"crypto_fips_enabled": "0"}}, "Open", "OS FIPS off"),
     ("MADB-10-008000", {"mariadb": {"files": {"my_cnf": {"mode": "0400"}}}}, "Open", "owner must have read and write"),
     ("MADB-10-008000", {"mariadb": {"files": {"my_cnf": {"mode": "0600"}}}}, "Not_a_Finding", "0600 root"),
-    ("MADB-10-004100", {"mariadb": {"files": {"ssl": [{"path": "/etc/my.cnf.d/certs/server-key.pem", "mode": "0440", "owner": "mysql", "group": "mysql"}]}}},
+    ("MADB-10-004100", {"mariadb": {"files": {"ssl": [{"path": "/etc/my.cnf.d/certs/ca.pem", "mode": "0440", "owner": "mysql", "group": "mysql"}]}}},
+     "Open", "ssl_key configured but its file was not stat'ed"),
+    ("MADB-10-004100", {"mariadb": {"files": {"ssl": [{"path": f"/etc/my.cnf.d/certs/{n}.pem", "mode": "0440", "owner": "mysql", "group": "mysql"}
+                                                      for n in ("ca", "server-cert", "server-key")]}}},
      "Not_a_Finding", "user and group read"),
     ("MADB-10-004100", {"mariadb": {"files": {"ssl": [{"path": "/etc/my.cnf.d/certs/server-key.pem", "mode": "0460", "owner": "mysql", "group": "mysql"}]}}},
      "Open", "group write"),
-    ("MADB-10-004100", {"mariadb": {"files": {"ssl": [{"path": "/etc/my.cnf.d/crl", "type": "directory", "mode": "0550", "owner": "mysql", "group": "mysql"}]}}},
+    ("MADB-10-004100", {"mariadb": {"variables": {**GV["mariadb"]["variables"], "ssl_crlpath": "/etc/my.cnf.d/crl"},
+                                    "files": {"ssl": [{"path": f"/etc/my.cnf.d/certs/{n}.pem", "mode": "0400", "owner": "mysql", "group": "mysql"}
+                                                      for n in ("ca", "server-cert", "server-key")] +
+                                                     [{"path": "/etc/my.cnf.d/crl", "type": "directory", "mode": "0550", "owner": "mysql", "group": "mysql"}]}}},
      "Not_a_Finding", "ssl_crlpath directory 550"),
+    ("MADB-10-004100", {"mariadb": {"variables": {**GV["mariadb"]["variables"], "ssl_key": "server-key.pem"},
+                                    "files": {"ssl": [{"path": f"/var/lib/mysql/{n}.pem", "mode": "0400", "owner": "mysql", "group": "mysql"}
+                                                      for n in ("server-key",)] +
+                                                     [{"path": f"/etc/my.cnf.d/certs/{n}.pem", "mode": "0400", "owner": "mysql", "group": "mysql"}
+                                                      for n in ("ca", "server-cert")]}}},
+     "Not_a_Finding", "ssl_key relative to datadir"),
+    ("MADB-10-004100", RM(["mariadb/variables/ssl_crlpath"]), "Open", "ssl_crlpath variable not collected"),
+    ("MADB-10-004100", {"mariadb": {"variables": {**GV["mariadb"]["variables"], "ssl_key": "key.pem"}}}, "Open",
+     "a relative ssl_key matches only a whole file name (server-key.pem is not key.pem)"),
     ("MADB-10-004100", {"mariadb": {"files": {"ssl": [{"path": "/etc/my.cnf.d/certs/ca.pem", "mode": "0550", "owner": "mysql", "group": "mysql"}]}}},
      "Open", "a file may not carry execute"),
     ("MADB-10-009200", RM(["mariadb/packages"], {"mariadb": {"packages": {}}}), "Open", "no MariaDB packages collected"),

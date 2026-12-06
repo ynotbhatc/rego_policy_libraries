@@ -18,6 +18,11 @@ package stig.cisco_asa_ndm.core
 # FAIL-CLOSED: a rule whose evidence is absent is Open with detail
 # "<STIG-ID>: evidence missing — <path> not collected"; attestations are Open until
 # input.attest.<key> is true.
+# Not_Applicable by the library's reading, where DISA's check text states no N/A clause: the rule governs
+# a feature, protocol or role that the collected, well-formed evidence shows absent (or that a
+# correctly typed declaration says the device does not have). A Not_a_Finding would count toward
+# 'satisfied' on the 800-53 spine although nothing was evidenced; absent, partial or wrongly typed
+# evidence stays Open. Rules: CASA-ND-000140, CASA-ND-001050, CASA-ND-001070.
 #
 # Input contract:
 #   input.config.lines / input.config.sections : `show running-config` (cisco.asa.asa_command), see gen_cisco.py;
@@ -716,17 +721,30 @@ default r_casa_nd_000140 := false
 r_casa_nd_000140 if {
 	count(missing_r_casa_nd_000140) == 0
 	_cfg_lines
+	count(_asa_mgmt_lines) > 0
 	nets := _decl("management_networks")
 	every l in _asa_mgmt_lines {
 		_asa_in_nets(l, nets)
 	}
 }
 
-status_r_casa_nd_000140 := "Not_a_Finding" if r_casa_nd_000140
+default na_r_casa_nd_000140 := false
+
+na_r_casa_nd_000140 if {
+	_collected(["config", "lines"])
+	_cfg_lines
+	count(_asa_mgmt_lines) == 0
+}
+
+status_r_casa_nd_000140 := "Not_Applicable" if na_r_casa_nd_000140
+
+else := "Not_a_Finding" if r_casa_nd_000140
 
 else := "Open"
 
-detail_r_casa_nd_000140 := "CASA-ND-000140: Not_a_Finding" if r_casa_nd_000140
+detail_r_casa_nd_000140 := "CASA-ND-000140: Not_Applicable — in-band management access (ssh / http / telnet) not configured: requirement not applicable" if na_r_casa_nd_000140
+
+else := "CASA-ND-000140: Not_a_Finding" if r_casa_nd_000140
 
 else := sprintf("%s: evidence missing — %s not collected", ["CASA-ND-000140", concat(", ", missing_r_casa_nd_000140)]) if count(missing_r_casa_nd_000140) > 0
 
@@ -1515,14 +1533,27 @@ default r_casa_nd_001050 := false
 r_casa_nd_001050 if {
 	count(missing_r_casa_nd_001050) == 0
 	_cfg_lines
+	_top_has(`^snmp-server (host|user|group|community) `)
 	_asa_snmp_auth_ok
 }
 
-status_r_casa_nd_001050 := "Not_a_Finding" if r_casa_nd_001050
+default na_r_casa_nd_001050 := false
+
+na_r_casa_nd_001050 if {
+	_collected(["config", "lines"])
+	_cfg_lines
+	_top_none(`^snmp-server (host|user|group|community) `)
+}
+
+status_r_casa_nd_001050 := "Not_Applicable" if na_r_casa_nd_001050
+
+else := "Not_a_Finding" if r_casa_nd_001050
 
 else := "Open"
 
-detail_r_casa_nd_001050 := "CASA-ND-001050: Not_a_Finding" if r_casa_nd_001050
+detail_r_casa_nd_001050 := "CASA-ND-001050: Not_Applicable — SNMP not configured: requirement not applicable" if na_r_casa_nd_001050
+
+else := "CASA-ND-001050: Not_a_Finding" if r_casa_nd_001050
 
 else := sprintf("%s: evidence missing — %s not collected", ["CASA-ND-001050", concat(", ", missing_r_casa_nd_001050)]) if count(missing_r_casa_nd_001050) > 0
 
@@ -1546,14 +1577,27 @@ default r_casa_nd_001070 := false
 r_casa_nd_001070 if {
 	count(missing_r_casa_nd_001070) == 0
 	_cfg_lines
+	_top_has(`^snmp-server (host|user|group|community) `)
 	_asa_snmp_priv_ok
 }
 
-status_r_casa_nd_001070 := "Not_a_Finding" if r_casa_nd_001070
+default na_r_casa_nd_001070 := false
+
+na_r_casa_nd_001070 if {
+	_collected(["config", "lines"])
+	_cfg_lines
+	_top_none(`^snmp-server (host|user|group|community) `)
+}
+
+status_r_casa_nd_001070 := "Not_Applicable" if na_r_casa_nd_001070
+
+else := "Not_a_Finding" if r_casa_nd_001070
 
 else := "Open"
 
-detail_r_casa_nd_001070 := "CASA-ND-001070: Not_a_Finding" if r_casa_nd_001070
+detail_r_casa_nd_001070 := "CASA-ND-001070: Not_Applicable — SNMP not configured: requirement not applicable" if na_r_casa_nd_001070
+
+else := "CASA-ND-001070: Not_a_Finding" if r_casa_nd_001070
 
 else := sprintf("%s: evidence missing — %s not collected", ["CASA-ND-001070", concat(", ", missing_r_casa_nd_001070)]) if count(missing_r_casa_nd_001070) > 0
 
@@ -1999,6 +2043,7 @@ default na_r_casa_nd_001370 := false
 
 na_r_casa_nd_001370 if {
 	_collected(["config", "lines"])
+	_cfg_lines
 	_cfg_lines
 	count(_asa_trustpoints) == 0
 }

@@ -4,7 +4,7 @@ Every entry was written against that rule's own check text in catalogs/<key>.jso
 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24); prefix-list / ACL CONTENTS that DISA names (Bogons, RFC 1918) are
 the check's values, not hosts.
 """
-from gen_cisco import R, both, attest, plus_attest, top_line, no_top, kid, cfg, CFG_LINES, CFG_SECS
+from gen_cisco import R, both, attest, plus_attest, top_line, no_top, kid, cfg, CFG_LINES, CFG_SECS, feature_na, decl_na, MINCFG
 
 AAA_ONLINE = ("facts", "aaa_servers_online")
 
@@ -451,12 +451,16 @@ _nx_dot1x_port(k) if {
 	_kid_none(k, `^dot1x host-mode multi-host$`)
 }
 
-_nx_dot1x_port(k) if _kid_has(k, `^dot1x mac-auth-bypass(\s|$)`)
+# MAB is the 802.1x fallback: it authenticates only on a port under port-control auto (a port left at the default
+# force-authorized forwards everything whatever MAB says), and never in host-mode multi-host
+_nx_dot1x_port(k) if {
+	_kid_has(k, `^dot1x mac-auth-bypass(\s|$)`)
+	_kid_has(k, `^dot1x port-control auto$`)
+	_kid_none(k, `^dot1x host-mode multi-host$`)
+}
 
-# a port exempt as an 802.1x / MAB port
+# a port exempt as an 802.1x / MAB port (both need port-control auto to authenticate anything)
 _nx_dot1x_exempt(k) if _kid_has(k, `^dot1x port-control auto$`)
-
-_nx_dot1x_exempt(k) if _kid_has(k, `^dot1x mac-auth-bypass(\s|$)`)
 
 _nx_dot1x_global if {
 	g := _cap(`^aaa authentication dot1x default group (\S+)$`, _top_matching(`^aaa authentication dot1x default group \S+$`)[0])
@@ -701,6 +705,35 @@ L2S["CISC-L2-000060"] = _SPAN
 L2S["CISC-L2-000070"] = dict(_SPAN)
 
 
+# ── Not_Applicable by the library's reading (DISA's text states no N/A clause): the governed feature or role is absent
+_SNMP = "`^snmp-server (user|host|community) `"
+for _r in ("CISC-ND-001130", "CISC-ND-001140"):
+    NDM[_r] = feature_na(NDM[_r], "SNMP", [f"_top_none({_SNMP})"], [CFG_LINES], [f"_top_has({_SNMP})"])
+for _r, _d, _f in (("CISC-L2-000020", "host_facing_interfaces", "host-facing switch port"),
+                   ("CISC-L2-000080", "host_facing_interfaces", "host-facing switch port"),
+                   ("CISC-L2-000160", "host_facing_interfaces", "host-facing switch port"),
+                   ("CISC-L2-000090", "access_layer_interfaces", "port to an access-layer switch or host"),
+                   ("CISC-L2-000100", "untrusted_access_interfaces", "user-facing or untrusted access port"),
+                   ("CISC-L2-000140", "untrusted_access_interfaces", "user-facing or untrusted access port"),
+                   ("CISC-L2-000250", "untrusted_access_interfaces", "user-facing or untrusted access port"),
+                   ("CISC-L2-000120", "access_interfaces", "access switch port"),
+                   ("CISC-L2-000190", "fiber_neighbor_interfaces", "fiber-optic interconnection with a neighbor")):
+    L2S[_r] = decl_na(L2S[_r], _d, _f)
+for _r in ("CISC-L2-000130", "CISC-L2-000150"):
+    L2S[_r] = decl_na(L2S[_r], "user_vlans", "user VLAN", fn="_decl_nums")
+# UDLD: the "no fiber links" alternative becomes the N/A clause
+L2S["CISC-L2-000190"]["alts"] = [a for a in L2S["CISC-L2-000190"]["alts"] if "count(fs) == 0" not in a]
+# VTP: "feature vtp" absent -> N/A (mode off / transparent and a configured password stay DISA's passing cases)
+L2S["CISC-L2-000030"]["alts"] = [a for a in L2S["CISC-L2-000030"]["alts"] if a != ["_top_none(`^feature vtp$`)"]]
+L2S["CISC-L2-000030"] = feature_na(L2S["CISC-L2-000030"], "VTP", ["_top_none(`^feature vtp$`)"], [CFG_LINES],
+                                   ["_top_has(`^feature vtp$`)"])
+L2S["CISC-L2-000030"].update(
+    pass_case=[("set", "feature vtp", []), ("obj", {"facts": {"vtp": {"password_configured": True}}})], green_na=True,
+    bad=[("set", "feature vtp", []), ("set", "vtp mode server", []), ("obj", {"facts": {"vtp": {"password_configured": False}}})])
+for _r in ("CISC-L2-000230", "CISC-L2-000260"):
+    L2S[_r] = feature_na(L2S[_r], "802.1q trunk port", ["count(_nx_trunks) == 0"], [CFG_LINES, CFG_SECS],
+                         ["count(_nx_trunks) > 0"])
+
 PLATFORMS = {
     "cisco_nx_os_switch_ndm": {"pkg": "cisco_nx_os_switch_ndm", "platform": "Cisco NX-OS Switch (NDM)",
                                "domains": "[network, cisco]", "unit": "  ", "rules": NDM, "contract": NX_CONTRACT,
@@ -743,8 +776,12 @@ L2S_PROBES = [(r, EMPTY, "Open") for r in ("CISC-L2-000020", "CISC-L2-000030", "
                                            "CISC-L2-000250", "CISC-L2-000230", "CISC-L2-000260")] + [
     ("CISC-L2-000020", [("sub", E2, "dot1x host-mode single-host", "dot1x host-mode multi-host")], "Open"),
     ("CISC-L2-000020", [("obj", {"declared": {"host_facing_interfaces": ["Ethernet1/9"]}})], "Open"),   # not in config
-    ("CISC-L2-000020", [("obj", {"declared": {"host_facing_interfaces": []}})], "Not_a_Finding"),
-    ("CISC-L2-000020", [("set", E2, ["dot1x mac-auth-bypass", "switchport access vlan 10"])], "Not_a_Finding"),   # MAB
+    ("CISC-L2-000020", [("obj", {"declared": {"host_facing_interfaces": []}})], "Not_Applicable"),
+    ("CISC-L2-000020", [("set", E2, ["dot1x port-control auto", "dot1x mac-auth-bypass", "switchport access vlan 10"])],
+     "Not_a_Finding"),   # MAB
+    ("CISC-L2-000020", [("set", E2, ["dot1x mac-auth-bypass", "switchport access vlan 10"])], "Open"),   # MAB, force-authorized
+    ("CISC-L2-000020", [("set", E2, ["dot1x port-control auto", "dot1x mac-auth-bypass", "dot1x host-mode multi-host",
+                                     "switchport access vlan 10"])], "Open"),   # MAB, multi-host
     ("CISC-L2-000140", [("delc", E2, "dot1x port-control auto"), ("delc", E2, "dot1x pae authenticator")], "Open"),
     ("CISC-L2-000230", [("delc", E1, "switchport trunk allowed vlan 2-998,1000-4094")], "Open"),   # no list = all VLANs
     ("CISC-L2-000230", [("sub", E1, "switchport trunk allowed vlan 2-998,1000-4094", "switchport trunk allowed vlan 2-x")], "Open"),
@@ -754,7 +791,8 @@ L2S_PROBES = [(r, EMPTY, "Open") for r in ("CISC-L2-000020", "CISC-L2-000030", "
     ("CISC-L2-000160", [("sub", E2, "storm-control broadcast level 40.00", "storm-control broadcast level abc")], "Open"),
     ("CISC-L2-000160", [("sub", E2, "storm-control broadcast level 40.00", "storm-control broadcast level pps 1000")], "Not_a_Finding"),
     ("CISC-L2-000160", [("sub", E2, "storm-control broadcast level 40.00", "storm-control broadcast level pps 0")], "Open"),
-    ("CISC-L2-000190", [("obj", {"declared": {"fiber_neighbor_interfaces": []}}), ("del", "feature udld")], "Not_a_Finding"),
+    ("CISC-L2-000190", [("obj", {"declared": {"fiber_neighbor_interfaces": []}}), ("del", "feature udld")], "Not_Applicable"),
+    ("CISC-L2-000190", [("obj", {"declared": {"fiber_neighbor_interfaces": "none"}})], "Open"),
     ("CISC-L2-000260", [("delc", E1, "switchport trunk native vlan 44"), ("set", "vlan dot1q tag native", [])], "Not_a_Finding"),
 ]
 

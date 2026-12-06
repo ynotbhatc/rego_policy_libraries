@@ -206,7 +206,16 @@ _asa_unrestricted(aces) if {
 	some i, a in aces
 	i < f
 	a.act == "permit"
-	_ace_full(a, _wide_proto(a), -1)
+	_ace_full_any_time(a, _wide_proto(a))
+}
+
+# a permit bound to a time-range is still unrestricted while the range is active (a timed deny is not a
+# deny-everything entry, _ace_full keeps excluding those)
+_ace_full_any_time(a, p) if _ace_full(a, p, -1)
+
+_ace_full_any_time(a, p) if {
+	a.timed
+	_ace_full(object.union(a, {"timed": false}), p, -1)
 }
 
 _wide_proto(a) := a.proto if a.proto in {"ip", "tcp", "udp", "6", "17"}

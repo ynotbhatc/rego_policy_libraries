@@ -737,7 +737,7 @@ missing_r_f5bi_ap_300018 := [concat(".", p) | some p in [["bigip", "apm", "log_s
 
 default r_f5bi_ap_300018 := false
 
-_ok_r_f5bi_ap_300018(o) if {
+_ok_r_f5bi_ap_300018_leg1(o) if {
 	"/Common/default-log-setting" in o.log_settings
 }
 
@@ -751,7 +751,7 @@ r_f5bi_ap_300018 if {
 	}
 	_objmap(input.bigip.apm.access_profiles)
 	every o in input.bigip.apm.access_profiles {
-		_ok_r_f5bi_ap_300018(o)
+		_ok_r_f5bi_ap_300018_leg1(o)
 	}
 }
 
@@ -768,7 +768,7 @@ detail_r_f5bi_ap_300018 := msg if {
 detail_r_f5bi_ap_300018 := msg if {
 	not r_f5bi_ap_300018
 	count(missing_r_f5bi_ap_300018) == 0
-	bad := [n | some n, o in input.bigip.apm.access_profiles; not _ok_r_f5bi_ap_300018(o)]
+	bad := [n | some n, o in input.bigip.apm.access_profiles; not _ok_r_f5bi_ap_300018_leg1(o)]
 	msg := sprintf("%s: check failed — %s; failing: %s", ["F5BI-AP-300018", "default-log-setting has Access System Logs enabled with every item at Notice, and every access profile selects default-log-setting", _names_or_none(bad)])
 }
 
@@ -1454,7 +1454,7 @@ missing_r_f5bi_ap_300065 := [concat(".", p) | some p in [["bigip", "sys", "softw
 
 default r_f5bi_ap_300065 := false
 
-_ok_r_f5bi_ap_300065(o) if {
+_ok_r_f5bi_ap_300065_leg2(o) if {
 	o.installation == "realtime"
 }
 
@@ -1463,7 +1463,7 @@ r_f5bi_ap_300065 if {
 	input.bigip.sys.software_update.auto_check == "enabled"
 	_objmap(input.bigip.sys.live_update)
 	every o in input.bigip.sys.live_update {
-		_ok_r_f5bi_ap_300065(o)
+		_ok_r_f5bi_ap_300065_leg2(o)
 	}
 	input.site.roles.content_filtering == true
 }
@@ -1495,7 +1495,7 @@ detail_r_f5bi_ap_300065 := msg if {
 	not r_f5bi_ap_300065
 	not na_r_f5bi_ap_300065
 	count(missing_r_f5bi_ap_300065) == 0
-	bad := [n | some n, o in input.bigip.sys.live_update; not _ok_r_f5bi_ap_300065(o)]
+	bad := [n | some n, o in input.bigip.sys.live_update; not _ok_r_f5bi_ap_300065_leg2(o)]
 	msg := sprintf("%s: check failed — %s; failing: %s", ["F5BI-AP-300065", "Automatic Update Check enabled and every Live Update item set to Real-Time", _names_or_none(bad)])
 }
 

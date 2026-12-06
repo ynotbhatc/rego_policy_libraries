@@ -57,7 +57,7 @@ ansible.builtin.uri or ansible.controller/awx.awx (controller_api lookup). Host 
                                                                      log_aggregator_tcp_timeout (optional),
                                                                      log_buffer_min_bytes, ntp_servers
   input.collection_status.<query>                                  : "ok" when a list query ran to completion
-                                                                     (controller_users)
+                                                                     (controller_users, ldap_server_uris)
   input.attest.<key>                                               : organizational attestations (see each rule)
 """
 
@@ -186,13 +186,14 @@ AS_RULES = {
                                                          {"username": "ops", "auth_source": "local"}]}},
                                "the only local user may be the default/break-glass admin; every other user must come from an external source"),
                           "controller_users"),
-    "APAS-AT-000055": fact(["is_array(input.controller.ldap_server_uris)",
+    "APAS-AT-000055": ran(fact(["is_array(input.controller.ldap_server_uris)",
                             "every v in input.controller.ldap_server_uris {\n\t\tis_string(v)\n\t}",
                             'every u in _ldap_uris {\n\t\tstartswith(lower(u), "ldaps://")\n\t}'],
                            [("controller", "ldap_server_uris")],
                            {"controller": {"ldap_server_uris": ["ldaps://ldap.example.com:636"]}},
                            {"controller": {"ldap_server_uris": ["ldap://ldap.example.com:389"]}},
                            "every configured LDAP SERVER URI must start with ldaps:// (no LDAP server configured is not a finding)"),
+                       "ldap_server_uris"),   # an empty list proves "no LDAP server" only when the settings query ran
     "APAS-AT-000078": allof(anyof(fact(["is_array(input.host.rpm_verify_nofiles)", "count(input.host.rpm_verify_nofiles) == 0"],
                                        [("host", "rpm_verify_nofiles")], {"host": {"rpm_verify_nofiles": []}},
                                        {"host": {"rpm_verify_nofiles": ["S.5....T.  /usr/bin/awx-manage"]}}, ""),
@@ -278,6 +279,7 @@ AS_PROBES = [
     ("APAS-AT-000047", U({"controller": {"authenticators": [{"name": "x", "type": None, "enabled": True}]}}), "Open"),
     ("APAS-AT-000055", U({"controller": {"ldap_server_uris": ["ldaps://a.example.com ldap://b.example.com"]}}), "Open"),
     ("APAS-AT-000055", U({"controller": {"ldap_server_uris": []}}), "Not_a_Finding"),
+    ("APAS-AT-000055", RM([("collection_status", "ldap_server_uris")], {"controller": {"ldap_server_uris": []}}), "Open"),
     ("APAS-AT-000055", U({"controller": {"ldap_server_uris": [{"uri": "ldap://b.example.com"}]}}), "Open"),
     ("APAS-AT-000047", U({"controller": {"authenticators": [{"name": "LDAP", "type": "ansible_base.authentication.authenticator_plugins.ldap", "enabled": False}]}}), "Open"),
     ("APAS-AT-000078", U({"host": {"rpm_verify_nofiles": ["S.5....T.  /usr/bin/awx-manage"]},

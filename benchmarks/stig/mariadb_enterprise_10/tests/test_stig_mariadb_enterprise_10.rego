@@ -63,6 +63,7 @@ green_fixture := {
 			"ssl_ca": "/etc/my.cnf.d/certs/ca.pem",
 			"ssl_cert": "/etc/my.cnf.d/certs/server-cert.pem",
 			"ssl_key": "/etc/my.cnf.d/certs/server-key.pem",
+			"ssl_crlpath": "",
 			"server_audit_output_type": "SYSLOG",
 			"version": "10.6.25-21-MariaDB-enterprise-log",
 		},
@@ -512,6 +513,7 @@ test_r_madb_10_001700_not_applicable if {
 	some f in fs
 	f.stig_id == "MADB-10-001700"
 	f.status == "Not_Applicable"
+	contains(f.detail, "mariadb_availability_outweighs_complete_audit_trail")
 }
 
 test_r_madb_10_001800_pass if {
@@ -534,6 +536,7 @@ test_r_madb_10_001800_not_applicable if {
 	some f in fs
 	f.stig_id == "MADB-10-001800"
 	f.status == "Not_Applicable"
+	contains(f.detail, "mariadb_availability_outweighs_complete_audit_trail")
 }
 
 test_r_madb_10_002000_pass if {
@@ -1108,7 +1111,8 @@ test_r_madb_10_005200_not_applicable if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(json.remove(green_fixture, ["mariadb/variables"]), {"attest": {"mariadb_at_rest_encryption_not_required": true}})
 	some f in fs
 	f.stig_id == "MADB-10-005200"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mariadb_at_rest_encryption_not_required")
 }
 
 test_r_madb_10_005400_pass if {
@@ -1258,7 +1262,8 @@ test_r_madb_10_006400_not_applicable if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"attest": {"mariadb_security_labeling_not_required": true}})
 	some f in fs
 	f.stig_id == "MADB-10-006400"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mariadb_security_labeling_not_required")
 }
 
 test_r_madb_10_006500_pass if {
@@ -1280,7 +1285,8 @@ test_r_madb_10_006500_not_applicable if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"attest": {"mariadb_security_labeling_not_required": true}})
 	some f in fs
 	f.stig_id == "MADB-10-006500"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mariadb_security_labeling_not_required")
 }
 
 test_r_madb_10_006600_pass if {
@@ -1302,7 +1308,8 @@ test_r_madb_10_006600_not_applicable if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"attest": {"mariadb_security_labeling_not_required": true}})
 	some f in fs
 	f.stig_id == "MADB-10-006600"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mariadb_security_labeling_not_required")
 }
 
 test_r_madb_10_006700_pass if {
@@ -1437,7 +1444,8 @@ test_r_madb_10_007800_not_applicable if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"attest": {"mariadb_development_only_system": true}})
 	some f in fs
 	f.stig_id == "MADB-10-007800"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mariadb_development_only_system")
 }
 
 test_r_madb_10_007900_pass if {
@@ -1559,6 +1567,7 @@ test_r_madb_10_008400_not_applicable if {
 	some f in fs
 	f.stig_id == "MADB-10-008400"
 	f.status == "Not_Applicable"
+	contains(f.detail, "mariadb_deployed_unclassified")
 }
 
 test_r_madb_10_008500_pass if {
@@ -1603,7 +1612,8 @@ test_r_madb_10_008600_not_applicable if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(json.remove(green_fixture, ["mariadb/variables"]), {"attest": {"mariadb_no_information_requiring_at_rest_protection": true}})
 	some f in fs
 	f.stig_id == "MADB-10-008600"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mariadb_no_information_requiring_at_rest_protection")
 }
 
 test_r_madb_10_008700_pass if {
@@ -1633,7 +1643,8 @@ test_r_madb_10_008700_not_applicable if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(json.remove(green_fixture, ["mariadb/variables"]), {"attest": {"mariadb_no_information_requiring_at_rest_protection": true}})
 	some f in fs
 	f.stig_id == "MADB-10-008700"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mariadb_no_information_requiring_at_rest_protection")
 }
 
 test_r_madb_10_008900_pass if {
@@ -1663,7 +1674,8 @@ test_r_madb_10_008900_not_applicable if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(json.remove(green_fixture, ["mariadb/variables"]), {"attest": {"mariadb_no_strict_transmission_integrity_requirement": true}})
 	some f in fs
 	f.stig_id == "MADB-10-008900"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mariadb_no_strict_transmission_integrity_requirement")
 }
 
 test_r_madb_10_009000_pass if {
@@ -1693,7 +1705,8 @@ test_r_madb_10_009000_not_applicable if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(json.remove(green_fixture, ["mariadb/variables"]), {"attest": {"mariadb_no_strict_transmission_integrity_requirement": true}})
 	some f in fs
 	f.stig_id == "MADB-10-009000"
-	f.status == "Not_Applicable"
+	f.status == "Not_a_Finding"
+	contains(f.detail, "mariadb_no_strict_transmission_integrity_requirement")
 }
 
 test_r_madb_10_009100_pass if {
@@ -1846,6 +1859,7 @@ test_r_madb_10_009700_not_applicable if {
 	some f in fs
 	f.stig_id == "MADB-10-009700"
 	f.status == "Not_Applicable"
+	contains(f.detail, "mariadb_category_tracking_not_required")
 }
 
 test_r_madb_10_009800_pass if {
@@ -2014,6 +2028,7 @@ test_r_madb_10_010400_not_applicable if {
 	some f in fs
 	f.stig_id == "MADB-10-010400"
 	f.status == "Not_Applicable"
+	contains(f.detail, "mariadb_category_tracking_not_required")
 }
 
 test_r_madb_10_010500_pass if {
@@ -2044,6 +2059,7 @@ test_r_madb_10_010500_not_applicable if {
 	some f in fs
 	f.stig_id == "MADB-10-010500"
 	f.status == "Not_Applicable"
+	contains(f.detail, "mariadb_category_tracking_not_required")
 }
 
 test_r_madb_10_010600_pass if {
@@ -2166,6 +2182,7 @@ test_r_madb_10_011000_not_applicable if {
 	some f in fs
 	f.stig_id == "MADB-10-011000"
 	f.status == "Not_Applicable"
+	contains(f.detail, "mariadb_category_tracking_not_required")
 }
 
 test_r_madb_10_011100_pass if {
@@ -2196,6 +2213,7 @@ test_r_madb_10_011100_not_applicable if {
 	some f in fs
 	f.stig_id == "MADB-10-011100"
 	f.status == "Not_Applicable"
+	contains(f.detail, "mariadb_category_tracking_not_required")
 }
 
 test_r_madb_10_011200_pass if {
@@ -2627,8 +2645,16 @@ test_probe_24_r_madb_10_008600 if {
 	f.status == "Open"
 }
 
-# 1.x FIPS build
+# OpenSSL 3 needs an active FIPS provider, a fips version string is not enough
 test_probe_25_r_madb_10_004400 if {
+	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"variables": {"version_ssl_library": "OpenSSL 3.0.7 FIPS 1 Nov 2022"}}, "os": {"openssl_fips_provider_active": false}})
+	some f in fs
+	f.stig_id == "MADB-10-004400"
+	f.status == "Open"
+}
+
+# 1.x FIPS build
+test_probe_26_r_madb_10_004400 if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"variables": {"version_ssl_library": "OpenSSL 1.1.1k  FIPS 25 Mar 2021"}}, "os": {"openssl_fips_provider_active": false}})
 	some f in fs
 	f.stig_id == "MADB-10-004400"
@@ -2636,7 +2662,7 @@ test_probe_25_r_madb_10_004400 if {
 }
 
 # OS FIPS off
-test_probe_26_r_madb_10_004400 if {
+test_probe_27_r_madb_10_004400 if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"os": {"crypto_fips_enabled": "0"}})
 	some f in fs
 	f.stig_id == "MADB-10-004400"
@@ -2644,7 +2670,7 @@ test_probe_26_r_madb_10_004400 if {
 }
 
 # owner must have read and write
-test_probe_27_r_madb_10_008000 if {
+test_probe_28_r_madb_10_008000 if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"files": {"my_cnf": {"mode": "0400"}}}})
 	some f in fs
 	f.stig_id == "MADB-10-008000"
@@ -2652,23 +2678,31 @@ test_probe_27_r_madb_10_008000 if {
 }
 
 # 0600 root
-test_probe_28_r_madb_10_008000 if {
+test_probe_29_r_madb_10_008000 if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"files": {"my_cnf": {"mode": "0600"}}}})
 	some f in fs
 	f.stig_id == "MADB-10-008000"
 	f.status == "Not_a_Finding"
 }
 
+# ssl_key configured but its file was not stat'ed
+test_probe_30_r_madb_10_004100 if {
+	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"files": {"ssl": [{"path": "/etc/my.cnf.d/certs/ca.pem", "mode": "0440", "owner": "mysql", "group": "mysql"}]}}})
+	some f in fs
+	f.stig_id == "MADB-10-004100"
+	f.status == "Open"
+}
+
 # user and group read
-test_probe_29_r_madb_10_004100 if {
-	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"files": {"ssl": [{"path": "/etc/my.cnf.d/certs/server-key.pem", "mode": "0440", "owner": "mysql", "group": "mysql"}]}}})
+test_probe_31_r_madb_10_004100 if {
+	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"files": {"ssl": [{"path": "/etc/my.cnf.d/certs/ca.pem", "mode": "0440", "owner": "mysql", "group": "mysql"}, {"path": "/etc/my.cnf.d/certs/server-cert.pem", "mode": "0440", "owner": "mysql", "group": "mysql"}, {"path": "/etc/my.cnf.d/certs/server-key.pem", "mode": "0440", "owner": "mysql", "group": "mysql"}]}}})
 	some f in fs
 	f.stig_id == "MADB-10-004100"
 	f.status == "Not_a_Finding"
 }
 
 # group write
-test_probe_30_r_madb_10_004100 if {
+test_probe_32_r_madb_10_004100 if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"files": {"ssl": [{"path": "/etc/my.cnf.d/certs/server-key.pem", "mode": "0460", "owner": "mysql", "group": "mysql"}]}}})
 	some f in fs
 	f.stig_id == "MADB-10-004100"
@@ -2676,15 +2710,39 @@ test_probe_30_r_madb_10_004100 if {
 }
 
 # ssl_crlpath directory 550
-test_probe_31_r_madb_10_004100 if {
-	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"files": {"ssl": [{"path": "/etc/my.cnf.d/crl", "type": "directory", "mode": "0550", "owner": "mysql", "group": "mysql"}]}}})
+test_probe_33_r_madb_10_004100 if {
+	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"variables": {"simple_password_check_minimal_length": "15", "simple_password_check_letters_same_case": "1", "simple_password_check_digits": "1", "simple_password_check_other_characters": "1", "default_password_lifetime": "60", "tcp_keepalive_interval": "75", "tcp_keepalive_probes": "9", "tcp_keepalive_time": "7200", "tcp_nodelay": "ON", "max_statement_time": "300.000000", "require_secure_transport": "ON", "log_bin": "ON", "innodb_encrypt_tables": "ON", "innodb_encrypt_log": "ON", "aria_encrypt_tables": "ON", "encrypt_binlog": "ON", "encrypt_tmp_files": "ON", "encrypt_tmp_disk_tables": "ON", "have_openssl": "YES", "have_ssl": "YES", "version_ssl_library": "OpenSSL 3.2.2 4 Jun 2024", "time_zone": "SYSTEM", "system_time_zone": "UTC", "idle_transaction_timeout": "600", "ssl_ca": "/etc/my.cnf.d/certs/ca.pem", "ssl_cert": "/etc/my.cnf.d/certs/server-cert.pem", "ssl_key": "/etc/my.cnf.d/certs/server-key.pem", "ssl_crlpath": "/etc/my.cnf.d/crl", "server_audit_output_type": "SYSLOG", "version": "10.6.25-21-MariaDB-enterprise-log"}, "files": {"ssl": [{"path": "/etc/my.cnf.d/certs/ca.pem", "mode": "0400", "owner": "mysql", "group": "mysql"}, {"path": "/etc/my.cnf.d/certs/server-cert.pem", "mode": "0400", "owner": "mysql", "group": "mysql"}, {"path": "/etc/my.cnf.d/certs/server-key.pem", "mode": "0400", "owner": "mysql", "group": "mysql"}, {"path": "/etc/my.cnf.d/crl", "type": "directory", "mode": "0550", "owner": "mysql", "group": "mysql"}]}}})
 	some f in fs
 	f.stig_id == "MADB-10-004100"
 	f.status == "Not_a_Finding"
 }
 
+# ssl_key relative to datadir
+test_probe_34_r_madb_10_004100 if {
+	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"variables": {"simple_password_check_minimal_length": "15", "simple_password_check_letters_same_case": "1", "simple_password_check_digits": "1", "simple_password_check_other_characters": "1", "default_password_lifetime": "60", "tcp_keepalive_interval": "75", "tcp_keepalive_probes": "9", "tcp_keepalive_time": "7200", "tcp_nodelay": "ON", "max_statement_time": "300.000000", "require_secure_transport": "ON", "log_bin": "ON", "innodb_encrypt_tables": "ON", "innodb_encrypt_log": "ON", "aria_encrypt_tables": "ON", "encrypt_binlog": "ON", "encrypt_tmp_files": "ON", "encrypt_tmp_disk_tables": "ON", "have_openssl": "YES", "have_ssl": "YES", "version_ssl_library": "OpenSSL 3.2.2 4 Jun 2024", "time_zone": "SYSTEM", "system_time_zone": "UTC", "idle_transaction_timeout": "600", "ssl_ca": "/etc/my.cnf.d/certs/ca.pem", "ssl_cert": "/etc/my.cnf.d/certs/server-cert.pem", "ssl_key": "server-key.pem", "ssl_crlpath": "", "server_audit_output_type": "SYSLOG", "version": "10.6.25-21-MariaDB-enterprise-log"}, "files": {"ssl": [{"path": "/var/lib/mysql/server-key.pem", "mode": "0400", "owner": "mysql", "group": "mysql"}, {"path": "/etc/my.cnf.d/certs/ca.pem", "mode": "0400", "owner": "mysql", "group": "mysql"}, {"path": "/etc/my.cnf.d/certs/server-cert.pem", "mode": "0400", "owner": "mysql", "group": "mysql"}]}}})
+	some f in fs
+	f.stig_id == "MADB-10-004100"
+	f.status == "Not_a_Finding"
+}
+
+# ssl_crlpath variable not collected
+test_probe_35_r_madb_10_004100 if {
+	fs := mariadb_enterprise_10.core.findings with input as json.remove(green_fixture, ["mariadb/variables/ssl_crlpath"])
+	some f in fs
+	f.stig_id == "MADB-10-004100"
+	f.status == "Open"
+}
+
+# a relative ssl_key matches only a whole file name (server-key.pem is not key.pem)
+test_probe_36_r_madb_10_004100 if {
+	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"variables": {"simple_password_check_minimal_length": "15", "simple_password_check_letters_same_case": "1", "simple_password_check_digits": "1", "simple_password_check_other_characters": "1", "default_password_lifetime": "60", "tcp_keepalive_interval": "75", "tcp_keepalive_probes": "9", "tcp_keepalive_time": "7200", "tcp_nodelay": "ON", "max_statement_time": "300.000000", "require_secure_transport": "ON", "log_bin": "ON", "innodb_encrypt_tables": "ON", "innodb_encrypt_log": "ON", "aria_encrypt_tables": "ON", "encrypt_binlog": "ON", "encrypt_tmp_files": "ON", "encrypt_tmp_disk_tables": "ON", "have_openssl": "YES", "have_ssl": "YES", "version_ssl_library": "OpenSSL 3.2.2 4 Jun 2024", "time_zone": "SYSTEM", "system_time_zone": "UTC", "idle_transaction_timeout": "600", "ssl_ca": "/etc/my.cnf.d/certs/ca.pem", "ssl_cert": "/etc/my.cnf.d/certs/server-cert.pem", "ssl_key": "key.pem", "ssl_crlpath": "", "server_audit_output_type": "SYSLOG", "version": "10.6.25-21-MariaDB-enterprise-log"}}})
+	some f in fs
+	f.stig_id == "MADB-10-004100"
+	f.status == "Open"
+}
+
 # a file may not carry execute
-test_probe_32_r_madb_10_004100 if {
+test_probe_37_r_madb_10_004100 if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"files": {"ssl": [{"path": "/etc/my.cnf.d/certs/ca.pem", "mode": "0550", "owner": "mysql", "group": "mysql"}]}}})
 	some f in fs
 	f.stig_id == "MADB-10-004100"
@@ -2692,7 +2750,7 @@ test_probe_32_r_madb_10_004100 if {
 }
 
 # no MariaDB packages collected
-test_probe_33_r_madb_10_009200 if {
+test_probe_38_r_madb_10_009200 if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(json.remove(green_fixture, ["mariadb/packages"]), {"mariadb": {"packages": {}}})
 	some f in fs
 	f.stig_id == "MADB-10-009200"
@@ -2700,7 +2758,7 @@ test_probe_33_r_madb_10_009200 if {
 }
 
 # Community build
-test_probe_34_r_madb_10_012600 if {
+test_probe_39_r_madb_10_012600 if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"variables": {"version": "10.6.25-MariaDB-log"}}})
 	some f in fs
 	f.stig_id == "MADB-10-012600"
@@ -2708,7 +2766,7 @@ test_probe_34_r_madb_10_012600 if {
 }
 
 # a JSON number is read too
-test_probe_35_r_madb_10_008300 if {
+test_probe_40_r_madb_10_008300 if {
 	fs := mariadb_enterprise_10.core.findings with input as object.union(green_fixture, {"mariadb": {"variables": {"idle_transaction_timeout": 600}}})
 	some f in fs
 	f.stig_id == "MADB-10-008300"

@@ -17,6 +17,10 @@ package stig.f5_big_ip_tmos_dns.core
 # FAIL-CLOSED: a rule whose evidence is absent is Open with detail
 # "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
 # input.attest.<key> is true; Not_Applicable only on an explicit collected fact.
+# Not_Applicable by the library's reading, where DISA's check text states no N/A clause: the rule's
+# precondition (a feature or role) is declared or collected as absent, from evidence that is present and
+# correctly typed. A Not_a_Finding would count toward 'satisfied' on the 800-53 spine although nothing
+# was evidenced; absent or wrongly typed evidence stays Open. Rules: F5BI-DN-300014, F5BI-DN-300036.
 # Input contract:
 #   One evaluation per BIG-IP device. Sources: f5networks.f5_modules.bigip_device_info (gather_subset as named),
 #   iControl REST GET /mgmt/tm/<path> (ansible.builtin.uri) or `tmsh list <path> all-properties` (bigip_command);
@@ -269,7 +273,7 @@ _ok_r_f5bi_dn_300013(o) if {
 	count(o.key_signing_keys) > 0
 }
 
-_ok_r_f5bi_dn_300013(o) if {
+_ok_r_f5bi_dn_300013_leg4(o) if {
 	_nonempty(o.tsig_key)
 	o.tsig_key != "none"
 }
@@ -282,7 +286,7 @@ r_f5bi_dn_300013 if {
 	}
 	_objmap(input.bigip.dns.nameservers)
 	every o in input.bigip.dns.nameservers {
-		_ok_r_f5bi_dn_300013(o)
+		_ok_r_f5bi_dn_300013_leg4(o)
 	}
 }
 
@@ -338,23 +342,33 @@ r_f5bi_dn_300014 if {
 	input.site.zone_transfer_from_non_bigip == true
 }
 
-r_f5bi_dn_300014 if {
-	count(missing_r_f5bi_dn_300014) == 0
+na_missing_r_f5bi_dn_300014 := [concat(".", p) | some p in [["site", "zone_transfer_from_non_bigip"], ["bigip", "dns", "zones"]]; not _collected(p)]
+
+default na_r_f5bi_dn_300014 := false
+
+na_r_f5bi_dn_300014 if {
+	count(na_missing_r_f5bi_dn_300014) == 0
+	not r_f5bi_dn_300014
 	input.site.zone_transfer_from_non_bigip == false
+	is_object(input.bigip.dns.zones)
 }
 
 default detail_r_f5bi_dn_300014 := ""
 
 detail_r_f5bi_dn_300014 := "F5BI-DN-300014: Not_a_Finding" if r_f5bi_dn_300014
 
+detail_r_f5bi_dn_300014 := "F5BI-DN-300014: Not_Applicable — zone transfer from a non-BIG-IP DNS server (input.site.zone_transfer_from_non_bigip false) not configured: requirement not applicable" if na_r_f5bi_dn_300014
+
 detail_r_f5bi_dn_300014 := msg if {
 	not r_f5bi_dn_300014
+	not na_r_f5bi_dn_300014
 	count(missing_r_f5bi_dn_300014) > 0
 	msg := sprintf("%s: evidence missing — %s not collected", ["F5BI-DN-300014", concat(", ", missing_r_f5bi_dn_300014)])
 }
 
 detail_r_f5bi_dn_300014 := msg if {
 	not r_f5bi_dn_300014
+	not na_r_f5bi_dn_300014
 	count(missing_r_f5bi_dn_300014) == 0
 	bad := [n | some n, o in input.bigip.dns.zones; not _ok_r_f5bi_dn_300014(o)]
 	msg := sprintf("%s: check failed — %s; failing: %s", ["F5BI-DN-300014", "when zones are transferred from a non-BIG-IP DNS server (input.site.zone_transfer_from_non_bigip true): every zone's active Zone Transfer Clients are approved secondaries (input.site.approved_zone_transfer_clients)", _names_or_none(bad)])
@@ -373,6 +387,8 @@ finding_r_f5bi_dn_300014 := {
 default status_r_f5bi_dn_300014 := "Open"
 
 status_r_f5bi_dn_300014 := "Not_a_Finding" if r_f5bi_dn_300014
+
+status_r_f5bi_dn_300014 := "Not_Applicable" if na_r_f5bi_dn_300014
 
 # F5BI-DN-300015 | V-265984 | CAT II | machine
 missing_r_f5bi_dn_300015 := [concat(".", p) | some p in [["bigip", "dns", "zonerunner_zones"], ["site", "roles", "dns_recursion"], ["site", "custom_root_hints"]]; not _collected(p)]
@@ -733,23 +749,33 @@ r_f5bi_dn_300036 if {
 	input.site.zone_transfer_from_non_bigip == true
 }
 
-r_f5bi_dn_300036 if {
-	count(missing_r_f5bi_dn_300036) == 0
+na_missing_r_f5bi_dn_300036 := [concat(".", p) | some p in [["site", "zone_transfer_from_non_bigip"], ["bigip", "dns", "zones"]]; not _collected(p)]
+
+default na_r_f5bi_dn_300036 := false
+
+na_r_f5bi_dn_300036 if {
+	count(na_missing_r_f5bi_dn_300036) == 0
+	not r_f5bi_dn_300036
 	input.site.zone_transfer_from_non_bigip == false
+	is_object(input.bigip.dns.zones)
 }
 
 default detail_r_f5bi_dn_300036 := ""
 
 detail_r_f5bi_dn_300036 := "F5BI-DN-300036: Not_a_Finding" if r_f5bi_dn_300036
 
+detail_r_f5bi_dn_300036 := "F5BI-DN-300036: Not_Applicable — zone transfer from a non-BIG-IP DNS server (input.site.zone_transfer_from_non_bigip false) not configured: requirement not applicable" if na_r_f5bi_dn_300036
+
 detail_r_f5bi_dn_300036 := msg if {
 	not r_f5bi_dn_300036
+	not na_r_f5bi_dn_300036
 	count(missing_r_f5bi_dn_300036) > 0
 	msg := sprintf("%s: evidence missing — %s not collected", ["F5BI-DN-300036", concat(", ", missing_r_f5bi_dn_300036)])
 }
 
 detail_r_f5bi_dn_300036 := msg if {
 	not r_f5bi_dn_300036
+	not na_r_f5bi_dn_300036
 	count(missing_r_f5bi_dn_300036) == 0
 	bad := [n | some n, o in input.bigip.dns.zones; not _ok_r_f5bi_dn_300036(o)]
 	msg := sprintf("%s: check failed — %s; failing: %s", ["F5BI-DN-300036", "when zones are transferred from a non-BIG-IP DNS server: every zone's server-tsig-key is set (not \"none\")", _names_or_none(bad)])
@@ -768,6 +794,8 @@ finding_r_f5bi_dn_300036 := {
 default status_r_f5bi_dn_300036 := "Open"
 
 status_r_f5bi_dn_300036 := "Not_a_Finding" if r_f5bi_dn_300036
+
+status_r_f5bi_dn_300036 := "Not_Applicable" if na_r_f5bi_dn_300036
 
 # F5BI-DN-300039 | V-265991 | CAT II | machine
 missing_r_f5bi_dn_300039 := [concat(".", p) | some p in [["bigip", "dos", "device_protection", "dns"]]; not _collected(p)]

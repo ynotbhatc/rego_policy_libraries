@@ -62,7 +62,7 @@ package stig.ansible_automation_controller_ws.core
 #     input.host.fstab                           : /etc/fstab entries [{src, mountpoint, fstype}]
 #     input.org_policy.max_sessions_per_user     : the organization-defined session maximum
 #     input.collection_status.<query>            : "ok" when a list query ran (nginx_conf_files, sudo_privileged_users,
-#                                                  tower_cookie_overrides, fstab)
+#                                                  tower_cookie_overrides, fstab, modules_path_entries)
 #     input.attest.<key>                         : organizational attestations (see each rule)
 
 import rego.v1
@@ -207,7 +207,8 @@ _server_secured(s) if {
 	rw[2] in {"permanent", "redirect"}
 }
 
-_nonlocal_db(c) if not object.get(c, "HOST", "") in {"127.0.0.1", "localhost", ""}
+# DISA's c.get("HOST") not in ("127.0.0.1", "localhost", ""): an absent HOST (None) is NOT local
+_nonlocal_db(c) if not object.get(c, "HOST", null) in {"127.0.0.1", "localhost", ""}
 
 _db_tls_ok(c) if not _nonlocal_db(c)
 
@@ -436,7 +437,7 @@ finding_r_apws_at_000230 := {
 }
 
 # APWS-AT-000240 | V-256945 | CAT II | machine
-missing_r_apws_at_000240 := [concat(".", p) | some p in [["nginx", "directives"], ["nginx", "modules_path_entries"]]; not _collected(p)]
+missing_r_apws_at_000240 := [concat(".", p) | some p in [["nginx", "directives"], ["nginx", "modules_path_entries"], ["collection_status", "modules_path_entries"]]; not _collected(p)]
 
 default r_apws_at_000240 := false
 
@@ -445,6 +446,7 @@ r_apws_at_000240 if {
 	count(_dirs("load_module")) == 0
 	is_array(input.nginx.modules_path_entries)
 	count(input.nginx.modules_path_entries) == 0
+	input.collection_status.modules_path_entries == "ok"
 }
 
 status_r_apws_at_000240 := "Not_a_Finding" if r_apws_at_000240

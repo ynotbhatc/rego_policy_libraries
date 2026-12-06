@@ -34,12 +34,44 @@ def _carry(out, specs, every_leg):
     return out
 
 
+_LEG = [0]
+
+
+def _own_fn(specs):
+    """every leg after the first gets its own per-object predicate name: two each()/scoped() legs sharing __FN__
+    would merge their predicates into one OR (an object passing EITHER leg's test would pass BOTH legs)"""
+    out = [specs[0]]
+    for s in specs[1:]:
+        if not any("__FN__(" in p for p in s.get("pre", [])):
+            out.append(s)
+            continue
+        _LEG[0] += 1
+        fn = f"__FN___leg{_LEG[0]}("
+        s = dict(s)
+        s["alts"] = [[l.replace("__FN__(", fn) for l in a] for a in s["alts"]]
+        s["pre"] = [p.replace("__FN__(", fn) for p in s.get("pre", [])]
+        if s.get("who"):
+            s["who"] = s["who"].replace("__FN__(", fn)
+        out.append(s)
+    return out
+
+
 def allof(*specs, expect=None):
+    specs = _own_fn(specs)
     return _carry(_allof(*specs, expect=expect), specs, True)
 
 
 def anyof(*specs, bad, expect):
+    specs = _own_fn(specs)
     return _carry(_anyof(*specs, bad=bad, expect=expect), specs, False)
+
+def lib_na(spec, alts, ev, green, what):
+    """Not_Applicable by the library's reading where DISA's text states no N/A clause: the rule's precondition (a
+    feature or role) is absent, read from evidence that is present and correctly typed (header names these rules)"""
+    s = na(spec, alts, ev, green, f"{what} not configured: requirement not applicable")
+    s["na_lib"] = True
+    return s
+
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CATS = os.path.join(HERE, "catalogs")
@@ -424,7 +456,8 @@ NDM = {
     "F5BI-DM-300060": allof(R([["_objmap(input.bigip.sys.ucs_archives)",
                                 "ages := [_num(a.created_epoch) | some a in input.bigip.sys.ucs_archives]",
                                 "count(ages) == count(input.bigip.sys.ucs_archives)",
-                                "_num(input.collected_at_epoch) - max(ages) <= __FN___days * 86400"]],
+                                "_num(input.collected_at_epoch) - max(ages) <= __FN___days * 86400",
+                                "max(ages) <= _num(input.collected_at_epoch)"]],
                               [P("bigip.sys.ucs_archives"), P("collected_at_epoch")],
                               {"bigip": {"sys": {"ucs_archives": {"weekly.ucs": {"created_epoch": 1796256000}}}},
                                "collected_at_epoch": 1796428800},
@@ -442,6 +475,19 @@ NDM = {
     "F5BI-DM-300099": eq("bigip.sys.httpd.auth_pam_validate_ip", "on", "off",
                          "sys httpd auth-pam-validate-ip must be \"on\""),
 }
+# DM-300055 / DM-300056: "If User Directory is configured for Remote - ClientCert LDAP, verify ..." -- another directory
+# type is Not_Applicable by the library's reading (DISA states no N/A clause); the rule is tested in its cert-ldap state
+_CL = 'input.bigip.auth.source.type != "cert-ldap"'
+for _r, _pp in (("F5BI-DM-300055", {"bigip": {"auth": {"source": {"type": "cert-ldap"},
+                                                       "cert_ldap": {"ocsp_response_max_age": 28800}}}}),
+                ("F5BI-DM-300056", {"bigip": {"auth": {"source": {"type": "cert-ldap"},
+                                                       "cert_ldap": {"ocsp_responder": "http://ocsp.example.mil"}}},
+                                    "site": {"approved_ocsp_responders": ["http://ocsp.example.mil"]}})):
+    NDM[_r]["alts"] = [a for a in NDM[_r]["alts"] if _CL not in a]
+    NDM[_r]["pass_patch"] = _pp
+    lib_na(NDM[_r], [["is_string(input.bigip.auth.source.type)", _CL]], [P("bigip.auth.source.type")],
+           {"bigip": {"auth": {"source": {"type": "radius"}}}}, "Remote - ClientCert LDAP user directory")
+
 NDM["F5BI-DM-300060"]["pre"] += ["__FN___days := d if {\n\td := _num(input.site.backup_interval_days)\n\td > 0\n}",
                                 "__FN___days := 7 if not _collected([\"site\", \"backup_interval_days\"])"]
 
@@ -831,12 +877,16 @@ def validity():
 
 def xfer_gate(spec, expect):
     """DISA: 'If the BIG-IP is transferring zones from another non-BIG-IP DNS server perform the following' —
-    the check applies when input.site.zone_transfer_from_non_bigip is true; explicitly false passes."""
-    s = anyof(with_line(spec, "input.site.zone_transfer_from_non_bigip == true", [],
-                        {"site": {"zone_transfer_from_non_bigip": True}}),
-              fact(["input.site.zone_transfer_from_non_bigip == false"], [], {}, {}, ""), bad=spec["bad"], expect=expect)
-    s["ev"] = [P("site.zone_transfer_from_non_bigip")] + s["ev"]
-    return s
+    the check applies when input.site.zone_transfer_from_non_bigip is true; explicitly false (with the zone list
+    collected) is Not_Applicable by the library's reading (DISA states no N/A clause; absence is not evidence)."""
+    s = with_line(spec, "input.site.zone_transfer_from_non_bigip == true", [P("site.zone_transfer_from_non_bigip")],
+                  {"site": {"zone_transfer_from_non_bigip": True}})
+    s["expect"] = expect
+    s["ev"] = [P("site.zone_transfer_from_non_bigip")] + [e for e in s["ev"] if e != P("site.zone_transfer_from_non_bigip")]
+    return lib_na(s, [["input.site.zone_transfer_from_non_bigip == false", "is_object(input.bigip.dns.zones)"]],
+                  [P("site.zone_transfer_from_non_bigip"), P("bigip.dns.zones")],
+                  {"site": {"zone_transfer_from_non_bigip": False}},
+                  "zone transfer from a non-BIG-IP DNS server (input.site.zone_transfer_from_non_bigip false)")
 
 
 DNS = {
@@ -1008,6 +1058,11 @@ PROBES = {
         ("F5BI-DM-300001", U({"bigip": {"sys": {"httpd": {"max_clients": 0}}}}), "Open"),
         ("F5BI-DM-300045", RM(["collection_status/virtual_servers"]), "Open"),
         ("F5BI-DM-300060", U({"site": {"backup_interval_days": "weekly"}}), "Open"),
+        ("F5BI-DM-300056", U({"bigip": {"auth": {"source": {"type": 5}}}}), "Open"),          # wrongly typed: not N/A
+        ("F5BI-DM-300055", U({"bigip": {"auth": {"source": {"type": ["radius"]}}}}), "Open"),
+        ("F5BI-DM-300056", "green_fixture", "Not_Applicable"),                              # radius directory
+        ("F5BI-DM-300060", RM(["bigip/sys/ucs_archives"], {"bigip": {"sys": {"ucs_archives": {
+            "future.ucs": {"created_epoch": 1796428800 + 86400}}}}}), "Open"),   # future-dated: not evidence of a backup
         ("F5BI-DM-300041", U({"bigip": {"sys": {"version": "17.10.1"}}}), "Open"),
     ],
     "f5_big_ip_tmos_alg": [
@@ -1028,17 +1083,27 @@ PROBES = {
          "Not_a_Finding"),
     ],
     "f5_big_ip_tmos_dns": [
+        ("F5BI-DN-300036", U({"site": {"zone_transfer_from_non_bigip": "false"}}), "Open"),   # wrongly typed: not N/A
+        ("F5BI-DN-300036", RM(["bigip/dns/zones"], {"site": {"zone_transfer_from_non_bigip": False}}), "Open"),  # zones not collected
+        ("F5BI-DN-300014", RM(["bigip/dns/zones"], {"site": {"zone_transfer_from_non_bigip": False}}), "Open"),  # zones not collected
+        ("F5BI-DN-300036", U({"site": {"zone_transfer_from_non_bigip": False}}), "Not_Applicable"),
+        # each leg its own predicate: a TSIG key on a DNSSEC zone does not stand in for its signing keys
+        ("F5BI-DN-300013", U({"bigip": {"dns": {"dnssec_zones": {"example.com": {"key_signing_keys": [],
+                                                                                 "tsig_key": "/Common/tsig_xfr"}}}}}), "Open"),
         ("F5BI-DN-300012", U({"bigip": {"dns": {"dnssec_keys": {"/Common/zsk_example": {"signature_validity_period": 604801}}}}}),
          "Open"),
         ("F5BI-DN-300012", U({"bigip": {"dns": {"dnssec_keys": {"/Common/zsk_example": {"signature_validity_period": "172800"}}}}}),
          "Not_a_Finding"),
         ("F5BI-DN-300014", U({"site": {"zone_transfer_from_non_bigip": False}, "bigip": {"dns": {"zones": {
-            "example.com": {"transfer_clients": ["/Common/ns_any"]}}}}}), "Not_a_Finding"),
+            "example.com": {"transfer_clients": ["/Common/ns_any"]}}}}}), "Not_Applicable"),
         ("F5BI-DN-300015", U({"bigip": {"dns": {"zonerunner_zones": [".", "example.com"],
                                                 "root_hints_ns": ["a.root-servers.net.", "m.root-servers.net"]}}}),
          "Not_a_Finding"),
     ],
     "f5_big_ip_tmos_vpn": [
+        # each leg its own predicate: a peer with a SHA-1 PRF does not pass on a phase-2 field
+        ("F5BI-VN-300041", U({"bigip": {"ipsec": {"ike_peers": {"/Common/peer_site_b": {
+            "prf": "sha1", "ike_phase2_auth_algorithm": "sha256"}}}}}), "Open"),
         ("F5BI-VN-300004", U({"bigip": {"ipsec": {"ike_peers": {"/Common/peer_site_b": {"phase1_perfect_forward_secrecy": "ecp384"}}}}}),
          "Not_a_Finding"),
         ("F5BI-VN-300025", U({"bigip": {"ipsec": {"ike_peers": {"/Common/peer_site_b": {"lifetime": 0}}}}}), "Open"),

@@ -621,7 +621,7 @@ _ok_r_f5bi_vn_300041(o) if {
 	not o.prf in {"sha1", "md5"}
 }
 
-_ok_r_f5bi_vn_300041(o) if {
+_ok_r_f5bi_vn_300041_leg5(o) if {
 	_nonempty(o.ike_phase2_auth_algorithm)
 	o.ike_phase2_auth_algorithm != "sha1"
 }
@@ -634,7 +634,7 @@ r_f5bi_vn_300041 if {
 	}
 	_objmap(input.bigip.ipsec.policies)
 	every o in input.bigip.ipsec.policies {
-		_ok_r_f5bi_vn_300041(o)
+		_ok_r_f5bi_vn_300041_leg5(o)
 	}
 }
 

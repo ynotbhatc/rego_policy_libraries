@@ -59,6 +59,9 @@ compliance_report := {
 	# every rule's DISA status (Not_a_Finding, Open, Not_Applicable), for rollups such as
 	# crosswalk.correlation; violations stay the open findings
 	"rule_results": [{"rule": f.stig_id, "status": f.status} | some f in all_findings],
+	# Cisco rule ids are shared between STIGs (CISC-ND-* is in the IOS XE and the NX-OS NDM STIG):
+	# crosswalk.correlation reads this to pick the STIG's own 800-53 mapping for a shared id
+	"benchmark": "stig_cisco_nx_os_switch_ndm",
 	"total_controls": count(all_findings),
 	"open_findings": open_findings,
 	"passed_controls": count(all_findings) - count(open_findings),

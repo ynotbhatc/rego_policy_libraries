@@ -12,7 +12,8 @@ package stig.mongodb_enterprise_7.core
 # 51 rules — every rule in the catalog (12 CAT I): 19 machine-checked,
 # 11 machine-checked plus an attestation, 21 attestation-only (DISA's check is a
 # documentation, interview or procedure review); 7 carry the check's Not Applicable clause
-# as a named attestation (status Not_Applicable). Generated from DISA's XCCDF by
+# as a named attestation (status Not_Applicable where DISA writes NA, Not_a_Finding where it writes
+# "this is not a finding"). Generated from DISA's XCCDF by
 # tools/stig_generators/gen_nosql_mariadb.py (2026-12-05); regenerate, don't hand-edit.
 # FAIL-CLOSED: a rule whose evidence is absent is Open with detail
 # "<STIG-ID>: evidence missing — <path> not collected"; attestations are Open until
@@ -1492,7 +1493,7 @@ detail_r_md7x_00_006400 := "MD7X-00-006400: Not_a_Finding" if {
 	not na_r_md7x_00_006400
 }
 
-detail_r_md7x_00_006400 := "MD7X-00-006400: Not_Applicable — input.attest.mongodb_security_labeling_not_required (security labeling is not required)" if na_r_md7x_00_006400
+detail_r_md7x_00_006400 := "MD7X-00-006400: Not_a_Finding — input.attest.mongodb_security_labeling_not_required (security labeling is not required)" if na_r_md7x_00_006400
 
 finding_r_md7x_00_006400 := {
 	"vuln_id": "V-265934",
@@ -1504,7 +1505,7 @@ finding_r_md7x_00_006400 := {
 	"detail": detail_r_md7x_00_006400,
 }
 
-status_r_md7x_00_006400 := "Not_Applicable" if na_r_md7x_00_006400
+status_r_md7x_00_006400 := "Not_a_Finding" if na_r_md7x_00_006400
 
 status_r_md7x_00_006400 := "Not_a_Finding" if {
 	not na_r_md7x_00_006400
@@ -1745,7 +1746,7 @@ detail_r_md7x_00_007700 := "MD7X-00-007700: Not_a_Finding" if {
 	not na_r_md7x_00_007700
 }
 
-detail_r_md7x_00_007700 := "MD7X-00-007700: Not_Applicable — input.attest.mongodb_development_only_system (MongoDB supports only development, experimentation or developer-level testing)" if na_r_md7x_00_007700
+detail_r_md7x_00_007700 := "MD7X-00-007700: Not_a_Finding — input.attest.mongodb_development_only_system (MongoDB supports only development, experimentation or developer-level testing)" if na_r_md7x_00_007700
 
 finding_r_md7x_00_007700 := {
 	"vuln_id": "V-265941",
@@ -1757,7 +1758,7 @@ finding_r_md7x_00_007700 := {
 	"detail": detail_r_md7x_00_007700,
 }
 
-status_r_md7x_00_007700 := "Not_Applicable" if na_r_md7x_00_007700
+status_r_md7x_00_007700 := "Not_a_Finding" if na_r_md7x_00_007700
 
 status_r_md7x_00_007700 := "Not_a_Finding" if {
 	not na_r_md7x_00_007700
@@ -1879,7 +1880,7 @@ detail_r_md7x_00_008300 := "MD7X-00-008300: Not_a_Finding" if {
 	not na_r_md7x_00_008300
 }
 
-detail_r_md7x_00_008300 := "MD7X-00-008300: Not_Applicable — input.attest.mongodb_deployed_unclassified (MongoDB is deployed in an unclassified environment)" if na_r_md7x_00_008300
+detail_r_md7x_00_008300 := "MD7X-00-008300: Not_a_Finding — input.attest.mongodb_deployed_unclassified (MongoDB is deployed in an unclassified environment)" if na_r_md7x_00_008300
 
 finding_r_md7x_00_008300 := {
 	"vuln_id": "V-265945",
@@ -1891,7 +1892,7 @@ finding_r_md7x_00_008300 := {
 	"detail": detail_r_md7x_00_008300,
 }
 
-status_r_md7x_00_008300 := "Not_Applicable" if na_r_md7x_00_008300
+status_r_md7x_00_008300 := "Not_a_Finding" if na_r_md7x_00_008300
 
 status_r_md7x_00_008300 := "Not_a_Finding" if {
 	not na_r_md7x_00_008300
@@ -1985,7 +1986,7 @@ detail_r_md7x_00_008500 := "MD7X-00-008500: Not_a_Finding" if {
 	not na_r_md7x_00_008500
 }
 
-detail_r_md7x_00_008500 := "MD7X-00-008500: Not_Applicable — input.attest.mongodb_no_data_requiring_at_rest_protection (no PII, classified or organization-designated data requires encryption at rest)" if na_r_md7x_00_008500
+detail_r_md7x_00_008500 := "MD7X-00-008500: Not_a_Finding — input.attest.mongodb_no_data_requiring_at_rest_protection (no PII, classified or organization-designated data requires encryption at rest)" if na_r_md7x_00_008500
 
 finding_r_md7x_00_008500 := {
 	"vuln_id": "V-265947",
@@ -1997,7 +1998,7 @@ finding_r_md7x_00_008500 := {
 	"detail": detail_r_md7x_00_008500,
 }
 
-status_r_md7x_00_008500 := "Not_Applicable" if na_r_md7x_00_008500
+status_r_md7x_00_008500 := "Not_a_Finding" if na_r_md7x_00_008500
 
 status_r_md7x_00_008500 := "Not_a_Finding" if {
 	not na_r_md7x_00_008500
@@ -2041,7 +2042,7 @@ detail_r_md7x_00_008800 := "MD7X-00-008800: Not_a_Finding" if {
 	not na_r_md7x_00_008800
 }
 
-detail_r_md7x_00_008800 := "MD7X-00-008800: Not_Applicable — input.attest.mongodb_no_strict_transmission_integrity_requirement (the data owner has no strict transmission confidentiality/integrity requirement)" if na_r_md7x_00_008800
+detail_r_md7x_00_008800 := "MD7X-00-008800: Not_a_Finding — input.attest.mongodb_no_strict_transmission_integrity_requirement (the data owner has no strict transmission confidentiality/integrity requirement)" if na_r_md7x_00_008800
 
 finding_r_md7x_00_008800 := {
 	"vuln_id": "V-265948",
@@ -2053,7 +2054,7 @@ finding_r_md7x_00_008800 := {
 	"detail": detail_r_md7x_00_008800,
 }
 
-status_r_md7x_00_008800 := "Not_Applicable" if na_r_md7x_00_008800
+status_r_md7x_00_008800 := "Not_a_Finding" if na_r_md7x_00_008800
 
 status_r_md7x_00_008800 := "Not_a_Finding" if {
 	not na_r_md7x_00_008800
@@ -2097,7 +2098,7 @@ detail_r_md7x_00_008900 := "MD7X-00-008900: Not_a_Finding" if {
 	not na_r_md7x_00_008900
 }
 
-detail_r_md7x_00_008900 := "MD7X-00-008900: Not_Applicable — input.attest.mongodb_no_strict_transmission_integrity_requirement (the data owner has no strict transmission confidentiality/integrity requirement)" if na_r_md7x_00_008900
+detail_r_md7x_00_008900 := "MD7X-00-008900: Not_a_Finding — input.attest.mongodb_no_strict_transmission_integrity_requirement (the data owner has no strict transmission confidentiality/integrity requirement)" if na_r_md7x_00_008900
 
 finding_r_md7x_00_008900 := {
 	"vuln_id": "V-265949",
@@ -2109,7 +2110,7 @@ finding_r_md7x_00_008900 := {
 	"detail": detail_r_md7x_00_008900,
 }
 
-status_r_md7x_00_008900 := "Not_Applicable" if na_r_md7x_00_008900
+status_r_md7x_00_008900 := "Not_a_Finding" if na_r_md7x_00_008900
 
 status_r_md7x_00_008900 := "Not_a_Finding" if {
 	not na_r_md7x_00_008900
@@ -2153,7 +2154,7 @@ detail_r_md7x_00_009000 := "MD7X-00-009000: Not_a_Finding" if {
 	not na_r_md7x_00_009000
 }
 
-detail_r_md7x_00_009000 := "MD7X-00-009000: Not_Applicable — input.attest.mongodb_no_collection_schema_validation_requirement (no collection-level schema validation is required)" if na_r_md7x_00_009000
+detail_r_md7x_00_009000 := "MD7X-00-009000: Not_a_Finding — input.attest.mongodb_no_collection_schema_validation_requirement (no collection-level schema validation is required)" if na_r_md7x_00_009000
 
 finding_r_md7x_00_009000 := {
 	"vuln_id": "V-265950",
@@ -2165,7 +2166,7 @@ finding_r_md7x_00_009000 := {
 	"detail": detail_r_md7x_00_009000,
 }
 
-status_r_md7x_00_009000 := "Not_Applicable" if na_r_md7x_00_009000
+status_r_md7x_00_009000 := "Not_a_Finding" if na_r_md7x_00_009000
 
 status_r_md7x_00_009000 := "Not_a_Finding" if {
 	not na_r_md7x_00_009000

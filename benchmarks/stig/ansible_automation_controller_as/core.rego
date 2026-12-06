@@ -63,7 +63,7 @@ package stig.ansible_automation_controller_as.core
 #                                                                        log_aggregator_tcp_timeout (optional),
 #                                                                        log_buffer_min_bytes, ntp_servers
 #     input.collection_status.<query>                                  : "ok" when a list query ran to completion
-#                                                                        (controller_users)
+#                                                                        (controller_users, ldap_server_uris)
 #     input.attest.<key>                                               : organizational attestations (see each rule)
 
 import rego.v1
@@ -527,7 +527,7 @@ finding_r_apas_at_000050 := {
 }
 
 # APAS-AT-000055 | V-256907 | CAT II | machine
-missing_r_apas_at_000055 := [concat(".", p) | some p in [["controller", "ldap_server_uris"]]; not _collected(p)]
+missing_r_apas_at_000055 := [concat(".", p) | some p in [["controller", "ldap_server_uris"], ["collection_status", "ldap_server_uris"]]; not _collected(p)]
 
 default r_apas_at_000055 := false
 
@@ -540,6 +540,7 @@ r_apas_at_000055 if {
 	every u in _ldap_uris {
 		startswith(lower(u), "ldaps://")
 	}
+	input.collection_status.ldap_server_uris == "ok"
 }
 
 status_r_apas_at_000055 := "Not_a_Finding" if r_apas_at_000055

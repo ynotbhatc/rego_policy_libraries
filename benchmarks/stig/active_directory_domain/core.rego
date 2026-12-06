@@ -11,7 +11,7 @@ package stig.active_directory_domain.core
 # V3R8 | Release: 8 Benchmark Date: 30 Sep 2026
 # 36 rules — every rule in the catalog (5 CAT I): 16 machine-checked,
 # 2 machine-checked plus an attestation, 18 attestation-only (DISA's check is a
-# documentation review or human judgment); 10 carry the check's Not Applicable clause.
+# documentation review or human judgment); 11 carry the check's Not Applicable clause.
 # IDs/severities/titles verified against the DISA XCCDF on 2026-12-05
 # (tools/stig_generators/gen_windows_services.py; regenerate, don't hand-edit).
 # FAIL-CLOSED: a rule whose evidence is absent is Open with detail
@@ -1176,6 +1176,12 @@ r_ad_0190 if {
 
 default na_r_ad_0190 := false
 
+na_r_ad_0190 if {
+	is_array(input.ad.trusts)
+	input.collection_status.trusts == "ok"
+	count(input.ad.trusts) == 0
+}
+
 status_r_ad_0190 := "Not_Applicable" if na_r_ad_0190
 
 status_r_ad_0190 := "Not_a_Finding" if {
@@ -1188,7 +1194,7 @@ status_r_ad_0190 := "Open" if {
 	not r_ad_0190
 }
 
-detail_r_ad_0190 := "AD.0190: Not_Applicable — " if na_r_ad_0190
+detail_r_ad_0190 := "AD.0190: Not_Applicable — no trusts exist" if na_r_ad_0190
 
 detail_r_ad_0190 := "AD.0190: Not_a_Finding" if {
 	not na_r_ad_0190

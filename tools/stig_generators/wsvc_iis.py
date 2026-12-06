@@ -16,6 +16,7 @@ COMMON_CONTRACT = """
                                    ssl_offloaded (TLS terminated at a load balancer/proxy), behind_proxy,
                                    hsts_at_proxy, hosts_application, approved_proxy, smtp_relay, ocsp_crl_only,
                                    system_to_system_only, external_auth_cert_handling, web_farm_state_server,
+                                   sso_client_certs_not_processed_locally (SSO: client certificates not processed on IIS),
                                    uses_cgi
   input.registry[<key>][<value>] : ansible.windows.win_reg_stat values as in the Windows STIG modules; an absent key is
                                    collected as {} (an absent key is never assumed)
@@ -728,7 +729,10 @@ SITE = {
                                        "every site must have an HTTPS binding (unless it talks only to a restricted load balancer / proxy)",
                                        **na(["wsus", "ocsp_crl_only"], "WSUS or OCSP only")),
                                   "site_certificates_dow_pki", "every site certificate chains to the DoW PKI Root CA, a DoW-approved ECA or external partner"),
-    "IIST-SI-000242": site([['_has_flag(x.ssl_flags, "Ssl")', '_has_flag(x.ssl_flags, "SslRequireCert")', '_has_flag(x.ssl_flags, "Ssl128")']],
+    # DISA: "Client Certificates Required" can be considered Not Applicable in a Single Sign On (SSO) scenario where
+    # client certificates are no longer processed locally; Require SSL and ssl128 still apply
+    "IIST-SI-000242": site([['_has_flag(x.ssl_flags, "Ssl")', '_has_flag(x.ssl_flags, "SslRequireCert")', '_has_flag(x.ssl_flags, "Ssl128")'],
+                            ['_has_flag(x.ssl_flags, "Ssl")', '_has_flag(x.ssl_flags, "Ssl128")', '_role("sso_client_certs_not_processed_locally")']],
                            "ssl_flags", "Ssl, SslRequireCert",
                            'sslFlags must include Ssl, SslRequireCert ("Client Certificates Required") and Ssl128 on every site',
                            **na(["ssl_offloaded", "public_facing", "wsus", "sharepoint", "scep_ndes", "ocsp_crl_only", "oos"],
@@ -798,6 +802,9 @@ SITE_PROBES = [
     ("IIST-SI-000238", lambda g: U({"iis": {"sites": [dict(s, log=dict(s["log"], period="MaxSize")) for s in g["iis"]["sites"]]},
                                     "attest": {"site_log_path_capacity_sufficient": True}}), "Not_a_Finding"),
     ("IIST-SI-000242", lambda g: U(setv(g, "iis.sites.0.ssl_flags", "Ssl,SslRequireCert,Ssl128")), "Not_a_Finding"),
+    ("IIST-SI-000242", lambda g: U(setv(setv(g, "iis.sites.0.ssl_flags", "Ssl, Ssl128"), "iis.roles.sso_client_certs_not_processed_locally", True)), "Not_a_Finding"),
+    ("IIST-SI-000242", lambda g: U(setv(g, "iis.sites.0.ssl_flags", "Ssl, Ssl128")), "Open"),
+    ("IIST-SI-000242", lambda g: U(setv(setv(g, "iis.sites.0.ssl_flags", "Ssl"), "iis.roles.sso_client_certs_not_processed_locally", True)), "Open"),
     ("IIST-SI-000251", lambda g: U(mutate(g, "iis.sites", lambda l: l + [dict(l[0], name="site-c")])), "Open", "site-c"),
     ("IIST-SI-000259", lambda g: U(setv(g, "iis.app_pools.0.rapid_fail_interval", "00:05:01")), "Open", "pool-a"),
     ("IIST-SI-000235", U({"iis": {"app_pools": []}}), "Open"),

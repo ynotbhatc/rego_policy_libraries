@@ -13,7 +13,10 @@ running-config model plus other facts), a fail mutation and, where DISA's check 
 clause with its own evidence and its own N/A test. Tests are generated with the module: pass, fail, evidence-missing
 for EVERY evidence path, Not Applicable where stated, differential probes, empty-input and green-fixture tests.
 
-Status vocabulary: Not_a_Finding, Open, Not_Applicable (only where the check text states it). An attestation is Open
+Status vocabulary: Not_a_Finding, Open, Not_Applicable (where the check text states it, and, as the library's reading
+where it states none, where the feature, protocol or role a rule governs is absent from well-formed collected evidence:
+feature_na() / decl_na(); a control is not evidenced by an absent feature, so absence is never Not_a_Finding; each
+module header names those rules). An attestation is Open
 "not attested" until input.attest.<key> is true (gen_k8s.py convention). Two rules are findings by DISA's own text
 (CISC-ND-001150 NX-OS NTP MD5, CISC-RT-000660 targeted LDP): they are always Open; RT-000660's severity is computed.
 
@@ -180,17 +183,20 @@ def edit(green_m, new_m, unit):
 
 # ── rule specs ───────────────────────────────────────────────────────────────────────────────────
 def R(alts, ev, green=None, bad=None, expect="", kind="machine", obj=None, na=None, na_ev=None, na_case=None,
-      na_expect="", permanent=False, sev=None, comment=None, pass_case=None, green_na=False, sev_tests=None):
+      na_expect="", permanent=False, sev=None, comment=None, pass_case=None, green_na=False, sev_tests=None,
+      na_lib=False):
     """alts: OR of AND-bodies (Rego lines). ev: evidence paths. green: running-config model (cfg(...)).
     obj: other green facts (declared / facts / attest / firepower). bad: list of model mutations, optionally with
     ("obj", patch) entries (object.union onto the green fixture). na: Rego lines of the Not Applicable clause, read
     from na_ev; na_case: mutations giving the N/A state. permanent: a finding by DISA's own text (no pass).
     sev: Rego lines assigning `s` (severity) when it is computed. pass_case: mutations giving the passing state when
-    the shared green fixture cannot (the rule is then expected Open on the green fixture)."""
+    the shared green fixture cannot (the rule is then expected Open on the green fixture).
+    na_lib: the N/A clause is the library's reading (the governed feature, protocol or role is absent), not a clause
+    DISA's check text states; see feature_na()."""
     return {"alts": alts, "ev": [tuple(e) for e in ev], "green": green or {}, "obj": obj or {}, "bad": bad or [],
             "expect": expect, "kind": kind, "na": na, "na_ev": [tuple(e) for e in (na_ev or [])],
             "na_case": na_case, "na_expect": na_expect, "permanent": permanent, "sev": sev, "comment": comment,
-            "pass_case": pass_case, "green_na": green_na, "sev_tests": sev_tests or []}
+            "pass_case": pass_case, "green_na": green_na, "sev_tests": sev_tests or [], "na_lib": na_lib}
 
 
 def both(*specs, expect=None, kind=None):
@@ -221,6 +227,34 @@ def plus_attest(spec, key, what):
     s = both(spec, attest(key, what), kind="machine+attestation")
     s["bad"] = spec["bad"]
     return s
+
+
+MINCFG = [("mincfg",)]   # na_case: the green fixture with a minimal well-formed running config (no feature at all)
+MIN_EXPR = 'object.union(json.remove(green_fixture, ["config"]), {"config": {"lines": ["hostname example"], "sections": {}}})'
+EMPTY_EXPR = 'object.union(json.remove(green_fixture, ["config"]), {"config": {"lines": [], "sections": {}}})'
+
+
+def feature_na(spec, feature, absent, ev, present, case=None):
+    """Not_Applicable by the library's reading where DISA's check text states no N/A clause: the rule governs a
+    feature, protocol or role (`feature`) and `absent` (Rego lines) reads that it is absent from evidence that was
+    collected well formed (`ev`: the config parts and declarations it reads; the emitter adds the well-formedness
+    guards). `present` (Rego lines) is prepended to every passing alternative, so absence can never reach
+    Not_a_Finding, not even when the N/A clause cannot be evaluated. case: mutations giving the N/A state
+    (default: a minimal running config)."""
+    s = dict(spec)
+    s["alts"] = [list(present) + a for a in spec["alts"]]
+    s["na"], s["na_ev"], s["na_case"] = list(absent), [tuple(e) for e in ev], case or MINCFG
+    s["na_expect"], s["na_lib"] = f"{feature} not configured: requirement not applicable", True
+    return s
+
+
+def decl_na(spec, decl, feature, fn="_decl"):
+    """feature_na for a rule whose whole requirement ranges over the declared list input.declared.<decl>: an
+    explicit [] (correctly typed) declares that the device has none -> Not_Applicable; the config must still be
+    collected well formed."""
+    cfgs = [e for e in (CFG_LINES, CFG_SECS) if e in spec["ev"]]
+    return feature_na(spec, feature, [f'count({fn}("{decl}")) == 0'], cfgs + [("declared", decl)],
+                      [f'count({fn}("{decl}")) > 0'], [("obj", {"declared": {decl: []}})])
 
 
 def top_line(regex, line, expect, bad=None):
@@ -548,7 +582,8 @@ def emit(key, P):
     n_att = sum(1 for s in rules.values() if s["kind"] == "attestation")
     n_mix = sum(1 for s in rules.values() if s["kind"] == "machine+attestation")
     n_mac = len(rules) - n_att - n_mix
-    n_na = sum(1 for s in rules.values() if s["na"])
+    n_na = sum(1 for s in rules.values() if s["na"] and not s["na_lib"])
+    na_lib = sorted(sid for sid, s in rules.items() if s["na_lib"])
     cat1 = sum(1 for sid in rules if by[sid]["severity"] == "high")
     perm = sorted(sid for sid, s in rules.items() if s["permanent"])
     green_open = sorted(sid for sid, s in rules.items() if s["permanent"] or (s["pass_case"] and not s["green_na"]))
@@ -576,6 +611,12 @@ def emit(key, P):
                     "# FAIL-CLOSED: a rule whose evidence is absent is Open with detail",
                     '# "<STIG-ID>: evidence missing — <path> not collected"; attestations are Open until',
                     "# input.attest.<key> is true."]
+    if na_lib:
+        lines += ["# Not_Applicable by the library's reading, where DISA's check text states no N/A clause: the rule governs",
+                  "# a feature, protocol or role that the collected, well-formed evidence shows absent (or that a",
+                  "# correctly typed declaration says the device does not have). A Not_a_Finding would count toward",
+                  "# 'satisfied' on the 800-53 spine although nothing was evidenced; absent, partial or wrongly typed",
+                  "# evidence stays Open. Rules: " + ", ".join(na_lib) + "."]
     if perm:
         lines.append(f"# Findings by DISA's own text (always Open): {', '.join(perm)}.")
     if len(green_open) > len(perm):
@@ -605,8 +646,12 @@ def emit(key, P):
         for alt in ([] if s["permanent"] else s["alts"]):
             lines += [i + " if {", f"\tcount(missing_{i}) == 0"] + ["\t" + g for g in guard] + ind(alt) + ["}", ""]
         if s["na"]:
+            # the N/A clause gets the same well-formedness guards as the rule (a comprehension over an undefined
+            # helper is [], so an absence test would otherwise hold on malformed or partial config)
+            nguard = (["_cfg_lines"] if CFG_LINES in s["na_ev"] else []) + (["_secs"] if CFG_SECS in s["na_ev"] else [])
             lines += [f"default na_{i} := false", "", f"na_{i} if {{"]
-            lines += [f"\t_collected({json.dumps(list(p))})" for p in s["na_ev"]] + ind(s["na"]) + ["}", ""]
+            lines += [f"\t_collected({json.dumps(list(p))})" for p in s["na_ev"]] + ["\t" + g for g in nguard]
+            lines += ind(s["na"]) + ["}", ""]
             lines += [f'status_{i} := "Not_Applicable" if na_{i}', "", f'else := "Not_a_Finding" if {i}', "",
                       'else := "Open"', "",
                       f'detail_{i} := "{sid}: Not_Applicable — {esc(s["na_expect"])}" if na_{i}', "",
@@ -636,7 +681,9 @@ def emit(key, P):
 
         def mexpr(ops, patch=None):
             e = "green_fixture"
-            if ops:
+            if ops == MINCFG:
+                e = MIN_EXPR
+            elif ops:
                 nm = mutate(gm, ops)
                 ed = edit(gm, nm, unit)
                 if ed == {"rep": {}, "add": [], "sset": {}, "sdel": []}:
@@ -660,7 +707,7 @@ def emit(key, P):
                 raise SystemExit(f"{key} {sid}: no fail mutation")
             if s["pass_case"]:
                 o2, p2 = split_bad(s["pass_case"])
-                ops, patch = ops + o2, py_union(p2, patch)
+                ops, patch = o2 + ops, py_union(p2, patch)   # the fail state = the passing state + the fail mutation
             tests += tcase("fail", mexpr(ops, patch), "Open", fail_word)
         base = "green_fixture"
         if s["pass_case"]:
@@ -675,12 +722,26 @@ def emit(key, P):
         if s["na"] and not s["green_na"]:
             ops, patch = split_bad(s["na_case"])
             tests += tcase("not_applicable", mexpr(ops, patch), "Not_Applicable")
+        if s["na_lib"]:
+            # the library's N/A needs its evidence: each piece removed from the N/A state, an empty running config,
+            # and a wrongly typed declaration all stay Open (nothing passes, nothing becomes Not_Applicable)
+            nst = "green_fixture" if s["green_na"] else mexpr(*split_bad(s["na_case"]))
+            tests += tcase("not_applicable_detail", nst, "Not_Applicable", "not configured: requirement not applicable")
+            for n, p in enumerate(s["na_ev"]):
+                tests += tcase(f"na_evidence_missing_{n}", f'json.remove({nst}, ["{"/".join(p)}"])', "Open")
+            if CFG_LINES in s["na_ev"] or CFG_SECS in s["na_ev"]:
+                tests += tcase("empty_config_open", EMPTY_EXPR.replace("green_fixture", nst), "Open")
+            for n, p in enumerate(e for e in s["na_ev"] if e[0] == "declared"):
+                tests += tcase(f"na_wrong_type_{n}", f'object.union({nst}, {json.dumps(py_union({}, {p[0]: {p[1]: "none"}}))})',
+                               "Open")
     for n, (sid, ops, want) in enumerate(P.get("probes", []), 1):
         if sid not in rules:
             raise SystemExit(f"{key}: probe for unknown rule {sid}")
         o, patch = split_bad(ops)
         if o == [("emptycfg",)]:
-            expr = 'object.union(json.remove(green_fixture, ["config"]), {"config": {"lines": [], "sections": {}}})'
+            expr = EMPTY_EXPR
+        elif o == MINCFG:
+            expr = MIN_EXPR if not patch else f"object.union({MIN_EXPR}, {json.dumps(patch)})"
         else:
             nm = mutate(gm, o) if o else gm
             ed = edit(gm, nm, unit)
@@ -723,6 +784,9 @@ def emit(key, P):
         "\t# every rule's DISA status (Not_a_Finding, Open, Not_Applicable), for rollups such as",
         "\t# crosswalk.correlation; violations stay the open findings",
         '\t"rule_results": [{"rule": f.stig_id, "status": f.status} | some f in all_findings],',
+        "\t# Cisco rule ids are shared between STIGs (CISC-ND-* is in the IOS XE and the NX-OS NDM STIG):",
+        "\t# crosswalk.correlation reads this to pick the STIG's own 800-53 mapping for a shared id",
+        f'\t"benchmark": "stig_{key}",',
         '\t"total_controls": count(all_findings),', '\t"open_findings": open_findings,',
         '\t"passed_controls": count(all_findings) - count(open_findings),', '\t"failed_controls": count(open_findings),',
         '\t"compliant": fully_compliant,', "}"]
@@ -732,7 +796,8 @@ def emit(key, P):
     permset = "{" + ", ".join(f'"{p}"' for p in green_open) + "}" if green_open else "set()"
     t = [f"package stig.{pkg}_test", "", "import rego.v1", "", f"import data.stig.{pkg}", "",
          "# Generated by tools/stig_generators/gen_cisco.py: per rule a pass, a fail and an evidence-missing test for",
-         "# every evidence path, a Not Applicable test where the check text states the clause, differential probes,",
+         "# every evidence path, a Not Applicable test where the check text states the clause (and, for the library's",
+         "# own feature-absent N/A, tests that missing, empty or wrongly typed evidence stays Open), differential probes,",
          "# and the empty-input / green-fixture tests.", "",
          f"green_fixture := {gs}", "",
          "# replay a generated edit on the green fixture: config line replacements by index, appended lines, and",

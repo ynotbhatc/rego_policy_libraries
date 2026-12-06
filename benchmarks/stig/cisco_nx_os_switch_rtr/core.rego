@@ -18,6 +18,11 @@ package stig.cisco_nx_os_switch_rtr.core
 # FAIL-CLOSED: a rule whose evidence is absent is Open with detail
 # "<STIG-ID>: evidence missing — <path> not collected"; attestations are Open until
 # input.attest.<key> is true.
+# Not_Applicable by the library's reading, where DISA's check text states no N/A clause: the rule governs
+# a feature, protocol or role that the collected, well-formed evidence shows absent (or that a
+# correctly typed declaration says the device does not have). A Not_a_Finding would count toward
+# 'satisfied' on the 800-53 spine although nothing was evidenced; absent, partial or wrongly typed
+# evidence stays Open. Rules: CISC-RT-000020, CISC-RT-000040, CISC-RT-000050, CISC-RT-000140, CISC-RT-000150, CISC-RT-000170, CISC-RT-000190, CISC-RT-000240, CISC-RT-000250, CISC-RT-000260, CISC-RT-000270, CISC-RT-000310, CISC-RT-000320, CISC-RT-000330, CISC-RT-000340, CISC-RT-000360, CISC-RT-000370, CISC-RT-000380, CISC-RT-000390, CISC-RT-000391, CISC-RT-000470, CISC-RT-000490, CISC-RT-000500, CISC-RT-000510, CISC-RT-000520, CISC-RT-000530, CISC-RT-000540, CISC-RT-000550, CISC-RT-000560, CISC-RT-000570, CISC-RT-000590, CISC-RT-000600, CISC-RT-000610, CISC-RT-000620, CISC-RT-000630, CISC-RT-000640, CISC-RT-000670, CISC-RT-000680, CISC-RT-000700, CISC-RT-000710, CISC-RT-000720, CISC-RT-000730, CISC-RT-000740, CISC-RT-000760, CISC-RT-000770, CISC-RT-000780, CISC-RT-000800, CISC-RT-000810, CISC-RT-000820, CISC-RT-000830, CISC-RT-000840, CISC-RT-000880, CISC-RT-000890, CISC-RT-000900, CISC-RT-000910, CISC-RT-000920, CISC-RT-000930, CISC-RT-000940, CISC-RT-000950.
 # Findings by DISA's own text (always Open): CISC-RT-000660.
 # Open on the shared test fixture by design (tested with their own passing case): CISC-RT-000050.
 #
@@ -444,12 +449,16 @@ _nx_dot1x_port(k) if {
 	_kid_none(k, `^dot1x host-mode multi-host$`)
 }
 
-_nx_dot1x_port(k) if _kid_has(k, `^dot1x mac-auth-bypass(\s|$)`)
+# MAB is the 802.1x fallback: it authenticates only on a port under port-control auto (a port left at the default
+# force-authorized forwards everything whatever MAB says), and never in host-mode multi-host
+_nx_dot1x_port(k) if {
+	_kid_has(k, `^dot1x mac-auth-bypass(\s|$)`)
+	_kid_has(k, `^dot1x port-control auto$`)
+	_kid_none(k, `^dot1x host-mode multi-host$`)
+}
 
-# a port exempt as an 802.1x / MAB port
+# a port exempt as an 802.1x / MAB port (both need port-control auto to authenticate anything)
 _nx_dot1x_exempt(k) if _kid_has(k, `^dot1x port-control auto$`)
-
-_nx_dot1x_exempt(k) if _kid_has(k, `^dot1x mac-auth-bypass(\s|$)`)
 
 _nx_dot1x_global if {
 	g := _cap(`^aaa authentication dot1x default group (\S+)$`, _top_matching(`^aaa authentication dot1x default group \S+$`)[0])
@@ -917,7 +926,7 @@ _qos_policy_ok(p) if {
 _qos_out(h) := _cap(`^service-policy type qos output (\S+)$`, _kids_matching(h, `^service-policy type qos output \S+$`)[0])
 
 # internal interface: strict uRPF, or an inbound egress filter naming specific sources
-_internal_src_ok(k) if _kid_has(k, `^ip verify unicast source reachable-via rx( allow-default)?$`)
+_internal_src_ok(k) if _kid_has(k, `^ip verify unicast source reachable-via rx$`)
 
 _internal_src_ok(k) if _specific_sources(_intf_acl(k, "in"))
 
@@ -947,12 +956,24 @@ _drops_logged(a) if {
 	regex.match(`^(deny ip any any log|permit ip any any)$`, es[count(es) - 1])
 }
 
-# inbound ACL that permits only specific traffic and denies the rest
+# "any" written either way (NX-OS also accepts 0.0.0.0/0)
+_any_addr(w) if w in {"any", "0.0.0.0/0"}
+
+# inbound ACL that permits only specific traffic and denies the rest: no entry permits all IP from anywhere to
+# anywhere, whatever options follow (log, ...)
 _default_deny(a) if {
 	_acl_ends_deny_all(a)
 	every e in _acl(a) {
-		not regex.match(`^permit ip any any$`, e)
+		not _permit_all(e)
 	}
+}
+
+_permit_all(e) if {
+	ws := _words(e)
+	ws[0] == "permit"
+	ws[1] == "ip"
+	_any_addr(ws[2])
+	_any_addr(ws[3])
 }
 
 # egress filter: every permit names a source other than "any"
@@ -967,7 +988,7 @@ _src_specific(e) if not startswith(e, "permit ")
 
 _src_specific(e) if {
 	startswith(e, "permit ")
-	_words(e)[2] != "any"
+	not _any_addr(_words(e)[2])
 }
 
 # outbound ACL drops management traffic: a deny for each port precedes any permit of that port or of all IP
@@ -1070,6 +1091,13 @@ _ssm_na if {
 	m in {"asm", "none"}
 }
 
+# any routing protocol configured (a router process or an interface running one)
+_rp_present if _top_has(`^router (bgp|ospf|ospfv3|eigrp|isis|rip) `)
+
+_rp_present if count(_intfs_with(`^ip(v6)? router `)) > 0
+
+_vpls_bds := _sec_keys(`^bridge-domain [0-9]+$`)
+
 # CISC-RT-000010 | V-221071 | CAT II | machine+attestation
 missing_r_cisc_rt_000010 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "flow_control_interfaces"]]; not _collected(p)]
 
@@ -1129,18 +1157,36 @@ r_cisc_rt_000020 if {
 	count(missing_r_cisc_rt_000020) == 0
 	_cfg_lines
 	_secs
+	_rp_present
 	_rp_auth_ok
+	_top_none(`^router ospfv3 `)
+	count(_intfs_with(`^ipv6 router `)) == 0
 }
 
-status_r_cisc_rt_000020 := "Not_a_Finding" if r_cisc_rt_000020
+default na_r_cisc_rt_000020 := false
+
+na_r_cisc_rt_000020 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	_top_none(`^router (bgp|ospf|ospfv3|eigrp|isis|rip) `)
+	count(_intfs_with(`^ip(v6)? router `)) == 0
+}
+
+status_r_cisc_rt_000020 := "Not_Applicable" if na_r_cisc_rt_000020
+
+else := "Not_a_Finding" if r_cisc_rt_000020
 
 else := "Open"
 
-detail_r_cisc_rt_000020 := "CISC-RT-000020: Not_a_Finding" if r_cisc_rt_000020
+detail_r_cisc_rt_000020 := "CISC-RT-000020: Not_Applicable — routing protocol not configured: requirement not applicable" if na_r_cisc_rt_000020
+
+else := "CISC-RT-000020: Not_a_Finding" if r_cisc_rt_000020
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000020", concat(", ", missing_r_cisc_rt_000020)]) if count(missing_r_cisc_rt_000020) > 0
 
-else := "CISC-RT-000020: check failed — every BGP neighbor has a password; every OSPF, EIGRP, IS-IS and RIP interface authenticates (OSPF authentication with a key chain or message-digest key, EIGRP/RIP md5, IS-IS authentication-type)"
+else := "CISC-RT-000020: check failed — every BGP neighbor has a password; every OSPF, EIGRP, IS-IS and RIP interface authenticates (OSPF authentication with a key chain or message-digest key, EIGRP/RIP md5, IS-IS authentication-type); OSPFv3 / IPv6 interface routing is not read by this check and fails it (review by hand)"
 
 finding_r_cisc_rt_000020 := {
 	"vuln_id": "V-221072",
@@ -1195,18 +1241,36 @@ r_cisc_rt_000040 if {
 	count(missing_r_cisc_rt_000040) == 0
 	_cfg_lines
 	_secs
+	_rp_present
 	_rp_crypto_ok
+	_top_none(`^router ospfv3 `)
+	count(_intfs_with(`^ipv6 router `)) == 0
 }
 
-status_r_cisc_rt_000040 := "Not_a_Finding" if r_cisc_rt_000040
+default na_r_cisc_rt_000040 := false
+
+na_r_cisc_rt_000040 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	_top_none(`^router (bgp|ospf|ospfv3|eigrp|isis|rip) `)
+	count(_intfs_with(`^ip(v6)? router `)) == 0
+}
+
+status_r_cisc_rt_000040 := "Not_Applicable" if na_r_cisc_rt_000040
+
+else := "Not_a_Finding" if r_cisc_rt_000040
 
 else := "Open"
 
-detail_r_cisc_rt_000040 := "CISC-RT-000040: Not_a_Finding" if r_cisc_rt_000040
+detail_r_cisc_rt_000040 := "CISC-RT-000040: Not_Applicable — routing protocol not configured: requirement not applicable" if na_r_cisc_rt_000040
+
+else := "CISC-RT-000040: Not_a_Finding" if r_cisc_rt_000040
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000040", concat(", ", missing_r_cisc_rt_000040)]) if count(missing_r_cisc_rt_000040) > 0
 
-else := "CISC-RT-000040: check failed — BGP neighbor passwords stored encrypted (type 3/7, MD5 authentication); OSPF message-digest or key-chain, EIGRP / RIP md5, IS-IS md5 authentication"
+else := "CISC-RT-000040: check failed — BGP neighbor passwords stored encrypted (type 3/7, MD5 authentication); OSPF message-digest or key-chain, EIGRP / RIP md5, IS-IS md5 authentication; OSPFv3 / IPv6 interface routing is not read by this check and fails it (review by hand)"
 
 finding_r_cisc_rt_000040 := {
 	"vuln_id": "V-221074",
@@ -1229,6 +1293,7 @@ r_cisc_rt_000050 if {
 	count(missing_r_cisc_rt_000050) == 0
 	_cfg_lines
 	_secs
+	_rp_present
 	_no_bgp
 	_top_none(`^router (eigrp|isis|rip) `)
 	every h in _intfs_with(`^ip router ospf `) {
@@ -1239,17 +1304,34 @@ r_cisc_rt_000050 if {
 			_kid_has(k, `^cryptographic-algorithm hmac-sha-(256|384|512)$`)
 		}
 	}
+	_top_none(`^router ospfv3 `)
+	count(_intfs_with(`^ipv6 router `)) == 0
 }
 
-status_r_cisc_rt_000050 := "Not_a_Finding" if r_cisc_rt_000050
+default na_r_cisc_rt_000050 := false
+
+na_r_cisc_rt_000050 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	_top_none(`^router (bgp|ospf|ospfv3|eigrp|isis|rip) `)
+	count(_intfs_with(`^ip(v6)? router `)) == 0
+}
+
+status_r_cisc_rt_000050 := "Not_Applicable" if na_r_cisc_rt_000050
+
+else := "Not_a_Finding" if r_cisc_rt_000050
 
 else := "Open"
 
-detail_r_cisc_rt_000050 := "CISC-RT-000050: Not_a_Finding" if r_cisc_rt_000050
+detail_r_cisc_rt_000050 := "CISC-RT-000050: Not_Applicable — routing protocol not configured: requirement not applicable" if na_r_cisc_rt_000050
+
+else := "CISC-RT-000050: Not_a_Finding" if r_cisc_rt_000050
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000050", concat(", ", missing_r_cisc_rt_000050)]) if count(missing_r_cisc_rt_000050) > 0
 
-else := "CISC-RT-000050: check failed — routing protocol messages authenticated with a FIPS 198-1 HMAC: OSPF with key chains whose keys use hmac-sha-256/384/512; BGP, EIGRP, IS-IS and RIP support none, so running any of them is a finding"
+else := "CISC-RT-000050: check failed — routing protocol messages authenticated with a FIPS 198-1 HMAC: OSPF with key chains whose keys use hmac-sha-256/384/512; BGP, EIGRP, IS-IS and RIP support none, so running any of them is a finding; OSPFv3 / IPv6 interface routing is not read by this check and fails it (review by hand)"
 
 finding_r_cisc_rt_000050 := {
 	"vuln_id": "V-221075",
@@ -1371,6 +1453,7 @@ r_cisc_rt_000140 if {
 	count(missing_r_cisc_rt_000140) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) + count(_decl("internal_interfaces")) > 0
 	every decl in ["external_interfaces", "internal_interfaces"] {
 		names := _decl(decl)
 		every n in names {
@@ -1379,11 +1462,28 @@ r_cisc_rt_000140 if {
 	}
 }
 
-status_r_cisc_rt_000140 := "Not_a_Finding" if r_cisc_rt_000140
+default na_r_cisc_rt_000140 := false
+
+na_r_cisc_rt_000140 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_collected(["declared", "internal_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+	count(_decl("internal_interfaces")) == 0
+}
+
+status_r_cisc_rt_000140 := "Not_Applicable" if na_r_cisc_rt_000140
+
+else := "Not_a_Finding" if r_cisc_rt_000140
 
 else := "Open"
 
-detail_r_cisc_rt_000140 := "CISC-RT-000140: Not_a_Finding" if r_cisc_rt_000140
+detail_r_cisc_rt_000140 := "CISC-RT-000140: Not_Applicable — external or internal (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000140
+
+else := "CISC-RT-000140: Not_a_Finding" if r_cisc_rt_000140
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000140", concat(", ", missing_r_cisc_rt_000140)]) if count(missing_r_cisc_rt_000140) > 0
 
@@ -1408,6 +1508,7 @@ r_cisc_rt_000150 if {
 	count(missing_r_cisc_rt_000150) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	names := _decl("external_interfaces")
 	every n in names {
 		k := _intf_key(n)
@@ -1415,11 +1516,26 @@ r_cisc_rt_000150 if {
 	}
 }
 
-status_r_cisc_rt_000150 := "Not_a_Finding" if r_cisc_rt_000150
+default na_r_cisc_rt_000150 := false
+
+na_r_cisc_rt_000150 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+}
+
+status_r_cisc_rt_000150 := "Not_Applicable" if na_r_cisc_rt_000150
+
+else := "Not_a_Finding" if r_cisc_rt_000150
 
 else := "Open"
 
-detail_r_cisc_rt_000150 := "CISC-RT-000150: Not_a_Finding" if r_cisc_rt_000150
+detail_r_cisc_rt_000150 := "CISC-RT-000150: Not_Applicable — external (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000150
+
+else := "CISC-RT-000150: Not_a_Finding" if r_cisc_rt_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000150", concat(", ", missing_r_cisc_rt_000150)]) if count(missing_r_cisc_rt_000150) > 0
 
@@ -1478,14 +1594,30 @@ r_cisc_rt_000170 if {
 	count(missing_r_cisc_rt_000170) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	_decl_intfs_lack("external_interfaces", `^ip unreachables$`)
 }
 
-status_r_cisc_rt_000170 := "Not_a_Finding" if r_cisc_rt_000170
+default na_r_cisc_rt_000170 := false
+
+na_r_cisc_rt_000170 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+}
+
+status_r_cisc_rt_000170 := "Not_Applicable" if na_r_cisc_rt_000170
+
+else := "Not_a_Finding" if r_cisc_rt_000170
 
 else := "Open"
 
-detail_r_cisc_rt_000170 := "CISC-RT-000170: Not_a_Finding" if r_cisc_rt_000170
+detail_r_cisc_rt_000170 := "CISC-RT-000170: Not_Applicable — external (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000170
+
+else := "CISC-RT-000170: Not_a_Finding" if r_cisc_rt_000170
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000170", concat(", ", missing_r_cisc_rt_000170)]) if count(missing_r_cisc_rt_000170) > 0
 
@@ -1510,6 +1642,7 @@ r_cisc_rt_000190 if {
 	count(missing_r_cisc_rt_000190) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	names := _decl("external_interfaces")
 	every n in names {
 		k := _intf_key(n)
@@ -1517,11 +1650,26 @@ r_cisc_rt_000190 if {
 	}
 }
 
-status_r_cisc_rt_000190 := "Not_a_Finding" if r_cisc_rt_000190
+default na_r_cisc_rt_000190 := false
+
+na_r_cisc_rt_000190 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+}
+
+status_r_cisc_rt_000190 := "Not_Applicable" if na_r_cisc_rt_000190
+
+else := "Not_a_Finding" if r_cisc_rt_000190
 
 else := "Open"
 
-detail_r_cisc_rt_000190 := "CISC-RT-000190: Not_a_Finding" if r_cisc_rt_000190
+detail_r_cisc_rt_000190 := "CISC-RT-000190: Not_Applicable — external (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000190
+
+else := "CISC-RT-000190: Not_a_Finding" if r_cisc_rt_000190
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000190", concat(", ", missing_r_cisc_rt_000190)]) if count(missing_r_cisc_rt_000190) > 0
 
@@ -1652,17 +1800,33 @@ r_cisc_rt_000240 if {
 	count(missing_r_cisc_rt_000240) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	names := _decl("external_interfaces")
 	every n in names {
 		_default_deny(_intf_acl(_intf_key(n), "in"))
 	}
 }
 
-status_r_cisc_rt_000240 := "Not_a_Finding" if r_cisc_rt_000240
+default na_r_cisc_rt_000240 := false
+
+na_r_cisc_rt_000240 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+}
+
+status_r_cisc_rt_000240 := "Not_Applicable" if na_r_cisc_rt_000240
+
+else := "Not_a_Finding" if r_cisc_rt_000240
 
 else := "Open"
 
-detail_r_cisc_rt_000240 := "CISC-RT-000240: Not_a_Finding" if r_cisc_rt_000240
+detail_r_cisc_rt_000240 := "CISC-RT-000240: Not_Applicable — external (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000240
+
+else := "CISC-RT-000240: Not_a_Finding" if r_cisc_rt_000240
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000240", concat(", ", missing_r_cisc_rt_000240)]) if count(missing_r_cisc_rt_000240) > 0
 
@@ -1687,6 +1851,7 @@ r_cisc_rt_000250 if {
 	count(missing_r_cisc_rt_000250) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	names := _decl("external_interfaces")
 	every n in names {
 		_default_deny(_intf_acl(_intf_key(n), "in"))
@@ -1694,11 +1859,26 @@ r_cisc_rt_000250 if {
 	input.attest.external_acl_matches_interconnection_policy == true
 }
 
-status_r_cisc_rt_000250 := "Not_a_Finding" if r_cisc_rt_000250
+default na_r_cisc_rt_000250 := false
+
+na_r_cisc_rt_000250 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+}
+
+status_r_cisc_rt_000250 := "Not_Applicable" if na_r_cisc_rt_000250
+
+else := "Not_a_Finding" if r_cisc_rt_000250
 
 else := "Open"
 
-detail_r_cisc_rt_000250 := "CISC-RT-000250: Not_a_Finding" if r_cisc_rt_000250
+detail_r_cisc_rt_000250 := "CISC-RT-000250: Not_Applicable — external (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000250
+
+else := "CISC-RT-000250: Not_a_Finding" if r_cisc_rt_000250
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000250", concat(", ", missing_r_cisc_rt_000250)]) if count(missing_r_cisc_rt_000250) > 0
 
@@ -1723,6 +1903,7 @@ r_cisc_rt_000260 if {
 	count(missing_r_cisc_rt_000260) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	names := _decl("external_interfaces")
 	every n in names {
 		_default_deny(_intf_acl(_intf_key(n), "in"))
@@ -1730,11 +1911,26 @@ r_cisc_rt_000260 if {
 	input.attest.external_acl_sources_and_destinations_authorized == true
 }
 
-status_r_cisc_rt_000260 := "Not_a_Finding" if r_cisc_rt_000260
+default na_r_cisc_rt_000260 := false
+
+na_r_cisc_rt_000260 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+}
+
+status_r_cisc_rt_000260 := "Not_Applicable" if na_r_cisc_rt_000260
+
+else := "Not_a_Finding" if r_cisc_rt_000260
 
 else := "Open"
 
-detail_r_cisc_rt_000260 := "CISC-RT-000260: Not_a_Finding" if r_cisc_rt_000260
+detail_r_cisc_rt_000260 := "CISC-RT-000260: Not_Applicable — external (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000260
+
+else := "CISC-RT-000260: Not_a_Finding" if r_cisc_rt_000260
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000260", concat(", ", missing_r_cisc_rt_000260)]) if count(missing_r_cisc_rt_000260) > 0
 
@@ -1759,6 +1955,7 @@ r_cisc_rt_000270 if {
 	count(missing_r_cisc_rt_000270) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	names := _decl("external_interfaces")
 	every n in names {
 		a := _intf_acl(_intf_key(n), "in")
@@ -1769,11 +1966,26 @@ r_cisc_rt_000270 if {
 	}
 }
 
-status_r_cisc_rt_000270 := "Not_a_Finding" if r_cisc_rt_000270
+default na_r_cisc_rt_000270 := false
+
+na_r_cisc_rt_000270 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+}
+
+status_r_cisc_rt_000270 := "Not_Applicable" if na_r_cisc_rt_000270
+
+else := "Not_a_Finding" if r_cisc_rt_000270
 
 else := "Open"
 
-detail_r_cisc_rt_000270 := "CISC-RT-000270: Not_a_Finding" if r_cisc_rt_000270
+detail_r_cisc_rt_000270 := "CISC-RT-000270: Not_Applicable — external (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000270
+
+else := "CISC-RT-000270: Not_a_Finding" if r_cisc_rt_000270
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000270", concat(", ", missing_r_cisc_rt_000270)]) if count(missing_r_cisc_rt_000270) > 0
 
@@ -1798,6 +2010,7 @@ r_cisc_rt_000310 if {
 	count(missing_r_cisc_rt_000310) == 0
 	_cfg_lines
 	_secs
+	count(_decl("internal_interfaces")) > 0
 	names := _decl("internal_interfaces")
 	every n in names {
 		k := _intf_key(n)
@@ -1805,11 +2018,26 @@ r_cisc_rt_000310 if {
 	}
 }
 
-status_r_cisc_rt_000310 := "Not_a_Finding" if r_cisc_rt_000310
+default na_r_cisc_rt_000310 := false
+
+na_r_cisc_rt_000310 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "internal_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("internal_interfaces")) == 0
+}
+
+status_r_cisc_rt_000310 := "Not_Applicable" if na_r_cisc_rt_000310
+
+else := "Not_a_Finding" if r_cisc_rt_000310
 
 else := "Open"
 
-detail_r_cisc_rt_000310 := "CISC-RT-000310: Not_a_Finding" if r_cisc_rt_000310
+detail_r_cisc_rt_000310 := "CISC-RT-000310: Not_Applicable — internal (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000310
+
+else := "CISC-RT-000310: Not_a_Finding" if r_cisc_rt_000310
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000310", concat(", ", missing_r_cisc_rt_000310)]) if count(missing_r_cisc_rt_000310) > 0
 
@@ -1834,6 +2062,7 @@ r_cisc_rt_000320 if {
 	count(missing_r_cisc_rt_000320) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	names := _decl("external_interfaces")
 	every n in names {
 		_default_deny(_intf_acl(_intf_key(n), "in"))
@@ -1841,11 +2070,26 @@ r_cisc_rt_000320 if {
 	input.attest.external_acl_per_dodi_8551_1 == true
 }
 
-status_r_cisc_rt_000320 := "Not_a_Finding" if r_cisc_rt_000320
+default na_r_cisc_rt_000320 := false
+
+na_r_cisc_rt_000320 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+}
+
+status_r_cisc_rt_000320 := "Not_Applicable" if na_r_cisc_rt_000320
+
+else := "Not_a_Finding" if r_cisc_rt_000320
 
 else := "Open"
 
-detail_r_cisc_rt_000320 := "CISC-RT-000320: Not_a_Finding" if r_cisc_rt_000320
+detail_r_cisc_rt_000320 := "CISC-RT-000320: Not_Applicable — external (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000320
+
+else := "CISC-RT-000320: Not_a_Finding" if r_cisc_rt_000320
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000320", concat(", ", missing_r_cisc_rt_000320)]) if count(missing_r_cisc_rt_000320) > 0
 
@@ -1870,17 +2114,33 @@ r_cisc_rt_000330 if {
 	count(missing_r_cisc_rt_000330) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	names := _decl("external_interfaces")
 	every n in names {
 		_acl_defined(_intf_acl(_intf_key(n), "in"))
 	}
 }
 
-status_r_cisc_rt_000330 := "Not_a_Finding" if r_cisc_rt_000330
+default na_r_cisc_rt_000330 := false
+
+na_r_cisc_rt_000330 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+}
+
+status_r_cisc_rt_000330 := "Not_Applicable" if na_r_cisc_rt_000330
+
+else := "Not_a_Finding" if r_cisc_rt_000330
 
 else := "Open"
 
-detail_r_cisc_rt_000330 := "CISC-RT-000330: Not_a_Finding" if r_cisc_rt_000330
+detail_r_cisc_rt_000330 := "CISC-RT-000330: Not_Applicable — external (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000330
+
+else := "CISC-RT-000330: Not_a_Finding" if r_cisc_rt_000330
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000330", concat(", ", missing_r_cisc_rt_000330)]) if count(missing_r_cisc_rt_000330) > 0
 
@@ -1905,17 +2165,33 @@ r_cisc_rt_000340 if {
 	count(missing_r_cisc_rt_000340) == 0
 	_cfg_lines
 	_secs
+	count(_decl("internal_interfaces")) > 0
 	names := _decl("internal_interfaces")
 	every n in names {
 		_acl_defined(_intf_acl(_intf_key(n), "in"))
 	}
 }
 
-status_r_cisc_rt_000340 := "Not_a_Finding" if r_cisc_rt_000340
+default na_r_cisc_rt_000340 := false
+
+na_r_cisc_rt_000340 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "internal_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("internal_interfaces")) == 0
+}
+
+status_r_cisc_rt_000340 := "Not_Applicable" if na_r_cisc_rt_000340
+
+else := "Not_a_Finding" if r_cisc_rt_000340
 
 else := "Open"
 
-detail_r_cisc_rt_000340 := "CISC-RT-000340: Not_a_Finding" if r_cisc_rt_000340
+detail_r_cisc_rt_000340 := "CISC-RT-000340: Not_Applicable — internal (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000340
+
+else := "CISC-RT-000340: Not_a_Finding" if r_cisc_rt_000340
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000340", concat(", ", missing_r_cisc_rt_000340)]) if count(missing_r_cisc_rt_000340) > 0
 
@@ -1971,6 +2247,7 @@ r_cisc_rt_000360 if {
 	count(missing_r_cisc_rt_000360) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	_top_none(`^feature lldp$`)
 }
 
@@ -1978,14 +2255,30 @@ r_cisc_rt_000360 if {
 	count(missing_r_cisc_rt_000360) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	_decl_intfs_have("external_interfaces", `^no lldp transmit$`)
 }
 
-status_r_cisc_rt_000360 := "Not_a_Finding" if r_cisc_rt_000360
+default na_r_cisc_rt_000360 := false
+
+na_r_cisc_rt_000360 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+}
+
+status_r_cisc_rt_000360 := "Not_Applicable" if na_r_cisc_rt_000360
+
+else := "Not_a_Finding" if r_cisc_rt_000360
 
 else := "Open"
 
-detail_r_cisc_rt_000360 := "CISC-RT-000360: Not_a_Finding" if r_cisc_rt_000360
+detail_r_cisc_rt_000360 := "CISC-RT-000360: Not_Applicable — external (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000360
+
+else := "CISC-RT-000360: Not_a_Finding" if r_cisc_rt_000360
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000360", concat(", ", missing_r_cisc_rt_000360)]) if count(missing_r_cisc_rt_000360) > 0
 
@@ -2010,6 +2303,7 @@ r_cisc_rt_000370 if {
 	count(missing_r_cisc_rt_000370) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	_top_has(`^no cdp enable$`)
 }
 
@@ -2017,14 +2311,30 @@ r_cisc_rt_000370 if {
 	count(missing_r_cisc_rt_000370) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	_decl_intfs_have("external_interfaces", `^no cdp enable$`)
 }
 
-status_r_cisc_rt_000370 := "Not_a_Finding" if r_cisc_rt_000370
+default na_r_cisc_rt_000370 := false
+
+na_r_cisc_rt_000370 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+}
+
+status_r_cisc_rt_000370 := "Not_Applicable" if na_r_cisc_rt_000370
+
+else := "Not_a_Finding" if r_cisc_rt_000370
 
 else := "Open"
 
-detail_r_cisc_rt_000370 := "CISC-RT-000370: Not_a_Finding" if r_cisc_rt_000370
+detail_r_cisc_rt_000370 := "CISC-RT-000370: Not_Applicable — external (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000370
+
+else := "CISC-RT-000370: Not_a_Finding" if r_cisc_rt_000370
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000370", concat(", ", missing_r_cisc_rt_000370)]) if count(missing_r_cisc_rt_000370) > 0
 
@@ -2049,14 +2359,30 @@ r_cisc_rt_000380 if {
 	count(missing_r_cisc_rt_000380) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	_decl_intfs_lack("external_interfaces", `^ip proxy-arp$`)
 }
 
-status_r_cisc_rt_000380 := "Not_a_Finding" if r_cisc_rt_000380
+default na_r_cisc_rt_000380 := false
+
+na_r_cisc_rt_000380 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+}
+
+status_r_cisc_rt_000380 := "Not_Applicable" if na_r_cisc_rt_000380
+
+else := "Not_a_Finding" if r_cisc_rt_000380
 
 else := "Open"
 
-detail_r_cisc_rt_000380 := "CISC-RT-000380: Not_a_Finding" if r_cisc_rt_000380
+detail_r_cisc_rt_000380 := "CISC-RT-000380: Not_Applicable — external (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000380
+
+else := "CISC-RT-000380: Not_a_Finding" if r_cisc_rt_000380
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000380", concat(", ", missing_r_cisc_rt_000380)]) if count(missing_r_cisc_rt_000380) > 0
 
@@ -2081,6 +2407,7 @@ r_cisc_rt_000390 if {
 	count(missing_r_cisc_rt_000390) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	names := _decl("external_interfaces")
 	every n in names {
 		k := _intf_key(n)
@@ -2088,11 +2415,26 @@ r_cisc_rt_000390 if {
 	}
 }
 
-status_r_cisc_rt_000390 := "Not_a_Finding" if r_cisc_rt_000390
+default na_r_cisc_rt_000390 := false
+
+na_r_cisc_rt_000390 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+}
+
+status_r_cisc_rt_000390 := "Not_Applicable" if na_r_cisc_rt_000390
+
+else := "Not_a_Finding" if r_cisc_rt_000390
 
 else := "Open"
 
-detail_r_cisc_rt_000390 := "CISC-RT-000390: Not_a_Finding" if r_cisc_rt_000390
+detail_r_cisc_rt_000390 := "CISC-RT-000390: Not_Applicable — external (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000390
+
+else := "CISC-RT-000390: Not_a_Finding" if r_cisc_rt_000390
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000390", concat(", ", missing_r_cisc_rt_000390)]) if count(missing_r_cisc_rt_000390) > 0
 
@@ -2117,6 +2459,7 @@ r_cisc_rt_000391 if {
 	count(missing_r_cisc_rt_000391) == 0
 	_cfg_lines
 	_secs
+	count(_decl("external_interfaces")) > 0
 	names := _decl("external_interfaces")
 	every n in names {
 		k := _intf_key(n)
@@ -2124,11 +2467,26 @@ r_cisc_rt_000391 if {
 	}
 }
 
-status_r_cisc_rt_000391 := "Not_a_Finding" if r_cisc_rt_000391
+default na_r_cisc_rt_000391 := false
+
+na_r_cisc_rt_000391 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "external_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("external_interfaces")) == 0
+}
+
+status_r_cisc_rt_000391 := "Not_Applicable" if na_r_cisc_rt_000391
+
+else := "Not_a_Finding" if r_cisc_rt_000391
 
 else := "Open"
 
-detail_r_cisc_rt_000391 := "CISC-RT-000391: Not_a_Finding" if r_cisc_rt_000391
+detail_r_cisc_rt_000391 := "CISC-RT-000391: Not_Applicable — external (perimeter) interface not configured: requirement not applicable" if na_r_cisc_rt_000391
+
+else := "CISC-RT-000391: Not_a_Finding" if r_cisc_rt_000391
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000391", concat(", ", missing_r_cisc_rt_000391)]) if count(missing_r_cisc_rt_000391) > 0
 
@@ -2203,16 +2561,31 @@ r_cisc_rt_000470 if {
 	count(missing_r_cisc_rt_000470) == 0
 	_cfg_lines
 	_secs
+	_top_has(`^router bgp `)
 	every k in _sec_keys(`^router bgp `) {
 		_kid_none(k, `^disable-connected-check$`)
 	}
 }
 
-status_r_cisc_rt_000470 := "Not_a_Finding" if r_cisc_rt_000470
+default na_r_cisc_rt_000470 := false
+
+na_r_cisc_rt_000470 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	_no_bgp
+}
+
+status_r_cisc_rt_000470 := "Not_Applicable" if na_r_cisc_rt_000470
+
+else := "Not_a_Finding" if r_cisc_rt_000470
 
 else := "Open"
 
-detail_r_cisc_rt_000470 := "CISC-RT-000470: Not_a_Finding" if r_cisc_rt_000470
+detail_r_cisc_rt_000470 := "CISC-RT-000470: Not_Applicable — BGP not configured: requirement not applicable" if na_r_cisc_rt_000470
+
+else := "CISC-RT-000470: Not_a_Finding" if r_cisc_rt_000470
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000470", concat(", ", missing_r_cisc_rt_000470)]) if count(missing_r_cisc_rt_000470) > 0
 
@@ -2267,14 +2640,30 @@ r_cisc_rt_000490 if {
 	count(missing_r_cisc_rt_000490) == 0
 	_cfg_lines
 	_secs
+	count(_ebgp) > 0
 	_ebgp_filters("in", ["0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8", "169.254.0.0/16", "172.16.0.0/12", "192.0.2.0/24", "192.88.99.0/24", "192.168.0.0/16", "198.18.0.0/15", "198.51.100.0/24", "203.0.113.0/24", "224.0.0.0/4", "240.0.0.0/4"])
 }
 
-status_r_cisc_rt_000490 := "Not_a_Finding" if r_cisc_rt_000490
+default na_r_cisc_rt_000490 := false
+
+na_r_cisc_rt_000490 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	_bgp_readable
+	count(_ebgp) == 0
+}
+
+status_r_cisc_rt_000490 := "Not_Applicable" if na_r_cisc_rt_000490
+
+else := "Not_a_Finding" if r_cisc_rt_000490
 
 else := "Open"
 
-detail_r_cisc_rt_000490 := "CISC-RT-000490: Not_a_Finding" if r_cisc_rt_000490
+detail_r_cisc_rt_000490 := "CISC-RT-000490: Not_Applicable — eBGP peer not configured: requirement not applicable" if na_r_cisc_rt_000490
+
+else := "CISC-RT-000490: Not_a_Finding" if r_cisc_rt_000490
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000490", concat(", ", missing_r_cisc_rt_000490)]) if count(missing_r_cisc_rt_000490) > 0
 
@@ -2299,14 +2688,30 @@ r_cisc_rt_000500 if {
 	count(missing_r_cisc_rt_000500) == 0
 	_cfg_lines
 	_secs
+	count(_ebgp) > 0
 	_ebgp_filters("in", _decl("local_as_prefixes"))
 }
 
-status_r_cisc_rt_000500 := "Not_a_Finding" if r_cisc_rt_000500
+default na_r_cisc_rt_000500 := false
+
+na_r_cisc_rt_000500 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	_bgp_readable
+	count(_ebgp) == 0
+}
+
+status_r_cisc_rt_000500 := "Not_Applicable" if na_r_cisc_rt_000500
+
+else := "Not_a_Finding" if r_cisc_rt_000500
 
 else := "Open"
 
-detail_r_cisc_rt_000500 := "CISC-RT-000500: Not_a_Finding" if r_cisc_rt_000500
+detail_r_cisc_rt_000500 := "CISC-RT-000500: Not_Applicable — eBGP peer not configured: requirement not applicable" if na_r_cisc_rt_000500
+
+else := "CISC-RT-000500: Not_a_Finding" if r_cisc_rt_000500
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000500", concat(", ", missing_r_cisc_rt_000500)]) if count(missing_r_cisc_rt_000500) > 0
 
@@ -2331,6 +2736,7 @@ r_cisc_rt_000510 if {
 	count(missing_r_cisc_rt_000510) == 0
 	_cfg_lines
 	_secs
+	count(_decl("ce_bgp_neighbors")) > 0
 	ns := _ce_nbrs
 	every n in ns {
 		pls := _nbr_in_plists(n)
@@ -2343,11 +2749,26 @@ r_cisc_rt_000510 if {
 	input.attest.ce_inbound_prefix_lists_match_customer_allocations == true
 }
 
-status_r_cisc_rt_000510 := "Not_a_Finding" if r_cisc_rt_000510
+default na_r_cisc_rt_000510 := false
+
+na_r_cisc_rt_000510 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "ce_bgp_neighbors"])
+	_cfg_lines
+	_secs
+	count(_decl("ce_bgp_neighbors")) == 0
+}
+
+status_r_cisc_rt_000510 := "Not_Applicable" if na_r_cisc_rt_000510
+
+else := "Not_a_Finding" if r_cisc_rt_000510
 
 else := "Open"
 
-detail_r_cisc_rt_000510 := "CISC-RT-000510: Not_a_Finding" if r_cisc_rt_000510
+detail_r_cisc_rt_000510 := "CISC-RT-000510: Not_Applicable — CE BGP neighbor not configured: requirement not applicable" if na_r_cisc_rt_000510
+
+else := "CISC-RT-000510: Not_a_Finding" if r_cisc_rt_000510
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000510", concat(", ", missing_r_cisc_rt_000510)]) if count(missing_r_cisc_rt_000510) > 0
 
@@ -2372,6 +2793,7 @@ r_cisc_rt_000520 if {
 	count(missing_r_cisc_rt_000520) == 0
 	_cfg_lines
 	_secs
+	count(_decl("ce_bgp_neighbors")) > 0
 	ns := _ce_nbrs
 	every n in ns {
 		fs := _nbr_filter_lines(n, "out")
@@ -2383,11 +2805,26 @@ r_cisc_rt_000520 if {
 	input.attest.ce_outbound_prefix_lists_customer_and_local_as_only == true
 }
 
-status_r_cisc_rt_000520 := "Not_a_Finding" if r_cisc_rt_000520
+default na_r_cisc_rt_000520 := false
+
+na_r_cisc_rt_000520 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "ce_bgp_neighbors"])
+	_cfg_lines
+	_secs
+	count(_decl("ce_bgp_neighbors")) == 0
+}
+
+status_r_cisc_rt_000520 := "Not_Applicable" if na_r_cisc_rt_000520
+
+else := "Not_a_Finding" if r_cisc_rt_000520
 
 else := "Open"
 
-detail_r_cisc_rt_000520 := "CISC-RT-000520: Not_a_Finding" if r_cisc_rt_000520
+detail_r_cisc_rt_000520 := "CISC-RT-000520: Not_Applicable — CE BGP neighbor not configured: requirement not applicable" if na_r_cisc_rt_000520
+
+else := "CISC-RT-000520: Not_a_Finding" if r_cisc_rt_000520
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000520", concat(", ", missing_r_cisc_rt_000520)]) if count(missing_r_cisc_rt_000520) > 0
 
@@ -2412,14 +2849,30 @@ r_cisc_rt_000530 if {
 	count(missing_r_cisc_rt_000530) == 0
 	_cfg_lines
 	_secs
+	count(_ebgp) > 0
 	_ebgp_filters("out", _decl("core_prefixes"))
 }
 
-status_r_cisc_rt_000530 := "Not_a_Finding" if r_cisc_rt_000530
+default na_r_cisc_rt_000530 := false
+
+na_r_cisc_rt_000530 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	_bgp_readable
+	count(_ebgp) == 0
+}
+
+status_r_cisc_rt_000530 := "Not_Applicable" if na_r_cisc_rt_000530
+
+else := "Not_a_Finding" if r_cisc_rt_000530
 
 else := "Open"
 
-detail_r_cisc_rt_000530 := "CISC-RT-000530: Not_a_Finding" if r_cisc_rt_000530
+detail_r_cisc_rt_000530 := "CISC-RT-000530: Not_Applicable — eBGP peer not configured: requirement not applicable" if na_r_cisc_rt_000530
+
+else := "CISC-RT-000530: Not_a_Finding" if r_cisc_rt_000530
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000530", concat(", ", missing_r_cisc_rt_000530)]) if count(missing_r_cisc_rt_000530) > 0
 
@@ -2444,16 +2897,31 @@ r_cisc_rt_000540 if {
 	count(missing_r_cisc_rt_000540) == 0
 	_cfg_lines
 	_secs
+	_top_has(`^router bgp `)
 	every k in _sec_keys(`^router bgp `) {
 		_kid_none(k, `^no enforce-first-as$`)
 	}
 }
 
-status_r_cisc_rt_000540 := "Not_a_Finding" if r_cisc_rt_000540
+default na_r_cisc_rt_000540 := false
+
+na_r_cisc_rt_000540 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	_no_bgp
+}
+
+status_r_cisc_rt_000540 := "Not_Applicable" if na_r_cisc_rt_000540
+
+else := "Not_a_Finding" if r_cisc_rt_000540
 
 else := "Open"
 
-detail_r_cisc_rt_000540 := "CISC-RT-000540: Not_a_Finding" if r_cisc_rt_000540
+detail_r_cisc_rt_000540 := "CISC-RT-000540: Not_Applicable — BGP not configured: requirement not applicable" if na_r_cisc_rt_000540
+
+else := "CISC-RT-000540: Not_a_Finding" if r_cisc_rt_000540
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000540", concat(", ", missing_r_cisc_rt_000540)]) if count(missing_r_cisc_rt_000540) > 0
 
@@ -2478,6 +2946,7 @@ r_cisc_rt_000550 if {
 	count(missing_r_cisc_rt_000550) == 0
 	_cfg_lines
 	_secs
+	count(_decl("ce_bgp_neighbors")) > 0
 	ns := _ce_nbrs
 	every n in ns {
 		fl := _cap(`^filter-list (\S+) in$`, _kids_matching(_af(n), `^filter-list \S+ in$`)[0])
@@ -2487,11 +2956,26 @@ r_cisc_rt_000550 if {
 	}
 }
 
-status_r_cisc_rt_000550 := "Not_a_Finding" if r_cisc_rt_000550
+default na_r_cisc_rt_000550 := false
+
+na_r_cisc_rt_000550 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "ce_bgp_neighbors"])
+	_cfg_lines
+	_secs
+	count(_decl("ce_bgp_neighbors")) == 0
+}
+
+status_r_cisc_rt_000550 := "Not_Applicable" if na_r_cisc_rt_000550
+
+else := "Not_a_Finding" if r_cisc_rt_000550
 
 else := "Open"
 
-detail_r_cisc_rt_000550 := "CISC-RT-000550: Not_a_Finding" if r_cisc_rt_000550
+detail_r_cisc_rt_000550 := "CISC-RT-000550: Not_Applicable — CE BGP neighbor not configured: requirement not applicable" if na_r_cisc_rt_000550
+
+else := "CISC-RT-000550: Not_a_Finding" if r_cisc_rt_000550
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000550", concat(", ", missing_r_cisc_rt_000550)]) if count(missing_r_cisc_rt_000550) > 0
 
@@ -2516,6 +3000,7 @@ r_cisc_rt_000560 if {
 	count(missing_r_cisc_rt_000560) == 0
 	_cfg_lines
 	_secs
+	count(_ebgp) > 0
 	_bgp_readable
 	every n in _ebgp {
 		c := _kids_matching(_af(n), `^maximum-prefix [0-9]+`)
@@ -2524,11 +3009,26 @@ r_cisc_rt_000560 if {
 	}
 }
 
-status_r_cisc_rt_000560 := "Not_a_Finding" if r_cisc_rt_000560
+default na_r_cisc_rt_000560 := false
+
+na_r_cisc_rt_000560 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	_bgp_readable
+	count(_ebgp) == 0
+}
+
+status_r_cisc_rt_000560 := "Not_Applicable" if na_r_cisc_rt_000560
+
+else := "Not_a_Finding" if r_cisc_rt_000560
 
 else := "Open"
 
-detail_r_cisc_rt_000560 := "CISC-RT-000560: Not_a_Finding" if r_cisc_rt_000560
+detail_r_cisc_rt_000560 := "CISC-RT-000560: Not_Applicable — eBGP peer not configured: requirement not applicable" if na_r_cisc_rt_000560
+
+else := "CISC-RT-000560: Not_a_Finding" if r_cisc_rt_000560
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000560", concat(", ", missing_r_cisc_rt_000560)]) if count(missing_r_cisc_rt_000560) > 0
 
@@ -2553,6 +3053,7 @@ r_cisc_rt_000570 if {
 	count(missing_r_cisc_rt_000570) == 0
 	_cfg_lines
 	_secs
+	count(_ebgp) > 0
 	_bgp_readable
 	every n in _ebgp {
 		pls := _nbr_in_plists(n)
@@ -2563,11 +3064,26 @@ r_cisc_rt_000570 if {
 	}
 }
 
-status_r_cisc_rt_000570 := "Not_a_Finding" if r_cisc_rt_000570
+default na_r_cisc_rt_000570 := false
+
+na_r_cisc_rt_000570 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	_bgp_readable
+	count(_ebgp) == 0
+}
+
+status_r_cisc_rt_000570 := "Not_Applicable" if na_r_cisc_rt_000570
+
+else := "Not_a_Finding" if r_cisc_rt_000570
 
 else := "Open"
 
-detail_r_cisc_rt_000570 := "CISC-RT-000570: Not_a_Finding" if r_cisc_rt_000570
+detail_r_cisc_rt_000570 := "CISC-RT-000570: Not_Applicable — eBGP peer not configured: requirement not applicable" if na_r_cisc_rt_000570
+
+else := "CISC-RT-000570: Not_a_Finding" if r_cisc_rt_000570
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000570", concat(", ", missing_r_cisc_rt_000570)]) if count(missing_r_cisc_rt_000570) > 0
 
@@ -2628,13 +3144,7 @@ r_cisc_rt_000590 if {
 	count(missing_r_cisc_rt_000590) == 0
 	_cfg_lines
 	_secs
-	not _mpls_ldp
-}
-
-r_cisc_rt_000590 if {
-	count(missing_r_cisc_rt_000590) == 0
-	_cfg_lines
-	_secs
+	_mpls_ldp
 	_mpls_ldp
 	_loopback_with_ip
 	_kid_none("mpls ldp configuration", `^router-id `)
@@ -2645,15 +3155,30 @@ r_cisc_rt_000590 if {
 	_cfg_lines
 	_secs
 	_mpls_ldp
+	_mpls_ldp
 	_loopback_with_ip
 	_kid_has("mpls ldp configuration", `(?i)^router-id (lo|loopback)[0-9]+( force)?$`)
 }
 
-status_r_cisc_rt_000590 := "Not_a_Finding" if r_cisc_rt_000590
+default na_r_cisc_rt_000590 := false
+
+na_r_cisc_rt_000590 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	not _mpls_ldp
+}
+
+status_r_cisc_rt_000590 := "Not_Applicable" if na_r_cisc_rt_000590
+
+else := "Not_a_Finding" if r_cisc_rt_000590
 
 else := "Open"
 
-detail_r_cisc_rt_000590 := "CISC-RT-000590: Not_a_Finding" if r_cisc_rt_000590
+detail_r_cisc_rt_000590 := "CISC-RT-000590: Not_Applicable — MPLS LDP not configured: requirement not applicable" if na_r_cisc_rt_000590
+
+else := "CISC-RT-000590: Not_a_Finding" if r_cisc_rt_000590
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000590", concat(", ", missing_r_cisc_rt_000590)]) if count(missing_r_cisc_rt_000590) > 0
 
@@ -2678,13 +3203,7 @@ r_cisc_rt_000600 if {
 	count(missing_r_cisc_rt_000600) == 0
 	_cfg_lines
 	_secs
-	not _mpls_ldp
-}
-
-r_cisc_rt_000600 if {
-	count(missing_r_cisc_rt_000600) == 0
-	_cfg_lines
-	_secs
+	_mpls_ldp
 	_mpls_ldp
 	ks := _sec_keys(`^router (ospf|isis)( \S+)?$`)
 	every k in ks {
@@ -2692,11 +3211,25 @@ r_cisc_rt_000600 if {
 	}
 }
 
-status_r_cisc_rt_000600 := "Not_a_Finding" if r_cisc_rt_000600
+default na_r_cisc_rt_000600 := false
+
+na_r_cisc_rt_000600 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	not _mpls_ldp
+}
+
+status_r_cisc_rt_000600 := "Not_Applicable" if na_r_cisc_rt_000600
+
+else := "Not_a_Finding" if r_cisc_rt_000600
 
 else := "Open"
 
-detail_r_cisc_rt_000600 := "CISC-RT-000600: Not_a_Finding" if r_cisc_rt_000600
+detail_r_cisc_rt_000600 := "CISC-RT-000600: Not_Applicable — MPLS LDP not configured: requirement not applicable" if na_r_cisc_rt_000600
+
+else := "CISC-RT-000600: Not_a_Finding" if r_cisc_rt_000600
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000600", concat(", ", missing_r_cisc_rt_000600)]) if count(missing_r_cisc_rt_000600) > 0
 
@@ -2721,21 +3254,29 @@ r_cisc_rt_000610 if {
 	count(missing_r_cisc_rt_000610) == 0
 	_cfg_lines
 	_secs
-	count(_intfs_with(`^mpls traffic-eng tunnels$`)) == 0
-}
-
-r_cisc_rt_000610 if {
-	count(missing_r_cisc_rt_000610) == 0
-	_cfg_lines
-	_secs
+	count(_intfs_with(`^mpls traffic-eng tunnels$`)) > 0
 	_kid_has("ip rsvp", `^signaling refresh reduction`)
 }
 
-status_r_cisc_rt_000610 := "Not_a_Finding" if r_cisc_rt_000610
+default na_r_cisc_rt_000610 := false
+
+na_r_cisc_rt_000610 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_intfs_with(`^mpls traffic-eng tunnels$`)) == 0
+}
+
+status_r_cisc_rt_000610 := "Not_Applicable" if na_r_cisc_rt_000610
+
+else := "Not_a_Finding" if r_cisc_rt_000610
 
 else := "Open"
 
-detail_r_cisc_rt_000610 := "CISC-RT-000610: Not_a_Finding" if r_cisc_rt_000610
+detail_r_cisc_rt_000610 := "CISC-RT-000610: Not_Applicable — MPLS RSVP-TE not configured: requirement not applicable" if na_r_cisc_rt_000610
+
+else := "CISC-RT-000610: Not_a_Finding" if r_cisc_rt_000610
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000610", concat(", ", missing_r_cisc_rt_000610)]) if count(missing_r_cisc_rt_000610) > 0
 
@@ -2760,21 +3301,29 @@ r_cisc_rt_000620 if {
 	count(missing_r_cisc_rt_000620) == 0
 	_cfg_lines
 	_secs
-	not _mpls
-}
-
-r_cisc_rt_000620 if {
-	count(missing_r_cisc_rt_000620) == 0
-	_cfg_lines
-	_secs
+	_mpls
 	_top_has(`^no mpls ip propagate-ttl( (forwarded|local))?$`)
 }
 
-status_r_cisc_rt_000620 := "Not_a_Finding" if r_cisc_rt_000620
+default na_r_cisc_rt_000620 := false
+
+na_r_cisc_rt_000620 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	not _mpls
+}
+
+status_r_cisc_rt_000620 := "Not_Applicable" if na_r_cisc_rt_000620
+
+else := "Not_a_Finding" if r_cisc_rt_000620
 
 else := "Open"
 
-detail_r_cisc_rt_000620 := "CISC-RT-000620: Not_a_Finding" if r_cisc_rt_000620
+detail_r_cisc_rt_000620 := "CISC-RT-000620: Not_Applicable — MPLS not configured: requirement not applicable" if na_r_cisc_rt_000620
+
+else := "CISC-RT-000620: Not_a_Finding" if r_cisc_rt_000620
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000620", concat(", ", missing_r_cisc_rt_000620)]) if count(missing_r_cisc_rt_000620) > 0
 
@@ -2799,6 +3348,7 @@ r_cisc_rt_000630 if {
 	count(missing_r_cisc_rt_000630) == 0
 	_cfg_lines
 	_secs
+	count(_vrfs) > 0
 	m := _decl_obj("ce_interface_vrfs")
 	count(m) > 0
 	every n, v in m {
@@ -2806,20 +3356,25 @@ r_cisc_rt_000630 if {
 	}
 }
 
-r_cisc_rt_000630 if {
-	count(missing_r_cisc_rt_000630) == 0
+default na_r_cisc_rt_000630 := false
+
+na_r_cisc_rt_000630 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
 	_cfg_lines
 	_secs
-	m := _decl_obj("ce_interface_vrfs")
-	count(m) == 0
 	count(_vrfs) == 0
 }
 
-status_r_cisc_rt_000630 := "Not_a_Finding" if r_cisc_rt_000630
+status_r_cisc_rt_000630 := "Not_Applicable" if na_r_cisc_rt_000630
+
+else := "Not_a_Finding" if r_cisc_rt_000630
 
 else := "Open"
 
-detail_r_cisc_rt_000630 := "CISC-RT-000630: Not_a_Finding" if r_cisc_rt_000630
+detail_r_cisc_rt_000630 := "CISC-RT-000630: Not_Applicable — VRF not configured: requirement not applicable" if na_r_cisc_rt_000630
+
+else := "CISC-RT-000630: Not_a_Finding" if r_cisc_rt_000630
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000630", concat(", ", missing_r_cisc_rt_000630)]) if count(missing_r_cisc_rt_000630) > 0
 
@@ -2844,6 +3399,7 @@ r_cisc_rt_000640 if {
 	count(missing_r_cisc_rt_000640) == 0
 	_cfg_lines
 	_secs
+	count(_vrfs) > 0
 	m := _decl_obj("vrf_route_targets")
 	every v in _vrfs {
 		m[v]
@@ -2854,11 +3410,25 @@ r_cisc_rt_000640 if {
 	}
 }
 
-status_r_cisc_rt_000640 := "Not_a_Finding" if r_cisc_rt_000640
+default na_r_cisc_rt_000640 := false
+
+na_r_cisc_rt_000640 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_vrfs) == 0
+}
+
+status_r_cisc_rt_000640 := "Not_Applicable" if na_r_cisc_rt_000640
+
+else := "Not_a_Finding" if r_cisc_rt_000640
 
 else := "Open"
 
-detail_r_cisc_rt_000640 := "CISC-RT-000640: Not_a_Finding" if r_cisc_rt_000640
+detail_r_cisc_rt_000640 := "CISC-RT-000640: Not_Applicable — VRF not configured: requirement not applicable" if na_r_cisc_rt_000640
+
+else := "CISC-RT-000640: Not_a_Finding" if r_cisc_rt_000640
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000640", concat(", ", missing_r_cisc_rt_000640)]) if count(missing_r_cisc_rt_000640) > 0
 
@@ -2893,6 +3463,7 @@ default na_r_cisc_rt_000650 := false
 
 na_r_cisc_rt_000650 if {
 	_collected(["config", "lines"])
+	_cfg_lines
 	_top_none(`^feature mpls l3vpn$`)
 }
 
@@ -2962,6 +3533,7 @@ r_cisc_rt_000670 if {
 	count(missing_r_cisc_rt_000670) == 0
 	_cfg_lines
 	_secs
+	count(_xconnects) > 0
 	m := _decl_obj("vpws_vcids")
 	every x in _xconnects {
 		pws := [trim_prefix(c, "member ") | some c in _kids(concat(" ", ["l2vpn xconnect context", x])); regex.match(`^member (?i)pseudowire[0-9]+$`, c)]
@@ -2973,11 +3545,25 @@ r_cisc_rt_000670 if {
 	input.attest.vpws_vcids_match_remote_pe == true
 }
 
-status_r_cisc_rt_000670 := "Not_a_Finding" if r_cisc_rt_000670
+default na_r_cisc_rt_000670 := false
+
+na_r_cisc_rt_000670 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_xconnects) == 0
+}
+
+status_r_cisc_rt_000670 := "Not_Applicable" if na_r_cisc_rt_000670
+
+else := "Not_a_Finding" if r_cisc_rt_000670
 
 else := "Open"
 
-detail_r_cisc_rt_000670 := "CISC-RT-000670: Not_a_Finding" if r_cisc_rt_000670
+detail_r_cisc_rt_000670 := "CISC-RT-000670: Not_Applicable — VPWS (l2vpn xconnect) not configured: requirement not applicable" if na_r_cisc_rt_000670
+
+else := "CISC-RT-000670: Not_a_Finding" if r_cisc_rt_000670
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000670", concat(", ", missing_r_cisc_rt_000670)]) if count(missing_r_cisc_rt_000670) > 0
 
@@ -3002,6 +3588,7 @@ r_cisc_rt_000680 if {
 	count(missing_r_cisc_rt_000680) == 0
 	_cfg_lines
 	_secs
+	count(_vfis) > 0
 	m := _decl_obj("vpls_vpn_ids")
 	every v in _vfis {
 		_kid_has(concat(" ", ["l2vpn vfi context", v]), sprintf(`^vpn id %v$`, [m[v]]))
@@ -3012,11 +3599,25 @@ r_cisc_rt_000680 if {
 	}
 }
 
-status_r_cisc_rt_000680 := "Not_a_Finding" if r_cisc_rt_000680
+default na_r_cisc_rt_000680 := false
+
+na_r_cisc_rt_000680 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_vfis) == 0
+}
+
+status_r_cisc_rt_000680 := "Not_Applicable" if na_r_cisc_rt_000680
+
+else := "Not_a_Finding" if r_cisc_rt_000680
 
 else := "Open"
 
-detail_r_cisc_rt_000680 := "CISC-RT-000680: Not_a_Finding" if r_cisc_rt_000680
+detail_r_cisc_rt_000680 := "CISC-RT-000680: Not_Applicable — VPLS (l2vpn vfi) not configured: requirement not applicable" if na_r_cisc_rt_000680
+
+else := "CISC-RT-000680: Not_a_Finding" if r_cisc_rt_000680
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000680", concat(", ", missing_r_cisc_rt_000680)]) if count(missing_r_cisc_rt_000680) > 0
 
@@ -3041,17 +3642,33 @@ r_cisc_rt_000700 if {
 	count(missing_r_cisc_rt_000700) == 0
 	_cfg_lines
 	_secs
+	count(_decl("vpls_ce_interfaces")) > 0
 	names := _decl("vpls_ce_interfaces")
 	every n in names {
 		_nx_storm_ok(_intf_key(n))
 	}
 }
 
-status_r_cisc_rt_000700 := "Not_a_Finding" if r_cisc_rt_000700
+default na_r_cisc_rt_000700 := false
+
+na_r_cisc_rt_000700 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "vpls_ce_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("vpls_ce_interfaces")) == 0
+}
+
+status_r_cisc_rt_000700 := "Not_Applicable" if na_r_cisc_rt_000700
+
+else := "Not_a_Finding" if r_cisc_rt_000700
 
 else := "Open"
 
-detail_r_cisc_rt_000700 := "CISC-RT-000700: Not_a_Finding" if r_cisc_rt_000700
+detail_r_cisc_rt_000700 := "CISC-RT-000700: Not_Applicable — VPLS CE-facing interface not configured: requirement not applicable" if na_r_cisc_rt_000700
+
+else := "CISC-RT-000700: Not_a_Finding" if r_cisc_rt_000700
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000700", concat(", ", missing_r_cisc_rt_000700)]) if count(missing_r_cisc_rt_000700) > 0
 
@@ -3076,17 +3693,32 @@ r_cisc_rt_000710 if {
 	count(missing_r_cisc_rt_000710) == 0
 	_cfg_lines
 	_secs
+	count(_vpls_bds) > 0
 	_top_none(`^no ip igmp snooping$`)
 	every k in _sec_keys(`^bridge-domain [0-9]+$`) {
 		_kid_none(k, `^no ip igmp snooping$`)
 	}
 }
 
-status_r_cisc_rt_000710 := "Not_a_Finding" if r_cisc_rt_000710
+default na_r_cisc_rt_000710 := false
+
+na_r_cisc_rt_000710 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_vpls_bds) == 0
+}
+
+status_r_cisc_rt_000710 := "Not_Applicable" if na_r_cisc_rt_000710
+
+else := "Not_a_Finding" if r_cisc_rt_000710
 
 else := "Open"
 
-detail_r_cisc_rt_000710 := "CISC-RT-000710: Not_a_Finding" if r_cisc_rt_000710
+detail_r_cisc_rt_000710 := "CISC-RT-000710: Not_Applicable — VPLS bridge domain not configured: requirement not applicable" if na_r_cisc_rt_000710
+
+else := "CISC-RT-000710: Not_a_Finding" if r_cisc_rt_000710
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000710", concat(", ", missing_r_cisc_rt_000710)]) if count(missing_r_cisc_rt_000710) > 0
 
@@ -3111,6 +3743,7 @@ r_cisc_rt_000720 if {
 	count(missing_r_cisc_rt_000720) == 0
 	_cfg_lines
 	_secs
+	count(_vpls_bds) > 0
 	every k in _sec_keys(`^bridge-domain [0-9]+$`) {
 		cs := _kids_matching(k, `^mac limit maximum addresses [0-9]+$`)
 		count(cs) == 1
@@ -3118,11 +3751,25 @@ r_cisc_rt_000720 if {
 	}
 }
 
-status_r_cisc_rt_000720 := "Not_a_Finding" if r_cisc_rt_000720
+default na_r_cisc_rt_000720 := false
+
+na_r_cisc_rt_000720 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_vpls_bds) == 0
+}
+
+status_r_cisc_rt_000720 := "Not_Applicable" if na_r_cisc_rt_000720
+
+else := "Not_a_Finding" if r_cisc_rt_000720
 
 else := "Open"
 
-detail_r_cisc_rt_000720 := "CISC-RT-000720: Not_a_Finding" if r_cisc_rt_000720
+detail_r_cisc_rt_000720 := "CISC-RT-000720: Not_Applicable — VPLS bridge domain not configured: requirement not applicable" if na_r_cisc_rt_000720
+
+else := "CISC-RT-000720: Not_a_Finding" if r_cisc_rt_000720
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000720", concat(", ", missing_r_cisc_rt_000720)]) if count(missing_r_cisc_rt_000720) > 0
 
@@ -3147,6 +3794,7 @@ r_cisc_rt_000730 if {
 	count(missing_r_cisc_rt_000730) == 0
 	_cfg_lines
 	_secs
+	count(_decl("ce_facing_interfaces")) > 0
 	ps := _decl("core_prefixes")
 	names := _decl("ce_facing_interfaces")
 	every n in names {
@@ -3157,11 +3805,26 @@ r_cisc_rt_000730 if {
 	}
 }
 
-status_r_cisc_rt_000730 := "Not_a_Finding" if r_cisc_rt_000730
+default na_r_cisc_rt_000730 := false
+
+na_r_cisc_rt_000730 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "ce_facing_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("ce_facing_interfaces")) == 0
+}
+
+status_r_cisc_rt_000730 := "Not_Applicable" if na_r_cisc_rt_000730
+
+else := "Not_a_Finding" if r_cisc_rt_000730
 
 else := "Open"
 
-detail_r_cisc_rt_000730 := "CISC-RT-000730: Not_a_Finding" if r_cisc_rt_000730
+detail_r_cisc_rt_000730 := "CISC-RT-000730: Not_Applicable — CE-facing interface not configured: requirement not applicable" if na_r_cisc_rt_000730
+
+else := "CISC-RT-000730: Not_a_Finding" if r_cisc_rt_000730
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000730", concat(", ", missing_r_cisc_rt_000730)]) if count(missing_r_cisc_rt_000730) > 0
 
@@ -3186,18 +3849,34 @@ r_cisc_rt_000740 if {
 	count(missing_r_cisc_rt_000740) == 0
 	_cfg_lines
 	_secs
+	count(_decl("ce_facing_interfaces")) > 0
 	names := _decl("ce_facing_interfaces")
 	every n in names {
 		k := _intf_key(n)
-		_kid_has(k, `^ip verify unicast source reachable-via any( allow-default)?$`)
+		_kid_has(k, `^ip verify unicast source reachable-via any$`)
 	}
 }
 
-status_r_cisc_rt_000740 := "Not_a_Finding" if r_cisc_rt_000740
+default na_r_cisc_rt_000740 := false
+
+na_r_cisc_rt_000740 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "ce_facing_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("ce_facing_interfaces")) == 0
+}
+
+status_r_cisc_rt_000740 := "Not_Applicable" if na_r_cisc_rt_000740
+
+else := "Not_a_Finding" if r_cisc_rt_000740
 
 else := "Open"
 
-detail_r_cisc_rt_000740 := "CISC-RT-000740: Not_a_Finding" if r_cisc_rt_000740
+detail_r_cisc_rt_000740 := "CISC-RT-000740: Not_Applicable — CE-facing interface not configured: requirement not applicable" if na_r_cisc_rt_000740
+
+else := "CISC-RT-000740: Not_a_Finding" if r_cisc_rt_000740
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000740", concat(", ", missing_r_cisc_rt_000740)]) if count(missing_r_cisc_rt_000740) > 0
 
@@ -3253,6 +3932,7 @@ r_cisc_rt_000760 if {
 	count(missing_r_cisc_rt_000760) == 0
 	_cfg_lines
 	_secs
+	count(_decl("qos_interfaces")) > 0
 	names := _decl("qos_interfaces")
 	every n in names {
 		_qos_policy_ok(_qos_out(_intf_key(n)))
@@ -3260,11 +3940,26 @@ r_cisc_rt_000760 if {
 	input.attest.qos_policy_per_gig_technical_profile == true
 }
 
-status_r_cisc_rt_000760 := "Not_a_Finding" if r_cisc_rt_000760
+default na_r_cisc_rt_000760 := false
+
+na_r_cisc_rt_000760 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "qos_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("qos_interfaces")) == 0
+}
+
+status_r_cisc_rt_000760 := "Not_Applicable" if na_r_cisc_rt_000760
+
+else := "Not_a_Finding" if r_cisc_rt_000760
 
 else := "Open"
 
-detail_r_cisc_rt_000760 := "CISC-RT-000760: Not_a_Finding" if r_cisc_rt_000760
+detail_r_cisc_rt_000760 := "CISC-RT-000760: Not_Applicable — QoS-governed interface not configured: requirement not applicable" if na_r_cisc_rt_000760
+
+else := "CISC-RT-000760: Not_a_Finding" if r_cisc_rt_000760
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000760", concat(", ", missing_r_cisc_rt_000760)]) if count(missing_r_cisc_rt_000760) > 0
 
@@ -3289,6 +3984,7 @@ r_cisc_rt_000770 if {
 	count(missing_r_cisc_rt_000770) == 0
 	_cfg_lines
 	_secs
+	count(_decl("qos_interfaces")) > 0
 	names := _decl("qos_interfaces")
 	every n in names {
 		_qos_policy_ok(_qos_out(_intf_key(n)))
@@ -3296,11 +3992,26 @@ r_cisc_rt_000770 if {
 	input.attest.qos_policy_per_gig_technical_profile == true
 }
 
-status_r_cisc_rt_000770 := "Not_a_Finding" if r_cisc_rt_000770
+default na_r_cisc_rt_000770 := false
+
+na_r_cisc_rt_000770 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "qos_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("qos_interfaces")) == 0
+}
+
+status_r_cisc_rt_000770 := "Not_Applicable" if na_r_cisc_rt_000770
+
+else := "Not_a_Finding" if r_cisc_rt_000770
 
 else := "Open"
 
-detail_r_cisc_rt_000770 := "CISC-RT-000770: Not_a_Finding" if r_cisc_rt_000770
+detail_r_cisc_rt_000770 := "CISC-RT-000770: Not_Applicable — QoS-governed interface not configured: requirement not applicable" if na_r_cisc_rt_000770
+
+else := "CISC-RT-000770: Not_a_Finding" if r_cisc_rt_000770
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000770", concat(", ", missing_r_cisc_rt_000770)]) if count(missing_r_cisc_rt_000770) > 0
 
@@ -3325,17 +4036,33 @@ r_cisc_rt_000780 if {
 	count(missing_r_cisc_rt_000780) == 0
 	_cfg_lines
 	_secs
+	count(_decl("qos_interfaces")) > 0
 	names := _decl("qos_interfaces")
 	every n in names {
 		_scavenger_low(_qos_out(_intf_key(n)))
 	}
 }
 
-status_r_cisc_rt_000780 := "Not_a_Finding" if r_cisc_rt_000780
+default na_r_cisc_rt_000780 := false
+
+na_r_cisc_rt_000780 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "qos_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("qos_interfaces")) == 0
+}
+
+status_r_cisc_rt_000780 := "Not_Applicable" if na_r_cisc_rt_000780
+
+else := "Not_a_Finding" if r_cisc_rt_000780
 
 else := "Open"
 
-detail_r_cisc_rt_000780 := "CISC-RT-000780: Not_a_Finding" if r_cisc_rt_000780
+detail_r_cisc_rt_000780 := "CISC-RT-000780: Not_Applicable — QoS-governed interface not configured: requirement not applicable" if na_r_cisc_rt_000780
+
+else := "CISC-RT-000780: Not_a_Finding" if r_cisc_rt_000780
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000780", concat(", ", missing_r_cisc_rt_000780)]) if count(missing_r_cisc_rt_000780) > 0
 
@@ -3395,16 +4122,31 @@ r_cisc_rt_000800 if {
 	count(missing_r_cisc_rt_000800) == 0
 	_cfg_lines
 	_secs
+	count(_pim_intfs) > 0
 	every h in _pim_intfs {
 		_kid_has(h, `^ip pim neighbor-policy (prefix-list )?\S+$`)
 	}
 }
 
-status_r_cisc_rt_000800 := "Not_a_Finding" if r_cisc_rt_000800
+default na_r_cisc_rt_000800 := false
+
+na_r_cisc_rt_000800 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_pim_intfs) == 0
+}
+
+status_r_cisc_rt_000800 := "Not_Applicable" if na_r_cisc_rt_000800
+
+else := "Not_a_Finding" if r_cisc_rt_000800
 
 else := "Open"
 
-detail_r_cisc_rt_000800 := "CISC-RT-000800: Not_a_Finding" if r_cisc_rt_000800
+detail_r_cisc_rt_000800 := "CISC-RT-000800: Not_Applicable — PIM not configured: requirement not applicable" if na_r_cisc_rt_000800
+
+else := "CISC-RT-000800: Not_a_Finding" if r_cisc_rt_000800
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000800", concat(", ", missing_r_cisc_rt_000800)]) if count(missing_r_cisc_rt_000800) > 0
 
@@ -3429,6 +4171,7 @@ r_cisc_rt_000810 if {
 	count(missing_r_cisc_rt_000810) == 0
 	_cfg_lines
 	_secs
+	count(_decl("multicast_boundary_interfaces")) > 0
 	names := _decl("multicast_boundary_interfaces")
 	every n in names {
 		k := _intf_key(n)
@@ -3438,11 +4181,26 @@ r_cisc_rt_000810 if {
 	}
 }
 
-status_r_cisc_rt_000810 := "Not_a_Finding" if r_cisc_rt_000810
+default na_r_cisc_rt_000810 := false
+
+na_r_cisc_rt_000810 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "multicast_boundary_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("multicast_boundary_interfaces")) == 0
+}
+
+status_r_cisc_rt_000810 := "Not_Applicable" if na_r_cisc_rt_000810
+
+else := "Not_a_Finding" if r_cisc_rt_000810
 
 else := "Open"
 
-detail_r_cisc_rt_000810 := "CISC-RT-000810: Not_a_Finding" if r_cisc_rt_000810
+detail_r_cisc_rt_000810 := "CISC-RT-000810: Not_Applicable — multicast boundary interface not configured: requirement not applicable" if na_r_cisc_rt_000810
+
+else := "CISC-RT-000810: Not_a_Finding" if r_cisc_rt_000810
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000810", concat(", ", missing_r_cisc_rt_000810)]) if count(missing_r_cisc_rt_000810) > 0
 
@@ -3467,24 +4225,33 @@ r_cisc_rt_000820 if {
 	count(missing_r_cisc_rt_000820) == 0
 	_cfg_lines
 	_secs
-	_decl_bool("multicast_rp") == false
-}
-
-r_cisc_rt_000820 if {
-	count(missing_r_cisc_rt_000820) == 0
-	_cfg_lines
-	_secs
+	_rp_role
 	_rp_role
 	rm := _cap(`^ip pim register-policy (\S+)$`, _top_matching(`^ip pim register-policy \S+$`)[0])
 	_route_map(rm)
 	_msdp_acls_ok
 }
 
-status_r_cisc_rt_000820 := "Not_a_Finding" if r_cisc_rt_000820
+default na_r_cisc_rt_000820 := false
+
+na_r_cisc_rt_000820 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "multicast_rp"])
+	_cfg_lines
+	_secs
+	_decl_bool("multicast_rp") == false
+}
+
+status_r_cisc_rt_000820 := "Not_Applicable" if na_r_cisc_rt_000820
+
+else := "Not_a_Finding" if r_cisc_rt_000820
 
 else := "Open"
 
-detail_r_cisc_rt_000820 := "CISC-RT-000820: Not_a_Finding" if r_cisc_rt_000820
+detail_r_cisc_rt_000820 := "CISC-RT-000820: Not_Applicable — multicast RP role (input.declared.multicast_rp false) not configured: requirement not applicable" if na_r_cisc_rt_000820
+
+else := "CISC-RT-000820: Not_a_Finding" if r_cisc_rt_000820
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000820", concat(", ", missing_r_cisc_rt_000820)]) if count(missing_r_cisc_rt_000820) > 0
 
@@ -3509,23 +4276,32 @@ r_cisc_rt_000830 if {
 	count(missing_r_cisc_rt_000830) == 0
 	_cfg_lines
 	_secs
-	_decl_bool("multicast_rp") == false
-}
-
-r_cisc_rt_000830 if {
-	count(missing_r_cisc_rt_000830) == 0
-	_cfg_lines
-	_secs
+	_rp_role
 	_rp_role
 	rm := _cap(`^ip pim register-policy (\S+)$`, _top_matching(`^ip pim register-policy \S+$`)[0])
 	_route_map(rm)
 }
 
-status_r_cisc_rt_000830 := "Not_a_Finding" if r_cisc_rt_000830
+default na_r_cisc_rt_000830 := false
+
+na_r_cisc_rt_000830 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "multicast_rp"])
+	_cfg_lines
+	_secs
+	_decl_bool("multicast_rp") == false
+}
+
+status_r_cisc_rt_000830 := "Not_Applicable" if na_r_cisc_rt_000830
+
+else := "Not_a_Finding" if r_cisc_rt_000830
 
 else := "Open"
 
-detail_r_cisc_rt_000830 := "CISC-RT-000830: Not_a_Finding" if r_cisc_rt_000830
+detail_r_cisc_rt_000830 := "CISC-RT-000830: Not_Applicable — multicast RP role (input.declared.multicast_rp false) not configured: requirement not applicable" if na_r_cisc_rt_000830
+
+else := "CISC-RT-000830: Not_a_Finding" if r_cisc_rt_000830
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000830", concat(", ", missing_r_cisc_rt_000830)]) if count(missing_r_cisc_rt_000830) > 0
 
@@ -3550,13 +4326,7 @@ r_cisc_rt_000840 if {
 	count(missing_r_cisc_rt_000840) == 0
 	_cfg_lines
 	_secs
-	_decl_bool("multicast_rp") == false
-}
-
-r_cisc_rt_000840 if {
-	count(missing_r_cisc_rt_000840) == 0
-	_cfg_lines
-	_secs
+	_rp_role
 	_rp_role
 	count(_pim_intfs) > 0
 	every h in _pim_intfs {
@@ -3565,11 +4335,26 @@ r_cisc_rt_000840 if {
 	}
 }
 
-status_r_cisc_rt_000840 := "Not_a_Finding" if r_cisc_rt_000840
+default na_r_cisc_rt_000840 := false
+
+na_r_cisc_rt_000840 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "multicast_rp"])
+	_cfg_lines
+	_secs
+	_decl_bool("multicast_rp") == false
+}
+
+status_r_cisc_rt_000840 := "Not_Applicable" if na_r_cisc_rt_000840
+
+else := "Not_a_Finding" if r_cisc_rt_000840
 
 else := "Open"
 
-detail_r_cisc_rt_000840 := "CISC-RT-000840: Not_a_Finding" if r_cisc_rt_000840
+detail_r_cisc_rt_000840 := "CISC-RT-000840: Not_Applicable — multicast RP role (input.declared.multicast_rp false) not configured: requirement not applicable" if na_r_cisc_rt_000840
+
+else := "CISC-RT-000840: Not_a_Finding" if r_cisc_rt_000840
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000840", concat(", ", missing_r_cisc_rt_000840)]) if count(missing_r_cisc_rt_000840) > 0
 
@@ -3682,6 +4467,7 @@ r_cisc_rt_000880 if {
 	count(missing_r_cisc_rt_000880) == 0
 	_cfg_lines
 	_secs
+	count(_decl("multicast_host_interfaces")) > 0
 	names := _decl("multicast_host_interfaces")
 	every n in names {
 		cs := _kids_matching(_intf_key(n), `^ip igmp state-limit [0-9]+`)
@@ -3690,11 +4476,26 @@ r_cisc_rt_000880 if {
 	}
 }
 
-status_r_cisc_rt_000880 := "Not_a_Finding" if r_cisc_rt_000880
+default na_r_cisc_rt_000880 := false
+
+na_r_cisc_rt_000880 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "multicast_host_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("multicast_host_interfaces")) == 0
+}
+
+status_r_cisc_rt_000880 := "Not_Applicable" if na_r_cisc_rt_000880
+
+else := "Not_a_Finding" if r_cisc_rt_000880
 
 else := "Open"
 
-detail_r_cisc_rt_000880 := "CISC-RT-000880: Not_a_Finding" if r_cisc_rt_000880
+detail_r_cisc_rt_000880 := "CISC-RT-000880: Not_Applicable — multicast host-facing interface not configured: requirement not applicable" if na_r_cisc_rt_000880
+
+else := "CISC-RT-000880: Not_a_Finding" if r_cisc_rt_000880
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000880", concat(", ", missing_r_cisc_rt_000880)]) if count(missing_r_cisc_rt_000880) > 0
 
@@ -3718,20 +4519,27 @@ default r_cisc_rt_000890 := false
 r_cisc_rt_000890 if {
 	count(missing_r_cisc_rt_000890) == 0
 	_cfg_lines
-	_top_none(`^feature pim$`)
-}
-
-r_cisc_rt_000890 if {
-	count(missing_r_cisc_rt_000890) == 0
-	_cfg_lines
+	_top_has(`^feature pim$`)
 	_top_has(`^ip pim spt-threshold infinity group-list \S+`)
 }
 
-status_r_cisc_rt_000890 := "Not_a_Finding" if r_cisc_rt_000890
+default na_r_cisc_rt_000890 := false
+
+na_r_cisc_rt_000890 if {
+	_collected(["config", "lines"])
+	_cfg_lines
+	_top_none(`^feature pim$`)
+}
+
+status_r_cisc_rt_000890 := "Not_Applicable" if na_r_cisc_rt_000890
+
+else := "Not_a_Finding" if r_cisc_rt_000890
 
 else := "Open"
 
-detail_r_cisc_rt_000890 := "CISC-RT-000890: Not_a_Finding" if r_cisc_rt_000890
+detail_r_cisc_rt_000890 := "CISC-RT-000890: Not_Applicable — PIM not configured: requirement not applicable" if na_r_cisc_rt_000890
+
+else := "CISC-RT-000890: Not_a_Finding" if r_cisc_rt_000890
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000890", concat(", ", missing_r_cisc_rt_000890)]) if count(missing_r_cisc_rt_000890) > 0
 
@@ -3756,22 +4564,30 @@ r_cisc_rt_000900 if {
 	count(missing_r_cisc_rt_000900) == 0
 	_cfg_lines
 	_secs
-	count(_msdp_peers) == 0
-}
-
-r_cisc_rt_000900 if {
-	count(missing_r_cisc_rt_000900) == 0
-	_cfg_lines
-	_secs
+	count(_msdp_peers) > 0
 	count(_msdp_peers) > 0
 	_msdp_acls_ok
 }
 
-status_r_cisc_rt_000900 := "Not_a_Finding" if r_cisc_rt_000900
+default na_r_cisc_rt_000900 := false
+
+na_r_cisc_rt_000900 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_msdp_peers) == 0
+}
+
+status_r_cisc_rt_000900 := "Not_Applicable" if na_r_cisc_rt_000900
+
+else := "Not_a_Finding" if r_cisc_rt_000900
 
 else := "Open"
 
-detail_r_cisc_rt_000900 := "CISC-RT-000900: Not_a_Finding" if r_cisc_rt_000900
+detail_r_cisc_rt_000900 := "CISC-RT-000900: Not_Applicable — MSDP not configured: requirement not applicable" if na_r_cisc_rt_000900
+
+else := "CISC-RT-000900: Not_a_Finding" if r_cisc_rt_000900
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000900", concat(", ", missing_r_cisc_rt_000900)]) if count(missing_r_cisc_rt_000900) > 0
 
@@ -3795,16 +4611,29 @@ default r_cisc_rt_000910 := false
 r_cisc_rt_000910 if {
 	count(missing_r_cisc_rt_000910) == 0
 	_cfg_lines
+	count(_msdp_peers) > 0
 	every p in _msdp_peers {
 		_top_has(sprintf(`^ip msdp password %s \S+`, [p]))
 	}
 }
 
-status_r_cisc_rt_000910 := "Not_a_Finding" if r_cisc_rt_000910
+default na_r_cisc_rt_000910 := false
+
+na_r_cisc_rt_000910 if {
+	_collected(["config", "lines"])
+	_cfg_lines
+	count(_msdp_peers) == 0
+}
+
+status_r_cisc_rt_000910 := "Not_Applicable" if na_r_cisc_rt_000910
+
+else := "Not_a_Finding" if r_cisc_rt_000910
 
 else := "Open"
 
-detail_r_cisc_rt_000910 := "CISC-RT-000910: Not_a_Finding" if r_cisc_rt_000910
+detail_r_cisc_rt_000910 := "CISC-RT-000910: Not_Applicable — MSDP not configured: requirement not applicable" if na_r_cisc_rt_000910
+
+else := "CISC-RT-000910: Not_a_Finding" if r_cisc_rt_000910
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000910", concat(", ", missing_r_cisc_rt_000910)]) if count(missing_r_cisc_rt_000910) > 0
 
@@ -3828,6 +4657,7 @@ default r_cisc_rt_000920 := false
 r_cisc_rt_000920 if {
 	count(missing_r_cisc_rt_000920) == 0
 	_cfg_lines
+	count(_msdp_peers) > 0
 	every p in _msdp_peers {
 		pl := _cap(sprintf(`^ip msdp sa-policy %s (\S+) in$`, [p]), _top_matching(sprintf(`^ip msdp sa-policy %s \S+ in$`, [p]))[0])
 		every g in [["224.0.1.39", 32], ["224.0.1.40", 32], ["232.0.0.0", 8], ["239.0.0.0", 8]] {
@@ -3837,11 +4667,23 @@ r_cisc_rt_000920 if {
 	input.attest.msdp_sa_import_policy_blocks_undesirable_sources == true
 }
 
-status_r_cisc_rt_000920 := "Not_a_Finding" if r_cisc_rt_000920
+default na_r_cisc_rt_000920 := false
+
+na_r_cisc_rt_000920 if {
+	_collected(["config", "lines"])
+	_cfg_lines
+	count(_msdp_peers) == 0
+}
+
+status_r_cisc_rt_000920 := "Not_Applicable" if na_r_cisc_rt_000920
+
+else := "Not_a_Finding" if r_cisc_rt_000920
 
 else := "Open"
 
-detail_r_cisc_rt_000920 := "CISC-RT-000920: Not_a_Finding" if r_cisc_rt_000920
+detail_r_cisc_rt_000920 := "CISC-RT-000920: Not_Applicable — MSDP not configured: requirement not applicable" if na_r_cisc_rt_000920
+
+else := "CISC-RT-000920: Not_a_Finding" if r_cisc_rt_000920
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000920", concat(", ", missing_r_cisc_rt_000920)]) if count(missing_r_cisc_rt_000920) > 0
 
@@ -3865,17 +4707,30 @@ default r_cisc_rt_000930 := false
 r_cisc_rt_000930 if {
 	count(missing_r_cisc_rt_000930) == 0
 	_cfg_lines
+	count(_msdp_peers) > 0
 	every p in _msdp_peers {
 		_top_has(sprintf(`^ip msdp sa-policy %s \S+ out$`, [p]))
 	}
 	input.attest.msdp_sa_export_policy_filters_local_sources == true
 }
 
-status_r_cisc_rt_000930 := "Not_a_Finding" if r_cisc_rt_000930
+default na_r_cisc_rt_000930 := false
+
+na_r_cisc_rt_000930 if {
+	_collected(["config", "lines"])
+	_cfg_lines
+	count(_msdp_peers) == 0
+}
+
+status_r_cisc_rt_000930 := "Not_Applicable" if na_r_cisc_rt_000930
+
+else := "Not_a_Finding" if r_cisc_rt_000930
 
 else := "Open"
 
-detail_r_cisc_rt_000930 := "CISC-RT-000930: Not_a_Finding" if r_cisc_rt_000930
+detail_r_cisc_rt_000930 := "CISC-RT-000930: Not_Applicable — MSDP not configured: requirement not applicable" if na_r_cisc_rt_000930
+
+else := "CISC-RT-000930: Not_a_Finding" if r_cisc_rt_000930
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000930", concat(", ", missing_r_cisc_rt_000930)]) if count(missing_r_cisc_rt_000930) > 0
 
@@ -3899,6 +4754,7 @@ default r_cisc_rt_000940 := false
 r_cisc_rt_000940 if {
 	count(missing_r_cisc_rt_000940) == 0
 	_cfg_lines
+	count(_msdp_peers) > 0
 	every p in _msdp_peers {
 		ls := _top_matching(sprintf(`^ip msdp sa-limit %s [0-9]+$`, [p]))
 		count(ls) == 1
@@ -3906,11 +4762,23 @@ r_cisc_rt_000940 if {
 	}
 }
 
-status_r_cisc_rt_000940 := "Not_a_Finding" if r_cisc_rt_000940
+default na_r_cisc_rt_000940 := false
+
+na_r_cisc_rt_000940 if {
+	_collected(["config", "lines"])
+	_cfg_lines
+	count(_msdp_peers) == 0
+}
+
+status_r_cisc_rt_000940 := "Not_Applicable" if na_r_cisc_rt_000940
+
+else := "Not_a_Finding" if r_cisc_rt_000940
 
 else := "Open"
 
-detail_r_cisc_rt_000940 := "CISC-RT-000940: Not_a_Finding" if r_cisc_rt_000940
+detail_r_cisc_rt_000940 := "CISC-RT-000940: Not_Applicable — MSDP not configured: requirement not applicable" if na_r_cisc_rt_000940
+
+else := "CISC-RT-000940: Not_a_Finding" if r_cisc_rt_000940
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000940", concat(", ", missing_r_cisc_rt_000940)]) if count(missing_r_cisc_rt_000940) > 0
 
@@ -3935,17 +4803,32 @@ r_cisc_rt_000950 if {
 	count(missing_r_cisc_rt_000950) == 0
 	_cfg_lines
 	_secs
+	count(_msdp_peers) > 0
 	_loopback_with_ip
 	every p in _msdp_peers {
 		regex.match(`(?i)^loopback[0-9]+$`, _msdp_conn(p))
 	}
 }
 
-status_r_cisc_rt_000950 := "Not_a_Finding" if r_cisc_rt_000950
+default na_r_cisc_rt_000950 := false
+
+na_r_cisc_rt_000950 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_msdp_peers) == 0
+}
+
+status_r_cisc_rt_000950 := "Not_Applicable" if na_r_cisc_rt_000950
+
+else := "Not_a_Finding" if r_cisc_rt_000950
 
 else := "Open"
 
-detail_r_cisc_rt_000950 := "CISC-RT-000950: Not_a_Finding" if r_cisc_rt_000950
+detail_r_cisc_rt_000950 := "CISC-RT-000950: Not_Applicable — MSDP not configured: requirement not applicable" if na_r_cisc_rt_000950
+
+else := "CISC-RT-000950: Not_a_Finding" if r_cisc_rt_000950
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-RT-000950", concat(", ", missing_r_cisc_rt_000950)]) if count(missing_r_cisc_rt_000950) > 0
 

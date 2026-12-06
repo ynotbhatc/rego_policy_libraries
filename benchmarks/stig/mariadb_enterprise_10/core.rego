@@ -12,7 +12,8 @@ package stig.mariadb_enterprise_10.core
 # 107 rules — every rule in the catalog (14 CAT I): 25 machine-checked,
 # 31 machine-checked plus an attestation, 51 attestation-only (DISA's check is a
 # documentation, interview or procedure review); 17 carry the check's Not Applicable clause
-# as a named attestation (status Not_Applicable). Generated from DISA's XCCDF by
+# as a named attestation (status Not_Applicable where DISA writes NA, Not_a_Finding where it writes
+# "this is not a finding"). Generated from DISA's XCCDF by
 # tools/stig_generators/gen_nosql_mariadb.py (2026-12-05); regenerate, don't hand-edit.
 # FAIL-CLOSED: a rule whose evidence is absent is Open with detail
 # "<STIG-ID>: evidence missing — <path> not collected"; attestations are Open until
@@ -157,7 +158,12 @@ _native_at_rest_encryption if {
 	_on(input.mariadb.variables.encrypt_tmp_disk_tables)
 }
 
-_ssl_library_fips if contains(lower(input.mariadb.variables.version_ssl_library), "fips")
+# DISA: a FIPS OpenSSL 1.x build carries "fips" in its version; OpenSSL 3.x needs an active FIPS provider
+_ssl_library_fips if {
+	is_string(input.mariadb.variables.version_ssl_library)
+	not startswith(input.mariadb.variables.version_ssl_library, "OpenSSL 3")
+	contains(lower(input.mariadb.variables.version_ssl_library), "fips")
+}
 
 _ssl_library_fips if {
 	startswith(input.mariadb.variables.version_ssl_library, "OpenSSL 3")
@@ -180,6 +186,25 @@ _tz_utc if {
 }
 
 _tz_utc if upper(input.mariadb.variables.time_zone) == "UTC"
+
+# MADB-10-004100: a configured SSL path has a stat entry (an absolute path exactly; a bare file name is relative to
+# datadir, so it matches as the last path component); "" means the variable is not set
+_ssl_path_listed(v) if not _nonempty(v)
+
+_ssl_path_listed(v) if {
+	_nonempty(v)
+	startswith(trim_space(v), "/")
+	some f in input.mariadb.files.ssl
+	f.path == trim_space(v)
+}
+
+_ssl_path_listed(v) if {
+	_nonempty(v)
+	not startswith(trim_space(v), "/")
+	some f in input.mariadb.files.ssl
+	is_string(f.path)
+	endswith(f.path, concat("/", ["", trim_space(v)]))
+}
 
 # MADB-10-004100: files user/group read only; a directory (ssl_crlpath) may also carry the search bit
 _ssl_entry_ok(f) if {
@@ -1595,7 +1620,7 @@ status_r_madb_10_004000 := "Not_a_Finding" if r_madb_10_004000
 status_r_madb_10_004000 := "Open" if not r_madb_10_004000
 
 # MADB-10-004100 | V-253700 | CAT I | machine
-missing_r_madb_10_004100 := [concat(".", p) | some p in [["mariadb", "files", "ssl"], ["mariadb", "collection_status", "ssl_files"]]; not _collected(p)]
+missing_r_madb_10_004100 := [concat(".", p) | some p in [["mariadb", "files", "ssl"], ["mariadb", "variables"], ["mariadb", "collection_status", "ssl_files"]]; not _collected(p)]
 
 default r_madb_10_004100 := false
 
@@ -1605,6 +1630,10 @@ r_madb_10_004100 if {
 	count(input.mariadb.files.ssl) > 0
 	every f in input.mariadb.files.ssl {
 		_ssl_entry_ok(f)
+	}
+	every n in ["ssl_ca", "ssl_cert", "ssl_key", "ssl_crlpath"] {
+		is_string(input.mariadb.variables[n])
+		_ssl_path_listed(input.mariadb.variables[n])
 	}
 	input.mariadb.collection_status.ssl_files == "ok"
 }
@@ -2032,7 +2061,7 @@ detail_r_madb_10_005200 := "MADB-10-005200: Not_a_Finding" if {
 	not na_r_madb_10_005200
 }
 
-detail_r_madb_10_005200 := "MADB-10-005200: Not_Applicable — input.attest.mariadb_at_rest_encryption_not_required (the application owner and AO determined encryption at rest is not required)" if na_r_madb_10_005200
+detail_r_madb_10_005200 := "MADB-10-005200: Not_a_Finding — input.attest.mariadb_at_rest_encryption_not_required (the application owner and AO determined encryption at rest is not required)" if na_r_madb_10_005200
 
 finding_r_madb_10_005200 := {
 	"vuln_id": "V-253710",
@@ -2044,7 +2073,7 @@ finding_r_madb_10_005200 := {
 	"detail": detail_r_madb_10_005200,
 }
 
-status_r_madb_10_005200 := "Not_Applicable" if na_r_madb_10_005200
+status_r_madb_10_005200 := "Not_a_Finding" if na_r_madb_10_005200
 
 status_r_madb_10_005200 := "Not_a_Finding" if {
 	not na_r_madb_10_005200
@@ -2406,7 +2435,7 @@ detail_r_madb_10_006400 := "MADB-10-006400: Not_a_Finding" if {
 	not na_r_madb_10_006400
 }
 
-detail_r_madb_10_006400 := "MADB-10-006400: Not_Applicable — input.attest.mariadb_security_labeling_not_required (security labeling is not required)" if na_r_madb_10_006400
+detail_r_madb_10_006400 := "MADB-10-006400: Not_a_Finding — input.attest.mariadb_security_labeling_not_required (security labeling is not required)" if na_r_madb_10_006400
 
 finding_r_madb_10_006400 := {
 	"vuln_id": "V-253719",
@@ -2418,7 +2447,7 @@ finding_r_madb_10_006400 := {
 	"detail": detail_r_madb_10_006400,
 }
 
-status_r_madb_10_006400 := "Not_Applicable" if na_r_madb_10_006400
+status_r_madb_10_006400 := "Not_a_Finding" if na_r_madb_10_006400
 
 status_r_madb_10_006400 := "Not_a_Finding" if {
 	not na_r_madb_10_006400
@@ -2462,7 +2491,7 @@ detail_r_madb_10_006500 := "MADB-10-006500: Not_a_Finding" if {
 	not na_r_madb_10_006500
 }
 
-detail_r_madb_10_006500 := "MADB-10-006500: Not_Applicable — input.attest.mariadb_security_labeling_not_required (security labeling is not required)" if na_r_madb_10_006500
+detail_r_madb_10_006500 := "MADB-10-006500: Not_a_Finding — input.attest.mariadb_security_labeling_not_required (security labeling is not required)" if na_r_madb_10_006500
 
 finding_r_madb_10_006500 := {
 	"vuln_id": "V-253720",
@@ -2474,7 +2503,7 @@ finding_r_madb_10_006500 := {
 	"detail": detail_r_madb_10_006500,
 }
 
-status_r_madb_10_006500 := "Not_Applicable" if na_r_madb_10_006500
+status_r_madb_10_006500 := "Not_a_Finding" if na_r_madb_10_006500
 
 status_r_madb_10_006500 := "Not_a_Finding" if {
 	not na_r_madb_10_006500
@@ -2518,7 +2547,7 @@ detail_r_madb_10_006600 := "MADB-10-006600: Not_a_Finding" if {
 	not na_r_madb_10_006600
 }
 
-detail_r_madb_10_006600 := "MADB-10-006600: Not_Applicable — input.attest.mariadb_security_labeling_not_required (security labeling is not required)" if na_r_madb_10_006600
+detail_r_madb_10_006600 := "MADB-10-006600: Not_a_Finding — input.attest.mariadb_security_labeling_not_required (security labeling is not required)" if na_r_madb_10_006600
 
 finding_r_madb_10_006600 := {
 	"vuln_id": "V-253721",
@@ -2530,7 +2559,7 @@ finding_r_madb_10_006600 := {
 	"detail": detail_r_madb_10_006600,
 }
 
-status_r_madb_10_006600 := "Not_Applicable" if na_r_madb_10_006600
+status_r_madb_10_006600 := "Not_a_Finding" if na_r_madb_10_006600
 
 status_r_madb_10_006600 := "Not_a_Finding" if {
 	not na_r_madb_10_006600
@@ -2847,7 +2876,7 @@ detail_r_madb_10_007800 := "MADB-10-007800: Not_a_Finding" if {
 	not na_r_madb_10_007800
 }
 
-detail_r_madb_10_007800 := "MADB-10-007800: Not_Applicable — input.attest.mariadb_development_only_system (MariaDB supports only development, experimentation or developer-level testing)" if na_r_madb_10_007800
+detail_r_madb_10_007800 := "MADB-10-007800: Not_a_Finding — input.attest.mariadb_development_only_system (MariaDB supports only development, experimentation or developer-level testing)" if na_r_madb_10_007800
 
 finding_r_madb_10_007800 := {
 	"vuln_id": "V-253731",
@@ -2859,7 +2888,7 @@ finding_r_madb_10_007800 := {
 	"detail": detail_r_madb_10_007800,
 }
 
-status_r_madb_10_007800 := "Not_Applicable" if na_r_madb_10_007800
+status_r_madb_10_007800 := "Not_a_Finding" if na_r_madb_10_007800
 
 status_r_madb_10_007800 := "Not_a_Finding" if {
 	not na_r_madb_10_007800
@@ -3201,7 +3230,7 @@ detail_r_madb_10_008600 := "MADB-10-008600: Not_a_Finding" if {
 	not na_r_madb_10_008600
 }
 
-detail_r_madb_10_008600 := "MADB-10-008600: Not_Applicable — input.attest.mariadb_no_information_requiring_at_rest_protection (no information is identified as requiring cryptographic protection at rest)" if na_r_madb_10_008600
+detail_r_madb_10_008600 := "MADB-10-008600: Not_a_Finding — input.attest.mariadb_no_information_requiring_at_rest_protection (no information is identified as requiring cryptographic protection at rest)" if na_r_madb_10_008600
 
 finding_r_madb_10_008600 := {
 	"vuln_id": "V-253739",
@@ -3213,7 +3242,7 @@ finding_r_madb_10_008600 := {
 	"detail": detail_r_madb_10_008600,
 }
 
-status_r_madb_10_008600 := "Not_Applicable" if na_r_madb_10_008600
+status_r_madb_10_008600 := "Not_a_Finding" if na_r_madb_10_008600
 
 status_r_madb_10_008600 := "Not_a_Finding" if {
 	not na_r_madb_10_008600
@@ -3262,7 +3291,7 @@ detail_r_madb_10_008700 := "MADB-10-008700: Not_a_Finding" if {
 	not na_r_madb_10_008700
 }
 
-detail_r_madb_10_008700 := "MADB-10-008700: Not_Applicable — input.attest.mariadb_no_information_requiring_at_rest_protection (no information is identified as requiring cryptographic protection at rest)" if na_r_madb_10_008700
+detail_r_madb_10_008700 := "MADB-10-008700: Not_a_Finding — input.attest.mariadb_no_information_requiring_at_rest_protection (no information is identified as requiring cryptographic protection at rest)" if na_r_madb_10_008700
 
 finding_r_madb_10_008700 := {
 	"vuln_id": "V-253740",
@@ -3274,7 +3303,7 @@ finding_r_madb_10_008700 := {
 	"detail": detail_r_madb_10_008700,
 }
 
-status_r_madb_10_008700 := "Not_Applicable" if na_r_madb_10_008700
+status_r_madb_10_008700 := "Not_a_Finding" if na_r_madb_10_008700
 
 status_r_madb_10_008700 := "Not_a_Finding" if {
 	not na_r_madb_10_008700
@@ -3321,7 +3350,7 @@ detail_r_madb_10_008900 := "MADB-10-008900: Not_a_Finding" if {
 	not na_r_madb_10_008900
 }
 
-detail_r_madb_10_008900 := "MADB-10-008900: Not_Applicable — input.attest.mariadb_no_strict_transmission_integrity_requirement (the data owner has no strict transmission confidentiality/integrity requirement)" if na_r_madb_10_008900
+detail_r_madb_10_008900 := "MADB-10-008900: Not_a_Finding — input.attest.mariadb_no_strict_transmission_integrity_requirement (the data owner has no strict transmission confidentiality/integrity requirement)" if na_r_madb_10_008900
 
 finding_r_madb_10_008900 := {
 	"vuln_id": "V-253741",
@@ -3333,7 +3362,7 @@ finding_r_madb_10_008900 := {
 	"detail": detail_r_madb_10_008900,
 }
 
-status_r_madb_10_008900 := "Not_Applicable" if na_r_madb_10_008900
+status_r_madb_10_008900 := "Not_a_Finding" if na_r_madb_10_008900
 
 status_r_madb_10_008900 := "Not_a_Finding" if {
 	not na_r_madb_10_008900
@@ -3380,7 +3409,7 @@ detail_r_madb_10_009000 := "MADB-10-009000: Not_a_Finding" if {
 	not na_r_madb_10_009000
 }
 
-detail_r_madb_10_009000 := "MADB-10-009000: Not_Applicable — input.attest.mariadb_no_strict_transmission_integrity_requirement (the data owner has no strict transmission confidentiality/integrity requirement)" if na_r_madb_10_009000
+detail_r_madb_10_009000 := "MADB-10-009000: Not_a_Finding — input.attest.mariadb_no_strict_transmission_integrity_requirement (the data owner has no strict transmission confidentiality/integrity requirement)" if na_r_madb_10_009000
 
 finding_r_madb_10_009000 := {
 	"vuln_id": "V-253742",
@@ -3392,7 +3421,7 @@ finding_r_madb_10_009000 := {
 	"detail": detail_r_madb_10_009000,
 }
 
-status_r_madb_10_009000 := "Not_Applicable" if na_r_madb_10_009000
+status_r_madb_10_009000 := "Not_a_Finding" if na_r_madb_10_009000
 
 status_r_madb_10_009000 := "Not_a_Finding" if {
 	not na_r_madb_10_009000

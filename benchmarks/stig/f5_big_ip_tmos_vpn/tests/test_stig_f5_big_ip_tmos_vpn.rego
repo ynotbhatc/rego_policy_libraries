@@ -428,28 +428,35 @@ test_r_f5bi_vn_300044_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
-test_differential_01_r_f5bi_vn_300004 if {
+test_differential_01_r_f5bi_vn_300041 if {
+	fs := f5_big_ip_tmos_vpn.core.findings with input as object.union(green_fixture, {"bigip": {"ipsec": {"ike_peers": {"/Common/peer_site_b": {"prf": "sha1", "ike_phase2_auth_algorithm": "sha256"}}}}})
+	some f in fs
+	f.stig_id == "F5BI-VN-300041"
+	f.status == "Open"
+}
+
+test_differential_02_r_f5bi_vn_300004 if {
 	fs := f5_big_ip_tmos_vpn.core.findings with input as object.union(green_fixture, {"bigip": {"ipsec": {"ike_peers": {"/Common/peer_site_b": {"phase1_perfect_forward_secrecy": "ecp384"}}}}})
 	some f in fs
 	f.stig_id == "F5BI-VN-300004"
 	f.status == "Not_a_Finding"
 }
 
-test_differential_02_r_f5bi_vn_300025 if {
+test_differential_03_r_f5bi_vn_300025 if {
 	fs := f5_big_ip_tmos_vpn.core.findings with input as object.union(green_fixture, {"bigip": {"ipsec": {"ike_peers": {"/Common/peer_site_b": {"lifetime": 0}}}}})
 	some f in fs
 	f.stig_id == "F5BI-VN-300025"
 	f.status == "Open"
 }
 
-test_differential_03_r_f5bi_vn_300021 if {
+test_differential_04_r_f5bi_vn_300021 if {
 	fs := f5_big_ip_tmos_vpn.core.findings with input as json.remove(green_fixture, ["collection_status/manual_security_associations"])
 	some f in fs
 	f.stig_id == "F5BI-VN-300021"
 	f.status == "Open"
 }
 
-test_differential_04_r_f5bi_vn_300005 if {
+test_differential_05_r_f5bi_vn_300005 if {
 	fs := f5_big_ip_tmos_vpn.core.findings with input as object.union(green_fixture, {"bigip": {"ipsec": {"ike_peers": {"/Common/peer_c": {"version": ["v2"], "phase1_encrypt_algorithm": "3des", "phase1_hash_algorithm": "sha384", "phase1_perfect_forward_secrecy": "modp4096", "prf": "sha384", "lifetime": 480}}}}})
 	some f in fs
 	f.stig_id == "F5BI-VN-300005"

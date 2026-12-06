@@ -18,6 +18,11 @@ package stig.cisco_nx_os_switch_l2s.core
 # FAIL-CLOSED: a rule whose evidence is absent is Open with detail
 # "<STIG-ID>: evidence missing — <path> not collected"; attestations are Open until
 # input.attest.<key> is true.
+# Not_Applicable by the library's reading, where DISA's check text states no N/A clause: the rule governs
+# a feature, protocol or role that the collected, well-formed evidence shows absent (or that a
+# correctly typed declaration says the device does not have). A Not_a_Finding would count toward
+# 'satisfied' on the 800-53 spine although nothing was evidenced; absent, partial or wrongly typed
+# evidence stays Open. Rules: CISC-L2-000020, CISC-L2-000030, CISC-L2-000080, CISC-L2-000090, CISC-L2-000100, CISC-L2-000120, CISC-L2-000130, CISC-L2-000140, CISC-L2-000150, CISC-L2-000160, CISC-L2-000190, CISC-L2-000230, CISC-L2-000250, CISC-L2-000260.
 #
 # Input contract:
 #   input.config.lines / input.config.sections : `show running-config` (cisco.nxos.nxos_command), see gen_cisco.py
@@ -416,12 +421,16 @@ _nx_dot1x_port(k) if {
 	_kid_none(k, `^dot1x host-mode multi-host$`)
 }
 
-_nx_dot1x_port(k) if _kid_has(k, `^dot1x mac-auth-bypass(\s|$)`)
+# MAB is the 802.1x fallback: it authenticates only on a port under port-control auto (a port left at the default
+# force-authorized forwards everything whatever MAB says), and never in host-mode multi-host
+_nx_dot1x_port(k) if {
+	_kid_has(k, `^dot1x mac-auth-bypass(\s|$)`)
+	_kid_has(k, `^dot1x port-control auto$`)
+	_kid_none(k, `^dot1x host-mode multi-host$`)
+}
 
-# a port exempt as an 802.1x / MAB port
+# a port exempt as an 802.1x / MAB port (both need port-control auto to authenticate anything)
 _nx_dot1x_exempt(k) if _kid_has(k, `^dot1x port-control auto$`)
-
-_nx_dot1x_exempt(k) if _kid_has(k, `^dot1x mac-auth-bypass(\s|$)`)
 
 _nx_dot1x_global if {
 	g := _cap(`^aaa authentication dot1x default group (\S+)$`, _top_matching(`^aaa authentication dot1x default group \S+$`)[0])
@@ -526,6 +535,7 @@ r_cisc_l2_000020 if {
 	count(missing_r_cisc_l2_000020) == 0
 	_cfg_lines
 	_secs
+	count(_decl("host_facing_interfaces")) > 0
 	names := _decl("host_facing_interfaces")
 	every n in names {
 		_nx_dot1x_port(_intf_key(n))
@@ -534,11 +544,26 @@ r_cisc_l2_000020 if {
 	_nx_dot1x_global
 }
 
-status_r_cisc_l2_000020 := "Not_a_Finding" if r_cisc_l2_000020
+default na_r_cisc_l2_000020 := false
+
+na_r_cisc_l2_000020 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "host_facing_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("host_facing_interfaces")) == 0
+}
+
+status_r_cisc_l2_000020 := "Not_Applicable" if na_r_cisc_l2_000020
+
+else := "Not_a_Finding" if r_cisc_l2_000020
 
 else := "Open"
 
-detail_r_cisc_l2_000020 := "CISC-L2-000020: Not_a_Finding" if r_cisc_l2_000020
+detail_r_cisc_l2_000020 := "CISC-L2-000020: Not_Applicable — host-facing switch port not configured: requirement not applicable" if na_r_cisc_l2_000020
+
+else := "CISC-L2-000020: Not_a_Finding" if r_cisc_l2_000020
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-L2-000020", concat(", ", missing_r_cisc_l2_000020)]) if count(missing_r_cisc_l2_000020) > 0
 
@@ -562,12 +587,7 @@ default r_cisc_l2_000030 := false
 r_cisc_l2_000030 if {
 	count(missing_r_cisc_l2_000030) == 0
 	_cfg_lines
-	_top_none(`^feature vtp$`)
-}
-
-r_cisc_l2_000030 if {
-	count(missing_r_cisc_l2_000030) == 0
-	_cfg_lines
+	_top_has(`^feature vtp$`)
 	_top_has(`^feature vtp$`)
 	_top_has(`^vtp mode (off|transparent)$`)
 }
@@ -576,14 +596,27 @@ r_cisc_l2_000030 if {
 	count(missing_r_cisc_l2_000030) == 0
 	_cfg_lines
 	_top_has(`^feature vtp$`)
+	_top_has(`^feature vtp$`)
 	input.facts.vtp.password_configured == true
 }
 
-status_r_cisc_l2_000030 := "Not_a_Finding" if r_cisc_l2_000030
+default na_r_cisc_l2_000030 := false
+
+na_r_cisc_l2_000030 if {
+	_collected(["config", "lines"])
+	_cfg_lines
+	_top_none(`^feature vtp$`)
+}
+
+status_r_cisc_l2_000030 := "Not_Applicable" if na_r_cisc_l2_000030
+
+else := "Not_a_Finding" if r_cisc_l2_000030
 
 else := "Open"
 
-detail_r_cisc_l2_000030 := "CISC-L2-000030: Not_a_Finding" if r_cisc_l2_000030
+detail_r_cisc_l2_000030 := "CISC-L2-000030: Not_Applicable — VTP not configured: requirement not applicable" if na_r_cisc_l2_000030
+
+else := "CISC-L2-000030: Not_a_Finding" if r_cisc_l2_000030
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-L2-000030", concat(", ", missing_r_cisc_l2_000030)]) if count(missing_r_cisc_l2_000030) > 0
 
@@ -676,6 +709,7 @@ r_cisc_l2_000080 if {
 	count(missing_r_cisc_l2_000080) == 0
 	_cfg_lines
 	_secs
+	count(_decl("host_facing_interfaces")) > 0
 	names := _decl("host_facing_interfaces")
 	every n in names {
 		_nx_dot1x_port(_intf_key(n))
@@ -684,11 +718,26 @@ r_cisc_l2_000080 if {
 	_nx_dot1x_global
 }
 
-status_r_cisc_l2_000080 := "Not_a_Finding" if r_cisc_l2_000080
+default na_r_cisc_l2_000080 := false
+
+na_r_cisc_l2_000080 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "host_facing_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("host_facing_interfaces")) == 0
+}
+
+status_r_cisc_l2_000080 := "Not_Applicable" if na_r_cisc_l2_000080
+
+else := "Not_a_Finding" if r_cisc_l2_000080
 
 else := "Open"
 
-detail_r_cisc_l2_000080 := "CISC-L2-000080: Not_a_Finding" if r_cisc_l2_000080
+detail_r_cisc_l2_000080 := "CISC-L2-000080: Not_Applicable — host-facing switch port not configured: requirement not applicable" if na_r_cisc_l2_000080
+
+else := "CISC-L2-000080: Not_a_Finding" if r_cisc_l2_000080
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-L2-000080", concat(", ", missing_r_cisc_l2_000080)]) if count(missing_r_cisc_l2_000080) > 0
 
@@ -713,14 +762,30 @@ r_cisc_l2_000090 if {
 	count(missing_r_cisc_l2_000090) == 0
 	_cfg_lines
 	_secs
+	count(_decl("access_layer_interfaces")) > 0
 	_decl_intfs_have("access_layer_interfaces", `^spanning-tree guard root$`)
 }
 
-status_r_cisc_l2_000090 := "Not_a_Finding" if r_cisc_l2_000090
+default na_r_cisc_l2_000090 := false
+
+na_r_cisc_l2_000090 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "access_layer_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("access_layer_interfaces")) == 0
+}
+
+status_r_cisc_l2_000090 := "Not_Applicable" if na_r_cisc_l2_000090
+
+else := "Not_a_Finding" if r_cisc_l2_000090
 
 else := "Open"
 
-detail_r_cisc_l2_000090 := "CISC-L2-000090: Not_a_Finding" if r_cisc_l2_000090
+detail_r_cisc_l2_000090 := "CISC-L2-000090: Not_Applicable — port to an access-layer switch or host not configured: requirement not applicable" if na_r_cisc_l2_000090
+
+else := "CISC-L2-000090: Not_a_Finding" if r_cisc_l2_000090
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-L2-000090", concat(", ", missing_r_cisc_l2_000090)]) if count(missing_r_cisc_l2_000090) > 0
 
@@ -745,14 +810,30 @@ r_cisc_l2_000100 if {
 	count(missing_r_cisc_l2_000100) == 0
 	_cfg_lines
 	_secs
+	count(_decl("untrusted_access_interfaces")) > 0
 	_decl_intfs_have("untrusted_access_interfaces", `^spanning-tree bpduguard enable$`)
 }
 
-status_r_cisc_l2_000100 := "Not_a_Finding" if r_cisc_l2_000100
+default na_r_cisc_l2_000100 := false
+
+na_r_cisc_l2_000100 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "untrusted_access_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("untrusted_access_interfaces")) == 0
+}
+
+status_r_cisc_l2_000100 := "Not_Applicable" if na_r_cisc_l2_000100
+
+else := "Not_a_Finding" if r_cisc_l2_000100
 
 else := "Open"
 
-detail_r_cisc_l2_000100 := "CISC-L2-000100: Not_a_Finding" if r_cisc_l2_000100
+detail_r_cisc_l2_000100 := "CISC-L2-000100: Not_Applicable — user-facing or untrusted access port not configured: requirement not applicable" if na_r_cisc_l2_000100
+
+else := "CISC-L2-000100: Not_a_Finding" if r_cisc_l2_000100
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-L2-000100", concat(", ", missing_r_cisc_l2_000100)]) if count(missing_r_cisc_l2_000100) > 0
 
@@ -808,14 +889,30 @@ r_cisc_l2_000120 if {
 	count(missing_r_cisc_l2_000120) == 0
 	_cfg_lines
 	_secs
+	count(_decl("access_interfaces")) > 0
 	_decl_intfs_have("access_interfaces", `^switchport block unicast$`)
 }
 
-status_r_cisc_l2_000120 := "Not_a_Finding" if r_cisc_l2_000120
+default na_r_cisc_l2_000120 := false
+
+na_r_cisc_l2_000120 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "access_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("access_interfaces")) == 0
+}
+
+status_r_cisc_l2_000120 := "Not_Applicable" if na_r_cisc_l2_000120
+
+else := "Not_a_Finding" if r_cisc_l2_000120
 
 else := "Open"
 
-detail_r_cisc_l2_000120 := "CISC-L2-000120: Not_a_Finding" if r_cisc_l2_000120
+detail_r_cisc_l2_000120 := "CISC-L2-000120: Not_Applicable — access switch port not configured: requirement not applicable" if na_r_cisc_l2_000120
+
+else := "CISC-L2-000120: Not_a_Finding" if r_cisc_l2_000120
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-L2-000120", concat(", ", missing_r_cisc_l2_000120)]) if count(missing_r_cisc_l2_000120) > 0
 
@@ -839,16 +936,30 @@ default r_cisc_l2_000130 := false
 r_cisc_l2_000130 if {
 	count(missing_r_cisc_l2_000130) == 0
 	_cfg_lines
+	count(_decl_nums("user_vlans")) > 0
 	_top_has(`^ip dhcp snooping$`)
 	vs := _decl_nums("user_vlans")
 	_nx_vlan_cmd_covers("ip dhcp snooping vlan", vs)
 }
 
-status_r_cisc_l2_000130 := "Not_a_Finding" if r_cisc_l2_000130
+default na_r_cisc_l2_000130 := false
+
+na_r_cisc_l2_000130 if {
+	_collected(["config", "lines"])
+	_collected(["declared", "user_vlans"])
+	_cfg_lines
+	count(_decl_nums("user_vlans")) == 0
+}
+
+status_r_cisc_l2_000130 := "Not_Applicable" if na_r_cisc_l2_000130
+
+else := "Not_a_Finding" if r_cisc_l2_000130
 
 else := "Open"
 
-detail_r_cisc_l2_000130 := "CISC-L2-000130: Not_a_Finding" if r_cisc_l2_000130
+detail_r_cisc_l2_000130 := "CISC-L2-000130: Not_Applicable — user VLAN not configured: requirement not applicable" if na_r_cisc_l2_000130
+
+else := "CISC-L2-000130: Not_a_Finding" if r_cisc_l2_000130
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-L2-000130", concat(", ", missing_r_cisc_l2_000130)]) if count(missing_r_cisc_l2_000130) > 0
 
@@ -873,6 +984,7 @@ r_cisc_l2_000140 if {
 	count(missing_r_cisc_l2_000140) == 0
 	_cfg_lines
 	_secs
+	count(_decl("untrusted_access_interfaces")) > 0
 	names := _decl("untrusted_access_interfaces")
 	every n in names {
 		k := _intf_key(n)
@@ -880,11 +992,26 @@ r_cisc_l2_000140 if {
 	}
 }
 
-status_r_cisc_l2_000140 := "Not_a_Finding" if r_cisc_l2_000140
+default na_r_cisc_l2_000140 := false
+
+na_r_cisc_l2_000140 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "untrusted_access_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("untrusted_access_interfaces")) == 0
+}
+
+status_r_cisc_l2_000140 := "Not_Applicable" if na_r_cisc_l2_000140
+
+else := "Not_a_Finding" if r_cisc_l2_000140
 
 else := "Open"
 
-detail_r_cisc_l2_000140 := "CISC-L2-000140: Not_a_Finding" if r_cisc_l2_000140
+detail_r_cisc_l2_000140 := "CISC-L2-000140: Not_Applicable — user-facing or untrusted access port not configured: requirement not applicable" if na_r_cisc_l2_000140
+
+else := "CISC-L2-000140: Not_a_Finding" if r_cisc_l2_000140
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-L2-000140", concat(", ", missing_r_cisc_l2_000140)]) if count(missing_r_cisc_l2_000140) > 0
 
@@ -908,14 +1035,28 @@ default r_cisc_l2_000150 := false
 r_cisc_l2_000150 if {
 	count(missing_r_cisc_l2_000150) == 0
 	_cfg_lines
+	count(_decl_nums("user_vlans")) > 0
 	_nx_vlan_cmd_covers("ip arp inspection vlan", _decl_nums("user_vlans"))
 }
 
-status_r_cisc_l2_000150 := "Not_a_Finding" if r_cisc_l2_000150
+default na_r_cisc_l2_000150 := false
+
+na_r_cisc_l2_000150 if {
+	_collected(["config", "lines"])
+	_collected(["declared", "user_vlans"])
+	_cfg_lines
+	count(_decl_nums("user_vlans")) == 0
+}
+
+status_r_cisc_l2_000150 := "Not_Applicable" if na_r_cisc_l2_000150
+
+else := "Not_a_Finding" if r_cisc_l2_000150
 
 else := "Open"
 
-detail_r_cisc_l2_000150 := "CISC-L2-000150: Not_a_Finding" if r_cisc_l2_000150
+detail_r_cisc_l2_000150 := "CISC-L2-000150: Not_Applicable — user VLAN not configured: requirement not applicable" if na_r_cisc_l2_000150
+
+else := "CISC-L2-000150: Not_a_Finding" if r_cisc_l2_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-L2-000150", concat(", ", missing_r_cisc_l2_000150)]) if count(missing_r_cisc_l2_000150) > 0
 
@@ -940,17 +1081,33 @@ r_cisc_l2_000160 if {
 	count(missing_r_cisc_l2_000160) == 0
 	_cfg_lines
 	_secs
+	count(_decl("host_facing_interfaces")) > 0
 	names := _decl("host_facing_interfaces")
 	every n in names {
 		_nx_storm_ok(_intf_key(n))
 	}
 }
 
-status_r_cisc_l2_000160 := "Not_a_Finding" if r_cisc_l2_000160
+default na_r_cisc_l2_000160 := false
+
+na_r_cisc_l2_000160 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "host_facing_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("host_facing_interfaces")) == 0
+}
+
+status_r_cisc_l2_000160 := "Not_Applicable" if na_r_cisc_l2_000160
+
+else := "Not_a_Finding" if r_cisc_l2_000160
 
 else := "Open"
 
-detail_r_cisc_l2_000160 := "CISC-L2-000160: Not_a_Finding" if r_cisc_l2_000160
+detail_r_cisc_l2_000160 := "CISC-L2-000160: Not_Applicable — host-facing switch port not configured: requirement not applicable" if na_r_cisc_l2_000160
+
+else := "CISC-L2-000160: Not_a_Finding" if r_cisc_l2_000160
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-L2-000160", concat(", ", missing_r_cisc_l2_000160)]) if count(missing_r_cisc_l2_000160) > 0
 
@@ -1010,14 +1167,7 @@ r_cisc_l2_000190 if {
 	count(missing_r_cisc_l2_000190) == 0
 	_cfg_lines
 	_secs
-	fs := _decl("fiber_neighbor_interfaces")
-	count(fs) == 0
-}
-
-r_cisc_l2_000190 if {
-	count(missing_r_cisc_l2_000190) == 0
-	_cfg_lines
-	_secs
+	count(_decl("fiber_neighbor_interfaces")) > 0
 	fs := _decl("fiber_neighbor_interfaces")
 	count(fs) > 0
 	every n in fs {
@@ -1025,11 +1175,26 @@ r_cisc_l2_000190 if {
 	}
 }
 
-status_r_cisc_l2_000190 := "Not_a_Finding" if r_cisc_l2_000190
+default na_r_cisc_l2_000190 := false
+
+na_r_cisc_l2_000190 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "fiber_neighbor_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("fiber_neighbor_interfaces")) == 0
+}
+
+status_r_cisc_l2_000190 := "Not_Applicable" if na_r_cisc_l2_000190
+
+else := "Not_a_Finding" if r_cisc_l2_000190
 
 else := "Open"
 
-detail_r_cisc_l2_000190 := "CISC-L2-000190: Not_a_Finding" if r_cisc_l2_000190
+detail_r_cisc_l2_000190 := "CISC-L2-000190: Not_Applicable — fiber-optic interconnection with a neighbor not configured: requirement not applicable" if na_r_cisc_l2_000190
+
+else := "CISC-L2-000190: Not_a_Finding" if r_cisc_l2_000190
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-L2-000190", concat(", ", missing_r_cisc_l2_000190)]) if count(missing_r_cisc_l2_000190) > 0
 
@@ -1133,17 +1298,32 @@ r_cisc_l2_000230 if {
 	count(missing_r_cisc_l2_000230) == 0
 	_cfg_lines
 	_secs
+	count(_nx_trunks) > 0
 	keep := _decl("trunks_requiring_default_vlan")
 	every t in _nx_trunks {
 		_nx_trunk_prunes_vlan1(t, keep)
 	}
 }
 
-status_r_cisc_l2_000230 := "Not_a_Finding" if r_cisc_l2_000230
+default na_r_cisc_l2_000230 := false
+
+na_r_cisc_l2_000230 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_nx_trunks) == 0
+}
+
+status_r_cisc_l2_000230 := "Not_Applicable" if na_r_cisc_l2_000230
+
+else := "Not_a_Finding" if r_cisc_l2_000230
 
 else := "Open"
 
-detail_r_cisc_l2_000230 := "CISC-L2-000230: Not_a_Finding" if r_cisc_l2_000230
+detail_r_cisc_l2_000230 := "CISC-L2-000230: Not_Applicable — 802.1q trunk port not configured: requirement not applicable" if na_r_cisc_l2_000230
+
+else := "CISC-L2-000230: Not_a_Finding" if r_cisc_l2_000230
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-L2-000230", concat(", ", missing_r_cisc_l2_000230)]) if count(missing_r_cisc_l2_000230) > 0
 
@@ -1200,14 +1380,30 @@ r_cisc_l2_000250 if {
 	count(missing_r_cisc_l2_000250) == 0
 	_cfg_lines
 	_secs
+	count(_decl("untrusted_access_interfaces")) > 0
 	_decl_intfs_lack("untrusted_access_interfaces", `^switchport mode (trunk|fex-fabric)$`)
 }
 
-status_r_cisc_l2_000250 := "Not_a_Finding" if r_cisc_l2_000250
+default na_r_cisc_l2_000250 := false
+
+na_r_cisc_l2_000250 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_collected(["declared", "untrusted_access_interfaces"])
+	_cfg_lines
+	_secs
+	count(_decl("untrusted_access_interfaces")) == 0
+}
+
+status_r_cisc_l2_000250 := "Not_Applicable" if na_r_cisc_l2_000250
+
+else := "Not_a_Finding" if r_cisc_l2_000250
 
 else := "Open"
 
-detail_r_cisc_l2_000250 := "CISC-L2-000250: Not_a_Finding" if r_cisc_l2_000250
+detail_r_cisc_l2_000250 := "CISC-L2-000250: Not_Applicable — user-facing or untrusted access port not configured: requirement not applicable" if na_r_cisc_l2_000250
+
+else := "CISC-L2-000250: Not_a_Finding" if r_cisc_l2_000250
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-L2-000250", concat(", ", missing_r_cisc_l2_000250)]) if count(missing_r_cisc_l2_000250) > 0
 
@@ -1232,6 +1428,7 @@ r_cisc_l2_000260 if {
 	count(missing_r_cisc_l2_000260) == 0
 	_cfg_lines
 	_secs
+	count(_nx_trunks) > 0
 	every t in _nx_trunks {
 		_nx_native_vlan(t) != 1
 	}
@@ -1241,14 +1438,29 @@ r_cisc_l2_000260 if {
 	count(missing_r_cisc_l2_000260) == 0
 	_cfg_lines
 	_secs
+	count(_nx_trunks) > 0
 	_top_has(`^vlan dot1q tag native$`)
 }
 
-status_r_cisc_l2_000260 := "Not_a_Finding" if r_cisc_l2_000260
+default na_r_cisc_l2_000260 := false
+
+na_r_cisc_l2_000260 if {
+	_collected(["config", "lines"])
+	_collected(["config", "sections"])
+	_cfg_lines
+	_secs
+	count(_nx_trunks) == 0
+}
+
+status_r_cisc_l2_000260 := "Not_Applicable" if na_r_cisc_l2_000260
+
+else := "Not_a_Finding" if r_cisc_l2_000260
 
 else := "Open"
 
-detail_r_cisc_l2_000260 := "CISC-L2-000260: Not_a_Finding" if r_cisc_l2_000260
+detail_r_cisc_l2_000260 := "CISC-L2-000260: Not_Applicable — 802.1q trunk port not configured: requirement not applicable" if na_r_cisc_l2_000260
+
+else := "CISC-L2-000260: Not_a_Finding" if r_cisc_l2_000260
 
 else := sprintf("%s: evidence missing — %s not collected", ["CISC-L2-000260", concat(", ", missing_r_cisc_l2_000260)]) if count(missing_r_cisc_l2_000260) > 0
 

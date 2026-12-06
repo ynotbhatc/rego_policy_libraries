@@ -27,6 +27,7 @@ package stig.iis_10_site.core
 #                                      ssl_offloaded (TLS terminated at a load balancer/proxy), behind_proxy,
 #                                      hsts_at_proxy, hosts_application, approved_proxy, smtp_relay, ocsp_crl_only,
 #                                      system_to_system_only, external_auth_cert_handling, web_farm_state_server,
+#                                      sso_client_certs_not_processed_locally (SSO: client certificates not processed on IIS),
 #                                      uses_cgi
 #     input.registry[<key>][<value>] : ansible.windows.win_reg_stat values as in the Windows STIG modules; an absent key is
 #                                      collected as {} (an absent key is never assumed)
@@ -2623,6 +2624,12 @@ _ok_r_iist_si_000242(x) if {
 	_has_flag(x.ssl_flags, "Ssl")
 	_has_flag(x.ssl_flags, "SslRequireCert")
 	_has_flag(x.ssl_flags, "Ssl128")
+}
+
+_ok_r_iist_si_000242(x) if {
+	_has_flag(x.ssl_flags, "Ssl")
+	_has_flag(x.ssl_flags, "Ssl128")
+	_role("sso_client_certs_not_processed_locally")
 }
 
 bad_r_iist_si_000242 := [_name(x) | some x in input.iis.sites; not _ok_r_iist_si_000242(x)] if is_array(input.iis.sites)
