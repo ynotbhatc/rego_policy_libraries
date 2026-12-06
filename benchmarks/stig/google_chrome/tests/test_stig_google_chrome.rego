@@ -86,9 +86,6 @@ green_fixture := {
 		"oldest_supported_version": "130.0.6723.0",
 		"oldest_supported_source": "Google published release and support data (example)",
 	},
-	"system_info": {
-		"hostname": "host01.example.com",
-	},
 }
 
 # the green fixture with one HKLM key's record replaced / removed

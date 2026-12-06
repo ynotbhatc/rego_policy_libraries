@@ -1176,8 +1176,8 @@ def build_green(rules):
     if hkcu:
         g["user_hives"] = [{"sid": SID1, "registry": {k: record(v) for k, v in sorted(hkcu.items())}}]
     g.update(top)
-    g.setdefault("attest", {})
-    g["system_info"] = {"hostname": "host01.example.com"}
+    # no empty attest object and no system_info: neither is evidence a rule reads (the report names the host from
+    # system_info when it is there), so the green fixture carries only what is scored
     return g
 
 

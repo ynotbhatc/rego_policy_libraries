@@ -64,7 +64,14 @@ _pw(attr) := vals if {
 }
 
 # users DISA's loops cover
-_users_uid_gt_500 := [u | some u, o in input.macos.users; _num(o.uid) > 500]
+# a uid that is not a number is kept (fail closed): only a uid read as 500 or less leaves the user out
+_users_uid_gt_500 := [u | some u, o in input.macos.users; not _uid_le_500(o)]
+
+_uid_le_500(o) if {
+	n := _num(o.uid)
+	is_number(n)
+	n <= 500
+}
 
 _users_with_login_shell := [u |
 	some u, o in input.macos.users
@@ -641,11 +648,13 @@ MAC.update({
     "APPL-26-005070": secinfo("AuthenticatedRootVolumeEnabled", 1, 0),
     "APPL-26-005080": blocked_path("/Users/"),
     "APPL-26-005090": fact([f'is_object(input.macos.prefs["{AA}"])',
-                            f'not input.macos.prefs["{AA}"].allowUSBRestrictedMode == false'],
+                            # DISA's script passes on anything but false (JavaScript ==); a profile key is a boolean, so
+                            # only true or unset passes here, and a value of another type is Open
+                            f'object.get(input.macos.prefs["{AA}"], "allowUSBRestrictedMode", null) in {{null, true}}'],
                            [("macos", "prefs", AA)], {"macos": {"prefs": {AA: {"allowUSBRestrictedMode": True}}}},
                            {"macos": {"prefs": {AA: {"allowUSBRestrictedMode": False}}}},
-                           f"{AA} allowUSBRestrictedMode must not be false (DISA's script passes when it is true or unset; "
-                           "the domain must have been read)"),
+                           f"{AA} allowUSBRestrictedMode must be true or unset (DISA's script passes when it is true or "
+                           "unset; the domain must have been read; any other type is Open)"),
     "APPL-26-005100": secinfo("SecureBootLevel", "full", "medium"),
     "APPL-26-005110": fact(['contains(input.macos.mdm_enrollment, "Yes (User Approved)")'], [("macos", "mdm_enrollment")],
                            {"macos": {"mdm_enrollment": "Yes (User Approved)"}}, {"macos": {"mdm_enrollment": "No"}},
@@ -775,6 +784,9 @@ PROBES = [
     ("APPL-26-002001", RM(["macos/launchd/print_disabled/com.apple.smbd"]), "Open"),            # must say disabled
     ("APPL-26-005090", RM(["macos/prefs/com.apple.applicationaccess/allowUSBRestrictedMode"]), "Not_a_Finding"),
     ("APPL-26-005090", RM(["macos/prefs/com.apple.applicationaccess"]), "Open"),
+    ("APPL-26-005090", U({"macos": {"prefs": {"com.apple.applicationaccess": {"allowUSBRestrictedMode": "false"}}}}), "Open"),
+    ("APPL-26-005090", U({"macos": {"prefs": {"com.apple.applicationaccess": {"allowUSBRestrictedMode": 0}}}}), "Open"),
+    ("APPL-26-005090", U({"macos": {"prefs": {"com.apple.applicationaccess": {"allowUSBRestrictedMode": None}}}}), "Not_a_Finding"),
     ("APPL-26-000110", U({"macos": {"users": {"admin2": {"uid": 502, "shell": "/bin/zsh", "hint": ""}}}}), "Open"),
     ("APPL-26-000057", U({"macos": {"users": {"svc": {"uid": 400, "shell": "/bin/bash", "hint": ""}}}}), "Open"),
     ("APPL-26-000110", U({"macos": {"users": {"svc": {"uid": 400, "shell": "/bin/bash", "hint": ""}}}}), "Not_a_Finding"),

@@ -5,15 +5,6 @@
 #   framework: stig_apple_macos_26
 #   source: disa
 #   domains: [endpoint]
-#   coverage:
-#     checks: 160
-#     cited: 160
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.apple_macos_26.core
 
 # DISA STIG — Apple macOS 26 (Tahoe) Security Technical Implementation Guide
@@ -164,7 +155,14 @@ _pw(attr) := vals if {
 }
 
 # users DISA's loops cover
-_users_uid_gt_500 := [u | some u, o in input.macos.users; _num(o.uid) > 500]
+# a uid that is not a number is kept (fail closed): only a uid read as 500 or less leaves the user out
+_users_uid_gt_500 := [u | some u, o in input.macos.users; not _uid_le_500(o)]
+
+_uid_le_500(o) if {
+	n := _num(o.uid)
+	is_number(n)
+	n <= 500
+}
 
 _users_with_login_shell := [u |
 	some u, o in input.macos.users
@@ -6291,7 +6289,7 @@ default r_appl_26_005090 := false
 r_appl_26_005090 if {
 	count(missing_r_appl_26_005090) == 0
 	is_object(input.macos.prefs["com.apple.applicationaccess"])
-	not input.macos.prefs["com.apple.applicationaccess"].allowUSBRestrictedMode == false
+	object.get(input.macos.prefs["com.apple.applicationaccess"], "allowUSBRestrictedMode", null) in {null, true}
 }
 
 default detail_r_appl_26_005090 := ""
@@ -6304,7 +6302,7 @@ detail_r_appl_26_005090 := msg if {
 	msg := sprintf("%s: evidence missing — %s not collected", ["APPL-26-005090", concat(", ", missing_r_appl_26_005090)])
 }
 
-detail_r_appl_26_005090 := "APPL-26-005090: check failed — com.apple.applicationaccess allowUSBRestrictedMode must not be false (DISA's script passes when it is true or unset; the domain must have been read)" if {
+detail_r_appl_26_005090 := "APPL-26-005090: check failed — com.apple.applicationaccess allowUSBRestrictedMode must be true or unset (DISA's script passes when it is true or unset; the domain must have been read; any other type is Open)" if {
 	not r_appl_26_005090
 	count(missing_r_appl_26_005090) == 0
 }

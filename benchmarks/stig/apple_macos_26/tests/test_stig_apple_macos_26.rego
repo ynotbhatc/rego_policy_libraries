@@ -4801,63 +4801,84 @@ test_differential_17_r_appl_26_005090 if {
 	f.status == "Open"
 }
 
-test_differential_18_r_appl_26_000110 if {
+test_differential_18_r_appl_26_005090 if {
+	fs := apple_macos_26.core.findings with input as object.union(green_fixture, {"macos": {"prefs": {"com.apple.applicationaccess": {"allowUSBRestrictedMode": "false"}}}})
+	some f in fs
+	f.stig_id == "APPL-26-005090"
+	f.status == "Open"
+}
+
+test_differential_19_r_appl_26_005090 if {
+	fs := apple_macos_26.core.findings with input as object.union(green_fixture, {"macos": {"prefs": {"com.apple.applicationaccess": {"allowUSBRestrictedMode": 0}}}})
+	some f in fs
+	f.stig_id == "APPL-26-005090"
+	f.status == "Open"
+}
+
+test_differential_20_r_appl_26_005090 if {
+	fs := apple_macos_26.core.findings with input as object.union(green_fixture, {"macos": {"prefs": {"com.apple.applicationaccess": {"allowUSBRestrictedMode": null}}}})
+	some f in fs
+	f.stig_id == "APPL-26-005090"
+	f.status == "Not_a_Finding"
+}
+
+test_differential_21_r_appl_26_000110 if {
 	fs := apple_macos_26.core.findings with input as object.union(green_fixture, {"macos": {"users": {"admin2": {"uid": 502, "shell": "/bin/zsh", "hint": ""}}}})
 	some f in fs
 	f.stig_id == "APPL-26-000110"
 	f.status == "Open"
 }
 
-test_differential_19_r_appl_26_000057 if {
+test_differential_22_r_appl_26_000057 if {
 	fs := apple_macos_26.core.findings with input as object.union(green_fixture, {"macos": {"users": {"svc": {"uid": 400, "shell": "/bin/bash", "hint": ""}}}})
 	some f in fs
 	f.stig_id == "APPL-26-000057"
 	f.status == "Open"
 }
 
-test_differential_20_r_appl_26_000110 if {
+test_differential_23_r_appl_26_000110 if {
 	fs := apple_macos_26.core.findings with input as object.union(green_fixture, {"macos": {"users": {"svc": {"uid": 400, "shell": "/bin/bash", "hint": ""}}}})
 	some f in fs
 	f.stig_id == "APPL-26-000110"
 	f.status == "Not_a_Finding"
 }
 
-test_differential_21_r_appl_26_002037 if {
+test_differential_24_r_appl_26_002037 if {
 	fs := apple_macos_26.core.findings with input as object.union(green_fixture, {"macos": {"prefs": {"com.apple.SetupAssistant.managed": {"skipSetupItems": ["iCloudStorage"], "SkipSetupItems": ["AppleID", "Privacy", "Siri", "Biometric", "ScreenTime", "WatchMigration", "Intelligence"]}}}})
 	some f in fs
 	f.stig_id == "APPL-26-002037"
 	f.status == "Not_a_Finding"
 }
 
-test_differential_22_r_appl_26_002230 if {
+test_differential_25_r_appl_26_002230 if {
 	fs := apple_macos_26.core.findings with input as object.union(green_fixture, {"macos": {"hardware": {"apple_silicon": false}, "prefs": {"com.apple.applicationaccess": {"allowDictation": true}}}})
 	some f in fs
 	f.stig_id == "APPL-26-002230"
 	f.status == "Open"
 }
 
-test_differential_23_r_appl_26_002220 if {
+test_differential_26_r_appl_26_002220 if {
 	fs := apple_macos_26.core.findings with input as object.union(green_fixture, {"macos": {"hardware": {"apple_silicon": "true"}}})
 	some f in fs
 	f.stig_id == "APPL-26-002220"
 	f.status == "Open"
 }
 
-test_differential_24_r_appl_26_002017 if {
+test_differential_27_r_appl_26_002017 if {
 	fs := apple_macos_26.core.findings with input as object.union(green_fixture, {"attest": {"camera_disconnected_covered_or_physically_disabled": true}, "macos": {"prefs": {"com.apple.applicationaccess": {"allowCamera": true}}}})
 	some f in fs
 	f.stig_id == "APPL-26-002017"
 	f.status == "Not_a_Finding"
 }
 
-test_differential_25_r_appl_26_999999 if {
+test_differential_28_r_appl_26_999999 if {
 	fs := apple_macos_26.core.findings with input as object.union(green_fixture, {"macos": {"softwareupdate_last_full_successful_date": "not a date"}})
 	some f in fs
 	f.stig_id == "APPL-26-999999"
 	f.status == "Open"
 }
 
-test_differential_26_r_appl_26_000023 if {
+test_differential_29_r_appl_26_000023 if {
 	fs := apple_macos_26.core.findings with input as object.union(green_fixture, {"macos": {"files_text": {"etc_banner": "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions: -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations. -At any time, the USG may inspect and seize data stored on this IS. -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose. -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy. -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details."}}})
 	some f in fs
 	f.stig_id == "APPL-26-000023"

@@ -494,9 +494,6 @@ green_fixture := {
 	"attest": {
 		"o365_ou_000006_junk_email_protection_level": true,
 	},
-	"system_info": {
-		"hostname": "host01.example.com",
-	},
 }
 
 # the green fixture with one HKLM key's record replaced / removed
