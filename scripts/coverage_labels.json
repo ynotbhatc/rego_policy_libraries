@@ -502,19 +502,127 @@
    "sox": {
     "label": "experimental"
    },
+   "stig.active_directory_domain": {
+    "label": "experimental"
+   },
+   "stig.active_directory_forest": {
+    "label": "experimental"
+   },
+   "stig.almalinux_9": {
+    "label": "experimental"
+   },
    "stig.amazon_linux_2023": {
+    "label": "experimental"
+   },
+   "stig.ansible_automation_controller_as": {
+    "label": "experimental"
+   },
+   "stig.ansible_automation_controller_ws": {
     "label": "experimental"
    },
    "stig.apache_2_4_unix": {
     "label": "experimental"
    },
+   "stig.apache_tomcat_9": {
+    "label": "experimental"
+   },
+   "stig.apple_macos_26": {
+    "label": "experimental"
+   },
+   "stig.cisco_asa_firewall": {
+    "label": "experimental"
+   },
+   "stig.cisco_asa_ips": {
+    "label": "experimental"
+   },
+   "stig.cisco_asa_ndm": {
+    "label": "experimental"
+   },
+   "stig.cisco_asa_vpn": {
+    "label": "experimental"
+   },
    "stig.cisco_ios_xe_router": {
+    "label": "experimental"
+   },
+   "stig.cisco_nx_os_switch_l2s": {
+    "label": "experimental"
+   },
+   "stig.cisco_nx_os_switch_ndm": {
+    "label": "experimental"
+   },
+   "stig.cisco_nx_os_switch_rtr": {
+    "label": "experimental"
+   },
+   "stig.f5_big_ip_tmos_alg": {
+    "label": "experimental"
+   },
+   "stig.f5_big_ip_tmos_dns": {
+    "label": "experimental"
+   },
+   "stig.f5_big_ip_tmos_fw": {
+    "label": "experimental"
+   },
+   "stig.f5_big_ip_tmos_ndm": {
+    "label": "experimental"
+   },
+   "stig.f5_big_ip_tmos_vpn": {
+    "label": "experimental"
+   },
+   "stig.google_chrome": {
+    "label": "experimental"
+   },
+   "stig.iis_10_server": {
+    "label": "experimental"
+   },
+   "stig.iis_10_site": {
+    "label": "experimental"
+   },
+   "stig.jboss_eap_6_3": {
+    "label": "experimental"
+   },
+   "stig.juniper_ex_switches_l2s": {
+    "label": "experimental"
+   },
+   "stig.juniper_ex_switches_ndm": {
+    "label": "experimental"
+   },
+   "stig.juniper_ex_switches_rtr": {
+    "label": "experimental"
+   },
+   "stig.juniper_router_ndm": {
+    "label": "experimental"
+   },
+   "stig.juniper_router_rtr": {
+    "label": "experimental"
+   },
+   "stig.juniper_srx_sg_alg": {
+    "label": "experimental"
+   },
+   "stig.juniper_srx_sg_idps": {
+    "label": "experimental"
+   },
+   "stig.juniper_srx_sg_ndm": {
+    "label": "experimental"
+   },
+   "stig.juniper_srx_sg_vpn": {
     "label": "experimental"
    },
    "stig.kubernetes": {
     "label": "experimental"
    },
+   "stig.mariadb_enterprise_10": {
+    "label": "experimental"
+   },
+   "stig.microsoft_edge": {
+    "label": "experimental"
+   },
+   "stig.mongodb_enterprise_7": {
+    "label": "experimental"
+   },
    "stig.ms_sql_2016": {
+    "label": "experimental"
+   },
+   "stig.office_365_proplus": {
     "label": "experimental"
    },
    "stig.openshift_4": {
@@ -576,19 +684,88 @@
    "stig.windows_server_2025": {
     "label": "experimental"
    },
+   "stig.windows_server_dns": {
+    "label": "experimental"
+   },
    "stig_amazon_linux_2023": {
+    "label": "experimental"
+   },
+   "stig_ansible_automation_controller_as": {
+    "label": "experimental"
+   },
+   "stig_ansible_automation_controller_ws": {
     "label": "experimental"
    },
    "stig_apache_2_4": {
     "label": "experimental"
    },
+   "stig_apache_tomcat_9": {
+    "label": "experimental"
+   },
+   "stig_apple_macos_26": {
+    "label": "experimental"
+   },
    "stig_cisco_ios_xe_router": {
+    "label": "experimental"
+   },
+   "stig_f5_big_ip_tmos_alg": {
+    "label": "experimental"
+   },
+   "stig_f5_big_ip_tmos_dns": {
+    "label": "experimental"
+   },
+   "stig_f5_big_ip_tmos_fw": {
+    "label": "experimental"
+   },
+   "stig_f5_big_ip_tmos_ndm": {
+    "label": "experimental"
+   },
+   "stig_f5_big_ip_tmos_vpn": {
+    "label": "experimental"
+   },
+   "stig_google_chrome": {
+    "label": "experimental"
+   },
+   "stig_jboss_eap_6_3": {
+    "label": "experimental"
+   },
+   "stig_juniper_ex_switches_l2s": {
+    "label": "experimental"
+   },
+   "stig_juniper_ex_switches_ndm": {
+    "label": "experimental"
+   },
+   "stig_juniper_ex_switches_rtr": {
+    "label": "experimental"
+   },
+   "stig_juniper_router_ndm": {
+    "label": "experimental"
+   },
+   "stig_juniper_router_rtr": {
+    "label": "experimental"
+   },
+   "stig_juniper_srx_sg_alg": {
+    "label": "experimental"
+   },
+   "stig_juniper_srx_sg_idps": {
+    "label": "experimental"
+   },
+   "stig_juniper_srx_sg_ndm": {
+    "label": "experimental"
+   },
+   "stig_juniper_srx_sg_vpn": {
     "label": "experimental"
    },
    "stig_kubernetes": {
     "label": "experimental"
    },
+   "stig_microsoft_edge": {
+    "label": "experimental"
+   },
    "stig_ms_sql_2016": {
+    "label": "experimental"
+   },
+   "stig_office_365_proplus": {
     "label": "experimental"
    },
    "stig_openshift_4": {
