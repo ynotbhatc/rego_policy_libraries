@@ -10,7 +10,13 @@ import data.sap_abap_baseline.registry
 _bench := registry.benchmark
 
 # Every assessable or not, each registry check with one status.
-_all(status) := {id: status | some id, _ in registry.checks}
+# Built per status rather than from a function argument: OPA 1.10.0 (the oldest supported release) rejects a
+# comprehension whose value is an untyped function argument with a type "match error".
+_all_by[status] := {id: status | some id, _ in registry.checks} if {
+	some status in {"compliant", "violation"}
+}
+
+_all(status) := _all_by[status]
 
 _rep(results) := {"benchmark": _bench, "results": results}
 
