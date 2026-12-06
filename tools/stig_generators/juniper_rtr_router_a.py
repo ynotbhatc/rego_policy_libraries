@@ -212,6 +212,9 @@ RULES = {
 }
 
 PROBES = [
+    # the J-Web / DHCP server declarations are evidence: text or null is Open even with the service unconfigured
+    ("JUNI-RT-000070", decl(jweb_used="true"), "Open"),
+    ("JUNI-RT-000070", decl(dhcp_server_deployed=None), "Open"),
     ("JUNI-RT-000030", S("security.authentication-key-chains.key-chain.BGP_KEY.key.2.start-time", "2025-6-30.00:00:01 +0000"), "Open"),
     ("JUNI-RT-000020", S("protocols.isis", {"level": [{"name": 2, "authentication-key-chain": "ISIS_KEY"}]}), "Open"),
 ]

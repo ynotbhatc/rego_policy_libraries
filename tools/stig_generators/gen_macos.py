@@ -788,6 +788,9 @@ PROBES = [
     ("APPL-26-005090", U({"macos": {"prefs": {"com.apple.applicationaccess": {"allowUSBRestrictedMode": 0}}}}), "Open"),
     ("APPL-26-005090", U({"macos": {"prefs": {"com.apple.applicationaccess": {"allowUSBRestrictedMode": None}}}}), "Not_a_Finding"),
     ("APPL-26-000110", U({"macos": {"users": {"admin2": {"uid": 502, "shell": "/bin/zsh", "hint": ""}}}}), "Open"),
+    # a uid that is not a number keeps the user in the loops DISA covers (fail closed)
+    ("APPL-26-000110", U({"macos": {"users": {"admin2": {"uid": "abc", "shell": "/bin/zsh", "hint": ""}}}}), "Open"),
+    ("APPL-26-000110", U({"macos": {"users": {"admin2": {"uid": None, "shell": "/bin/zsh", "hint": ""}}}}), "Open"),
     ("APPL-26-000057", U({"macos": {"users": {"svc": {"uid": 400, "shell": "/bin/bash", "hint": ""}}}}), "Open"),
     ("APPL-26-000110", U({"macos": {"users": {"svc": {"uid": 400, "shell": "/bin/bash", "hint": ""}}}}), "Not_a_Finding"),
     ("APPL-26-002037", U({"macos": {"prefs": {SA: {"skipSetupItems": ["iCloudStorage"],

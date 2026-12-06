@@ -53,6 +53,8 @@ PROBES = [(r, EMPTY, "Open") for r in ("CASA-VN-000150", "CASA-VN-000170", "CASA
     ("CASA-VN-000350", [("del", "crypto map IPSEC_MAP 10 set security-association lifetime seconds 3600"),
                         ("set", "crypto ipsec security-association lifetime seconds 28800", [])], "Not_a_Finding"),
     # wrongly typed or null N/A evidence is neither N/A nor a pass (cisco_na_selectors.py)
+    ("CASA-VN-000760", [("obj", {"declared": {"classified_remote_access": "false"}})], "Open"),
+    ("CASA-VN-000760", [("obj", {"declared": {"classified_remote_access": None}})], "Open"),
     ("CASA-VN-000340", [("obj", {"declared": {"transports_classified": "false"}})], "Open"),
     ("CASA-VN-000340", [("obj", {"declared": {"transports_classified": None}})], "Open"),
     ("CASA-VN-000340", [("sub", PROP, "protocol esp encryption aes-256", "protocol esp encryption aes-256 aes-192")], "Open"),

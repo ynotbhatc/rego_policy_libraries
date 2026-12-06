@@ -784,6 +784,8 @@ SITE = {
 }
 
 SITE_PROBES = [
+    # maxAllowedContentLength is a uint: a negative value is invalid evidence, not "2147483647 or less"
+    ("IIST-SI-000226", lambda g: U(setv(g, "iis.sites.0.request_filtering.max_allowed_content_length", -1)), "Open", "site-a"),
     ("IIST-SI-000202", U({"iis": {"sites": []}}), "Open"),
     ("IIST-SI-000202", "json.remove(green_fixture, [\"iis/sites\"])", "Open", "evidence missing"),
     ("IIST-SI-000202", lambda g: U(setv(g, "iis.sites.0.session_state.cookieless", "AutoDetect")), "Open", "site-a"),

@@ -1994,203 +1994,217 @@ test_probe_36_r_casa_vn_000350 if {
 	f.status == "Not_a_Finding"
 }
 
-test_probe_37_r_casa_vn_000340 if {
+test_probe_37_r_casa_vn_000760 if {
+	fs := cisco_asa_vpn.core.findings with input as object.union(green_fixture, {"declared": {"classified_remote_access": "false"}})
+	some f in fs
+	f.stig_id == "CASA-VN-000760"
+	f.status == "Open"
+}
+
+test_probe_38_r_casa_vn_000760 if {
+	fs := cisco_asa_vpn.core.findings with input as object.union(green_fixture, {"declared": {"classified_remote_access": null}})
+	some f in fs
+	f.stig_id == "CASA-VN-000760"
+	f.status == "Open"
+}
+
+test_probe_39_r_casa_vn_000340 if {
 	fs := cisco_asa_vpn.core.findings with input as object.union(green_fixture, {"declared": {"transports_classified": "false"}})
 	some f in fs
 	f.stig_id == "CASA-VN-000340"
 	f.status == "Open"
 }
 
-test_probe_38_r_casa_vn_000340 if {
+test_probe_40_r_casa_vn_000340 if {
 	fs := cisco_asa_vpn.core.findings with input as object.union(green_fixture, {"declared": {"transports_classified": null}})
 	some f in fs
 	f.stig_id == "CASA-VN-000340"
 	f.status == "Open"
 }
 
-test_probe_39_r_casa_vn_000340 if {
+test_probe_41_r_casa_vn_000340 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"30": [" protocol esp encryption aes-256 aes-192"]}, "add": [], "sset": {"crypto ipsec ikev2 ipsec-proposal IPSEC_TRANS": ["protocol esp encryption aes-256 aes-192", "protocol esp integrity sha-384"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000340"
 	f.status == "Open"
 }
 
-test_probe_40_r_casa_vn_000300 if {
+test_probe_42_r_casa_vn_000300 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"32": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000300"
 	f.status == "Open"
 }
 
-test_probe_41_r_casa_vn_000310 if {
+test_probe_43_r_casa_vn_000310 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"41": [" ikev1 pre-shared-key *****"], "42": []}, "add": [], "sset": {"tunnel-group 203.0.113.1 ipsec-attributes": ["ikev1 pre-shared-key *****"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000310"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_42_r_casa_vn_000130 if {
+test_probe_44_r_casa_vn_000130 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"15": [" revocation-check crl none"]}, "add": [], "sset": {"crypto ca trustpoint CA_X": ["enrollment terminal", "validation-usage ipsec-client ssl-client", "revocation-check crl none"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000130"
 	f.status == "Open"
 }
 
-test_probe_43_r_casa_vn_000130 if {
+test_probe_45_r_casa_vn_000130 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"15": [" revocation-check ocsp crl"]}, "add": [], "sset": {"crypto ca trustpoint CA_X": ["enrollment terminal", "validation-usage ipsec-client ssl-client", "revocation-check ocsp crl"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000130"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_44_r_casa_vn_000130 if {
+test_probe_46_r_casa_vn_000130 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["crypto ca trustpoint _SmartCallHome_ServerCA", " no validation-usage"], "sset": {"crypto ca trustpoint _SmartCallHome_ServerCA": ["no validation-usage"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000130"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_45_r_casa_vn_000440 if {
+test_probe_47_r_casa_vn_000440 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["webvpn", " enable outside", " anyconnect enable"], "sset": {"webvpn": ["enable outside", "anyconnect enable"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000440"
 	f.status == "Open"
 }
 
-test_probe_46_r_casa_vn_000440 if {
+test_probe_48_r_casa_vn_000440 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"51": [" authentication aaa certificate"]}, "add": [], "sset": {"tunnel-group ANY_CONNECT webvpn-attributes": ["authentication aaa certificate"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000440"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_47_r_casa_vn_000440 if {
+test_probe_49_r_casa_vn_000440 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"50": [], "51": []}, "add": [], "sset": {}, "sdel": ["tunnel-group ANY_CONNECT webvpn-attributes"]})
 	some f in fs
 	f.stig_id == "CASA-VN-000440"
 	f.status == "Open"
 }
 
-test_probe_48_r_casa_vn_000390 if {
+test_probe_50_r_casa_vn_000390 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"45": [" authentication-server-group LOCAL"]}, "add": [], "sset": {"tunnel-group ANY_CONNECT general-attributes": ["authentication-server-group LOCAL", "authorization-server-group RA_LDAP", "default-group-policy GP_ANYCONNECT", "authorization-required", "username-from-certificate use-entire-name"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000390"
 	f.status == "Open"
 }
 
-test_probe_49_r_casa_vn_000400 if {
+test_probe_51_r_casa_vn_000400 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"48": []}, "add": [], "sset": {"tunnel-group ANY_CONNECT general-attributes": ["authentication-server-group RA_LDAP", "authorization-server-group RA_LDAP", "default-group-policy GP_ANYCONNECT", "username-from-certificate use-entire-name"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000400"
 	f.status == "Open"
 }
 
-test_probe_50_r_casa_vn_000400 if {
+test_probe_52_r_casa_vn_000400 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["aaa-server RA_LDAP (inside) host 192.0.2.41"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000400"
 	f.status == "Open"
 }
 
-test_probe_51_r_casa_vn_000460 if {
+test_probe_53_r_casa_vn_000460 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"61": []}, "add": ["group-policy DfltGrpPolicy attributes", " banner value I've read & consent to terms in IS user agreem't."], "sset": {"group-policy GP_ANYCONNECT attributes": ["split-tunnel-policy tunnelall"], "group-policy DfltGrpPolicy attributes": ["banner value I've read & consent to terms in IS user agreem't."]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000460"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_52_r_casa_vn_000460 if {
+test_probe_54_r_casa_vn_000460 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"61": [" banner none"]}, "add": ["group-policy DfltGrpPolicy attributes", " banner value I've read & consent to terms in IS user agreem't."], "sset": {"group-policy GP_ANYCONNECT attributes": ["banner none", "split-tunnel-policy tunnelall"], "group-policy DfltGrpPolicy attributes": ["banner value I've read & consent to terms in IS user agreem't."]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000460"
 	f.status == "Open"
 }
 
-test_probe_53_r_casa_vn_000700 if {
+test_probe_55_r_casa_vn_000700 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"62": []}, "add": [], "sset": {"group-policy GP_ANYCONNECT attributes": ["banner value I've read & consent to terms in IS user agreem't."]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000700"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_54_r_casa_vn_000700 if {
+test_probe_56_r_casa_vn_000700 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"62": []}, "add": ["group-policy DfltGrpPolicy attributes", " split-tunnel-policy excludespecified"], "sset": {"group-policy GP_ANYCONNECT attributes": ["banner value I've read & consent to terms in IS user agreem't."], "group-policy DfltGrpPolicy attributes": ["split-tunnel-policy excludespecified"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000700"
 	f.status == "Open"
 }
 
-test_probe_55_r_casa_vn_000700 if {
+test_probe_57_r_casa_vn_000700 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"63": [" anyconnect-custom dynamic-split-exclude-domains value IL5", "fips enable"]}, "add": ["anyconnect-custom-data dynamic-split-exclude-domains IL5 example.com,example.net"], "sset": {"group-policy GP_ANYCONNECT attributes": ["banner value I've read & consent to terms in IS user agreem't.", "split-tunnel-policy tunnelall", "anyconnect-custom dynamic-split-exclude-domains value IL5"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000700"
 	f.status == "Open"
 }
 
-test_probe_56_r_casa_vn_000700 if {
+test_probe_58_r_casa_vn_000700 if {
 	fs := cisco_asa_vpn.core.findings with input as object.union(_apply(green_fixture, {"rep": {"63": [" anyconnect-custom dynamic-split-exclude-domains value IL5", "fips enable"]}, "add": ["anyconnect-custom-data dynamic-split-exclude-domains IL5 example.com,example.net"], "sset": {"group-policy GP_ANYCONNECT attributes": ["banner value I've read & consent to terms in IS user agreem't.", "split-tunnel-policy tunnelall", "anyconnect-custom dynamic-split-exclude-domains value IL5"]}, "sdel": []}), {"declared": {"authorized_split_exclude_domains": ["example.com", "example.net"]}})
 	some f in fs
 	f.stig_id == "CASA-VN-000700"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_57_r_casa_vn_000010 if {
+test_probe_59_r_casa_vn_000010 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"5": [], "11": []}, "add": ["logging trap VPNLIST", "logging list VPNLIST level notifications"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000010"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_58_r_casa_vn_000010 if {
+test_probe_60_r_casa_vn_000010 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"5": [], "11": []}, "add": ["logging trap VPNLIST", "logging list VPNLIST level notifications class vpn"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000010"
 	f.status == "Open"
 }
 
-test_probe_59_r_casa_vn_000090 if {
+test_probe_61_r_casa_vn_000090 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"5": []}, "add": ["logging trap MSGLIST", "logging list MSGLIST message 111008"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000090"
 	f.status == "Open"
 }
 
-test_probe_60_r_casa_vn_000010 if {
+test_probe_62_r_casa_vn_000010 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"9": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000010"
 	f.status == "Open"
 }
 
-test_probe_61_r_casa_vn_000080 if {
+test_probe_63_r_casa_vn_000080 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000080"
 	f.status == "Open"
 }
 
-test_probe_62_r_casa_vn_000080 if {
+test_probe_64_r_casa_vn_000080 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"3": [], "4": []}, "add": ["logging host inside 192.0.2.50"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000080"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_63_r_casa_vn_000730 if {
+test_probe_65_r_casa_vn_000730 if {
 	fs := cisco_asa_vpn.core.findings with input as _apply(green_fixture, {"rep": {"14": []}, "add": [], "sset": {"crypto ca trustpoint CA_X": ["enrollment terminal", "revocation-check ocsp"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-VN-000730"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_64_r_casa_vn_000560 if {
+test_probe_66_r_casa_vn_000560 if {
 	fs := cisco_asa_vpn.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["ssl server-version tlsv1.2 dtlsv1.2", "ssl cipher tlsv1.2 high"]}})
 	some f in fs
 	f.stig_id == "CASA-VN-000560"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_65_r_casa_vn_000550 if {
+test_probe_67_r_casa_vn_000550 if {
 	fs := cisco_asa_vpn.core.findings with input as object.union(green_fixture, {"config_all": {"lines": ["ssl server-version tlsv1.2 dtlsv1", "ssl cipher tlsv1.2 fips"]}})
 	some f in fs
 	f.stig_id == "CASA-VN-000550"
