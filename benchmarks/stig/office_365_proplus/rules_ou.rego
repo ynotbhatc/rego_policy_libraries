@@ -303,9 +303,16 @@ finding_o365_ou_000005 := {
 
 # O365-OU-000006 | V-223351 | CAT II | attestation
 # Check text: UI review with no registry value named; the text's levels conflict, so a person decides.
-missing_o365_ou_000006 := []
+_x_missing_o365_ou_000006 contains "attest.outlook_client_not_used" if lib.absent_path(["attest", "outlook_client_not_used"])
 
-invalid_o365_ou_000006 := []
+_x_invalid_o365_ou_000006 contains "attest.outlook_client_not_used is not a boolean" if {
+	not lib.absent_path(["attest", "outlook_client_not_used"])
+	not is_boolean(input.attest.outlook_client_not_used)
+}
+
+missing_o365_ou_000006 := array.concat([], sort([p | some p in _x_missing_o365_ou_000006]))
+
+invalid_o365_ou_000006 := array.concat([], sort([p | some p in _x_invalid_o365_ou_000006]))
 
 default machine_o365_ou_000006 := false
 

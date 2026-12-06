@@ -396,6 +396,29 @@ test_dtbc_0008_not_applicable_only_on_true if {
 	}
 }
 
+# the N/A selector is evidence: on the otherwise passing fixture a badly typed selector is Open, not a pass
+test_dtbc_0008_selector_badly_typed_is_open if {
+	every word in ["true", "false", 1, 0, "", "  ", {}, []] {
+		f := data.stig.google_chrome.rules.finding_dtbc_0008 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": word}})
+		f.status == "Open"
+		contains(f.detail, "evidence invalid")
+	}
+}
+
+test_dtbc_0008_selector_absent_or_null_is_open if {
+	f1 := data.stig.google_chrome.rules.finding_dtbc_0008 with input as json.remove(fx.green_fixture, ["attest/system_on_siprnet"])
+	f1.status == "Open"
+	contains(f1.detail, "evidence missing")
+	f2 := data.stig.google_chrome.rules.finding_dtbc_0008 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": null}})
+	f2.status == "Open"
+	contains(f2.detail, "evidence missing")
+}
+
+test_dtbc_0008_selector_false_evaluates_the_rule if {
+	f := data.stig.google_chrome.rules.finding_dtbc_0008 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": false}})
+	f.status == "Not_a_Finding"
+}
+
 test_dtbc_0009_pass if {
 	f := data.stig.google_chrome.rules.finding_dtbc_0009 with input as fx.green_fixture
 	f.status == "Not_a_Finding"
@@ -1293,6 +1316,29 @@ test_dtbc_0055_not_applicable_only_on_true if {
 		f := data.stig.google_chrome.rules.finding_dtbc_0055 with input as object.union(fx.with_entry("HKLM\\software\\policies\\google\\chrome", {"exists": true, "values": {"RemoteAccessHostFirewallTraversal": 0, "DefaultGeolocationSetting": 2, "DefaultPopupsSetting": 2, "DefaultSearchProviderName": "Example Encrypted", "DefaultSearchProviderSearchURL": "https://search.example.com/search?q={searchTerms}", "DefaultSearchProviderEnabled": 1, "PasswordManagerEnabled": 0, "BackgroundModeEnabled": 0, "SyncDisabled": 1, "CloudPrintProxyEnabled": 0, "NetworkPredictionOptions": 2, "MetricsReportingEnabled": 0, "SearchSuggestEnabled": 0, "ImportSavedPasswords": 0, "IncognitoModeAvailability": 1, "EnableOnlineRevocationChecks": 1, "SafeBrowsingProtectionLevel": 1, "SavingBrowserHistoryDisabled": 0, "DefaultCookiesSetting": 4, "AllowDeletingBrowserHistory": 0, "PromptForDownloadLocation": 1, "DownloadRestrictions": 0, "SafeBrowsingExtendedReportingEnabled": 0, "DefaultWebUsbGuardSetting": 2, "EnableMediaRouter": 0, "AutoplayAllowed": 0, "UrlKeyedAnonymizedDataCollectionEnabled": 0, "WebRtcEventLogCollectionAllowed": 0, "DeveloperToolsAvailability": 2, "BrowserGuestModeEnabled": 0, "AutofillCreditCardEnabled": 0, "AutofillAddressEnabled": 0, "ImportAutofillFormData": 0, "DefaultWebBluetoothGuardSetting": 2, "QuicAllowed": 0, "CreateThemesSettings": 2, "DevToolsGenAiSettings": 2, "GenAILocalFoundationalModelSettings": 1, "HelpMeWriteSettings": 2, "HistorySearchSettings": 2, "TabCompareSettings": 2}}), {"attest": {"system_on_siprnet": word}})
 		f.status != "Not_Applicable"
 	}
+}
+
+# the N/A selector is evidence: on the otherwise passing fixture a badly typed selector is Open, not a pass
+test_dtbc_0055_selector_badly_typed_is_open if {
+	every word in ["true", "false", 1, 0, "", "  ", {}, []] {
+		f := data.stig.google_chrome.rules.finding_dtbc_0055 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": word}})
+		f.status == "Open"
+		contains(f.detail, "evidence invalid")
+	}
+}
+
+test_dtbc_0055_selector_absent_or_null_is_open if {
+	f1 := data.stig.google_chrome.rules.finding_dtbc_0055 with input as json.remove(fx.green_fixture, ["attest/system_on_siprnet"])
+	f1.status == "Open"
+	contains(f1.detail, "evidence missing")
+	f2 := data.stig.google_chrome.rules.finding_dtbc_0055 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": null}})
+	f2.status == "Open"
+	contains(f2.detail, "evidence missing")
+}
+
+test_dtbc_0055_selector_false_evaluates_the_rule if {
+	f := data.stig.google_chrome.rules.finding_dtbc_0055 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": false}})
+	f.status == "Not_a_Finding"
 }
 
 test_dtbc_0057_pass if {

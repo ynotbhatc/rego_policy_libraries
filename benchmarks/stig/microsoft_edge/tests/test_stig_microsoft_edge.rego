@@ -88,6 +88,9 @@ green_fixture := {
 			"exists": false,
 		},
 	},
+	"attest": {
+		"system_on_siprnet": false,
+	},
 	"edge": {
 		"version": "131.0.6778.86",
 		"oldest_supported_version": "130.0.6723.0",

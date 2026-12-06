@@ -374,9 +374,16 @@ _m_dtbc_0008(reg) if {
 	startswith(lower(v), "https://")
 }
 
-missing_dtbc_0008 := lib.missing_hklm(["HKLM\\software\\policies\\google\\chrome"])
+_x_missing_dtbc_0008 contains "attest.system_on_siprnet" if lib.absent_path(["attest", "system_on_siprnet"])
 
-invalid_dtbc_0008 := [m | some r in [["HKLM\\software\\policies\\google\\chrome", "DefaultSearchProviderSearchURL", "sz"]]; some m in lib.read_problems(input.registry, r[0], r[1], r[2])]
+_x_invalid_dtbc_0008 contains "attest.system_on_siprnet is not a boolean" if {
+	not lib.absent_path(["attest", "system_on_siprnet"])
+	not is_boolean(input.attest.system_on_siprnet)
+}
+
+missing_dtbc_0008 := array.concat(lib.missing_hklm(["HKLM\\software\\policies\\google\\chrome"]), sort([p | some p in _x_missing_dtbc_0008]))
+
+invalid_dtbc_0008 := array.concat([m | some r in [["HKLM\\software\\policies\\google\\chrome", "DefaultSearchProviderSearchURL", "sz"]]; some m in lib.read_problems(input.registry, r[0], r[1], r[2])], sort([p | some p in _x_invalid_dtbc_0008]))
 
 default machine_dtbc_0008 := false
 
@@ -1323,9 +1330,16 @@ _m_dtbc_0055(reg) if {
 	lib.dword(reg, "HKLM\\software\\policies\\google\\chrome", "DownloadRestrictions") != 0
 }
 
-missing_dtbc_0055 := lib.missing_hklm(["HKLM\\software\\policies\\google\\chrome"])
+_x_missing_dtbc_0055 contains "attest.system_on_siprnet" if lib.absent_path(["attest", "system_on_siprnet"])
 
-invalid_dtbc_0055 := [m | some r in [["HKLM\\software\\policies\\google\\chrome", "DownloadRestrictions", "dword"]]; some m in lib.read_problems(input.registry, r[0], r[1], r[2])]
+_x_invalid_dtbc_0055 contains "attest.system_on_siprnet is not a boolean" if {
+	not lib.absent_path(["attest", "system_on_siprnet"])
+	not is_boolean(input.attest.system_on_siprnet)
+}
+
+missing_dtbc_0055 := array.concat(lib.missing_hklm(["HKLM\\software\\policies\\google\\chrome"]), sort([p | some p in _x_missing_dtbc_0055]))
+
+invalid_dtbc_0055 := array.concat([m | some r in [["HKLM\\software\\policies\\google\\chrome", "DownloadRestrictions", "dword"]]; some m in lib.read_problems(input.registry, r[0], r[1], r[2])], sort([p | some p in _x_invalid_dtbc_0055]))
 
 default machine_dtbc_0055 := false
 

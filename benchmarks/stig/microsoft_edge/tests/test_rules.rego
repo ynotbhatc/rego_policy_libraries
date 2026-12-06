@@ -161,6 +161,29 @@ test_edge_00_000002_not_applicable_only_on_true if {
 	}
 }
 
+# the N/A selector is evidence: on the otherwise passing fixture a badly typed selector is Open, not a pass
+test_edge_00_000002_selector_badly_typed_is_open if {
+	every word in ["true", "false", 1, 0, "", "  ", {}, []] {
+		f := data.stig.microsoft_edge.rules.finding_edge_00_000002 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": word}})
+		f.status == "Open"
+		contains(f.detail, "evidence invalid")
+	}
+}
+
+test_edge_00_000002_selector_absent_or_null_is_open if {
+	f1 := data.stig.microsoft_edge.rules.finding_edge_00_000002 with input as json.remove(fx.green_fixture, ["attest/system_on_siprnet"])
+	f1.status == "Open"
+	contains(f1.detail, "evidence missing")
+	f2 := data.stig.microsoft_edge.rules.finding_edge_00_000002 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": null}})
+	f2.status == "Open"
+	contains(f2.detail, "evidence missing")
+}
+
+test_edge_00_000002_selector_false_evaluates_the_rule if {
+	f := data.stig.microsoft_edge.rules.finding_edge_00_000002 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": false}})
+	f.status == "Not_a_Finding"
+}
+
 test_edge_00_000003_pass if {
 	f := data.stig.microsoft_edge.rules.finding_edge_00_000003 with input as fx.green_fixture
 	f.status == "Not_a_Finding"
@@ -220,6 +243,29 @@ test_edge_00_000003_not_applicable_only_on_true if {
 	}
 }
 
+# the N/A selector is evidence: on the otherwise passing fixture a badly typed selector is Open, not a pass
+test_edge_00_000003_selector_badly_typed_is_open if {
+	every word in ["true", "false", 1, 0, "", "  ", {}, []] {
+		f := data.stig.microsoft_edge.rules.finding_edge_00_000003 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": word}})
+		f.status == "Open"
+		contains(f.detail, "evidence invalid")
+	}
+}
+
+test_edge_00_000003_selector_absent_or_null_is_open if {
+	f1 := data.stig.microsoft_edge.rules.finding_edge_00_000003 with input as json.remove(fx.green_fixture, ["attest/system_on_siprnet"])
+	f1.status == "Open"
+	contains(f1.detail, "evidence missing")
+	f2 := data.stig.microsoft_edge.rules.finding_edge_00_000003 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": null}})
+	f2.status == "Open"
+	contains(f2.detail, "evidence missing")
+}
+
+test_edge_00_000003_selector_false_evaluates_the_rule if {
+	f := data.stig.microsoft_edge.rules.finding_edge_00_000003 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": false}})
+	f.status == "Not_a_Finding"
+}
+
 test_edge_00_000004_pass if {
 	f := data.stig.microsoft_edge.rules.finding_edge_00_000004 with input as fx.green_fixture
 	f.status == "Not_a_Finding"
@@ -271,6 +317,29 @@ test_edge_00_000004_not_applicable_only_on_true if {
 		f := data.stig.microsoft_edge.rules.finding_edge_00_000004 with input as object.union(fx.with_entry("HKLM\\software\\policies\\microsoft\\edge\\smartscreenallowlistdomains", {"exists": true, "values": {"1": "example.mil"}}), {"attest": {"system_on_siprnet": word}})
 		f.status != "Not_Applicable"
 	}
+}
+
+# the N/A selector is evidence: on the otherwise passing fixture a badly typed selector is Open, not a pass
+test_edge_00_000004_selector_badly_typed_is_open if {
+	every word in ["true", "false", 1, 0, "", "  ", {}, []] {
+		f := data.stig.microsoft_edge.rules.finding_edge_00_000004 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": word}})
+		f.status == "Open"
+		contains(f.detail, "evidence invalid")
+	}
+}
+
+test_edge_00_000004_selector_absent_or_null_is_open if {
+	f1 := data.stig.microsoft_edge.rules.finding_edge_00_000004 with input as json.remove(fx.green_fixture, ["attest/system_on_siprnet"])
+	f1.status == "Open"
+	contains(f1.detail, "evidence missing")
+	f2 := data.stig.microsoft_edge.rules.finding_edge_00_000004 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": null}})
+	f2.status == "Open"
+	contains(f2.detail, "evidence missing")
+}
+
+test_edge_00_000004_selector_false_evaluates_the_rule if {
+	f := data.stig.microsoft_edge.rules.finding_edge_00_000004 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": false}})
+	f.status == "Not_a_Finding"
 }
 
 test_edge_00_000005_pass if {
@@ -1617,6 +1686,29 @@ test_edge_00_000036_not_applicable_only_on_true if {
 	}
 }
 
+# the N/A selector is evidence: on the otherwise passing fixture a badly typed selector is Open, not a pass
+test_edge_00_000036_selector_badly_typed_is_open if {
+	every word in ["true", "false", 1, 0, "", "  ", {}, []] {
+		f := data.stig.microsoft_edge.rules.finding_edge_00_000036 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": word}})
+		f.status == "Open"
+		contains(f.detail, "evidence invalid")
+	}
+}
+
+test_edge_00_000036_selector_absent_or_null_is_open if {
+	f1 := data.stig.microsoft_edge.rules.finding_edge_00_000036 with input as json.remove(fx.green_fixture, ["attest/system_on_siprnet"])
+	f1.status == "Open"
+	contains(f1.detail, "evidence missing")
+	f2 := data.stig.microsoft_edge.rules.finding_edge_00_000036 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": null}})
+	f2.status == "Open"
+	contains(f2.detail, "evidence missing")
+}
+
+test_edge_00_000036_selector_false_evaluates_the_rule if {
+	f := data.stig.microsoft_edge.rules.finding_edge_00_000036 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": false}})
+	f.status == "Not_a_Finding"
+}
+
 test_edge_00_000039_pass if {
 	f := data.stig.microsoft_edge.rules.finding_edge_00_000039 with input as fx.green_fixture
 	f.status == "Not_a_Finding"
@@ -2035,6 +2127,29 @@ test_edge_00_000050_not_applicable_only_on_true if {
 	}
 }
 
+# the N/A selector is evidence: on the otherwise passing fixture a badly typed selector is Open, not a pass
+test_edge_00_000050_selector_badly_typed_is_open if {
+	every word in ["true", "false", 1, 0, "", "  ", {}, []] {
+		f := data.stig.microsoft_edge.rules.finding_edge_00_000050 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": word}})
+		f.status == "Open"
+		contains(f.detail, "evidence invalid")
+	}
+}
+
+test_edge_00_000050_selector_absent_or_null_is_open if {
+	f1 := data.stig.microsoft_edge.rules.finding_edge_00_000050 with input as json.remove(fx.green_fixture, ["attest/system_on_siprnet"])
+	f1.status == "Open"
+	contains(f1.detail, "evidence missing")
+	f2 := data.stig.microsoft_edge.rules.finding_edge_00_000050 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": null}})
+	f2.status == "Open"
+	contains(f2.detail, "evidence missing")
+}
+
+test_edge_00_000050_selector_false_evaluates_the_rule if {
+	f := data.stig.microsoft_edge.rules.finding_edge_00_000050 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": false}})
+	f.status == "Not_a_Finding"
+}
+
 test_edge_00_000051_pass if {
 	f := data.stig.microsoft_edge.rules.finding_edge_00_000051 with input as fx.green_fixture
 	f.status == "Not_a_Finding"
@@ -2092,6 +2207,29 @@ test_edge_00_000051_not_applicable_only_on_true if {
 		f := data.stig.microsoft_edge.rules.finding_edge_00_000051 with input as object.union(fx.with_entry("HKLM\\software\\policies\\microsoft\\edge", {"exists": true, "values": {"ProxySettings": "{\"ProxyMode\": \"system\"}", "PreventSmartScreenPromptOverride": 1, "PreventSmartScreenPromptOverrideForFiles": 1, "InPrivateModeAvailability": 1, "BackgroundModeEnabled": 0, "DefaultPopupsSetting": 2, "ManagedSearchEngines": "[{\"allow_search_engine_discovery\": false}, {\"is_default\": true, \"name\": \"Example\", \"keyword\": \"example\", \"search_url\": \"https://search.example.com/search?q={searchTerms}\"}]", "SyncDisabled": 1, "NetworkPredictionOptions": 2, "SearchSuggestEnabled": 0, "ImportAutofillFormData": 0, "ImportBrowserSettings": 0, "ImportCookies": 0, "ImportExtensions": 0, "ImportHistory": 0, "ImportHomepage": 0, "ImportOpenTabs": 0, "ImportPaymentInfo": 0, "ImportSavedPasswords": 0, "ImportSearchEngine": 0, "ImportShortcuts": 0, "AutoplayAllowed": 0, "DefaultWebUsbGuardSetting": 2, "EnableMediaRouter": 0, "DefaultWebBluetoothGuardSetting": 2, "AutofillCreditCardEnabled": 0, "AutofillAddressEnabled": 0, "EnableOnlineRevocationChecks": 1, "PersonalizationReportingEnabled": 0, "DefaultGeolocationSetting": 2, "AllowDeletingBrowserHistory": 0, "DeveloperToolsAvailability": 2, "DownloadRestrictions": 1, "PasswordManagerEnabled": 0, "SitePerProcess": 1, "AuthSchemes": "ntlm,negotiate", "SmartScreenEnabled": 1, "SmartScreenPuaEnabled": 2, "PromptForDownloadLocation": 1, "TrackingPrevention": 2, "PaymentMethodQueryEnabled": 0, "AlternateErrorPagesEnabled": 0, "UserFeedbackAllowed": 0, "EdgeCollectionsEnabled": 0, "ConfigureShare": 1, "BrowserGuestModeEnabled": 0, "RelaunchNotification": 2, "BuiltInDnsClientEnabled": 0, "QuicAllowed": 0, "VisualSearchEnabled": 0, "HubsSidebarEnabled": 0, "DefaultCookiesSetting": 4, "ConfigureFriendlyURLFormat": 1, "ComposeInlineEnabled": 0, "MicrosoftEditorProofingEnabled": 0}}), {"attest": {"system_on_siprnet": word}})
 		f.status != "Not_Applicable"
 	}
+}
+
+# the N/A selector is evidence: on the otherwise passing fixture a badly typed selector is Open, not a pass
+test_edge_00_000051_selector_badly_typed_is_open if {
+	every word in ["true", "false", 1, 0, "", "  ", {}, []] {
+		f := data.stig.microsoft_edge.rules.finding_edge_00_000051 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": word}})
+		f.status == "Open"
+		contains(f.detail, "evidence invalid")
+	}
+}
+
+test_edge_00_000051_selector_absent_or_null_is_open if {
+	f1 := data.stig.microsoft_edge.rules.finding_edge_00_000051 with input as json.remove(fx.green_fixture, ["attest/system_on_siprnet"])
+	f1.status == "Open"
+	contains(f1.detail, "evidence missing")
+	f2 := data.stig.microsoft_edge.rules.finding_edge_00_000051 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": null}})
+	f2.status == "Open"
+	contains(f2.detail, "evidence missing")
+}
+
+test_edge_00_000051_selector_false_evaluates_the_rule if {
+	f := data.stig.microsoft_edge.rules.finding_edge_00_000051 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": false}})
+	f.status == "Not_a_Finding"
 }
 
 test_edge_00_000052_pass if {
@@ -2632,6 +2770,29 @@ test_edge_00_000064_not_applicable_only_on_true if {
 		f := data.stig.microsoft_edge.rules.finding_edge_00_000064 with input as object.union(fx.with_entry("HKLM\\software\\policies\\microsoft\\edge\\autoplayallowlist", {"exists": true, "values": {"1": "example.mil"}}), {"attest": {"system_on_siprnet": word}})
 		f.status != "Not_Applicable"
 	}
+}
+
+# the N/A selector is evidence: on the otherwise passing fixture a badly typed selector is Open, not a pass
+test_edge_00_000064_selector_badly_typed_is_open if {
+	every word in ["true", "false", 1, 0, "", "  ", {}, []] {
+		f := data.stig.microsoft_edge.rules.finding_edge_00_000064 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": word}})
+		f.status == "Open"
+		contains(f.detail, "evidence invalid")
+	}
+}
+
+test_edge_00_000064_selector_absent_or_null_is_open if {
+	f1 := data.stig.microsoft_edge.rules.finding_edge_00_000064 with input as json.remove(fx.green_fixture, ["attest/system_on_siprnet"])
+	f1.status == "Open"
+	contains(f1.detail, "evidence missing")
+	f2 := data.stig.microsoft_edge.rules.finding_edge_00_000064 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": null}})
+	f2.status == "Open"
+	contains(f2.detail, "evidence missing")
+}
+
+test_edge_00_000064_selector_false_evaluates_the_rule if {
+	f := data.stig.microsoft_edge.rules.finding_edge_00_000064 with input as object.union(fx.green_fixture, {"attest": {"system_on_siprnet": false}})
+	f.status == "Not_a_Finding"
 }
 
 test_edge_00_000065_pass if {

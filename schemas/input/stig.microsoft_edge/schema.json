@@ -30,7 +30,12 @@
      "description": "Read in rules.rego."
     },
     "system_on_siprnet": {
-     "description": "Read in rules.rego."
+     "description": "Read in rules.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     }
    }
   },

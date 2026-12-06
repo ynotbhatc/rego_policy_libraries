@@ -93,9 +93,16 @@ _m_edge_00_000002(reg) if {
 	lib.dword(reg, "HKLM\\software\\policies\\microsoft\\edge", "PreventSmartScreenPromptOverride") == 1
 }
 
-missing_edge_00_000002 := lib.missing_hklm(["HKLM\\software\\policies\\microsoft\\edge"])
+_x_missing_edge_00_000002 contains "attest.system_on_siprnet" if lib.absent_path(["attest", "system_on_siprnet"])
 
-invalid_edge_00_000002 := [m | some r in [["HKLM\\software\\policies\\microsoft\\edge", "PreventSmartScreenPromptOverride", "dword"]]; some m in lib.read_problems(input.registry, r[0], r[1], r[2])]
+_x_invalid_edge_00_000002 contains "attest.system_on_siprnet is not a boolean" if {
+	not lib.absent_path(["attest", "system_on_siprnet"])
+	not is_boolean(input.attest.system_on_siprnet)
+}
+
+missing_edge_00_000002 := array.concat(lib.missing_hklm(["HKLM\\software\\policies\\microsoft\\edge"]), sort([p | some p in _x_missing_edge_00_000002]))
+
+invalid_edge_00_000002 := array.concat([m | some r in [["HKLM\\software\\policies\\microsoft\\edge", "PreventSmartScreenPromptOverride", "dword"]]; some m in lib.read_problems(input.registry, r[0], r[1], r[2])], sort([p | some p in _x_invalid_edge_00_000002]))
 
 default machine_edge_00_000002 := false
 
@@ -150,9 +157,16 @@ _m_edge_00_000003(reg) if {
 	lib.dword(reg, "HKLM\\software\\policies\\microsoft\\edge", "PreventSmartScreenPromptOverrideForFiles") == 1
 }
 
-missing_edge_00_000003 := lib.missing_hklm(["HKLM\\software\\policies\\microsoft\\edge"])
+_x_missing_edge_00_000003 contains "attest.system_on_siprnet" if lib.absent_path(["attest", "system_on_siprnet"])
 
-invalid_edge_00_000003 := [m | some r in [["HKLM\\software\\policies\\microsoft\\edge", "PreventSmartScreenPromptOverrideForFiles", "dword"]]; some m in lib.read_problems(input.registry, r[0], r[1], r[2])]
+_x_invalid_edge_00_000003 contains "attest.system_on_siprnet is not a boolean" if {
+	not lib.absent_path(["attest", "system_on_siprnet"])
+	not is_boolean(input.attest.system_on_siprnet)
+}
+
+missing_edge_00_000003 := array.concat(lib.missing_hklm(["HKLM\\software\\policies\\microsoft\\edge"]), sort([p | some p in _x_missing_edge_00_000003]))
+
+invalid_edge_00_000003 := array.concat([m | some r in [["HKLM\\software\\policies\\microsoft\\edge", "PreventSmartScreenPromptOverrideForFiles", "dword"]]; some m in lib.read_problems(input.registry, r[0], r[1], r[2])], sort([p | some p in _x_invalid_edge_00_000003]))
 
 default machine_edge_00_000003 := false
 
@@ -211,9 +225,16 @@ _p_edge_00_000004(reg) if {
 	lib.list_unconfigured(reg, "HKLM\\software\\policies\\microsoft\\edge\\smartscreenallowlistdomains")
 }
 
-missing_edge_00_000004 := lib.missing_hklm(["HKLM\\software\\policies\\microsoft\\edge\\smartscreenallowlistdomains"])
+_x_missing_edge_00_000004 contains "attest.system_on_siprnet" if lib.absent_path(["attest", "system_on_siprnet"])
 
-invalid_edge_00_000004 := [m | some p in ["HKLM\\software\\policies\\microsoft\\edge\\smartscreenallowlistdomains"]; some m in lib.key_problems(input.registry, p)]
+_x_invalid_edge_00_000004 contains "attest.system_on_siprnet is not a boolean" if {
+	not lib.absent_path(["attest", "system_on_siprnet"])
+	not is_boolean(input.attest.system_on_siprnet)
+}
+
+missing_edge_00_000004 := array.concat(lib.missing_hklm(["HKLM\\software\\policies\\microsoft\\edge\\smartscreenallowlistdomains"]), sort([p | some p in _x_missing_edge_00_000004]))
+
+invalid_edge_00_000004 := array.concat([m | some p in ["HKLM\\software\\policies\\microsoft\\edge\\smartscreenallowlistdomains"]; some m in lib.key_problems(input.registry, p)], sort([p | some p in _x_invalid_edge_00_000004]))
 
 default machine_edge_00_000004 := false
 
@@ -1685,9 +1706,16 @@ _m_edge_00_000036(reg) if {
 	lib.dword(reg, "HKLM\\software\\policies\\microsoft\\edge", "DownloadRestrictions") != 0
 }
 
-missing_edge_00_000036 := lib.missing_hklm(["HKLM\\software\\policies\\microsoft\\edge"])
+_x_missing_edge_00_000036 contains "attest.system_on_siprnet" if lib.absent_path(["attest", "system_on_siprnet"])
 
-invalid_edge_00_000036 := [m | some r in [["HKLM\\software\\policies\\microsoft\\edge", "DownloadRestrictions", "dword"]]; some m in lib.read_problems(input.registry, r[0], r[1], r[2])]
+_x_invalid_edge_00_000036 contains "attest.system_on_siprnet is not a boolean" if {
+	not lib.absent_path(["attest", "system_on_siprnet"])
+	not is_boolean(input.attest.system_on_siprnet)
+}
+
+missing_edge_00_000036 := array.concat(lib.missing_hklm(["HKLM\\software\\policies\\microsoft\\edge"]), sort([p | some p in _x_missing_edge_00_000036]))
+
+invalid_edge_00_000036 := array.concat([m | some r in [["HKLM\\software\\policies\\microsoft\\edge", "DownloadRestrictions", "dword"]]; some m in lib.read_problems(input.registry, r[0], r[1], r[2])], sort([p | some p in _x_invalid_edge_00_000036]))
 
 default machine_edge_00_000036 := false
 
@@ -2138,9 +2166,16 @@ _m_edge_00_000050(reg) if {
 	lib.dword(reg, "HKLM\\software\\policies\\microsoft\\edge", "SmartScreenEnabled") == 1
 }
 
-missing_edge_00_000050 := lib.missing_hklm(["HKLM\\software\\policies\\microsoft\\edge"])
+_x_missing_edge_00_000050 contains "attest.system_on_siprnet" if lib.absent_path(["attest", "system_on_siprnet"])
 
-invalid_edge_00_000050 := [m | some r in [["HKLM\\software\\policies\\microsoft\\edge", "SmartScreenEnabled", "dword"]]; some m in lib.read_problems(input.registry, r[0], r[1], r[2])]
+_x_invalid_edge_00_000050 contains "attest.system_on_siprnet is not a boolean" if {
+	not lib.absent_path(["attest", "system_on_siprnet"])
+	not is_boolean(input.attest.system_on_siprnet)
+}
+
+missing_edge_00_000050 := array.concat(lib.missing_hklm(["HKLM\\software\\policies\\microsoft\\edge"]), sort([p | some p in _x_missing_edge_00_000050]))
+
+invalid_edge_00_000050 := array.concat([m | some r in [["HKLM\\software\\policies\\microsoft\\edge", "SmartScreenEnabled", "dword"]]; some m in lib.read_problems(input.registry, r[0], r[1], r[2])], sort([p | some p in _x_invalid_edge_00_000050]))
 
 default machine_edge_00_000050 := false
 
@@ -2195,9 +2230,16 @@ _m_edge_00_000051(reg) if {
 	lib.dword(reg, "HKLM\\software\\policies\\microsoft\\edge", "SmartScreenPuaEnabled") == 1
 }
 
-missing_edge_00_000051 := lib.missing_hklm(["HKLM\\software\\policies\\microsoft\\edge"])
+_x_missing_edge_00_000051 contains "attest.system_on_siprnet" if lib.absent_path(["attest", "system_on_siprnet"])
 
-invalid_edge_00_000051 := [m | some r in [["HKLM\\software\\policies\\microsoft\\edge", "SmartScreenPuaEnabled", "dword"]]; some m in lib.read_problems(input.registry, r[0], r[1], r[2])]
+_x_invalid_edge_00_000051 contains "attest.system_on_siprnet is not a boolean" if {
+	not lib.absent_path(["attest", "system_on_siprnet"])
+	not is_boolean(input.attest.system_on_siprnet)
+}
+
+missing_edge_00_000051 := array.concat(lib.missing_hklm(["HKLM\\software\\policies\\microsoft\\edge"]), sort([p | some p in _x_missing_edge_00_000051]))
+
+invalid_edge_00_000051 := array.concat([m | some r in [["HKLM\\software\\policies\\microsoft\\edge", "SmartScreenPuaEnabled", "dword"]]; some m in lib.read_problems(input.registry, r[0], r[1], r[2])], sort([p | some p in _x_invalid_edge_00_000051]))
 
 default machine_edge_00_000051 := false
 
@@ -2785,9 +2827,16 @@ _p_edge_00_000064(reg) if {
 	lib.list_unconfigured(reg, "HKLM\\software\\policies\\microsoft\\edge\\autoplayallowlist")
 }
 
-missing_edge_00_000064 := lib.missing_hklm(["HKLM\\software\\policies\\microsoft\\edge\\autoplayallowlist"])
+_x_missing_edge_00_000064 contains "attest.system_on_siprnet" if lib.absent_path(["attest", "system_on_siprnet"])
 
-invalid_edge_00_000064 := [m | some p in ["HKLM\\software\\policies\\microsoft\\edge\\autoplayallowlist"]; some m in lib.key_problems(input.registry, p)]
+_x_invalid_edge_00_000064 contains "attest.system_on_siprnet is not a boolean" if {
+	not lib.absent_path(["attest", "system_on_siprnet"])
+	not is_boolean(input.attest.system_on_siprnet)
+}
+
+missing_edge_00_000064 := array.concat(lib.missing_hklm(["HKLM\\software\\policies\\microsoft\\edge\\autoplayallowlist"]), sort([p | some p in _x_missing_edge_00_000064]))
+
+invalid_edge_00_000064 := array.concat([m | some p in ["HKLM\\software\\policies\\microsoft\\edge\\autoplayallowlist"]; some m in lib.key_problems(input.registry, p)], sort([p | some p in _x_invalid_edge_00_000064]))
 
 default machine_edge_00_000064 := false
 

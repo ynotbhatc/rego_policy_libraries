@@ -26,7 +26,12 @@
      ]
     },
     "outlook_client_not_used": {
-     "description": "Read in rules_ou.rego."
+     "description": "Read in rules_ou.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     }
    }
   },
