@@ -31,6 +31,7 @@ _ex_sa_limit(x) if {
 	count(ls) > 0
 	every l in ls {
 		m := _n_in(l, ["maximum"])
+		is_number(m)
 		m >= 1
 		m <= 1000000
 	}

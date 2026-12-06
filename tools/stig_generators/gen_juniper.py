@@ -39,6 +39,14 @@ sys.path.insert(0, HERE)
 from gen_k8s import SEV, MAIN_TMPL, esc, rego_ident, rego_lines  # noqa: E402
 import gen_juniper_lib as L  # noqa: E402
 
+# gen_juniper_lib.HELPERS with the numeric guard restated where a rule body compares a value read through _n_in
+# (scripts/check_numeric_guards.py, #300): _n_in ends in _num, which yields only numbers, but the lint reads one
+# body at a time. The library text is left as it is; the guard is added here, at its one consumer.
+_IDLE_OLD = '\t\tt := _n_in(c, ["idle-timeout"])\n\t\tt >= 1\n'
+_IDLE_NEW = '\t\tt := _n_in(c, ["idle-timeout"])\n\t\tis_number(t)\n\t\tt >= 1\n'
+assert L.HELPERS.count(_IDLE_OLD) == 1, "gen_juniper_lib._idle_timeout_le changed shape"
+HELPERS = L.HELPERS.replace(_IDLE_OLD, _IDLE_NEW)
+
 REPO = os.path.join(HERE, "..", "..", "benchmarks", "stig")
 CATS = os.path.join(HERE, "catalogs")
 
@@ -176,7 +184,7 @@ def emit(key, cfg):
                   "# declared, a present, correctly typed declaration; otherwise the rule stays Open. Rules:"]
         for n in range(0, len(feat), 5):
             lines.append("#   " + ", ".join(f"{sid} ({rules[sid]['na_feature']})" for sid in feat[n:n + 5]))
-    lines += ["", "import rego.v1", L.HELPERS.rstrip(), cfg.get("helpers", "").rstrip(), ""]
+    lines += ["", "import rego.v1", HELPERS.rstrip(), cfg.get("helpers", "").rstrip(), ""]
     green = {}
     for sid in sorted(rules):
         L.jmerge(green, rules[sid]["green"], sid)

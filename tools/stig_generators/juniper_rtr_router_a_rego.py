@@ -193,6 +193,7 @@ _rt_chain_gaps_ok(c) if {
 _rt_gap_ok(_, 0, _)
 
 _rt_gap_ok(ts, i, t) if {
+	is_number(i)
 	i > 0
 	t - ts[i - 1] <= ((180 * 86400) * 1000) * 1000000
 }

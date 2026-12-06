@@ -266,6 +266,7 @@ _idle_timeout_le(mx) if {
 	count(_classes) > 0
 	every c in _classes {
 		t := _n_in(c, ["idle-timeout"])
+		is_number(t)
 		t >= 1
 		t <= mx
 	}
@@ -1085,6 +1086,7 @@ _rt_chain_gaps_ok(c) if {
 _rt_gap_ok(_, 0, _)
 
 _rt_gap_ok(ts, i, t) if {
+	is_number(i)
 	i > 0
 	t - ts[i - 1] <= ((180 * 86400) * 1000) * 1000000
 }
@@ -2639,6 +2641,7 @@ _ex_sa_limit(x) if {
 	count(ls) > 0
 	every l in ls {
 		m := _n_in(l, ["maximum"])
+		is_number(m)
 		m >= 1
 		m <= 1000000
 	}
@@ -3404,10 +3407,15 @@ _ex_no_local_switching if {
 
 _ex_ra_ifs := [e | some r in _rt_proto("router-advertisement"); some e in _entries_in(r, ["interface"])]
 
-_ex_hop_ok(e) if not _get(e, ["current-hop-limit"])
+# current-hop-limit not configured: the Junos default (64) applies. Boolean false is not "not configured".
+_ex_hop_ok(e) if {
+	not _get(e, ["current-hop-limit"])
+	object.get(e, ["current-hop-limit"], null) != false
+}
 
 _ex_hop_ok(e) if {
 	h := _n_in(e, ["current-hop-limit"])
+	is_number(h)
 	h >= 32
 	h <= 255
 }

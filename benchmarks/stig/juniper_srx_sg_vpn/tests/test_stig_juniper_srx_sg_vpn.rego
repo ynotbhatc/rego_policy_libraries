@@ -469,6 +469,12 @@ test_r_jusx_vn_000003_fail_2 if {
 }
 
 test_r_jusx_vn_000003_fail_3 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000003 with input as object.union(green_fixture, {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "rsa-signatures", "dh-group": "group20", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": false}]}}}})
+	f.status == "Open"
+	contains(f.detail, "check failed")
+}
+
+test_r_jusx_vn_000003_fail_4 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000003 with input as object.union(green_fixture, {"config": {"security": {"ike": {"policy": [{"name": "ike-pol", "certificate": {"local-certificate": "vpn-cert"}, "proposal-set": "compatible"}]}}}})
 	f.status == "Open"
 	contains(f.detail, "check failed")

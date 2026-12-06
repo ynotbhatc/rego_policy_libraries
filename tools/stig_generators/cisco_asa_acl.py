@@ -145,11 +145,13 @@ _ace_full(a, p, n) if {
 }
 
 _full_port(a, n) if {
+	is_number(n)
 	n < 0
 	a.dport.op == "any"
 }
 
 _full_port(a, n) if {
+	is_number(n)
 	n >= 0
 	_port_covers(a.dport, n)
 }
@@ -167,6 +169,7 @@ _ace_maybe(a, p, n) if {
 _maybe_port(_, n) if n < 0
 
 _maybe_port(a, n) if {
+	is_number(n)
 	n >= 0
 	_port_maybe(a.dport, n)
 }

@@ -7,6 +7,7 @@ NDM_HELPERS_B = NDM_HELPERS + r'''
 # idle timeouts from show running-config all: 1 to 5 minutes (0 = never)
 _asa_timeout_ok(re) if {
 	n := _all_num(re)
+	is_number(n)
 	n >= 1
 	n <= 5
 }

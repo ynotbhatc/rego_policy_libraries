@@ -233,6 +233,7 @@ _idle_timeout_le(mx) if {
 	count(_classes) > 0
 	every c in _classes {
 		t := _n_in(c, ["idle-timeout"])
+		is_number(t)
 		t >= 1
 		t <= mx
 	}
@@ -490,6 +491,7 @@ _rt_flow_file if {
 
 _timeout_ok(o) if {
 	t := _n_in(o, ["inactivity-timeout"])
+	is_number(t)
 	t >= 1
 	t <= 900
 }

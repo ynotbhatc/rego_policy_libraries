@@ -735,12 +735,14 @@ default r_ad_0016 := false
 
 r_ad_0016 if {
 	count(missing_r_ad_0016) == 0
+	is_number(_dfl)
 	_dfl >= 7
 	input.ad.domain.expire_ntlm_secrets_on_smart_card == true
 }
 
 r_ad_0016 if {
 	count(missing_r_ad_0016) == 0
+	is_number(_dfl)
 	_dfl < 7
 	input.attest.smartcard_nt_hash_rotated_60_days == true
 }
@@ -806,6 +808,7 @@ r_ad_0017 if {
 default na_r_ad_0017 := false
 
 na_r_ad_0017 if {
+	is_number(_dfl)
 	_dfl < 6
 }
 
@@ -962,6 +965,7 @@ default r_ad_0160 := false
 
 r_ad_0160 if {
 	count(missing_r_ad_0160) == 0
+	is_number(_dfl)
 	_dfl >= 7
 }
 

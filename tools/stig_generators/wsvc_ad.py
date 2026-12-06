@@ -467,8 +467,8 @@ DOMAIN = {
                       na_patch={"ad": {"designations": {"public_facing_servers_present": False}}},
                       na_expect="the domain has no public facing servers"),
     "AD.0015": attest("dc_internet_access_blocked", "domain controllers are blocked from Internet access; any critical exception is documented and approved"),
-    "AD.0016": R([["_dfl >= 7", "input.ad.domain.expire_ntlm_secrets_on_smart_card == true"],
-                  ["_dfl < 7", "input.attest.smartcard_nt_hash_rotated_60_days == true"]],
+    "AD.0016": R([["is_number(_dfl)", "_dfl >= 7", "input.ad.domain.expire_ntlm_secrets_on_smart_card == true"],
+                  ["is_number(_dfl)", "_dfl < 7", "input.attest.smartcard_nt_hash_rotated_60_days == true"]],
                  ["ad.domain.domain_mode"],
                  {"ad": {"domain": {"expire_ntlm_secrets_on_smart_card": False}}},
                  'at domain functional level Windows Server 2016 or higher "Enable rolling of expiring NTLM secrets" '
@@ -481,7 +481,7 @@ DOMAIN = {
                  lambda g: setv(g, "ad.groups.Protected Users", [_EA]),
                  "every personnel account of the local domain in Enterprise Admins, Domain Admins, Schema Admins, Administrators, "
                  "Account Operators or Backup Operators must be in Protected Users (one availability account may be excluded)",
-                 na=[["_dfl < 6"]], na_patch={"ad": {"domain": {"domain_mode": "Windows2012Domain"}}},
+                 na=[["is_number(_dfl)", "_dfl < 6"]], na_patch={"ad": {"domain": {"domain_mode": "Windows2012Domain"}}},
                  na_expect="domain functional level is below Windows Server 2012 R2"),
     "AD.0018": R([["is_array(input.ad.unconstrained_delegation_computers)", 'input.collection_status.unconstrained_delegation == "ok"',
                    "count(input.ad.unconstrained_delegation_computers) == 0"]],
@@ -489,7 +489,7 @@ DOMAIN = {
                  {"ad": {"unconstrained_delegation_computers": [{"name": "APP01"}]}},
                  "no domain computer (PrimaryGroupID 515, excluding DCs) may be trusted for unconstrained delegation"),
     "AD.0151": attest("dsrm_passwords_changed_annually", "the DSRM password of every DC was changed within the last year (event 4794 or site process review)"),
-    "AD.0160": R([["_dfl >= 7"]], ["ad.domain.domain_mode"], {"ad": {"domain": {"domain_mode": "Windows2012R2Domain"}}},
+    "AD.0160": R([["is_number(_dfl)", "_dfl >= 7"]], ["ad.domain.domain_mode"], {"ad": {"domain": {"domain_mode": "Windows2012R2Domain"}}},
                  "domain functional level must be Windows Server 2016 or higher"),
     "AD.0170": attest("trusts_need_to_know_documented", "the documentation of every approved trust justifies its need-to-know basis"),
     "AD.0180": attest("trusts_same_classification_or_cds", "no trust connects to a directory of a different classification level without an approved cross-domain solution"),

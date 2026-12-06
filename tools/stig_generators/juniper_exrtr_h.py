@@ -51,10 +51,15 @@ _ex_no_local_switching if {
 
 _ex_ra_ifs := [e | some r in _rt_proto("router-advertisement"); some e in _entries_in(r, ["interface"])]
 
-_ex_hop_ok(e) if not _get(e, ["current-hop-limit"])
+# current-hop-limit not configured: the Junos default (64) applies. Boolean false is not "not configured".
+_ex_hop_ok(e) if {
+	not _get(e, ["current-hop-limit"])
+	object.get(e, ["current-hop-limit"], null) != false
+}
 
 _ex_hop_ok(e) if {
 	h := _n_in(e, ["current-hop-limit"])
+	is_number(h)
 	h >= 32
 	h <= 255
 }
@@ -125,7 +130,7 @@ RULES = {
     "JUEX-RT-000990": BB(M([["every e in _ex_ra_ifs {\n\t\t_ex_hop_ok(e)\n\t}"]],
                            "every router-advertisement interface's current-hop-limit must be 32..255 (absent means the Junos default 64)",
                            [S(f"{RA}.ge-0/1/0.0.current-hop-limit", 31), S(f"{RA}.ge-0/1/0.0.current-hop-limit", 0),
-                            S(f"{RA}.ge-0/1/0.0.current-hop-limit", "high")],
+                            S(f"{RA}.ge-0/1/0.0.current-hop-limit", "high"), S(f"{RA}.ge-0/1/0.0.current-hop-limit", False)],
                            full=True, reads="protocols.router-advertisement.interface[].current-hop-limit",
                            pass_cases=[D(f"{RA}.ge-0/1/0.0.current-hop-limit"), S(f"{RA}.ge-0/1/0.0.current-hop-limit", "32")])),
     # 1000: no IPv6 site-local (FEC0::/10) address on any interface.

@@ -129,6 +129,7 @@ _prefix(mask) := sum(bs) if {
 _contig(_, b) if b == 0
 
 _contig(a, b) if {
+	is_number(b)
 	b > 0
 	a == 8
 }

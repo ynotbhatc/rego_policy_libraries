@@ -8446,6 +8446,12 @@ test_r_juex_rt_000990_fail_3 if {
 	contains(f.detail, "check failed")
 }
 
+test_r_juex_rt_000990_fail_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000990 with input as object.union(green_fixture, {"config": {"protocols": {"router-advertisement": {"interface": [{"name": "ge-0/1/0.0", "current-hop-limit": false}]}}}})
+	f.status == "Open"
+	contains(f.detail, "check failed")
+}
+
 test_r_juex_rt_000990_evidence_missing_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000990 with input as json.remove(green_fixture, ["config"])
 	f.status == "Open"

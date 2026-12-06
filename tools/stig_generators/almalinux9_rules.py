@@ -1011,5 +1011,41 @@ for _spec in T.RULES.values():
         if _k in _spec:
             _spec[_k] = _no_mil(_spec[_k])
 
+# numeric guards (scripts/check_numeric_guards.py, #300): a value read through _num / _gs_uint / _p4_percent is a
+# number already (each ends in is_number or to_number), but the lint reads one rule body at a time, so the body states
+# it: `is_number(n)` after the binding. Applied here, to the AlmaLinux table only; the RHEL 9 output carries the same
+# guards, added to its emitted modules by #361 (the shared specs num_rule, the _gs_uint rules of rhel9_rules_part3 and
+# the _p4_percent rule of rhel9_rules_part4 emit the unguarded shape).
+_NUM_BIND = re.compile(r"^(\w+) := (?:_num|_gs_uint|_p4_percent)\(")
+
+
+def _guard_alt(alt):
+    out = list(alt)
+    for i in range(len(out) - 1, -1, -1):
+        m = _NUM_BIND.match(out[i])
+        if not m:
+            continue
+        v = m[1]
+        cmp_ = re.compile(rf"(?m)^\s*{re.escape(v)}\s*(?:>=|<=|>|<)\s*-?\d")
+        if any(cmp_.search(l) for l in out[i + 1:]) and not any(f"is_number({v})" in l for l in out):
+            out.insert(i + 1, f"is_number({v})")
+    return out
+
+
+for _spec in T.RULES.values():
+    for _k in ("alts", "attest_alts", "na"):
+        _spec[_k] = [_guard_alt(a) for a in _spec[_k]]
+
 RULES, SECTION_HELPERS = T.finish()
 OWN_HELPERS = T.extra
+
+# the pooled helpers that compare a parameter: _whole_number(x) already holds, the guard is restated for the lint
+_HELPER_GUARDS = [("_p4_int_at_most(v, max) if {\n\t_whole_number(v)\n", "\tis_number(v)\n"),
+                  ("_system_group(e) if {\n\t_whole_number(e.gid)\n", "\tis_number(e.gid)\n"),
+                  ("_maxpoll_ok(p) if {\n\t_whole_number(p)\n", "\tis_number(p)\n")]
+for _old, _add in _HELPER_GUARDS:
+    _hits = [s for s, t in SECTION_HELPERS.items() if _old in t]
+    assert _hits, f"helper shape not found: {_old!r}"
+    for _s in _hits:
+        assert SECTION_HELPERS[_s].count(_old) == 1, f"{_s}: {_old!r} not exactly once"
+        SECTION_HELPERS[_s] = SECTION_HELPERS[_s].replace(_old, _old + _add)

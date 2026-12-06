@@ -327,6 +327,7 @@ _key_lifetimes_ok(k) if {
 		cs := _kids_matching(k, sprintf(`^%s-lifetime `, [kind]))
 		count(cs) == 1
 		d := _lifetime_days(cs[0], kind)
+		is_number(d)
 		d > 0
 		d <= 180
 	}

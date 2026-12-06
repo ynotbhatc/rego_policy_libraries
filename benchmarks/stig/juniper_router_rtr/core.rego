@@ -268,6 +268,7 @@ _idle_timeout_le(mx) if {
 	count(_classes) > 0
 	every c in _classes {
 		t := _n_in(c, ["idle-timeout"])
+		is_number(t)
 		t >= 1
 		t <= mx
 	}
@@ -1087,6 +1088,7 @@ _rt_chain_gaps_ok(c) if {
 _rt_gap_ok(_, 0, _)
 
 _rt_gap_ok(ts, i, t) if {
+	is_number(i)
 	i > 0
 	t - ts[i - 1] <= ((180 * 86400) * 1000) * 1000000
 }

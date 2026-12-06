@@ -2109,6 +2109,7 @@ default space_left_25_percent := false
 space_left_25_percent if {
 	count(missing_alma_09_053480) == 0
 	n := _p4_percent(["auditd_config", "space_left"])
+	is_number(n)
 	n >= 25
 	n <= 100
 }
@@ -2217,6 +2218,7 @@ default audit_freq_ok := false
 audit_freq_ok if {
 	count(missing_alma_09_054690) == 0
 	n := _num(["auditd_config", "freq"])
+	is_number(n)
 	n >= 1
 	n <= 100
 }
@@ -2702,6 +2704,7 @@ default alma_audit_num_logs := false
 alma_audit_num_logs if {
 	count(missing_alma_09_054580) == 0
 	n := _num(["auditd_config", "num_logs"])
+	is_number(n)
 	n >= 2
 	n <= 99
 }

@@ -227,6 +227,7 @@ _rt_flow_file if {
 
 _timeout_ok(o) if {
 	t := _n_in(o, ["inactivity-timeout"])
+	is_number(t)
 	t >= 1
 	t <= 900
 }
@@ -339,6 +340,7 @@ _ike_inbound(gw) if {
 _vpn_conn_limit_ok(n) if n in {1, 3}
 
 _vpn_conn_limit_ok(n) if {
+	is_number(n)
 	n >= 1
 	n == input.declared.vpn_connections_limit
 }
@@ -387,13 +389,13 @@ def vpn_rules():
                             [S(f"{gw}.dynamic.connections-limit", 5), D(f"{gw}.dynamic.connections-limit")],
                             full=True, reads="security.ike.gateway[].dynamic.connections-limit",
                             pass_cases=[seq(S(f"{gw}.dynamic.connections-limit", 10), decl(vpn_connections_limit=10))]),
-        "JUSX-VN-000002": M([['count(_ipsec_props) > 0', 'every p in _ipsec_props {\n\t\tt := _n_in(p, ["lifetime-seconds"])\n\t\tt >= 1\n\t\tt <= 28800\n\t}']],
+        "JUSX-VN-000002": M([['count(_ipsec_props) > 0', 'every p in _ipsec_props {\n\t\tt := _n_in(p, ["lifetime-seconds"])\n\t\tis_number(t)\n\t\tt >= 1\n\t\tt <= 28800\n\t}']],
                             "every IPsec proposal must set lifetime-seconds of 28800 (8 hours) or less",
                             [S(f"{IPSP}.lifetime-seconds", 28801), D(f"{IPSP}.lifetime-seconds"), S(f"{IPSP}.lifetime-seconds", 0)],
                             reads="security.ipsec.proposal[].lifetime-seconds"),
         "JUSX-VN-000003": M([['count(_ike_props) > 0', 'every p in _ike_props {\n\t\t_ike_life_ok(p)\n\t}']],
                             "every IKE proposal lifetime-seconds must be 86400 (24 hours) or less (unset = 28800 default, compliant)",
-                            [S(f"{IKEP}.lifetime-seconds", 86401), S(f"{IKEP}.lifetime-seconds", "x")],
+                            [S(f"{IKEP}.lifetime-seconds", 86401), S(f"{IKEP}.lifetime-seconds", "x"), S(f"{IKEP}.lifetime-seconds", False)],
                             reads="security.ike.proposal[].lifetime-seconds", pass_cases=[D(f"{IKEP}.lifetime-seconds")]),
         "JUSX-VN-000004": A("vpn_traffic_inspected_per_idps_stig", "documentation shows the SRX inspects VPN traffic per the SRX IDPS STIG"),
         "JUSX-VN-000005": M([['_all_in(_ipsec_props, "encryption-algorithm", {"aes-256-cbc", "aes-256-gcm"})']],
@@ -537,10 +539,16 @@ _explicit_proposals(kind) if {
 	}
 }
 
-_ike_life_ok(p) if not _get(p, ["lifetime-seconds"])
+# lifetime-seconds not configured: the Junos default (28800) applies. A value that is there but boolean false is not
+# "not configured" (`not` alone is true on false) and fails below with any other non-number.
+_ike_life_ok(p) if {
+	not _get(p, ["lifetime-seconds"])
+	object.get(p, ["lifetime-seconds"], null) != false
+}
 
 _ike_life_ok(p) if {
 	t := _n_in(p, ["lifetime-seconds"])
+	is_number(t)
 	t >= 1
 	t <= 86400
 }

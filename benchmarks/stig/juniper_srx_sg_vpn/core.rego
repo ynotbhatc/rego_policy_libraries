@@ -241,6 +241,7 @@ _idle_timeout_le(mx) if {
 	count(_classes) > 0
 	every c in _classes {
 		t := _n_in(c, ["idle-timeout"])
+		is_number(t)
 		t >= 1
 		t <= mx
 	}
@@ -538,6 +539,7 @@ _ike_inbound(gw) if {
 _vpn_conn_limit_ok(n) if n in {1, 3}
 
 _vpn_conn_limit_ok(n) if {
+	is_number(n)
 	n >= 1
 	n == input.declared.vpn_connections_limit
 }
@@ -555,10 +557,16 @@ _explicit_proposals(kind) if {
 	}
 }
 
-_ike_life_ok(p) if not _get(p, ["lifetime-seconds"])
+# lifetime-seconds not configured: the Junos default (28800) applies. A value that is there but boolean false is not
+# "not configured" (`not` alone is true on false) and fails below with any other non-number.
+_ike_life_ok(p) if {
+	not _get(p, ["lifetime-seconds"])
+	object.get(p, ["lifetime-seconds"], null) != false
+}
 
 _ike_life_ok(p) if {
 	t := _n_in(p, ["lifetime-seconds"])
+	is_number(t)
 	t >= 1
 	t <= 86400
 }
@@ -622,6 +630,7 @@ r_jusx_vn_000002 if {
 	count(_ipsec_props) > 0
 	every p in _ipsec_props {
 		t := _n_in(p, ["lifetime-seconds"])
+		is_number(t)
 		t >= 1
 		t <= 28800
 	}

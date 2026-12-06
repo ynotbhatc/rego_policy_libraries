@@ -517,6 +517,7 @@ r_appl_26_000022 if {
 	count(missing_r_appl_26_000022) == 0
 	vals := _pw("policyAttributeMaximumFailedAuthentications")
 	every v in vals {
+		is_number(v)
 		v >= 1
 		v <= 3
 	}
@@ -1012,6 +1013,7 @@ r_appl_26_000060 if {
 	count(missing_r_appl_26_000060) == 0
 	vals := _pw("autoEnableInSeconds")
 	every v in vals {
+		is_number(v)
 		v >= 900
 	}
 }
@@ -4967,6 +4969,7 @@ r_appl_26_003008 if {
 	count(missing_r_appl_26_003008) == 0
 	vals := _pw("policyAttributeExpiresEveryNDays")
 	every v in vals {
+		is_number(v)
 		v >= 1
 		v <= 180
 	}
@@ -5410,6 +5413,7 @@ r_appl_26_003070 if {
 	count(missing_r_appl_26_003070) == 0
 	vals := _pw("policyAttributeMinimumLifetimeHours")
 	every v in vals {
+		is_number(v)
 		v >= 24
 	}
 }

@@ -233,6 +233,7 @@ _idle_timeout_le(mx) if {
 	count(_classes) > 0
 	every c in _classes {
 		t := _n_in(c, ["idle-timeout"])
+		is_number(t)
 		t >= 1
 		t <= mx
 	}

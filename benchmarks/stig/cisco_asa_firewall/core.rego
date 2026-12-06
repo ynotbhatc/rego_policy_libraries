@@ -380,6 +380,7 @@ _prefix(mask) := sum(bs) if {
 _contig(_, b) if b == 0
 
 _contig(a, b) if {
+	is_number(b)
 	b > 0
 	a == 8
 }
@@ -461,6 +462,7 @@ _asa_ssh_fips if {
 # idle timeouts from show running-config all: 1 to 5 minutes (0 = never)
 _asa_timeout_ok(re) if {
 	n := _all_num(re)
+	is_number(n)
 	n >= 1
 	n <= 5
 }
@@ -710,11 +712,13 @@ _ace_full(a, p, n) if {
 }
 
 _full_port(a, n) if {
+	is_number(n)
 	n < 0
 	a.dport.op == "any"
 }
 
 _full_port(a, n) if {
+	is_number(n)
 	n >= 0
 	_port_covers(a.dport, n)
 }
@@ -732,6 +736,7 @@ _ace_maybe(a, p, n) if {
 _maybe_port(_, n) if n < 0
 
 _maybe_port(a, n) if {
+	is_number(n)
 	n >= 0
 	_port_maybe(a.dport, n)
 }

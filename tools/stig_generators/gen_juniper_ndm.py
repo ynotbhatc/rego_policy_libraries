@@ -465,6 +465,7 @@ _no_world_readable_files if {
 _limit_ok(n) if n == 1
 
 _limit_ok(n) if {
+	is_number(n)
 	n >= 1
 	n == input.declared.max_concurrent_management_sessions
 }
@@ -485,6 +486,7 @@ _netconf_limits_ok if {
 _netconf_limits_ok if {
 	every k in ["connection-limit", "rate-limit"] {
 		v := _n(["system", "services", "netconf", "ssh", k])
+		is_number(v)
 		v >= 1
 		v <= 250
 	}
@@ -1241,6 +1243,7 @@ _ssh_v2_only_or_default if _ssh_v2_only
 _ssh_limit_ok(n) if n == 4
 
 _ssh_limit_ok(n) if {
+	is_number(n)
 	n >= 1
 	n == input.declared.ssh_connection_limit
 }

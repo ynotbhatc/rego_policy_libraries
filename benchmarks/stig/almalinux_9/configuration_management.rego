@@ -544,6 +544,7 @@ default gui_idle_delay_ok := false
 gui_idle_delay_ok if {
 	count(missing_alma_09_001120) == 0
 	n := _gs_uint(["gnome", "session_idle_delay"])
+	is_number(n)
 	n >= 1
 	n <= 600
 }
@@ -592,6 +593,7 @@ default gui_lock_delay_ok := false
 gui_lock_delay_ok if {
 	count(missing_alma_09_001450) == 0
 	n := _gs_uint(["gnome", "screensaver_lock_delay"])
+	is_number(n)
 	n >= 0
 	n <= 5
 }

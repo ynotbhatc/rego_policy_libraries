@@ -379,6 +379,7 @@ _prefix(mask) := sum(bs) if {
 _contig(_, b) if b == 0
 
 _contig(a, b) if {
+	is_number(b)
 	b > 0
 	a == 8
 }
@@ -460,6 +461,7 @@ _asa_ssh_fips if {
 # idle timeouts from show running-config all: 1 to 5 minutes (0 = never)
 _asa_timeout_ok(re) if {
 	n := _all_num(re)
+	is_number(n)
 	n >= 1
 	n <= 5
 }

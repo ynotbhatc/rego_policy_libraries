@@ -165,6 +165,7 @@ _p4_rounds_ok(file) if {
 # unlimited, arrives as that text and is not a number)
 _p4_int_at_most(v, max) if {
 	_whole_number(v)
+	is_number(v)
 	v >= 0
 	v <= max
 }
@@ -493,6 +494,7 @@ default account_lockout_enabled := false
 account_lockout_enabled if {
 	count(missing_alma_09_007500) == 0
 	n := _num(["faillock_conf", "deny"])
+	is_number(n)
 	n >= 1
 	n <= 3
 }
@@ -885,6 +887,7 @@ default login_fail_delay := false
 login_fail_delay if {
 	count(missing_alma_09_015640) == 0
 	n := _num(["login_defs", "FAIL_DELAY"])
+	is_number(n)
 	n >= 4
 }
 
@@ -1562,6 +1565,7 @@ default inactive_lock_ok := false
 inactive_lock_ok if {
 	count(missing_alma_09_035660) == 0
 	n := _num(["password_policy", "inactive_days"])
+	is_number(n)
 	n >= 0
 	n <= 35
 }
@@ -1797,6 +1801,7 @@ default pwquality_minclass := false
 pwquality_minclass if {
 	count(missing_alma_09_036760) == 0
 	n := _num(["password_policy", "minclass"])
+	is_number(n)
 	n >= 4
 }
 
@@ -1834,6 +1839,7 @@ default pwquality_maxrepeat := false
 pwquality_maxrepeat if {
 	count(missing_alma_09_036870) == 0
 	n := _num(["password_policy", "maxrepeat"])
+	is_number(n)
 	n >= 0
 	n <= 3
 }
@@ -1872,6 +1878,7 @@ default pwquality_maxclassrepeat := false
 pwquality_maxclassrepeat if {
 	count(missing_alma_09_036980) == 0
 	n := _num(["password_policy", "maxclassrepeat"])
+	is_number(n)
 	n >= 1
 	n <= 4
 }
@@ -1977,6 +1984,7 @@ default password_maxage := false
 password_maxage if {
 	count(missing_alma_09_038080) == 0
 	n := _num(["password_policy", "maxdays"])
+	is_number(n)
 	n >= 1
 	n <= 180
 }
@@ -2049,6 +2057,7 @@ default password_minage := false
 password_minage if {
 	count(missing_alma_09_038300) == 0
 	n := _num(["password_policy", "mindays"])
+	is_number(n)
 	n >= 1
 }
 
@@ -2160,6 +2169,7 @@ default lockout_duration_ok := false
 lockout_duration_ok if {
 	count(missing_alma_09_007720) == 0
 	n := _num(["faillock_conf", "fail_interval"])
+	is_number(n)
 	n >= 1
 	n <= 900
 }
