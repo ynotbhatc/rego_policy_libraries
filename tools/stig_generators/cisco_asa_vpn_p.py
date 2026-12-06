@@ -1,4 +1,5 @@
 """Cisco ASA VPN STIG V2R2: differential probes and the platform registration."""
+from cisco_na_selectors import typed_selectors
 from gen_cisco import feature_na, CFG_LINES, CFG_SECS
 from cisco_asa_rules import ASA_CONTRACT
 from cisco_asa_vpn_c import P1E
@@ -51,7 +52,9 @@ PROBES = [(r, EMPTY, "Open") for r in ("CASA-VN-000150", "CASA-VN-000170", "CASA
     ("CASA-VN-000350", [("del", "crypto map IPSEC_MAP 10 set security-association lifetime seconds 3600")], "Open"),
     ("CASA-VN-000350", [("del", "crypto map IPSEC_MAP 10 set security-association lifetime seconds 3600"),
                         ("set", "crypto ipsec security-association lifetime seconds 28800", [])], "Not_a_Finding"),
-    ("CASA-VN-000340", [("obj", {"declared": {"transports_classified": "false"}})], "Not_a_Finding"),   # not N/A
+    # wrongly typed or null N/A evidence is neither N/A nor a pass (cisco_na_selectors.py)
+    ("CASA-VN-000340", [("obj", {"declared": {"transports_classified": "false"}})], "Open"),
+    ("CASA-VN-000340", [("obj", {"declared": {"transports_classified": None}})], "Open"),
     ("CASA-VN-000340", [("sub", PROP, "protocol esp encryption aes-256", "protocol esp encryption aes-256 aes-192")], "Open"),
     ("CASA-VN-000300", [("del", "crypto map IPSEC_MAP 10 match address SITE1_SITE2")], "Open"),
     ("CASA-VN-000310", [("delc", "tunnel-group 203.0.113.1 ipsec-attributes", "ikev2 remote-authentication pre-shared-key *****"),
@@ -110,5 +113,5 @@ VN["CASA-VN-000310"] = feature_na(VN["CASA-VN-000310"], "site-to-site (ipsec-l2l
 
 PLATFORMS = {
     "cisco_asa_vpn": {"pkg": "cisco_asa_vpn", "platform": "Cisco ASA (VPN)", "domains": "[network, cisco]", "unit": " ",
-                      "rules": VN, "contract": VPN_CONTRACT, "helpers": VPN_HELPERS_D, "probes": PROBES},
+                      "rules": typed_selectors(VN), "contract": VPN_CONTRACT, "helpers": VPN_HELPERS_D, "probes": PROBES},
 }

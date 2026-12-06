@@ -5,15 +5,6 @@
 #   framework: stig_cisco_nx_os_switch_rtr
 #   source: disa
 #   domains: [network, cisco]
-#   coverage:
-#     checks: 78
-#     cited: 78
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.cisco_nx_os_switch_rtr.core
 
 # DISA STIG — Cisco NX OS Switch RTR Security Technical Implementation Guide

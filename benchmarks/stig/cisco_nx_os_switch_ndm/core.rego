@@ -5,15 +5,6 @@
 #   framework: stig_cisco_nx_os_switch_ndm
 #   source: disa
 #   domains: [network, cisco]
-#   coverage:
-#     checks: 42
-#     cited: 42
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.cisco_nx_os_switch_ndm.core
 
 # DISA STIG — Cisco NX OS Switch NDM Security Technical Implementation Guide

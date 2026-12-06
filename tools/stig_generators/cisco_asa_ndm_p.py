@@ -1,4 +1,5 @@
 """Cisco ASA NDM STIG V2R5: differential probes and the platform registration."""
+from cisco_na_selectors import typed_selectors
 from gen_cisco import feature_na, CFG_LINES
 from cisco_asa_rules import ASA_CONTRACT, all_patch
 from cisco_asa_ndm_a import CA, SSH_ACCESS, BANNER, USER
@@ -112,9 +113,10 @@ PROBES = [(r, EMPTY, "Open") for r in ("CASA-ND-000090", "CASA-ND-000140", "CASA
     ("CASA-ND-001070", [("del", SNMP_USER), ("set", SNMP_USER.replace("priv aes 256", "priv des"), [])], "Open"),
     ("CASA-ND-001050", [("del", SNMP_USER), ("del", "snmp-server group NETOPS v3 priv"),
                         ("del", "snmp-server host inside 192.0.2.10 version 3 FWADMIN")], "Not_Applicable"),
-    # 001180: wrongly typed N/A evidence is not N/A (the line is then checked)
+    # 001180: wrongly typed N/A evidence is neither N/A nor a pass: the rule is Open (cisco_na_selectors.py)
     ("CASA-ND-001180", [("obj", {"facts": {"context_mode": "multiple"}, "declared": {"separate_idps": "true"}})],
-     "Not_a_Finding"),
+     "Open"),
+    ("CASA-ND-001180", [("obj", {"declared": {"separate_idps": None}})], "Open"),
     ("CASA-ND-001180", [("del", "threat-detection basic-threat"),
                         ("obj", {"facts": {"context_mode": "multiple"}, "declared": {"separate_idps": "yes"}})], "Open"),
     # 001310: one address twice, local-only ssh login fail
@@ -148,5 +150,5 @@ NDM["CASA-ND-000140"] = feature_na(NDM["CASA-ND-000140"], "in-band management ac
 
 PLATFORMS = {
     "cisco_asa_ndm": {"pkg": "cisco_asa_ndm", "platform": "Cisco ASA (NDM)", "domains": "[network, cisco]",
-                      "unit": " ", "rules": NDM, "contract": ASA_CONTRACT, "helpers": NDM_HELPERS_B, "probes": PROBES},
+                      "unit": " ", "rules": typed_selectors(NDM), "contract": ASA_CONTRACT, "helpers": NDM_HELPERS_B, "probes": PROBES},
 }

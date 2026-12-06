@@ -5,15 +5,6 @@
 #   framework: stig_cisco_asa_vpn
 #   source: disa
 #   domains: [network, cisco]
-#   coverage:
-#     checks: 45
-#     cited: 45
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.cisco_asa_vpn.core
 
 # DISA STIG — Cisco ASA VPN Security Technical Implementation Guide
@@ -2052,7 +2043,7 @@ finding_r_casa_vn_000310 := {
 }
 
 # CASA-VN-000340 | V-239962 | CAT I | machine
-missing_r_casa_vn_000340 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000340 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "transports_classified"]]; not _collected(p)]
 
 default r_casa_vn_000340 := false
 
@@ -2071,6 +2062,7 @@ r_casa_vn_000340 if {
 	every p in ps {
 		_all_in(_prop_enc(p), {"aes-256", "aes-gcm-256"})
 	}
+	is_boolean(input.declared.transports_classified)
 }
 
 default na_r_casa_vn_000340 := false
@@ -2971,7 +2963,7 @@ finding_r_casa_vn_000730 := {
 }
 
 # CASA-VN-000760 | V-239985 | CAT I | machine
-missing_r_casa_vn_000760 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_casa_vn_000760 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "classified_remote_access"]]; not _collected(p)]
 
 default r_casa_vn_000760 := false
 
@@ -2990,6 +2982,7 @@ r_casa_vn_000760 if {
 	every p in ps {
 		_all_in(_prop_enc(p), {"aes-256", "aes-gcm-256"})
 	}
+	is_boolean(input.declared.classified_remote_access)
 }
 
 default na_r_casa_vn_000760 := false

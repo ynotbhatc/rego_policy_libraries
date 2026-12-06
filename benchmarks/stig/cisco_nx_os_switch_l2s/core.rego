@@ -5,15 +5,6 @@
 #   framework: stig_cisco_nx_os_switch_l2s
 #   source: disa
 #   domains: [network, cisco]
-#   coverage:
-#     checks: 22
-#     cited: 22
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.cisco_nx_os_switch_l2s.core
 
 # DISA STIG — Cisco NX OS Switch L2S Security Technical Implementation Guide

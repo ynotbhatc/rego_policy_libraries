@@ -503,6 +503,22 @@ test_r_casa_fw_000150_evidence_missing_0 if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_casa_fw_000150_evidence_missing_1 if {
+	fs := cisco_asa_firewall.core.findings with input as json.remove(green_fixture, ["facts/context_mode"])
+	some f in fs
+	f.stig_id == "CASA-FW-000150"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_casa_fw_000150_evidence_missing_2 if {
+	fs := cisco_asa_firewall.core.findings with input as json.remove(green_fixture, ["declared/separate_idps"])
+	some f in fs
+	f.stig_id == "CASA-FW-000150"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_casa_fw_000150_not_applicable if {
 	fs := cisco_asa_firewall.core.findings with input as object.union(green_fixture, {"facts": {"context_mode": "multiple"}, "declared": {"separate_idps": true}})
 	some f in fs
@@ -612,6 +628,22 @@ test_r_casa_fw_000220_fail if {
 
 test_r_casa_fw_000220_evidence_missing_0 if {
 	fs := cisco_asa_firewall.core.findings with input as json.remove(green_fixture, ["config/lines"])
+	some f in fs
+	f.stig_id == "CASA-FW-000220"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_casa_fw_000220_evidence_missing_1 if {
+	fs := cisco_asa_firewall.core.findings with input as json.remove(green_fixture, ["facts/context_mode"])
+	some f in fs
+	f.stig_id == "CASA-FW-000220"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_casa_fw_000220_evidence_missing_2 if {
+	fs := cisco_asa_firewall.core.findings with input as json.remove(green_fixture, ["declared/separate_idps"])
 	some f in fs
 	f.stig_id == "CASA-FW-000220"
 	f.status == "Open"
@@ -920,6 +952,22 @@ test_r_casa_fw_000300_evidence_missing_0 if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_casa_fw_000300_evidence_missing_1 if {
+	fs := cisco_asa_firewall.core.findings with input as json.remove(green_fixture, ["facts/context_mode"])
+	some f in fs
+	f.stig_id == "CASA-FW-000300"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_casa_fw_000300_evidence_missing_2 if {
+	fs := cisco_asa_firewall.core.findings with input as json.remove(green_fixture, ["declared/separate_idps"])
+	some f in fs
+	f.stig_id == "CASA-FW-000300"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_casa_fw_000300_not_applicable if {
 	fs := cisco_asa_firewall.core.findings with input as object.union(green_fixture, {"facts": {"context_mode": "multiple"}, "declared": {"separate_idps": true}})
 	some f in fs
@@ -1218,115 +1266,122 @@ test_probe_42_r_casa_fw_000220 if {
 	fs := cisco_asa_firewall.core.findings with input as object.union(green_fixture, {"facts": {"context_mode": "multiple"}, "declared": {"separate_idps": 1}})
 	some f in fs
 	f.stig_id == "CASA-FW-000220"
-	f.status == "Not_a_Finding"
+	f.status == "Open"
 }
 
-test_probe_43_r_casa_fw_000260 if {
+test_probe_43_r_casa_fw_000220 if {
+	fs := cisco_asa_firewall.core.findings with input as object.union(green_fixture, {"facts": {"context_mode": null}})
+	some f in fs
+	f.stig_id == "CASA-FW-000220"
+	f.status == "Open"
+}
+
+test_probe_44_r_casa_fw_000260 if {
 	fs := cisco_asa_firewall.core.findings with input as _apply(green_fixture, {"rep": {"49": []}, "add": ["crypto map IPSEC_CRYPTO_MAP 1 set ikev2 ipsec-proposal NOC_PROP", "crypto ipsec ikev2 ipsec-proposal NOC_PROP", " protocol esp encryption aes-256", "crypto ikev2 enable outside", "crypto ikev2 policy 10", " encryption aes-256", " group 14"], "sset": {"crypto ipsec ikev2 ipsec-proposal NOC_PROP": ["protocol esp encryption aes-256"], "crypto ikev2 policy 10": ["encryption aes-256", "group 14"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-FW-000260"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_44_r_casa_fw_000260 if {
+test_probe_45_r_casa_fw_000260 if {
 	fs := cisco_asa_firewall.core.findings with input as _apply(green_fixture, {"rep": {"51": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-FW-000260"
 	f.status == "Open"
 }
 
-test_probe_45_r_casa_fw_000260 if {
+test_probe_46_r_casa_fw_000260 if {
 	fs := cisco_asa_firewall.core.findings with input as _apply(green_fixture, {"rep": {"57": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-FW-000260"
 	f.status == "Open"
 }
 
-test_probe_46_r_casa_fw_000260 if {
+test_probe_47_r_casa_fw_000260 if {
 	fs := cisco_asa_firewall.core.findings with input as _apply(green_fixture, {"rep": {"50": []}, "add": ["crypto map IPSEC_CRYPTO_MAP interface inside"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-FW-000260"
 	f.status == "Open"
 }
 
-test_probe_47_r_casa_fw_000280 if {
+test_probe_48_r_casa_fw_000280 if {
 	fs := cisco_asa_firewall.core.findings with input as _apply(green_fixture, {"rep": {"69": ["  inspect ipv6"]}, "add": [], "sset": {"policy-map global_policy > class inspection_default": ["inspect dns", "inspect ftp", "inspect ipv6"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-FW-000280"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_48_r_casa_fw_000280 if {
+test_probe_49_r_casa_fw_000280 if {
 	fs := cisco_asa_firewall.core.findings with input as _apply(green_fixture, {"rep": {"70": [], "71": [], "72": [], "73": []}, "add": [], "sset": {}, "sdel": ["policy-map type inspect ipv6 IPV6_MAP", "policy-map type inspect ipv6 IPV6_MAP > parameters"]})
 	some f in fs
 	f.stig_id == "CASA-FW-000280"
 	f.status == "Open"
 }
 
-test_probe_49_r_casa_fw_000290 if {
+test_probe_50_r_casa_fw_000290 if {
 	fs := cisco_asa_firewall.core.findings with input as object.union(_apply(green_fixture, {"rep": {"74": []}, "add": [], "sset": {}, "sdel": []}), {"attest": {"egress_acl_sources_legitimate": true}})
 	some f in fs
 	f.stig_id == "CASA-FW-000290"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_50_r_casa_fw_000290 if {
+test_probe_51_r_casa_fw_000290 if {
 	fs := cisco_asa_firewall.core.findings with input as _apply(green_fixture, {"rep": {"74": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-FW-000290"
 	f.status == "Open"
 }
 
-test_probe_51_r_casa_fw_000290 if {
+test_probe_52_r_casa_fw_000290 if {
 	fs := cisco_asa_firewall.core.findings with input as object.union(_apply(green_fixture, {"rep": {"9": [], "10": [], "11": [], "12": [], "13": [], "14": [], "15": [], "16": [], "17": [], "74": ["access-list INSIDE_IN extended permit ip any any", "access-list INSIDE_IN extended deny udp any any eq snmp log", "access-list INSIDE_IN extended deny udp any any eq snmptrap log", "access-list INSIDE_IN extended deny udp any any eq ntp log", "access-list INSIDE_IN extended deny udp any any eq syslog log", "access-list INSIDE_IN extended deny tcp any any eq 22 log", "access-list INSIDE_IN extended deny tcp any any eq tacacs log", "access-list INSIDE_IN extended permit tcp 192.0.2.0 255.255.255.0 any eq www", "access-list INSIDE_IN extended permit tcp 192.0.2.0 255.255.255.0 any eq https", "access-list INSIDE_IN extended deny ip any any log"]}, "add": [], "sset": {}, "sdel": []}), {"attest": {"egress_acl_sources_legitimate": true}})
 	some f in fs
 	f.stig_id == "CASA-FW-000290"
 	f.status == "Open"
 }
 
-test_probe_52_r_casa_fw_000300 if {
+test_probe_53_r_casa_fw_000300 if {
 	fs := cisco_asa_firewall.core.findings with input as _apply(green_fixture, {"rep": {"41": []}, "add": ["logging mail errors"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-FW-000300"
 	f.status == "Open"
 }
 
-test_probe_53_r_casa_fw_000300 if {
+test_probe_54_r_casa_fw_000300 if {
 	fs := cisco_asa_firewall.core.findings with input as object.union(_apply(green_fixture, {"rep": {"41": []}, "add": ["snmp-server enable traps syslog", "logging history warnings", "snmp-server host inside 192.0.2.60 version 3 FWADMIN"], "sset": {}, "sdel": []}), {"attest": {"snmp_trap_siem_monitored": true}})
 	some f in fs
 	f.stig_id == "CASA-FW-000300"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_54_r_casa_fw_000200 if {
+test_probe_55_r_casa_fw_000200 if {
 	fs := cisco_asa_firewall.core.findings with input as _apply(green_fixture, {"rep": {"36": []}, "add": ["logging trap L1", "logging list L1 level errors"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-FW-000200"
 	f.status == "Open"
 }
 
-test_probe_55_r_casa_fw_000200 if {
+test_probe_56_r_casa_fw_000200 if {
 	fs := cisco_asa_firewall.core.findings with input as _apply(green_fixture, {"rep": {"36": []}, "add": ["logging trap L1", "logging list L1 level warnings"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-FW-000200"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_56_r_casa_fw_000030 if {
+test_probe_57_r_casa_fw_000030 if {
 	fs := cisco_asa_firewall.core.findings with input as _apply(green_fixture, {"rep": {"25": []}, "add": ["webvpn", " enable outside", " anyconnect enable"], "sset": {"webvpn": ["enable outside", "anyconnect enable"]}, "sdel": ["group-policy DfltGrpPolicy attributes"]})
 	some f in fs
 	f.stig_id == "CASA-FW-000030"
 	f.status == "Open"
 }
 
-test_probe_57_r_casa_fw_000030 if {
+test_probe_58_r_casa_fw_000030 if {
 	fs := cisco_asa_firewall.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["webvpn", " enable outside", " anyconnect enable"], "sset": {"webvpn": ["enable outside", "anyconnect enable"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-FW-000030"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_58_r_casa_fw_000020 if {
+test_probe_59_r_casa_fw_000020 if {
 	fs := cisco_asa_firewall.core.findings with input as _apply(green_fixture, {"rep": {}, "add": ["asp rule-engine transactional-commit nat"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-FW-000020"

@@ -5,15 +5,6 @@
 #   framework: stig_cisco_asa_firewall
 #   source: disa
 #   domains: [network, cisco]
-#   coverage:
-#     checks: 21
-#     cited: 21
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.cisco_asa_firewall.core
 
 # DISA STIG — Cisco ASA Firewall Security Technical Implementation Guide
@@ -1323,7 +1314,7 @@ finding_r_casa_fw_000130 := {
 }
 
 # CASA-FW-000150 | V-239860 | CAT II | machine
-missing_r_casa_fw_000150 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_fw_000150 := [concat(".", p) | some p in [["config", "lines"], ["facts", "context_mode"], ["declared", "separate_idps"]]; not _collected(p)]
 
 default r_casa_fw_000150 := false
 
@@ -1332,6 +1323,8 @@ r_casa_fw_000150 if {
 	_cfg_lines
 	_top_has(`^threat-detection basic-threat$`)
 	_top_none(`^no threat-detection basic-threat$`)
+	is_string(input.facts.context_mode)
+	is_boolean(input.declared.separate_idps)
 }
 
 default na_r_casa_fw_000150 := false
@@ -1470,7 +1463,7 @@ finding_r_casa_fw_000210 := {
 }
 
 # CASA-FW-000220 | V-239864 | CAT I | machine
-missing_r_casa_fw_000220 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_fw_000220 := [concat(".", p) | some p in [["config", "lines"], ["facts", "context_mode"], ["declared", "separate_idps"]]; not _collected(p)]
 
 default r_casa_fw_000220 := false
 
@@ -1478,6 +1471,8 @@ r_casa_fw_000220 if {
 	count(missing_r_casa_fw_000220) == 0
 	_cfg_lines
 	_top_has(`^threat-detection scanning-threat shun( duration [0-9]+)?$`)
+	is_string(input.facts.context_mode)
+	is_boolean(input.declared.separate_idps)
 }
 
 default na_r_casa_fw_000220 := false
@@ -1772,7 +1767,7 @@ finding_r_casa_fw_000290 := {
 }
 
 # CASA-FW-000300 | V-239872 | CAT II | machine
-missing_r_casa_fw_000300 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_fw_000300 := [concat(".", p) | some p in [["config", "lines"], ["facts", "context_mode"], ["declared", "separate_idps"]]; not _collected(p)]
 
 default r_casa_fw_000300 := false
 
@@ -1782,6 +1777,8 @@ r_casa_fw_000300 if {
 	_top_has(`^threat-detection basic-threat$`)
 	_top_has(`^threat-detection scanning-threat(\s|$)`)
 	_asa_mail_ok(4)
+	is_string(input.facts.context_mode)
+	is_boolean(input.declared.separate_idps)
 }
 
 r_casa_fw_000300 if {
@@ -1791,6 +1788,8 @@ r_casa_fw_000300 if {
 	_top_has(`^threat-detection scanning-threat(\s|$)`)
 	_asa_snmp_alert
 	input.attest.snmp_trap_siem_monitored == true
+	is_string(input.facts.context_mode)
+	is_boolean(input.declared.separate_idps)
 }
 
 default na_r_casa_fw_000300 := false

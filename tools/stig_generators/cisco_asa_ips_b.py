@@ -1,4 +1,5 @@
 """Cisco ASA IPS STIG V2R1, part B: rules (each against its own check text), probes and the platform registration."""
+from cisco_na_selectors import typed_selectors
 from gen_cisco import R, plus_attest, cfg, CFG_LINES, CFG_SECS
 from cisco_asa_rules import ASA_CONTRACT
 from cisco_asa_ips_a import IPS_HELPERS, SFR, FP, fp, rule_patch, __doc__ as FP_DOC
@@ -103,7 +104,7 @@ PROBES = [
 
 PLATFORMS = {
     "cisco_asa_ips": {"pkg": "cisco_asa_ips", "platform": "Cisco ASA (IPS)", "domains": "[network, cisco]", "unit": " ",
-                      "rules": IP, "contract": ASA_CONTRACT + "\ninput.declared.alert_recipients : organization personnel "
+                      "rules": typed_selectors(IP), "contract": ASA_CONTRACT + "\ninput.declared.alert_recipients : organization personnel "
                       "/ firewall administrator e-mail addresses\n" + FP_DOC.split("\n", 2)[2],
                       "helpers": IPS_HELPERS, "probes": PROBES},
 }

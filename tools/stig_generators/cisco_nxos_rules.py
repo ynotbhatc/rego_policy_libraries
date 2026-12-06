@@ -4,6 +4,7 @@ Every entry was written against that rule's own check text in catalogs/<key>.jso
 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24); prefix-list / ACL CONTENTS that DISA names (Bogons, RFC 1918) are
 the check's values, not hosts.
 """
+from cisco_na_selectors import typed_selectors
 from gen_cisco import R, both, attest, plus_attest, top_line, no_top, kid, cfg, CFG_LINES, CFG_SECS, feature_na, decl_na, MINCFG
 
 AAA_ONLINE = ("facts", "aaa_servers_online")
@@ -736,10 +737,10 @@ for _r in ("CISC-L2-000230", "CISC-L2-000260"):
 
 PLATFORMS = {
     "cisco_nx_os_switch_ndm": {"pkg": "cisco_nx_os_switch_ndm", "platform": "Cisco NX-OS Switch (NDM)",
-                               "domains": "[network, cisco]", "unit": "  ", "rules": NDM, "contract": NX_CONTRACT,
+                               "domains": "[network, cisco]", "unit": "  ", "rules": typed_selectors(NDM), "contract": NX_CONTRACT,
                                "helpers": NX_HELPERS, "probes": []},
     "cisco_nx_os_switch_l2s": {"pkg": "cisco_nx_os_switch_l2s", "platform": "Cisco NX-OS Switch (L2S)",
-                               "domains": "[network, cisco]", "unit": "  ", "rules": L2S, "contract": NX_CONTRACT,
+                               "domains": "[network, cisco]", "unit": "  ", "rules": typed_selectors(L2S), "contract": NX_CONTRACT,
                                "helpers": NX_HELPERS, "probes": []},
 }
 

@@ -5,15 +5,6 @@
 #   framework: stig_cisco_asa_ndm
 #   source: disa
 #   domains: [network, cisco]
-#   coverage:
-#     checks: 47
-#     cited: 47
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.cisco_asa_ndm.core
 
 # DISA STIG — Cisco ASA NDM Security Technical Implementation Guide
@@ -1727,7 +1718,7 @@ finding_r_casa_nd_001150 := {
 }
 
 # CASA-ND-001180 | V-239932 | CAT II | machine
-missing_r_casa_nd_001180 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_casa_nd_001180 := [concat(".", p) | some p in [["config", "lines"], ["facts", "context_mode"], ["declared", "separate_idps"]]; not _collected(p)]
 
 default r_casa_nd_001180 := false
 
@@ -1736,6 +1727,8 @@ r_casa_nd_001180 if {
 	_cfg_lines
 	_top_has(`^threat-detection basic-threat$`)
 	_top_none(`^no threat-detection basic-threat$`)
+	is_string(input.facts.context_mode)
+	is_boolean(input.declared.separate_idps)
 }
 
 default na_r_casa_nd_001180 := false

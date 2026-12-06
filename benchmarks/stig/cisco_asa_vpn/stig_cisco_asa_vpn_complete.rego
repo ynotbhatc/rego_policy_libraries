@@ -5,15 +5,6 @@
 #   framework: stig_cisco_asa_vpn
 #   source: disa
 #   domains: [network, cisco]
-#   coverage:
-#     checks: 2
-#     cited: 2
-#     density: orchestrator
-#     basis: role
-#     tested: true
-#     entrypoint: compliance_report
-#     guard: self
-#     as_of: v2.5.0
 package stig.cisco_asa_vpn
 
 # DISA STIG — Cisco ASA VPN Security Technical Implementation Guide — Master Aggregator

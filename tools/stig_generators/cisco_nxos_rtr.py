@@ -3,6 +3,7 @@
 Role-scoped rules (BGP, MPLS, PE, multicast, MSDP) carry no Not Applicable clause in DISA's text, so they are evaluated
 over what is configured: a switch with no BGP neighbors has nothing to filter and the rule is Not_a_Finding.
 """
+from cisco_na_selectors import typed_selectors
 from gen_cisco import R, both, attest, plus_attest, top_line, no_top, cfg, CFG_LINES, CFG_SECS, feature_na, decl_na
 from cisco_nxos_rules import NX_HELPERS, NX_CONTRACT, COPP_SPEC
 
@@ -1241,7 +1242,7 @@ RTR["CISC-RT-000140"] = feature_na(
 
 PLATFORMS = {
     "cisco_nx_os_switch_rtr": {"pkg": "cisco_nx_os_switch_rtr", "platform": "Cisco NX-OS Switch (RTR)",
-                               "domains": "[network, cisco]", "unit": "  ", "rules": RTR, "contract": NX_CONTRACT,
+                               "domains": "[network, cisco]", "unit": "  ", "rules": typed_selectors(RTR), "contract": NX_CONTRACT,
                                "helpers": NX_HELPERS + RTR_HELPERS, "probes": []},
 }
 

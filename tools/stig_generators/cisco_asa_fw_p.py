@@ -1,4 +1,5 @@
 """Cisco ASA Firewall STIG V2R1: differential probes and the platform registration."""
+from cisco_na_selectors import typed_selectors
 from gen_cisco import feature_na, CFG_LINES, CFG_SECS
 from cisco_asa_rules import ASA_CONTRACT
 from cisco_asa_fw_a import INSIDE, INSIDE_LINES
@@ -66,7 +67,9 @@ PROBES = [(r, EMPTY, "Open") for r in ("CASA-FW-000010", "CASA-FW-000020", "CASA
     ("CASA-FW-000210", [("del", "smtp-server 192.0.2.25")], "Open"),
     ("CASA-FW-000220", [("del", "threat-detection scanning-threat shun"),
                         ("set", "threat-detection scanning-threat shun duration 3600", [])], "Not_a_Finding"),
-    ("CASA-FW-000220", [("obj", {"facts": {"context_mode": "multiple"}, "declared": {"separate_idps": 1}})], "Not_a_Finding"),
+    # wrongly typed N/A evidence is neither N/A nor a pass: the rule is Open (cisco_na_selectors.py)
+    ("CASA-FW-000220", [("obj", {"facts": {"context_mode": "multiple"}, "declared": {"separate_idps": 1}})], "Open"),
+    ("CASA-FW-000220", [("obj", {"facts": {"context_mode": None}})], "Open"),
     # 000260: IKEv2 proposal alternative passes; IKEv1 not enabled on the interface fails; no l2l tunnel group fails
     ("CASA-FW-000260", [("del", "crypto map IPSEC_CRYPTO_MAP 1 set ikev1 transform-set IPSEC_TRANSFORM"),
                         ("set", "crypto map IPSEC_CRYPTO_MAP 1 set ikev2 ipsec-proposal NOC_PROP", []),
@@ -107,5 +110,5 @@ FW["CASA-FW-000030"] = feature_na(FW["CASA-FW-000030"], "VPN tunnel group", ["co
 
 PLATFORMS = {
     "cisco_asa_firewall": {"pkg": "cisco_asa_firewall", "platform": "Cisco ASA (Firewall)", "domains": "[network, cisco]",
-                           "unit": " ", "rules": FW, "contract": FW_CONTRACT, "helpers": FW_HELPERS_B, "probes": PROBES},
+                           "unit": " ", "rules": typed_selectors(FW), "contract": FW_CONTRACT, "helpers": FW_HELPERS_B, "probes": PROBES},
 }

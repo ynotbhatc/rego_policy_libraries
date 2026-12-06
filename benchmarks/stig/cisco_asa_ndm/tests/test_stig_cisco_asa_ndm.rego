@@ -1169,6 +1169,22 @@ test_r_casa_nd_001180_evidence_missing_0 if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_casa_nd_001180_evidence_missing_1 if {
+	fs := cisco_asa_ndm.core.findings with input as json.remove(green_fixture, ["facts/context_mode"])
+	some f in fs
+	f.stig_id == "CASA-ND-001180"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_casa_nd_001180_evidence_missing_2 if {
+	fs := cisco_asa_ndm.core.findings with input as json.remove(green_fixture, ["declared/separate_idps"])
+	some f in fs
+	f.stig_id == "CASA-ND-001180"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_casa_nd_001180_not_applicable if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"facts": {"context_mode": "multiple"}, "declared": {"separate_idps": true}})
 	some f in fs
@@ -1982,87 +1998,94 @@ test_probe_75_r_casa_nd_001180 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"facts": {"context_mode": "multiple"}, "declared": {"separate_idps": "true"}})
 	some f in fs
 	f.stig_id == "CASA-ND-001180"
-	f.status == "Not_a_Finding"
+	f.status == "Open"
 }
 
 test_probe_76_r_casa_nd_001180 if {
+	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"declared": {"separate_idps": null}})
+	some f in fs
+	f.stig_id == "CASA-ND-001180"
+	f.status == "Open"
+}
+
+test_probe_77_r_casa_nd_001180 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(_apply(green_fixture, {"rep": {"45": []}, "add": [], "sset": {}, "sdel": []}), {"facts": {"context_mode": "multiple"}, "declared": {"separate_idps": "yes"}})
 	some f in fs
 	f.stig_id == "CASA-ND-001180"
 	f.status == "Open"
 }
 
-test_probe_77_r_casa_nd_001310 if {
+test_probe_78_r_casa_nd_001310 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"49": [], "50": []}, "add": ["aaa-server RADIUS_GROUP (outside) host 192.0.2.10", " key *****"], "sset": {"aaa-server RADIUS_GROUP (outside) host 192.0.2.10": ["key *****"]}, "sdel": ["aaa-server RADIUS_GROUP (inside) host 192.0.2.11"]})
 	some f in fs
 	f.stig_id == "CASA-ND-001310"
 	f.status == "Open"
 }
 
-test_probe_78_r_casa_nd_001310 if {
+test_probe_79_r_casa_nd_001310 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"26": []}, "add": ["aaa authentication ssh console LOCAL"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001310"
 	f.status == "Open"
 }
 
-test_probe_79_r_casa_nd_001310 if {
+test_probe_80_r_casa_nd_001310 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"46": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001310"
 	f.status == "Open"
 }
 
-test_probe_80_r_casa_nd_001350 if {
+test_probe_81_r_casa_nd_001350 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"52": [" event syslog id 111001-111010"]}, "add": [], "sset": {"event manager applet BACKUP_CONFIG": ["event syslog id 111001-111010", "action 1 cli command \"copy /noconfirm startup-config scp://backup@192.0.2.30/asa.cfg\"", "action 2 syslog priority informational msg \"Configuration backup was executed\""]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001350"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_81_r_casa_nd_001350 if {
+test_probe_82_r_casa_nd_001350 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"52": [" event syslog id 111008"]}, "add": [], "sset": {"event manager applet BACKUP_CONFIG": ["event syslog id 111008", "action 1 cli command \"copy /noconfirm startup-config scp://backup@192.0.2.30/asa.cfg\"", "action 2 syslog priority informational msg \"Configuration backup was executed\""]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001350"
 	f.status == "Open"
 }
 
-test_probe_82_r_casa_nd_001350 if {
+test_probe_83_r_casa_nd_001350 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"53": [" action 1 cli command \"copy running-config disk0:/asa.cfg\""]}, "add": [], "sset": {"event manager applet BACKUP_CONFIG": ["event syslog id 111010", "action 1 cli command \"copy running-config disk0:/asa.cfg\"", "action 2 syslog priority informational msg \"Configuration backup was executed\""]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001350"
 	f.status == "Open"
 }
 
-test_probe_83_r_casa_nd_001350 if {
+test_probe_84_r_casa_nd_001350 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(_apply(green_fixture, {"rep": {"51": [], "52": [], "53": [], "54": []}, "add": [], "sset": {}, "sdel": ["event manager applet BACKUP_CONFIG"]}), {"attest": {"config_backup_by_management_tool": true}})
 	some f in fs
 	f.stig_id == "CASA-ND-001350"
 	f.status == "Not_a_Finding"
 }
 
-test_probe_84_r_casa_nd_001370 if {
+test_probe_85_r_casa_nd_001370 if {
 	fs := cisco_asa_ndm.core.findings with input as _apply(green_fixture, {"rep": {"55": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-ND-001370"
 	f.status == "Not_Applicable"
 }
 
-test_probe_85_r_casa_nd_001370 if {
+test_probe_86_r_casa_nd_001370 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"facts": {"ca_certificates": [{"issuer_o": "Example Corp"}, {"trustpoint": "ASA_ID", "issuer_o": "U.S. Government"}]}})
 	some f in fs
 	f.stig_id == "CASA-ND-001370"
 	f.status == "Open"
 }
 
-test_probe_86_r_casa_nd_001370 if {
+test_probe_87_r_casa_nd_001370 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"declared": {"approved_ca_organizations": "U.S. Government"}})
 	some f in fs
 	f.stig_id == "CASA-ND-001370"
 	f.status == "Open"
 }
 
-test_probe_87_r_casa_nd_001420 if {
+test_probe_88_r_casa_nd_001420 if {
 	fs := cisco_asa_ndm.core.findings with input as object.union(green_fixture, {"facts": {"version": ["9.20(3)"]}})
 	some f in fs
 	f.stig_id == "CASA-ND-001420"

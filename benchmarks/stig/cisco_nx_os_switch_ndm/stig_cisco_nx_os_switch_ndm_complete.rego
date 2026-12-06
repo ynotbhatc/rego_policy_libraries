@@ -5,15 +5,6 @@
 #   framework: stig_cisco_nx_os_switch_ndm
 #   source: disa
 #   domains: [network, cisco]
-#   coverage:
-#     checks: 2
-#     cited: 2
-#     density: orchestrator
-#     basis: role
-#     tested: true
-#     entrypoint: compliance_report
-#     guard: self
-#     as_of: v2.5.0
 package stig.cisco_nx_os_switch_ndm
 
 # DISA STIG — Cisco NX OS Switch NDM Security Technical Implementation Guide — Master Aggregator
