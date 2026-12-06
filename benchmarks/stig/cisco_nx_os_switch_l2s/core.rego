@@ -65,6 +65,9 @@ import rego.v1
 _collected(path) if object.get(input, path, null) != null
 
 # running config: a non-empty list of strings, else undefined (every check reading it then fails)
+# and it must read as `show running-config` output: both NX-OS and ASA print an unindented "hostname <name>" line
+# in every running config, so a list without one (a fragment, an error message, another command's output) is not
+# a running config and leaves every rule reading it Open
 _cfg_lines := ls if {
 	ls := input.config.lines
 	is_array(ls)
@@ -72,9 +75,20 @@ _cfg_lines := ls if {
 	every l in ls {
 		is_string(l)
 	}
+	some h in ls
+	regex.match(`^hostname\s+\S+\s*$`, h)
 }
 
+# a collected input.config.lines that is not a well-formed running config counts as evidence missing
+_cfg_unusable := [] if _cfg_lines
+
+else := [] if not _collected(["config", "lines"])
+
+else := ["config.lines (not a well-formed running config: a non-empty list of strings with a hostname line)"]
+
+# block children: only beside a well-formed running config (the sections are parsed from it)
 _secs := s if {
+	_cfg_lines
 	s := input.config.sections
 	is_object(s)
 	every _, v in s {
@@ -538,7 +552,7 @@ _nx_access_not_native(h, natives) if {
 }
 
 # CISC-L2-000020 | V-220675 | CAT I | machine
-missing_r_cisc_l2_000020 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "host_facing_interfaces"]]; not _collected(p)]
+missing_r_cisc_l2_000020 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "host_facing_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000020 := false
 
@@ -591,7 +605,7 @@ finding_r_cisc_l2_000020 := {
 }
 
 # CISC-L2-000030 | V-220676 | CAT II | machine
-missing_r_cisc_l2_000030 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_l2_000030 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000030 := false
 
@@ -644,12 +658,13 @@ finding_r_cisc_l2_000030 := {
 }
 
 # CISC-L2-000060 | V-220677 | CAT II | machine
-missing_r_cisc_l2_000060 := [concat(".", p) | some p in [["config", "sections"]]; not _collected(p)]
+missing_r_cisc_l2_000060 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000060 := false
 
 r_cisc_l2_000060 if {
 	count(missing_r_cisc_l2_000060) == 0
+	_cfg_lines
 	_secs
 	some k in _sec_keys(`^monitor session [0-9]+$`)
 	_kid_has(k, `^source interface \S+ both$`)
@@ -678,12 +693,13 @@ finding_r_cisc_l2_000060 := {
 }
 
 # CISC-L2-000070 | V-220678 | CAT II | machine
-missing_r_cisc_l2_000070 := [concat(".", p) | some p in [["config", "sections"]]; not _collected(p)]
+missing_r_cisc_l2_000070 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000070 := false
 
 r_cisc_l2_000070 if {
 	count(missing_r_cisc_l2_000070) == 0
+	_cfg_lines
 	_secs
 	some k in _sec_keys(`^monitor session [0-9]+$`)
 	_kid_has(k, `^source interface \S+ both$`)
@@ -712,7 +728,7 @@ finding_r_cisc_l2_000070 := {
 }
 
 # CISC-L2-000080 | V-220679 | CAT II | machine
-missing_r_cisc_l2_000080 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "host_facing_interfaces"]]; not _collected(p)]
+missing_r_cisc_l2_000080 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "host_facing_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000080 := false
 
@@ -765,7 +781,7 @@ finding_r_cisc_l2_000080 := {
 }
 
 # CISC-L2-000090 | V-220680 | CAT III | machine
-missing_r_cisc_l2_000090 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "access_layer_interfaces"]]; not _collected(p)]
+missing_r_cisc_l2_000090 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "access_layer_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000090 := false
 
@@ -813,7 +829,7 @@ finding_r_cisc_l2_000090 := {
 }
 
 # CISC-L2-000100 | V-220681 | CAT II | machine
-missing_r_cisc_l2_000100 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "untrusted_access_interfaces"]]; not _collected(p)]
+missing_r_cisc_l2_000100 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "untrusted_access_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000100 := false
 
@@ -861,7 +877,7 @@ finding_r_cisc_l2_000100 := {
 }
 
 # CISC-L2-000110 | V-220682 | CAT II | machine
-missing_r_cisc_l2_000110 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_l2_000110 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000110 := false
 
@@ -892,7 +908,7 @@ finding_r_cisc_l2_000110 := {
 }
 
 # CISC-L2-000120 | V-220683 | CAT II | machine
-missing_r_cisc_l2_000120 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "access_interfaces"]]; not _collected(p)]
+missing_r_cisc_l2_000120 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "access_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000120 := false
 
@@ -940,7 +956,7 @@ finding_r_cisc_l2_000120 := {
 }
 
 # CISC-L2-000130 | V-220684 | CAT II | machine
-missing_r_cisc_l2_000130 := [concat(".", p) | some p in [["config", "lines"], ["declared", "user_vlans"]]; not _collected(p)]
+missing_r_cisc_l2_000130 := array.concat([concat(".", p) | some p in [["config", "lines"], ["declared", "user_vlans"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000130 := false
 
@@ -987,7 +1003,7 @@ finding_r_cisc_l2_000130 := {
 }
 
 # CISC-L2-000140 | V-220685 | CAT II | machine
-missing_r_cisc_l2_000140 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "untrusted_access_interfaces"]]; not _collected(p)]
+missing_r_cisc_l2_000140 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "untrusted_access_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000140 := false
 
@@ -1039,7 +1055,7 @@ finding_r_cisc_l2_000140 := {
 }
 
 # CISC-L2-000150 | V-220686 | CAT II | machine
-missing_r_cisc_l2_000150 := [concat(".", p) | some p in [["config", "lines"], ["declared", "user_vlans"]]; not _collected(p)]
+missing_r_cisc_l2_000150 := array.concat([concat(".", p) | some p in [["config", "lines"], ["declared", "user_vlans"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000150 := false
 
@@ -1084,7 +1100,7 @@ finding_r_cisc_l2_000150 := {
 }
 
 # CISC-L2-000160 | V-220687 | CAT III | machine
-missing_r_cisc_l2_000160 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "host_facing_interfaces"]]; not _collected(p)]
+missing_r_cisc_l2_000160 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "host_facing_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000160 := false
 
@@ -1135,7 +1151,7 @@ finding_r_cisc_l2_000160 := {
 }
 
 # CISC-L2-000170 | V-220688 | CAT III | machine
-missing_r_cisc_l2_000170 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_l2_000170 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000170 := false
 
@@ -1170,7 +1186,7 @@ finding_r_cisc_l2_000170 := {
 }
 
 # CISC-L2-000190 | V-220689 | CAT II | machine
-missing_r_cisc_l2_000190 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "fiber_neighbor_interfaces"]]; not _collected(p)]
+missing_r_cisc_l2_000190 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "fiber_neighbor_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000190 := false
 
@@ -1222,7 +1238,7 @@ finding_r_cisc_l2_000190 := {
 }
 
 # CISC-L2-000210 | V-220690 | CAT II | machine
-missing_r_cisc_l2_000210 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "unused_interfaces"], ["declared", "inactive_vlan"]]; not _collected(p)]
+missing_r_cisc_l2_000210 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "unused_interfaces"], ["declared", "inactive_vlan"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000210 := false
 
@@ -1261,7 +1277,7 @@ finding_r_cisc_l2_000210 := {
 }
 
 # CISC-L2-000220 | V-220691 | CAT II | machine
-missing_r_cisc_l2_000220 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "access_interfaces"]]; not _collected(p)]
+missing_r_cisc_l2_000220 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "access_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000220 := false
 
@@ -1301,7 +1317,7 @@ finding_r_cisc_l2_000220 := {
 }
 
 # CISC-L2-000230 | V-220692 | CAT II | machine
-missing_r_cisc_l2_000230 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "trunks_requiring_default_vlan"]]; not _collected(p)]
+missing_r_cisc_l2_000230 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "trunks_requiring_default_vlan"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000230 := false
 
@@ -1351,7 +1367,7 @@ finding_r_cisc_l2_000230 := {
 }
 
 # CISC-L2-000240 | V-220693 | CAT II | machine
-missing_r_cisc_l2_000240 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_l2_000240 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000240 := false
 
@@ -1383,7 +1399,7 @@ finding_r_cisc_l2_000240 := {
 }
 
 # CISC-L2-000250 | V-220694 | CAT II | machine
-missing_r_cisc_l2_000250 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "untrusted_access_interfaces"]]; not _collected(p)]
+missing_r_cisc_l2_000250 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "untrusted_access_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000250 := false
 
@@ -1431,7 +1447,7 @@ finding_r_cisc_l2_000250 := {
 }
 
 # CISC-L2-000260 | V-220695 | CAT II | machine
-missing_r_cisc_l2_000260 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_l2_000260 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000260 := false
 
@@ -1488,7 +1504,7 @@ finding_r_cisc_l2_000260 := {
 }
 
 # CISC-L2-000270 | V-220696 | CAT III | machine
-missing_r_cisc_l2_000270 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "access_interfaces"]]; not _collected(p)]
+missing_r_cisc_l2_000270 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "access_interfaces"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_l2_000270 := false
 

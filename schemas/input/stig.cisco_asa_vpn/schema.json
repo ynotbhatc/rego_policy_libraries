@@ -43,14 +43,14 @@
       "type": "string",
       "x-type-source": "fixture",
       "examples": [
-       "logging enable"
+       "hostname example"
       ]
      },
      "examples": [
       [
+       "hostname example",
        "logging enable",
-       "logging timestamp",
-       "logging queue 8192"
+       "logging timestamp"
       ]
      ]
     },
@@ -266,11 +266,12 @@
       "type": "string",
       "x-type-source": "fixture",
       "examples": [
-       "ssl server-version tlsv1.2 dtlsv1.2"
+       "hostname example"
       ]
      },
      "examples": [
       [
+       "hostname example",
        "ssl server-version tlsv1.2 dtlsv1.2",
        "ssl cipher tlsv1.2 fips"
       ]

@@ -41,6 +41,7 @@ green_fixture := {
 	},
 	"config": {
 		"lines": [
+			"hostname example",
 			"interface Ethernet1/2",
 			"  dot1x pae authenticator",
 			"  dot1x port-control auto",
@@ -183,6 +184,42 @@ test_main_partial_input_is_not_compliant if {
 	rep.facts_supplied == true
 }
 
+# a running config without its hostname line is not well formed: rules reading it are Open, evidence missing
+test_config_without_hostname_line_leaves_config_rules_open if {
+	g := object.union(green_fixture, {"config": {"lines": [l | some l in green_fixture.config.lines; not startswith(l, "hostname ")]}})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as g
+	sids := ["CISC-L2-000020", "CISC-L2-000030", "CISC-L2-000060", "CISC-L2-000070", "CISC-L2-000080", "CISC-L2-000090", "CISC-L2-000100", "CISC-L2-000110", "CISC-L2-000120", "CISC-L2-000130", "CISC-L2-000140", "CISC-L2-000150", "CISC-L2-000160", "CISC-L2-000170", "CISC-L2-000190", "CISC-L2-000210", "CISC-L2-000220", "CISC-L2-000230", "CISC-L2-000240", "CISC-L2-000250", "CISC-L2-000260", "CISC-L2-000270"]
+	every sid in sids {
+		some f in fs
+		f.stig_id == sid
+		f.status == "Open"
+		contains(f.detail, "evidence missing")
+	}
+}
+
+test_hostname_line_must_name_the_device if {
+	g := _apply(green_fixture, {"rep": {"0": ["hostname"]}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as g
+	sids := ["CISC-L2-000020", "CISC-L2-000030", "CISC-L2-000060", "CISC-L2-000070", "CISC-L2-000080", "CISC-L2-000090", "CISC-L2-000100", "CISC-L2-000110", "CISC-L2-000120", "CISC-L2-000130", "CISC-L2-000140", "CISC-L2-000150", "CISC-L2-000160", "CISC-L2-000170", "CISC-L2-000190", "CISC-L2-000210", "CISC-L2-000220", "CISC-L2-000230", "CISC-L2-000240", "CISC-L2-000250", "CISC-L2-000260", "CISC-L2-000270"]
+	every sid in sids {
+		some f in fs
+		f.stig_id == sid
+		f.status == "Open"
+	}
+}
+
+# the minimal N/A state without its hostname line: no rule is Not_Applicable or Not_a_Finding on it
+test_minimal_config_without_hostname_is_never_not_applicable if {
+	g := object.union(json.remove(green_fixture, ["config"]), {"config": {"lines": ["version 9.3(8)"], "sections": {}}})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as g
+	sids := ["CISC-L2-000020", "CISC-L2-000030", "CISC-L2-000080", "CISC-L2-000090", "CISC-L2-000100", "CISC-L2-000120", "CISC-L2-000130", "CISC-L2-000140", "CISC-L2-000150", "CISC-L2-000160", "CISC-L2-000190", "CISC-L2-000230", "CISC-L2-000250", "CISC-L2-000260"]
+	every sid in sids {
+		some f in fs
+		f.stig_id == sid
+		f.status == "Open"
+	}
+}
+
 test_r_cisc_l2_000020_pass if {
 	fs := cisco_nx_os_switch_l2s.core.findings with input as green_fixture
 	some f in fs
@@ -191,7 +228,7 @@ test_r_cisc_l2_000020_pass if {
 }
 
 test_r_cisc_l2_000020_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x host-mode single-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level 40.00", "switchport access vlan 10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x host-mode single-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level 40.00", "switchport access vlan 10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000020"
 	f.status == "Open"
@@ -332,7 +369,7 @@ test_r_cisc_l2_000060_pass if {
 }
 
 test_r_cisc_l2_000060_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"17": []}, "add": [], "sset": {"monitor session 1": ["destination interface Ethernet1/68", "no shut"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"18": []}, "add": [], "sset": {"monitor session 1": ["destination interface Ethernet1/68", "no shut"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000060"
 	f.status == "Open"
@@ -340,6 +377,14 @@ test_r_cisc_l2_000060_fail if {
 }
 
 test_r_cisc_l2_000060_evidence_missing_0 if {
+	fs := cisco_nx_os_switch_l2s.core.findings with input as json.remove(green_fixture, ["config/lines"])
+	some f in fs
+	f.stig_id == "CISC-L2-000060"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_cisc_l2_000060_evidence_missing_1 if {
 	fs := cisco_nx_os_switch_l2s.core.findings with input as json.remove(green_fixture, ["config/sections"])
 	some f in fs
 	f.stig_id == "CISC-L2-000060"
@@ -355,7 +400,7 @@ test_r_cisc_l2_000070_pass if {
 }
 
 test_r_cisc_l2_000070_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"17": []}, "add": [], "sset": {"monitor session 1": ["destination interface Ethernet1/68", "no shut"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"18": []}, "add": [], "sset": {"monitor session 1": ["destination interface Ethernet1/68", "no shut"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000070"
 	f.status == "Open"
@@ -363,6 +408,14 @@ test_r_cisc_l2_000070_fail if {
 }
 
 test_r_cisc_l2_000070_evidence_missing_0 if {
+	fs := cisco_nx_os_switch_l2s.core.findings with input as json.remove(green_fixture, ["config/lines"])
+	some f in fs
+	f.stig_id == "CISC-L2-000070"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_cisc_l2_000070_evidence_missing_1 if {
 	fs := cisco_nx_os_switch_l2s.core.findings with input as json.remove(green_fixture, ["config/sections"])
 	some f in fs
 	f.stig_id == "CISC-L2-000070"
@@ -378,7 +431,7 @@ test_r_cisc_l2_000080_pass if {
 }
 
 test_r_cisc_l2_000080_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x host-mode single-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level 40.00", "switchport access vlan 10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"3": []}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x host-mode single-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level 40.00", "switchport access vlan 10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000080"
 	f.status == "Open"
@@ -467,7 +520,7 @@ test_r_cisc_l2_000090_pass if {
 }
 
 test_r_cisc_l2_000090_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"21": []}, "add": [], "sset": {"interface Ethernet1/4": ["spanning-tree bpduguard enable", "switchport block unicast", "ip verify source dhcp-snooping-vlan", "switchport access vlan 11", "switchport"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"22": []}, "add": [], "sset": {"interface Ethernet1/4": ["spanning-tree bpduguard enable", "switchport block unicast", "ip verify source dhcp-snooping-vlan", "switchport access vlan 11", "switchport"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000090"
 	f.status == "Open"
@@ -556,7 +609,7 @@ test_r_cisc_l2_000100_pass if {
 }
 
 test_r_cisc_l2_000100_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"5": []}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x port-control auto", "dot1x host-mode single-host", "spanning-tree guard root", "switchport block unicast", "storm-control broadcast level 40.00", "switchport access vlan 10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"6": []}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x port-control auto", "dot1x host-mode single-host", "spanning-tree guard root", "switchport block unicast", "storm-control broadcast level 40.00", "switchport access vlan 10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000100"
 	f.status == "Open"
@@ -645,7 +698,7 @@ test_r_cisc_l2_000110_pass if {
 }
 
 test_r_cisc_l2_000110_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"27": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"28": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000110"
 	f.status == "Open"
@@ -668,7 +721,7 @@ test_r_cisc_l2_000120_pass if {
 }
 
 test_r_cisc_l2_000120_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"23": []}, "add": [], "sset": {"interface Ethernet1/4": ["spanning-tree guard root", "spanning-tree bpduguard enable", "ip verify source dhcp-snooping-vlan", "switchport access vlan 11", "switchport"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"24": []}, "add": [], "sset": {"interface Ethernet1/4": ["spanning-tree guard root", "spanning-tree bpduguard enable", "ip verify source dhcp-snooping-vlan", "switchport access vlan 11", "switchport"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000120"
 	f.status == "Open"
@@ -757,7 +810,7 @@ test_r_cisc_l2_000130_pass if {
 }
 
 test_r_cisc_l2_000130_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"30": []}, "add": ["ip dhcp snooping vlan 10"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"31": []}, "add": ["ip dhcp snooping vlan 10"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000130"
 	f.status == "Open"
@@ -831,7 +884,7 @@ test_r_cisc_l2_000140_pass if {
 }
 
 test_r_cisc_l2_000140_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"24": []}, "add": [], "sset": {"interface Ethernet1/4": ["spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "switchport access vlan 11", "switchport"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"25": []}, "add": [], "sset": {"interface Ethernet1/4": ["spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "switchport access vlan 11", "switchport"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000140"
 	f.status == "Open"
@@ -920,7 +973,7 @@ test_r_cisc_l2_000150_pass if {
 }
 
 test_r_cisc_l2_000150_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"31": []}, "add": ["ip arp inspection vlan 11"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"32": []}, "add": ["ip arp inspection vlan 11"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000150"
 	f.status == "Open"
@@ -994,7 +1047,7 @@ test_r_cisc_l2_000160_pass if {
 }
 
 test_r_cisc_l2_000160_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"7": ["  storm-control broadcast level 100.00"]}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x port-control auto", "dot1x host-mode single-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level 100.00", "switchport access vlan 10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"8": ["  storm-control broadcast level 100.00"]}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x port-control auto", "dot1x host-mode single-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level 100.00", "switchport access vlan 10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000160"
 	f.status == "Open"
@@ -1114,7 +1167,7 @@ test_r_cisc_l2_000190_pass if {
 }
 
 test_r_cisc_l2_000190_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"41": ["  udld disable", "interface Vlan44"]}, "add": [], "sset": {"interface Ethernet1/1": ["switchport", "switchport mode trunk", "switchport trunk native vlan 44", "switchport trunk allowed vlan 2-998,1000-4094", "udld disable"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"42": ["  udld disable", "interface Vlan44"]}, "add": [], "sset": {"interface Ethernet1/1": ["switchport", "switchport mode trunk", "switchport trunk native vlan 44", "switchport trunk allowed vlan 2-998,1000-4094", "udld disable"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000190"
 	f.status == "Open"
@@ -1203,7 +1256,7 @@ test_r_cisc_l2_000210_pass if {
 }
 
 test_r_cisc_l2_000210_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"35": ["  switchport access vlan 10"]}, "add": [], "sset": {"interface Ethernet1/5": ["shutdown", "switchport access vlan 10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"36": ["  switchport access vlan 10"]}, "add": [], "sset": {"interface Ethernet1/5": ["shutdown", "switchport access vlan 10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000210"
 	f.status == "Open"
@@ -1250,7 +1303,7 @@ test_r_cisc_l2_000220_pass if {
 }
 
 test_r_cisc_l2_000220_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"25": []}, "add": [], "sset": {"interface Ethernet1/4": ["spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "ip verify source dhcp-snooping-vlan", "switchport"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"26": []}, "add": [], "sset": {"interface Ethernet1/4": ["spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "ip verify source dhcp-snooping-vlan", "switchport"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000220"
 	f.status == "Open"
@@ -1289,7 +1342,7 @@ test_r_cisc_l2_000230_pass if {
 }
 
 test_r_cisc_l2_000230_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"40": ["  switchport trunk allowed vlan 1-998,1000-4094"]}, "add": [], "sset": {"interface Ethernet1/1": ["switchport", "switchport mode trunk", "switchport trunk native vlan 44", "switchport trunk allowed vlan 1-998,1000-4094"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"41": ["  switchport trunk allowed vlan 1-998,1000-4094"]}, "add": [], "sset": {"interface Ethernet1/1": ["switchport", "switchport mode trunk", "switchport trunk native vlan 44", "switchport trunk allowed vlan 1-998,1000-4094"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000230"
 	f.status == "Open"
@@ -1395,7 +1448,7 @@ test_r_cisc_l2_000250_pass if {
 }
 
 test_r_cisc_l2_000250_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"27": ["  switchport mode trunk", "spanning-tree loopguard default"]}, "add": [], "sset": {"interface Ethernet1/4": ["spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "ip verify source dhcp-snooping-vlan", "switchport access vlan 11", "switchport", "switchport mode trunk"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"28": ["  switchport mode trunk", "spanning-tree loopguard default"]}, "add": [], "sset": {"interface Ethernet1/4": ["spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "ip verify source dhcp-snooping-vlan", "switchport access vlan 11", "switchport", "switchport mode trunk"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000250"
 	f.status == "Open"
@@ -1484,7 +1537,7 @@ test_r_cisc_l2_000260_pass if {
 }
 
 test_r_cisc_l2_000260_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"39": []}, "add": [], "sset": {"interface Ethernet1/1": ["switchport", "switchport mode trunk", "switchport trunk allowed vlan 2-998,1000-4094"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"40": []}, "add": [], "sset": {"interface Ethernet1/1": ["switchport", "switchport mode trunk", "switchport trunk allowed vlan 2-998,1000-4094"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000260"
 	f.status == "Open"
@@ -1551,7 +1604,7 @@ test_r_cisc_l2_000270_pass if {
 }
 
 test_r_cisc_l2_000270_fail if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"25": ["  switchport access vlan 44"]}, "add": [], "sset": {"interface Ethernet1/4": ["spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "ip verify source dhcp-snooping-vlan", "switchport access vlan 44", "switchport"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"26": ["  switchport access vlan 44"]}, "add": [], "sset": {"interface Ethernet1/4": ["spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "ip verify source dhcp-snooping-vlan", "switchport access vlan 44", "switchport"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000270"
 	f.status == "Open"
@@ -1632,7 +1685,7 @@ test_probe_07_r_cisc_l2_000260 if {
 }
 
 test_probe_08_r_cisc_l2_000020 if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"3": ["  dot1x host-mode multi-host"]}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x port-control auto", "dot1x host-mode multi-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level 40.00", "switchport access vlan 10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"4": ["  dot1x host-mode multi-host"]}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x port-control auto", "dot1x host-mode multi-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level 40.00", "switchport access vlan 10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000020"
 	f.status == "Open"
@@ -1653,49 +1706,49 @@ test_probe_10_r_cisc_l2_000020 if {
 }
 
 test_probe_11_r_cisc_l2_000020 if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"1": [], "3": ["  dot1x mac-auth-bypass"], "4": [], "5": [], "6": [], "7": []}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x port-control auto", "dot1x mac-auth-bypass", "switchport access vlan 10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"2": [], "4": ["  dot1x mac-auth-bypass"], "5": [], "6": [], "7": [], "8": []}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x port-control auto", "dot1x mac-auth-bypass", "switchport access vlan 10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000020"
 	f.status == "Not_a_Finding"
 }
 
 test_probe_12_r_cisc_l2_000020 if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"1": ["  dot1x mac-auth-bypass"], "2": [], "3": [], "4": [], "5": [], "6": [], "7": []}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x mac-auth-bypass", "switchport access vlan 10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"2": ["  dot1x mac-auth-bypass"], "3": [], "4": [], "5": [], "6": [], "7": [], "8": []}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x mac-auth-bypass", "switchport access vlan 10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000020"
 	f.status == "Open"
 }
 
 test_probe_13_r_cisc_l2_000020 if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"1": [], "3": ["  dot1x mac-auth-bypass", "  dot1x host-mode multi-host"], "4": [], "5": [], "6": [], "7": []}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x port-control auto", "dot1x mac-auth-bypass", "dot1x host-mode multi-host", "switchport access vlan 10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"2": [], "4": ["  dot1x mac-auth-bypass", "  dot1x host-mode multi-host"], "5": [], "6": [], "7": [], "8": []}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x port-control auto", "dot1x mac-auth-bypass", "dot1x host-mode multi-host", "switchport access vlan 10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000020"
 	f.status == "Open"
 }
 
 test_probe_14_r_cisc_l2_000140 if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"1": [], "2": []}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x host-mode single-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level 40.00", "switchport access vlan 10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"2": [], "3": []}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x host-mode single-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level 40.00", "switchport access vlan 10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000140"
 	f.status == "Open"
 }
 
 test_probe_15_r_cisc_l2_000230 if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"40": []}, "add": [], "sset": {"interface Ethernet1/1": ["switchport", "switchport mode trunk", "switchport trunk native vlan 44"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"41": []}, "add": [], "sset": {"interface Ethernet1/1": ["switchport", "switchport mode trunk", "switchport trunk native vlan 44"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000230"
 	f.status == "Open"
 }
 
 test_probe_16_r_cisc_l2_000230 if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"40": ["  switchport trunk allowed vlan 2-x"]}, "add": [], "sset": {"interface Ethernet1/1": ["switchport", "switchport mode trunk", "switchport trunk native vlan 44", "switchport trunk allowed vlan 2-x"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"41": ["  switchport trunk allowed vlan 2-x"]}, "add": [], "sset": {"interface Ethernet1/1": ["switchport", "switchport mode trunk", "switchport trunk native vlan 44", "switchport trunk allowed vlan 2-x"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000230"
 	f.status == "Open"
 }
 
 test_probe_17_r_cisc_l2_000210 if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"40": ["  switchport trunk allowed vlan 2-4094"]}, "add": [], "sset": {"interface Ethernet1/1": ["switchport", "switchport mode trunk", "switchport trunk native vlan 44", "switchport trunk allowed vlan 2-4094"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"41": ["  switchport trunk allowed vlan 2-4094"]}, "add": [], "sset": {"interface Ethernet1/1": ["switchport", "switchport mode trunk", "switchport trunk native vlan 44", "switchport trunk allowed vlan 2-4094"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000210"
 	f.status == "Open"
@@ -1716,28 +1769,28 @@ test_probe_19_r_cisc_l2_000130 if {
 }
 
 test_probe_20_r_cisc_l2_000160 if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"7": ["  storm-control broadcast level abc"]}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x port-control auto", "dot1x host-mode single-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level abc", "switchport access vlan 10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"8": ["  storm-control broadcast level abc"]}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x port-control auto", "dot1x host-mode single-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level abc", "switchport access vlan 10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000160"
 	f.status == "Open"
 }
 
 test_probe_21_r_cisc_l2_000160 if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"7": ["  storm-control broadcast level pps 1000"]}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x port-control auto", "dot1x host-mode single-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level pps 1000", "switchport access vlan 10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"8": ["  storm-control broadcast level pps 1000"]}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x port-control auto", "dot1x host-mode single-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level pps 1000", "switchport access vlan 10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000160"
 	f.status == "Not_a_Finding"
 }
 
 test_probe_22_r_cisc_l2_000160 if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"7": ["  storm-control broadcast level pps 0"]}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x port-control auto", "dot1x host-mode single-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level pps 0", "switchport access vlan 10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"8": ["  storm-control broadcast level pps 0"]}, "add": [], "sset": {"interface Ethernet1/2": ["dot1x pae authenticator", "dot1x port-control auto", "dot1x host-mode single-host", "spanning-tree guard root", "spanning-tree bpduguard enable", "switchport block unicast", "storm-control broadcast level pps 0", "switchport access vlan 10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000160"
 	f.status == "Open"
 }
 
 test_probe_23_r_cisc_l2_000190 if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as object.union(_apply(green_fixture, {"rep": {"32": []}, "add": [], "sset": {}, "sdel": []}), {"declared": {"fiber_neighbor_interfaces": []}})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as object.union(_apply(green_fixture, {"rep": {"33": []}, "add": [], "sset": {}, "sdel": []}), {"declared": {"fiber_neighbor_interfaces": []}})
 	some f in fs
 	f.stig_id == "CISC-L2-000190"
 	f.status == "Not_Applicable"
@@ -1751,7 +1804,7 @@ test_probe_24_r_cisc_l2_000190 if {
 }
 
 test_probe_25_r_cisc_l2_000260 if {
-	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"39": []}, "add": ["vlan dot1q tag native"], "sset": {"interface Ethernet1/1": ["switchport", "switchport mode trunk", "switchport trunk allowed vlan 2-998,1000-4094"]}, "sdel": []})
+	fs := cisco_nx_os_switch_l2s.core.findings with input as _apply(green_fixture, {"rep": {"40": []}, "add": ["vlan dot1q tag native"], "sset": {"interface Ethernet1/1": ["switchport", "switchport mode trunk", "switchport trunk allowed vlan 2-998,1000-4094"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-L2-000260"
 	f.status == "Not_a_Finding"

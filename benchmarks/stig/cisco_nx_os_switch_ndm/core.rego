@@ -65,6 +65,9 @@ import rego.v1
 _collected(path) if object.get(input, path, null) != null
 
 # running config: a non-empty list of strings, else undefined (every check reading it then fails)
+# and it must read as `show running-config` output: both NX-OS and ASA print an unindented "hostname <name>" line
+# in every running config, so a list without one (a fragment, an error message, another command's output) is not
+# a running config and leaves every rule reading it Open
 _cfg_lines := ls if {
 	ls := input.config.lines
 	is_array(ls)
@@ -72,9 +75,20 @@ _cfg_lines := ls if {
 	every l in ls {
 		is_string(l)
 	}
+	some h in ls
+	regex.match(`^hostname\s+\S+\s*$`, h)
 }
 
+# a collected input.config.lines that is not a well-formed running config counts as evidence missing
+_cfg_unusable := [] if _cfg_lines
+
+else := [] if not _collected(["config", "lines"])
+
+else := ["config.lines (not a well-formed running config: a non-empty list of strings with a hostname line)"]
+
+# block children: only beside a well-formed running config (the sections are parsed from it)
 _secs := s if {
+	_cfg_lines
 	s := input.config.sections
 	is_object(s)
 	every _, v in s {
@@ -538,12 +552,13 @@ _nx_access_not_native(h, natives) if {
 }
 
 # CISC-ND-000010 | V-220474 | CAT II | machine
-missing_r_cisc_nd_000010 := [concat(".", p) | some p in [["config", "sections"]]; not _collected(p)]
+missing_r_cisc_nd_000010 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000010 := false
 
 r_cisc_nd_000010 if {
 	count(missing_r_cisc_nd_000010) == 0
+	_cfg_lines
 	_secs
 	_nx_kid_num("line vty", `^session-limit ([0-9]+)$`) >= 1
 }
@@ -569,7 +584,7 @@ finding_r_cisc_nd_000010 := {
 }
 
 # CISC-ND-000090 | V-220475 | CAT II | machine
-missing_r_cisc_nd_000090 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)]
+missing_r_cisc_nd_000090 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000090 := false
 
@@ -601,7 +616,7 @@ finding_r_cisc_nd_000090 := {
 }
 
 # CISC-ND-000100 | V-220476 | CAT II | machine
-missing_r_cisc_nd_000100 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)]
+missing_r_cisc_nd_000100 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000100 := false
 
@@ -633,7 +648,7 @@ finding_r_cisc_nd_000100 := {
 }
 
 # CISC-ND-000110 | V-220477 | CAT II | machine
-missing_r_cisc_nd_000110 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)]
+missing_r_cisc_nd_000110 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000110 := false
 
@@ -665,7 +680,7 @@ finding_r_cisc_nd_000110 := {
 }
 
 # CISC-ND-000120 | V-220478 | CAT II | machine
-missing_r_cisc_nd_000120 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)]
+missing_r_cisc_nd_000120 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000120 := false
 
@@ -697,7 +712,7 @@ finding_r_cisc_nd_000120 := {
 }
 
 # CISC-ND-000140 | V-220479 | CAT II | machine
-missing_r_cisc_nd_000140 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "management_networks"]]; not _collected(p)]
+missing_r_cisc_nd_000140 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["declared", "management_networks"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000140 := false
 
@@ -736,7 +751,7 @@ finding_r_cisc_nd_000140 := {
 }
 
 # CISC-ND-000150 | V-220480 | CAT II | machine
-missing_r_cisc_nd_000150 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_000150 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000150 := false
 
@@ -769,7 +784,7 @@ finding_r_cisc_nd_000150 := {
 }
 
 # CISC-ND-000160 | V-220481 | CAT II | machine
-missing_r_cisc_nd_000160 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_000160 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000160 := false
 
@@ -800,7 +815,7 @@ finding_r_cisc_nd_000160 := {
 }
 
 # CISC-ND-000210 | V-220482 | CAT II | machine
-missing_r_cisc_nd_000210 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)]
+missing_r_cisc_nd_000210 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000210 := false
 
@@ -834,7 +849,7 @@ finding_r_cisc_nd_000210 := {
 # CISC-ND-000290 | V-220484 | CAT II | machine
 # CoPP classification ACLs are excepted: their deny entries mean "not this class" (DISA's own
 # CISC-ND-001220 example has unlogged denies in them).
-missing_r_cisc_nd_000290 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_nd_000290 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000290 := false
 
@@ -867,7 +882,7 @@ finding_r_cisc_nd_000290 := {
 }
 
 # CISC-ND-000330 | V-220485 | CAT II | machine
-missing_r_cisc_nd_000330 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)]
+missing_r_cisc_nd_000330 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000330 := false
 
@@ -899,7 +914,7 @@ finding_r_cisc_nd_000330 := {
 }
 
 # CISC-ND-000470 | V-220486 | CAT I | machine
-missing_r_cisc_nd_000470 := [concat(".", p) | some p in [["config", "lines"], ["declared", "required_features"]]; not _collected(p)]
+missing_r_cisc_nd_000470 := array.concat([concat(".", p) | some p in [["config", "lines"], ["declared", "required_features"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000470 := false
 
@@ -934,7 +949,7 @@ finding_r_cisc_nd_000470 := {
 }
 
 # CISC-ND-000490 | V-220487 | CAT II | machine
-missing_r_cisc_nd_000490 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_000490 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000490 := false
 
@@ -966,7 +981,7 @@ finding_r_cisc_nd_000490 := {
 }
 
 # CISC-ND-000530 | V-220488 | CAT II | machine
-missing_r_cisc_nd_000530 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_000530 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000530 := false
 
@@ -1001,7 +1016,7 @@ finding_r_cisc_nd_000530 := {
 }
 
 # CISC-ND-000570 | V-220489 | CAT II | machine
-missing_r_cisc_nd_000570 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_000570 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000570 := false
 
@@ -1032,7 +1047,7 @@ finding_r_cisc_nd_000570 := {
 }
 
 # CISC-ND-000580 | V-220490 | CAT II | machine
-missing_r_cisc_nd_000580 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_000580 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000580 := false
 
@@ -1063,7 +1078,7 @@ finding_r_cisc_nd_000580 := {
 }
 
 # CISC-ND-000590 | V-220491 | CAT II | machine
-missing_r_cisc_nd_000590 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_000590 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000590 := false
 
@@ -1094,7 +1109,7 @@ finding_r_cisc_nd_000590 := {
 }
 
 # CISC-ND-000600 | V-220492 | CAT II | machine
-missing_r_cisc_nd_000600 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_000600 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000600 := false
 
@@ -1125,12 +1140,13 @@ finding_r_cisc_nd_000600 := {
 }
 
 # CISC-ND-000720 | V-220493 | CAT I | machine
-missing_r_cisc_nd_000720 := [concat(".", p) | some p in [["config", "sections"]]; not _collected(p)]
+missing_r_cisc_nd_000720 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000720 := false
 
 r_cisc_nd_000720 if {
 	count(missing_r_cisc_nd_000720) == 0
+	_cfg_lines
 	_secs
 	every k in ["line console", "line vty"] {
 		n := _nx_kid_num(k, `^exec-timeout ([0-9]+)$`)
@@ -1160,7 +1176,7 @@ finding_r_cisc_nd_000720 := {
 }
 
 # CISC-ND-000880 | V-220494 | CAT II | machine
-missing_r_cisc_nd_000880 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)]
+missing_r_cisc_nd_000880 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000880 := false
 
@@ -1192,7 +1208,7 @@ finding_r_cisc_nd_000880 := {
 }
 
 # CISC-ND-000940 | V-220495 | CAT II | machine
-missing_r_cisc_nd_000940 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)]
+missing_r_cisc_nd_000940 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000940 := false
 
@@ -1224,7 +1240,7 @@ finding_r_cisc_nd_000940 := {
 }
 
 # CISC-ND-000980 | V-220496 | CAT II | machine
-missing_r_cisc_nd_000980 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_000980 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_000980 := false
 
@@ -1255,7 +1271,7 @@ finding_r_cisc_nd_000980 := {
 }
 
 # CISC-ND-001000 | V-220497 | CAT II | machine
-missing_r_cisc_nd_001000 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_001000 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001000 := false
 
@@ -1286,7 +1302,7 @@ finding_r_cisc_nd_001000 := {
 }
 
 # CISC-ND-001030 | V-220498 | CAT II | machine
-missing_r_cisc_nd_001030 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_001030 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001030 := false
 
@@ -1317,7 +1333,7 @@ finding_r_cisc_nd_001030 := {
 }
 
 # CISC-ND-001050 | V-220499 | CAT II | machine
-missing_r_cisc_nd_001050 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_001050 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001050 := false
 
@@ -1356,7 +1372,7 @@ finding_r_cisc_nd_001050 := {
 }
 
 # CISC-ND-001130 | V-220500 | CAT II | machine
-missing_r_cisc_nd_001130 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_001130 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001130 := false
 
@@ -1400,7 +1416,7 @@ finding_r_cisc_nd_001130 := {
 }
 
 # CISC-ND-001140 | V-220501 | CAT II | machine
-missing_r_cisc_nd_001140 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_001140 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001140 := false
 
@@ -1444,7 +1460,7 @@ finding_r_cisc_nd_001140 := {
 }
 
 # CISC-ND-001150 | V-220502 | CAT II | machine
-missing_r_cisc_nd_001150 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_001150 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001150 := false
 
@@ -1469,7 +1485,7 @@ finding_r_cisc_nd_001150 := {
 }
 
 # CISC-ND-001200 | V-220503 | CAT I | machine
-missing_r_cisc_nd_001200 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_001200 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001200 := false
 
@@ -1504,7 +1520,7 @@ finding_r_cisc_nd_001200 := {
 }
 
 # CISC-ND-001210 | V-220504 | CAT I | machine
-missing_r_cisc_nd_001210 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_001210 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001210 := false
 
@@ -1539,7 +1555,7 @@ finding_r_cisc_nd_001210 := {
 }
 
 # CISC-ND-001220 | V-260464 | CAT II | machine+attestation
-missing_r_cisc_nd_001220 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_nd_001220 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001220 := false
 
@@ -1572,7 +1588,7 @@ finding_r_cisc_nd_001220 := {
 }
 
 # CISC-ND-001240 | V-220506 | CAT II | machine
-missing_r_cisc_nd_001240 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)]
+missing_r_cisc_nd_001240 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001240 := false
 
@@ -1604,7 +1620,7 @@ finding_r_cisc_nd_001240 := {
 }
 
 # CISC-ND-001250 | V-220507 | CAT II | machine
-missing_r_cisc_nd_001250 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)]
+missing_r_cisc_nd_001250 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001250 := false
 
@@ -1636,7 +1652,7 @@ finding_r_cisc_nd_001250 := {
 }
 
 # CISC-ND-001260 | V-220508 | CAT II | machine
-missing_r_cisc_nd_001260 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_001260 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001260 := false
 
@@ -1668,7 +1684,7 @@ finding_r_cisc_nd_001260 := {
 }
 
 # CISC-ND-001270 | V-220509 | CAT II | machine
-missing_r_cisc_nd_001270 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)]
+missing_r_cisc_nd_001270 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"], ["facts", "aaa_servers_online"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001270 := false
 
@@ -1700,7 +1716,7 @@ finding_r_cisc_nd_001270 := {
 }
 
 # CISC-ND-001280 | V-220510 | CAT II | machine
-missing_r_cisc_nd_001280 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_001280 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001280 := false
 
@@ -1731,7 +1747,7 @@ finding_r_cisc_nd_001280 := {
 }
 
 # CISC-ND-001310 | V-220512 | CAT II | machine
-missing_r_cisc_nd_001310 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_001310 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001310 := false
 
@@ -1762,7 +1778,7 @@ finding_r_cisc_nd_001310 := {
 }
 
 # CISC-ND-001370 | V-220513 | CAT I | machine
-missing_r_cisc_nd_001370 := [concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)]
+missing_r_cisc_nd_001370 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001370 := false
 
@@ -1795,12 +1811,13 @@ finding_r_cisc_nd_001370 := {
 }
 
 # CISC-ND-001410 | V-220514 | CAT II | machine
-missing_r_cisc_nd_001410 := [concat(".", p) | some p in [["config", "sections"]]; not _collected(p)]
+missing_r_cisc_nd_001410 := array.concat([concat(".", p) | some p in [["config", "lines"], ["config", "sections"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001410 := false
 
 r_cisc_nd_001410 if {
 	count(missing_r_cisc_nd_001410) == 0
+	_cfg_lines
 	_secs
 	some k in _sec_keys(`^event manager applet \S+$`)
 	_kid_has(k, `^event syslog pattern .*CONFIG`)
@@ -1828,7 +1845,7 @@ finding_r_cisc_nd_001410 := {
 }
 
 # CISC-ND-001440 | V-220515 | CAT II | machine
-missing_r_cisc_nd_001440 := [concat(".", p) | some p in [["config", "lines"], ["facts", "ca_certificates"], ["declared", "approved_ca_organizations"]]; not _collected(p)]
+missing_r_cisc_nd_001440 := array.concat([concat(".", p) | some p in [["config", "lines"], ["facts", "ca_certificates"], ["declared", "approved_ca_organizations"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001440 := false
 
@@ -1882,7 +1899,7 @@ finding_r_cisc_nd_001440 := {
 }
 
 # CISC-ND-001450 | V-220516 | CAT I | machine
-missing_r_cisc_nd_001450 := [concat(".", p) | some p in [["config", "lines"]]; not _collected(p)]
+missing_r_cisc_nd_001450 := array.concat([concat(".", p) | some p in [["config", "lines"]]; not _collected(p)], _cfg_unusable)
 
 default r_cisc_nd_001450 := false
 

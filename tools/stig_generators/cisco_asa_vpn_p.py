@@ -22,6 +22,9 @@ PROBES = [(r, EMPTY, "Open") for r in ("CASA-VN-000150", "CASA-VN-000170", "CASA
                                         "CASA-VN-000340", "CASA-VN-000650", "CASA-VN-000730")] + [
     (r, BADSECS, "Open") for r in ("CASA-VN-000210", "CASA-VN-000440", "CASA-VN-000130")] + [
     ("CASA-VN-000550", [("obj", {"config_all": {"lines": "ssl server-version tlsv1.2"}})], "Open"),
+    # show running-config all without its hostname line is not a running config: Open, never a pass
+    ("CASA-VN-000560", [("obj", {"config_all": {"lines": ["ssl server-version tlsv1.2 dtlsv1.2", "ssl cipher tlsv1.2 fips"]}})],
+     "Open"),
     # IKEv1 alternative syntax cannot bypass: an enabled IKEv1 policy with group 14 fails the group rule, any IKEv1
     # fails the sha384 rules and the IKEv2-only rule; a defined but disabled IKEv1 policy is not in use
     ("CASA-VN-000210", V1, "Open"),
@@ -99,9 +102,9 @@ PROBES = [(r, EMPTY, "Open") for r in ("CASA-VN-000150", "CASA-VN-000170", "CASA
     ("CASA-VN-000080", [("del", "logging permit-hostdown"), ("del", "logging host inside 192.0.2.50 6/1514"),
                         ("set", "logging host inside 192.0.2.50", [])], "Not_a_Finding"),   # UDP: hostdown not needed
     ("CASA-VN-000730", [("delc", "crypto ca trustpoint CA_X", "validation-usage ipsec-client ssl-client")], "Not_a_Finding"),
-    ("CASA-VN-000560", [("obj", {"config_all": {"lines": ["ssl server-version tlsv1.2 dtlsv1.2",
+    ("CASA-VN-000560", [("obj", {"config_all": {"lines": ["hostname example", "ssl server-version tlsv1.2 dtlsv1.2",
                                                           "ssl cipher tlsv1.2 high"]}})], "Not_a_Finding"),
-    ("CASA-VN-000550", [("obj", {"config_all": {"lines": ["ssl server-version tlsv1.2 dtlsv1", "ssl cipher tlsv1.2 fips"]}})],
+    ("CASA-VN-000550", [("obj", {"config_all": {"lines": ["hostname example", "ssl server-version tlsv1.2 dtlsv1", "ssl cipher tlsv1.2 fips"]}})],
      "Open"),
 ]
 

@@ -110,7 +110,7 @@ RA = cfg("tunnel-group ANY_CONNECT type remote-access",
          ("group-policy GP_ANYCONNECT attributes", [f"banner value {SHORT_BANNER}", "split-tunnel-policy tunnelall"]))
 GA = "tunnel-group ANY_CONNECT general-attributes"
 WA = "tunnel-group ANY_CONNECT webvpn-attributes"
-CA_VPN = ["ssl server-version tlsv1.2 dtlsv1.2", "ssl cipher tlsv1.2 fips"]
+CA_VPN = ["hostname example", "ssl server-version tlsv1.2 dtlsv1.2", "ssl cipher tlsv1.2 fips"]
 CA_OBJ = {"config_all": {"lines": CA_VPN}}
 EVERY_RA = ["every tg in _asa_ra_tgs {"]
 CERT = R([EVERY_RA + ["\t_tg_cert_auth(tg)", "}"]], [CFG_LINES, CFG_SECS], RA, [("sub", WA, "authentication certificate",
@@ -143,11 +143,11 @@ VN.update({
     "CASA-VN-000510": classes(["vpn", "vpnc", "vpnfo", "webfo", "webvpn", "svc"], "where events occurred"),
     "CASA-VN-000520": classes(["vpn", "vpnc", "vpnfo", "webfo", "webvpn", "svc"], "the source of events"),
     "CASA-VN-000530": classes(["vpn", "vpnc", "vpnfo", "webfo", "webvpn", "svc"], "the outcome of events"),
-    "CASA-VN-000550": R([["_asa_tls12"]], [ALL_LINES], {}, [("obj", {"config_all": {"lines": ["ssl server-version tlsv1 dtlsv1",
-                                                                                           CA_VPN[1]]}})],
+    "CASA-VN-000550": R([["_asa_tls12"]], [ALL_LINES], {}, [("obj", {"config_all": {"lines": [CA_VPN[0], "ssl server-version tlsv1 dtlsv1",
+                                                                                           CA_VPN[2]]}})],
                         "ssl server-version tlsv1.2 (or tlsv1.3) with only dtlsv1.2 (show running-config all)", obj=CA_OBJ),
     "CASA-VN-000560": R([["_asa_tls12", '_all_val(`^ssl cipher (tlsv1.2 \\S+)$`) in {"tlsv1.2 fips", "tlsv1.2 high"}']],
-                        [ALL_LINES], {}, [("obj", {"config_all": {"lines": [CA_VPN[0], "ssl cipher tlsv1.2 medium"]}})],
+                        [ALL_LINES], {}, [("obj", {"config_all": {"lines": [CA_VPN[0], CA_VPN[1], "ssl cipher tlsv1.2 medium"]}})],
                         "TLS 1.2 or higher and ssl cipher tlsv1.2 fips (or high, AES-256 only) (show running-config all)",
                         obj=CA_OBJ),
     "CASA-VN-000610": R([["_top_has(`^fips enable$`)"]], [CFG_LINES], cfg("fips enable"), [("del", "fips enable")],

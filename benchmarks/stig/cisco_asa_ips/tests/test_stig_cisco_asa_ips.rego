@@ -87,6 +87,7 @@ green_fixture := {
 	},
 	"config": {
 		"lines": [
+			"hostname example",
 			"logging host inside 192.0.2.50 6/1514",
 			"access-list FIREPOWER_REDIRECT extended permit ip any any",
 			"service-policy global_policy global",
@@ -165,6 +166,30 @@ test_main_partial_input_is_not_compliant if {
 	rep := data.stig.cisco_asa_ips.main.compliance_report with input as {"declared": {}}
 	rep.compliant == false
 	rep.facts_supplied == true
+}
+
+# a running config without its hostname line is not well formed: rules reading it are Open, evidence missing
+test_config_without_hostname_line_leaves_config_rules_open if {
+	g := object.union(green_fixture, {"config": {"lines": [l | some l in green_fixture.config.lines; not startswith(l, "hostname ")]}})
+	fs := cisco_asa_ips.core.findings with input as g
+	sids := ["CASA-IP-000130", "CASA-IP-000180", "CASA-IP-000500", "CASA-IP-000510"]
+	every sid in sids {
+		some f in fs
+		f.stig_id == sid
+		f.status == "Open"
+		contains(f.detail, "evidence missing")
+	}
+}
+
+test_hostname_line_must_name_the_device if {
+	g := _apply(green_fixture, {"rep": {"0": ["hostname"]}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_asa_ips.core.findings with input as g
+	sids := ["CASA-IP-000130", "CASA-IP-000180", "CASA-IP-000500", "CASA-IP-000510"]
+	every sid in sids {
+		some f in fs
+		f.stig_id == sid
+		f.status == "Open"
+	}
 }
 
 test_r_casa_ip_000040_pass if {
@@ -407,7 +432,7 @@ test_r_casa_ip_000130_pass if {
 }
 
 test_r_casa_ip_000130_fail if {
-	fs := cisco_asa_ips.core.findings with input as _apply(green_fixture, {"rep": {"0": []}, "add": ["logging host inside 192.0.2.50"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ips.core.findings with input as _apply(green_fixture, {"rep": {"1": []}, "add": ["logging host inside 192.0.2.50"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-IP-000130"
 	f.status == "Open"
@@ -879,28 +904,28 @@ test_probe_02_r_casa_ip_000130 if {
 }
 
 test_probe_03_r_casa_ip_000180 if {
-	fs := cisco_asa_ips.core.findings with input as _apply(green_fixture, {"rep": {"9": ["  sfr fail-open monitor-only"]}, "add": [], "sset": {"policy-map global_policy > class FIREPOWER_SFR": ["sfr fail-open monitor-only"]}, "sdel": []})
+	fs := cisco_asa_ips.core.findings with input as _apply(green_fixture, {"rep": {"10": ["  sfr fail-open monitor-only"]}, "add": [], "sset": {"policy-map global_policy > class FIREPOWER_SFR": ["sfr fail-open monitor-only"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-IP-000180"
 	f.status == "Open"
 }
 
 test_probe_04_r_casa_ip_000180 if {
-	fs := cisco_asa_ips.core.findings with input as _apply(green_fixture, {"rep": {"1": []}, "add": ["access-list FIREPOWER_REDIRECT extended deny tcp any any eq 22", "access-list FIREPOWER_REDIRECT extended permit ip any any"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ips.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["access-list FIREPOWER_REDIRECT extended deny tcp any any eq 22", "access-list FIREPOWER_REDIRECT extended permit ip any any"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-IP-000180"
 	f.status == "Open"
 }
 
 test_probe_05_r_casa_ip_000180 if {
-	fs := cisco_asa_ips.core.findings with input as _apply(green_fixture, {"rep": {"1": []}, "add": ["access-list FIREPOWER_REDIRECT extended permit tcp any any"], "sset": {}, "sdel": []})
+	fs := cisco_asa_ips.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": ["access-list FIREPOWER_REDIRECT extended permit tcp any any"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-IP-000180"
 	f.status == "Open"
 }
 
 test_probe_06_r_casa_ip_000180 if {
-	fs := cisco_asa_ips.core.findings with input as _apply(green_fixture, {"rep": {"4": [" match any"]}, "add": [], "sset": {"class-map FIREPOWER_SFR": ["match any"]}, "sdel": []})
+	fs := cisco_asa_ips.core.findings with input as _apply(green_fixture, {"rep": {"5": [" match any"]}, "add": [], "sset": {"class-map FIREPOWER_SFR": ["match any"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CASA-IP-000180"
 	f.status == "Not_a_Finding"

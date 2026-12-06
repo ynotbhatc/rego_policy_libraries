@@ -56,6 +56,7 @@ green_fixture := {
 	},
 	"config": {
 		"lines": [
+			"hostname example",
 			"line vty",
 			"  session-limit 2",
 			"  access-class MGMT_NET in",
@@ -236,6 +237,42 @@ test_main_partial_input_is_not_compliant if {
 	rep.facts_supplied == true
 }
 
+# a running config without its hostname line is not well formed: rules reading it are Open, evidence missing
+test_config_without_hostname_line_leaves_config_rules_open if {
+	g := object.union(green_fixture, {"config": {"lines": [l | some l in green_fixture.config.lines; not startswith(l, "hostname ")]}})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as g
+	sids := ["CISC-ND-000010", "CISC-ND-000090", "CISC-ND-000100", "CISC-ND-000110", "CISC-ND-000120", "CISC-ND-000140", "CISC-ND-000150", "CISC-ND-000160", "CISC-ND-000210", "CISC-ND-000290", "CISC-ND-000330", "CISC-ND-000470", "CISC-ND-000490", "CISC-ND-000530", "CISC-ND-000570", "CISC-ND-000580", "CISC-ND-000590", "CISC-ND-000600", "CISC-ND-000720", "CISC-ND-000880", "CISC-ND-000940", "CISC-ND-000980", "CISC-ND-001000", "CISC-ND-001030", "CISC-ND-001050", "CISC-ND-001130", "CISC-ND-001140", "CISC-ND-001150", "CISC-ND-001200", "CISC-ND-001210", "CISC-ND-001220", "CISC-ND-001240", "CISC-ND-001250", "CISC-ND-001260", "CISC-ND-001270", "CISC-ND-001280", "CISC-ND-001310", "CISC-ND-001370", "CISC-ND-001410", "CISC-ND-001440", "CISC-ND-001450"]
+	every sid in sids {
+		some f in fs
+		f.stig_id == sid
+		f.status == "Open"
+		contains(f.detail, "evidence missing")
+	}
+}
+
+test_hostname_line_must_name_the_device if {
+	g := _apply(green_fixture, {"rep": {"0": ["hostname"]}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as g
+	sids := ["CISC-ND-000010", "CISC-ND-000090", "CISC-ND-000100", "CISC-ND-000110", "CISC-ND-000120", "CISC-ND-000140", "CISC-ND-000150", "CISC-ND-000160", "CISC-ND-000210", "CISC-ND-000290", "CISC-ND-000330", "CISC-ND-000470", "CISC-ND-000490", "CISC-ND-000530", "CISC-ND-000570", "CISC-ND-000580", "CISC-ND-000590", "CISC-ND-000600", "CISC-ND-000720", "CISC-ND-000880", "CISC-ND-000940", "CISC-ND-000980", "CISC-ND-001000", "CISC-ND-001030", "CISC-ND-001050", "CISC-ND-001130", "CISC-ND-001140", "CISC-ND-001150", "CISC-ND-001200", "CISC-ND-001210", "CISC-ND-001220", "CISC-ND-001240", "CISC-ND-001250", "CISC-ND-001260", "CISC-ND-001270", "CISC-ND-001280", "CISC-ND-001310", "CISC-ND-001370", "CISC-ND-001410", "CISC-ND-001440", "CISC-ND-001450"]
+	every sid in sids {
+		some f in fs
+		f.stig_id == sid
+		f.status == "Open"
+	}
+}
+
+# the minimal N/A state without its hostname line: no rule is Not_Applicable or Not_a_Finding on it
+test_minimal_config_without_hostname_is_never_not_applicable if {
+	g := object.union(json.remove(green_fixture, ["config"]), {"config": {"lines": ["version 9.3(8)"], "sections": {}}})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as g
+	sids := ["CISC-ND-001130", "CISC-ND-001140", "CISC-ND-001440"]
+	every sid in sids {
+		some f in fs
+		f.stig_id == sid
+		f.status == "Open"
+	}
+}
+
 test_r_cisc_nd_000010_pass if {
 	fs := cisco_nx_os_switch_ndm.core.findings with input as green_fixture
 	some f in fs
@@ -244,7 +281,7 @@ test_r_cisc_nd_000010_pass if {
 }
 
 test_r_cisc_nd_000010_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"1": []}, "add": [], "sset": {"line vty": ["access-class MGMT_NET in", "exec-timeout 5"]}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": []}, "add": [], "sset": {"line vty": ["access-class MGMT_NET in", "exec-timeout 5"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000010"
 	f.status == "Open"
@@ -252,6 +289,14 @@ test_r_cisc_nd_000010_fail if {
 }
 
 test_r_cisc_nd_000010_evidence_missing_0 if {
+	fs := cisco_nx_os_switch_ndm.core.findings with input as json.remove(green_fixture, ["config/lines"])
+	some f in fs
+	f.stig_id == "CISC-ND-000010"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_cisc_nd_000010_evidence_missing_1 if {
 	fs := cisco_nx_os_switch_ndm.core.findings with input as json.remove(green_fixture, ["config/sections"])
 	some f in fs
 	f.stig_id == "CISC-ND-000010"
@@ -267,7 +312,7 @@ test_r_cisc_nd_000090_pass if {
 }
 
 test_r_cisc_nd_000090_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000090"
 	f.status == "Open"
@@ -306,7 +351,7 @@ test_r_cisc_nd_000100_pass if {
 }
 
 test_r_cisc_nd_000100_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000100"
 	f.status == "Open"
@@ -345,7 +390,7 @@ test_r_cisc_nd_000110_pass if {
 }
 
 test_r_cisc_nd_000110_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000110"
 	f.status == "Open"
@@ -384,7 +429,7 @@ test_r_cisc_nd_000120_pass if {
 }
 
 test_r_cisc_nd_000120_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000120"
 	f.status == "Open"
@@ -423,7 +468,7 @@ test_r_cisc_nd_000140_pass if {
 }
 
 test_r_cisc_nd_000140_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"9": ["  10 permit ip any any"]}, "add": [], "sset": {"ip access-list MGMT_NET": ["10 permit ip any any", "20 deny ip any any log"]}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"10": ["  10 permit ip any any"]}, "add": [], "sset": {"ip access-list MGMT_NET": ["10 permit ip any any", "20 deny ip any any log"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000140"
 	f.status == "Open"
@@ -462,7 +507,7 @@ test_r_cisc_nd_000150_pass if {
 }
 
 test_r_cisc_nd_000150_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"11": []}, "add": ["ssh login-attempts 5"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"12": []}, "add": ["ssh login-attempts 5"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000150"
 	f.status == "Open"
@@ -485,7 +530,7 @@ test_r_cisc_nd_000160_pass if {
 }
 
 test_r_cisc_nd_000160_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"15": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"16": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000160"
 	f.status == "Open"
@@ -508,7 +553,7 @@ test_r_cisc_nd_000210_pass if {
 }
 
 test_r_cisc_nd_000210_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000210"
 	f.status == "Open"
@@ -547,7 +592,7 @@ test_r_cisc_nd_000290_pass if {
 }
 
 test_r_cisc_nd_000290_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"29": ["  10 deny icmp any any"]}, "add": [], "sset": {"ip access-list BLOCK_INBOUND": ["10 deny icmp any any", "20 permit ip any any"]}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"30": ["  10 deny icmp any any"]}, "add": [], "sset": {"ip access-list BLOCK_INBOUND": ["10 deny icmp any any", "20 permit ip any any"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000290"
 	f.status == "Open"
@@ -578,7 +623,7 @@ test_r_cisc_nd_000330_pass if {
 }
 
 test_r_cisc_nd_000330_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000330"
 	f.status == "Open"
@@ -671,7 +716,7 @@ test_r_cisc_nd_000530_pass if {
 }
 
 test_r_cisc_nd_000530_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"35": []}, "add": ["ssh macs hmac-sha2-256 hmac-sha1"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"36": []}, "add": ["ssh macs hmac-sha2-256 hmac-sha1"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000530"
 	f.status == "Open"
@@ -786,7 +831,7 @@ test_r_cisc_nd_000720_pass if {
 }
 
 test_r_cisc_nd_000720_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": ["  exec-timeout 0"]}, "add": [], "sset": {"line vty": ["session-limit 2", "access-class MGMT_NET in", "exec-timeout 0"]}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": ["  exec-timeout 0"]}, "add": [], "sset": {"line vty": ["session-limit 2", "access-class MGMT_NET in", "exec-timeout 0"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000720"
 	f.status == "Open"
@@ -794,6 +839,14 @@ test_r_cisc_nd_000720_fail if {
 }
 
 test_r_cisc_nd_000720_evidence_missing_0 if {
+	fs := cisco_nx_os_switch_ndm.core.findings with input as json.remove(green_fixture, ["config/lines"])
+	some f in fs
+	f.stig_id == "CISC-ND-000720"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_cisc_nd_000720_evidence_missing_1 if {
 	fs := cisco_nx_os_switch_ndm.core.findings with input as json.remove(green_fixture, ["config/sections"])
 	some f in fs
 	f.stig_id == "CISC-ND-000720"
@@ -809,7 +862,7 @@ test_r_cisc_nd_000880_pass if {
 }
 
 test_r_cisc_nd_000880_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000880"
 	f.status == "Open"
@@ -848,7 +901,7 @@ test_r_cisc_nd_000940_pass if {
 }
 
 test_r_cisc_nd_000940_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000940"
 	f.status == "Open"
@@ -887,7 +940,7 @@ test_r_cisc_nd_000980_pass if {
 }
 
 test_r_cisc_nd_000980_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"38": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"39": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000980"
 	f.status == "Open"
@@ -910,7 +963,7 @@ test_r_cisc_nd_001000_pass if {
 }
 
 test_r_cisc_nd_001000_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"39": [], "71": ["logging server 192.0.2.10 7"]}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"40": [], "72": ["logging server 192.0.2.10 7"]}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001000"
 	f.status == "Open"
@@ -933,7 +986,7 @@ test_r_cisc_nd_001030_pass if {
 }
 
 test_r_cisc_nd_001030_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"41": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"42": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001030"
 	f.status == "Open"
@@ -1031,7 +1084,7 @@ test_r_cisc_nd_001140_pass if {
 }
 
 test_r_cisc_nd_001140_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"43": []}, "add": ["snmp-server host 192.0.2.10 traps version 3 auth NETOPS"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"44": []}, "add": ["snmp-server host 192.0.2.10 traps version 3 auth NETOPS"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001140"
 	f.status == "Open"
@@ -1099,7 +1152,7 @@ test_r_cisc_nd_001200_pass if {
 }
 
 test_r_cisc_nd_001200_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"35": []}, "add": ["ssh macs hmac-sha2-512 hmac-md5"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"36": []}, "add": ["ssh macs hmac-sha2-512 hmac-md5"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001200"
 	f.status == "Open"
@@ -1122,7 +1175,7 @@ test_r_cisc_nd_001210_pass if {
 }
 
 test_r_cisc_nd_001210_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"44": []}, "add": ["ssh ciphers aes256-ctr aes128-cbc 3des-cbc"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"45": []}, "add": ["ssh ciphers aes256-ctr aes128-cbc 3des-cbc"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001210"
 	f.status == "Open"
@@ -1145,7 +1198,7 @@ test_r_cisc_nd_001220_pass if {
 }
 
 test_r_cisc_nd_001220_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"46": []}, "add": [], "sset": {}, "sdel": ["control-plane"]})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"47": []}, "add": [], "sset": {}, "sdel": ["control-plane"]})
 	some f in fs
 	f.stig_id == "CISC-ND-001220"
 	f.status == "Open"
@@ -1176,7 +1229,7 @@ test_r_cisc_nd_001240_pass if {
 }
 
 test_r_cisc_nd_001240_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001240"
 	f.status == "Open"
@@ -1215,7 +1268,7 @@ test_r_cisc_nd_001250_pass if {
 }
 
 test_r_cisc_nd_001250_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001250"
 	f.status == "Open"
@@ -1254,7 +1307,7 @@ test_r_cisc_nd_001260_pass if {
 }
 
 test_r_cisc_nd_001260_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"61": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"62": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001260"
 	f.status == "Open"
@@ -1277,7 +1330,7 @@ test_r_cisc_nd_001270_pass if {
 }
 
 test_r_cisc_nd_001270_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001270"
 	f.status == "Open"
@@ -1316,7 +1369,7 @@ test_r_cisc_nd_001280_pass if {
 }
 
 test_r_cisc_nd_001280_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"61": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"62": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001280"
 	f.status == "Open"
@@ -1339,7 +1392,7 @@ test_r_cisc_nd_001310_pass if {
 }
 
 test_r_cisc_nd_001310_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"39": [], "71": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"40": [], "72": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001310"
 	f.status == "Open"
@@ -1362,7 +1415,7 @@ test_r_cisc_nd_001370_pass if {
 }
 
 test_r_cisc_nd_001370_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"7": []}, "add": [], "sset": {"aaa group server radius RADIUS_SERVERS": ["server 192.0.2.10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"8": []}, "add": [], "sset": {"aaa group server radius RADIUS_SERVERS": ["server 192.0.2.10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001370"
 	f.status == "Open"
@@ -1393,7 +1446,7 @@ test_r_cisc_nd_001410_pass if {
 }
 
 test_r_cisc_nd_001410_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"66": [], "67": [], "68": [], "69": []}, "add": [], "sset": {}, "sdel": ["event manager applet BACKUP_CONFIG"]})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"67": [], "68": [], "69": [], "70": []}, "add": [], "sset": {}, "sdel": ["event manager applet BACKUP_CONFIG"]})
 	some f in fs
 	f.stig_id == "CISC-ND-001410"
 	f.status == "Open"
@@ -1401,6 +1454,14 @@ test_r_cisc_nd_001410_fail if {
 }
 
 test_r_cisc_nd_001410_evidence_missing_0 if {
+	fs := cisco_nx_os_switch_ndm.core.findings with input as json.remove(green_fixture, ["config/lines"])
+	some f in fs
+	f.stig_id == "CISC-ND-001410"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_cisc_nd_001410_evidence_missing_1 if {
 	fs := cisco_nx_os_switch_ndm.core.findings with input as json.remove(green_fixture, ["config/sections"])
 	some f in fs
 	f.stig_id == "CISC-ND-001410"
@@ -1448,7 +1509,7 @@ test_r_cisc_nd_001440_evidence_missing_2 if {
 }
 
 test_r_cisc_nd_001440_not_applicable if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"70": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"71": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001440"
 	f.status == "Not_Applicable"
@@ -1462,7 +1523,7 @@ test_r_cisc_nd_001450_pass if {
 }
 
 test_r_cisc_nd_001450_fail if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"71": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"72": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001450"
 	f.status == "Open"
@@ -1593,63 +1654,63 @@ test_probe_12_r_cisc_nd_000720 if {
 }
 
 test_probe_13_r_cisc_nd_000720 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"37": ["  exec-timeout 0"]}, "add": [], "sset": {"line console": ["exec-timeout 0"]}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"38": ["  exec-timeout 0"]}, "add": [], "sset": {"line console": ["exec-timeout 0"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000720"
 	f.status == "Open"
 }
 
 test_probe_14_r_cisc_nd_000720 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"3": ["  exec-timeout 6"]}, "add": [], "sset": {"line vty": ["session-limit 2", "access-class MGMT_NET in", "exec-timeout 6"]}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": ["  exec-timeout 6"]}, "add": [], "sset": {"line vty": ["session-limit 2", "access-class MGMT_NET in", "exec-timeout 6"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000720"
 	f.status == "Open"
 }
 
 test_probe_15_r_cisc_nd_000720 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"4": ["  exec-timeout 3", "aaa accounting default group RADIUS_SERVERS"]}, "add": [], "sset": {"line vty": ["session-limit 2", "access-class MGMT_NET in", "exec-timeout 5", "exec-timeout 3"]}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"5": ["  exec-timeout 3", "aaa accounting default group RADIUS_SERVERS"]}, "add": [], "sset": {"line vty": ["session-limit 2", "access-class MGMT_NET in", "exec-timeout 5", "exec-timeout 3"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000720"
 	f.status == "Open"
 }
 
 test_probe_16_r_cisc_nd_000720 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"36": [], "37": []}, "add": [], "sset": {}, "sdel": ["line console"]})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"37": [], "38": []}, "add": [], "sset": {}, "sdel": ["line console"]})
 	some f in fs
 	f.stig_id == "CISC-ND-000720"
 	f.status == "Open"
 }
 
 test_probe_17_r_cisc_nd_000150 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"11": []}, "add": ["ssh login-attempts 0"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"12": []}, "add": ["ssh login-attempts 0"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000150"
 	f.status == "Open"
 }
 
 test_probe_18_r_cisc_nd_000150 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"11": []}, "add": ["ssh login-attempts 2"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"12": []}, "add": ["ssh login-attempts 2"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000150"
 	f.status == "Not_a_Finding"
 }
 
 test_probe_19_r_cisc_nd_001200 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"35": []}, "add": ["ssh macs hmac-sha2-512"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"36": []}, "add": ["ssh macs hmac-sha2-512"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001200"
 	f.status == "Not_a_Finding"
 }
 
 test_probe_20_r_cisc_nd_001200 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"35": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"36": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001200"
 	f.status == "Open"
 }
 
 test_probe_21_r_cisc_nd_001210 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"44": []}, "add": ["ssh ciphers aes256-ctr aes256-cbc"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"45": []}, "add": ["ssh ciphers aes256-ctr aes256-cbc"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001210"
 	f.status == "Open"
@@ -1663,21 +1724,21 @@ test_probe_22_r_cisc_nd_000470 if {
 }
 
 test_probe_23_r_cisc_nd_001370 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"7": ["  server 192.0.2.10"]}, "add": [], "sset": {"aaa group server radius RADIUS_SERVERS": ["server 192.0.2.10", "server 192.0.2.10"]}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"8": ["  server 192.0.2.10"]}, "add": [], "sset": {"aaa group server radius RADIUS_SERVERS": ["server 192.0.2.10", "server 192.0.2.10"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001370"
 	f.status == "Open"
 }
 
 test_probe_24_r_cisc_nd_001370 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"63": []}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"64": []}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001370"
 	f.status == "Open"
 }
 
 test_probe_25_r_cisc_nd_001450 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"71": ["logging server 192.0.2.10 6"]}, "add": [], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"72": ["logging server 192.0.2.10 6"]}, "add": [], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001450"
 	f.status == "Open"
@@ -1691,7 +1752,7 @@ test_probe_26_r_cisc_nd_001470 if {
 }
 
 test_probe_27_r_cisc_nd_000010 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"1": ["  session-limit 0"]}, "add": [], "sset": {"line vty": ["session-limit 0", "access-class MGMT_NET in", "exec-timeout 5"]}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"2": ["  session-limit 0"]}, "add": [], "sset": {"line vty": ["session-limit 0", "access-class MGMT_NET in", "exec-timeout 5"]}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-000010"
 	f.status == "Open"
@@ -1705,14 +1766,14 @@ test_probe_28_r_cisc_nd_000090 if {
 }
 
 test_probe_29_r_cisc_nd_001140 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"42": []}, "add": ["snmp-server user NETOPS network-operator auth sha 0x0123456789abcdef priv 0x0123456789abcdef localizedkey"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"43": []}, "add": ["snmp-server user NETOPS network-operator auth sha 0x0123456789abcdef priv 0x0123456789abcdef localizedkey"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001140"
 	f.status == "Open"
 }
 
 test_probe_30_r_cisc_nd_001130 if {
-	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"42": []}, "add": ["snmp-server user NETOPS network-operator auth md5 0x0123456789abcdef priv aes-128 0x0123456789abcdef localizedkey"], "sset": {}, "sdel": []})
+	fs := cisco_nx_os_switch_ndm.core.findings with input as _apply(green_fixture, {"rep": {"43": []}, "add": ["snmp-server user NETOPS network-operator auth md5 0x0123456789abcdef priv aes-128 0x0123456789abcdef localizedkey"], "sset": {}, "sdel": []})
 	some f in fs
 	f.stig_id == "CISC-ND-001130"
 	f.status == "Open"

@@ -26,14 +26,14 @@
       "type": "string",
       "x-type-source": "fixture",
       "examples": [
-       "interface Ethernet1/2"
+       "hostname example"
       ]
      },
      "examples": [
       [
+       "hostname example",
        "interface Ethernet1/2",
-       "  dot1x pae authenticator",
-       "  dot1x port-control auto"
+       "  dot1x pae authenticator"
       ]
      ]
     },

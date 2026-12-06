@@ -26,7 +26,8 @@ LEVELS = ["emergencies", "alerts", "critical", "errors", "warnings", "notificati
 
 HELPERS = ASA_HELPERS + r'''
 # ── ASA helpers ──────────────────────────────────────────────────────────────────────────────────
-# `show running-config all`: a non-empty list of strings, else undefined; top-level lines trimmed
+# `show running-config all`: a non-empty list of strings carrying the unindented "hostname <name>" line that every
+# ASA running config prints (as for input.config.lines), else undefined; top-level lines trimmed
 _all_lines := ls if {
 	ls := input.config_all.lines
 	is_array(ls)
@@ -34,6 +35,8 @@ _all_lines := ls if {
 	every l in ls {
 		is_string(l)
 	}
+	some h in ls
+	regex.match(`^hostname\s+\S+\s*$`, h)
 }
 
 _all_top := [trim_space(l) |

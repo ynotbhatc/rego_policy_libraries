@@ -6,7 +6,7 @@ from cisco_asa_rules import ALL_LINES, HELPERS, all_patch
 from cisco_nxos_rules import DOD_BANNER, banner_lines
 
 # `show running-config all` lines the NDM rules read (one list, shared by every rule that reads it)
-CA = ["quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20",
+CA = ["hostname example", "quota management-session 2", "console timeout 5", "http server idle-timeout 5", "http server session-timeout 20",
       "ssh timeout 5", "ssh cipher encryption fips", "ssh cipher integrity fips",
       "ssh key-exchange group dh-group14-sha256", "logging flash-bufferwrap", "logging flash-minimum-free 4096",
       "logging flash-maximum-allocation 8192"]
