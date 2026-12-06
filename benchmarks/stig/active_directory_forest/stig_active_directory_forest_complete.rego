@@ -5,15 +5,6 @@
 #   framework: stig_active_directory_forest
 #   source: disa
 #   domains: [windows, identity]
-#   coverage:
-#     checks: 2
-#     cited: 2
-#     density: orchestrator
-#     basis: role
-#     tested: true
-#     entrypoint: compliance_report
-#     guard: self
-#     as_of: v2.5.0
 package stig.active_directory_forest
 
 # DISA STIG — Active Directory Forest Security Technical Implementation Guide — Master Aggregator

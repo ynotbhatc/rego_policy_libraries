@@ -68,6 +68,28 @@ def R(alts, ev, bad, expect, kind="machine", na=None, na_patch=None, na_expect=N
                 na_expect=na_expect, per=per, green=green or {}, base=base)
 
 
+# N/A selectors: the yes/no facts a rule's Not Applicable clause reads (a role, a designation, an environment
+# flag). Only boolean true / false is an answer: a selector that is absent or null leaves the rule Open as
+# evidence missing, and one that is present but not a boolean ("false", "no", 0) leaves it Open as evidence
+# invalid, instead of quietly taking the evaluated branch (bad-input check, #301).
+SELECTOR_HELPERS = {"_classified": "dns.environment.classified"}
+_SEL_EQ = re.compile(r"\binput\.([A-Za-z_][\w.]*) == (?:true|false)\b")
+_SEL_ROLE = re.compile(r'\b_role\("(\w+)"\)')
+
+
+def selectors(spec):
+    paths = []
+    for alt in spec["na"] or []:
+        for line in alt:
+            ps = [m[1] for m in _SEL_EQ.finditer(line)] + [f"iis.roles.{m[1]}" for m in _SEL_ROLE.finditer(line)]
+            ps += [p for h, p in SELECTOR_HELPERS.items() if re.search(rf"(?<![\w.]){re.escape(h)}\b", line)]
+            for p in ps:
+                t = tuple(p.split("."))
+                if t not in paths:
+                    paths.append(t)
+    return paths
+
+
 def attest(key, what, na=None, na_patch=None, na_expect=None, base=None):
     return R([[f"input.attest.{key} == true"]], [], {"attest": {key: False}},
              f"input.attest.{key} must be true ({what})", "attestation", na=na, na_patch=na_patch,
@@ -210,10 +232,30 @@ def emit(key, cfg):
     for sid in sorted(rules):
         spec, r = rules[sid], by[sid]
         i, sev = rego_ident(sid), SEV[r["severity"]]
-        evs = ", ".join(json.dumps(list(e)) for e in spec["ev"])
-        miss = (f"missing_{i} := [concat(\".\", p) | some p in [{evs}]; not _collected(p)]" if spec["ev"]
+        sel = selectors(spec)
+        ev = list(spec["ev"]) + [p for p in sel if p not in spec["ev"]]
+        evs = ", ".join(json.dumps(list(e)) for e in ev)
+        miss = (f"missing_{i} := [concat(\".\", p) | some p in [{evs}]; not _collected(p)]" if ev
                 else f"missing_{i} := []")
-        lines += [f"# {sid} | {r['vuln_id']} | {sev} | {spec['kind']}", miss, "", f"default {i} := false", ""]
+        lines += [f"# {sid} | {r['vuln_id']} | {sev} | {spec['kind']}", miss, ""]
+        sel_paths = []
+        items = spec.get("typed_items", [])   # (list path, field): a yes/no field of every listed object
+        if sel or items:
+            parts, ok = [], []
+            if sel:
+                sels = ", ".join(json.dumps(list(e)) for e in sel)
+                parts.append(f"[concat(\".\", p) | some p in [{sels}]; _collected(p); not is_boolean(object.get(input, p, null))]")
+                ok.append(f"count([p | some p in [{sels}]; not is_boolean(object.get(input, p, null))]) == 0")
+            for lp, fld in items:
+                parts.append(f'[sprintf("%s[%d].%s", ["{lp}", n, "{fld}"]) | some n, x in input.{lp}; not is_boolean(object.get(x, "{fld}", null))]')
+            assert len(parts) <= 2, sid
+            lines += ["# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the",
+                      "# clause applies only when every one of them is one",
+                      f"untyped_{i} := {parts[0] if len(parts) == 1 else f'array.concat({parts[0]}, {parts[1]})'}", "",
+                      f"selectors_ok_{i} if {{"] + [f"\t{c}" for c in ok] + [f"\tcount(untyped_{i}) == 0", "}", ""]
+            sel_paths, sel = sel, sel or items
+        typed = [f"count(untyped_{i}) == 0"] if sel else []
+        lines += [f"default {i} := false", ""]
         per = spec["per"]
         if per:
             lst = "input." + per["list"]
@@ -231,10 +273,10 @@ def emit(key, cfg):
         else:
             guard = []
         for alt in spec["alts"]:
-            lines += [i + " if {", f"\tcount(missing_{i}) == 0"] + rego_lines(guard + alt) + ["}", ""]
+            lines += [i + " if {", f"\tcount(missing_{i}) == 0"] + rego_lines(typed + guard + alt) + ["}", ""]
         lines += [f"default na_{i} := false", ""]
         for alt in (spec["na"] or []):
-            lines += [f"na_{i} if {{"] + rego_lines(alt) + ["}", ""]
+            lines += [f"na_{i} if {{"] + rego_lines(([f"selectors_ok_{i}"] if sel else []) + alt) + ["}", ""]
         fail_word = "not attested" if spec["kind"] == "attestation" else "check failed"
         title = esc(" ".join(r["title"].split())[:220])
         exp = esc(spec["expect"])
@@ -245,14 +287,17 @@ def emit(key, cfg):
                   f'detail_{i} := "{sid}: Not_a_Finding" if {{', f"\tnot na_{i}", f"\t{i}", "}", "",
                   f'detail_{i} := sprintf("%s: evidence missing — %s not collected", ["{sid}", concat(", ", missing_{i})]) if {{',
                   f"\tnot na_{i}", f"\tcount(missing_{i}) > 0", "}", ""]
+        if sel:
+            lines += [f'detail_{i} := sprintf("%s: evidence invalid — %s must be boolean true or false", ["{sid}", concat(", ", untyped_{i})]) if {{',
+                      f"\tnot na_{i}", f"\tcount(missing_{i}) == 0", f"\tcount(untyped_{i}) > 0", "}", ""]
         if per:
             lines += [f'detail_{i} := sprintf("%s: {fail_word} — %s; failing: %s", ["{sid}", "{exp}", concat(", ", bad_{i})]) if {{',
-                      f"\tnot na_{i}", f"\tcount(missing_{i}) == 0", f"\tnot {i}", f"\tcount(bad_{i}) > 0", "}", "",
+                      f"\tnot na_{i}", f"\tcount(missing_{i}) == 0"] + [f"\t{t}" for t in typed] + [f"\tnot {i}", f"\tcount(bad_{i}) > 0", "}", "",
                       f'detail_{i} := "{sid}: {fail_word} — {exp}" if {{',
-                      f"\tnot na_{i}", f"\tcount(missing_{i}) == 0", f"\tnot {i}", f"\tcount(bad_{i}) == 0", "}", ""]
+                      f"\tnot na_{i}", f"\tcount(missing_{i}) == 0"] + [f"\t{t}" for t in typed] + [f"\tnot {i}", f"\tcount(bad_{i}) == 0", "}", ""]
         else:
             lines += [f'detail_{i} := "{sid}: {fail_word} — {exp}" if {{',
-                      f"\tnot na_{i}", f"\tcount(missing_{i}) == 0", f"\tnot {i}", "}", ""]
+                      f"\tnot na_{i}", f"\tcount(missing_{i}) == 0"] + [f"\t{t}" for t in typed] + [f"\tnot {i}", "}", ""]
         lines += [f"finding_{i} := {{", f'\t"vuln_id": "{r["vuln_id"]}",', f'\t"stig_id": "{sid}",',
                   f'\t"severity": "{sev}",', f'\t"rule_title": "{title}",', f'\t"check_type": "{spec["kind"]}",',
                   f'\t"status": status_{i},', f'\t"detail": detail_{i},', "}", ""]
@@ -271,6 +316,23 @@ def emit(key, cfg):
                       f"\tfs := {pkg}.core.findings with input as json.remove({G}, [{json.dumps('/'.join(spec['ev'][0]))}])",
                       "\tsome f in fs", f'\tf.stig_id == "{sid}"', '\tf.status == "Open"',
                       '\tcontains(f.detail, "evidence missing")', "}", ""]
+        if sel:
+            def _nest(path, v):
+                for k in reversed(path):
+                    v = {k: v}
+                return v
+
+            def _sel_patch(v):
+                if sel_paths:
+                    return _nest(sel_paths[0], v)
+                lp, fld = spec["typed_items"][0]
+                return setv(gb, f"{lp}.0.{fld}", v)
+            for case, v, word in (("text", "false", "evidence invalid"),
+                                  ("null", None, "evidence missing" if sel_paths else "evidence invalid")):
+                tests += [f"test_{i}_selector_{case} if {{",
+                          f"\tfs := {pkg}.core.findings with input as object.union({G}, {json.dumps(_sel_patch(v))})",
+                          "\tsome f in fs", f'\tf.stig_id == "{sid}"', '\tf.status == "Open"',
+                          f'\tcontains(f.detail, "{word}")', "}", ""]
         if spec["na"]:
             nap = spec["na_patch"](gb) if callable(spec["na_patch"]) else spec["na_patch"]
             if not nap:
@@ -318,7 +380,19 @@ def emit(key, cfg):
          "# Generated by tools/stig_generators/gen_windows_services.py — one pass, one fail and (where the rule reads",
          "# collected evidence) one evidence-missing test per rule, a Not_Applicable test where the check has a",
          "# Not Applicable clause, plus empty-input fail-closed and per-object probes.", "",
-         f"green_fixture := {gs}", "",
+         f"green_fixture := {gs}", ""]
+    # one all-pass fixture per rule that is Not Applicable on the green fixture (its `base`): the facts only that
+    # rule reads are scored there, so a badly typed one is shown to fail (bad-input check, #301)
+    seen = {}
+    for sid in sorted(rules):
+        if rules[sid]["base"] and sid not in cfg.get("base_not_green", ()):
+            seen.setdefault(json.dumps(rules[sid]["base"], sort_keys=True), rego_ident(sid))
+    for b_json, ident in seen.items():
+        t += [f"# the green fixture where {ident} applies", f"applicable_{ident} := object.union(green_fixture, {b_json})", ""]
+    if seen:
+        t += ["test_applicable_fixtures_fully_compliant if {"] + [
+            f"\tdata.stig.{pkg}.stig_assessment.summary.fully_compliant with input as applicable_{ident}" for ident in seen.values()] + ["}", ""]
+    t += [
          "test_report_wellformed_on_empty_input if {", f"\treport := {pkg}.stig_assessment with input as {{}}",
          "\tis_object(report)", f"\treport.summary.total_findings == {len(rules)}", "}", "",
          "test_every_finding_open_on_empty_input if {", f"\tfs := {pkg}.core.findings with input as {{}}",

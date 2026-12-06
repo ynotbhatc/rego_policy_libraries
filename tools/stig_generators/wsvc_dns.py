@@ -82,7 +82,7 @@ _RULE = {"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inboun
          "remote_addresses": ["192.0.2.10", "192.0.2.11"]}
 
 GREEN = {
-    "system_info": {"hostname": "ns1.example.com"},
+    # no system_info: the report names the host from it, but no rule reads it, so it is not evidence
     "dns": {
         "server": {"recursion_enabled": True, "forwarders": ["192.0.2.53"], "use_root_hint": False, "root_hints": [],
                    "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"},
@@ -501,7 +501,8 @@ PROBES = [
     ("WDNS-22-000001", "json.remove(object.union(green_fixture, {\"dns\": {\"zones\": []}}), [\"collection_status/zones\"])", "Open"),
     ("WDNS-22-000013", lambda g: U(setv(g, "dns.zones.1.is_ds_integrated", None)), "Not_a_Finding"),
     ("WDNS-22-000013", lambda g: U(mutate(g, "dns.zones", lambda l: l + [dict(_FILE_ZONE, name="unsigned.example.com", rrsig_query_ok=False)])), "Open", "unsigned.example.com"),
-    ("WDNS-22-000013", "json.remove(green_fixture, [\"dns/environment/classified\"])", "Not_a_Finding"),
+    # the classified flag selects the Not Applicable branch: absent, it is evidence missing (not "unclassified")
+    ("WDNS-22-000013", "json.remove(green_fixture, [\"dns/environment/classified\"])", "Open", "evidence missing"),
     ("WDNS-22-000013", lambda g: U(setv(g, "dns.zones", [_AD_ZONE])), "Not_Applicable"),
     ("WDNS-22-000036", lambda g: U(setv(g, "dns.zones", [_AD_ZONE])), "Not_a_Finding"),
     ("WDNS-22-000007", lambda g: U(setv(g, "dns.zones.1.dnssec.ds_validity_hours", 47)), "Open"),
@@ -520,5 +521,7 @@ PROBES = [
 PLATFORMS = {
     "ms_windows_server_dns": {"pkg": "windows_server_dns", "dir": "windows_server_dns",
                               "platform": "Microsoft Windows Server DNS", "domains": "[windows, network]",
-                              "rules": RULES, "green": GREEN, "green_na": ["WDNS-22-000009", "WDNS-22-000090"], "contract": CONTRACT, "helpers": HELPERS, "probes": PROBES},
+                              "rules": RULES, "green": GREEN, "green_na": ["WDNS-22-000009", "WDNS-22-000090"],
+                              # WDNS-22-000090 applies only where DNSSEC is not used, which fails the DNSSEC rules: no all-pass fixture
+                              "base_not_green": ["WDNS-22-000090"], "contract": CONTRACT, "helpers": HELPERS, "probes": PROBES},
 }

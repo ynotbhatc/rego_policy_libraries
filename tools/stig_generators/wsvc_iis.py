@@ -173,12 +173,13 @@ def _ace(i, r, t="Allow"):
 
 
 SERVER_GREEN = {
-    "system_info": {"hostname": "web01.example.com"},
+    # no system_info: the report names the host from it, but no rule reads it, so it is not evidence
     "iis": {
         "features": FEATURES, "roles": ROLES,
         "server": {
             "log": LOG, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}],
-            "proxy": {"installed": False, "enabled": False},
+            # ARR not installed: no proxy enabled flag to read (IIST-SV-000119 reads it only when installed)
+            "proxy": {"installed": False},
             "session_state": {"cookieless": "UseCookies", "timeout": "00:15:00"},
             "machine_key": {"validation": "HMACSHA256", "decryption": "Auto"},
             "directory_browse_enabled": False, "http_errors_mode": "DetailedLocalOnly",
@@ -504,7 +505,7 @@ _PRIV_GROUPS = ["Administrators", "Backup Operators", "Certificate Service DCOM 
                 "Power Users", "Print Operators", "Remote Desktop Users", "Replicator"]
 
 SITE_GREEN = {
-    "system_info": {"hostname": "web01.example.com"},
+    # no system_info: the report names the host from it, but no rule reads it, so it is not evidence
     "iis": {
         "features": FEATURES, "roles": ROLES, "system_drive": "C:",
         "sites": [_site("site-a", "pool-a", "192.0.2.20"), _site("site-b", "pool-b", "192.0.2.21")],
@@ -690,6 +691,7 @@ SITE = {
                         **na(["wsus", "exchange_only", "sharepoint", "oos"], "WSUS, Exchange only, SharePoint Web Services or OOS")),
     "IIST-SI-000225": site([["_num(x.request_filtering.max_url) <= 4096"]], "request_filtering.max_url", 8192, "maxUrl must be 4096 or less on every site"),
     "IIST-SI-000226": or_attest(site([["x.request_filtering.max_allowed_content_length_explicit == true",
+                                       "_num(x.request_filtering.max_allowed_content_length) >= 0",
                                        "_num(x.request_filtering.max_allowed_content_length) <= 2147483647"]],
                                      "request_filtering.max_allowed_content_length_explicit", False,
                                      "maxAllowedContentLength must be explicitly set to 2147483647 or less on every site"),

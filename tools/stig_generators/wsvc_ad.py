@@ -31,7 +31,7 @@ facts from microsoft.ad modules / the ActiveDirectory PowerShell module via ansi
 """
 
 FOREST_GREEN = {
-    "system_info": {"hostname": "dc01.example.com"},
+    # no system_info: the report names the host from it, but no rule reads it, so it is not evidence
     "ad_forest": {
         "schema_admins": [],
         "directory_service": {"distinguishedName": "CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=example,DC=com",
@@ -54,7 +54,7 @@ FOREST_GREEN = {
     "w32time": {"type": "NTP", "ntp_server": "tick.example.mil,0x9 tock.example.mil,0x9"},
     "adcs": {"installed": True,
              "templates": [{"name": "WebServerManual", "enrollee_supplies_subject": True, "manual_approval_required": True},
-                           {"name": "User", "enrollee_supplies_subject": False, "manual_approval_required": False}]},
+                           {"name": "User", "enrollee_supplies_subject": False}]},  # approval is read only where the enrollee supplies the subject
     "collection_status": {"adcs_templates": "ok"},
 }
 
@@ -269,7 +269,7 @@ _WKS = _m("wks-admin", "wks-admin", "S-1-5-21-1-2-3-1104")
 _BREAK = _m("breakglass", "breakglass", "S-1-5-21-1-2-3-1199")
 
 DOMAIN_GREEN = {
-    "system_info": {"hostname": "dc01.example.com"},
+    # no system_info: the report names the host from it, but no rule reads it, so it is not evidence
     "ad": {
         "domain": {"dns_root": "example.com", "domain_mode": "Windows2016Domain", "expire_ntlm_secrets_on_smart_card": True},
         "forest_domains": ["example.com"],
@@ -595,6 +595,10 @@ DOMAIN_PROBES = [
     ("DS00.3230_AD", U({"ad": {"site_links": []}}), "Open"),
     ("DS00.6140_AD", U({"ad": {"designations": {"availability_categorization": "Moderate"}}}), "Open"),
 ]
+
+# AD.0270 is Not Applicable when no domain controller is read-only: every is_read_only must be a boolean, so a
+# badly typed flag leaves the rule Open instead of quietly requiring the attestation
+DOMAIN["AD.0270"]["typed_items"] = [("ad.domain_controllers", "is_read_only")]
 
 PLATFORMS = {
     "active_directory_domain": {"pkg": "active_directory_domain", "dir": "active_directory_domain",

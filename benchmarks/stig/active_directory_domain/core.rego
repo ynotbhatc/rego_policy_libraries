@@ -5,15 +5,6 @@
 #   framework: stig_active_directory_domain
 #   source: disa
 #   domains: [windows, identity]
-#   coverage:
-#     checks: 36
-#     cited: 36
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.active_directory_domain.core
 
 # DISA STIG — Active Directory Domain Security Technical Implementation Guide
@@ -621,18 +612,29 @@ finding_r_ad_0009 := {
 }
 
 # AD.0013 | V-243473 | CAT II | attestation
-missing_r_ad_0013 := []
+missing_r_ad_0013 := [concat(".", p) | some p in [["ad", "designations", "public_facing_servers_present"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_ad_0013 := [concat(".", p) | some p in [["ad", "designations", "public_facing_servers_present"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_ad_0013 if {
+	count([p | some p in [["ad", "designations", "public_facing_servers_present"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_ad_0013) == 0
+}
 
 default r_ad_0013 := false
 
 r_ad_0013 if {
 	count(missing_r_ad_0013) == 0
+	count(untyped_r_ad_0013) == 0
 	input.attest.public_facing_servers_separate_admin_accounts == true
 }
 
 default na_r_ad_0013 := false
 
 na_r_ad_0013 if {
+	selectors_ok_r_ad_0013
 	input.ad.designations.public_facing_servers_present == false
 }
 
@@ -660,9 +662,16 @@ detail_r_ad_0013 := sprintf("%s: evidence missing — %s not collected", ["AD.00
 	count(missing_r_ad_0013) > 0
 }
 
+detail_r_ad_0013 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["AD.0013", concat(", ", untyped_r_ad_0013)]) if {
+	not na_r_ad_0013
+	count(missing_r_ad_0013) == 0
+	count(untyped_r_ad_0013) > 0
+}
+
 detail_r_ad_0013 := "AD.0013: not attested — input.attest.public_facing_servers_separate_admin_accounts must be true (no domain account or group used to manage internal servers is in the local Administrators group of a public facing server)" if {
 	not na_r_ad_0013
 	count(missing_r_ad_0013) == 0
+	count(untyped_r_ad_0013) == 0
 	not r_ad_0013
 }
 
@@ -1314,12 +1323,22 @@ finding_r_ad_0200 := {
 }
 
 # AD.0205 | V-269097 | CAT II | machine
-missing_r_ad_0205 := [concat(".", p) | some p in [["audit_policy", "Kerberos Authentication Service"], ["audit_policy", "Kerberos Service Ticket Operations"]]; not _collected(p)]
+missing_r_ad_0205 := [concat(".", p) | some p in [["audit_policy", "Kerberos Authentication Service"], ["audit_policy", "Kerberos Service Ticket Operations"], ["ad", "host_is_domain_controller"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_ad_0205 := [concat(".", p) | some p in [["ad", "host_is_domain_controller"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_ad_0205 if {
+	count([p | some p in [["ad", "host_is_domain_controller"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_ad_0205) == 0
+}
 
 default r_ad_0205 := false
 
 r_ad_0205 if {
 	count(missing_r_ad_0205) == 0
+	count(untyped_r_ad_0205) == 0
 	input.audit_policy["Kerberos Authentication Service"] == "Success and Failure"
 	input.audit_policy["Kerberos Service Ticket Operations"] == "Success and Failure"
 }
@@ -1327,6 +1346,7 @@ r_ad_0205 if {
 default na_r_ad_0205 := false
 
 na_r_ad_0205 if {
+	selectors_ok_r_ad_0205
 	input.ad.host_is_domain_controller == false
 }
 
@@ -1354,9 +1374,16 @@ detail_r_ad_0205 := sprintf("%s: evidence missing — %s not collected", ["AD.02
 	count(missing_r_ad_0205) > 0
 }
 
+detail_r_ad_0205 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["AD.0205", concat(", ", untyped_r_ad_0205)]) if {
+	not na_r_ad_0205
+	count(missing_r_ad_0205) == 0
+	count(untyped_r_ad_0205) > 0
+}
+
 detail_r_ad_0205 := "AD.0205: check failed — \"Audit Kerberos Authentication Service\" and \"Audit Kerberos Service Ticket Operations\" must be \"Success and Failure\"" if {
 	not na_r_ad_0205
 	count(missing_r_ad_0205) == 0
+	count(untyped_r_ad_0205) == 0
 	not r_ad_0205
 }
 
@@ -1532,16 +1559,26 @@ finding_r_ad_0260 := {
 # AD.0270 | V-243489 | CAT II | attestation
 missing_r_ad_0270 := []
 
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_ad_0270 := [sprintf("%s[%d].%s", ["ad.domain_controllers", n, "is_read_only"]) | some n, x in input.ad.domain_controllers; not is_boolean(object.get(x, "is_read_only", null))]
+
+selectors_ok_r_ad_0270 if {
+	count(untyped_r_ad_0270) == 0
+}
+
 default r_ad_0270 := false
 
 r_ad_0270 if {
 	count(missing_r_ad_0270) == 0
+	count(untyped_r_ad_0270) == 0
 	input.attest.rodc_complies_with_directory_requirements == true
 }
 
 default na_r_ad_0270 := false
 
 na_r_ad_0270 if {
+	selectors_ok_r_ad_0270
 	is_array(input.ad.domain_controllers)
 	input.collection_status.domain_controllers == "ok"
 	count([d | some d in input.ad.domain_controllers; not d.is_read_only == false]) == 0
@@ -1571,9 +1608,16 @@ detail_r_ad_0270 := sprintf("%s: evidence missing — %s not collected", ["AD.02
 	count(missing_r_ad_0270) > 0
 }
 
+detail_r_ad_0270 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["AD.0270", concat(", ", untyped_r_ad_0270)]) if {
+	not na_r_ad_0270
+	count(missing_r_ad_0270) == 0
+	count(untyped_r_ad_0270) > 0
+}
+
 detail_r_ad_0270 := "AD.0270: not attested — input.attest.rodc_complies_with_directory_requirements must be true (RODC VPN/IPSec per the Network Infrastructure STIG, minimal GPOs, DMZ inspection, patches)" if {
 	not na_r_ad_0270
 	count(missing_r_ad_0270) == 0
+	count(untyped_r_ad_0270) == 0
 	not r_ad_0270
 }
 
@@ -1848,18 +1892,29 @@ finding_r_ds00_1120_ad := {
 }
 
 # DS00.1140_AD | V-243495 | CAT II | attestation
-missing_r_ds00_1140_ad := []
+missing_r_ds00_1140_ad := [concat(".", p) | some p in [["ad", "designations", "dcs_span_enclaves"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_ds00_1140_ad := [concat(".", p) | some p in [["ad", "designations", "dcs_span_enclaves"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_ds00_1140_ad if {
+	count([p | some p in [["ad", "designations", "dcs_span_enclaves"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_ds00_1140_ad) == 0
+}
 
 default r_ds00_1140_ad := false
 
 r_ds00_1140_ad if {
 	count(missing_r_ds00_1140_ad) == 0
+	count(untyped_r_ds00_1140_ad) == 0
 	input.attest.cross_enclave_directory_traffic_vpn == true
 }
 
 default na_r_ds00_1140_ad := false
 
 na_r_ds00_1140_ad if {
+	selectors_ok_r_ds00_1140_ad
 	input.ad.designations.dcs_span_enclaves == false
 }
 
@@ -1887,9 +1942,16 @@ detail_r_ds00_1140_ad := sprintf("%s: evidence missing — %s not collected", ["
 	count(missing_r_ds00_1140_ad) > 0
 }
 
+detail_r_ds00_1140_ad := sprintf("%s: evidence invalid — %s must be boolean true or false", ["DS00.1140_AD", concat(", ", untyped_r_ds00_1140_ad)]) if {
+	not na_r_ds00_1140_ad
+	count(missing_r_ds00_1140_ad) == 0
+	count(untyped_r_ds00_1140_ad) > 0
+}
+
 detail_r_ds00_1140_ad := "DS00.1140_AD: not attested — input.attest.cross_enclave_directory_traffic_vpn must be true (a VPN carries directory traffic across enclave boundaries; any ADAM use has an RODC migration plan)" if {
 	not na_r_ds00_1140_ad
 	count(missing_r_ds00_1140_ad) == 0
+	count(untyped_r_ds00_1140_ad) == 0
 	not r_ds00_1140_ad
 }
 
@@ -2026,22 +2088,34 @@ finding_r_ds00_3230_ad := {
 }
 
 # DS00.4140_AD | V-243498 | CAT II | attestation
-missing_r_ds00_4140_ad := []
+missing_r_ds00_4140_ad := [concat(".", p) | some p in [["ad", "designations", "dcs_span_enclaves"], ["ad", "designations", "vpn_used_between_enclaves"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_ds00_4140_ad := [concat(".", p) | some p in [["ad", "designations", "dcs_span_enclaves"], ["ad", "designations", "vpn_used_between_enclaves"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_ds00_4140_ad if {
+	count([p | some p in [["ad", "designations", "dcs_span_enclaves"], ["ad", "designations", "vpn_used_between_enclaves"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_ds00_4140_ad) == 0
+}
 
 default r_ds00_4140_ad := false
 
 r_ds00_4140_ad if {
 	count(missing_r_ds00_4140_ad) == 0
+	count(untyped_r_ds00_4140_ad) == 0
 	input.attest.cross_enclave_vpn_traffic_ids_visible == true
 }
 
 default na_r_ds00_4140_ad := false
 
 na_r_ds00_4140_ad if {
+	selectors_ok_r_ds00_4140_ad
 	input.ad.designations.dcs_span_enclaves == false
 }
 
 na_r_ds00_4140_ad if {
+	selectors_ok_r_ds00_4140_ad
 	input.ad.designations.vpn_used_between_enclaves == false
 }
 
@@ -2069,9 +2143,16 @@ detail_r_ds00_4140_ad := sprintf("%s: evidence missing — %s not collected", ["
 	count(missing_r_ds00_4140_ad) > 0
 }
 
+detail_r_ds00_4140_ad := sprintf("%s: evidence invalid — %s must be boolean true or false", ["DS00.4140_AD", concat(", ", untyped_r_ds00_4140_ad)]) if {
+	not na_r_ds00_4140_ad
+	count(missing_r_ds00_4140_ad) == 0
+	count(untyped_r_ds00_4140_ad) > 0
+}
+
 detail_r_ds00_4140_ad := "DS00.4140_AD: not attested — input.attest.cross_enclave_vpn_traffic_ids_visible must be true (AD traffic carried by VPN between enclaves is visible to a network or host IDS)" if {
 	not na_r_ds00_4140_ad
 	count(missing_r_ds00_4140_ad) == 0
+	count(untyped_r_ds00_4140_ad) == 0
 	not r_ds00_4140_ad
 }
 

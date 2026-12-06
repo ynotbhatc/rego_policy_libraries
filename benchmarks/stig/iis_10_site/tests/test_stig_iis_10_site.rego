@@ -9,9 +9,6 @@ import data.stig.iis_10_site
 # Not Applicable clause, plus empty-input fail-closed and per-object probes.
 
 green_fixture := {
-	"system_info": {
-		"hostname": "web01.example.com",
-	},
 	"iis": {
 		"features": [
 			"Web-Server",
@@ -330,6 +327,17 @@ green_fixture := {
 	},
 }
 
+# the green fixture where r_iist_si_000204 applies
+applicable_r_iist_si_000204 := object.union(green_fixture, {"iis": {"roles": {"public_facing": true, "public_requires_auth": true}}})
+
+# the green fixture where r_iist_si_000208 applies
+applicable_r_iist_si_000208 := object.union(green_fixture, {"iis": {"roles": {"behind_proxy": true}}})
+
+test_applicable_fixtures_fully_compliant if {
+	data.stig.iis_10_site.stig_assessment.summary.fully_compliant with input as applicable_r_iist_si_000204
+	data.stig.iis_10_site.stig_assessment.summary.fully_compliant with input as applicable_r_iist_si_000208
+}
+
 test_report_wellformed_on_empty_input if {
 	report := iis_10_site.stig_assessment with input as {}
 	is_object(report)
@@ -402,6 +410,22 @@ test_r_iist_si_000202_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000202_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"system_to_system_only": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000202"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000202_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"system_to_system_only": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000202"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000202_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": false, "public_requires_auth": false, "ssl_offloaded": false, "behind_proxy": false, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "https", "ip": "192.0.2.21", "port": 443, "host": "site-b.example.com"}, {"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseUri", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"features": ["Web-Server"]}})
 	some f in fs
@@ -426,6 +450,22 @@ test_r_iist_si_000203_fail if {
 
 test_r_iist_si_000203_evidence_missing if {
 	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["iis/sites"])
+	some f in fs
+	f.stig_id == "IIST-SI-000203"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_iist_si_000203_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"public_facing": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000203"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000203_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"public_facing": null}}})
 	some f in fs
 	f.stig_id == "IIST-SI-000203"
 	f.status == "Open"
@@ -462,6 +502,22 @@ test_r_iist_si_000204_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000204_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"roles": {"public_facing": true, "public_requires_auth": true}}}), {"iis": {"roles": {"public_facing": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000204"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000204_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"roles": {"public_facing": true, "public_requires_auth": true}}}), {"iis": {"roles": {"public_facing": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000204"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000204_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(object.union(green_fixture, {"iis": {"roles": {"public_facing": true, "public_requires_auth": true}}}), {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": true, "public_requires_auth": true, "ssl_offloaded": false, "behind_proxy": false, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "https", "ip": "192.0.2.21", "port": 443, "host": "site-b.example.com"}, {"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "None", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"roles": {"public_facing": false}}})
 	some f in fs
@@ -486,6 +542,22 @@ test_r_iist_si_000206_fail if {
 
 test_r_iist_si_000206_evidence_missing if {
 	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["iis/sites"])
+	some f in fs
+	f.stig_id == "IIST-SI-000206"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_iist_si_000206_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000206"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000206_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": null}}})
 	some f in fs
 	f.stig_id == "IIST-SI-000206"
 	f.status == "Open"
@@ -522,6 +594,22 @@ test_r_iist_si_000208_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000208_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"roles": {"behind_proxy": true}}}), {"iis": {"roles": {"behind_proxy": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000208"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000208_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"roles": {"behind_proxy": true}}}), {"iis": {"roles": {"behind_proxy": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000208"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000208_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(object.union(green_fixture, {"iis": {"roles": {"behind_proxy": true}}}), {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": false, "public_requires_auth": false, "ssl_offloaded": false, "behind_proxy": true, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "https", "ip": "192.0.2.21", "port": 443, "host": "site-b.example.com"}, {"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"roles": {"behind_proxy": false}}})
 	some f in fs
@@ -546,6 +634,22 @@ test_r_iist_si_000209_fail if {
 
 test_r_iist_si_000209_evidence_missing if {
 	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["iis/sites"])
+	some f in fs
+	f.stig_id == "IIST-SI-000209"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_iist_si_000209_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000209"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000209_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": null}}})
 	some f in fs
 	f.stig_id == "IIST-SI-000209"
 	f.status == "Open"
@@ -582,6 +686,22 @@ test_r_iist_si_000210_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000210_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000210"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000210_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000210"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000210_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": false, "public_requires_auth": false, "ssl_offloaded": false, "behind_proxy": false, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "https", "ip": "192.0.2.21", "port": 443, "host": "site-b.example.com"}, {"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"roles": {"wsus": true}}})
 	some f in fs
@@ -606,6 +726,22 @@ test_r_iist_si_000214_fail if {
 
 test_r_iist_si_000214_evidence_missing if {
 	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["iis/sites"])
+	some f in fs
+	f.stig_id == "IIST-SI-000214"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_iist_si_000214_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000214"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000214_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": null}}})
 	some f in fs
 	f.stig_id == "IIST-SI-000214"
 	f.status == "Open"
@@ -642,6 +778,22 @@ test_r_iist_si_000215_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000215_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000215"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000215_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000215"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000215_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": false, "public_requires_auth": false, "ssl_offloaded": false, "behind_proxy": false, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "https", "ip": "192.0.2.21", "port": 443, "host": "site-b.example.com"}, {"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "x", "path": "*.exe"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"roles": {"sharepoint": true}}})
 	some f in fs
@@ -666,6 +818,22 @@ test_r_iist_si_000216_fail if {
 
 test_r_iist_si_000216_evidence_missing if {
 	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["iis/sites"])
+	some f in fs
+	f.stig_id == "IIST-SI-000216"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_iist_si_000216_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000216"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000216_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": null}}})
 	some f in fs
 	f.stig_id == "IIST-SI-000216"
 	f.status == "Open"
@@ -702,6 +870,22 @@ test_r_iist_si_000219_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000219_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000219"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000219_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000219"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000219_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": false, "public_requires_auth": false, "ssl_offloaded": false, "behind_proxy": false, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "https", "ip": "192.0.2.21", "port": 443, "host": ""}, {"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"roles": {"sharepoint": true}}})
 	some f in fs
@@ -726,6 +910,22 @@ test_r_iist_si_000220_fail if {
 
 test_r_iist_si_000220_evidence_missing if {
 	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["iis/sites"])
+	some f in fs
+	f.stig_id == "IIST-SI-000220"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_iist_si_000220_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"external_auth_cert_handling": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000220"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000220_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"external_auth_cert_handling": null}}})
 	some f in fs
 	f.stig_id == "IIST-SI-000220"
 	f.status == "Open"
@@ -809,6 +1009,22 @@ test_r_iist_si_000224_fail if {
 
 test_r_iist_si_000224_evidence_missing if {
 	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["iis/sites"])
+	some f in fs
+	f.stig_id == "IIST-SI-000224"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_iist_si_000224_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000224"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000224_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": null}}})
 	some f in fs
 	f.stig_id == "IIST-SI-000224"
 	f.status == "Open"
@@ -914,6 +1130,22 @@ test_r_iist_si_000228_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000228_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000228"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000228_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000228"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000228_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": false, "public_requires_auth": false, "ssl_offloaded": false, "behind_proxy": false, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "https", "ip": "192.0.2.21", "port": 443, "host": "site-b.example.com"}, {"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": true, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"roles": {"sharepoint": true}}})
 	some f in fs
@@ -944,6 +1176,22 @@ test_r_iist_si_000229_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000229_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000229"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000229_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000229"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000229_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": false, "public_requires_auth": false, "ssl_offloaded": false, "behind_proxy": false, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "https", "ip": "192.0.2.21", "port": 443, "host": "site-b.example.com"}, {"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": true, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"roles": {"sharepoint": true}}})
 	some f in fs
@@ -968,6 +1216,22 @@ test_r_iist_si_000230_fail if {
 
 test_r_iist_si_000230_evidence_missing if {
 	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["iis/sites"])
+	some f in fs
+	f.stig_id == "IIST-SI-000230"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_iist_si_000230_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000230"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000230_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": null}}})
 	some f in fs
 	f.stig_id == "IIST-SI-000230"
 	f.status == "Open"
@@ -1034,6 +1298,22 @@ test_r_iist_si_000233_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000233_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000233"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000233_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000233"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000233_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": false, "public_requires_auth": false, "ssl_offloaded": false, "behind_proxy": false, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "https", "ip": "192.0.2.21", "port": 443, "host": "site-b.example.com"}, {"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Detailed", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"roles": {"wsus": true}}})
 	some f in fs
@@ -1064,6 +1344,22 @@ test_r_iist_si_000234_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000234_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000234"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000234_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000234"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000234_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": false, "public_requires_auth": false, "ssl_offloaded": false, "behind_proxy": false, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "https", "ip": "192.0.2.21", "port": 443, "host": "site-b.example.com"}, {"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": true, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"roles": {"sharepoint": true}}})
 	some f in fs
@@ -1088,6 +1384,22 @@ test_r_iist_si_000235_fail if {
 
 test_r_iist_si_000235_evidence_missing if {
 	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["iis/app_pools"])
+	some f in fs
+	f.stig_id == "IIST-SI-000235"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_iist_si_000235_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"exchange_only": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000235"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000235_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"exchange_only": null}}})
 	some f in fs
 	f.stig_id == "IIST-SI-000235"
 	f.status == "Open"
@@ -1177,6 +1489,22 @@ test_r_iist_si_000239_fail if {
 	contains(f.detail, "not attested")
 }
 
+test_r_iist_si_000239_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"ocsp_crl_only": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000239"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000239_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"ocsp_crl_only": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000239"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000239_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"attest": {"site_ports_ppsm_registered": false}}), {"iis": {"roles": {"ocsp_crl_only": true}}})
 	some f in fs
@@ -1207,6 +1535,22 @@ test_r_iist_si_000241_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000241_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000241"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000241_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000241"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000241_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": false, "public_requires_auth": false, "ssl_offloaded": false, "behind_proxy": false, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"roles": {"wsus": true}}})
 	some f in fs
@@ -1231,6 +1575,22 @@ test_r_iist_si_000242_fail if {
 
 test_r_iist_si_000242_evidence_missing if {
 	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["iis/sites"])
+	some f in fs
+	f.stig_id == "IIST-SI-000242"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_iist_si_000242_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"ssl_offloaded": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000242"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000242_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"ssl_offloaded": null}}})
 	some f in fs
 	f.stig_id == "IIST-SI-000242"
 	f.status == "Open"
@@ -1290,6 +1650,22 @@ test_r_iist_si_000246_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000246_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"public_facing": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000246"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000246_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"public_facing": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000246"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000246_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": false, "public_requires_auth": false, "ssl_offloaded": false, "behind_proxy": false, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "https", "ip": "192.0.2.21", "port": 443, "host": "site-b.example.com"}, {"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": true}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"roles": {"public_facing": true}}})
 	some f in fs
@@ -1314,6 +1690,22 @@ test_r_iist_si_000251_fail if {
 
 test_r_iist_si_000251_evidence_missing if {
 	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["iis/sites"])
+	some f in fs
+	f.stig_id == "IIST-SI-000251"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_iist_si_000251_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000251"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000251_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": null}}})
 	some f in fs
 	f.stig_id == "IIST-SI-000251"
 	f.status == "Open"
@@ -1350,6 +1742,22 @@ test_r_iist_si_000252_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000252_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000252"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000252_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000252"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000252_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": false, "public_requires_auth": false, "ssl_offloaded": false, "behind_proxy": false, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "https", "ip": "192.0.2.21", "port": 443, "host": "site-b.example.com"}, {"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 0, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"roles": {"sharepoint": true}}})
 	some f in fs
@@ -1374,6 +1782,22 @@ test_r_iist_si_000255_fail if {
 
 test_r_iist_si_000255_evidence_missing if {
 	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["iis/app_pools"])
+	some f in fs
+	f.stig_id == "IIST-SI-000255"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_iist_si_000255_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000255"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000255_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": null}}})
 	some f in fs
 	f.stig_id == "IIST-SI-000255"
 	f.status == "Open"
@@ -1410,6 +1834,22 @@ test_r_iist_si_000258_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000258_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000258"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000258_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000258"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000258_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": false, "public_requires_auth": false, "ssl_offloaded": false, "behind_proxy": false, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "https", "ip": "192.0.2.21", "port": 443, "host": "site-b.example.com"}, {"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": false, "rapid_fail_interval": "00:05:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"roles": {"sharepoint": true}}})
 	some f in fs
@@ -1440,6 +1880,22 @@ test_r_iist_si_000259_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_iist_si_000259_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000259"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000259_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"sharepoint": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000259"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000259_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"iis": {"features": ["Web-Server", "Web-WebServer", "Web-Asp-Net45", "Web-Net-Ext45", "Web-Dir-Browsing", "Web-Http-Logging", "Web-Mgmt-Service"], "roles": {"wsus": false, "exchange_only": false, "sharepoint": false, "oos": false, "scep_ndes": false, "ado": false, "splunk": false, "public_facing": false, "public_requires_auth": false, "ssl_offloaded": false, "behind_proxy": false, "hsts_at_proxy": false, "approved_proxy": false, "smtp_relay": false, "ocsp_crl_only": false, "system_to_system_only": false, "external_auth_cert_handling": false, "web_farm_state_server": false, "hosts_application": true, "uses_cgi": true}, "system_drive": "C:", "sites": [{"name": "site-a", "physical_path": "D:\\sites\\site-a", "app_pool": "pool-a", "bindings": [{"protocol": "https", "ip": "192.0.2.20", "port": 443, "host": "site-a.example.com"}, {"protocol": "http", "ip": "192.0.2.20", "port": 80, "host": "site-a.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}, {"name": "site-b", "physical_path": "D:\\sites\\site-b", "app_pool": "pool-b", "bindings": [{"protocol": "https", "ip": "192.0.2.21", "port": 443, "host": "site-b.example.com"}, {"protocol": "http", "ip": "192.0.2.21", "port": 80, "host": "site-b.example.com"}], "ssl_flags": "Ssl, SslNegotiateCert, SslRequireCert, Ssl128", "session_state": {"cookieless": "UseCookies", "mode": "InProc", "timeout": "00:15:00", "compression_enabled": false}, "log": {"log_target_w3c": "File, ETW", "log_format": "W3C", "log_ext_file_flags": "Date, Time, ClientIP, UserName, SiteName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, ServerPort, UserAgent, HttpSubStatus, Referer", "custom_fields": [{"source_type": "RequestHeader", "source_name": "Connection"}, {"source_type": "RequestHeader", "source_name": "Warning"}, {"source_type": "RequestHeader", "source_name": "Authorization"}, {"source_type": "ResponseHeader", "source_name": "Content-Type"}, {"source_type": "RequestHeader", "source_name": "X-Forwarded-For"}], "period": "Daily"}, "mime_map": [{"file_extension": ".html", "mime_type": "text/html"}], "handlers": [{"name": "StaticFile", "path": "*"}], "request_filtering": {"max_url": 4096, "max_query_string": 2048, "max_allowed_content_length": 30000000, "max_allowed_content_length_explicit": true, "allow_high_bit_characters": false, "allow_double_escaping": false, "allow_unlisted": false, "file_extensions": [{"extension": ".exe", "allowed": false}, {"extension": ".bat", "allowed": false}]}, "directory_browse_enabled": false, "http_errors_mode": "Custom", "compilation_debug": false, "asp_keep_session_id_secure": true, "http_cookies_require_ssl": true, "anonymous_auth": {"enabled": true, "user_name": "IUSR"}, "log_dir_acl": [{"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}]}], "app_pools": [{"name": "pool-a", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:05:00"}, {"name": "pool-b", "idle_timeout": "00:20:00", "request_limit": 100000, "recycling_conditions": ["Time"], "recycling_log_events": ["Time"], "rapid_fail_enabled": true, "rapid_fail_interval": "00:10:00"}], "designations": {"script_blacklist": [".exe", ".bat"], "web_admin_groups": ["Web Administrators"]}}}), {"iis": {"roles": {"sharepoint": true}}})
 	some f in fs
@@ -1460,6 +1916,22 @@ test_r_iist_si_000261_fail if {
 	f.stig_id == "IIST-SI-000261"
 	f.status == "Open"
 	contains(f.detail, "not attested")
+}
+
+test_r_iist_si_000261_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"uses_cgi": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000261"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000261_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"uses_cgi": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000261"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
 }
 
 test_r_iist_si_000261_not_applicable if {
@@ -1484,6 +1956,22 @@ test_r_iist_si_000262_fail if {
 	contains(f.detail, "not attested")
 }
 
+test_r_iist_si_000262_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"uses_cgi": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000262"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000262_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"uses_cgi": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000262"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000262_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"attest": {"cgi_scripts_restrictive_acl": false}}), {"iis": {"roles": {"uses_cgi": false}}})
 	some f in fs
@@ -1506,6 +1994,22 @@ test_r_iist_si_000263_fail if {
 	contains(f.detail, "not attested")
 }
 
+test_r_iist_si_000263_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"uses_cgi": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000263"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000263_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"uses_cgi": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000263"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_iist_si_000263_not_applicable if {
 	fs := iis_10_site.core.findings with input as object.union(object.union(green_fixture, {"attest": {"no_backup_scripts": false}}), {"iis": {"roles": {"uses_cgi": false}}})
 	some f in fs
@@ -1526,6 +2030,22 @@ test_r_iist_si_000264_fail if {
 	f.stig_id == "IIST-SI-000264"
 	f.status == "Open"
 	contains(f.detail, "not attested")
+}
+
+test_r_iist_si_000264_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"public_facing": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000264"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000264_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"public_facing": null}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000264"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
 }
 
 test_r_iist_si_000264_not_applicable if {
@@ -1552,6 +2072,22 @@ test_r_iist_si_000270_fail if {
 
 test_r_iist_si_000270_evidence_missing if {
 	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["registry/HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters/DisableServerHeader"])
+	some f in fs
+	f.stig_id == "IIST-SI-000270"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_iist_si_000270_selector_text if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": "false"}}})
+	some f in fs
+	f.stig_id == "IIST-SI-000270"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_iist_si_000270_selector_null if {
+	fs := iis_10_site.core.findings with input as object.union(green_fixture, {"iis": {"roles": {"wsus": null}}})
 	some f in fs
 	f.stig_id == "IIST-SI-000270"
 	f.status == "Open"

@@ -9,9 +9,6 @@ import data.stig.active_directory_forest
 # Not Applicable clause, plus empty-input fail-closed and per-object probes.
 
 green_fixture := {
-	"system_info": {
-		"hostname": "dc01.example.com",
-	},
 	"ad_forest": {
 		"schema_admins": [],
 		"directory_service": {
@@ -74,7 +71,6 @@ green_fixture := {
 			{
 				"name": "User",
 				"enrollee_supplies_subject": false,
-				"manual_approval_required": false,
 			},
 		],
 	},
@@ -205,6 +201,22 @@ test_r_ad_0295_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_ad_0295_selector_text if {
+	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"ad_forest": {"host_is_root_pdc_emulator": "false"}})
+	some f in fs
+	f.stig_id == "AD.0295"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_ad_0295_selector_null if {
+	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"ad_forest": {"host_is_root_pdc_emulator": null}})
+	some f in fs
+	f.stig_id == "AD.0295"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_ad_0295_not_applicable if {
 	fs := active_directory_forest.core.findings with input as object.union(object.union(green_fixture, {"w32time": {"type": "NT5DS"}}), {"ad_forest": {"host_is_root_pdc_emulator": false}})
 	some f in fs
@@ -235,6 +247,22 @@ test_r_ad_3145_ad_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_ad_3145_ad_selector_text if {
+	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"adcs": {"installed": "false"}})
+	some f in fs
+	f.stig_id == "AD.3145_AD"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_ad_3145_ad_selector_null if {
+	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"adcs": {"installed": null}})
+	some f in fs
+	f.stig_id == "AD.3145_AD"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_ad_3145_ad_not_applicable if {
 	fs := active_directory_forest.core.findings with input as object.union(object.union(green_fixture, {"adcs": {"installed": true, "templates": [{"name": "VulnerableCertTemplate", "enrollee_supplies_subject": true, "manual_approval_required": false}]}}), {"adcs": {"installed": false}})
 	some f in fs
@@ -255,6 +283,22 @@ test_r_ad_3150_ad_fail if {
 	f.stig_id == "AD.3150_AD"
 	f.status == "Open"
 	contains(f.detail, "not attested")
+}
+
+test_r_ad_3150_ad_selector_text if {
+	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"adcs": {"installed": "false"}})
+	some f in fs
+	f.stig_id == "AD.3150_AD"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_ad_3150_ad_selector_null if {
+	fs := active_directory_forest.core.findings with input as object.union(green_fixture, {"adcs": {"installed": null}})
+	some f in fs
+	f.stig_id == "AD.3150_AD"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
 }
 
 test_r_ad_3150_ad_not_applicable if {

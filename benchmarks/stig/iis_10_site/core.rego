@@ -5,15 +5,6 @@
 #   framework: stig_iis_10_site
 #   source: disa
 #   domains: [windows, web-server]
-#   coverage:
-#     checks: 44
-#     cited: 44
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.iis_10_site.core
 
 # DISA STIG — Microsoft IIS 10.0 Site Security Technical Implementation Guide
@@ -284,7 +275,16 @@ _log_dir_ace_ok(a) if {
 }
 
 # IIST-SI-000202 | V-218736 | CAT II | machine
-missing_r_iist_si_000202 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000202 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "system_to_system_only"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000202 := [concat(".", p) | some p in [["iis", "roles", "system_to_system_only"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000202 if {
+	count([p | some p in [["iis", "roles", "system_to_system_only"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000202) == 0
+}
 
 default r_iist_si_000202 := false
 
@@ -298,6 +298,7 @@ default bad_r_iist_si_000202 := []
 
 r_iist_si_000202 if {
 	count(missing_r_iist_si_000202) == 0
+	count(untyped_r_iist_si_000202) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000202) == 0
@@ -306,10 +307,12 @@ r_iist_si_000202 if {
 default na_r_iist_si_000202 := false
 
 na_r_iist_si_000202 if {
+	selectors_ok_r_iist_si_000202
 	_aspnet_absent
 }
 
 na_r_iist_si_000202 if {
+	selectors_ok_r_iist_si_000202
 	_role("system_to_system_only")
 }
 
@@ -337,9 +340,16 @@ detail_r_iist_si_000202 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000202) > 0
 }
 
+detail_r_iist_si_000202 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000202", concat(", ", untyped_r_iist_si_000202)]) if {
+	not na_r_iist_si_000202
+	count(missing_r_iist_si_000202) == 0
+	count(untyped_r_iist_si_000202) > 0
+}
+
 detail_r_iist_si_000202 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000202", "sessionState cookieless must be \"UseCookies\" on every site", concat(", ", bad_r_iist_si_000202)]) if {
 	not na_r_iist_si_000202
 	count(missing_r_iist_si_000202) == 0
+	count(untyped_r_iist_si_000202) == 0
 	not r_iist_si_000202
 	count(bad_r_iist_si_000202) > 0
 }
@@ -347,6 +357,7 @@ detail_r_iist_si_000202 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000202 := "IIST-SI-000202: check failed — sessionState cookieless must be \"UseCookies\" on every site" if {
 	not na_r_iist_si_000202
 	count(missing_r_iist_si_000202) == 0
+	count(untyped_r_iist_si_000202) == 0
 	not r_iist_si_000202
 	count(bad_r_iist_si_000202) == 0
 }
@@ -362,7 +373,16 @@ finding_r_iist_si_000202 := {
 }
 
 # IIST-SI-000203 | V-218737 | CAT II | machine
-missing_r_iist_si_000203 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000203 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "public_facing"], ["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "oos"], ["iis", "roles", "ssl_offloaded"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000203 := [concat(".", p) | some p in [["iis", "roles", "public_facing"], ["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "oos"], ["iis", "roles", "ssl_offloaded"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000203 if {
+	count([p | some p in [["iis", "roles", "public_facing"], ["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "oos"], ["iis", "roles", "ssl_offloaded"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000203) == 0
+}
 
 default r_iist_si_000203 := false
 
@@ -376,6 +396,7 @@ default bad_r_iist_si_000203 := []
 
 r_iist_si_000203 if {
 	count(missing_r_iist_si_000203) == 0
+	count(untyped_r_iist_si_000203) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000203) == 0
@@ -384,22 +405,27 @@ r_iist_si_000203 if {
 default na_r_iist_si_000203 := false
 
 na_r_iist_si_000203 if {
+	selectors_ok_r_iist_si_000203
 	_role("public_facing")
 }
 
 na_r_iist_si_000203 if {
+	selectors_ok_r_iist_si_000203
 	_role("sharepoint")
 }
 
 na_r_iist_si_000203 if {
+	selectors_ok_r_iist_si_000203
 	_role("wsus")
 }
 
 na_r_iist_si_000203 if {
+	selectors_ok_r_iist_si_000203
 	_role("oos")
 }
 
 na_r_iist_si_000203 if {
+	selectors_ok_r_iist_si_000203
 	_role("ssl_offloaded")
 }
 
@@ -427,9 +453,16 @@ detail_r_iist_si_000203 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000203) > 0
 }
 
+detail_r_iist_si_000203 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000203", concat(", ", untyped_r_iist_si_000203)]) if {
+	not na_r_iist_si_000203
+	count(missing_r_iist_si_000203) == 0
+	count(untyped_r_iist_si_000203) > 0
+}
+
 detail_r_iist_si_000203 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000203", "\"Require SSL\" must be selected on every site", concat(", ", bad_r_iist_si_000203)]) if {
 	not na_r_iist_si_000203
 	count(missing_r_iist_si_000203) == 0
+	count(untyped_r_iist_si_000203) == 0
 	not r_iist_si_000203
 	count(bad_r_iist_si_000203) > 0
 }
@@ -437,6 +470,7 @@ detail_r_iist_si_000203 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000203 := "IIST-SI-000203: check failed — \"Require SSL\" must be selected on every site" if {
 	not na_r_iist_si_000203
 	count(missing_r_iist_si_000203) == 0
+	count(untyped_r_iist_si_000203) == 0
 	not r_iist_si_000203
 	count(bad_r_iist_si_000203) == 0
 }
@@ -452,7 +486,16 @@ finding_r_iist_si_000203 := {
 }
 
 # IIST-SI-000204 | V-218738 | CAT II | machine
-missing_r_iist_si_000204 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000204 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "public_facing"], ["iis", "roles", "public_requires_auth"], ["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "scep_ndes"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000204 := [concat(".", p) | some p in [["iis", "roles", "public_facing"], ["iis", "roles", "public_requires_auth"], ["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "scep_ndes"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000204 if {
+	count([p | some p in [["iis", "roles", "public_facing"], ["iis", "roles", "public_requires_auth"], ["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "scep_ndes"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000204) == 0
+}
 
 default r_iist_si_000204 := false
 
@@ -466,6 +509,7 @@ default bad_r_iist_si_000204 := []
 
 r_iist_si_000204 if {
 	count(missing_r_iist_si_000204) == 0
+	count(untyped_r_iist_si_000204) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000204) == 0
@@ -474,26 +518,32 @@ r_iist_si_000204 if {
 default na_r_iist_si_000204 := false
 
 na_r_iist_si_000204 if {
+	selectors_ok_r_iist_si_000204
 	input.iis.roles.public_facing == false
 }
 
 na_r_iist_si_000204 if {
+	selectors_ok_r_iist_si_000204
 	input.iis.roles.public_requires_auth == false
 }
 
 na_r_iist_si_000204 if {
+	selectors_ok_r_iist_si_000204
 	_role("sharepoint")
 }
 
 na_r_iist_si_000204 if {
+	selectors_ok_r_iist_si_000204
 	_role("wsus")
 }
 
 na_r_iist_si_000204 if {
+	selectors_ok_r_iist_si_000204
 	_role("scep_ndes")
 }
 
 na_r_iist_si_000204 if {
+	selectors_ok_r_iist_si_000204
 	_role("oos")
 }
 
@@ -521,9 +571,16 @@ detail_r_iist_si_000204 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000204) > 0
 }
 
+detail_r_iist_si_000204 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000204", concat(", ", untyped_r_iist_si_000204)]) if {
+	not na_r_iist_si_000204
+	count(missing_r_iist_si_000204) == 0
+	count(untyped_r_iist_si_000204) > 0
+}
+
 detail_r_iist_si_000204 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000204", "\"Require SSL\" must be selected on every site", concat(", ", bad_r_iist_si_000204)]) if {
 	not na_r_iist_si_000204
 	count(missing_r_iist_si_000204) == 0
+	count(untyped_r_iist_si_000204) == 0
 	not r_iist_si_000204
 	count(bad_r_iist_si_000204) > 0
 }
@@ -531,6 +588,7 @@ detail_r_iist_si_000204 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000204 := "IIST-SI-000204: check failed — \"Require SSL\" must be selected on every site" if {
 	not na_r_iist_si_000204
 	count(missing_r_iist_si_000204) == 0
+	count(untyped_r_iist_si_000204) == 0
 	not r_iist_si_000204
 	count(bad_r_iist_si_000204) == 0
 }
@@ -546,7 +604,16 @@ finding_r_iist_si_000204 := {
 }
 
 # IIST-SI-000206 | V-218739 | CAT II | machine
-missing_r_iist_si_000206 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000206 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "wsus"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000206 := [concat(".", p) | some p in [["iis", "roles", "wsus"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000206 if {
+	count([p | some p in [["iis", "roles", "wsus"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000206) == 0
+}
 
 default r_iist_si_000206 := false
 
@@ -560,6 +627,7 @@ default bad_r_iist_si_000206 := []
 
 r_iist_si_000206 if {
 	count(missing_r_iist_si_000206) == 0
+	count(untyped_r_iist_si_000206) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000206) == 0
@@ -568,6 +636,7 @@ r_iist_si_000206 if {
 default na_r_iist_si_000206 := false
 
 na_r_iist_si_000206 if {
+	selectors_ok_r_iist_si_000206
 	_role("wsus")
 }
 
@@ -595,9 +664,16 @@ detail_r_iist_si_000206 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000206) > 0
 }
 
+detail_r_iist_si_000206 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000206", concat(", ", untyped_r_iist_si_000206)]) if {
+	not na_r_iist_si_000206
+	count(missing_r_iist_si_000206) == 0
+	count(untyped_r_iist_si_000206) > 0
+}
+
 detail_r_iist_si_000206 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000206", "\"Both log file and ETW event\" must be selected on every site", concat(", ", bad_r_iist_si_000206)]) if {
 	not na_r_iist_si_000206
 	count(missing_r_iist_si_000206) == 0
+	count(untyped_r_iist_si_000206) == 0
 	not r_iist_si_000206
 	count(bad_r_iist_si_000206) > 0
 }
@@ -605,6 +681,7 @@ detail_r_iist_si_000206 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000206 := "IIST-SI-000206: check failed — \"Both log file and ETW event\" must be selected on every site" if {
 	not na_r_iist_si_000206
 	count(missing_r_iist_si_000206) == 0
+	count(untyped_r_iist_si_000206) == 0
 	not r_iist_si_000206
 	count(bad_r_iist_si_000206) == 0
 }
@@ -620,7 +697,16 @@ finding_r_iist_si_000206 := {
 }
 
 # IIST-SI-000208 | V-218740 | CAT II | machine+attestation
-missing_r_iist_si_000208 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000208 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "behind_proxy"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000208 := [concat(".", p) | some p in [["iis", "roles", "behind_proxy"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000208 if {
+	count([p | some p in [["iis", "roles", "behind_proxy"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000208) == 0
+}
 
 default r_iist_si_000208 := false
 
@@ -638,6 +724,7 @@ default bad_r_iist_si_000208 := []
 
 r_iist_si_000208 if {
 	count(missing_r_iist_si_000208) == 0
+	count(untyped_r_iist_si_000208) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000208) == 0
@@ -646,6 +733,7 @@ r_iist_si_000208 if {
 default na_r_iist_si_000208 := false
 
 na_r_iist_si_000208 if {
+	selectors_ok_r_iist_si_000208
 	input.iis.roles.behind_proxy == false
 }
 
@@ -673,9 +761,16 @@ detail_r_iist_si_000208 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000208) > 0
 }
 
+detail_r_iist_si_000208 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000208", concat(", ", untyped_r_iist_si_000208)]) if {
+	not na_r_iist_si_000208
+	count(missing_r_iist_si_000208) == 0
+	count(untyped_r_iist_si_000208) > 0
+}
+
 detail_r_iist_si_000208 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000208", "every site behind a proxy must log the client IP via X-Forwarded-For (or input.attest.proxy_logs_show_client_ip: log entries show the client IP, not the proxy's)", concat(", ", bad_r_iist_si_000208)]) if {
 	not na_r_iist_si_000208
 	count(missing_r_iist_si_000208) == 0
+	count(untyped_r_iist_si_000208) == 0
 	not r_iist_si_000208
 	count(bad_r_iist_si_000208) > 0
 }
@@ -683,6 +778,7 @@ detail_r_iist_si_000208 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000208 := "IIST-SI-000208: check failed — every site behind a proxy must log the client IP via X-Forwarded-For (or input.attest.proxy_logs_show_client_ip: log entries show the client IP, not the proxy's)" if {
 	not na_r_iist_si_000208
 	count(missing_r_iist_si_000208) == 0
+	count(untyped_r_iist_si_000208) == 0
 	not r_iist_si_000208
 	count(bad_r_iist_si_000208) == 0
 }
@@ -698,7 +794,16 @@ finding_r_iist_si_000208 := {
 }
 
 # IIST-SI-000209 | V-218741 | CAT II | machine
-missing_r_iist_si_000209 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000209 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "wsus"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000209 := [concat(".", p) | some p in [["iis", "roles", "wsus"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000209 if {
+	count([p | some p in [["iis", "roles", "wsus"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000209) == 0
+}
 
 default r_iist_si_000209 := false
 
@@ -712,6 +817,7 @@ default bad_r_iist_si_000209 := []
 
 r_iist_si_000209 if {
 	count(missing_r_iist_si_000209) == 0
+	count(untyped_r_iist_si_000209) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000209) == 0
@@ -720,6 +826,7 @@ r_iist_si_000209 if {
 default na_r_iist_si_000209 := false
 
 na_r_iist_si_000209 if {
+	selectors_ok_r_iist_si_000209
 	_role("wsus")
 }
 
@@ -747,9 +854,16 @@ detail_r_iist_si_000209 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000209) > 0
 }
 
+detail_r_iist_si_000209 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000209", concat(", ", untyped_r_iist_si_000209)]) if {
+	not na_r_iist_si_000209
+	count(missing_r_iist_si_000209) == 0
+	count(untyped_r_iist_si_000209) > 0
+}
+
 detail_r_iist_si_000209 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000209", "W3C format with custom fields Request Header Connection and Warning on every site", concat(", ", bad_r_iist_si_000209)]) if {
 	not na_r_iist_si_000209
 	count(missing_r_iist_si_000209) == 0
+	count(untyped_r_iist_si_000209) == 0
 	not r_iist_si_000209
 	count(bad_r_iist_si_000209) > 0
 }
@@ -757,6 +871,7 @@ detail_r_iist_si_000209 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000209 := "IIST-SI-000209: check failed — W3C format with custom fields Request Header Connection and Warning on every site" if {
 	not na_r_iist_si_000209
 	count(missing_r_iist_si_000209) == 0
+	count(untyped_r_iist_si_000209) == 0
 	not r_iist_si_000209
 	count(bad_r_iist_si_000209) == 0
 }
@@ -772,7 +887,16 @@ finding_r_iist_si_000209 := {
 }
 
 # IIST-SI-000210 | V-218742 | CAT II | machine
-missing_r_iist_si_000210 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000210 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "wsus"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000210 := [concat(".", p) | some p in [["iis", "roles", "wsus"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000210 if {
+	count([p | some p in [["iis", "roles", "wsus"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000210) == 0
+}
 
 default r_iist_si_000210 := false
 
@@ -786,6 +910,7 @@ default bad_r_iist_si_000210 := []
 
 r_iist_si_000210 if {
 	count(missing_r_iist_si_000210) == 0
+	count(untyped_r_iist_si_000210) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000210) == 0
@@ -794,6 +919,7 @@ r_iist_si_000210 if {
 default na_r_iist_si_000210 := false
 
 na_r_iist_si_000210 if {
+	selectors_ok_r_iist_si_000210
 	_role("wsus")
 }
 
@@ -821,9 +947,16 @@ detail_r_iist_si_000210 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000210) > 0
 }
 
+detail_r_iist_si_000210 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000210", concat(", ", untyped_r_iist_si_000210)]) if {
+	not na_r_iist_si_000210
+	count(missing_r_iist_si_000210) == 0
+	count(untyped_r_iist_si_000210) > 0
+}
+
 detail_r_iist_si_000210 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000210", "W3C format with User Agent, User Name, Referrer and custom fields Authorization, Content-Type on every site", concat(", ", bad_r_iist_si_000210)]) if {
 	not na_r_iist_si_000210
 	count(missing_r_iist_si_000210) == 0
+	count(untyped_r_iist_si_000210) == 0
 	not r_iist_si_000210
 	count(bad_r_iist_si_000210) > 0
 }
@@ -831,6 +964,7 @@ detail_r_iist_si_000210 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000210 := "IIST-SI-000210: check failed — W3C format with User Agent, User Name, Referrer and custom fields Authorization, Content-Type on every site" if {
 	not na_r_iist_si_000210
 	count(missing_r_iist_si_000210) == 0
+	count(untyped_r_iist_si_000210) == 0
 	not r_iist_si_000210
 	count(bad_r_iist_si_000210) == 0
 }
@@ -846,7 +980,16 @@ finding_r_iist_si_000210 := {
 }
 
 # IIST-SI-000214 | V-218743 | CAT II | machine
-missing_r_iist_si_000214 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000214 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "wsus"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000214 := [concat(".", p) | some p in [["iis", "roles", "wsus"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000214 if {
+	count([p | some p in [["iis", "roles", "wsus"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000214) == 0
+}
 
 default r_iist_si_000214 := false
 
@@ -860,6 +1003,7 @@ default bad_r_iist_si_000214 := []
 
 r_iist_si_000214 if {
 	count(missing_r_iist_si_000214) == 0
+	count(untyped_r_iist_si_000214) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000214) == 0
@@ -868,6 +1012,7 @@ r_iist_si_000214 if {
 default na_r_iist_si_000214 := false
 
 na_r_iist_si_000214 if {
+	selectors_ok_r_iist_si_000214
 	_role("wsus")
 }
 
@@ -895,9 +1040,16 @@ detail_r_iist_si_000214 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000214) > 0
 }
 
+detail_r_iist_si_000214 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000214", concat(", ", untyped_r_iist_si_000214)]) if {
+	not na_r_iist_si_000214
+	count(missing_r_iist_si_000214) == 0
+	count(untyped_r_iist_si_000214) > 0
+}
+
 detail_r_iist_si_000214 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000214", "no MIME map for .exe, .dll, .com, .bat or .csh on any site", concat(", ", bad_r_iist_si_000214)]) if {
 	not na_r_iist_si_000214
 	count(missing_r_iist_si_000214) == 0
+	count(untyped_r_iist_si_000214) == 0
 	not r_iist_si_000214
 	count(bad_r_iist_si_000214) > 0
 }
@@ -905,6 +1057,7 @@ detail_r_iist_si_000214 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000214 := "IIST-SI-000214: check failed — no MIME map for .exe, .dll, .com, .bat or .csh on any site" if {
 	not na_r_iist_si_000214
 	count(missing_r_iist_si_000214) == 0
+	count(untyped_r_iist_si_000214) == 0
 	not r_iist_si_000214
 	count(bad_r_iist_si_000214) == 0
 }
@@ -920,7 +1073,16 @@ finding_r_iist_si_000214 := {
 }
 
 # IIST-SI-000215 | V-218744 | CAT II | machine
-missing_r_iist_si_000215 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "designations", "script_blacklist"]]; not _collected(p)]
+missing_r_iist_si_000215 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "designations", "script_blacklist"], ["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000215 := [concat(".", p) | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000215 if {
+	count([p | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000215) == 0
+}
 
 default r_iist_si_000215 := false
 
@@ -934,6 +1096,7 @@ default bad_r_iist_si_000215 := []
 
 r_iist_si_000215 if {
 	count(missing_r_iist_si_000215) == 0
+	count(untyped_r_iist_si_000215) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000215) == 0
@@ -942,10 +1105,12 @@ r_iist_si_000215 if {
 default na_r_iist_si_000215 := false
 
 na_r_iist_si_000215 if {
+	selectors_ok_r_iist_si_000215
 	_role("sharepoint")
 }
 
 na_r_iist_si_000215 if {
+	selectors_ok_r_iist_si_000215
 	_role("oos")
 }
 
@@ -973,9 +1138,16 @@ detail_r_iist_si_000215 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000215) > 0
 }
 
+detail_r_iist_si_000215 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000215", concat(", ", untyped_r_iist_si_000215)]) if {
+	not na_r_iist_si_000215
+	count(missing_r_iist_si_000215) == 0
+	count(untyped_r_iist_si_000215) > 0
+}
+
 detail_r_iist_si_000215 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000215", "no handler mapping may enable a script extension on the ISSO-approved blacklist", concat(", ", bad_r_iist_si_000215)]) if {
 	not na_r_iist_si_000215
 	count(missing_r_iist_si_000215) == 0
+	count(untyped_r_iist_si_000215) == 0
 	not r_iist_si_000215
 	count(bad_r_iist_si_000215) > 0
 }
@@ -983,6 +1155,7 @@ detail_r_iist_si_000215 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000215 := "IIST-SI-000215: check failed — no handler mapping may enable a script extension on the ISSO-approved blacklist" if {
 	not na_r_iist_si_000215
 	count(missing_r_iist_si_000215) == 0
+	count(untyped_r_iist_si_000215) == 0
 	not r_iist_si_000215
 	count(bad_r_iist_si_000215) == 0
 }
@@ -998,7 +1171,16 @@ finding_r_iist_si_000215 := {
 }
 
 # IIST-SI-000216 | V-218745 | CAT II | machine
-missing_r_iist_si_000216 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "designations", "script_blacklist"]]; not _collected(p)]
+missing_r_iist_si_000216 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "designations", "script_blacklist"], ["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000216 := [concat(".", p) | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000216 if {
+	count([p | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000216) == 0
+}
 
 default r_iist_si_000216 := false
 
@@ -1012,6 +1194,7 @@ default bad_r_iist_si_000216 := []
 
 r_iist_si_000216 if {
 	count(missing_r_iist_si_000216) == 0
+	count(untyped_r_iist_si_000216) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000216) == 0
@@ -1020,10 +1203,12 @@ r_iist_si_000216 if {
 default na_r_iist_si_000216 := false
 
 na_r_iist_si_000216 if {
+	selectors_ok_r_iist_si_000216
 	_role("sharepoint")
 }
 
 na_r_iist_si_000216 if {
+	selectors_ok_r_iist_si_000216
 	_role("oos")
 }
 
@@ -1051,9 +1236,16 @@ detail_r_iist_si_000216 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000216) > 0
 }
 
+detail_r_iist_si_000216 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000216", concat(", ", untyped_r_iist_si_000216)]) if {
+	not na_r_iist_si_000216
+	count(missing_r_iist_si_000216) == 0
+	count(untyped_r_iist_si_000216) > 0
+}
+
 detail_r_iist_si_000216 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000216", "Request Filtering must deny every extension on the ISSO-approved blacklist on every site", concat(", ", bad_r_iist_si_000216)]) if {
 	not na_r_iist_si_000216
 	count(missing_r_iist_si_000216) == 0
+	count(untyped_r_iist_si_000216) == 0
 	not r_iist_si_000216
 	count(bad_r_iist_si_000216) > 0
 }
@@ -1061,6 +1253,7 @@ detail_r_iist_si_000216 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000216 := "IIST-SI-000216: check failed — Request Filtering must deny every extension on the ISSO-approved blacklist on every site" if {
 	not na_r_iist_si_000216
 	count(missing_r_iist_si_000216) == 0
+	count(untyped_r_iist_si_000216) == 0
 	not r_iist_si_000216
 	count(bad_r_iist_si_000216) == 0
 }
@@ -1076,7 +1269,16 @@ finding_r_iist_si_000216 := {
 }
 
 # IIST-SI-000219 | V-218748 | CAT II | machine
-missing_r_iist_si_000219 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000219 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "exchange_only"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000219 := [concat(".", p) | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "exchange_only"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000219 if {
+	count([p | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "exchange_only"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000219) == 0
+}
 
 default r_iist_si_000219 := false
 
@@ -1094,6 +1296,7 @@ default bad_r_iist_si_000219 := []
 
 r_iist_si_000219 if {
 	count(missing_r_iist_si_000219) == 0
+	count(untyped_r_iist_si_000219) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000219) == 0
@@ -1102,18 +1305,22 @@ r_iist_si_000219 if {
 default na_r_iist_si_000219 := false
 
 na_r_iist_si_000219 if {
+	selectors_ok_r_iist_si_000219
 	_role("sharepoint")
 }
 
 na_r_iist_si_000219 if {
+	selectors_ok_r_iist_si_000219
 	_role("wsus")
 }
 
 na_r_iist_si_000219 if {
+	selectors_ok_r_iist_si_000219
 	_role("exchange_only")
 }
 
 na_r_iist_si_000219 if {
+	selectors_ok_r_iist_si_000219
 	_role("oos")
 }
 
@@ -1141,9 +1348,16 @@ detail_r_iist_si_000219 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000219) > 0
 }
 
+detail_r_iist_si_000219 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000219", concat(", ", untyped_r_iist_si_000219)]) if {
+	not na_r_iist_si_000219
+	count(missing_r_iist_si_000219) == 0
+	count(untyped_r_iist_si_000219) > 0
+}
+
 detail_r_iist_si_000219 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000219", "every http/https binding of every site must have a host name and a specific IP address", concat(", ", bad_r_iist_si_000219)]) if {
 	not na_r_iist_si_000219
 	count(missing_r_iist_si_000219) == 0
+	count(untyped_r_iist_si_000219) == 0
 	not r_iist_si_000219
 	count(bad_r_iist_si_000219) > 0
 }
@@ -1151,6 +1365,7 @@ detail_r_iist_si_000219 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000219 := "IIST-SI-000219: check failed — every http/https binding of every site must have a host name and a specific IP address" if {
 	not na_r_iist_si_000219
 	count(missing_r_iist_si_000219) == 0
+	count(untyped_r_iist_si_000219) == 0
 	not r_iist_si_000219
 	count(bad_r_iist_si_000219) == 0
 }
@@ -1166,7 +1381,16 @@ finding_r_iist_si_000219 := {
 }
 
 # IIST-SI-000220 | V-218749 | CAT II | machine
-missing_r_iist_si_000220 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000220 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "external_auth_cert_handling"], ["iis", "roles", "public_facing"], ["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "ssl_offloaded"], ["iis", "roles", "scep_ndes"], ["iis", "roles", "ocsp_crl_only"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000220 := [concat(".", p) | some p in [["iis", "roles", "external_auth_cert_handling"], ["iis", "roles", "public_facing"], ["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "ssl_offloaded"], ["iis", "roles", "scep_ndes"], ["iis", "roles", "ocsp_crl_only"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000220 if {
+	count([p | some p in [["iis", "roles", "external_auth_cert_handling"], ["iis", "roles", "public_facing"], ["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "ssl_offloaded"], ["iis", "roles", "scep_ndes"], ["iis", "roles", "ocsp_crl_only"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000220) == 0
+}
 
 default r_iist_si_000220 := false
 
@@ -1180,6 +1404,7 @@ default bad_r_iist_si_000220 := []
 
 r_iist_si_000220 if {
 	count(missing_r_iist_si_000220) == 0
+	count(untyped_r_iist_si_000220) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000220) == 0
@@ -1188,34 +1413,42 @@ r_iist_si_000220 if {
 default na_r_iist_si_000220 := false
 
 na_r_iist_si_000220 if {
+	selectors_ok_r_iist_si_000220
 	_role("external_auth_cert_handling")
 }
 
 na_r_iist_si_000220 if {
+	selectors_ok_r_iist_si_000220
 	_role("public_facing")
 }
 
 na_r_iist_si_000220 if {
+	selectors_ok_r_iist_si_000220
 	_role("sharepoint")
 }
 
 na_r_iist_si_000220 if {
+	selectors_ok_r_iist_si_000220
 	_role("wsus")
 }
 
 na_r_iist_si_000220 if {
+	selectors_ok_r_iist_si_000220
 	_role("ssl_offloaded")
 }
 
 na_r_iist_si_000220 if {
+	selectors_ok_r_iist_si_000220
 	_role("scep_ndes")
 }
 
 na_r_iist_si_000220 if {
+	selectors_ok_r_iist_si_000220
 	_role("ocsp_crl_only")
 }
 
 na_r_iist_si_000220 if {
+	selectors_ok_r_iist_si_000220
 	_role("oos")
 }
 
@@ -1243,9 +1476,16 @@ detail_r_iist_si_000220 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000220) > 0
 }
 
+detail_r_iist_si_000220 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000220", concat(", ", untyped_r_iist_si_000220)]) if {
+	not na_r_iist_si_000220
+	count(missing_r_iist_si_000220) == 0
+	count(untyped_r_iist_si_000220) > 0
+}
+
 detail_r_iist_si_000220 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000220", "\"Client Certificates Required\" must be selected on every site", concat(", ", bad_r_iist_si_000220)]) if {
 	not na_r_iist_si_000220
 	count(missing_r_iist_si_000220) == 0
+	count(untyped_r_iist_si_000220) == 0
 	not r_iist_si_000220
 	count(bad_r_iist_si_000220) > 0
 }
@@ -1253,6 +1493,7 @@ detail_r_iist_si_000220 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000220 := "IIST-SI-000220: check failed — \"Client Certificates Required\" must be selected on every site" if {
 	not na_r_iist_si_000220
 	count(missing_r_iist_si_000220) == 0
+	count(untyped_r_iist_si_000220) == 0
 	not r_iist_si_000220
 	count(bad_r_iist_si_000220) == 0
 }
@@ -1416,7 +1657,16 @@ finding_r_iist_si_000223 := {
 }
 
 # IIST-SI-000224 | V-218752 | CAT II | machine
-missing_r_iist_si_000224 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "system_drive"]]; not _collected(p)]
+missing_r_iist_si_000224 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "system_drive"], ["iis", "roles", "wsus"], ["iis", "roles", "exchange_only"], ["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000224 := [concat(".", p) | some p in [["iis", "roles", "wsus"], ["iis", "roles", "exchange_only"], ["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000224 if {
+	count([p | some p in [["iis", "roles", "wsus"], ["iis", "roles", "exchange_only"], ["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000224) == 0
+}
 
 default r_iist_si_000224 := false
 
@@ -1430,6 +1680,7 @@ default bad_r_iist_si_000224 := []
 
 r_iist_si_000224 if {
 	count(missing_r_iist_si_000224) == 0
+	count(untyped_r_iist_si_000224) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000224) == 0
@@ -1438,18 +1689,22 @@ r_iist_si_000224 if {
 default na_r_iist_si_000224 := false
 
 na_r_iist_si_000224 if {
+	selectors_ok_r_iist_si_000224
 	_role("wsus")
 }
 
 na_r_iist_si_000224 if {
+	selectors_ok_r_iist_si_000224
 	_role("exchange_only")
 }
 
 na_r_iist_si_000224 if {
+	selectors_ok_r_iist_si_000224
 	_role("sharepoint")
 }
 
 na_r_iist_si_000224 if {
+	selectors_ok_r_iist_si_000224
 	_role("oos")
 }
 
@@ -1477,9 +1732,16 @@ detail_r_iist_si_000224 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000224) > 0
 }
 
+detail_r_iist_si_000224 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000224", concat(", ", untyped_r_iist_si_000224)]) if {
+	not na_r_iist_si_000224
+	count(missing_r_iist_si_000224) == 0
+	count(untyped_r_iist_si_000224) > 0
+}
+
 detail_r_iist_si_000224 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000224", "no site's physical path may be on the OS partition", concat(", ", bad_r_iist_si_000224)]) if {
 	not na_r_iist_si_000224
 	count(missing_r_iist_si_000224) == 0
+	count(untyped_r_iist_si_000224) == 0
 	not r_iist_si_000224
 	count(bad_r_iist_si_000224) > 0
 }
@@ -1487,6 +1749,7 @@ detail_r_iist_si_000224 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000224 := "IIST-SI-000224: check failed — no site's physical path may be on the OS partition" if {
 	not na_r_iist_si_000224
 	count(missing_r_iist_si_000224) == 0
+	count(untyped_r_iist_si_000224) == 0
 	not r_iist_si_000224
 	count(bad_r_iist_si_000224) == 0
 }
@@ -1578,6 +1841,7 @@ default r_iist_si_000226 := false
 
 _ok_r_iist_si_000226(x) if {
 	x.request_filtering.max_allowed_content_length_explicit == true
+	_num(x.request_filtering.max_allowed_content_length) >= 0
 	_num(x.request_filtering.max_allowed_content_length) <= 2147483647
 }
 
@@ -1717,7 +1981,16 @@ finding_r_iist_si_000227 := {
 }
 
 # IIST-SI-000228 | V-218756 | CAT II | machine
-missing_r_iist_si_000228 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000228 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "sharepoint"], ["iis", "roles", "exchange_only"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000228 := [concat(".", p) | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "exchange_only"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000228 if {
+	count([p | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "exchange_only"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000228) == 0
+}
 
 default r_iist_si_000228 := false
 
@@ -1731,6 +2004,7 @@ default bad_r_iist_si_000228 := []
 
 r_iist_si_000228 if {
 	count(missing_r_iist_si_000228) == 0
+	count(untyped_r_iist_si_000228) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000228) == 0
@@ -1739,10 +2013,12 @@ r_iist_si_000228 if {
 default na_r_iist_si_000228 := false
 
 na_r_iist_si_000228 if {
+	selectors_ok_r_iist_si_000228
 	_role("sharepoint")
 }
 
 na_r_iist_si_000228 if {
+	selectors_ok_r_iist_si_000228
 	_role("exchange_only")
 }
 
@@ -1770,9 +2046,16 @@ detail_r_iist_si_000228 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000228) > 0
 }
 
+detail_r_iist_si_000228 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000228", concat(", ", untyped_r_iist_si_000228)]) if {
+	not na_r_iist_si_000228
+	count(missing_r_iist_si_000228) == 0
+	count(untyped_r_iist_si_000228) > 0
+}
+
 detail_r_iist_si_000228 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000228", "\"Allow high-bit characters\" must not be checked", concat(", ", bad_r_iist_si_000228)]) if {
 	not na_r_iist_si_000228
 	count(missing_r_iist_si_000228) == 0
+	count(untyped_r_iist_si_000228) == 0
 	not r_iist_si_000228
 	count(bad_r_iist_si_000228) > 0
 }
@@ -1780,6 +2063,7 @@ detail_r_iist_si_000228 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000228 := "IIST-SI-000228: check failed — \"Allow high-bit characters\" must not be checked" if {
 	not na_r_iist_si_000228
 	count(missing_r_iist_si_000228) == 0
+	count(untyped_r_iist_si_000228) == 0
 	not r_iist_si_000228
 	count(bad_r_iist_si_000228) == 0
 }
@@ -1795,7 +2079,16 @@ finding_r_iist_si_000228 := {
 }
 
 # IIST-SI-000229 | V-218757 | CAT II | machine
-missing_r_iist_si_000229 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000229 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000229 := [concat(".", p) | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000229 if {
+	count([p | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000229) == 0
+}
 
 default r_iist_si_000229 := false
 
@@ -1809,6 +2102,7 @@ default bad_r_iist_si_000229 := []
 
 r_iist_si_000229 if {
 	count(missing_r_iist_si_000229) == 0
+	count(untyped_r_iist_si_000229) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000229) == 0
@@ -1817,10 +2111,12 @@ r_iist_si_000229 if {
 default na_r_iist_si_000229 := false
 
 na_r_iist_si_000229 if {
+	selectors_ok_r_iist_si_000229
 	_role("sharepoint")
 }
 
 na_r_iist_si_000229 if {
+	selectors_ok_r_iist_si_000229
 	_role("oos")
 }
 
@@ -1848,9 +2144,16 @@ detail_r_iist_si_000229 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000229) > 0
 }
 
+detail_r_iist_si_000229 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000229", concat(", ", untyped_r_iist_si_000229)]) if {
+	not na_r_iist_si_000229
+	count(missing_r_iist_si_000229) == 0
+	count(untyped_r_iist_si_000229) > 0
+}
+
 detail_r_iist_si_000229 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000229", "\"Allow double escaping\" must not be checked", concat(", ", bad_r_iist_si_000229)]) if {
 	not na_r_iist_si_000229
 	count(missing_r_iist_si_000229) == 0
+	count(untyped_r_iist_si_000229) == 0
 	not r_iist_si_000229
 	count(bad_r_iist_si_000229) > 0
 }
@@ -1858,6 +2161,7 @@ detail_r_iist_si_000229 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000229 := "IIST-SI-000229: check failed — \"Allow double escaping\" must not be checked" if {
 	not na_r_iist_si_000229
 	count(missing_r_iist_si_000229) == 0
+	count(untyped_r_iist_si_000229) == 0
 	not r_iist_si_000229
 	count(bad_r_iist_si_000229) == 0
 }
@@ -1873,7 +2177,16 @@ finding_r_iist_si_000229 := {
 }
 
 # IIST-SI-000230 | V-218758 | CAT II | machine
-missing_r_iist_si_000230 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000230 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "sharepoint"], ["iis", "roles", "scep_ndes"], ["iis", "roles", "ado"], ["iis", "roles", "oos"], ["iis", "roles", "exchange_only"], ["iis", "roles", "splunk"], ["iis", "roles", "wsus"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000230 := [concat(".", p) | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "scep_ndes"], ["iis", "roles", "ado"], ["iis", "roles", "oos"], ["iis", "roles", "exchange_only"], ["iis", "roles", "splunk"], ["iis", "roles", "wsus"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000230 if {
+	count([p | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "scep_ndes"], ["iis", "roles", "ado"], ["iis", "roles", "oos"], ["iis", "roles", "exchange_only"], ["iis", "roles", "splunk"], ["iis", "roles", "wsus"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000230) == 0
+}
 
 default r_iist_si_000230 := false
 
@@ -1887,6 +2200,7 @@ default bad_r_iist_si_000230 := []
 
 r_iist_si_000230 if {
 	count(missing_r_iist_si_000230) == 0
+	count(untyped_r_iist_si_000230) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000230) == 0
@@ -1895,30 +2209,37 @@ r_iist_si_000230 if {
 default na_r_iist_si_000230 := false
 
 na_r_iist_si_000230 if {
+	selectors_ok_r_iist_si_000230
 	_role("sharepoint")
 }
 
 na_r_iist_si_000230 if {
+	selectors_ok_r_iist_si_000230
 	_role("scep_ndes")
 }
 
 na_r_iist_si_000230 if {
+	selectors_ok_r_iist_si_000230
 	_role("ado")
 }
 
 na_r_iist_si_000230 if {
+	selectors_ok_r_iist_si_000230
 	_role("oos")
 }
 
 na_r_iist_si_000230 if {
+	selectors_ok_r_iist_si_000230
 	_role("exchange_only")
 }
 
 na_r_iist_si_000230 if {
+	selectors_ok_r_iist_si_000230
 	_role("splunk")
 }
 
 na_r_iist_si_000230 if {
+	selectors_ok_r_iist_si_000230
 	_role("wsus")
 }
 
@@ -1946,9 +2267,16 @@ detail_r_iist_si_000230 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000230) > 0
 }
 
+detail_r_iist_si_000230 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000230", concat(", ", untyped_r_iist_si_000230)]) if {
+	not na_r_iist_si_000230
+	count(missing_r_iist_si_000230) == 0
+	count(untyped_r_iist_si_000230) > 0
+}
+
 detail_r_iist_si_000230 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000230", "\"Allow unlisted file name extensions\" must not be checked", concat(", ", bad_r_iist_si_000230)]) if {
 	not na_r_iist_si_000230
 	count(missing_r_iist_si_000230) == 0
+	count(untyped_r_iist_si_000230) == 0
 	not r_iist_si_000230
 	count(bad_r_iist_si_000230) > 0
 }
@@ -1956,6 +2284,7 @@ detail_r_iist_si_000230 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000230 := "IIST-SI-000230: check failed — \"Allow unlisted file name extensions\" must not be checked" if {
 	not na_r_iist_si_000230
 	count(missing_r_iist_si_000230) == 0
+	count(untyped_r_iist_si_000230) == 0
 	not r_iist_si_000230
 	count(bad_r_iist_si_000230) == 0
 }
@@ -2046,7 +2375,16 @@ finding_r_iist_si_000231 := {
 }
 
 # IIST-SI-000233 | V-218760 | CAT II | machine
-missing_r_iist_si_000233 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000233 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "wsus"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000233 := [concat(".", p) | some p in [["iis", "roles", "wsus"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000233 if {
+	count([p | some p in [["iis", "roles", "wsus"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000233) == 0
+}
 
 default r_iist_si_000233 := false
 
@@ -2060,6 +2398,7 @@ default bad_r_iist_si_000233 := []
 
 r_iist_si_000233 if {
 	count(missing_r_iist_si_000233) == 0
+	count(untyped_r_iist_si_000233) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000233) == 0
@@ -2068,6 +2407,7 @@ r_iist_si_000233 if {
 default na_r_iist_si_000233 := false
 
 na_r_iist_si_000233 if {
+	selectors_ok_r_iist_si_000233
 	_role("wsus")
 }
 
@@ -2095,9 +2435,16 @@ detail_r_iist_si_000233 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000233) > 0
 }
 
+detail_r_iist_si_000233 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000233", concat(", ", untyped_r_iist_si_000233)]) if {
+	not na_r_iist_si_000233
+	count(missing_r_iist_si_000233) == 0
+	count(untyped_r_iist_si_000233) > 0
+}
+
 detail_r_iist_si_000233 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000233", "every site's error pages must be \"Detailed errors for local requests and custom error pages for remote requests\" or \"Custom error pages\"", concat(", ", bad_r_iist_si_000233)]) if {
 	not na_r_iist_si_000233
 	count(missing_r_iist_si_000233) == 0
+	count(untyped_r_iist_si_000233) == 0
 	not r_iist_si_000233
 	count(bad_r_iist_si_000233) > 0
 }
@@ -2105,6 +2452,7 @@ detail_r_iist_si_000233 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000233 := "IIST-SI-000233: check failed — every site's error pages must be \"Detailed errors for local requests and custom error pages for remote requests\" or \"Custom error pages\"" if {
 	not na_r_iist_si_000233
 	count(missing_r_iist_si_000233) == 0
+	count(untyped_r_iist_si_000233) == 0
 	not r_iist_si_000233
 	count(bad_r_iist_si_000233) == 0
 }
@@ -2120,7 +2468,16 @@ finding_r_iist_si_000233 := {
 }
 
 # IIST-SI-000234 | V-218761 | CAT II | machine
-missing_r_iist_si_000234 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000234 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000234 := [concat(".", p) | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000234 if {
+	count([p | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000234) == 0
+}
 
 default r_iist_si_000234 := false
 
@@ -2134,6 +2491,7 @@ default bad_r_iist_si_000234 := []
 
 r_iist_si_000234 if {
 	count(missing_r_iist_si_000234) == 0
+	count(untyped_r_iist_si_000234) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000234) == 0
@@ -2142,14 +2500,17 @@ r_iist_si_000234 if {
 default na_r_iist_si_000234 := false
 
 na_r_iist_si_000234 if {
+	selectors_ok_r_iist_si_000234
 	_role("sharepoint")
 }
 
 na_r_iist_si_000234 if {
+	selectors_ok_r_iist_si_000234
 	_aspnet_absent
 }
 
 na_r_iist_si_000234 if {
+	selectors_ok_r_iist_si_000234
 	_role("oos")
 }
 
@@ -2177,9 +2538,16 @@ detail_r_iist_si_000234 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000234) > 0
 }
 
+detail_r_iist_si_000234 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000234", concat(", ", untyped_r_iist_si_000234)]) if {
+	not na_r_iist_si_000234
+	count(missing_r_iist_si_000234) == 0
+	count(untyped_r_iist_si_000234) > 0
+}
+
 detail_r_iist_si_000234 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000234", ".NET Compilation \"Debug\" must be False on every site", concat(", ", bad_r_iist_si_000234)]) if {
 	not na_r_iist_si_000234
 	count(missing_r_iist_si_000234) == 0
+	count(untyped_r_iist_si_000234) == 0
 	not r_iist_si_000234
 	count(bad_r_iist_si_000234) > 0
 }
@@ -2187,6 +2555,7 @@ detail_r_iist_si_000234 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000234 := "IIST-SI-000234: check failed — .NET Compilation \"Debug\" must be False on every site" if {
 	not na_r_iist_si_000234
 	count(missing_r_iist_si_000234) == 0
+	count(untyped_r_iist_si_000234) == 0
 	not r_iist_si_000234
 	count(bad_r_iist_si_000234) == 0
 }
@@ -2202,7 +2571,16 @@ finding_r_iist_si_000234 := {
 }
 
 # IIST-SI-000235 | V-218762 | CAT II | machine
-missing_r_iist_si_000235 := [concat(".", p) | some p in [["iis", "app_pools"]]; not _collected(p)]
+missing_r_iist_si_000235 := [concat(".", p) | some p in [["iis", "app_pools"], ["iis", "roles", "exchange_only"], ["iis", "roles", "wsus"], ["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000235 := [concat(".", p) | some p in [["iis", "roles", "exchange_only"], ["iis", "roles", "wsus"], ["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000235 if {
+	count([p | some p in [["iis", "roles", "exchange_only"], ["iis", "roles", "wsus"], ["iis", "roles", "sharepoint"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000235) == 0
+}
 
 default r_iist_si_000235 := false
 
@@ -2217,6 +2595,7 @@ default bad_r_iist_si_000235 := []
 
 r_iist_si_000235 if {
 	count(missing_r_iist_si_000235) == 0
+	count(untyped_r_iist_si_000235) == 0
 	is_array(input.iis.app_pools)
 	count(input.iis.app_pools) > 0
 	count(bad_r_iist_si_000235) == 0
@@ -2225,18 +2604,22 @@ r_iist_si_000235 if {
 default na_r_iist_si_000235 := false
 
 na_r_iist_si_000235 if {
+	selectors_ok_r_iist_si_000235
 	_role("exchange_only")
 }
 
 na_r_iist_si_000235 if {
+	selectors_ok_r_iist_si_000235
 	_role("wsus")
 }
 
 na_r_iist_si_000235 if {
+	selectors_ok_r_iist_si_000235
 	_role("sharepoint")
 }
 
 na_r_iist_si_000235 if {
+	selectors_ok_r_iist_si_000235
 	_role("oos")
 }
 
@@ -2264,9 +2647,16 @@ detail_r_iist_si_000235 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000235) > 0
 }
 
+detail_r_iist_si_000235 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000235", concat(", ", untyped_r_iist_si_000235)]) if {
+	not na_r_iist_si_000235
+	count(missing_r_iist_si_000235) == 0
+	count(untyped_r_iist_si_000235) > 0
+}
+
 detail_r_iist_si_000235 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000235", "every application pool \"Idle Time-out\" must not be 0", concat(", ", bad_r_iist_si_000235)]) if {
 	not na_r_iist_si_000235
 	count(missing_r_iist_si_000235) == 0
+	count(untyped_r_iist_si_000235) == 0
 	not r_iist_si_000235
 	count(bad_r_iist_si_000235) > 0
 }
@@ -2274,6 +2664,7 @@ detail_r_iist_si_000235 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000235 := "IIST-SI-000235: check failed — every application pool \"Idle Time-out\" must not be 0" if {
 	not na_r_iist_si_000235
 	count(missing_r_iist_si_000235) == 0
+	count(untyped_r_iist_si_000235) == 0
 	not r_iist_si_000235
 	count(bad_r_iist_si_000235) == 0
 }
@@ -2485,18 +2876,29 @@ finding_r_iist_si_000238 := {
 }
 
 # IIST-SI-000239 | V-218766 | CAT II | attestation
-missing_r_iist_si_000239 := []
+missing_r_iist_si_000239 := [concat(".", p) | some p in [["iis", "roles", "ocsp_crl_only"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000239 := [concat(".", p) | some p in [["iis", "roles", "ocsp_crl_only"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000239 if {
+	count([p | some p in [["iis", "roles", "ocsp_crl_only"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000239) == 0
+}
 
 default r_iist_si_000239 := false
 
 r_iist_si_000239 if {
 	count(missing_r_iist_si_000239) == 0
+	count(untyped_r_iist_si_000239) == 0
 	input.attest.site_ports_ppsm_registered == true
 }
 
 default na_r_iist_si_000239 := false
 
 na_r_iist_si_000239 if {
+	selectors_ok_r_iist_si_000239
 	_role("ocsp_crl_only")
 }
 
@@ -2524,9 +2926,16 @@ detail_r_iist_si_000239 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000239) > 0
 }
 
+detail_r_iist_si_000239 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000239", concat(", ", untyped_r_iist_si_000239)]) if {
+	not na_r_iist_si_000239
+	count(missing_r_iist_si_000239) == 0
+	count(untyped_r_iist_si_000239) > 0
+}
+
 detail_r_iist_si_000239 := "IIST-SI-000239: not attested — input.attest.site_ports_ppsm_registered must be true (every site binding uses only ports and protocols registered and approved in the DoW PPSM)" if {
 	not na_r_iist_si_000239
 	count(missing_r_iist_si_000239) == 0
+	count(untyped_r_iist_si_000239) == 0
 	not r_iist_si_000239
 }
 
@@ -2541,7 +2950,16 @@ finding_r_iist_si_000239 := {
 }
 
 # IIST-SI-000241 | V-218767 | CAT II | machine+attestation
-missing_r_iist_si_000241 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000241 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "wsus"], ["iis", "roles", "ocsp_crl_only"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000241 := [concat(".", p) | some p in [["iis", "roles", "wsus"], ["iis", "roles", "ocsp_crl_only"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000241 if {
+	count([p | some p in [["iis", "roles", "wsus"], ["iis", "roles", "ocsp_crl_only"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000241) == 0
+}
 
 default r_iist_si_000241 := false
 
@@ -2560,6 +2978,7 @@ default bad_r_iist_si_000241 := []
 
 r_iist_si_000241 if {
 	count(missing_r_iist_si_000241) == 0
+	count(untyped_r_iist_si_000241) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000241) == 0
@@ -2569,10 +2988,12 @@ r_iist_si_000241 if {
 default na_r_iist_si_000241 := false
 
 na_r_iist_si_000241 if {
+	selectors_ok_r_iist_si_000241
 	_role("wsus")
 }
 
 na_r_iist_si_000241 if {
+	selectors_ok_r_iist_si_000241
 	_role("ocsp_crl_only")
 }
 
@@ -2600,9 +3021,16 @@ detail_r_iist_si_000241 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000241) > 0
 }
 
+detail_r_iist_si_000241 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000241", concat(", ", untyped_r_iist_si_000241)]) if {
+	not na_r_iist_si_000241
+	count(missing_r_iist_si_000241) == 0
+	count(untyped_r_iist_si_000241) > 0
+}
+
 detail_r_iist_si_000241 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000241", "every site must have an HTTPS binding (unless it talks only to a restricted load balancer / proxy); and input.attest.site_certificates_dow_pki must be true (every site certificate chains to the DoW PKI Root CA, a DoW-approved ECA or external partner)", concat(", ", bad_r_iist_si_000241)]) if {
 	not na_r_iist_si_000241
 	count(missing_r_iist_si_000241) == 0
+	count(untyped_r_iist_si_000241) == 0
 	not r_iist_si_000241
 	count(bad_r_iist_si_000241) > 0
 }
@@ -2610,6 +3038,7 @@ detail_r_iist_si_000241 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000241 := "IIST-SI-000241: check failed — every site must have an HTTPS binding (unless it talks only to a restricted load balancer / proxy); and input.attest.site_certificates_dow_pki must be true (every site certificate chains to the DoW PKI Root CA, a DoW-approved ECA or external partner)" if {
 	not na_r_iist_si_000241
 	count(missing_r_iist_si_000241) == 0
+	count(untyped_r_iist_si_000241) == 0
 	not r_iist_si_000241
 	count(bad_r_iist_si_000241) == 0
 }
@@ -2625,7 +3054,16 @@ finding_r_iist_si_000241 := {
 }
 
 # IIST-SI-000242 | V-218768 | CAT I | machine
-missing_r_iist_si_000242 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000242 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "ssl_offloaded"], ["iis", "roles", "public_facing"], ["iis", "roles", "wsus"], ["iis", "roles", "sharepoint"], ["iis", "roles", "scep_ndes"], ["iis", "roles", "ocsp_crl_only"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000242 := [concat(".", p) | some p in [["iis", "roles", "ssl_offloaded"], ["iis", "roles", "public_facing"], ["iis", "roles", "wsus"], ["iis", "roles", "sharepoint"], ["iis", "roles", "scep_ndes"], ["iis", "roles", "ocsp_crl_only"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000242 if {
+	count([p | some p in [["iis", "roles", "ssl_offloaded"], ["iis", "roles", "public_facing"], ["iis", "roles", "wsus"], ["iis", "roles", "sharepoint"], ["iis", "roles", "scep_ndes"], ["iis", "roles", "ocsp_crl_only"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000242) == 0
+}
 
 default r_iist_si_000242 := false
 
@@ -2647,6 +3085,7 @@ default bad_r_iist_si_000242 := []
 
 r_iist_si_000242 if {
 	count(missing_r_iist_si_000242) == 0
+	count(untyped_r_iist_si_000242) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000242) == 0
@@ -2655,30 +3094,37 @@ r_iist_si_000242 if {
 default na_r_iist_si_000242 := false
 
 na_r_iist_si_000242 if {
+	selectors_ok_r_iist_si_000242
 	_role("ssl_offloaded")
 }
 
 na_r_iist_si_000242 if {
+	selectors_ok_r_iist_si_000242
 	_role("public_facing")
 }
 
 na_r_iist_si_000242 if {
+	selectors_ok_r_iist_si_000242
 	_role("wsus")
 }
 
 na_r_iist_si_000242 if {
+	selectors_ok_r_iist_si_000242
 	_role("sharepoint")
 }
 
 na_r_iist_si_000242 if {
+	selectors_ok_r_iist_si_000242
 	_role("scep_ndes")
 }
 
 na_r_iist_si_000242 if {
+	selectors_ok_r_iist_si_000242
 	_role("ocsp_crl_only")
 }
 
 na_r_iist_si_000242 if {
+	selectors_ok_r_iist_si_000242
 	_role("oos")
 }
 
@@ -2706,9 +3152,16 @@ detail_r_iist_si_000242 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000242) > 0
 }
 
+detail_r_iist_si_000242 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000242", concat(", ", untyped_r_iist_si_000242)]) if {
+	not na_r_iist_si_000242
+	count(missing_r_iist_si_000242) == 0
+	count(untyped_r_iist_si_000242) > 0
+}
+
 detail_r_iist_si_000242 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000242", "sslFlags must include Ssl, SslRequireCert (\"Client Certificates Required\") and Ssl128 on every site", concat(", ", bad_r_iist_si_000242)]) if {
 	not na_r_iist_si_000242
 	count(missing_r_iist_si_000242) == 0
+	count(untyped_r_iist_si_000242) == 0
 	not r_iist_si_000242
 	count(bad_r_iist_si_000242) > 0
 }
@@ -2716,6 +3169,7 @@ detail_r_iist_si_000242 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000242 := "IIST-SI-000242: check failed — sslFlags must include Ssl, SslRequireCert (\"Client Certificates Required\") and Ssl128 on every site" if {
 	not na_r_iist_si_000242
 	count(missing_r_iist_si_000242) == 0
+	count(untyped_r_iist_si_000242) == 0
 	not r_iist_si_000242
 	count(bad_r_iist_si_000242) == 0
 }
@@ -2801,7 +3255,16 @@ finding_r_iist_si_000244 := {
 }
 
 # IIST-SI-000246 | V-218770 | CAT II | machine
-missing_r_iist_si_000246 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000246 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "public_facing"], ["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "ocsp_crl_only"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000246 := [concat(".", p) | some p in [["iis", "roles", "public_facing"], ["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "ocsp_crl_only"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000246 if {
+	count([p | some p in [["iis", "roles", "public_facing"], ["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "ocsp_crl_only"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000246) == 0
+}
 
 default r_iist_si_000246 := false
 
@@ -2816,6 +3279,7 @@ default bad_r_iist_si_000246 := []
 
 r_iist_si_000246 if {
 	count(missing_r_iist_si_000246) == 0
+	count(untyped_r_iist_si_000246) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000246) == 0
@@ -2824,22 +3288,27 @@ r_iist_si_000246 if {
 default na_r_iist_si_000246 := false
 
 na_r_iist_si_000246 if {
+	selectors_ok_r_iist_si_000246
 	_role("public_facing")
 }
 
 na_r_iist_si_000246 if {
+	selectors_ok_r_iist_si_000246
 	_role("sharepoint")
 }
 
 na_r_iist_si_000246 if {
+	selectors_ok_r_iist_si_000246
 	_role("wsus")
 }
 
 na_r_iist_si_000246 if {
+	selectors_ok_r_iist_si_000246
 	_role("ocsp_crl_only")
 }
 
 na_r_iist_si_000246 if {
+	selectors_ok_r_iist_si_000246
 	_role("oos")
 }
 
@@ -2867,9 +3336,16 @@ detail_r_iist_si_000246 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000246) > 0
 }
 
+detail_r_iist_si_000246 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000246", concat(", ", untyped_r_iist_si_000246)]) if {
+	not na_r_iist_si_000246
+	count(missing_r_iist_si_000246) == 0
+	count(untyped_r_iist_si_000246) > 0
+}
+
 detail_r_iist_si_000246 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000246", "httpCookies requireSSL True and sessionState compressionEnabled False on every site", concat(", ", bad_r_iist_si_000246)]) if {
 	not na_r_iist_si_000246
 	count(missing_r_iist_si_000246) == 0
+	count(untyped_r_iist_si_000246) == 0
 	not r_iist_si_000246
 	count(bad_r_iist_si_000246) > 0
 }
@@ -2877,6 +3353,7 @@ detail_r_iist_si_000246 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000246 := "IIST-SI-000246: check failed — httpCookies requireSSL True and sessionState compressionEnabled False on every site" if {
 	not na_r_iist_si_000246
 	count(missing_r_iist_si_000246) == 0
+	count(untyped_r_iist_si_000246) == 0
 	not r_iist_si_000246
 	count(bad_r_iist_si_000246) == 0
 }
@@ -2892,7 +3369,16 @@ finding_r_iist_si_000246 := {
 }
 
 # IIST-SI-000251 | V-218771 | CAT II | machine
-missing_r_iist_si_000251 := [concat(".", p) | some p in [["iis", "sites"]]; not _collected(p)]
+missing_r_iist_si_000251 := [concat(".", p) | some p in [["iis", "sites"], ["iis", "roles", "sharepoint"], ["iis", "roles", "exchange_only"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000251 := [concat(".", p) | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "exchange_only"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000251 if {
+	count([p | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "exchange_only"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000251) == 0
+}
 
 default r_iist_si_000251 := false
 
@@ -2907,6 +3393,7 @@ default bad_r_iist_si_000251 := []
 
 r_iist_si_000251 if {
 	count(missing_r_iist_si_000251) == 0
+	count(untyped_r_iist_si_000251) == 0
 	is_array(input.iis.sites)
 	count(input.iis.sites) > 0
 	count(bad_r_iist_si_000251) == 0
@@ -2915,14 +3402,17 @@ r_iist_si_000251 if {
 default na_r_iist_si_000251 := false
 
 na_r_iist_si_000251 if {
+	selectors_ok_r_iist_si_000251
 	_role("sharepoint")
 }
 
 na_r_iist_si_000251 if {
+	selectors_ok_r_iist_si_000251
 	_role("exchange_only")
 }
 
 na_r_iist_si_000251 if {
+	selectors_ok_r_iist_si_000251
 	_role("oos")
 }
 
@@ -2950,9 +3440,16 @@ detail_r_iist_si_000251 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000251) > 0
 }
 
+detail_r_iist_si_000251 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000251", concat(", ", untyped_r_iist_si_000251)]) if {
+	not na_r_iist_si_000251
+	count(missing_r_iist_si_000251) == 0
+	count(untyped_r_iist_si_000251) > 0
+}
+
 detail_r_iist_si_000251 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000251", "no application pool may be used by more than one site", concat(", ", bad_r_iist_si_000251)]) if {
 	not na_r_iist_si_000251
 	count(missing_r_iist_si_000251) == 0
+	count(untyped_r_iist_si_000251) == 0
 	not r_iist_si_000251
 	count(bad_r_iist_si_000251) > 0
 }
@@ -2960,6 +3457,7 @@ detail_r_iist_si_000251 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000251 := "IIST-SI-000251: check failed — no application pool may be used by more than one site" if {
 	not na_r_iist_si_000251
 	count(missing_r_iist_si_000251) == 0
+	count(untyped_r_iist_si_000251) == 0
 	not r_iist_si_000251
 	count(bad_r_iist_si_000251) == 0
 }
@@ -2975,7 +3473,16 @@ finding_r_iist_si_000251 := {
 }
 
 # IIST-SI-000252 | V-218772 | CAT II | machine+attestation
-missing_r_iist_si_000252 := [concat(".", p) | some p in [["iis", "app_pools"]]; not _collected(p)]
+missing_r_iist_si_000252 := [concat(".", p) | some p in [["iis", "app_pools"], ["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "exchange_only"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000252 := [concat(".", p) | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "exchange_only"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000252 if {
+	count([p | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "wsus"], ["iis", "roles", "exchange_only"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000252) == 0
+}
 
 default r_iist_si_000252 := false
 
@@ -2993,6 +3500,7 @@ default bad_r_iist_si_000252 := []
 
 r_iist_si_000252 if {
 	count(missing_r_iist_si_000252) == 0
+	count(untyped_r_iist_si_000252) == 0
 	is_array(input.iis.app_pools)
 	count(input.iis.app_pools) > 0
 	count(bad_r_iist_si_000252) == 0
@@ -3001,18 +3509,22 @@ r_iist_si_000252 if {
 default na_r_iist_si_000252 := false
 
 na_r_iist_si_000252 if {
+	selectors_ok_r_iist_si_000252
 	_role("sharepoint")
 }
 
 na_r_iist_si_000252 if {
+	selectors_ok_r_iist_si_000252
 	_role("wsus")
 }
 
 na_r_iist_si_000252 if {
+	selectors_ok_r_iist_si_000252
 	_role("exchange_only")
 }
 
 na_r_iist_si_000252 if {
+	selectors_ok_r_iist_si_000252
 	_role("oos")
 }
 
@@ -3040,9 +3552,16 @@ detail_r_iist_si_000252 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000252) > 0
 }
 
+detail_r_iist_si_000252 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000252", concat(", ", untyped_r_iist_si_000252)]) if {
+	not na_r_iist_si_000252
+	count(missing_r_iist_si_000252) == 0
+	count(untyped_r_iist_si_000252) > 0
+}
+
 detail_r_iist_si_000252 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000252", "every application pool \"Request Limit\" must be other than 0 (or input.attest.request_limit_zero_approved: a Request Limit of 0 is required, documented and approved by the ISSO)", concat(", ", bad_r_iist_si_000252)]) if {
 	not na_r_iist_si_000252
 	count(missing_r_iist_si_000252) == 0
+	count(untyped_r_iist_si_000252) == 0
 	not r_iist_si_000252
 	count(bad_r_iist_si_000252) > 0
 }
@@ -3050,6 +3569,7 @@ detail_r_iist_si_000252 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000252 := "IIST-SI-000252: check failed — every application pool \"Request Limit\" must be other than 0 (or input.attest.request_limit_zero_approved: a Request Limit of 0 is required, documented and approved by the ISSO)" if {
 	not na_r_iist_si_000252
 	count(missing_r_iist_si_000252) == 0
+	count(untyped_r_iist_si_000252) == 0
 	not r_iist_si_000252
 	count(bad_r_iist_si_000252) == 0
 }
@@ -3065,7 +3585,16 @@ finding_r_iist_si_000252 := {
 }
 
 # IIST-SI-000255 | V-218775 | CAT II | machine
-missing_r_iist_si_000255 := [concat(".", p) | some p in [["iis", "app_pools"]]; not _collected(p)]
+missing_r_iist_si_000255 := [concat(".", p) | some p in [["iis", "app_pools"], ["iis", "roles", "sharepoint"], ["iis", "roles", "exchange_only"], ["iis", "roles", "wsus"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000255 := [concat(".", p) | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "exchange_only"], ["iis", "roles", "wsus"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000255 if {
+	count([p | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "exchange_only"], ["iis", "roles", "wsus"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000255) == 0
+}
 
 default r_iist_si_000255 := false
 
@@ -3080,6 +3609,7 @@ default bad_r_iist_si_000255 := []
 
 r_iist_si_000255 if {
 	count(missing_r_iist_si_000255) == 0
+	count(untyped_r_iist_si_000255) == 0
 	is_array(input.iis.app_pools)
 	count(input.iis.app_pools) > 0
 	count(bad_r_iist_si_000255) == 0
@@ -3088,18 +3618,22 @@ r_iist_si_000255 if {
 default na_r_iist_si_000255 := false
 
 na_r_iist_si_000255 if {
+	selectors_ok_r_iist_si_000255
 	_role("sharepoint")
 }
 
 na_r_iist_si_000255 if {
+	selectors_ok_r_iist_si_000255
 	_role("exchange_only")
 }
 
 na_r_iist_si_000255 if {
+	selectors_ok_r_iist_si_000255
 	_role("wsus")
 }
 
 na_r_iist_si_000255 if {
+	selectors_ok_r_iist_si_000255
 	_role("oos")
 }
 
@@ -3127,9 +3661,16 @@ detail_r_iist_si_000255 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000255) > 0
 }
 
+detail_r_iist_si_000255 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000255", concat(", ", untyped_r_iist_si_000255)]) if {
+	not na_r_iist_si_000255
+	count(missing_r_iist_si_000255) == 0
+	count(untyped_r_iist_si_000255) > 0
+}
+
 detail_r_iist_si_000255 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000255", "every application pool must have at least one recycling condition and recycling events logged", concat(", ", bad_r_iist_si_000255)]) if {
 	not na_r_iist_si_000255
 	count(missing_r_iist_si_000255) == 0
+	count(untyped_r_iist_si_000255) == 0
 	not r_iist_si_000255
 	count(bad_r_iist_si_000255) > 0
 }
@@ -3137,6 +3678,7 @@ detail_r_iist_si_000255 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000255 := "IIST-SI-000255: check failed — every application pool must have at least one recycling condition and recycling events logged" if {
 	not na_r_iist_si_000255
 	count(missing_r_iist_si_000255) == 0
+	count(untyped_r_iist_si_000255) == 0
 	not r_iist_si_000255
 	count(bad_r_iist_si_000255) == 0
 }
@@ -3152,7 +3694,16 @@ finding_r_iist_si_000255 := {
 }
 
 # IIST-SI-000258 | V-218777 | CAT II | machine
-missing_r_iist_si_000258 := [concat(".", p) | some p in [["iis", "app_pools"]]; not _collected(p)]
+missing_r_iist_si_000258 := [concat(".", p) | some p in [["iis", "app_pools"], ["iis", "roles", "sharepoint"], ["iis", "roles", "exchange_only"], ["iis", "roles", "oos"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000258 := [concat(".", p) | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "exchange_only"], ["iis", "roles", "oos"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000258 if {
+	count([p | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "exchange_only"], ["iis", "roles", "oos"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000258) == 0
+}
 
 default r_iist_si_000258 := false
 
@@ -3166,6 +3717,7 @@ default bad_r_iist_si_000258 := []
 
 r_iist_si_000258 if {
 	count(missing_r_iist_si_000258) == 0
+	count(untyped_r_iist_si_000258) == 0
 	is_array(input.iis.app_pools)
 	count(input.iis.app_pools) > 0
 	count(bad_r_iist_si_000258) == 0
@@ -3174,14 +3726,17 @@ r_iist_si_000258 if {
 default na_r_iist_si_000258 := false
 
 na_r_iist_si_000258 if {
+	selectors_ok_r_iist_si_000258
 	_role("sharepoint")
 }
 
 na_r_iist_si_000258 if {
+	selectors_ok_r_iist_si_000258
 	_role("exchange_only")
 }
 
 na_r_iist_si_000258 if {
+	selectors_ok_r_iist_si_000258
 	_role("oos")
 }
 
@@ -3209,9 +3764,16 @@ detail_r_iist_si_000258 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000258) > 0
 }
 
+detail_r_iist_si_000258 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000258", concat(", ", untyped_r_iist_si_000258)]) if {
+	not na_r_iist_si_000258
+	count(missing_r_iist_si_000258) == 0
+	count(untyped_r_iist_si_000258) > 0
+}
+
 detail_r_iist_si_000258 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000258", "every application pool \"Rapid Fail Protection: Enabled\" must be True", concat(", ", bad_r_iist_si_000258)]) if {
 	not na_r_iist_si_000258
 	count(missing_r_iist_si_000258) == 0
+	count(untyped_r_iist_si_000258) == 0
 	not r_iist_si_000258
 	count(bad_r_iist_si_000258) > 0
 }
@@ -3219,6 +3781,7 @@ detail_r_iist_si_000258 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000258 := "IIST-SI-000258: check failed — every application pool \"Rapid Fail Protection: Enabled\" must be True" if {
 	not na_r_iist_si_000258
 	count(missing_r_iist_si_000258) == 0
+	count(untyped_r_iist_si_000258) == 0
 	not r_iist_si_000258
 	count(bad_r_iist_si_000258) == 0
 }
@@ -3234,7 +3797,16 @@ finding_r_iist_si_000258 := {
 }
 
 # IIST-SI-000259 | V-218778 | CAT II | machine
-missing_r_iist_si_000259 := [concat(".", p) | some p in [["iis", "app_pools"]]; not _collected(p)]
+missing_r_iist_si_000259 := [concat(".", p) | some p in [["iis", "app_pools"], ["iis", "roles", "sharepoint"], ["iis", "roles", "oos"], ["iis", "roles", "exchange_only"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000259 := [concat(".", p) | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "oos"], ["iis", "roles", "exchange_only"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000259 if {
+	count([p | some p in [["iis", "roles", "sharepoint"], ["iis", "roles", "oos"], ["iis", "roles", "exchange_only"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000259) == 0
+}
 
 default r_iist_si_000259 := false
 
@@ -3250,6 +3822,7 @@ default bad_r_iist_si_000259 := []
 
 r_iist_si_000259 if {
 	count(missing_r_iist_si_000259) == 0
+	count(untyped_r_iist_si_000259) == 0
 	is_array(input.iis.app_pools)
 	count(input.iis.app_pools) > 0
 	count(bad_r_iist_si_000259) == 0
@@ -3258,14 +3831,17 @@ r_iist_si_000259 if {
 default na_r_iist_si_000259 := false
 
 na_r_iist_si_000259 if {
+	selectors_ok_r_iist_si_000259
 	_role("sharepoint")
 }
 
 na_r_iist_si_000259 if {
+	selectors_ok_r_iist_si_000259
 	_role("oos")
 }
 
 na_r_iist_si_000259 if {
+	selectors_ok_r_iist_si_000259
 	_role("exchange_only")
 }
 
@@ -3293,9 +3869,16 @@ detail_r_iist_si_000259 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000259) > 0
 }
 
+detail_r_iist_si_000259 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000259", concat(", ", untyped_r_iist_si_000259)]) if {
+	not na_r_iist_si_000259
+	count(missing_r_iist_si_000259) == 0
+	count(untyped_r_iist_si_000259) > 0
+}
+
 detail_r_iist_si_000259 := sprintf("%s: check failed — %s; failing: %s", ["IIST-SI-000259", "every application pool \"Failure Interval\" must be 5 minutes or less", concat(", ", bad_r_iist_si_000259)]) if {
 	not na_r_iist_si_000259
 	count(missing_r_iist_si_000259) == 0
+	count(untyped_r_iist_si_000259) == 0
 	not r_iist_si_000259
 	count(bad_r_iist_si_000259) > 0
 }
@@ -3303,6 +3886,7 @@ detail_r_iist_si_000259 := sprintf("%s: check failed — %s; failing: %s", ["IIS
 detail_r_iist_si_000259 := "IIST-SI-000259: check failed — every application pool \"Failure Interval\" must be 5 minutes or less" if {
 	not na_r_iist_si_000259
 	count(missing_r_iist_si_000259) == 0
+	count(untyped_r_iist_si_000259) == 0
 	not r_iist_si_000259
 	count(bad_r_iist_si_000259) == 0
 }
@@ -3318,18 +3902,29 @@ finding_r_iist_si_000259 := {
 }
 
 # IIST-SI-000261 | V-218779 | CAT II | attestation
-missing_r_iist_si_000261 := []
+missing_r_iist_si_000261 := [concat(".", p) | some p in [["iis", "roles", "uses_cgi"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000261 := [concat(".", p) | some p in [["iis", "roles", "uses_cgi"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000261 if {
+	count([p | some p in [["iis", "roles", "uses_cgi"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000261) == 0
+}
 
 default r_iist_si_000261 := false
 
 r_iist_si_000261 if {
 	count(missing_r_iist_si_000261) == 0
+	count(untyped_r_iist_si_000261) == 0
 	input.attest.cgi_scripts_in_designated_folders == true
 }
 
 default na_r_iist_si_000261 := false
 
 na_r_iist_si_000261 if {
+	selectors_ok_r_iist_si_000261
 	input.iis.roles.uses_cgi == false
 }
 
@@ -3357,9 +3952,16 @@ detail_r_iist_si_000261 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000261) > 0
 }
 
+detail_r_iist_si_000261 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000261", concat(", ", untyped_r_iist_si_000261)]) if {
+	not na_r_iist_si_000261
+	count(missing_r_iist_si_000261) == 0
+	count(untyped_r_iist_si_000261) > 0
+}
+
 detail_r_iist_si_000261 := "IIST-SI-000261: not attested — input.attest.cgi_scripts_in_designated_folders must be true (interactive scripts are segregated from web content in unique designated folders)" if {
 	not na_r_iist_si_000261
 	count(missing_r_iist_si_000261) == 0
+	count(untyped_r_iist_si_000261) == 0
 	not r_iist_si_000261
 }
 
@@ -3374,18 +3976,29 @@ finding_r_iist_si_000261 := {
 }
 
 # IIST-SI-000262 | V-218780 | CAT II | attestation
-missing_r_iist_si_000262 := []
+missing_r_iist_si_000262 := [concat(".", p) | some p in [["iis", "roles", "uses_cgi"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000262 := [concat(".", p) | some p in [["iis", "roles", "uses_cgi"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000262 if {
+	count([p | some p in [["iis", "roles", "uses_cgi"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000262) == 0
+}
 
 default r_iist_si_000262 := false
 
 r_iist_si_000262 if {
 	count(missing_r_iist_si_000262) == 0
+	count(untyped_r_iist_si_000262) == 0
 	input.attest.cgi_scripts_restrictive_acl == true
 }
 
 default na_r_iist_si_000262 := false
 
 na_r_iist_si_000262 if {
+	selectors_ok_r_iist_si_000262
 	input.iis.roles.uses_cgi == false
 }
 
@@ -3413,9 +4026,16 @@ detail_r_iist_si_000262 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000262) > 0
 }
 
+detail_r_iist_si_000262 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000262", concat(", ", untyped_r_iist_si_000262)]) if {
+	not na_r_iist_si_000262
+	count(missing_r_iist_si_000262) == 0
+	count(untyped_r_iist_si_000262) > 0
+}
+
 detail_r_iist_si_000262 := "IIST-SI-000262: not attested — input.attest.cgi_scripts_restrictive_acl must be true (CGI script permissions are no less restrictive than the list in the check)" if {
 	not na_r_iist_si_000262
 	count(missing_r_iist_si_000262) == 0
+	count(untyped_r_iist_si_000262) == 0
 	not r_iist_si_000262
 }
 
@@ -3430,18 +4050,29 @@ finding_r_iist_si_000262 := {
 }
 
 # IIST-SI-000263 | V-218781 | CAT II | attestation
-missing_r_iist_si_000263 := []
+missing_r_iist_si_000263 := [concat(".", p) | some p in [["iis", "roles", "uses_cgi"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000263 := [concat(".", p) | some p in [["iis", "roles", "uses_cgi"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000263 if {
+	count([p | some p in [["iis", "roles", "uses_cgi"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000263) == 0
+}
 
 default r_iist_si_000263 := false
 
 r_iist_si_000263 if {
 	count(missing_r_iist_si_000263) == 0
+	count(untyped_r_iist_si_000263) == 0
 	input.attest.no_backup_scripts == true
 }
 
 default na_r_iist_si_000263 := false
 
 na_r_iist_si_000263 if {
+	selectors_ok_r_iist_si_000263
 	input.iis.roles.uses_cgi == false
 }
 
@@ -3469,9 +4100,16 @@ detail_r_iist_si_000263 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000263) > 0
 }
 
+detail_r_iist_si_000263 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000263", concat(", ", untyped_r_iist_si_000263)]) if {
+	not na_r_iist_si_000263
+	count(missing_r_iist_si_000263) == 0
+	count(untyped_r_iist_si_000263) > 0
+}
+
 detail_r_iist_si_000263 := "IIST-SI-000263: not attested — input.attest.no_backup_scripts must be true (no *.bak, *.old, *.temp, *.tmp, *.backup or copy-of files are in the site content)" if {
 	not na_r_iist_si_000263
 	count(missing_r_iist_si_000263) == 0
+	count(untyped_r_iist_si_000263) == 0
 	not r_iist_si_000263
 }
 
@@ -3486,22 +4124,34 @@ finding_r_iist_si_000263 := {
 }
 
 # IIST-SI-000264 | V-218782 | CAT II | attestation
-missing_r_iist_si_000264 := []
+missing_r_iist_si_000264 := [concat(".", p) | some p in [["iis", "roles", "public_facing"], ["iis", "roles", "wsus"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000264 := [concat(".", p) | some p in [["iis", "roles", "public_facing"], ["iis", "roles", "wsus"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000264 if {
+	count([p | some p in [["iis", "roles", "public_facing"], ["iis", "roles", "wsus"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000264) == 0
+}
 
 default r_iist_si_000264 := false
 
 r_iist_si_000264 if {
 	count(missing_r_iist_si_000264) == 0
+	count(untyped_r_iist_si_000264) == 0
 	input.attest.dow_banner_displayed == true
 }
 
 default na_r_iist_si_000264 := false
 
 na_r_iist_si_000264 if {
+	selectors_ok_r_iist_si_000264
 	_role("public_facing")
 }
 
 na_r_iist_si_000264 if {
+	selectors_ok_r_iist_si_000264
 	_role("wsus")
 }
 
@@ -3529,9 +4179,16 @@ detail_r_iist_si_000264 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000264) > 0
 }
 
+detail_r_iist_si_000264 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000264", concat(", ", untyped_r_iist_si_000264)]) if {
+	not na_r_iist_si_000264
+	count(missing_r_iist_si_000264) == 0
+	count(untyped_r_iist_si_000264) > 0
+}
+
 detail_r_iist_si_000264 := "IIST-SI-000264: not attested — input.attest.dow_banner_displayed must be true (the access-controlled private website displays the DoW banner (or the short form) before entry)" if {
 	not na_r_iist_si_000264
 	count(missing_r_iist_si_000264) == 0
+	count(untyped_r_iist_si_000264) == 0
 	not r_iist_si_000264
 }
 
@@ -3546,23 +4203,35 @@ finding_r_iist_si_000264 := {
 }
 
 # IIST-SI-000270 | V-278953 | CAT II | machine+attestation
-missing_r_iist_si_000270 := [concat(".", p) | some p in [["registry", "HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters", "DisableServerHeader"]]; not _collected(p)]
+missing_r_iist_si_000270 := [concat(".", p) | some p in [["registry", "HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters", "DisableServerHeader"], ["iis", "roles", "wsus"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_iist_si_000270 := [concat(".", p) | some p in [["iis", "roles", "wsus"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_iist_si_000270 if {
+	count([p | some p in [["iis", "roles", "wsus"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_iist_si_000270) == 0
+}
 
 default r_iist_si_000270 := false
 
 r_iist_si_000270 if {
 	count(missing_r_iist_si_000270) == 0
+	count(untyped_r_iist_si_000270) == 0
 	_num(input.registry["HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters"].DisableServerHeader) in {1, 2}
 }
 
 r_iist_si_000270 if {
 	count(missing_r_iist_si_000270) == 0
+	count(untyped_r_iist_si_000270) == 0
 	input.attest.server_header_removed_other_means == true
 }
 
 default na_r_iist_si_000270 := false
 
 na_r_iist_si_000270 if {
+	selectors_ok_r_iist_si_000270
 	_role("wsus")
 }
 
@@ -3590,9 +4259,16 @@ detail_r_iist_si_000270 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_iist_si_000270) > 0
 }
 
+detail_r_iist_si_000270 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["IIST-SI-000270", concat(", ", untyped_r_iist_si_000270)]) if {
+	not na_r_iist_si_000270
+	count(missing_r_iist_si_000270) == 0
+	count(untyped_r_iist_si_000270) > 0
+}
+
 detail_r_iist_si_000270 := "IIST-SI-000270: check failed — HTTP\\Parameters DisableServerHeader must be 1 or 2 (or input.attest.server_header_removed_other_means: the SA shows the Server version is removed by other means (e.g. an outbound rewrite rule))" if {
 	not na_r_iist_si_000270
 	count(missing_r_iist_si_000270) == 0
+	count(untyped_r_iist_si_000270) == 0
 	not r_iist_si_000270
 }
 

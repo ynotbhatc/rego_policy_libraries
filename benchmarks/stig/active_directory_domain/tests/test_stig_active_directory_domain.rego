@@ -9,9 +9,6 @@ import data.stig.active_directory_domain
 # Not Applicable clause, plus empty-input fail-closed and per-object probes.
 
 green_fixture := {
-	"system_info": {
-		"hostname": "dc01.example.com",
-	},
 	"ad": {
 		"domain": {
 			"dns_root": "example.com",
@@ -444,6 +441,22 @@ test_r_ad_0013_fail if {
 	contains(f.detail, "not attested")
 }
 
+test_r_ad_0013_selector_text if {
+	fs := active_directory_domain.core.findings with input as object.union(green_fixture, {"ad": {"designations": {"public_facing_servers_present": "false"}}})
+	some f in fs
+	f.stig_id == "AD.0013"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_ad_0013_selector_null if {
+	fs := active_directory_domain.core.findings with input as object.union(green_fixture, {"ad": {"designations": {"public_facing_servers_present": null}}})
+	some f in fs
+	f.stig_id == "AD.0013"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_ad_0013_not_applicable if {
 	fs := active_directory_domain.core.findings with input as object.union(object.union(green_fixture, {"attest": {"public_facing_servers_separate_admin_accounts": false}}), {"ad": {"designations": {"public_facing_servers_present": false}}})
 	some f in fs
@@ -701,6 +714,22 @@ test_r_ad_0205_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_ad_0205_selector_text if {
+	fs := active_directory_domain.core.findings with input as object.union(green_fixture, {"ad": {"host_is_domain_controller": "false"}})
+	some f in fs
+	f.stig_id == "AD.0205"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_ad_0205_selector_null if {
+	fs := active_directory_domain.core.findings with input as object.union(green_fixture, {"ad": {"host_is_domain_controller": null}})
+	some f in fs
+	f.stig_id == "AD.0205"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_ad_0205_not_applicable if {
 	fs := active_directory_domain.core.findings with input as object.union(object.union(green_fixture, {"audit_policy": {"Kerberos Service Ticket Operations": "Success"}}), {"ad": {"host_is_domain_controller": false}})
 	some f in fs
@@ -782,6 +811,22 @@ test_r_ad_0270_fail if {
 	f.stig_id == "AD.0270"
 	f.status == "Open"
 	contains(f.detail, "not attested")
+}
+
+test_r_ad_0270_selector_text if {
+	fs := active_directory_domain.core.findings with input as object.union(green_fixture, {"ad": {"domain": {"dns_root": "example.com", "domain_mode": "Windows2016Domain", "expire_ntlm_secrets_on_smart_card": true}, "forest_domains": ["example.com"], "groups": {"Enterprise Admins": [{"name": "ea-admin", "sam_account_name": "ea-admin", "sid": "S-1-5-21-1-2-3-1101", "object_class": "user", "domain": "example.com", "account_not_delegated": true}], "Domain Admins": [{"name": "da-admin", "sam_account_name": "da-admin", "sid": "S-1-5-21-1-2-3-1102", "object_class": "user", "domain": "example.com", "account_not_delegated": true}], "Schema Admins": [], "Administrators": [{"name": "ea-admin", "sam_account_name": "ea-admin", "sid": "S-1-5-21-1-2-3-1101", "object_class": "user", "domain": "example.com", "account_not_delegated": true}, {"name": "da-admin", "sam_account_name": "da-admin", "sid": "S-1-5-21-1-2-3-1102", "object_class": "user", "domain": "example.com", "account_not_delegated": true}, {"name": "breakglass", "sam_account_name": "breakglass", "sid": "S-1-5-21-1-2-3-1199", "object_class": "user", "domain": "example.com", "account_not_delegated": true}], "Account Operators": [], "Backup Operators": [], "Server Operators": [], "Print Operators": [], "Protected Users": [{"name": "ea-admin", "sam_account_name": "ea-admin", "sid": "S-1-5-21-1-2-3-1101", "object_class": "user", "domain": "example.com", "account_not_delegated": true}, {"name": "da-admin", "sam_account_name": "da-admin", "sid": "S-1-5-21-1-2-3-1102", "object_class": "user", "domain": "example.com", "account_not_delegated": true}], "Pre-Windows 2000 Compatible Access": [{"name": "Authenticated Users", "sam_account_name": "Authenticated Users", "sid": "S-1-5-11", "object_class": "foreignSecurityPrincipal", "domain": "example.com"}], "Incoming Forest Trust Builders": [], "Group Policy Creator Owners": [{"name": "da-admin", "sam_account_name": "da-admin", "sid": "S-1-5-21-1-2-3-1102", "object_class": "user", "domain": "example.com", "account_not_delegated": true}], "Member Server Admins": [{"name": "srv-admin", "sam_account_name": "srv-admin", "sid": "S-1-5-21-1-2-3-1103", "object_class": "user", "domain": "example.com", "account_not_delegated": true}], "Workstation Admins": [{"name": "wks-admin", "sam_account_name": "wks-admin", "sid": "S-1-5-21-1-2-3-1104", "object_class": "user", "domain": "example.com", "account_not_delegated": true}]}, "designations": {"member_server_admin_groups": ["Member Server Admins"], "workstation_admin_groups": ["Workstation Admins"], "service_accounts": [], "availability_exclusion": ["breakglass"], "documented_members": {"Incoming Forest Trust Builders": [], "Group Policy Creator Owners": ["da-admin"]}, "same_org_forest_domains": [], "public_facing_servers_present": true, "dcs_span_enclaves": true, "vpn_used_between_enclaves": true, "availability_categorization": "moderate"}, "computers_without_laps": [], "unconstrained_delegation_computers": [], "trusts": [{"name": "partner.example.net", "trust_type": "Forest", "direction": "BiDirectional", "selective_authentication": true, "sid_filtering_enabled": true, "sid_history_disabled": true}], "domain_controllers": [{"name": "dc01", "is_read_only": "false"}, {"name": "dc02", "is_read_only": true}], "sites": [{"name": "Site-A"}, {"name": "Site-B"}], "site_links": [{"name": "A-B", "replication_frequency_minutes": 180, "replication_available_daily": true}], "host_is_domain_controller": true}})
+	some f in fs
+	f.stig_id == "AD.0270"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_ad_0270_selector_null if {
+	fs := active_directory_domain.core.findings with input as object.union(green_fixture, {"ad": {"domain": {"dns_root": "example.com", "domain_mode": "Windows2016Domain", "expire_ntlm_secrets_on_smart_card": true}, "forest_domains": ["example.com"], "groups": {"Enterprise Admins": [{"name": "ea-admin", "sam_account_name": "ea-admin", "sid": "S-1-5-21-1-2-3-1101", "object_class": "user", "domain": "example.com", "account_not_delegated": true}], "Domain Admins": [{"name": "da-admin", "sam_account_name": "da-admin", "sid": "S-1-5-21-1-2-3-1102", "object_class": "user", "domain": "example.com", "account_not_delegated": true}], "Schema Admins": [], "Administrators": [{"name": "ea-admin", "sam_account_name": "ea-admin", "sid": "S-1-5-21-1-2-3-1101", "object_class": "user", "domain": "example.com", "account_not_delegated": true}, {"name": "da-admin", "sam_account_name": "da-admin", "sid": "S-1-5-21-1-2-3-1102", "object_class": "user", "domain": "example.com", "account_not_delegated": true}, {"name": "breakglass", "sam_account_name": "breakglass", "sid": "S-1-5-21-1-2-3-1199", "object_class": "user", "domain": "example.com", "account_not_delegated": true}], "Account Operators": [], "Backup Operators": [], "Server Operators": [], "Print Operators": [], "Protected Users": [{"name": "ea-admin", "sam_account_name": "ea-admin", "sid": "S-1-5-21-1-2-3-1101", "object_class": "user", "domain": "example.com", "account_not_delegated": true}, {"name": "da-admin", "sam_account_name": "da-admin", "sid": "S-1-5-21-1-2-3-1102", "object_class": "user", "domain": "example.com", "account_not_delegated": true}], "Pre-Windows 2000 Compatible Access": [{"name": "Authenticated Users", "sam_account_name": "Authenticated Users", "sid": "S-1-5-11", "object_class": "foreignSecurityPrincipal", "domain": "example.com"}], "Incoming Forest Trust Builders": [], "Group Policy Creator Owners": [{"name": "da-admin", "sam_account_name": "da-admin", "sid": "S-1-5-21-1-2-3-1102", "object_class": "user", "domain": "example.com", "account_not_delegated": true}], "Member Server Admins": [{"name": "srv-admin", "sam_account_name": "srv-admin", "sid": "S-1-5-21-1-2-3-1103", "object_class": "user", "domain": "example.com", "account_not_delegated": true}], "Workstation Admins": [{"name": "wks-admin", "sam_account_name": "wks-admin", "sid": "S-1-5-21-1-2-3-1104", "object_class": "user", "domain": "example.com", "account_not_delegated": true}]}, "designations": {"member_server_admin_groups": ["Member Server Admins"], "workstation_admin_groups": ["Workstation Admins"], "service_accounts": [], "availability_exclusion": ["breakglass"], "documented_members": {"Incoming Forest Trust Builders": [], "Group Policy Creator Owners": ["da-admin"]}, "same_org_forest_domains": [], "public_facing_servers_present": true, "dcs_span_enclaves": true, "vpn_used_between_enclaves": true, "availability_categorization": "moderate"}, "computers_without_laps": [], "unconstrained_delegation_computers": [], "trusts": [{"name": "partner.example.net", "trust_type": "Forest", "direction": "BiDirectional", "selective_authentication": true, "sid_filtering_enabled": true, "sid_history_disabled": true}], "domain_controllers": [{"name": "dc01", "is_read_only": null}, {"name": "dc02", "is_read_only": true}], "sites": [{"name": "Site-A"}, {"name": "Site-B"}], "site_links": [{"name": "A-B", "replication_frequency_minutes": 180, "replication_available_daily": true}], "host_is_domain_controller": true}})
+	some f in fs
+	f.stig_id == "AD.0270"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
 }
 
 test_r_ad_0270_not_applicable if {
@@ -881,6 +926,22 @@ test_r_ds00_1140_ad_fail if {
 	contains(f.detail, "not attested")
 }
 
+test_r_ds00_1140_ad_selector_text if {
+	fs := active_directory_domain.core.findings with input as object.union(green_fixture, {"ad": {"designations": {"dcs_span_enclaves": "false"}}})
+	some f in fs
+	f.stig_id == "DS00.1140_AD"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_ds00_1140_ad_selector_null if {
+	fs := active_directory_domain.core.findings with input as object.union(green_fixture, {"ad": {"designations": {"dcs_span_enclaves": null}}})
+	some f in fs
+	f.stig_id == "DS00.1140_AD"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_ds00_1140_ad_not_applicable if {
 	fs := active_directory_domain.core.findings with input as object.union(object.union(green_fixture, {"attest": {"cross_enclave_directory_traffic_vpn": false}}), {"ad": {"designations": {"dcs_span_enclaves": false}}})
 	some f in fs
@@ -954,6 +1015,22 @@ test_r_ds00_4140_ad_fail if {
 	f.stig_id == "DS00.4140_AD"
 	f.status == "Open"
 	contains(f.detail, "not attested")
+}
+
+test_r_ds00_4140_ad_selector_text if {
+	fs := active_directory_domain.core.findings with input as object.union(green_fixture, {"ad": {"designations": {"dcs_span_enclaves": "false"}}})
+	some f in fs
+	f.stig_id == "DS00.4140_AD"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_ds00_4140_ad_selector_null if {
+	fs := active_directory_domain.core.findings with input as object.union(green_fixture, {"ad": {"designations": {"dcs_span_enclaves": null}}})
+	some f in fs
+	f.stig_id == "DS00.4140_AD"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
 }
 
 test_r_ds00_4140_ad_not_applicable if {

@@ -5,15 +5,6 @@
 #   framework: stig_active_directory_forest
 #   source: disa
 #   domains: [windows, identity]
-#   coverage:
-#     checks: 7
-#     cited: 7
-#     density: section
-#     basis: role
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.active_directory_forest.core
 
 # DISA STIG — Active Directory Forest Security Technical Implementation Guide
@@ -308,10 +299,20 @@ finding_r_ad_0230 := {
 # AD.0295 | V-243504 | CAT II | machine+attestation
 missing_r_ad_0295 := [concat(".", p) | some p in [["w32time", "type"], ["w32time", "ntp_server"], ["ad_forest", "approved_time_sources"], ["ad_forest", "host_is_root_pdc_emulator"]]; not _collected(p)]
 
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_ad_0295 := [concat(".", p) | some p in [["ad_forest", "host_is_root_pdc_emulator"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_ad_0295 if {
+	count([p | some p in [["ad_forest", "host_is_root_pdc_emulator"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_ad_0295) == 0
+}
+
 default r_ad_0295 := false
 
 r_ad_0295 if {
 	count(missing_r_ad_0295) == 0
+	count(untyped_r_ad_0295) == 0
 	input.w32time.type == "NTP"
 	count(_ntp_servers(input.w32time.ntp_server)) > 0
 	every s in _ntp_servers(input.w32time.ntp_server) {
@@ -321,12 +322,14 @@ r_ad_0295 if {
 
 r_ad_0295 if {
 	count(missing_r_ad_0295) == 0
+	count(untyped_r_ad_0295) == 0
 	input.attest.alternate_time_sync_tool_dod_source == true
 }
 
 default na_r_ad_0295 := false
 
 na_r_ad_0295 if {
+	selectors_ok_r_ad_0295
 	input.ad_forest.host_is_root_pdc_emulator == false
 }
 
@@ -354,9 +357,16 @@ detail_r_ad_0295 := sprintf("%s: evidence missing — %s not collected", ["AD.02
 	count(missing_r_ad_0295) > 0
 }
 
+detail_r_ad_0295 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["AD.0295", concat(", ", untyped_r_ad_0295)]) if {
+	not na_r_ad_0295
+	count(missing_r_ad_0295) == 0
+	count(untyped_r_ad_0295) > 0
+}
+
 detail_r_ad_0295 := "AD.0295: check failed — forest-root PDC Emulator: NtpClient Type must be \"NTP\" and every NtpServer an approved external DoD time source (or input.attest.alternate_time_sync_tool_dod_source: an alternate time synchronization tool is enabled and synchronizes with an external DoD time source)" if {
 	not na_r_ad_0295
 	count(missing_r_ad_0295) == 0
+	count(untyped_r_ad_0295) == 0
 	not r_ad_0295
 }
 
@@ -373,10 +383,20 @@ finding_r_ad_0295 := {
 # AD.3145_AD | V-269098 | CAT I | machine
 missing_r_ad_3145_ad := [concat(".", p) | some p in [["adcs", "templates"], ["adcs", "installed"], ["collection_status", "adcs_templates"]]; not _collected(p)]
 
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_ad_3145_ad := [concat(".", p) | some p in [["adcs", "installed"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_ad_3145_ad if {
+	count([p | some p in [["adcs", "installed"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_ad_3145_ad) == 0
+}
+
 default r_ad_3145_ad := false
 
 r_ad_3145_ad if {
 	count(missing_r_ad_3145_ad) == 0
+	count(untyped_r_ad_3145_ad) == 0
 	is_array(input.adcs.templates)
 	input.collection_status.adcs_templates == "ok"
 	every t in input.adcs.templates {
@@ -387,6 +407,7 @@ r_ad_3145_ad if {
 default na_r_ad_3145_ad := false
 
 na_r_ad_3145_ad if {
+	selectors_ok_r_ad_3145_ad
 	input.adcs.installed == false
 }
 
@@ -414,9 +435,16 @@ detail_r_ad_3145_ad := sprintf("%s: evidence missing — %s not collected", ["AD
 	count(missing_r_ad_3145_ad) > 0
 }
 
+detail_r_ad_3145_ad := sprintf("%s: evidence invalid — %s must be boolean true or false", ["AD.3145_AD", concat(", ", untyped_r_ad_3145_ad)]) if {
+	not na_r_ad_3145_ad
+	count(missing_r_ad_3145_ad) == 0
+	count(untyped_r_ad_3145_ad) > 0
+}
+
 detail_r_ad_3145_ad := "AD.3145_AD: check failed — every certificate template that lets the requester supply the subject name must require CA certificate manager approval" if {
 	not na_r_ad_3145_ad
 	count(missing_r_ad_3145_ad) == 0
+	count(untyped_r_ad_3145_ad) == 0
 	not r_ad_3145_ad
 }
 
@@ -431,18 +459,29 @@ finding_r_ad_3145_ad := {
 }
 
 # AD.3150_AD | V-269099 | CAT I | attestation
-missing_r_ad_3150_ad := []
+missing_r_ad_3150_ad := [concat(".", p) | some p in [["adcs", "installed"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_ad_3150_ad := [concat(".", p) | some p in [["adcs", "installed"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_ad_3150_ad if {
+	count([p | some p in [["adcs", "installed"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_ad_3150_ad) == 0
+}
 
 default r_ad_3150_ad := false
 
 r_ad_3150_ad if {
 	count(missing_r_ad_3150_ad) == 0
+	count(untyped_r_ad_3150_ad) == 0
 	input.attest.adcs_managed_from_tier0_paw == true
 }
 
 default na_r_ad_3150_ad := false
 
 na_r_ad_3150_ad if {
+	selectors_ok_r_ad_3150_ad
 	input.adcs.installed == false
 }
 
@@ -470,9 +509,16 @@ detail_r_ad_3150_ad := sprintf("%s: evidence missing — %s not collected", ["AD
 	count(missing_r_ad_3150_ad) > 0
 }
 
+detail_r_ad_3150_ad := sprintf("%s: evidence invalid — %s must be boolean true or false", ["AD.3150_AD", concat(", ", untyped_r_ad_3150_ad)]) if {
+	not na_r_ad_3150_ad
+	count(missing_r_ad_3150_ad) == 0
+	count(untyped_r_ad_3150_ad) > 0
+}
+
 detail_r_ad_3150_ad := "AD.3150_AD: not attested — input.attest.adcs_managed_from_tier0_paw must be true (one or more tier 0 PAWs are set aside for AD CS management with a dedicated AD CS admin account)" if {
 	not na_r_ad_3150_ad
 	count(missing_r_ad_3150_ad) == 0
+	count(untyped_r_ad_3150_ad) == 0
 	not r_ad_3150_ad
 }
 

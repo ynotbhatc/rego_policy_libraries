@@ -9,9 +9,6 @@ import data.stig.windows_server_dns
 # Not Applicable clause, plus empty-input fail-closed and per-object probes.
 
 green_fixture := {
-	"system_info": {
-		"hostname": "ns1.example.com",
-	},
 	"dns": {
 		"server": {
 			"recursion_enabled": true,
@@ -286,6 +283,13 @@ green_fixture := {
 	},
 }
 
+# the green fixture where r_wdns_22_000009 applies
+applicable_r_wdns_22_000009 := object.union(green_fixture, {"dns": {"server": {"forwarders": [], "recursion_enabled": false}}})
+
+test_applicable_fixtures_fully_compliant if {
+	data.stig.windows_server_dns.stig_assessment.summary.fully_compliant with input as applicable_r_wdns_22_000009
+}
+
 test_report_wellformed_on_empty_input if {
 	report := windows_server_dns.stig_assessment with input as {}
 	is_object(report)
@@ -396,6 +400,22 @@ test_r_wdns_22_000003_fail if {
 	contains(f.detail, "not attested")
 }
 
+test_r_wdns_22_000003_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"all_zone_name_servers_are_dcs": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000003"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000003_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"all_zone_name_servers_are_dcs": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000003"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000003_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"attest": {"dns_identity_validation_errors_notified": false}}), {"dns": {"zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}], "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": true, "non_ad_secondaries": true}}})
 	some f in fs
@@ -472,6 +492,22 @@ test_r_wdns_22_000007_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000007_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000007"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000007_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000007"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000007_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": true, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 336, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -492,6 +528,22 @@ test_r_wdns_22_000008_fail if {
 	f.stig_id == "WDNS-22-000008"
 	f.status == "Open"
 	contains(f.detail, "not attested")
+}
+
+test_r_wdns_22_000008_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"all_dns_servers_ad_integrated": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000008"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000008_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"all_dns_servers_ad_integrated": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000008"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
 }
 
 test_r_wdns_22_000008_not_applicable if {
@@ -518,6 +570,22 @@ test_r_wdns_22_000009_fail if {
 
 test_r_wdns_22_000009_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(object.union(green_fixture, {"dns": {"server": {"forwarders": [], "recursion_enabled": false}}}), ["dns/server/recursion_enabled"])
+	some f in fs
+	f.stig_id == "WDNS-22-000009"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000009_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"forwarders": [], "recursion_enabled": false}}}), {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000009"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000009_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"forwarders": [], "recursion_enabled": false}}}), {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000009"
 	f.status == "Open"
@@ -554,6 +622,22 @@ test_r_wdns_22_000010_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000010_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000010"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000010_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000010"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000010_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"use_root_hint": true}}}), {"dns": {"server": {"forwarders": []}}})
 	some f in fs
@@ -578,6 +662,22 @@ test_r_wdns_22_000011_fail if {
 
 test_r_wdns_22_000011_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/server/enable_dnssec"])
+	some f in fs
+	f.stig_id == "WDNS-22-000011"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000011_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"sinkhole_not_authoritative": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000011"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000011_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"sinkhole_not_authoritative": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000011"
 	f.status == "Open"
@@ -614,6 +714,22 @@ test_r_wdns_22_000013_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000013_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000013"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000013_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000013"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000013_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": false, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -638,6 +754,22 @@ test_r_wdns_22_000014_fail if {
 
 test_r_wdns_22_000014_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/zones"])
+	some f in fs
+	f.stig_id == "WDNS-22-000014"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000014_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000014"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000014_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000014"
 	f.status == "Open"
@@ -674,6 +806,22 @@ test_r_wdns_22_000015_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000015_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000015"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000015_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000015"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000015_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "RRSIG", "DNSKEY"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": true, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -704,6 +852,22 @@ test_r_wdns_22_000016_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000016_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"caching_only": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000016"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000016_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"caching_only": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000016"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000016_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": true, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": false}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"caching_only": true}}})
 	some f in fs
@@ -724,6 +888,22 @@ test_r_wdns_22_000017_fail if {
 	f.stig_id == "WDNS-22-000017"
 	f.status == "Open"
 	contains(f.detail, "not attested")
+}
+
+test_r_wdns_22_000017_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"all_dns_servers_ad_integrated": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000017"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000017_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"all_dns_servers_ad_integrated": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000017"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
 }
 
 test_r_wdns_22_000017_not_applicable if {
@@ -786,6 +966,22 @@ test_r_wdns_22_000019_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000019_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000019"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000019_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000019"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000019_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "NSEC3"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": true, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -810,6 +1006,22 @@ test_r_wdns_22_000020_fail if {
 
 test_r_wdns_22_000020_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/zones"])
+	some f in fs
+	f.stig_id == "WDNS-22-000020"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000020_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000020"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000020_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000020"
 	f.status == "Open"
@@ -930,6 +1142,22 @@ test_r_wdns_22_000027_fail if {
 
 test_r_wdns_22_000027_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/server/root_hints"])
+	some f in fs
+	f.stig_id == "WDNS-22-000027"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000027_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000027"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000027_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000027"
 	f.status == "Open"
@@ -1087,6 +1315,22 @@ test_r_wdns_22_000037_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000037_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"non_ad_secondaries": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000037"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000037_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"non_ad_secondaries": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000037"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000037_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferAnyServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": true, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}], "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": false}}})
 	some f in fs
@@ -1111,6 +1355,22 @@ test_r_wdns_22_000038_fail if {
 
 test_r_wdns_22_000038_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/zones"])
+	some f in fs
+	f.stig_id == "WDNS-22-000038"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000038_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000038"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000038_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000038"
 	f.status == "Open"
@@ -1147,6 +1407,22 @@ test_r_wdns_22_000039_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000039_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000039"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000039_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000039"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000039_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": true, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Users", "access_type": "Allow", "rights": "Modify, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"crypto_keys_folder_exists": false}})
 	some f in fs
@@ -1177,6 +1453,22 @@ test_r_wdns_22_000040_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000040_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000040"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000040_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000040"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000040_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": true, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\RSA", "owner": "BUILTIN\\Administrators"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"crypto_folder_exists": false}})
 	some f in fs
@@ -1199,6 +1491,22 @@ test_r_wdns_22_000042_fail if {
 	contains(f.detail, "not attested")
 }
 
+test_r_wdns_22_000042_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000042"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000042_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000042"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000042_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"attest": {"zsk_private_key_only_on_dynamic_update_server": false}}), {"dns": {"environment": {"caching_only": true}}})
 	some f in fs
@@ -1219,6 +1527,22 @@ test_r_wdns_22_000043_fail if {
 	f.stig_id == "WDNS-22-000043"
 	f.status == "Open"
 	contains(f.detail, "not attested")
+}
+
+test_r_wdns_22_000043_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000043"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000043_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000043"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
 }
 
 test_r_wdns_22_000043_not_applicable if {
@@ -1251,6 +1575,22 @@ test_r_wdns_22_000044_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000044_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000044"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000044_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000044"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000044_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": true, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-11-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -1275,6 +1615,22 @@ test_r_wdns_22_000045_fail if {
 
 test_r_wdns_22_000045_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/zones"])
+	some f in fs
+	f.stig_id == "WDNS-22-000045"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000045_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000045"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000045_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000045"
 	f.status == "Open"
@@ -1334,6 +1690,22 @@ test_r_wdns_22_000047_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000047_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000047"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000047_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000047"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000047_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": false, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -1358,6 +1730,22 @@ test_r_wdns_22_000048_fail if {
 
 test_r_wdns_22_000048_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/zones"])
+	some f in fs
+	f.stig_id == "WDNS-22-000048"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000048_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000048"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000048_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000048"
 	f.status == "Open"
@@ -1417,6 +1805,22 @@ test_r_wdns_22_000050_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000050_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000050"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000050_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000050"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000050_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": false, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -1441,6 +1845,22 @@ test_r_wdns_22_000051_fail if {
 
 test_r_wdns_22_000051_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/zones"])
+	some f in fs
+	f.stig_id == "WDNS-22-000051"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000051_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000051"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000051_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000051"
 	f.status == "Open"
@@ -1477,6 +1897,22 @@ test_r_wdns_22_000052_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000052_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000052"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000052_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000052"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000052_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "RRSIG"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": true, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -1501,6 +1937,22 @@ test_r_wdns_22_000053_fail if {
 
 test_r_wdns_22_000053_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/nrpt_policies"])
+	some f in fs
+	f.stig_id == "WDNS-22-000053"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000053_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000053"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000053_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000053"
 	f.status == "Open"
@@ -1537,6 +1989,22 @@ test_r_wdns_22_000054_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000054_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000054"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000054_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000054"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000054_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": true, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": [], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -1561,6 +2029,22 @@ test_r_wdns_22_000055_fail if {
 
 test_r_wdns_22_000055_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/zones"])
+	some f in fs
+	f.stig_id == "WDNS-22-000055"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000055_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000055"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000055_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000055"
 	f.status == "Open"
@@ -1597,6 +2081,22 @@ test_r_wdns_22_000056_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000056_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000056"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000056_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000056"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000056_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": true, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true, false], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -1621,6 +2121,22 @@ test_r_wdns_22_000057_fail if {
 
 test_r_wdns_22_000057_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/zones"])
+	some f in fs
+	f.stig_id == "WDNS-22-000057"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000057_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000057"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000057_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000057"
 	f.status == "Open"
@@ -1657,6 +2173,22 @@ test_r_wdns_22_000058_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000058_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000058"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000058_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000058"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000058_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": false, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -1687,6 +2219,22 @@ test_r_wdns_22_000059_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000059_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000059"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000059_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000059"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000059_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": false, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -1711,6 +2259,22 @@ test_r_wdns_22_000060_fail if {
 
 test_r_wdns_22_000060_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/zones"])
+	some f in fs
+	f.stig_id == "WDNS-22-000060"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000060_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000060"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000060_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000060"
 	f.status == "Open"
@@ -1777,6 +2341,22 @@ test_r_wdns_22_000062_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000062_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000062"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000062_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000062"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000062_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": false, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -1801,6 +2381,22 @@ test_r_wdns_22_000063_fail if {
 
 test_r_wdns_22_000063_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/zones"])
+	some f in fs
+	f.stig_id == "WDNS-22-000063"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000063_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000063"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000063_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000063"
 	f.status == "Open"
@@ -1837,6 +2433,22 @@ test_r_wdns_22_000064_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000064_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"caching_only": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000064"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000064_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"caching_only": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000064"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000064_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": true, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Unknown CA"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}})
 	some f in fs
@@ -1857,6 +2469,22 @@ test_r_wdns_22_000065_fail if {
 	f.stig_id == "WDNS-22-000065"
 	f.status == "Open"
 	contains(f.detail, "not attested")
+}
+
+test_r_wdns_22_000065_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000065"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000065_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000065"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
 }
 
 test_r_wdns_22_000065_not_applicable if {
@@ -1934,6 +2562,22 @@ test_r_wdns_22_000068_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000068_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"non_ad_secondaries": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000068"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000068_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"non_ad_secondaries": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000068"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000068_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": true, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}], "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": false}}})
 	some f in fs
@@ -1958,6 +2602,22 @@ test_r_wdns_22_000069_fail if {
 
 test_r_wdns_22_000069_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/zones"])
+	some f in fs
+	f.stig_id == "WDNS-22-000069"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000069_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000069"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000069_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000069"
 	f.status == "Open"
@@ -1994,6 +2654,22 @@ test_r_wdns_22_000070_evidence_missing if {
 	contains(f.detail, "evidence missing")
 }
 
+test_r_wdns_22_000070_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000070"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000070_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000070"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000070_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"server": {"recursion_enabled": true, "forwarders": ["192.0.2.53"], "use_root_hint": false, "root_hints": [], "event_log_level": 4, "enable_version_query": 0, "enable_dnssec": 1, "rrl_mode": "Enable"}, "zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": false, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}], "trust_anchors": [{"zone": "ext.example.com", "type": "DNSKEY"}, {"zone": "ext.example.com", "type": "DNSKEY"}], "nrpt_policies": [{"namespace": ".example.com", "dnssec_validation_required": true}], "ipsec_rules": [{"name": "DNS-TCP-53", "protocol": "TCP", "local_ports": ["53"], "inbound_security": "Request", "outbound_security": "Request", "signing_algorithm": "RSA", "first_auth_methods": [{"method": "MachineCert", "ca_issuer": "CN=Example Issuing CA, DC=example, DC=com"}], "remote_addresses": ["192.0.2.10", "192.0.2.11"]}], "log_acl": [{"identity": "NT SERVICE\\EventLog", "access_type": "Allow", "rights": "FullControl"}, {"identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}], "crypto_keys_folder_exists": true, "crypto_keys_acl": [{"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "NT AUTHORITY\\SYSTEM", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "BUILTIN\\Administrators", "access_type": "Allow", "rights": "FullControl"}, {"path": "C:\\ProgramData\\Microsoft\\Crypto\\Keys", "identity": "Everyone", "access_type": "Allow", "rights": "Read, Synchronize"}], "crypto_folder_exists": true, "crypto_owners": [{"path": "C:\\ProgramData\\Microsoft\\Crypto", "owner": "NT AUTHORITY\\SYSTEM"}], "service_account": "LocalSystem", "environment": {"classified": false, "caching_only": false, "caching_server": true, "sinkhole_not_authoritative": false, "all_dns_servers_ad_integrated": false, "all_zone_name_servers_are_dcs": false, "non_ad_secondaries": true}, "designations": {"internal_root_servers": [], "auditors_group": "Auditors", "security_log_app_accounts": [], "dns_server_ips": ["192.0.2.10", "192.0.2.11"], "internal_ca": "CN=Example Issuing CA, DC=example, DC=com"}}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -2018,6 +2694,22 @@ test_r_wdns_22_000071_fail if {
 
 test_r_wdns_22_000071_evidence_missing if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/zones"])
+	some f in fs
+	f.stig_id == "WDNS-22-000071"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
+test_r_wdns_22_000071_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000071"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000071_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
 	some f in fs
 	f.stig_id == "WDNS-22-000071"
 	f.status == "Open"
@@ -2242,6 +2934,22 @@ test_r_wdns_22_000081_fail if {
 	contains(f.detail, "not attested")
 }
 
+test_r_wdns_22_000081_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000081"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000081_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000081"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
+}
+
 test_r_wdns_22_000081_not_applicable if {
 	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"attest": {"dnssec_tsig_breakage_notified": false}}), {"dns": {"environment": {"classified": true}}})
 	some f in fs
@@ -2262,6 +2970,22 @@ test_r_wdns_22_000090_fail if {
 	f.stig_id == "WDNS-22-000090"
 	f.status == "Open"
 	contains(f.detail, "not attested")
+}
+
+test_r_wdns_22_000090_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": false, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}]}}), {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000090"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000090_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(object.union(green_fixture, {"dns": {"zones": [{"name": "example.com", "zone_type": "Primary", "is_ds_integrated": true, "is_auto_created": false, "dynamic_update": "Secure", "secure_secondaries": "NoTransfer", "notify": "NoNotify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "SRV"], "aaaa_addresses": [], "rrsig_query_ok": false, "ns_checks": [{"server": "dc01.example.com", "responded": true, "authoritative": true}]}, {"name": "ext.example.com", "zone_type": "Primary", "is_ds_integrated": false, "is_auto_created": false, "dynamic_update": "None", "secure_secondaries": "TransferToZoneNameServer", "notify": "Notify", "wins_lookup": false, "rr_types": ["SOA", "NS", "A", "AAAA", "RRSIG", "DNSKEY", "NSEC3", "NSEC3PARAM", "DS"], "aaaa_addresses": ["2001:db8::10"], "rrsig_query_ok": false, "soa_serial": 2026120501, "ns_soa_serials": [{"server": "ns2.example.com", "serial": 2026120501}], "ns_checks": [{"server": "ns1.example.com", "responded": true, "authoritative": true}, {"server": "ns2.example.com", "responded": true, "authoritative": true}], "delegated_children": ["corp.ext.example.com"], "ds_owners": ["corp.ext.example.com"], "dnssec": {"ds_validity_hours": 168, "ksk_dnskey_validity_hours": 168, "zsk_dnskey_validity_hours": 168, "algorithms": ["RsaSha256"], "ksk_auto_rollover": [true], "nsec3param_inception": "2026-12-01T00:00:00Z", "dnskey_inception": "2026-12-01T00:00:00Z"}}]}}), {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000090"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
 }
 
 test_r_wdns_22_000090_not_applicable if {
@@ -2299,6 +3023,22 @@ test_r_wdns_22_000107_fail if {
 	f.stig_id == "WDNS-22-000107"
 	f.status == "Open"
 	contains(f.detail, "not attested")
+}
+
+test_r_wdns_22_000107_selector_text if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": "false"}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000107"
+	f.status == "Open"
+	contains(f.detail, "evidence invalid")
+}
+
+test_r_wdns_22_000107_selector_null if {
+	fs := windows_server_dns.core.findings with input as object.union(green_fixture, {"dns": {"environment": {"classified": null}}})
+	some f in fs
+	f.stig_id == "WDNS-22-000107"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
 }
 
 test_r_wdns_22_000107_not_applicable if {
@@ -2409,7 +3149,8 @@ test_probe_07_r_wdns_22_000013 if {
 	fs := windows_server_dns.core.findings with input as json.remove(green_fixture, ["dns/environment/classified"])
 	some f in fs
 	f.stig_id == "WDNS-22-000013"
-	f.status == "Not_a_Finding"
+	f.status == "Open"
+	contains(f.detail, "evidence missing")
 }
 
 test_probe_08_r_wdns_22_000013 if {

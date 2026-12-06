@@ -5,15 +5,6 @@
 #   framework: stig_windows_server_dns
 #   source: disa
 #   domains: [windows, network]
-#   coverage:
-#     checks: 80
-#     cited: 80
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.windows_server_dns.core
 
 # DISA STIG — Microsoft Windows Server Domain Name System (DNS) Security Technical Implementation Guide
@@ -373,18 +364,29 @@ finding_r_wdns_22_000002 := {
 }
 
 # WDNS-22-000003 | V-259336 | CAT II | attestation
-missing_r_wdns_22_000003 := []
+missing_r_wdns_22_000003 := [concat(".", p) | some p in [["dns", "environment", "all_zone_name_servers_are_dcs"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000003 := [concat(".", p) | some p in [["dns", "environment", "all_zone_name_servers_are_dcs"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000003 if {
+	count([p | some p in [["dns", "environment", "all_zone_name_servers_are_dcs"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000003) == 0
+}
 
 default r_wdns_22_000003 := false
 
 r_wdns_22_000003 if {
 	count(missing_r_wdns_22_000003) == 0
+	count(untyped_r_wdns_22_000003) == 0
 	input.attest.dns_identity_validation_errors_notified == true
 }
 
 default na_r_wdns_22_000003 := false
 
 na_r_wdns_22_000003 if {
+	selectors_ok_r_wdns_22_000003
 	_only_ad
 	input.dns.environment.all_zone_name_servers_are_dcs == true
 }
@@ -413,9 +415,16 @@ detail_r_wdns_22_000003 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000003) > 0
 }
 
+detail_r_wdns_22_000003 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000003", concat(", ", untyped_r_wdns_22_000003)]) if {
+	not na_r_wdns_22_000003
+	count(missing_r_wdns_22_000003) == 0
+	count(untyped_r_wdns_22_000003) > 0
+}
+
 detail_r_wdns_22_000003 := "WDNS-22-000003: not attested — input.attest.dns_identity_validation_errors_notified must be true (a third-party event monitoring system notifies the administrator, or a documented procedure requires daily DNS log review)" if {
 	not na_r_wdns_22_000003
 	count(missing_r_wdns_22_000003) == 0
+	count(untyped_r_wdns_22_000003) == 0
 	not r_wdns_22_000003
 }
 
@@ -541,7 +550,16 @@ finding_r_wdns_22_000006 := {
 }
 
 # WDNS-22-000007 | V-259339 | CAT II | machine
-missing_r_wdns_22_000007 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000007 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000007 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000007 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000007) == 0
+}
 
 default r_wdns_22_000007 := false
 
@@ -559,6 +577,7 @@ default bad_r_wdns_22_000007 := []
 
 r_wdns_22_000007 if {
 	count(missing_r_wdns_22_000007) == 0
+	count(untyped_r_wdns_22_000007) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000007) == 0
@@ -567,10 +586,12 @@ r_wdns_22_000007 if {
 default na_r_wdns_22_000007 := false
 
 na_r_wdns_22_000007 if {
+	selectors_ok_r_wdns_22_000007
 	_only_ad
 }
 
 na_r_wdns_22_000007 if {
+	selectors_ok_r_wdns_22_000007
 	_classified
 }
 
@@ -598,9 +619,16 @@ detail_r_wdns_22_000007 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000007) > 0
 }
 
+detail_r_wdns_22_000007 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000007", concat(", ", untyped_r_wdns_22_000007)]) if {
+	not na_r_wdns_22_000007
+	count(missing_r_wdns_22_000007) == 0
+	count(untyped_r_wdns_22_000007) > 0
+}
+
 detail_r_wdns_22_000007 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000007", "the DS RRSIG validity period of every file-backed zone must be 48 to 168 hours", concat(", ", bad_r_wdns_22_000007)]) if {
 	not na_r_wdns_22_000007
 	count(missing_r_wdns_22_000007) == 0
+	count(untyped_r_wdns_22_000007) == 0
 	not r_wdns_22_000007
 	count(bad_r_wdns_22_000007) > 0
 }
@@ -608,6 +636,7 @@ detail_r_wdns_22_000007 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000007 := "WDNS-22-000007: check failed — the DS RRSIG validity period of every file-backed zone must be 48 to 168 hours" if {
 	not na_r_wdns_22_000007
 	count(missing_r_wdns_22_000007) == 0
+	count(untyped_r_wdns_22_000007) == 0
 	not r_wdns_22_000007
 	count(bad_r_wdns_22_000007) == 0
 }
@@ -623,18 +652,29 @@ finding_r_wdns_22_000007 := {
 }
 
 # WDNS-22-000008 | V-259340 | CAT II | attestation
-missing_r_wdns_22_000008 := []
+missing_r_wdns_22_000008 := [concat(".", p) | some p in [["dns", "environment", "all_dns_servers_ad_integrated"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000008 := [concat(".", p) | some p in [["dns", "environment", "all_dns_servers_ad_integrated"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000008 if {
+	count([p | some p in [["dns", "environment", "all_dns_servers_ad_integrated"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000008) == 0
+}
 
 default r_wdns_22_000008 := false
 
 r_wdns_22_000008 if {
 	count(missing_r_wdns_22_000008) == 0
+	count(untyped_r_wdns_22_000008) == 0
 	input.attest.name_servers_geographically_dispersed == true
 }
 
 default na_r_wdns_22_000008 := false
 
 na_r_wdns_22_000008 if {
+	selectors_ok_r_wdns_22_000008
 	input.dns.environment.all_dns_servers_ad_integrated == true
 }
 
@@ -662,9 +702,16 @@ detail_r_wdns_22_000008 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000008) > 0
 }
 
+detail_r_wdns_22_000008 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000008", concat(", ", untyped_r_wdns_22_000008)]) if {
+	not na_r_wdns_22_000008
+	count(missing_r_wdns_22_000008) == 0
+	count(untyped_r_wdns_22_000008) > 0
+}
+
 detail_r_wdns_22_000008 := "WDNS-22-000008: not attested — input.attest.name_servers_geographically_dispersed must be true (authoritative name servers are not in the same building as the primary unless the primary is hidden)" if {
 	not na_r_wdns_22_000008
 	count(missing_r_wdns_22_000008) == 0
+	count(untyped_r_wdns_22_000008) == 0
 	not r_wdns_22_000008
 }
 
@@ -679,23 +726,35 @@ finding_r_wdns_22_000008 := {
 }
 
 # WDNS-22-000009 | V-259341 | CAT II | machine
-missing_r_wdns_22_000009 := [concat(".", p) | some p in [["dns", "server", "recursion_enabled"], ["dns", "server", "forwarders"]]; not _collected(p)]
+missing_r_wdns_22_000009 := [concat(".", p) | some p in [["dns", "server", "recursion_enabled"], ["dns", "server", "forwarders"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000009 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000009 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000009) == 0
+}
 
 default r_wdns_22_000009 := false
 
 r_wdns_22_000009 if {
 	count(missing_r_wdns_22_000009) == 0
+	count(untyped_r_wdns_22_000009) == 0
 	input.dns.server.recursion_enabled == false
 }
 
 default na_r_wdns_22_000009 := false
 
 na_r_wdns_22_000009 if {
+	selectors_ok_r_wdns_22_000009
 	is_array(input.dns.server.forwarders)
 	count(input.dns.server.forwarders) > 0
 }
 
 na_r_wdns_22_000009 if {
+	selectors_ok_r_wdns_22_000009
 	_classified
 }
 
@@ -723,9 +782,16 @@ detail_r_wdns_22_000009 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000009) > 0
 }
 
+detail_r_wdns_22_000009 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000009", concat(", ", untyped_r_wdns_22_000009)]) if {
+	not na_r_wdns_22_000009
+	count(missing_r_wdns_22_000009) == 0
+	count(untyped_r_wdns_22_000009) > 0
+}
+
 detail_r_wdns_22_000009 := "WDNS-22-000009: check failed — \"Disable recursion\" must be selected when forwarders are not enabled and configured" if {
 	not na_r_wdns_22_000009
 	count(missing_r_wdns_22_000009) == 0
+	count(untyped_r_wdns_22_000009) == 0
 	not r_wdns_22_000009
 }
 
@@ -740,12 +806,22 @@ finding_r_wdns_22_000009 := {
 }
 
 # WDNS-22-000010 | V-259342 | CAT II | machine+attestation
-missing_r_wdns_22_000010 := [concat(".", p) | some p in [["dns", "server", "use_root_hint"], ["dns", "server", "forwarders"]]; not _collected(p)]
+missing_r_wdns_22_000010 := [concat(".", p) | some p in [["dns", "server", "use_root_hint"], ["dns", "server", "forwarders"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000010 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000010 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000010) == 0
+}
 
 default r_wdns_22_000010 := false
 
 r_wdns_22_000010 if {
 	count(missing_r_wdns_22_000010) == 0
+	count(untyped_r_wdns_22_000010) == 0
 	input.dns.server.use_root_hint == false
 	input.attest.forwarders_dow_managed_or_ers == true
 }
@@ -753,11 +829,13 @@ r_wdns_22_000010 if {
 default na_r_wdns_22_000010 := false
 
 na_r_wdns_22_000010 if {
+	selectors_ok_r_wdns_22_000010
 	is_array(input.dns.server.forwarders)
 	count(input.dns.server.forwarders) == 0
 }
 
 na_r_wdns_22_000010 if {
+	selectors_ok_r_wdns_22_000010
 	_classified
 }
 
@@ -785,9 +863,16 @@ detail_r_wdns_22_000010 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000010) > 0
 }
 
+detail_r_wdns_22_000010 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000010", concat(", ", untyped_r_wdns_22_000010)]) if {
+	not na_r_wdns_22_000010
+	count(missing_r_wdns_22_000010) == 0
+	count(untyped_r_wdns_22_000010) > 0
+}
+
 detail_r_wdns_22_000010 := "WDNS-22-000010: check failed — \"Use root hints if no forwarders are available\" must not be selected; and input.attest.forwarders_dow_managed_or_ers must be true (every forwarder is a DoW-managed DNS server or the DoW ERS)" if {
 	not na_r_wdns_22_000010
 	count(missing_r_wdns_22_000010) == 0
+	count(untyped_r_wdns_22_000010) == 0
 	not r_wdns_22_000010
 }
 
@@ -802,22 +887,34 @@ finding_r_wdns_22_000010 := {
 }
 
 # WDNS-22-000011 | V-259343 | CAT I | machine
-missing_r_wdns_22_000011 := [concat(".", p) | some p in [["dns", "server", "enable_dnssec"]]; not _collected(p)]
+missing_r_wdns_22_000011 := [concat(".", p) | some p in [["dns", "server", "enable_dnssec"], ["dns", "environment", "sinkhole_not_authoritative"], ["dns", "environment", "caching_server"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000011 := [concat(".", p) | some p in [["dns", "environment", "sinkhole_not_authoritative"], ["dns", "environment", "caching_server"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000011 if {
+	count([p | some p in [["dns", "environment", "sinkhole_not_authoritative"], ["dns", "environment", "caching_server"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000011) == 0
+}
 
 default r_wdns_22_000011 := false
 
 r_wdns_22_000011 if {
 	count(missing_r_wdns_22_000011) == 0
+	count(untyped_r_wdns_22_000011) == 0
 	_num(input.dns.server.enable_dnssec) == 1
 }
 
 default na_r_wdns_22_000011 := false
 
 na_r_wdns_22_000011 if {
+	selectors_ok_r_wdns_22_000011
 	input.dns.environment.sinkhole_not_authoritative == true
 }
 
 na_r_wdns_22_000011 if {
+	selectors_ok_r_wdns_22_000011
 	input.dns.environment.caching_server == false
 }
 
@@ -845,9 +942,16 @@ detail_r_wdns_22_000011 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000011) > 0
 }
 
+detail_r_wdns_22_000011 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000011", concat(", ", untyped_r_wdns_22_000011)]) if {
+	not na_r_wdns_22_000011
+	count(missing_r_wdns_22_000011) == 0
+	count(untyped_r_wdns_22_000011) > 0
+}
+
 detail_r_wdns_22_000011 := "WDNS-22-000011: check failed — the standalone caching DNS server must be DNSSEC aware (EnableDnsSec = 1)" if {
 	not na_r_wdns_22_000011
 	count(missing_r_wdns_22_000011) == 0
+	count(untyped_r_wdns_22_000011) == 0
 	not r_wdns_22_000011
 }
 
@@ -862,7 +966,16 @@ finding_r_wdns_22_000011 := {
 }
 
 # WDNS-22-000013 | V-259344 | CAT II | machine
-missing_r_wdns_22_000013 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000013 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000013 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000013 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000013) == 0
+}
 
 default r_wdns_22_000013 := false
 
@@ -880,6 +993,7 @@ default bad_r_wdns_22_000013 := []
 
 r_wdns_22_000013 if {
 	count(missing_r_wdns_22_000013) == 0
+	count(untyped_r_wdns_22_000013) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000013) == 0
@@ -888,10 +1002,12 @@ r_wdns_22_000013 if {
 default na_r_wdns_22_000013 := false
 
 na_r_wdns_22_000013 if {
+	selectors_ok_r_wdns_22_000013
 	_only_ad
 }
 
 na_r_wdns_22_000013 if {
+	selectors_ok_r_wdns_22_000013
 	_classified
 }
 
@@ -919,9 +1035,16 @@ detail_r_wdns_22_000013 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000013) > 0
 }
 
+detail_r_wdns_22_000013 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000013", concat(", ", untyped_r_wdns_22_000013)]) if {
+	not na_r_wdns_22_000013
+	count(missing_r_wdns_22_000013) == 0
+	count(untyped_r_wdns_22_000013) > 0
+}
+
 detail_r_wdns_22_000013 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000013", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000013)]) if {
 	not na_r_wdns_22_000013
 	count(missing_r_wdns_22_000013) == 0
+	count(untyped_r_wdns_22_000013) == 0
 	not r_wdns_22_000013
 	count(bad_r_wdns_22_000013) > 0
 }
@@ -929,6 +1052,7 @@ detail_r_wdns_22_000013 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000013 := "WDNS-22-000013: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000013
 	count(missing_r_wdns_22_000013) == 0
+	count(untyped_r_wdns_22_000013) == 0
 	not r_wdns_22_000013
 	count(bad_r_wdns_22_000013) == 0
 }
@@ -944,7 +1068,16 @@ finding_r_wdns_22_000013 := {
 }
 
 # WDNS-22-000014 | V-259345 | CAT II | machine
-missing_r_wdns_22_000014 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000014 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000014 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000014 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000014) == 0
+}
 
 default r_wdns_22_000014 := false
 
@@ -963,6 +1096,7 @@ default bad_r_wdns_22_000014 := []
 
 r_wdns_22_000014 if {
 	count(missing_r_wdns_22_000014) == 0
+	count(untyped_r_wdns_22_000014) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000014) == 0
@@ -971,10 +1105,12 @@ r_wdns_22_000014 if {
 default na_r_wdns_22_000014 := false
 
 na_r_wdns_22_000014 if {
+	selectors_ok_r_wdns_22_000014
 	_only_ad
 }
 
 na_r_wdns_22_000014 if {
+	selectors_ok_r_wdns_22_000014
 	_classified
 }
 
@@ -1002,9 +1138,16 @@ detail_r_wdns_22_000014 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000014) > 0
 }
 
+detail_r_wdns_22_000014 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000014", concat(", ", untyped_r_wdns_22_000014)]) if {
+	not na_r_wdns_22_000014
+	count(missing_r_wdns_22_000014) == 0
+	count(untyped_r_wdns_22_000014) > 0
+}
+
 detail_r_wdns_22_000014 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000014", "the KSK and ZSK DNSKEY signature validity period of every file-backed zone must be 48 to 168 hours", concat(", ", bad_r_wdns_22_000014)]) if {
 	not na_r_wdns_22_000014
 	count(missing_r_wdns_22_000014) == 0
+	count(untyped_r_wdns_22_000014) == 0
 	not r_wdns_22_000014
 	count(bad_r_wdns_22_000014) > 0
 }
@@ -1012,6 +1155,7 @@ detail_r_wdns_22_000014 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000014 := "WDNS-22-000014: check failed — the KSK and ZSK DNSKEY signature validity period of every file-backed zone must be 48 to 168 hours" if {
 	not na_r_wdns_22_000014
 	count(missing_r_wdns_22_000014) == 0
+	count(untyped_r_wdns_22_000014) == 0
 	not r_wdns_22_000014
 	count(bad_r_wdns_22_000014) == 0
 }
@@ -1027,7 +1171,16 @@ finding_r_wdns_22_000014 := {
 }
 
 # WDNS-22-000015 | V-259346 | CAT II | machine
-missing_r_wdns_22_000015 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000015 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000015 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000015 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000015) == 0
+}
 
 default r_wdns_22_000015 := false
 
@@ -1045,6 +1198,7 @@ default bad_r_wdns_22_000015 := []
 
 r_wdns_22_000015 if {
 	count(missing_r_wdns_22_000015) == 0
+	count(untyped_r_wdns_22_000015) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000015) == 0
@@ -1053,10 +1207,12 @@ r_wdns_22_000015 if {
 default na_r_wdns_22_000015 := false
 
 na_r_wdns_22_000015 if {
+	selectors_ok_r_wdns_22_000015
 	_only_ad
 }
 
 na_r_wdns_22_000015 if {
+	selectors_ok_r_wdns_22_000015
 	_classified
 }
 
@@ -1084,9 +1240,16 @@ detail_r_wdns_22_000015 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000015) > 0
 }
 
+detail_r_wdns_22_000015 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000015", concat(", ", untyped_r_wdns_22_000015)]) if {
+	not na_r_wdns_22_000015
+	count(missing_r_wdns_22_000015) == 0
+	count(untyped_r_wdns_22_000015) > 0
+}
+
 detail_r_wdns_22_000015 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000015", "NSEC3 records must be returned for every file-backed zone", concat(", ", bad_r_wdns_22_000015)]) if {
 	not na_r_wdns_22_000015
 	count(missing_r_wdns_22_000015) == 0
+	count(untyped_r_wdns_22_000015) == 0
 	not r_wdns_22_000015
 	count(bad_r_wdns_22_000015) > 0
 }
@@ -1094,6 +1257,7 @@ detail_r_wdns_22_000015 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000015 := "WDNS-22-000015: check failed — NSEC3 records must be returned for every file-backed zone" if {
 	not na_r_wdns_22_000015
 	count(missing_r_wdns_22_000015) == 0
+	count(untyped_r_wdns_22_000015) == 0
 	not r_wdns_22_000015
 	count(bad_r_wdns_22_000015) == 0
 }
@@ -1109,7 +1273,16 @@ finding_r_wdns_22_000015 := {
 }
 
 # WDNS-22-000016 | V-259347 | CAT I | machine
-missing_r_wdns_22_000016 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000016 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "caching_only"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000016 := [concat(".", p) | some p in [["dns", "environment", "caching_only"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000016 if {
+	count([p | some p in [["dns", "environment", "caching_only"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000016) == 0
+}
 
 default r_wdns_22_000016 := false
 
@@ -1131,6 +1304,7 @@ default bad_r_wdns_22_000016 := []
 
 r_wdns_22_000016 if {
 	count(missing_r_wdns_22_000016) == 0
+	count(untyped_r_wdns_22_000016) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000016) == 0
@@ -1139,6 +1313,7 @@ r_wdns_22_000016 if {
 default na_r_wdns_22_000016 := false
 
 na_r_wdns_22_000016 if {
+	selectors_ok_r_wdns_22_000016
 	input.dns.environment.caching_only == true
 }
 
@@ -1166,9 +1341,16 @@ detail_r_wdns_22_000016 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000016) > 0
 }
 
+detail_r_wdns_22_000016 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000016", concat(", ", untyped_r_wdns_22_000016)]) if {
+	not na_r_wdns_22_000016
+	count(missing_r_wdns_22_000016) == 0
+	count(untyped_r_wdns_22_000016) > 0
+}
+
 detail_r_wdns_22_000016 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000016", "every NS of every hosted zone must respond with an authoritative answer", concat(", ", bad_r_wdns_22_000016)]) if {
 	not na_r_wdns_22_000016
 	count(missing_r_wdns_22_000016) == 0
+	count(untyped_r_wdns_22_000016) == 0
 	not r_wdns_22_000016
 	count(bad_r_wdns_22_000016) > 0
 }
@@ -1176,6 +1358,7 @@ detail_r_wdns_22_000016 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000016 := "WDNS-22-000016: check failed — every NS of every hosted zone must respond with an authoritative answer" if {
 	not na_r_wdns_22_000016
 	count(missing_r_wdns_22_000016) == 0
+	count(untyped_r_wdns_22_000016) == 0
 	not r_wdns_22_000016
 	count(bad_r_wdns_22_000016) == 0
 }
@@ -1191,18 +1374,29 @@ finding_r_wdns_22_000016 := {
 }
 
 # WDNS-22-000017 | V-259348 | CAT II | attestation
-missing_r_wdns_22_000017 := []
+missing_r_wdns_22_000017 := [concat(".", p) | some p in [["dns", "environment", "all_dns_servers_ad_integrated"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000017 := [concat(".", p) | some p in [["dns", "environment", "all_dns_servers_ad_integrated"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000017 if {
+	count([p | some p in [["dns", "environment", "all_dns_servers_ad_integrated"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000017) == 0
+}
 
 default r_wdns_22_000017 := false
 
 r_wdns_22_000017 if {
 	count(missing_r_wdns_22_000017) == 0
+	count(untyped_r_wdns_22_000017) == 0
 	input.attest.name_servers_on_different_segments == true
 }
 
 default na_r_wdns_22_000017 := false
 
 na_r_wdns_22_000017 if {
+	selectors_ok_r_wdns_22_000017
 	input.dns.environment.all_dns_servers_ad_integrated == true
 }
 
@@ -1230,9 +1424,16 @@ detail_r_wdns_22_000017 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000017) > 0
 }
 
+detail_r_wdns_22_000017 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000017", concat(", ", untyped_r_wdns_22_000017)]) if {
+	not na_r_wdns_22_000017
+	count(missing_r_wdns_22_000017) == 0
+	count(untyped_r_wdns_22_000017) > 0
+}
+
 detail_r_wdns_22_000017 := "WDNS-22-000017: not attested — input.attest.name_servers_on_different_segments must be true (authoritative name servers are not all on one network segment unless the primary is hidden)" if {
 	not na_r_wdns_22_000017
 	count(missing_r_wdns_22_000017) == 0
+	count(untyped_r_wdns_22_000017) == 0
 	not r_wdns_22_000017
 }
 
@@ -1328,7 +1529,16 @@ finding_r_wdns_22_000018 := {
 }
 
 # WDNS-22-000019 | V-259350 | CAT I | machine
-missing_r_wdns_22_000019 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000019 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000019 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000019 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000019) == 0
+}
 
 default r_wdns_22_000019 := false
 
@@ -1348,6 +1558,7 @@ default bad_r_wdns_22_000019 := []
 
 r_wdns_22_000019 if {
 	count(missing_r_wdns_22_000019) == 0
+	count(untyped_r_wdns_22_000019) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000019) == 0
@@ -1356,10 +1567,12 @@ r_wdns_22_000019 if {
 default na_r_wdns_22_000019 := false
 
 na_r_wdns_22_000019 if {
+	selectors_ok_r_wdns_22_000019
 	_only_ad
 }
 
 na_r_wdns_22_000019 if {
+	selectors_ok_r_wdns_22_000019
 	_classified
 }
 
@@ -1387,9 +1600,16 @@ detail_r_wdns_22_000019 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000019) > 0
 }
 
+detail_r_wdns_22_000019 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000019", concat(", ", untyped_r_wdns_22_000019)]) if {
+	not na_r_wdns_22_000019
+	count(missing_r_wdns_22_000019) == 0
+	count(untyped_r_wdns_22_000019) > 0
+}
+
 detail_r_wdns_22_000019 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000019", "every file-backed zone must contain RRSIG, DNSKEY and NSEC3 records", concat(", ", bad_r_wdns_22_000019)]) if {
 	not na_r_wdns_22_000019
 	count(missing_r_wdns_22_000019) == 0
+	count(untyped_r_wdns_22_000019) == 0
 	not r_wdns_22_000019
 	count(bad_r_wdns_22_000019) > 0
 }
@@ -1397,6 +1617,7 @@ detail_r_wdns_22_000019 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000019 := "WDNS-22-000019: check failed — every file-backed zone must contain RRSIG, DNSKEY and NSEC3 records" if {
 	not na_r_wdns_22_000019
 	count(missing_r_wdns_22_000019) == 0
+	count(untyped_r_wdns_22_000019) == 0
 	not r_wdns_22_000019
 	count(bad_r_wdns_22_000019) == 0
 }
@@ -1412,7 +1633,16 @@ finding_r_wdns_22_000019 := {
 }
 
 # WDNS-22-000020 | V-259351 | CAT II | machine
-missing_r_wdns_22_000020 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000020 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000020 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000020 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000020) == 0
+}
 
 default r_wdns_22_000020 := false
 
@@ -1433,6 +1663,7 @@ default bad_r_wdns_22_000020 := []
 
 r_wdns_22_000020 if {
 	count(missing_r_wdns_22_000020) == 0
+	count(untyped_r_wdns_22_000020) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000020) == 0
@@ -1441,10 +1672,12 @@ r_wdns_22_000020 if {
 default na_r_wdns_22_000020 := false
 
 na_r_wdns_22_000020 if {
+	selectors_ok_r_wdns_22_000020
 	_only_ad
 }
 
 na_r_wdns_22_000020 if {
+	selectors_ok_r_wdns_22_000020
 	_classified
 }
 
@@ -1472,9 +1705,16 @@ detail_r_wdns_22_000020 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000020) > 0
 }
 
+detail_r_wdns_22_000020 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000020", concat(", ", untyped_r_wdns_22_000020)]) if {
+	not na_r_wdns_22_000020
+	count(missing_r_wdns_22_000020) == 0
+	count(untyped_r_wdns_22_000020) > 0
+}
+
 detail_r_wdns_22_000020 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000020", "the DNSKEY algorithm of every file-backed zone must be RsaSha1 or stronger", concat(", ", bad_r_wdns_22_000020)]) if {
 	not na_r_wdns_22_000020
 	count(missing_r_wdns_22_000020) == 0
+	count(untyped_r_wdns_22_000020) == 0
 	not r_wdns_22_000020
 	count(bad_r_wdns_22_000020) > 0
 }
@@ -1482,6 +1722,7 @@ detail_r_wdns_22_000020 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000020 := "WDNS-22-000020: check failed — the DNSKEY algorithm of every file-backed zone must be RsaSha1 or stronger" if {
 	not na_r_wdns_22_000020
 	count(missing_r_wdns_22_000020) == 0
+	count(untyped_r_wdns_22_000020) == 0
 	not r_wdns_22_000020
 	count(bad_r_wdns_22_000020) == 0
 }
@@ -1787,12 +2028,22 @@ finding_r_wdns_22_000026 := {
 }
 
 # WDNS-22-000027 | V-259357 | CAT II | machine
-missing_r_wdns_22_000027 := [concat(".", p) | some p in [["dns", "server", "root_hints"], ["dns", "designations", "internal_root_servers"]]; not _collected(p)]
+missing_r_wdns_22_000027 := [concat(".", p) | some p in [["dns", "server", "root_hints"], ["dns", "designations", "internal_root_servers"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000027 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000027 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000027) == 0
+}
 
 default r_wdns_22_000027 := false
 
 r_wdns_22_000027 if {
 	count(missing_r_wdns_22_000027) == 0
+	count(untyped_r_wdns_22_000027) == 0
 	is_array(input.dns.server.root_hints)
 	every h in input.dns.server.root_hints {
 		lower(h.name_server) in {lower(n) | some n in input.dns.designations.internal_root_servers}
@@ -1802,6 +2053,7 @@ r_wdns_22_000027 if {
 default na_r_wdns_22_000027 := false
 
 na_r_wdns_22_000027 if {
+	selectors_ok_r_wdns_22_000027
 	_classified
 }
 
@@ -1829,9 +2081,16 @@ detail_r_wdns_22_000027 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000027) > 0
 }
 
+detail_r_wdns_22_000027 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000027", concat(", ", untyped_r_wdns_22_000027)]) if {
+	not na_r_wdns_22_000027
+	count(missing_r_wdns_22_000027) == 0
+	count(untyped_r_wdns_22_000027) > 0
+}
+
 detail_r_wdns_22_000027 := "WDNS-22-000027: check failed — Root Hints must be empty or hold only the internal root servers" if {
 	not na_r_wdns_22_000027
 	count(missing_r_wdns_22_000027) == 0
+	count(untyped_r_wdns_22_000027) == 0
 	not r_wdns_22_000027
 }
 
@@ -2211,7 +2470,16 @@ finding_r_wdns_22_000036 := {
 }
 
 # WDNS-22-000037 | V-259365 | CAT II | machine
-missing_r_wdns_22_000037 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000037 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "non_ad_secondaries"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000037 := [concat(".", p) | some p in [["dns", "environment", "non_ad_secondaries"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000037 if {
+	count([p | some p in [["dns", "environment", "non_ad_secondaries"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000037) == 0
+}
 
 default r_wdns_22_000037 := false
 
@@ -2229,6 +2497,7 @@ default bad_r_wdns_22_000037 := []
 
 r_wdns_22_000037 if {
 	count(missing_r_wdns_22_000037) == 0
+	count(untyped_r_wdns_22_000037) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000037) == 0
@@ -2237,6 +2506,7 @@ r_wdns_22_000037 if {
 default na_r_wdns_22_000037 := false
 
 na_r_wdns_22_000037 if {
+	selectors_ok_r_wdns_22_000037
 	_only_ad
 	input.dns.environment.non_ad_secondaries == false
 }
@@ -2265,9 +2535,16 @@ detail_r_wdns_22_000037 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000037) > 0
 }
 
+detail_r_wdns_22_000037 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000037", concat(", ", untyped_r_wdns_22_000037)]) if {
+	not na_r_wdns_22_000037
+	count(missing_r_wdns_22_000037) == 0
+	count(untyped_r_wdns_22_000037) > 0
+}
+
 detail_r_wdns_22_000037 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000037", "no zone may allow zone transfers \"To any server\"", concat(", ", bad_r_wdns_22_000037)]) if {
 	not na_r_wdns_22_000037
 	count(missing_r_wdns_22_000037) == 0
+	count(untyped_r_wdns_22_000037) == 0
 	not r_wdns_22_000037
 	count(bad_r_wdns_22_000037) > 0
 }
@@ -2275,6 +2552,7 @@ detail_r_wdns_22_000037 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000037 := "WDNS-22-000037: check failed — no zone may allow zone transfers \"To any server\"" if {
 	not na_r_wdns_22_000037
 	count(missing_r_wdns_22_000037) == 0
+	count(untyped_r_wdns_22_000037) == 0
 	not r_wdns_22_000037
 	count(bad_r_wdns_22_000037) == 0
 }
@@ -2290,7 +2568,16 @@ finding_r_wdns_22_000037 := {
 }
 
 # WDNS-22-000038 | V-259366 | CAT II | machine
-missing_r_wdns_22_000038 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000038 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000038 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000038 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000038) == 0
+}
 
 default r_wdns_22_000038 := false
 
@@ -2308,6 +2595,7 @@ default bad_r_wdns_22_000038 := []
 
 r_wdns_22_000038 if {
 	count(missing_r_wdns_22_000038) == 0
+	count(untyped_r_wdns_22_000038) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000038) == 0
@@ -2316,10 +2604,12 @@ r_wdns_22_000038 if {
 default na_r_wdns_22_000038 := false
 
 na_r_wdns_22_000038 if {
+	selectors_ok_r_wdns_22_000038
 	_only_ad
 }
 
 na_r_wdns_22_000038 if {
+	selectors_ok_r_wdns_22_000038
 	_classified
 }
 
@@ -2347,9 +2637,16 @@ detail_r_wdns_22_000038 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000038) > 0
 }
 
+detail_r_wdns_22_000038 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000038", concat(", ", untyped_r_wdns_22_000038)]) if {
+	not na_r_wdns_22_000038
+	count(missing_r_wdns_22_000038) == 0
+	count(untyped_r_wdns_22_000038) > 0
+}
+
 detail_r_wdns_22_000038 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000038", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000038)]) if {
 	not na_r_wdns_22_000038
 	count(missing_r_wdns_22_000038) == 0
+	count(untyped_r_wdns_22_000038) == 0
 	not r_wdns_22_000038
 	count(bad_r_wdns_22_000038) > 0
 }
@@ -2357,6 +2654,7 @@ detail_r_wdns_22_000038 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000038 := "WDNS-22-000038: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000038
 	count(missing_r_wdns_22_000038) == 0
+	count(untyped_r_wdns_22_000038) == 0
 	not r_wdns_22_000038
 	count(bad_r_wdns_22_000038) == 0
 }
@@ -2372,12 +2670,22 @@ finding_r_wdns_22_000038 := {
 }
 
 # WDNS-22-000039 | V-259367 | CAT II | machine
-missing_r_wdns_22_000039 := [concat(".", p) | some p in [["dns", "crypto_keys_acl"]]; not _collected(p)]
+missing_r_wdns_22_000039 := [concat(".", p) | some p in [["dns", "crypto_keys_acl"], ["dns", "environment", "classified"], ["dns", "crypto_keys_folder_exists"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000039 := [concat(".", p) | some p in [["dns", "environment", "classified"], ["dns", "crypto_keys_folder_exists"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000039 if {
+	count([p | some p in [["dns", "environment", "classified"], ["dns", "crypto_keys_folder_exists"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000039) == 0
+}
 
 default r_wdns_22_000039 := false
 
 r_wdns_22_000039 if {
 	count(missing_r_wdns_22_000039) == 0
+	count(untyped_r_wdns_22_000039) == 0
 	count(input.dns.crypto_keys_acl) > 0
 	every e in input.dns.crypto_keys_acl {
 		_keys_ace_ok(e)
@@ -2387,14 +2695,17 @@ r_wdns_22_000039 if {
 default na_r_wdns_22_000039 := false
 
 na_r_wdns_22_000039 if {
+	selectors_ok_r_wdns_22_000039
 	_only_ad
 }
 
 na_r_wdns_22_000039 if {
+	selectors_ok_r_wdns_22_000039
 	_classified
 }
 
 na_r_wdns_22_000039 if {
+	selectors_ok_r_wdns_22_000039
 	input.dns.crypto_keys_folder_exists == false
 }
 
@@ -2422,9 +2733,16 @@ detail_r_wdns_22_000039 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000039) > 0
 }
 
+detail_r_wdns_22_000039 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000039", concat(", ", untyped_r_wdns_22_000039)]) if {
+	not na_r_wdns_22_000039
+	count(missing_r_wdns_22_000039) == 0
+	count(untyped_r_wdns_22_000039) > 0
+}
+
 detail_r_wdns_22_000039 := "WDNS-22-000039: check failed — no account other than SYSTEM and Administrators may have more than READ on Crypto\\Keys, its subfolders and files" if {
 	not na_r_wdns_22_000039
 	count(missing_r_wdns_22_000039) == 0
+	count(untyped_r_wdns_22_000039) == 0
 	not r_wdns_22_000039
 }
 
@@ -2439,12 +2757,22 @@ finding_r_wdns_22_000039 := {
 }
 
 # WDNS-22-000040 | V-259368 | CAT II | machine
-missing_r_wdns_22_000040 := [concat(".", p) | some p in [["dns", "crypto_owners"], ["dns", "service_account"]]; not _collected(p)]
+missing_r_wdns_22_000040 := [concat(".", p) | some p in [["dns", "crypto_owners"], ["dns", "service_account"], ["dns", "environment", "classified"], ["dns", "crypto_folder_exists"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000040 := [concat(".", p) | some p in [["dns", "environment", "classified"], ["dns", "crypto_folder_exists"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000040 if {
+	count([p | some p in [["dns", "environment", "classified"], ["dns", "crypto_folder_exists"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000040) == 0
+}
 
 default r_wdns_22_000040 := false
 
 r_wdns_22_000040 if {
 	count(missing_r_wdns_22_000040) == 0
+	count(untyped_r_wdns_22_000040) == 0
 	count(input.dns.crypto_owners) > 0
 	every o in input.dns.crypto_owners {
 		_owner_is_service(o.owner)
@@ -2454,14 +2782,17 @@ r_wdns_22_000040 if {
 default na_r_wdns_22_000040 := false
 
 na_r_wdns_22_000040 if {
+	selectors_ok_r_wdns_22_000040
 	_only_ad
 }
 
 na_r_wdns_22_000040 if {
+	selectors_ok_r_wdns_22_000040
 	_classified
 }
 
 na_r_wdns_22_000040 if {
+	selectors_ok_r_wdns_22_000040
 	input.dns.crypto_folder_exists == false
 }
 
@@ -2489,9 +2820,16 @@ detail_r_wdns_22_000040 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000040) > 0
 }
 
+detail_r_wdns_22_000040 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000040", concat(", ", untyped_r_wdns_22_000040)]) if {
+	not na_r_wdns_22_000040
+	count(missing_r_wdns_22_000040) == 0
+	count(untyped_r_wdns_22_000040) > 0
+}
+
 detail_r_wdns_22_000040 := "WDNS-22-000040: check failed — the owner of the Crypto folder, its subfolders and files must be the DNS Server service account" if {
 	not na_r_wdns_22_000040
 	count(missing_r_wdns_22_000040) == 0
+	count(untyped_r_wdns_22_000040) == 0
 	not r_wdns_22_000040
 }
 
@@ -2506,26 +2844,39 @@ finding_r_wdns_22_000040 := {
 }
 
 # WDNS-22-000042 | V-259370 | CAT II | attestation
-missing_r_wdns_22_000042 := []
+missing_r_wdns_22_000042 := [concat(".", p) | some p in [["dns", "environment", "classified"], ["dns", "environment", "caching_only"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000042 := [concat(".", p) | some p in [["dns", "environment", "classified"], ["dns", "environment", "caching_only"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000042 if {
+	count([p | some p in [["dns", "environment", "classified"], ["dns", "environment", "caching_only"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000042) == 0
+}
 
 default r_wdns_22_000042 := false
 
 r_wdns_22_000042 if {
 	count(missing_r_wdns_22_000042) == 0
+	count(untyped_r_wdns_22_000042) == 0
 	input.attest.zsk_private_key_only_on_dynamic_update_server == true
 }
 
 default na_r_wdns_22_000042 := false
 
 na_r_wdns_22_000042 if {
+	selectors_ok_r_wdns_22_000042
 	_only_ad
 }
 
 na_r_wdns_22_000042 if {
+	selectors_ok_r_wdns_22_000042
 	_classified
 }
 
 na_r_wdns_22_000042 if {
+	selectors_ok_r_wdns_22_000042
 	input.dns.environment.caching_only == true
 }
 
@@ -2553,9 +2904,16 @@ detail_r_wdns_22_000042 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000042) > 0
 }
 
+detail_r_wdns_22_000042 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000042", concat(", ", untyped_r_wdns_22_000042)]) if {
+	not na_r_wdns_22_000042
+	count(missing_r_wdns_22_000042) == 0
+	count(untyped_r_wdns_22_000042) > 0
+}
+
 detail_r_wdns_22_000042 := "WDNS-22-000042: not attested — input.attest.zsk_private_key_only_on_dynamic_update_server must be true (no non-AD-integrated server with file-backed zones that refuses dynamic updates holds the ZSK private key)" if {
 	not na_r_wdns_22_000042
 	count(missing_r_wdns_22_000042) == 0
+	count(untyped_r_wdns_22_000042) == 0
 	not r_wdns_22_000042
 }
 
@@ -2570,22 +2928,34 @@ finding_r_wdns_22_000042 := {
 }
 
 # WDNS-22-000043 | V-259371 | CAT II | attestation
-missing_r_wdns_22_000043 := []
+missing_r_wdns_22_000043 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000043 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000043 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000043) == 0
+}
 
 default r_wdns_22_000043 := false
 
 r_wdns_22_000043 if {
 	count(missing_r_wdns_22_000043) == 0
+	count(untyped_r_wdns_22_000043) == 0
 	input.attest.revocation_data_cached_locally == true
 }
 
 default na_r_wdns_22_000043 := false
 
 na_r_wdns_22_000043 if {
+	selectors_ok_r_wdns_22_000043
 	_only_ad
 }
 
 na_r_wdns_22_000043 if {
+	selectors_ok_r_wdns_22_000043
 	_classified
 }
 
@@ -2613,9 +2983,16 @@ detail_r_wdns_22_000043 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000043) > 0
 }
 
+detail_r_wdns_22_000043 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000043", concat(", ", untyped_r_wdns_22_000043)]) if {
+	not na_r_wdns_22_000043
+	count(missing_r_wdns_22_000043) == 0
+	count(untyped_r_wdns_22_000043) > 0
+}
+
 detail_r_wdns_22_000043 := "WDNS-22-000043: not attested — input.attest.revocation_data_cached_locally must be true (a local cache of revocation data (e.g. a local OCSP responder) is in place)" if {
 	not na_r_wdns_22_000043
 	count(missing_r_wdns_22_000043) == 0
+	count(untyped_r_wdns_22_000043) == 0
 	not r_wdns_22_000043
 }
 
@@ -2630,7 +3007,16 @@ finding_r_wdns_22_000043 := {
 }
 
 # WDNS-22-000044 | V-259372 | CAT II | machine
-missing_r_wdns_22_000044 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000044 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000044 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000044 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000044) == 0
+}
 
 default r_wdns_22_000044 := false
 
@@ -2649,6 +3035,7 @@ default bad_r_wdns_22_000044 := []
 
 r_wdns_22_000044 if {
 	count(missing_r_wdns_22_000044) == 0
+	count(untyped_r_wdns_22_000044) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000044) == 0
@@ -2657,10 +3044,12 @@ r_wdns_22_000044 if {
 default na_r_wdns_22_000044 := false
 
 na_r_wdns_22_000044 if {
+	selectors_ok_r_wdns_22_000044
 	_only_ad
 }
 
 na_r_wdns_22_000044 if {
+	selectors_ok_r_wdns_22_000044
 	_classified
 }
 
@@ -2688,9 +3077,16 @@ detail_r_wdns_22_000044 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000044) > 0
 }
 
+detail_r_wdns_22_000044 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000044", concat(", ", untyped_r_wdns_22_000044)]) if {
+	not na_r_wdns_22_000044
+	count(missing_r_wdns_22_000044) == 0
+	count(untyped_r_wdns_22_000044) > 0
+}
+
 detail_r_wdns_22_000044 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000044", "the RRSIG NSEC3PARAM inception of every file-backed zone must equal the RRSIG DNSKEY inception", concat(", ", bad_r_wdns_22_000044)]) if {
 	not na_r_wdns_22_000044
 	count(missing_r_wdns_22_000044) == 0
+	count(untyped_r_wdns_22_000044) == 0
 	not r_wdns_22_000044
 	count(bad_r_wdns_22_000044) > 0
 }
@@ -2698,6 +3094,7 @@ detail_r_wdns_22_000044 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000044 := "WDNS-22-000044: check failed — the RRSIG NSEC3PARAM inception of every file-backed zone must equal the RRSIG DNSKEY inception" if {
 	not na_r_wdns_22_000044
 	count(missing_r_wdns_22_000044) == 0
+	count(untyped_r_wdns_22_000044) == 0
 	not r_wdns_22_000044
 	count(bad_r_wdns_22_000044) == 0
 }
@@ -2713,7 +3110,16 @@ finding_r_wdns_22_000044 := {
 }
 
 # WDNS-22-000045 | V-259373 | CAT II | machine
-missing_r_wdns_22_000045 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000045 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000045 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000045 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000045) == 0
+}
 
 default r_wdns_22_000045 := false
 
@@ -2731,6 +3137,7 @@ default bad_r_wdns_22_000045 := []
 
 r_wdns_22_000045 if {
 	count(missing_r_wdns_22_000045) == 0
+	count(untyped_r_wdns_22_000045) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000045) == 0
@@ -2739,10 +3146,12 @@ r_wdns_22_000045 if {
 default na_r_wdns_22_000045 := false
 
 na_r_wdns_22_000045 if {
+	selectors_ok_r_wdns_22_000045
 	_only_ad
 }
 
 na_r_wdns_22_000045 if {
+	selectors_ok_r_wdns_22_000045
 	_classified
 }
 
@@ -2770,9 +3179,16 @@ detail_r_wdns_22_000045 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000045) > 0
 }
 
+detail_r_wdns_22_000045 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000045", concat(", ", untyped_r_wdns_22_000045)]) if {
+	not na_r_wdns_22_000045
+	count(missing_r_wdns_22_000045) == 0
+	count(untyped_r_wdns_22_000045) > 0
+}
+
 detail_r_wdns_22_000045 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000045", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000045)]) if {
 	not na_r_wdns_22_000045
 	count(missing_r_wdns_22_000045) == 0
+	count(untyped_r_wdns_22_000045) == 0
 	not r_wdns_22_000045
 	count(bad_r_wdns_22_000045) > 0
 }
@@ -2780,6 +3196,7 @@ detail_r_wdns_22_000045 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000045 := "WDNS-22-000045: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000045
 	count(missing_r_wdns_22_000045) == 0
+	count(untyped_r_wdns_22_000045) == 0
 	not r_wdns_22_000045
 	count(bad_r_wdns_22_000045) == 0
 }
@@ -2853,7 +3270,16 @@ finding_r_wdns_22_000046 := {
 }
 
 # WDNS-22-000047 | V-259375 | CAT II | machine
-missing_r_wdns_22_000047 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000047 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000047 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000047 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000047) == 0
+}
 
 default r_wdns_22_000047 := false
 
@@ -2871,6 +3297,7 @@ default bad_r_wdns_22_000047 := []
 
 r_wdns_22_000047 if {
 	count(missing_r_wdns_22_000047) == 0
+	count(untyped_r_wdns_22_000047) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000047) == 0
@@ -2879,10 +3306,12 @@ r_wdns_22_000047 if {
 default na_r_wdns_22_000047 := false
 
 na_r_wdns_22_000047 if {
+	selectors_ok_r_wdns_22_000047
 	_only_ad
 }
 
 na_r_wdns_22_000047 if {
+	selectors_ok_r_wdns_22_000047
 	_classified
 }
 
@@ -2910,9 +3339,16 @@ detail_r_wdns_22_000047 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000047) > 0
 }
 
+detail_r_wdns_22_000047 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000047", concat(", ", untyped_r_wdns_22_000047)]) if {
+	not na_r_wdns_22_000047
+	count(missing_r_wdns_22_000047) == 0
+	count(untyped_r_wdns_22_000047) > 0
+}
+
 detail_r_wdns_22_000047 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000047", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000047)]) if {
 	not na_r_wdns_22_000047
 	count(missing_r_wdns_22_000047) == 0
+	count(untyped_r_wdns_22_000047) == 0
 	not r_wdns_22_000047
 	count(bad_r_wdns_22_000047) > 0
 }
@@ -2920,6 +3356,7 @@ detail_r_wdns_22_000047 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000047 := "WDNS-22-000047: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000047
 	count(missing_r_wdns_22_000047) == 0
+	count(untyped_r_wdns_22_000047) == 0
 	not r_wdns_22_000047
 	count(bad_r_wdns_22_000047) == 0
 }
@@ -2935,7 +3372,16 @@ finding_r_wdns_22_000047 := {
 }
 
 # WDNS-22-000048 | V-259376 | CAT II | machine
-missing_r_wdns_22_000048 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000048 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000048 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000048 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000048) == 0
+}
 
 default r_wdns_22_000048 := false
 
@@ -2953,6 +3399,7 @@ default bad_r_wdns_22_000048 := []
 
 r_wdns_22_000048 if {
 	count(missing_r_wdns_22_000048) == 0
+	count(untyped_r_wdns_22_000048) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000048) == 0
@@ -2961,10 +3408,12 @@ r_wdns_22_000048 if {
 default na_r_wdns_22_000048 := false
 
 na_r_wdns_22_000048 if {
+	selectors_ok_r_wdns_22_000048
 	_only_ad
 }
 
 na_r_wdns_22_000048 if {
+	selectors_ok_r_wdns_22_000048
 	_classified
 }
 
@@ -2992,9 +3441,16 @@ detail_r_wdns_22_000048 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000048) > 0
 }
 
+detail_r_wdns_22_000048 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000048", concat(", ", untyped_r_wdns_22_000048)]) if {
+	not na_r_wdns_22_000048
+	count(missing_r_wdns_22_000048) == 0
+	count(untyped_r_wdns_22_000048) > 0
+}
+
 detail_r_wdns_22_000048 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000048", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000048)]) if {
 	not na_r_wdns_22_000048
 	count(missing_r_wdns_22_000048) == 0
+	count(untyped_r_wdns_22_000048) == 0
 	not r_wdns_22_000048
 	count(bad_r_wdns_22_000048) > 0
 }
@@ -3002,6 +3458,7 @@ detail_r_wdns_22_000048 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000048 := "WDNS-22-000048: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000048
 	count(missing_r_wdns_22_000048) == 0
+	count(untyped_r_wdns_22_000048) == 0
 	not r_wdns_22_000048
 	count(bad_r_wdns_22_000048) == 0
 }
@@ -3091,7 +3548,16 @@ finding_r_wdns_22_000049 := {
 }
 
 # WDNS-22-000050 | V-259378 | CAT II | machine
-missing_r_wdns_22_000050 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000050 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000050 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000050 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000050) == 0
+}
 
 default r_wdns_22_000050 := false
 
@@ -3109,6 +3575,7 @@ default bad_r_wdns_22_000050 := []
 
 r_wdns_22_000050 if {
 	count(missing_r_wdns_22_000050) == 0
+	count(untyped_r_wdns_22_000050) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000050) == 0
@@ -3117,10 +3584,12 @@ r_wdns_22_000050 if {
 default na_r_wdns_22_000050 := false
 
 na_r_wdns_22_000050 if {
+	selectors_ok_r_wdns_22_000050
 	_only_ad
 }
 
 na_r_wdns_22_000050 if {
+	selectors_ok_r_wdns_22_000050
 	_classified
 }
 
@@ -3148,9 +3617,16 @@ detail_r_wdns_22_000050 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000050) > 0
 }
 
+detail_r_wdns_22_000050 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000050", concat(", ", untyped_r_wdns_22_000050)]) if {
+	not na_r_wdns_22_000050
+	count(missing_r_wdns_22_000050) == 0
+	count(untyped_r_wdns_22_000050) > 0
+}
+
 detail_r_wdns_22_000050 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000050", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000050)]) if {
 	not na_r_wdns_22_000050
 	count(missing_r_wdns_22_000050) == 0
+	count(untyped_r_wdns_22_000050) == 0
 	not r_wdns_22_000050
 	count(bad_r_wdns_22_000050) > 0
 }
@@ -3158,6 +3634,7 @@ detail_r_wdns_22_000050 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000050 := "WDNS-22-000050: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000050
 	count(missing_r_wdns_22_000050) == 0
+	count(untyped_r_wdns_22_000050) == 0
 	not r_wdns_22_000050
 	count(bad_r_wdns_22_000050) == 0
 }
@@ -3173,7 +3650,16 @@ finding_r_wdns_22_000050 := {
 }
 
 # WDNS-22-000051 | V-259379 | CAT II | machine
-missing_r_wdns_22_000051 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000051 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000051 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000051 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000051) == 0
+}
 
 default r_wdns_22_000051 := false
 
@@ -3191,6 +3677,7 @@ default bad_r_wdns_22_000051 := []
 
 r_wdns_22_000051 if {
 	count(missing_r_wdns_22_000051) == 0
+	count(untyped_r_wdns_22_000051) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000051) == 0
@@ -3199,10 +3686,12 @@ r_wdns_22_000051 if {
 default na_r_wdns_22_000051 := false
 
 na_r_wdns_22_000051 if {
+	selectors_ok_r_wdns_22_000051
 	_only_ad
 }
 
 na_r_wdns_22_000051 if {
+	selectors_ok_r_wdns_22_000051
 	_classified
 }
 
@@ -3230,9 +3719,16 @@ detail_r_wdns_22_000051 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000051) > 0
 }
 
+detail_r_wdns_22_000051 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000051", concat(", ", untyped_r_wdns_22_000051)]) if {
+	not na_r_wdns_22_000051
+	count(missing_r_wdns_22_000051) == 0
+	count(untyped_r_wdns_22_000051) > 0
+}
+
 detail_r_wdns_22_000051 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000051", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000051)]) if {
 	not na_r_wdns_22_000051
 	count(missing_r_wdns_22_000051) == 0
+	count(untyped_r_wdns_22_000051) == 0
 	not r_wdns_22_000051
 	count(bad_r_wdns_22_000051) > 0
 }
@@ -3240,6 +3736,7 @@ detail_r_wdns_22_000051 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000051 := "WDNS-22-000051: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000051
 	count(missing_r_wdns_22_000051) == 0
+	count(untyped_r_wdns_22_000051) == 0
 	not r_wdns_22_000051
 	count(bad_r_wdns_22_000051) == 0
 }
@@ -3255,7 +3752,16 @@ finding_r_wdns_22_000051 := {
 }
 
 # WDNS-22-000052 | V-259380 | CAT II | machine
-missing_r_wdns_22_000052 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000052 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000052 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000052 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000052) == 0
+}
 
 default r_wdns_22_000052 := false
 
@@ -3275,6 +3781,7 @@ default bad_r_wdns_22_000052 := []
 
 r_wdns_22_000052 if {
 	count(missing_r_wdns_22_000052) == 0
+	count(untyped_r_wdns_22_000052) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000052) == 0
@@ -3283,10 +3790,12 @@ r_wdns_22_000052 if {
 default na_r_wdns_22_000052 := false
 
 na_r_wdns_22_000052 if {
+	selectors_ok_r_wdns_22_000052
 	_only_ad
 }
 
 na_r_wdns_22_000052 if {
+	selectors_ok_r_wdns_22_000052
 	_classified
 }
 
@@ -3314,9 +3823,16 @@ detail_r_wdns_22_000052 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000052) > 0
 }
 
+detail_r_wdns_22_000052 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000052", concat(", ", untyped_r_wdns_22_000052)]) if {
+	not na_r_wdns_22_000052
+	count(missing_r_wdns_22_000052) == 0
+	count(untyped_r_wdns_22_000052) > 0
+}
+
 detail_r_wdns_22_000052 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000052", "the RRSet of every file-backed zone must include RRSIG, NSEC3 and DNSKEY records", concat(", ", bad_r_wdns_22_000052)]) if {
 	not na_r_wdns_22_000052
 	count(missing_r_wdns_22_000052) == 0
+	count(untyped_r_wdns_22_000052) == 0
 	not r_wdns_22_000052
 	count(bad_r_wdns_22_000052) > 0
 }
@@ -3324,6 +3840,7 @@ detail_r_wdns_22_000052 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000052 := "WDNS-22-000052: check failed — the RRSet of every file-backed zone must include RRSIG, NSEC3 and DNSKEY records" if {
 	not na_r_wdns_22_000052
 	count(missing_r_wdns_22_000052) == 0
+	count(untyped_r_wdns_22_000052) == 0
 	not r_wdns_22_000052
 	count(bad_r_wdns_22_000052) == 0
 }
@@ -3339,12 +3856,22 @@ finding_r_wdns_22_000052 := {
 }
 
 # WDNS-22-000053 | V-259381 | CAT II | machine
-missing_r_wdns_22_000053 := [concat(".", p) | some p in [["dns", "nrpt_policies"], ["collection_status", "nrpt_policies"]]; not _collected(p)]
+missing_r_wdns_22_000053 := [concat(".", p) | some p in [["dns", "nrpt_policies"], ["collection_status", "nrpt_policies"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000053 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000053 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000053) == 0
+}
 
 default r_wdns_22_000053 := false
 
 r_wdns_22_000053 if {
 	count(missing_r_wdns_22_000053) == 0
+	count(untyped_r_wdns_22_000053) == 0
 	is_array(input.dns.nrpt_policies)
 	count(input.dns.nrpt_policies) > 0
 	every p in input.dns.nrpt_policies {
@@ -3355,10 +3882,12 @@ r_wdns_22_000053 if {
 default na_r_wdns_22_000053 := false
 
 na_r_wdns_22_000053 if {
+	selectors_ok_r_wdns_22_000053
 	_only_ad
 }
 
 na_r_wdns_22_000053 if {
+	selectors_ok_r_wdns_22_000053
 	_classified
 }
 
@@ -3386,9 +3915,16 @@ detail_r_wdns_22_000053 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000053) > 0
 }
 
+detail_r_wdns_22_000053 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000053", concat(", ", untyped_r_wdns_22_000053)]) if {
+	not na_r_wdns_22_000053
+	count(missing_r_wdns_22_000053) == 0
+	count(untyped_r_wdns_22_000053) > 0
+}
+
 detail_r_wdns_22_000053 := "WDNS-22-000053: check failed — Get-DnsClientNrptPolicy must return entries and DnsSecValidationRequired must be True" if {
 	not na_r_wdns_22_000053
 	count(missing_r_wdns_22_000053) == 0
+	count(untyped_r_wdns_22_000053) == 0
 	not r_wdns_22_000053
 }
 
@@ -3403,7 +3939,16 @@ finding_r_wdns_22_000053 := {
 }
 
 # WDNS-22-000054 | V-259382 | CAT II | machine
-missing_r_wdns_22_000054 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000054 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000054 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000054 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000054) == 0
+}
 
 default r_wdns_22_000054 := false
 
@@ -3423,6 +3968,7 @@ default bad_r_wdns_22_000054 := []
 
 r_wdns_22_000054 if {
 	count(missing_r_wdns_22_000054) == 0
+	count(untyped_r_wdns_22_000054) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000054) == 0
@@ -3431,10 +3977,12 @@ r_wdns_22_000054 if {
 default na_r_wdns_22_000054 := false
 
 na_r_wdns_22_000054 if {
+	selectors_ok_r_wdns_22_000054
 	_only_ad
 }
 
 na_r_wdns_22_000054 if {
+	selectors_ok_r_wdns_22_000054
 	_classified
 }
 
@@ -3462,9 +4010,16 @@ detail_r_wdns_22_000054 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000054) > 0
 }
 
+detail_r_wdns_22_000054 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000054", concat(", ", untyped_r_wdns_22_000054)]) if {
+	not na_r_wdns_22_000054
+	count(missing_r_wdns_22_000054) == 0
+	count(untyped_r_wdns_22_000054) > 0
+}
+
 detail_r_wdns_22_000054 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000054", "every delegated child zone of a file-backed zone must have DS records in the parent", concat(", ", bad_r_wdns_22_000054)]) if {
 	not na_r_wdns_22_000054
 	count(missing_r_wdns_22_000054) == 0
+	count(untyped_r_wdns_22_000054) == 0
 	not r_wdns_22_000054
 	count(bad_r_wdns_22_000054) > 0
 }
@@ -3472,6 +4027,7 @@ detail_r_wdns_22_000054 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000054 := "WDNS-22-000054: check failed — every delegated child zone of a file-backed zone must have DS records in the parent" if {
 	not na_r_wdns_22_000054
 	count(missing_r_wdns_22_000054) == 0
+	count(untyped_r_wdns_22_000054) == 0
 	not r_wdns_22_000054
 	count(bad_r_wdns_22_000054) == 0
 }
@@ -3487,7 +4043,16 @@ finding_r_wdns_22_000054 := {
 }
 
 # WDNS-22-000055 | V-259383 | CAT II | machine
-missing_r_wdns_22_000055 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000055 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000055 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000055 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000055) == 0
+}
 
 default r_wdns_22_000055 := false
 
@@ -3505,6 +4070,7 @@ default bad_r_wdns_22_000055 := []
 
 r_wdns_22_000055 if {
 	count(missing_r_wdns_22_000055) == 0
+	count(untyped_r_wdns_22_000055) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000055) == 0
@@ -3513,10 +4079,12 @@ r_wdns_22_000055 if {
 default na_r_wdns_22_000055 := false
 
 na_r_wdns_22_000055 if {
+	selectors_ok_r_wdns_22_000055
 	_only_ad
 }
 
 na_r_wdns_22_000055 if {
+	selectors_ok_r_wdns_22_000055
 	_classified
 }
 
@@ -3544,9 +4112,16 @@ detail_r_wdns_22_000055 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000055) > 0
 }
 
+detail_r_wdns_22_000055 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000055", concat(", ", untyped_r_wdns_22_000055)]) if {
+	not na_r_wdns_22_000055
+	count(missing_r_wdns_22_000055) == 0
+	count(untyped_r_wdns_22_000055) > 0
+}
+
 detail_r_wdns_22_000055 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000055", "each hosted file-backed zone must show its DNSKEY trust points (active and standby) on the validating server", concat(", ", bad_r_wdns_22_000055)]) if {
 	not na_r_wdns_22_000055
 	count(missing_r_wdns_22_000055) == 0
+	count(untyped_r_wdns_22_000055) == 0
 	not r_wdns_22_000055
 	count(bad_r_wdns_22_000055) > 0
 }
@@ -3554,6 +4129,7 @@ detail_r_wdns_22_000055 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000055 := "WDNS-22-000055: check failed — each hosted file-backed zone must show its DNSKEY trust points (active and standby) on the validating server" if {
 	not na_r_wdns_22_000055
 	count(missing_r_wdns_22_000055) == 0
+	count(untyped_r_wdns_22_000055) == 0
 	not r_wdns_22_000055
 	count(bad_r_wdns_22_000055) == 0
 }
@@ -3569,7 +4145,16 @@ finding_r_wdns_22_000055 := {
 }
 
 # WDNS-22-000056 | V-259384 | CAT II | machine
-missing_r_wdns_22_000056 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000056 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000056 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000056 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000056) == 0
+}
 
 default r_wdns_22_000056 := false
 
@@ -3590,6 +4175,7 @@ default bad_r_wdns_22_000056 := []
 
 r_wdns_22_000056 if {
 	count(missing_r_wdns_22_000056) == 0
+	count(untyped_r_wdns_22_000056) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000056) == 0
@@ -3598,10 +4184,12 @@ r_wdns_22_000056 if {
 default na_r_wdns_22_000056 := false
 
 na_r_wdns_22_000056 if {
+	selectors_ok_r_wdns_22_000056
 	_only_ad
 }
 
 na_r_wdns_22_000056 if {
+	selectors_ok_r_wdns_22_000056
 	_classified
 }
 
@@ -3629,9 +4217,16 @@ detail_r_wdns_22_000056 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000056) > 0
 }
 
+detail_r_wdns_22_000056 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000056", concat(", ", untyped_r_wdns_22_000056)]) if {
+	not na_r_wdns_22_000056
+	count(missing_r_wdns_22_000056) == 0
+	count(untyped_r_wdns_22_000056) > 0
+}
+
 detail_r_wdns_22_000056 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000056", "\"Enable automatic rollover\" must be selected for every KSK of every file-backed zone", concat(", ", bad_r_wdns_22_000056)]) if {
 	not na_r_wdns_22_000056
 	count(missing_r_wdns_22_000056) == 0
+	count(untyped_r_wdns_22_000056) == 0
 	not r_wdns_22_000056
 	count(bad_r_wdns_22_000056) > 0
 }
@@ -3639,6 +4234,7 @@ detail_r_wdns_22_000056 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000056 := "WDNS-22-000056: check failed — \"Enable automatic rollover\" must be selected for every KSK of every file-backed zone" if {
 	not na_r_wdns_22_000056
 	count(missing_r_wdns_22_000056) == 0
+	count(untyped_r_wdns_22_000056) == 0
 	not r_wdns_22_000056
 	count(bad_r_wdns_22_000056) == 0
 }
@@ -3654,7 +4250,16 @@ finding_r_wdns_22_000056 := {
 }
 
 # WDNS-22-000057 | V-259385 | CAT II | machine
-missing_r_wdns_22_000057 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000057 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000057 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000057 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000057) == 0
+}
 
 default r_wdns_22_000057 := false
 
@@ -3672,6 +4277,7 @@ default bad_r_wdns_22_000057 := []
 
 r_wdns_22_000057 if {
 	count(missing_r_wdns_22_000057) == 0
+	count(untyped_r_wdns_22_000057) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000057) == 0
@@ -3680,10 +4286,12 @@ r_wdns_22_000057 if {
 default na_r_wdns_22_000057 := false
 
 na_r_wdns_22_000057 if {
+	selectors_ok_r_wdns_22_000057
 	_only_ad
 }
 
 na_r_wdns_22_000057 if {
+	selectors_ok_r_wdns_22_000057
 	_classified
 }
 
@@ -3711,9 +4319,16 @@ detail_r_wdns_22_000057 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000057) > 0
 }
 
+detail_r_wdns_22_000057 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000057", concat(", ", untyped_r_wdns_22_000057)]) if {
+	not na_r_wdns_22_000057
+	count(missing_r_wdns_22_000057) == 0
+	count(untyped_r_wdns_22_000057) > 0
+}
+
 detail_r_wdns_22_000057 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000057", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000057)]) if {
 	not na_r_wdns_22_000057
 	count(missing_r_wdns_22_000057) == 0
+	count(untyped_r_wdns_22_000057) == 0
 	not r_wdns_22_000057
 	count(bad_r_wdns_22_000057) > 0
 }
@@ -3721,6 +4336,7 @@ detail_r_wdns_22_000057 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000057 := "WDNS-22-000057: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000057
 	count(missing_r_wdns_22_000057) == 0
+	count(untyped_r_wdns_22_000057) == 0
 	not r_wdns_22_000057
 	count(bad_r_wdns_22_000057) == 0
 }
@@ -3736,7 +4352,16 @@ finding_r_wdns_22_000057 := {
 }
 
 # WDNS-22-000058 | V-259386 | CAT II | machine
-missing_r_wdns_22_000058 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000058 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000058 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000058 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000058) == 0
+}
 
 default r_wdns_22_000058 := false
 
@@ -3754,6 +4379,7 @@ default bad_r_wdns_22_000058 := []
 
 r_wdns_22_000058 if {
 	count(missing_r_wdns_22_000058) == 0
+	count(untyped_r_wdns_22_000058) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000058) == 0
@@ -3762,10 +4388,12 @@ r_wdns_22_000058 if {
 default na_r_wdns_22_000058 := false
 
 na_r_wdns_22_000058 if {
+	selectors_ok_r_wdns_22_000058
 	_only_ad
 }
 
 na_r_wdns_22_000058 if {
+	selectors_ok_r_wdns_22_000058
 	_classified
 }
 
@@ -3793,9 +4421,16 @@ detail_r_wdns_22_000058 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000058) > 0
 }
 
+detail_r_wdns_22_000058 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000058", concat(", ", untyped_r_wdns_22_000058)]) if {
+	not na_r_wdns_22_000058
+	count(missing_r_wdns_22_000058) == 0
+	count(untyped_r_wdns_22_000058) > 0
+}
+
 detail_r_wdns_22_000058 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000058", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000058)]) if {
 	not na_r_wdns_22_000058
 	count(missing_r_wdns_22_000058) == 0
+	count(untyped_r_wdns_22_000058) == 0
 	not r_wdns_22_000058
 	count(bad_r_wdns_22_000058) > 0
 }
@@ -3803,6 +4438,7 @@ detail_r_wdns_22_000058 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000058 := "WDNS-22-000058: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000058
 	count(missing_r_wdns_22_000058) == 0
+	count(untyped_r_wdns_22_000058) == 0
 	not r_wdns_22_000058
 	count(bad_r_wdns_22_000058) == 0
 }
@@ -3818,7 +4454,16 @@ finding_r_wdns_22_000058 := {
 }
 
 # WDNS-22-000059 | V-259387 | CAT II | machine
-missing_r_wdns_22_000059 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000059 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000059 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000059 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000059) == 0
+}
 
 default r_wdns_22_000059 := false
 
@@ -3836,6 +4481,7 @@ default bad_r_wdns_22_000059 := []
 
 r_wdns_22_000059 if {
 	count(missing_r_wdns_22_000059) == 0
+	count(untyped_r_wdns_22_000059) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000059) == 0
@@ -3844,10 +4490,12 @@ r_wdns_22_000059 if {
 default na_r_wdns_22_000059 := false
 
 na_r_wdns_22_000059 if {
+	selectors_ok_r_wdns_22_000059
 	_only_ad
 }
 
 na_r_wdns_22_000059 if {
+	selectors_ok_r_wdns_22_000059
 	_classified
 }
 
@@ -3875,9 +4523,16 @@ detail_r_wdns_22_000059 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000059) > 0
 }
 
+detail_r_wdns_22_000059 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000059", concat(", ", untyped_r_wdns_22_000059)]) if {
+	not na_r_wdns_22_000059
+	count(missing_r_wdns_22_000059) == 0
+	count(untyped_r_wdns_22_000059) > 0
+}
+
 detail_r_wdns_22_000059 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000059", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000059)]) if {
 	not na_r_wdns_22_000059
 	count(missing_r_wdns_22_000059) == 0
+	count(untyped_r_wdns_22_000059) == 0
 	not r_wdns_22_000059
 	count(bad_r_wdns_22_000059) > 0
 }
@@ -3885,6 +4540,7 @@ detail_r_wdns_22_000059 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000059 := "WDNS-22-000059: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000059
 	count(missing_r_wdns_22_000059) == 0
+	count(untyped_r_wdns_22_000059) == 0
 	not r_wdns_22_000059
 	count(bad_r_wdns_22_000059) == 0
 }
@@ -3900,7 +4556,16 @@ finding_r_wdns_22_000059 := {
 }
 
 # WDNS-22-000060 | V-259388 | CAT II | machine
-missing_r_wdns_22_000060 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000060 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000060 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000060 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000060) == 0
+}
 
 default r_wdns_22_000060 := false
 
@@ -3918,6 +4583,7 @@ default bad_r_wdns_22_000060 := []
 
 r_wdns_22_000060 if {
 	count(missing_r_wdns_22_000060) == 0
+	count(untyped_r_wdns_22_000060) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000060) == 0
@@ -3926,10 +4592,12 @@ r_wdns_22_000060 if {
 default na_r_wdns_22_000060 := false
 
 na_r_wdns_22_000060 if {
+	selectors_ok_r_wdns_22_000060
 	_only_ad
 }
 
 na_r_wdns_22_000060 if {
+	selectors_ok_r_wdns_22_000060
 	_classified
 }
 
@@ -3957,9 +4625,16 @@ detail_r_wdns_22_000060 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000060) > 0
 }
 
+detail_r_wdns_22_000060 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000060", concat(", ", untyped_r_wdns_22_000060)]) if {
+	not na_r_wdns_22_000060
+	count(missing_r_wdns_22_000060) == 0
+	count(untyped_r_wdns_22_000060) > 0
+}
+
 detail_r_wdns_22_000060 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000060", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000060)]) if {
 	not na_r_wdns_22_000060
 	count(missing_r_wdns_22_000060) == 0
+	count(untyped_r_wdns_22_000060) == 0
 	not r_wdns_22_000060
 	count(bad_r_wdns_22_000060) > 0
 }
@@ -3967,6 +4642,7 @@ detail_r_wdns_22_000060 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000060 := "WDNS-22-000060: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000060
 	count(missing_r_wdns_22_000060) == 0
+	count(untyped_r_wdns_22_000060) == 0
 	not r_wdns_22_000060
 	count(bad_r_wdns_22_000060) == 0
 }
@@ -4040,7 +4716,16 @@ finding_r_wdns_22_000061 := {
 }
 
 # WDNS-22-000062 | V-259390 | CAT I | machine
-missing_r_wdns_22_000062 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000062 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000062 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000062 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000062) == 0
+}
 
 default r_wdns_22_000062 := false
 
@@ -4058,6 +4743,7 @@ default bad_r_wdns_22_000062 := []
 
 r_wdns_22_000062 if {
 	count(missing_r_wdns_22_000062) == 0
+	count(untyped_r_wdns_22_000062) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000062) == 0
@@ -4066,10 +4752,12 @@ r_wdns_22_000062 if {
 default na_r_wdns_22_000062 := false
 
 na_r_wdns_22_000062 if {
+	selectors_ok_r_wdns_22_000062
 	_only_ad
 }
 
 na_r_wdns_22_000062 if {
+	selectors_ok_r_wdns_22_000062
 	_classified
 }
 
@@ -4097,9 +4785,16 @@ detail_r_wdns_22_000062 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000062) > 0
 }
 
+detail_r_wdns_22_000062 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000062", concat(", ", untyped_r_wdns_22_000062)]) if {
+	not na_r_wdns_22_000062
+	count(missing_r_wdns_22_000062) == 0
+	count(untyped_r_wdns_22_000062) > 0
+}
+
 detail_r_wdns_22_000062 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000062", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000062)]) if {
 	not na_r_wdns_22_000062
 	count(missing_r_wdns_22_000062) == 0
+	count(untyped_r_wdns_22_000062) == 0
 	not r_wdns_22_000062
 	count(bad_r_wdns_22_000062) > 0
 }
@@ -4107,6 +4802,7 @@ detail_r_wdns_22_000062 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000062 := "WDNS-22-000062: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000062
 	count(missing_r_wdns_22_000062) == 0
+	count(untyped_r_wdns_22_000062) == 0
 	not r_wdns_22_000062
 	count(bad_r_wdns_22_000062) == 0
 }
@@ -4122,7 +4818,16 @@ finding_r_wdns_22_000062 := {
 }
 
 # WDNS-22-000063 | V-259391 | CAT II | machine
-missing_r_wdns_22_000063 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000063 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000063 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000063 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000063) == 0
+}
 
 default r_wdns_22_000063 := false
 
@@ -4140,6 +4845,7 @@ default bad_r_wdns_22_000063 := []
 
 r_wdns_22_000063 if {
 	count(missing_r_wdns_22_000063) == 0
+	count(untyped_r_wdns_22_000063) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000063) == 0
@@ -4148,10 +4854,12 @@ r_wdns_22_000063 if {
 default na_r_wdns_22_000063 := false
 
 na_r_wdns_22_000063 if {
+	selectors_ok_r_wdns_22_000063
 	_only_ad
 }
 
 na_r_wdns_22_000063 if {
+	selectors_ok_r_wdns_22_000063
 	_classified
 }
 
@@ -4179,9 +4887,16 @@ detail_r_wdns_22_000063 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000063) > 0
 }
 
+detail_r_wdns_22_000063 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000063", concat(", ", untyped_r_wdns_22_000063)]) if {
+	not na_r_wdns_22_000063
+	count(missing_r_wdns_22_000063) == 0
+	count(untyped_r_wdns_22_000063) > 0
+}
+
 detail_r_wdns_22_000063 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000063", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000063)]) if {
 	not na_r_wdns_22_000063
 	count(missing_r_wdns_22_000063) == 0
+	count(untyped_r_wdns_22_000063) == 0
 	not r_wdns_22_000063
 	count(bad_r_wdns_22_000063) > 0
 }
@@ -4189,6 +4904,7 @@ detail_r_wdns_22_000063 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000063 := "WDNS-22-000063: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000063
 	count(missing_r_wdns_22_000063) == 0
+	count(untyped_r_wdns_22_000063) == 0
 	not r_wdns_22_000063
 	count(bad_r_wdns_22_000063) == 0
 }
@@ -4204,12 +4920,22 @@ finding_r_wdns_22_000063 := {
 }
 
 # WDNS-22-000064 | V-259392 | CAT II | machine
-missing_r_wdns_22_000064 := [concat(".", p) | some p in [["dns", "ipsec_rules"], ["dns", "designations", "internal_ca"]]; not _collected(p)]
+missing_r_wdns_22_000064 := [concat(".", p) | some p in [["dns", "ipsec_rules"], ["dns", "designations", "internal_ca"], ["dns", "environment", "caching_only"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000064 := [concat(".", p) | some p in [["dns", "environment", "caching_only"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000064 if {
+	count([p | some p in [["dns", "environment", "caching_only"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000064) == 0
+}
 
 default r_wdns_22_000064 := false
 
 r_wdns_22_000064 if {
 	count(missing_r_wdns_22_000064) == 0
+	count(untyped_r_wdns_22_000064) == 0
 	is_array(input.dns.ipsec_rules)
 	some r in input.dns.ipsec_rules
 	_ipsec_cert(r)
@@ -4218,10 +4944,12 @@ r_wdns_22_000064 if {
 default na_r_wdns_22_000064 := false
 
 na_r_wdns_22_000064 if {
+	selectors_ok_r_wdns_22_000064
 	_only_ad
 }
 
 na_r_wdns_22_000064 if {
+	selectors_ok_r_wdns_22_000064
 	input.dns.environment.caching_only == true
 }
 
@@ -4249,9 +4977,16 @@ detail_r_wdns_22_000064 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000064) > 0
 }
 
+detail_r_wdns_22_000064 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000064", concat(", ", untyped_r_wdns_22_000064)]) if {
+	not na_r_wdns_22_000064
+	count(missing_r_wdns_22_000064) == 0
+	count(untyped_r_wdns_22_000064) > 0
+}
+
 detail_r_wdns_22_000064 := "WDNS-22-000064: check failed — the DNSSEC server-to-server rule must use a computer certificate issued by the internally managed AD CS CA" if {
 	not na_r_wdns_22_000064
 	count(missing_r_wdns_22_000064) == 0
+	count(untyped_r_wdns_22_000064) == 0
 	not r_wdns_22_000064
 }
 
@@ -4266,22 +5001,34 @@ finding_r_wdns_22_000064 := {
 }
 
 # WDNS-22-000065 | V-259393 | CAT II | attestation
-missing_r_wdns_22_000065 := []
+missing_r_wdns_22_000065 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000065 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000065 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000065) == 0
+}
 
 default r_wdns_22_000065 := false
 
 r_wdns_22_000065 if {
 	count(missing_r_wdns_22_000065) == 0
+	count(untyped_r_wdns_22_000065) == 0
 	input.attest.dns_key_backups_protected == true
 }
 
 default na_r_wdns_22_000065 := false
 
 na_r_wdns_22_000065 if {
+	selectors_ok_r_wdns_22_000065
 	_only_ad
 }
 
 na_r_wdns_22_000065 if {
+	selectors_ok_r_wdns_22_000065
 	_classified
 }
 
@@ -4309,9 +5056,16 @@ detail_r_wdns_22_000065 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000065) > 0
 }
 
+detail_r_wdns_22_000065 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000065", concat(", ", untyped_r_wdns_22_000065)]) if {
+	not na_r_wdns_22_000065
+	count(missing_r_wdns_22_000065) == 0
+	count(untyped_r_wdns_22_000065) > 0
+}
+
 detail_r_wdns_22_000065 := "WDNS-22-000065: not attested — input.attest.dns_key_backups_protected must be true (the backup policy protects the backup medium of the keys at or above the server's level)" if {
 	not na_r_wdns_22_000065
 	count(missing_r_wdns_22_000065) == 0
+	count(untyped_r_wdns_22_000065) == 0
 	not r_wdns_22_000065
 }
 
@@ -4438,7 +5192,16 @@ finding_r_wdns_22_000067 := {
 }
 
 # WDNS-22-000068 | V-259396 | CAT II | machine
-missing_r_wdns_22_000068 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000068 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "non_ad_secondaries"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000068 := [concat(".", p) | some p in [["dns", "environment", "non_ad_secondaries"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000068 if {
+	count([p | some p in [["dns", "environment", "non_ad_secondaries"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000068) == 0
+}
 
 default r_wdns_22_000068 := false
 
@@ -4460,6 +5223,7 @@ default bad_r_wdns_22_000068 := []
 
 r_wdns_22_000068 if {
 	count(missing_r_wdns_22_000068) == 0
+	count(untyped_r_wdns_22_000068) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000068) == 0
@@ -4468,6 +5232,7 @@ r_wdns_22_000068 if {
 default na_r_wdns_22_000068 := false
 
 na_r_wdns_22_000068 if {
+	selectors_ok_r_wdns_22_000068
 	_only_ad
 	input.dns.environment.non_ad_secondaries == false
 }
@@ -4496,9 +5261,16 @@ detail_r_wdns_22_000068 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000068) > 0
 }
 
+detail_r_wdns_22_000068 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000068", concat(", ", untyped_r_wdns_22_000068)]) if {
+	not na_r_wdns_22_000068
+	count(missing_r_wdns_22_000068) == 0
+	count(untyped_r_wdns_22_000068) > 0
+}
+
 detail_r_wdns_22_000068 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000068", "every zone that allows zone transfers must have Notify enabled", concat(", ", bad_r_wdns_22_000068)]) if {
 	not na_r_wdns_22_000068
 	count(missing_r_wdns_22_000068) == 0
+	count(untyped_r_wdns_22_000068) == 0
 	not r_wdns_22_000068
 	count(bad_r_wdns_22_000068) > 0
 }
@@ -4506,6 +5278,7 @@ detail_r_wdns_22_000068 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000068 := "WDNS-22-000068: check failed — every zone that allows zone transfers must have Notify enabled" if {
 	not na_r_wdns_22_000068
 	count(missing_r_wdns_22_000068) == 0
+	count(untyped_r_wdns_22_000068) == 0
 	not r_wdns_22_000068
 	count(bad_r_wdns_22_000068) == 0
 }
@@ -4521,7 +5294,16 @@ finding_r_wdns_22_000068 := {
 }
 
 # WDNS-22-000069 | V-259397 | CAT I | machine
-missing_r_wdns_22_000069 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000069 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000069 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000069 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000069) == 0
+}
 
 default r_wdns_22_000069 := false
 
@@ -4539,6 +5321,7 @@ default bad_r_wdns_22_000069 := []
 
 r_wdns_22_000069 if {
 	count(missing_r_wdns_22_000069) == 0
+	count(untyped_r_wdns_22_000069) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000069) == 0
@@ -4547,10 +5330,12 @@ r_wdns_22_000069 if {
 default na_r_wdns_22_000069 := false
 
 na_r_wdns_22_000069 if {
+	selectors_ok_r_wdns_22_000069
 	_only_ad
 }
 
 na_r_wdns_22_000069 if {
+	selectors_ok_r_wdns_22_000069
 	_classified
 }
 
@@ -4578,9 +5363,16 @@ detail_r_wdns_22_000069 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000069) > 0
 }
 
+detail_r_wdns_22_000069 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000069", concat(", ", untyped_r_wdns_22_000069)]) if {
+	not na_r_wdns_22_000069
+	count(missing_r_wdns_22_000069) == 0
+	count(untyped_r_wdns_22_000069) > 0
+}
+
 detail_r_wdns_22_000069 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000069", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000069)]) if {
 	not na_r_wdns_22_000069
 	count(missing_r_wdns_22_000069) == 0
+	count(untyped_r_wdns_22_000069) == 0
 	not r_wdns_22_000069
 	count(bad_r_wdns_22_000069) > 0
 }
@@ -4588,6 +5380,7 @@ detail_r_wdns_22_000069 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000069 := "WDNS-22-000069: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000069
 	count(missing_r_wdns_22_000069) == 0
+	count(untyped_r_wdns_22_000069) == 0
 	not r_wdns_22_000069
 	count(bad_r_wdns_22_000069) == 0
 }
@@ -4603,7 +5396,16 @@ finding_r_wdns_22_000069 := {
 }
 
 # WDNS-22-000070 | V-259398 | CAT II | machine
-missing_r_wdns_22_000070 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000070 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000070 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000070 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000070) == 0
+}
 
 default r_wdns_22_000070 := false
 
@@ -4621,6 +5423,7 @@ default bad_r_wdns_22_000070 := []
 
 r_wdns_22_000070 if {
 	count(missing_r_wdns_22_000070) == 0
+	count(untyped_r_wdns_22_000070) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000070) == 0
@@ -4629,10 +5432,12 @@ r_wdns_22_000070 if {
 default na_r_wdns_22_000070 := false
 
 na_r_wdns_22_000070 if {
+	selectors_ok_r_wdns_22_000070
 	_only_ad
 }
 
 na_r_wdns_22_000070 if {
+	selectors_ok_r_wdns_22_000070
 	_classified
 }
 
@@ -4660,9 +5465,16 @@ detail_r_wdns_22_000070 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000070) > 0
 }
 
+detail_r_wdns_22_000070 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000070", concat(", ", untyped_r_wdns_22_000070)]) if {
+	not na_r_wdns_22_000070
+	count(missing_r_wdns_22_000070) == 0
+	count(untyped_r_wdns_22_000070) > 0
+}
+
 detail_r_wdns_22_000070 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000070", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000070)]) if {
 	not na_r_wdns_22_000070
 	count(missing_r_wdns_22_000070) == 0
+	count(untyped_r_wdns_22_000070) == 0
 	not r_wdns_22_000070
 	count(bad_r_wdns_22_000070) > 0
 }
@@ -4670,6 +5482,7 @@ detail_r_wdns_22_000070 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000070 := "WDNS-22-000070: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000070
 	count(missing_r_wdns_22_000070) == 0
+	count(untyped_r_wdns_22_000070) == 0
 	not r_wdns_22_000070
 	count(bad_r_wdns_22_000070) == 0
 }
@@ -4685,7 +5498,16 @@ finding_r_wdns_22_000070 := {
 }
 
 # WDNS-22-000071 | V-259399 | CAT II | machine
-missing_r_wdns_22_000071 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"]]; not _collected(p)]
+missing_r_wdns_22_000071 := [concat(".", p) | some p in [["dns", "zones"], ["collection_status", "zones"], ["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000071 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000071 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000071) == 0
+}
 
 default r_wdns_22_000071 := false
 
@@ -4703,6 +5525,7 @@ default bad_r_wdns_22_000071 := []
 
 r_wdns_22_000071 if {
 	count(missing_r_wdns_22_000071) == 0
+	count(untyped_r_wdns_22_000071) == 0
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
 	count(bad_r_wdns_22_000071) == 0
@@ -4711,10 +5534,12 @@ r_wdns_22_000071 if {
 default na_r_wdns_22_000071 := false
 
 na_r_wdns_22_000071 if {
+	selectors_ok_r_wdns_22_000071
 	_only_ad
 }
 
 na_r_wdns_22_000071 if {
+	selectors_ok_r_wdns_22_000071
 	_classified
 }
 
@@ -4742,9 +5567,16 @@ detail_r_wdns_22_000071 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000071) > 0
 }
 
+detail_r_wdns_22_000071 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000071", concat(", ", untyped_r_wdns_22_000071)]) if {
+	not na_r_wdns_22_000071
+	count(missing_r_wdns_22_000071) == 0
+	count(untyped_r_wdns_22_000071) > 0
+}
+
 detail_r_wdns_22_000071 := sprintf("%s: check failed — %s; failing: %s", ["WDNS-22-000071", "Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone", concat(", ", bad_r_wdns_22_000071)]) if {
 	not na_r_wdns_22_000071
 	count(missing_r_wdns_22_000071) == 0
+	count(untyped_r_wdns_22_000071) == 0
 	not r_wdns_22_000071
 	count(bad_r_wdns_22_000071) > 0
 }
@@ -4752,6 +5584,7 @@ detail_r_wdns_22_000071 := sprintf("%s: check failed — %s; failing: %s", ["WDN
 detail_r_wdns_22_000071 := "WDNS-22-000071: check failed — Resolve-DnsName -DnssecOk against this server must return RRSIG records for a host in every file-backed zone" if {
 	not na_r_wdns_22_000071
 	count(missing_r_wdns_22_000071) == 0
+	count(untyped_r_wdns_22_000071) == 0
 	not r_wdns_22_000071
 	count(bad_r_wdns_22_000071) == 0
 }
@@ -5320,22 +6153,34 @@ finding_r_wdns_22_000080 := {
 }
 
 # WDNS-22-000081 | V-259409 | CAT II | attestation
-missing_r_wdns_22_000081 := []
+missing_r_wdns_22_000081 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000081 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000081 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000081) == 0
+}
 
 default r_wdns_22_000081 := false
 
 r_wdns_22_000081 if {
 	count(missing_r_wdns_22_000081) == 0
+	count(untyped_r_wdns_22_000081) == 0
 	input.attest.dnssec_tsig_breakage_notified == true
 }
 
 default na_r_wdns_22_000081 := false
 
 na_r_wdns_22_000081 if {
+	selectors_ok_r_wdns_22_000081
 	_only_ad
 }
 
 na_r_wdns_22_000081 if {
+	selectors_ok_r_wdns_22_000081
 	_classified
 }
 
@@ -5363,9 +6208,16 @@ detail_r_wdns_22_000081 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000081) > 0
 }
 
+detail_r_wdns_22_000081 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000081", concat(", ", untyped_r_wdns_22_000081)]) if {
+	not na_r_wdns_22_000081
+	count(missing_r_wdns_22_000081) == 0
+	count(untyped_r_wdns_22_000081) > 0
+}
+
 detail_r_wdns_22_000081 := "WDNS-22-000081: not attested — input.attest.dnssec_tsig_breakage_notified must be true (a third-party monitor notifies the ISSO/ISSM/DNS admin when secure updates break, or a documented daily review)" if {
 	not na_r_wdns_22_000081
 	count(missing_r_wdns_22_000081) == 0
+	count(untyped_r_wdns_22_000081) == 0
 	not r_wdns_22_000081
 }
 
@@ -5380,26 +6232,39 @@ finding_r_wdns_22_000081 := {
 }
 
 # WDNS-22-000090 | V-259410 | CAT II | attestation
-missing_r_wdns_22_000090 := []
+missing_r_wdns_22_000090 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000090 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000090 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000090) == 0
+}
 
 default r_wdns_22_000090 := false
 
 r_wdns_22_000090 if {
 	count(missing_r_wdns_22_000090) == 0
+	count(untyped_r_wdns_22_000090) == 0
 	input.attest.unique_tsig_key_per_host_pair == true
 }
 
 default na_r_wdns_22_000090 := false
 
 na_r_wdns_22_000090 if {
+	selectors_ok_r_wdns_22_000090
 	_only_ad
 }
 
 na_r_wdns_22_000090 if {
+	selectors_ok_r_wdns_22_000090
 	_classified
 }
 
 na_r_wdns_22_000090 if {
+	selectors_ok_r_wdns_22_000090
 	_dnssec_used
 }
 
@@ -5427,9 +6292,16 @@ detail_r_wdns_22_000090 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000090) > 0
 }
 
+detail_r_wdns_22_000090 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000090", concat(", ", untyped_r_wdns_22_000090)]) if {
+	not na_r_wdns_22_000090
+	count(missing_r_wdns_22_000090) == 0
+	count(untyped_r_wdns_22_000090) > 0
+}
+
 detail_r_wdns_22_000090 := "WDNS-22-000090: not attested — input.attest.unique_tsig_key_per_host_pair must be true (each pair of communicating hosts has a unique TSIG key)" if {
 	not na_r_wdns_22_000090
 	count(missing_r_wdns_22_000090) == 0
+	count(untyped_r_wdns_22_000090) == 0
 	not r_wdns_22_000090
 }
 
@@ -5496,22 +6368,34 @@ finding_r_wdns_22_000092 := {
 }
 
 # WDNS-22-000107 | V-259414 | CAT II | attestation
-missing_r_wdns_22_000107 := []
+missing_r_wdns_22_000107 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; not _collected(p)]
+
+# the yes/no facts the Not Applicable clause reads: only boolean true / false is an answer, and the
+# clause applies only when every one of them is one
+untyped_r_wdns_22_000107 := [concat(".", p) | some p in [["dns", "environment", "classified"]]; _collected(p); not is_boolean(object.get(input, p, null))]
+
+selectors_ok_r_wdns_22_000107 if {
+	count([p | some p in [["dns", "environment", "classified"]]; not is_boolean(object.get(input, p, null))]) == 0
+	count(untyped_r_wdns_22_000107) == 0
+}
 
 default r_wdns_22_000107 := false
 
 r_wdns_22_000107 if {
 	count(missing_r_wdns_22_000107) == 0
+	count(untyped_r_wdns_22_000107) == 0
 	input.attest.no_private_keys_on_static_primary == true
 }
 
 default na_r_wdns_22_000107 := false
 
 na_r_wdns_22_000107 if {
+	selectors_ok_r_wdns_22_000107
 	_only_ad
 }
 
 na_r_wdns_22_000107 if {
+	selectors_ok_r_wdns_22_000107
 	_classified
 }
 
@@ -5539,9 +6423,16 @@ detail_r_wdns_22_000107 := sprintf("%s: evidence missing — %s not collected", 
 	count(missing_r_wdns_22_000107) > 0
 }
 
+detail_r_wdns_22_000107 := sprintf("%s: evidence invalid — %s must be boolean true or false", ["WDNS-22-000107", concat(", ", untyped_r_wdns_22_000107)]) if {
+	not na_r_wdns_22_000107
+	count(missing_r_wdns_22_000107) == 0
+	count(untyped_r_wdns_22_000107) > 0
+}
+
 detail_r_wdns_22_000107 := "WDNS-22-000107: not attested — input.attest.no_private_keys_on_static_primary must be true (a primary that refuses dynamic updates holds neither the ZSK nor the KSK private key)" if {
 	not na_r_wdns_22_000107
 	count(missing_r_wdns_22_000107) == 0
+	count(untyped_r_wdns_22_000107) == 0
 	not r_wdns_22_000107
 }
 
