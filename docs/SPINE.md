@@ -76,6 +76,8 @@ mitigate (Center for Threat-Informed Defense, ATT&CK v16.1). The 65 spine contro
 | NIST SP 800-53 | `frameworks/federal/nist/sp_800_53` (`nist_800_53`) | A benchmark gap fails the control, whatever is declared. |
 | FedRAMP Rev 5, GovRAMP, TX-RAMP | `frameworks/federal/fedramp`, `govramp`, `txramp` | The same rule, applied to the controls the declared baseline selects. |
 | NIST SP 800-171 Rev 3 | `frameworks/federal/nist/sp_800_171` (`nist_800_171`) | The same rule, per requirement, through the source controls NIST lists for it. A requirement whose sources include an enhancement can show a gap but never reads satisfied. |
+| NIST CSF 2.0 | `frameworks/federal/nist/cybersecurity_framework_2.0` (`nist.csf.main`, key `nist_csf`) | The same rule, per Subcategory, through NIST's informative references (OLIR 186). All 106 Subcategory ids join. |
+| ISO/IEC 27001:2022 | `frameworks/management/iso27001` (`iso27001`, key `iso27001`) | The same rule, per Annex A control, through NIST's 800-53 to ISO table (OLIR 155, inverted); NIST's caution, a relationship and not an equivalence, is printed in the report. The map's 30 ISMS clause keys are listed, never findings: the module does not evaluate clauses. A gap also makes `iso27001_assessment` non-compliant. |
 | STIG reports | every `benchmarks/stig/*/..._complete.rego` | Each report carries `rule_results`, every rule's DISA status, which is the shape the spine reads. A STIG report goes in as it comes out. |
 | Written policies | [`policy_documents/`](../policy_documents/README.md) | Each policy statement traces to 800-53 controls, and through them to the checks. |
 | OSCAL exports | `converters/exports/oscal/`, `converters/exports/crosswalk_csv/` | Baseline coverage and a framework-to-800-53 CSV built from the same maps. |
@@ -107,19 +109,29 @@ Unreadable results, or results supplied when the spine is not loaded, produce a 
   from your own copy.
 - **PCI DSS is not on it.** No publisher issues an authoritative PCI DSS to 800-53 map.
 
-## Not yet wired
+## Reach of the non-identity maps, and what is not yet wired
 
-The maps for NIST CSF 2.0 and ISO/IEC 27001:2022 are shipped and tested, and the overlay answers for them, but
-those two framework modules do not yet read benchmark results. Their reports are unchanged by STIG findings today.
-Measured reach of the shipped maps, with SP 800-171 Rev 3 (wired) for comparison:
+Every framework map in `crosswalk/framework_maps/data.json` is now read by its framework module. Measured reach of
+the three NIST-published maps:
 
 | Map | Framework ids | Reached by at least one STIG rule | Can read satisfied | Module reads it |
 |---|---|---|---|---|
 | `nist_800_171_r3` | 97 | 42 | 26 | yes |
-| `iso_27001_2022` | 121 | 38 | 11 | not yet |
-| `nist_csf_2_0` | 106 | 30 | 2 | not yet |
+| `iso_27001_2022` | 121 | 38 | 11 | yes, the 91 Annex A ids; the 30 clause ids are listed only |
+| `nist_csf_2_0` | 106 | 30 | 2 | yes |
 
 Reach counts the framework ids a rule can speak to. It is not a count of ids that are met.
+
+Not yet wired: frameworks with no map on the spine.
+
+| Module | Control ids it reports | What a join needs |
+|---|---|---|
+| CMMC (`frameworks/federal/cmmc`) | `AC.L2-3.1.1` … (SP 800-171 Rev 2 numbers) | A Rev 2 map: the shipped map is Rev 3, and NIST's Rev 2 table (SP 800-171r2 Appendix D) targets 800-53 Rev 4 |
+| CJIS (`frameworks/federal/cjis`) | 800-53 ids (`AC-2`, ...) | A map from the FBI's Requirements Companion Document, whose rows carry 800-53 ids |
+| IRS Publication 1075 (`frameworks/federal/irs_1075`) | the library's own ids (`CS-1`, ...) naming an 800-53 family | Per-control rows under Pub 1075's 800-53 Rev 5 ids before any map can join |
+| CMS MARS-E 2.0 (`frameworks/privacy/cms_mars_e`) | 800-53 Rev 4 ids (`AC-11 (1)`, ...) | A Rev 4 to Rev 5 step, or a module for ARC-AMPE, which replaces MARS-E |
+
+Two ISO Annex A controls, `A.7.6` and `A.8.34`, are in no NIST mapping, so benchmark results never reach them.
 
 ## Prior work
 

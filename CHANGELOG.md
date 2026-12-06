@@ -8,6 +8,29 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — ISO/IEC 27001:2022 (`iso27001`) and NIST CSF 2.0 (`nist.csf.main`) read benchmark results through the spine (2026-12-05)
+**Stricter when benchmark results are supplied; unchanged when they are not.** Both modules now accept
+`input.reports` and `input.findings` in the shapes `crosswalk.correlation` reads, with the rule SP 800-171 Rev 3
+applies.
+- A benchmark gap on any mapped 800-53 control fails the Annex A control or CSF Subcategory, whatever its fact
+  checks or attestation say (`A.8.5` and `PR.AA-03` fail when `RHEL-09-411075` is Open; `A.8.9` and `PR.PS-01`,
+  both attested, fail when the CM-6 rule `RHEL-09-211010` is Open). For ISO a gap also makes
+  `iso27001_assessment` non-compliant.
+- A satisfied verdict is recorded on the row and never makes a control pass.
+- The report gains `benchmark_evidence` (with NIST's caution in `mapping_caution`: a mapping is a relationship,
+  not an equivalence) and each row a `benchmark` object, only when results are supplied.
+- Results supplied without the crosswalk loaded, with no readable rule, with only unknown rule ids, or from a report
+  with `facts_supplied: false` are FAIL-CLOSED violations.
+- ISO joins on the 91 Annex A ids of `iso_27001_2022`. Its 30 ISMS clause keys are not controls of the module and
+  are listed under `benchmark_evidence.clauses_not_evaluated_by_module`, never as findings. `A.7.6` and `A.8.34`
+  have no map entry. CSF joins on all 106 Subcategory ids.
+Tests: `frameworks/management/iso27001/tests/test_iso27001_benchmark.rego`,
+`frameworks/federal/nist/cybersecurity_framework_2.0/tests/test_nist_csf_benchmark.rego` (the rule, with the crosswalk
+stubbed, including a comparison of the report with and without the crosswalk when no results are supplied) and
+`tests/crosswalk_iso27001`, `tests/crosswalk_csf` (the shipped maps and real STIG rule ids). `docs/SPINE.md` and
+`crosswalk/README.md` updated; the "not yet wired" list now names CMMC, CJIS, IRS 1075 and CMS MARS-E with what
+each needs.
+
 ### Changed — NIST SP 800-171 Rev 3 (`nist_800_171.main`) reads benchmark results through the spine (2026-12-04)
 **Stricter when benchmark results are supplied; unchanged when they are not.** The module now accepts `input.reports`
 and `input.findings` in the shapes `crosswalk.correlation` reads and carries them to each requirement through its

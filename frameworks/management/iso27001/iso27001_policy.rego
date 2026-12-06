@@ -105,6 +105,16 @@
 # re-key either); iso27001_assessment keeps its five domain rollups (the 2013 groups A.9, A.10, A.12,
 # A.13, A.14 the sub-modules are named after).
 #
+# Benchmark results (optional): input.reports / input.findings in the shapes data.crosswalk.correlation reads
+# (whole STIG compliance_report objects, or a list of {stig_id, status}). They are carried through the STIG ->
+# CCI -> 800-53 spine to each Annex A control's mapped 800-53 controls (map iso_27001_2022, NIST OLIR 155). A gap
+# fails the control whatever its fact checks or attestation say (and makes iso27001_assessment non-compliant); a
+# satisfied verdict is recorded on the row and never makes a control pass. NIST's caution travels with the
+# verdicts (benchmark_evidence.mapping_caution): the mapping is a relationship, not an equivalence, and control
+# equivalency must not be assumed. The report then gains `benchmark_evidence` and each Annex A row (and its
+# iso27002 view) a `benchmark` object. Without them the report is unchanged. See docs/SPINE.md and the section
+# further down.
+#
 # Query: POST /v1/data/iso27001/compliance_report   (Annex A, per-theme rollups, iso27002 view)
 #        POST /v1/data/iso27001/iso27001_assessment  (consumer endpoint, unchanged keys + annex_a_controls)
 
@@ -116,13 +126,10 @@
 #   source: iso
 #   domains: [isms]
 #   coverage:
-#     checks: 112
+#     checks: 117
 #     cited: 100
-#     expected: 93
-#     found: 94
-#     scope: module
-#     density: over
-#     basis: declared-total
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
@@ -131,6 +138,8 @@ package iso27001
 
 import rego.v1
 
+import data.crosswalk.correlation as spine
+import data.crosswalk.framework_overlay as overlay
 import data.iso27001.access_control
 import data.iso27001.communications_security
 import data.iso27001.cryptography
@@ -195,9 +204,20 @@ iso27001_domains_passing := count([c |
 	c == true
 ])
 
-iso27001_assessment := {
+iso27001_assessment := object.union(_assessment, _bench_report_part)
+
+# A benchmark gap or a FAIL-CLOSED benchmark finding also makes this endpoint non-compliant; with no benchmark
+# results _bench_failed never holds and the endpoint is what it was.
+default _assessment_compliant := false
+
+_assessment_compliant if {
+	allow
+	not _bench_failed
+}
+
+_assessment := {
 	"framework": "ISO/IEC 27001:2022",
-	"compliant": allow,
+	"compliant": _assessment_compliant,
 	"score": round((100 * iso27001_domains_passing) / 5),
 	"domains_evaluated": 5,
 	"domains_passing": iso27001_domains_passing,
@@ -1276,12 +1296,241 @@ _satisfied(id) if {
 	annex_a[id]
 	_fact_evaluated(id)
 	count(_failed_facts[id]) == 0
+	not _bench_gap(id)
 }
 
 _satisfied(id) if {
 	annex_a[id]
 	not _fact_evaluated(id)
 	_attested(id)
+	not _bench_gap(id)
+}
+
+# ---------------------------------------------------------------------------
+# Benchmark results through the 800-53 spine (docs/SPINE.md, crosswalk/README.md)
+# ---------------------------------------------------------------------------
+# input.reports / input.findings in the shapes data.crosswalk.correlation reads. Each Annex A control's 800-53
+# controls are NIST's (map iso_27001_2022 in crosswalk/framework_maps/data.json: NIST OLIR informative reference
+# 155, SP 800-53 Rev 5 -> ISO/IEC 27001:2022, inverted). NIST's caution applies and is printed in the report: the
+# mapping is a relationship, not an equivalence; it is not always one-to-one and control equivalency must not be
+# assumed. The rule is the one every module that reads the spine applies:
+#   1. a gap on any mapped 800-53 control fails the Annex A control, whatever its fact checks or attestation say;
+#   2. a satisfied verdict is recorded on the control's row and changes nothing else;
+#   3. a control no supplied rule reaches is not evaluated by benchmark and is shown as such;
+#   4. with no benchmark results in the input, the report is what it was.
+# Joined on Annex A ids only (A.5.1 ... A.8.34). The map's 30 ISMS clause keys (4.1 ... 10.2) are not controls of
+# this module (clauses 4-10 are not evaluated here); their verdicts are listed under
+# benchmark_evidence.clauses_not_evaluated_by_module and are never findings. Clause keys such as "5.1" are not
+# the iso27002 view's "5.1" (= A.5.1) and are never looked up there. NIST maps nothing to A.7.6 or A.8.34, so
+# benchmark results never reach those two. The crosswalk packages are referred to by reference only: this module
+# loads and evaluates without them, and benchmark results supplied when they are absent are a FAIL-CLOSED
+# violation.
+
+default benchmark_supplied := false
+
+benchmark_supplied if _ = input.reports
+
+benchmark_supplied if _ = input.findings
+
+_bench_map_key := "iso_27001_2022"
+
+_bench_map := overlay.control_evidence[_bench_map_key]
+
+_bench_caution := "NIST maps each SP 800-53 control to the ISO/IEC 27001:2022 elements that relate to it. A mapping is a relationship, not an equivalence: NIST states that the mappings are not always one-to-one and that control equivalency must not be assumed. A benchmark gap on a mapped control is a finding here; a satisfied verdict is recorded only."
+
+default _spine_loaded := false
+
+_spine_loaded if {
+	spine.spine_loaded == true
+	is_number(spine.summary.rules_supplied)
+	count(_bench_map) > 0
+}
+
+_bench_entry(ev) := {
+	"status": _bench_status(ev),
+	"controls": {c: e.status | some c, e in ev.spine},
+	"controls_not_evaluated": ev.not_evaluated,
+	"rules": sort({r | some e in ev.spine; some r in e.rules}),
+	"open_rules": sort({r | some e in ev.spine; some r in e.open_rules}),
+	"not_reviewed_rules": sort({r | some e in ev.spine; some r in e.not_reviewed_rules}),
+}
+
+_bench[id] := _bench_entry(ev) if {
+	benchmark_supplied
+	_spine_loaded
+	some id, ev in _bench_map
+	annex_a[id]
+	count(ev.spine) > 0
+}
+
+# ISMS clause keys of the map that a supplied rule reaches: shown, never findings (this module has no clause rows)
+_bench_clauses[id] := _bench_entry(ev) if {
+	benchmark_supplied
+	_spine_loaded
+	some id, ev in _bench_map
+	not annex_a[id]
+	count(ev.spine) > 0
+}
+
+# gap and satisfied are the overlay's. not_reviewed and not_applicable are the spine's own verdicts, kept apart
+# from not_covered (some mapped control satisfied, others never evaluated). None of them is a pass.
+_bench_status(ev) := "gap" if {
+	ev.status == "gap"
+} else := "satisfied" if {
+	ev.status == "satisfied"
+} else := "not_reviewed" if {
+	some e in ev.spine
+	e.status == "not_reviewed"
+} else := "not_applicable" if {
+	count(ev.not_evaluated) == 0
+	every e in ev.spine {
+		e.status == "not_applicable"
+	}
+} else := "not_covered"
+
+_bench_gap(id) if _bench[id].status == "gap"
+
+_bench_ids_with(st) := _in_order({id | some id, b in _bench; b.status == st})
+
+_bench_rule_list(rules) := concat(", ", rules) if {
+	count(rules) <= 5
+} else := sprintf("%s and %d more, listed on the control's row", [concat(", ", array.slice(rules, 0, 5)), count(rules) - 5])
+
+violations contains msg if {
+	some id, b in _bench
+	b.status == "gap"
+	gap_controls := sort([c | some c, st in b.controls; st == "gap"])
+	msg := sprintf("ISO/IEC 27001:2022 %v %v: benchmark results show a gap on mapped NIST SP 800-53 control(s) %v: %d mapped STIG rule(s) Open (%v); the control fails regardless of its fact checks or attestation (NIST's mapping is a relationship, not an equivalence)", [id, annex_a[id].title, concat(", ", gap_controls), count(b.open_rules), _bench_rule_list(b.open_rules)])
+}
+
+violations contains "ISO/IEC 27001:2022: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_53/data.json and the iso_27001_2022 map in crosswalk/framework_maps/data.json) is not loaded, so no technical verdict could be taken; this is not a passing result" if {
+	benchmark_supplied
+	not _spine_loaded
+}
+
+violations contains "ISO/IEC 27001:2022: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result" if {
+	benchmark_supplied
+	_spine_loaded
+	spine.summary.rules_supplied == 0
+}
+
+violations contains msg if {
+	benchmark_supplied
+	_spine_loaded
+	n := spine.summary.rules_supplied
+	is_number(n)
+	n > 0
+	count(spine.control_evidence) == 0
+	msg := sprintf("ISO/IEC 27001:2022: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result", [n])
+}
+
+violations contains msg if {
+	benchmark_supplied
+	_spine_loaded
+	n := spine.reports_without_facts
+	is_number(n)
+	n > 0
+	msg := sprintf("ISO/IEC 27001:2022: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open", [n])
+}
+
+# Any of the findings above: makes iso27001_assessment non-compliant too.
+_bench_failed if {
+	some id, _ in _bench
+	_bench_gap(id)
+}
+
+_bench_failed if {
+	benchmark_supplied
+	not _spine_loaded
+}
+
+_bench_failed if {
+	benchmark_supplied
+	_spine_loaded
+	not _bench_readable
+}
+
+_bench_failed if {
+	benchmark_supplied
+	_spine_loaded
+	n := spine.reports_without_facts
+	is_number(n)
+	n > 0
+}
+
+# at least one supplied rule row was read and at least one of them is in the crosswalk
+_bench_readable if {
+	n := spine.summary.rules_supplied
+	is_number(n)
+	n > 0
+	count(spine.control_evidence) > 0
+}
+
+_bench_not_evaluated := {"status": "not_evaluated", "controls": {}, "controls_not_evaluated": [], "rules": [], "open_rules": [], "not_reviewed_rules": []}
+
+_bench_row(id) := _bench[id] if {
+	_bench[id]
+} else := _bench_not_evaluated
+
+# Spine verdicts on 800-53 controls mapped to no Annex A control: shown, never a finding here.
+_bench_source_controls := {c | some c, fcs in overlay.inherited_by[_bench_map_key]; some fc in fcs; annex_a[fc]}
+
+_bench_outside := sort({c | some c, _ in spine.control_evidence; not c in _bench_source_controls})
+
+_bench_rule := "A benchmark gap on any mapped NIST SP 800-53 control fails the Annex A control regardless of its fact checks or attestation. A satisfied benchmark verdict is recorded on the row and changes nothing else. Benchmark results never turn a control into a pass."
+
+# The benchmark_evidence block; absent when no benchmark results were supplied. The crosswalk's values are bound
+# in the body, so anything it cannot give falls through to the short block and the report stays defined.
+_bench_block := {
+	"supplied": true,
+	"spine_loaded": true,
+	"source": "crosswalk.framework_overlay: STIG rule id -> CCI -> NIST SP 800-53 (DISA) -> ISO/IEC 27001:2022 Annex A control (NIST OLIR informative reference 155, inverted), base-control granularity",
+	"map": _bench_map_key,
+	"mapping_caution": _bench_caution,
+	"combination_rule": _bench_rule,
+	"rules_supplied": summary.rules_supplied,
+	"rules_unmapped": summary.rules_unmapped,
+	"unmapped_rules": unmapped,
+	"reports_without_facts": without_facts,
+	"controls_reached": count(_bench),
+	"satisfied": _bench_ids_with("satisfied"),
+	"gap": _bench_ids_with("gap"),
+	"not_covered": _bench_ids_with("not_covered"),
+	"not_reviewed": _bench_ids_with("not_reviewed"),
+	"not_applicable": _bench_ids_with("not_applicable"),
+	"clauses_not_evaluated_by_module": {id: b.status | some id, b in _bench_clauses},
+	"controls_not_mapped_to_annex_a": _bench_outside,
+	"gap_not_mapped_to_annex_a": [c | some c in _bench_outside; spine.control_evidence[c].status == "gap"],
+} if {
+	benchmark_supplied
+	_spine_loaded
+	summary := spine.summary
+	is_number(summary.rules_supplied)
+	is_number(summary.rules_unmapped)
+	unmapped := sort(spine.unmapped_rules)
+	without_facts := spine.reports_without_facts
+} else := {
+	"supplied": true,
+	"spine_loaded": false,
+	"map": _bench_map_key,
+	"mapping_caution": _bench_caution,
+	"combination_rule": _bench_rule,
+} if {
+	benchmark_supplied
+}
+
+_bench_part(_) := {} if {
+	not benchmark_supplied
+}
+
+_bench_part(id) := {"benchmark": _bench_row(id)} if {
+	benchmark_supplied
+}
+
+default _bench_report_part := {}
+
+_bench_report_part := {"benchmark_evidence": _bench_block} if {
+	benchmark_supplied
 }
 
 # 2013-era ids: three-level (A.5.1.1 … A.18.2.3) or a 2013 group number above 8 (A.9.1, A.12)
@@ -1510,16 +1759,19 @@ advisory_checks[name] := _advisory_check_bool(parts[0], parts[1]) if {
 
 control_status[id] := s if {
 	some id, r in annex_a
-	s := {
-		"theme": r.theme,
-		"title": r.title,
-		"iso27002": substring(id, 2, -1),
-		"basis": _basis(id),
-		"attested": _attested_bool(id),
-		"fact_checks_failed": [concat(".", [c.pkg, c.rule]) | some c in object.get(_failed_facts, id, [])],
-		"fact_check_evidence": {concat(".", [c.pkg, c.rule]): object.get(c, "evidence", "unclassified") | some c in object.get(fact_checks, id, [])},
-		"satisfied": _satisfied_bool(id),
-	}
+	s := object.union(
+		{
+			"theme": r.theme,
+			"title": r.title,
+			"iso27002": substring(id, 2, -1),
+			"basis": _basis(id),
+			"attested": _attested_bool(id),
+			"fact_checks_failed": [concat(".", [c.pkg, c.rule]) | some c in object.get(_failed_facts, id, [])],
+			"fact_check_evidence": {concat(".", [c.pkg, c.rule]): object.get(c, "evidence", "unclassified") | some c in object.get(fact_checks, id, [])},
+			"satisfied": _satisfied_bool(id),
+		},
+		_bench_part(id),
+	)
 }
 
 iso27002_status[cid] := object.union(s, {"annex_a": id}) if {
@@ -1558,7 +1810,9 @@ _in_order(s) := [k[2] | some k in sort([[to_number(p[1]), to_number(p[2]), id] |
 
 _n_satisfied := count({id | some id; _ = annex_a[id]; _satisfied(id)})
 
-compliance_report := {
+compliance_report := object.union(_report, _bench_report_part)
+
+_report := {
 	"framework": "ISO/IEC 27001:2022",
 	"standard": "ISO/IEC 27001:2022 Annex A — information security controls (= ISO/IEC 27002:2022 clauses 5-8)",
 	"source": source,
