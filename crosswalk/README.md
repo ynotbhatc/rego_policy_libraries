@@ -109,11 +109,12 @@ Measured reach (shipped maps, 2026-11-24; the spine's 4,610 STIG rules reach 65 
 
 Reach is not compliance: it counts framework ids a rule can speak to, not ids that are met.
 
-**Not wired yet.** The CSF 2.0 module (`nist.csf.main`, key `nist_csf`) and the SP 800-171 Rev 3 module
-(`nist_800_171.main`, key `nist_800_171`) do not read these maps; their reports are what they were. Only NIST SP
-800-53 and FedRAMP Rev 5 take benchmark verdicts today. The ids already agree: the maps' keys are exactly the 106
-Subcategory ids and the 97 requirement ids those modules use (`tests/crosswalk_framework_maps`), so wiring needs
-no id translation. The ISO/IEC 27001 module is not checked against `iso_27001_2022` here.
+**Wired and not wired.** The SP 800-171 Rev 3 module (`nist_800_171.main`, key `nist_800_171`) reads the
+`nist_800_171_r3` map: a benchmark gap on any source control of a requirement fails the requirement, and a satisfied
+verdict is recorded on its row (`tests/crosswalk_800_171`). The CSF 2.0 module (`nist.csf.main`, key `nist_csf`) does
+not read its map yet; its report is what it was. The ids already agree: the maps' keys are exactly the 106
+Subcategory ids and the 97 requirement ids those modules use (`tests/crosswalk_framework_maps`). The ISO/IEC 27001
+module is not checked against `iso_27001_2022` here.
 
 ## Framework modules read the spine
 
