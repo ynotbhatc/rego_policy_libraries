@@ -115,6 +115,18 @@ test_a_gap_is_one_failed_practice_in_the_key_bridge if {
 	r.failed_practices == ["AC.L2-3.1.8"]
 	r.violation_count == r.failed_controls + r.input_contract_violations
 	r.total_controls == 110
+
+	# the endpoint carries the evidence block: verdicts, not-joined practices and the Level 3 scope
+	r.benchmark_evidence.gap == ["AC.L2-3.1.8"]
+	r.benchmark_evidence.not_joined == {"IA.L2-3.5.6": "no successor"}
+	contains(r.benchmark_evidence.scope, "Not covered: the 24 Level 3")
+	r.benchmark_evidence.composition == "two hops"
+}
+
+test_the_key_bridge_has_no_benchmark_block_without_results if {
+	r := _key_report(level_2_facts, _gap, _gap)
+	not "benchmark_evidence" in object.keys(r)
+	r.compliant
 }
 
 test_a_gap_on_a_level_2_requirement_fails_the_level_1_practice_that_carries_it if {

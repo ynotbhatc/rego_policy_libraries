@@ -91,7 +91,17 @@ _stated_level := input.cmmc_level
 # violation_count == failed_controls + input_contract_violations on every input:
 # one row per failed practice, plus the findings that name no practice (level not
 # stated, Level 3 not evaluated, no facts supplied).
-compliance_report := object.union(_upstream, {
+# With benchmark results supplied, the module's benchmark_evidence block (verdicts, not-joined practices, and the
+# scope: Level 3 is not covered) is carried to the endpoint; without them the report has no such key.
+default _bench_part := {}
+
+_bench_part := {"benchmark_evidence": ev} if {
+	ev := _t.cmmc_compliance_report.benchmark_evidence
+}
+
+compliance_report := object.union(_report, _bench_part)
+
+_report := object.union(_upstream, {
 	"framework_key": "cmmc",
 	"compliant": _compliant,
 	"violations": _violations,

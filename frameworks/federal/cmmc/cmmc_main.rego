@@ -6,7 +6,7 @@
 #   source: dod
 #   domains: [us-federal, defense]
 #   coverage:
-#     checks: 55
+#     checks: 58
 #     cited: 17
 #     density: orchestrator
 #     basis: role
@@ -636,7 +636,7 @@ _bench_block := {
 	"spine_loaded": true,
 	"source": _bench_source,
 	"map": _bench_map_key,
-	"composition": _bench_info.meta.composition,
+	"composition": composition,
 	"combination_rule": _bench_rule,
 	"scope": _bench_scope,
 	"rules_supplied": summary.rules_supplied,
@@ -660,6 +660,7 @@ _bench_block := {
 	is_number(summary.rules_unmapped)
 	unmapped := sort(spine.unmapped_rules)
 	without_facts := spine.reports_without_facts
+	composition := object.get(_bench_info, ["meta", "composition"], "see meta.composition of maps.cmmc_l2_via_800_171_r3 in crosswalk/framework_maps/data.json")
 } else := {
 	"supplied": true,
 	"spine_loaded": false,

@@ -2,7 +2,7 @@
  "version": "2.5.0",
  "oscal-version": "1.2.3",
  "frameworks": 197,
- "controls": 25342,
+ "controls": 25345,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -497,7 +497,7 @@
   {
    "framework": "cmmc",
    "file": "catalogs/cmmc.json",
-   "controls": 213,
+   "controls": 216,
    "modules": 15,
    "uuid": "6246b05a-1753-533f-b2e0-808626ebfbe1"
   },

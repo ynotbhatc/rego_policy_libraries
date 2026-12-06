@@ -305704,7 +305704,7 @@
      {
       "uuid": "4b0c95e9-4adf-56ed-ab5d-908853124d10",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cmmc.json",
-      "description": "Controls of cmmc evaluated by the Rego Policy Libraries (213 controls, 15 Rego modules).",
+      "description": "Controls of cmmc evaluated by the Rego Policy Libraries (216 controls, 15 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -309621,6 +309621,81 @@
          {
           "name": "label",
           "value": "cmmc#38"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cmmc"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/cmmc/cmmc_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "232f667f-ddbb-5120-b6ec-f41cfd3b5a95",
+        "control-id": "cmmc-cmmc-39",
+        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): composition",
+        "props": [
+         {
+          "name": "label",
+          "value": "cmmc#39"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cmmc"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/cmmc/cmmc_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "abd83f1f-6c16-543b-8c39-fdfdbf0a5592",
+        "control-id": "cmmc-cmmc-40",
+        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): reports without facts",
+        "props": [
+         {
+          "name": "label",
+          "value": "cmmc#40"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cmmc"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/cmmc/cmmc_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e7b658f4-1699-558b-b9a9-d20229cb9967",
+        "control-id": "cmmc-cmmc-41",
+        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): unmapped rules",
+        "props": [
+         {
+          "name": "label",
+          "value": "cmmc#41"
          },
          {
           "name": "rego-package",

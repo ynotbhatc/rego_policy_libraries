@@ -5849,6 +5849,105 @@
        }
       ],
       "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc-39",
+      "title": "composition",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc#39"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc#39"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7c1c7e9-28f8-5e43-8de1-20b2cbe63f4d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc-39_stmt",
+        "name": "statement",
+        "prose": "composition"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc-40",
+      "title": "reports without facts",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc#40"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc#40"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7c1c7e9-28f8-5e43-8de1-20b2cbe63f4d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc-40_stmt",
+        "name": "statement",
+        "prose": "reports without facts"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc-41",
+      "title": "unmapped rules",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc#41"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc#41"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7c1c7e9-28f8-5e43-8de1-20b2cbe63f4d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc-41_stmt",
+        "name": "statement",
+        "prose": "unmapped rules"
+       }
+      ],
+      "class": "compliance"
      }
     ]
    },

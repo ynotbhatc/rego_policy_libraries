@@ -13550,6 +13550,9 @@ cmmc,cmmc#35,cmmc-cmmc-35,"CMMC benchmark results: FAIL-CLOSED - benchmark resul
 cmmc,cmmc#36,cmmc-cmmc-36,CMMC benchmark results: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result,compliance,dod,us-federal defense,cmmc,frameworks/federal/cmmc/cmmc_main.rego
 cmmc,cmmc#37,cmmc-cmmc-37,"CMMC benchmark results: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result",compliance,dod,us-federal defense,cmmc,frameworks/federal/cmmc/cmmc_main.rego
 cmmc,cmmc#38,cmmc-cmmc-38,CMMC benchmark results: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open,compliance,dod,us-federal defense,cmmc,frameworks/federal/cmmc/cmmc_main.rego
+cmmc,cmmc#39,cmmc-cmmc-39,composition,compliance,dod,us-federal defense,cmmc,frameworks/federal/cmmc/cmmc_main.rego
+cmmc,cmmc#40,cmmc-cmmc-40,reports without facts,compliance,dod,us-federal defense,cmmc,frameworks/federal/cmmc/cmmc_main.rego
+cmmc,cmmc#41,cmmc-cmmc-41,unmapped rules,compliance,dod,us-federal defense,cmmc,frameworks/federal/cmmc/cmmc_main.rego
 cmmc,3.7.1,cmmc-3.7.1,No documented maintenance policy for organizational systems,compliance,dod,us-federal defense,cmmc.maintenance,frameworks/federal/cmmc/cmmc_maintenance.rego
 cmmc,3.7.2,cmmc-3.7.2,Maintenance personnel are not formally authorized and vetted,compliance,dod,us-federal defense,cmmc.maintenance,frameworks/federal/cmmc/cmmc_maintenance.rego
 cmmc,3.7.3,cmmc-3.7.3,No procedure for sanitizing equipment removed for off-site maintenance,compliance,dod,us-federal defense,cmmc.maintenance,frameworks/federal/cmmc/cmmc_maintenance.rego
