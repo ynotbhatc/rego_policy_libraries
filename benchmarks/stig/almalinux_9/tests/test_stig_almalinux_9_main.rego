@@ -76,3 +76,19 @@ test_seeded_violation_surfaces_in_report if {
 	f.severity == "CAT II"
 	f.status == "Open"
 }
+
+# One Open finding among 393 controls is 99.75 %: the score must not round up to 100 (it did, so every badly typed
+# fact that opened one rule still read as a full score).
+test_one_open_rule_scores_99_not_100 if {
+	g := data.stig.almalinux_9.green_test.green_fixture
+	report := main.compliance_report with input as object.union(g, {"password_policy": {"maxdays": "180"}})
+	report.compliant == false
+	report.failed_controls == 1
+	report.compliance_percentage == 99
+}
+
+test_green_fixture_scores_100 if {
+	report := main.compliance_report with input as data.stig.almalinux_9.green_test.green_fixture
+	report.compliant == true
+	report.compliance_percentage == 100
+}
