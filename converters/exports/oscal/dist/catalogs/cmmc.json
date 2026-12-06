@@ -5684,6 +5684,171 @@
        }
       ],
       "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc-34",
+      "title": "CMMC %s: benchmark results show a gap on SP 800-53 %s, joined by a composed map (%s; NIST's Rev 2 -> Rev 3 analysis, then NIST's Rev 3 source controls): %d mapped STIG rule(s) Open (%s); the practice ",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc#34"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc#34"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7c1c7e9-28f8-5e43-8de1-20b2cbe63f4d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc-34_stmt",
+        "name": "statement",
+        "prose": "CMMC %s: benchmark results show a gap on SP 800-53 %s, joined by a composed map (%s; NIST's Rev 2 -> Rev 3 analysis, then NIST's Rev 3 source controls): %d mapped STIG rule(s) Open (%s); the practice fails regardless of its domain facts"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc-35",
+      "title": "CMMC benchmark results: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_8",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc#35"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc#35"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7c1c7e9-28f8-5e43-8de1-20b2cbe63f4d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc-35_stmt",
+        "name": "statement",
+        "prose": "CMMC benchmark results: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_53/data.json and the cmmc_l2_via_800_171_r3 map in crosswalk/framework_maps/data.json) is not loaded, so no technical verdict could be taken; this is not a passing result"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc-36",
+      "title": "CMMC benchmark results: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc#36"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc#36"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7c1c7e9-28f8-5e43-8de1-20b2cbe63f4d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc-36_stmt",
+        "name": "statement",
+        "prose": "CMMC benchmark results: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc-37",
+      "title": "CMMC benchmark results: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc#37"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc#37"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7c1c7e9-28f8-5e43-8de1-20b2cbe63f4d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc-37_stmt",
+        "name": "statement",
+        "prose": "CMMC benchmark results: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc-38",
+      "title": "CMMC benchmark results: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc#38"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc#38"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7c1c7e9-28f8-5e43-8de1-20b2cbe63f4d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc-38_stmt",
+        "name": "statement",
+        "prose": "CMMC benchmark results: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open"
+       }
+      ],
+      "class": "compliance"
      }
     ]
    },

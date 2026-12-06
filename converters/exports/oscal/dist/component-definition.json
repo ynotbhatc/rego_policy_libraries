@@ -305704,7 +305704,7 @@
      {
       "uuid": "4b0c95e9-4adf-56ed-ab5d-908853124d10",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cmmc.json",
-      "description": "Controls of cmmc evaluated by the Rego Policy Libraries (208 controls, 15 Rego modules).",
+      "description": "Controls of cmmc evaluated by the Rego Policy Libraries (213 controls, 15 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -309496,6 +309496,131 @@
          {
           "name": "label",
           "value": "domains"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cmmc"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/cmmc/cmmc_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9def9cdd-267e-52df-82b9-1e4905dfd0e6",
+        "control-id": "cmmc-cmmc-34",
+        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): CMMC %s: benchmark results show a gap on SP 800-53 %s, joined by a composed map (%s; NIST's Rev 2 -> Rev 3 analysis, then NIST's Rev 3 source controls): %d mapped STIG rule(s) Open (%s); the practice fails regardless of its domain facts",
+        "props": [
+         {
+          "name": "label",
+          "value": "cmmc#34"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cmmc"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/cmmc/cmmc_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "61998ec6-8795-518f-a3e0-a1bece23cbcc",
+        "control-id": "cmmc-cmmc-35",
+        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): CMMC benchmark results: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_53/data.json and the cmmc_l2_via_800_171_r3 map in crosswalk/framework_maps/data.json) is not loaded, so no technical verdict could be taken; this is not a passing result",
+        "props": [
+         {
+          "name": "label",
+          "value": "cmmc#35"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cmmc"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/cmmc/cmmc_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "849afba4-015c-5026-8829-14edb73138f9",
+        "control-id": "cmmc-cmmc-36",
+        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): CMMC benchmark results: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result",
+        "props": [
+         {
+          "name": "label",
+          "value": "cmmc#36"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cmmc"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/cmmc/cmmc_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "70b41fb7-6a36-5d35-b5c9-f3d54f1e5e08",
+        "control-id": "cmmc-cmmc-37",
+        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): CMMC benchmark results: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result",
+        "props": [
+         {
+          "name": "label",
+          "value": "cmmc#37"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cmmc"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/cmmc/cmmc_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4b663f06-49a3-5f91-884b-1d4fc1ce04e5",
+        "control-id": "cmmc-cmmc-38",
+        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): CMMC benchmark results: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open",
+        "props": [
+         {
+          "name": "label",
+          "value": "cmmc#38"
          },
          {
           "name": "rego-package",

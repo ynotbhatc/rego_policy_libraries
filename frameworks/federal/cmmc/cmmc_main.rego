@@ -6,7 +6,7 @@
 #   source: dod
 #   domains: [us-federal, defense]
 #   coverage:
-#     checks: 50
+#     checks: 55
 #     cited: 17
 #     density: orchestrator
 #     basis: role
