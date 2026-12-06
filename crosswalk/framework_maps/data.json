@@ -11550,6 +11550,1269 @@
 "status": "pending",
 "local_build": "scripts/gen_nist_framework_maps.py --cis-file",
 "map": {}
+},
+"cmmc_l2_via_800_171_r3": {
+"name": "CMMC Level 2 practice -> NIST SP 800-53 Rev 5, composed through SP 800-171 Rev 2 -> Rev 3 -> source controls (104 of 110 practices joined)",
+"source": "Composed from two NIST statements: (1) Analysis of Changes Between NIST SP 800-171 Rev. 2 and Rev. 3 (xlsx supplement to SP 800-171 Rev 3, sheet 'Change Analysis 800-171 R2-R3'): https://csrc.nist.gov/files/pubs/sp/800/171/r3/final/docs/sp800-171r2-to-r3-analysis.xlsx (sha256 ad0908f52945e316dec05a4032cbcaa75958eab2534d2627b3a89f696fb30b84); (2) the nist_800_171_r3 map in this file (NIST's CPRT export of SP 800-171 Rev 3, source controls)",
+"status": "authoritative",
+"granularity": "CMMC Level 2 practice (DD.L2-3.F.N, the SP 800-171 Rev 2 requirement number) -> the source controls of the Rev 3 requirement(s) NIST's change analysis carries it into. Level 1 practices read it through their Rev 2 requirements; the 24 Level 3 (SP 800-172) practices are not covered. The STIG -> 800-53 spine is at base-control granularity, so a mapped enhancement never gets a verdict through it and a framework id that maps to one is never 'satisfied' on benchmark results alone",
+"generated_by": "scripts/gen_nist_framework_maps.py",
+"meta": {
+"publisher": "National Institute of Standards and Technology (NIST)",
+"source_title": "Analysis of Changes Between NIST SP 800-171 Rev. 2 and Rev. 3 (xlsx supplement to SP 800-171 Rev 3, sheet 'Change Analysis 800-171 R2-R3')",
+"source_url": "https://csrc.nist.gov/files/pubs/sp/800/171/r3/final/docs/sp800-171r2-to-r3-analysis.xlsx",
+"source_sha256": "ad0908f52945e316dec05a4032cbcaa75958eab2534d2627b3a89f696fb30b84",
+"publication_date": "2024-05",
+"verified": "2026-12-05",
+"licence": "Work of the US government (NIST); not subject to copyright in the United States (17 U.S.C. 105)",
+"catalog_page": "https://csrc.nist.gov/pubs/sp/800/171/r3/final",
+"composition": "two hops, each a NIST statement: (1) NIST's Rev 2 -> Rev 3 change analysis gives the Rev 3 requirement(s) each Rev 2 requirement is carried into (unchanged, changed, or withdrawn and 'incorporated into' / 'addressed by' named requirements); (2) the nist_800_171_r3 map gives each Rev 3 requirement's source controls. A practice takes the union of the source controls of every Rev 3 requirement NIST names for it. Neither NIST document states this composition",
+"relationship": "NIST's change label per practice is on maps.cmmc_l2_via_800_171_r3.chain; a Rev 3 requirement and its source controls are broader than the Rev 2 requirement (and an 'addressed by' set of several requirements is broader still), so the controls relate to the practice; they are not its equivalent",
+"second_hop": {
+"map": "nist_800_171_r3",
+"map_sha256": "3f071149b6e404ea04cfbbcf74a6a5453975ff5a7a0a2427f23740b3e30c5a83",
+"source_url": "https://csrc.nist.gov/extensions/nudp/services/json/nudp/framework/version/sp_800_171_3_0_0/export/json?element=all",
+"source_sha256": "19d18ef88700e468f273a4bb0a00e76f1dab762f5639e5de75592fda4e61c4fa"
+},
+"not_covered": "CMMC Level 3 (24 SP 800-172 requirements): no map; Level 1 reads the Level 2 entries",
+"source_notes": [
+"The row for Rev 3 03.12.04 (withdrawn, 'Incorporated into 03.15.02.') is labelled Rev 2 '3.11.4' / R2-03-11-04. Rev 2 has no 3.11.4; the row's Rev 2 text is the text of 3.12.4 (system security plan), which has its own row carried to 03.15.02. The row is not read as a Rev 2 requirement.",
+"Rev 2 3.13.2 is marked both 'Minor Change' and 'Withdrawn Requirement'; the Rev 3 text is 'Recategorized as NCO.' (as in the CPRT export), so it is read as withdrawn with no successor.",
+"The withdrawal text of 03.02.03 reads 'Incorporated into 03.02 01.'; it is read as 03.02.01, as the CPRT export has it.",
+"Column P ('Summary of Change(s)') is not read: it is free text and in places disagrees with the Rev 3 column (it lists 03.05.09 as incorporated into 03.05.07, where the Rev 3 column gives 'Consistency with SP 800-53.')."
+],
+"rev3_reason_differs_from_cprt": {
+"03.01.13": {
+"workbook": "Incorporated into 03.01.12.",
+"cprt": "Addressed by 03.13.08."
+},
+"03.08.06": {
+"workbook": "Addressed by 03.13.08.",
+"cprt": "Incorporated into 03.13.08."
+}
+},
+"withdrawn_references_not_carried": [],
+"counts": {
+"practices": 110,
+"practices_joined": 104,
+"practices_not_joined": 6,
+"relationships": {
+"addressed by": 5,
+"carried": 77,
+"carried, renumbered": 1,
+"incorporated into": 21,
+"withdrawn, no successor": 6
+},
+"rev3_requirements_used": 79,
+"framework_ids": 104,
+"pairs": 205,
+"distinct_800_53_ids": 120,
+"distinct_800_53_base_controls": 81,
+"framework_ids_with_a_base_control": 96,
+"references_to_withdrawn_controls_not_carried": 0
+},
+"map_sha256": "b8a5d5a3996246b6c800b1b5c2c443afa8d57d2e40f5b17d433de74c09187d37",
+"chain_sha256": "9b0862b42079dec727b32817ba33a288ecfd55f6b5257604ef5f1357b7966932"
+},
+"map": {
+"AC.L2-3.1.1": [
+"AC-2",
+"AC-2(3)",
+"AC-2(5)",
+"AC-2(13)"
+],
+"AC.L2-3.1.2": [
+"AC-3"
+],
+"AC.L2-3.1.3": [
+"AC-4"
+],
+"AC.L2-3.1.4": [
+"AC-5"
+],
+"AC.L2-3.1.5": [
+"AC-6",
+"AC-6(1)",
+"AC-6(7)",
+"AU-9(4)"
+],
+"AC.L2-3.1.6": [
+"AC-6(2)",
+"AC-6(5)"
+],
+"AC.L2-3.1.7": [
+"AC-6(9)",
+"AC-6(10)"
+],
+"AC.L2-3.1.8": [
+"AC-7"
+],
+"AC.L2-3.1.9": [
+"AC-8"
+],
+"AC.L2-3.1.10": [
+"AC-11",
+"AC-11(1)"
+],
+"AC.L2-3.1.11": [
+"AC-12"
+],
+"AC.L2-3.1.12": [
+"AC-17",
+"AC-17(3)",
+"AC-17(4)"
+],
+"AC.L2-3.1.13": [
+"AC-17",
+"AC-17(3)",
+"AC-17(4)"
+],
+"AC.L2-3.1.14": [
+"AC-17",
+"AC-17(3)",
+"AC-17(4)"
+],
+"AC.L2-3.1.15": [
+"AC-17",
+"AC-17(3)",
+"AC-17(4)"
+],
+"AC.L2-3.1.16": [
+"AC-18",
+"AC-18(1)",
+"AC-18(3)"
+],
+"AC.L2-3.1.17": [
+"AC-18",
+"AC-18(1)",
+"AC-18(3)"
+],
+"AC.L2-3.1.18": [
+"AC-19",
+"AC-19(5)"
+],
+"AC.L2-3.1.19": [
+"AC-19",
+"AC-19(5)"
+],
+"AC.L2-3.1.20": [
+"AC-20",
+"AC-20(1)",
+"AC-20(2)"
+],
+"AC.L2-3.1.21": [
+"AC-20",
+"AC-20(1)",
+"AC-20(2)"
+],
+"AC.L2-3.1.22": [
+"AC-22"
+],
+"AT.L2-3.2.1": [
+"AT-2",
+"AT-2(2)",
+"AT-2(3)"
+],
+"AT.L2-3.2.2": [
+"AT-3"
+],
+"AT.L2-3.2.3": [
+"AT-2",
+"AT-2(2)",
+"AT-2(3)"
+],
+"AU.L2-3.3.1": [
+"AU-2"
+],
+"AU.L2-3.3.2": [
+"AU-3",
+"AU-3(1)"
+],
+"AU.L2-3.3.3": [
+"AU-11",
+"AU-12"
+],
+"AU.L2-3.3.4": [
+"AU-5"
+],
+"AU.L2-3.3.5": [
+"AU-6",
+"AU-6(3)"
+],
+"AU.L2-3.3.6": [
+"AU-7"
+],
+"AU.L2-3.3.7": [
+"AU-8"
+],
+"AU.L2-3.3.8": [
+"AU-9",
+"AU-9(4)"
+],
+"AU.L2-3.3.9": [
+"AU-9",
+"AU-9(4)"
+],
+"CA.L2-3.12.1": [
+"CA-2"
+],
+"CA.L2-3.12.2": [
+"CA-5"
+],
+"CA.L2-3.12.3": [
+"CA-7"
+],
+"CA.L2-3.12.4": [
+"PL-2"
+],
+"CM.L2-3.4.1": [
+"CM-2"
+],
+"CM.L2-3.4.2": [
+"CM-6"
+],
+"CM.L2-3.4.3": [
+"CM-3"
+],
+"CM.L2-3.4.4": [
+"CM-4",
+"CM-4(2)"
+],
+"CM.L2-3.4.5": [
+"CM-5"
+],
+"CM.L2-3.4.6": [
+"CM-7",
+"CM-7(1)"
+],
+"CM.L2-3.4.7": [
+"CM-7",
+"CM-7(1)",
+"CM-7(5)"
+],
+"CM.L2-3.4.8": [
+"CM-7(5)"
+],
+"CM.L2-3.4.9": [
+"AC-6",
+"AC-6(1)",
+"AC-6(2)",
+"AC-6(5)",
+"AC-6(7)",
+"AC-6(9)",
+"AC-6(10)",
+"AU-9(4)",
+"CA-7",
+"CM-7(5)"
+],
+"IA.L2-3.5.1": [
+"IA-2",
+"IA-11"
+],
+"IA.L2-3.5.2": [
+"IA-3"
+],
+"IA.L2-3.5.3": [
+"IA-2(1)",
+"IA-2(2)"
+],
+"IA.L2-3.5.4": [
+"IA-2(8)"
+],
+"IA.L2-3.5.5": [
+"IA-4",
+"IA-4(4)"
+],
+"IA.L2-3.5.7": [
+"IA-5(1)"
+],
+"IA.L2-3.5.10": [
+"IA-5(1)"
+],
+"IA.L2-3.5.11": [
+"IA-6"
+],
+"IR.L2-3.6.1": [
+"IR-4"
+],
+"IR.L2-3.6.2": [
+"IR-5",
+"IR-6",
+"IR-7"
+],
+"IR.L2-3.6.3": [
+"IR-3"
+],
+"MA.L2-3.7.2": [
+"MA-3",
+"MA-3(1)",
+"MA-3(2)",
+"MA-3(3)",
+"MA-5"
+],
+"MA.L2-3.7.3": [
+"MP-6"
+],
+"MA.L2-3.7.4": [
+"MA-3",
+"MA-3(1)",
+"MA-3(2)",
+"MA-3(3)"
+],
+"MA.L2-3.7.5": [
+"MA-4"
+],
+"MA.L2-3.7.6": [
+"MA-5"
+],
+"MP.L2-3.8.1": [
+"MP-4"
+],
+"MP.L2-3.8.2": [
+"MP-2"
+],
+"MP.L2-3.8.3": [
+"MP-6"
+],
+"MP.L2-3.8.4": [
+"MP-3"
+],
+"MP.L2-3.8.5": [
+"MP-5",
+"SC-28"
+],
+"MP.L2-3.8.6": [
+"SC-8",
+"SC-8(1)",
+"SC-28",
+"SC-28(1)"
+],
+"MP.L2-3.8.7": [
+"MP-7"
+],
+"MP.L2-3.8.8": [
+"MP-7"
+],
+"MP.L2-3.8.9": [
+"CP-9",
+"CP-9(8)"
+],
+"PE.L2-3.10.1": [
+"PE-2"
+],
+"PE.L2-3.10.2": [
+"PE-6"
+],
+"PE.L2-3.10.3": [
+"PE-3",
+"PE-5"
+],
+"PE.L2-3.10.4": [
+"PE-3",
+"PE-5"
+],
+"PE.L2-3.10.5": [
+"PE-3",
+"PE-5"
+],
+"PE.L2-3.10.6": [
+"PE-17"
+],
+"PS.L2-3.9.1": [
+"PS-3"
+],
+"PS.L2-3.9.2": [
+"PS-4",
+"PS-5"
+],
+"RA.L2-3.11.1": [
+"RA-3",
+"RA-3(1)",
+"SR-6"
+],
+"RA.L2-3.11.2": [
+"RA-5",
+"RA-5(2)"
+],
+"RA.L2-3.11.3": [
+"RA-5",
+"RA-5(2)"
+],
+"SC.L2-3.13.1": [
+"SC-7"
+],
+"SC.L2-3.13.3": [
+"AC-2",
+"AC-2(3)",
+"AC-2(5)",
+"AC-2(13)",
+"AC-3",
+"AC-4",
+"AC-5",
+"AC-6",
+"AC-6(1)",
+"AC-6(2)",
+"AC-6(5)",
+"AC-6(7)",
+"AC-6(9)",
+"AC-6(10)",
+"AU-9(4)"
+],
+"SC.L2-3.13.4": [
+"SC-4"
+],
+"SC.L2-3.13.5": [
+"SC-7"
+],
+"SC.L2-3.13.6": [
+"SC-7(5)"
+],
+"SC.L2-3.13.7": [
+"AC-17",
+"AC-17(3)",
+"AC-17(4)",
+"CM-6",
+"CM-7",
+"CM-7(1)"
+],
+"SC.L2-3.13.8": [
+"SC-8",
+"SC-8(1)",
+"SC-28",
+"SC-28(1)"
+],
+"SC.L2-3.13.9": [
+"SC-10"
+],
+"SC.L2-3.13.10": [
+"SC-12"
+],
+"SC.L2-3.13.11": [
+"SC-13"
+],
+"SC.L2-3.13.12": [
+"SC-15"
+],
+"SC.L2-3.13.13": [
+"SC-18"
+],
+"SC.L2-3.13.15": [
+"SC-23"
+],
+"SC.L2-3.13.16": [
+"SC-8",
+"SC-8(1)",
+"SC-28",
+"SC-28(1)"
+],
+"SI.L2-3.14.1": [
+"SI-2"
+],
+"SI.L2-3.14.2": [
+"SI-3"
+],
+"SI.L2-3.14.3": [
+"SI-5"
+],
+"SI.L2-3.14.4": [
+"SI-3"
+],
+"SI.L2-3.14.5": [
+"SI-3"
+],
+"SI.L2-3.14.6": [
+"SI-4",
+"SI-4(4)"
+],
+"SI.L2-3.14.7": [
+"SI-4",
+"SI-4(4)"
+]
+},
+"chain": {
+"AC.L2-3.1.1": {
+"r2": "3.1.1",
+"r3": [
+"03.01.01"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"AC.L2-3.1.2": {
+"r2": "3.1.2",
+"r3": [
+"03.01.02"
+],
+"relationship": "No Significant Change"
+},
+"AC.L2-3.1.3": {
+"r2": "3.1.3",
+"r3": [
+"03.01.03"
+],
+"relationship": "No Significant Change"
+},
+"AC.L2-3.1.4": {
+"r2": "3.1.4",
+"r3": [
+"03.01.04"
+],
+"relationship": "No Significant Change"
+},
+"AC.L2-3.1.5": {
+"r2": "3.1.5",
+"r3": [
+"03.01.05"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"AC.L2-3.1.6": {
+"r2": "3.1.6",
+"r3": [
+"03.01.06"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"AC.L2-3.1.7": {
+"r2": "3.1.7",
+"r3": [
+"03.01.07"
+],
+"relationship": "No Significant Change"
+},
+"AC.L2-3.1.8": {
+"r2": "3.1.8",
+"r3": [
+"03.01.08"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"AC.L2-3.1.9": {
+"r2": "3.1.9",
+"r3": [
+"03.01.09"
+],
+"relationship": "No Significant Change"
+},
+"AC.L2-3.1.10": {
+"r2": "3.1.10",
+"r3": [
+"03.01.10"
+],
+"relationship": "Minor Change; new organization-defined parameter(s)"
+},
+"AC.L2-3.1.11": {
+"r2": "3.1.11",
+"r3": [
+"03.01.11"
+],
+"relationship": "No Significant Change; new organization-defined parameter(s)"
+},
+"AC.L2-3.1.12": {
+"r2": "3.1.12",
+"r3": [
+"03.01.12"
+],
+"relationship": "Significant Change"
+},
+"AC.L2-3.1.13": {
+"r2": "3.1.13",
+"r3": [
+"03.01.12"
+],
+"relationship": "Withdrawn in Rev 3 (03.01.13): Incorporated into 03.01.12.",
+"final_rev3_cprt_withdraw_reason": "Addressed by 03.13.08."
+},
+"AC.L2-3.1.14": {
+"r2": "3.1.14",
+"r3": [
+"03.01.12"
+],
+"relationship": "Withdrawn in Rev 3 (03.01.14): Incorporated into 03.01.12."
+},
+"AC.L2-3.1.15": {
+"r2": "3.1.15",
+"r3": [
+"03.01.12"
+],
+"relationship": "Withdrawn in Rev 3 (03.01.15): Incorporated into 03.01.12."
+},
+"AC.L2-3.1.16": {
+"r2": "3.1.16",
+"r3": [
+"03.01.16"
+],
+"relationship": "Significant Change"
+},
+"AC.L2-3.1.17": {
+"r2": "3.1.17",
+"r3": [
+"03.01.16"
+],
+"relationship": "Withdrawn in Rev 3 (03.01.17): Incorporated into 03.01.16."
+},
+"AC.L2-3.1.18": {
+"r2": "3.1.18",
+"r3": [
+"03.01.18"
+],
+"relationship": "Significant Change"
+},
+"AC.L2-3.1.19": {
+"r2": "3.1.19",
+"r3": [
+"03.01.18"
+],
+"relationship": "Withdrawn in Rev 3 (03.01.19): Incorporated into 03.01.18."
+},
+"AC.L2-3.1.20": {
+"r2": "3.1.20",
+"r3": [
+"03.01.20"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"AC.L2-3.1.21": {
+"r2": "3.1.21",
+"r3": [
+"03.01.20"
+],
+"relationship": "Withdrawn in Rev 3 (03.01.21): Incorporated into 03.01.20."
+},
+"AC.L2-3.1.22": {
+"r2": "3.1.22",
+"r3": [
+"03.01.22"
+],
+"relationship": "Significant Change"
+},
+"AT.L2-3.2.1": {
+"r2": "3.2.1",
+"r3": [
+"03.02.01"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"AT.L2-3.2.2": {
+"r2": "3.2.2",
+"r3": [
+"03.02.02"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"AT.L2-3.2.3": {
+"r2": "3.2.3",
+"r3": [
+"03.02.01"
+],
+"relationship": "Withdrawn in Rev 3 (03.02.03): Incorporated into 03.02 01."
+},
+"AU.L2-3.3.1": {
+"r2": "3.3.1",
+"r3": [
+"03.03.01"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"AU.L2-3.3.2": {
+"r2": "3.3.2",
+"r3": [
+"03.03.02"
+],
+"relationship": "Significant Change"
+},
+"AU.L2-3.3.3": {
+"r2": "3.3.3",
+"r3": [
+"03.03.03"
+],
+"relationship": "Significant Change"
+},
+"AU.L2-3.3.4": {
+"r2": "3.3.4",
+"r3": [
+"03.03.04"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"AU.L2-3.3.5": {
+"r2": "3.3.5",
+"r3": [
+"03.03.05"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"AU.L2-3.3.6": {
+"r2": "3.3.6",
+"r3": [
+"03.03.06"
+],
+"relationship": "Significant Change"
+},
+"AU.L2-3.3.7": {
+"r2": "3.3.7",
+"r3": [
+"03.03.07"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"AU.L2-3.3.8": {
+"r2": "3.3.8",
+"r3": [
+"03.03.08"
+],
+"relationship": "Significant Change"
+},
+"AU.L2-3.3.9": {
+"r2": "3.3.9",
+"r3": [
+"03.03.08"
+],
+"relationship": "Withdrawn in Rev 3 (03.03.09): Incorporated into 03.03.08."
+},
+"CM.L2-3.4.1": {
+"r2": "3.4.1",
+"r3": [
+"03.04.01"
+],
+"relationship": "Minor Change; new organization-defined parameter(s)"
+},
+"CM.L2-3.4.2": {
+"r2": "3.4.2",
+"r3": [
+"03.04.02"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"CM.L2-3.4.3": {
+"r2": "3.4.3",
+"r3": [
+"03.04.03"
+],
+"relationship": "Significant Change"
+},
+"CM.L2-3.4.4": {
+"r2": "3.4.4",
+"r3": [
+"03.04.04"
+],
+"relationship": "Significant Change"
+},
+"CM.L2-3.4.5": {
+"r2": "3.4.5",
+"r3": [
+"03.04.05"
+],
+"relationship": "No Significant Change"
+},
+"CM.L2-3.4.6": {
+"r2": "3.4.6",
+"r3": [
+"03.04.06"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"CM.L2-3.4.7": {
+"r2": "3.4.7",
+"r3": [
+"03.04.06",
+"03.04.08"
+],
+"relationship": "Withdrawn in Rev 3 (03.04.07): Incorporated into 03.04.06 and 03.04.08."
+},
+"CM.L2-3.4.8": {
+"r2": "3.4.8",
+"r3": [
+"03.04.08"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"CM.L2-3.4.9": {
+"r2": "3.4.9",
+"r3": [
+"03.01.05",
+"03.01.06",
+"03.01.07",
+"03.04.08",
+"03.12.03"
+],
+"relationship": "Withdrawn in Rev 3 (03.04.09): Addressed by 03.01.05, 03.01.06, 03.01.07, 03.04.08, and 03.12.03."
+},
+"IA.L2-3.5.1": {
+"r2": "3.5.1",
+"r3": [
+"03.05.01"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"IA.L2-3.5.2": {
+"r2": "3.5.2",
+"r3": [
+"03.05.02"
+],
+"relationship": "Minor Change; new organization-defined parameter(s)"
+},
+"IA.L2-3.5.3": {
+"r2": "3.5.3",
+"r3": [
+"03.05.03"
+],
+"relationship": "Minor Change"
+},
+"IA.L2-3.5.4": {
+"r2": "3.5.4",
+"r3": [
+"03.05.04"
+],
+"relationship": "No Significant Change"
+},
+"IA.L2-3.5.5": {
+"r2": "3.5.5",
+"r3": [
+"03.05.05"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"IA.L2-3.5.7": {
+"r2": "3.5.7",
+"r3": [
+"03.05.07"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"IA.L2-3.5.10": {
+"r2": "3.5.10",
+"r3": [
+"03.05.07"
+],
+"relationship": "Withdrawn in Rev 3 (03.05.10): Incorporated into 03.05.07."
+},
+"IA.L2-3.5.11": {
+"r2": "3.5.11",
+"r3": [
+"03.05.11"
+],
+"relationship": "No Significant Change"
+},
+"IR.L2-3.6.1": {
+"r2": "3.6.1",
+"r3": [
+"03.06.01"
+],
+"relationship": "Significant Change"
+},
+"IR.L2-3.6.2": {
+"r2": "3.6.2",
+"r3": [
+"03.06.02"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"IR.L2-3.6.3": {
+"r2": "3.6.3",
+"r3": [
+"03.06.03"
+],
+"relationship": "Minor Change; new organization-defined parameter(s)"
+},
+"MA.L2-3.7.2": {
+"r2": "3.7.2",
+"r3": [
+"03.07.04",
+"03.07.06"
+],
+"relationship": "Withdrawn in Rev 3 (03.07.02): Incorporated into 03.07.04 and 03.07.06."
+},
+"MA.L2-3.7.3": {
+"r2": "3.7.3",
+"r3": [
+"03.08.03"
+],
+"relationship": "Withdrawn in Rev 3 (03.07.03): Incorporated into 03.08.03."
+},
+"MA.L2-3.7.4": {
+"r2": "3.7.4",
+"r3": [
+"03.07.04"
+],
+"relationship": "Significant Change"
+},
+"MA.L2-3.7.5": {
+"r2": "3.7.5",
+"r3": [
+"03.07.05"
+],
+"relationship": "Minor Change"
+},
+"MA.L2-3.7.6": {
+"r2": "3.7.6",
+"r3": [
+"03.07.06"
+],
+"relationship": "Significant Change"
+},
+"MP.L2-3.8.1": {
+"r2": "3.8.1",
+"r3": [
+"03.08.01"
+],
+"relationship": "No Significant Change"
+},
+"MP.L2-3.8.2": {
+"r2": "3.8.2",
+"r3": [
+"03.08.02"
+],
+"relationship": "No Significant Change"
+},
+"MP.L2-3.8.3": {
+"r2": "3.8.3",
+"r3": [
+"03.08.03"
+],
+"relationship": "No Significant Change"
+},
+"MP.L2-3.8.4": {
+"r2": "3.8.4",
+"r3": [
+"03.08.04"
+],
+"relationship": "No Significant Change"
+},
+"MP.L2-3.8.5": {
+"r2": "3.8.5",
+"r3": [
+"03.08.05"
+],
+"relationship": "Significant Change"
+},
+"MP.L2-3.8.6": {
+"r2": "3.8.6",
+"r3": [
+"03.13.08"
+],
+"relationship": "Withdrawn in Rev 3 (03.08.06): Addressed by 03.13.08.",
+"final_rev3_cprt_withdraw_reason": "Incorporated into 03.13.08."
+},
+"MP.L2-3.8.7": {
+"r2": "3.8.7",
+"r3": [
+"03.08.07"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"MP.L2-3.8.8": {
+"r2": "3.8.8",
+"r3": [
+"03.08.07"
+],
+"relationship": "Withdrawn in Rev 3 (03.08.08): Incorporated into 03.08.07."
+},
+"MP.L2-3.8.9": {
+"r2": "3.8.9",
+"r3": [
+"03.08.09"
+],
+"relationship": "Significant Change"
+},
+"PS.L2-3.9.1": {
+"r2": "3.9.1",
+"r3": [
+"03.09.01"
+],
+"relationship": "Minor Change; new organization-defined parameter(s)"
+},
+"PS.L2-3.9.2": {
+"r2": "3.9.2",
+"r3": [
+"03.09.02"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"PE.L2-3.10.1": {
+"r2": "3.10.1",
+"r3": [
+"03.10.01"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"PE.L2-3.10.2": {
+"r2": "3.10.2",
+"r3": [
+"03.10.02"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"PE.L2-3.10.3": {
+"r2": "3.10.3",
+"r3": [
+"03.10.07"
+],
+"relationship": "Withdrawn in Rev 3 (03.10.03): Incorporated into 03.10.07."
+},
+"PE.L2-3.10.4": {
+"r2": "3.10.4",
+"r3": [
+"03.10.07"
+],
+"relationship": "Withdrawn in Rev 3 (03.10.04): Incorporated into 03.10.07."
+},
+"PE.L2-3.10.5": {
+"r2": "3.10.5",
+"r3": [
+"03.10.07"
+],
+"relationship": "Withdrawn in Rev 3 (03.10.05): Incorporated into 03.10.07."
+},
+"PE.L2-3.10.6": {
+"r2": "3.10.6",
+"r3": [
+"03.10.06"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"RA.L2-3.11.1": {
+"r2": "3.11.1",
+"r3": [
+"03.11.01"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"RA.L2-3.11.2": {
+"r2": "3.11.2",
+"r3": [
+"03.11.02"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"RA.L2-3.11.3": {
+"r2": "3.11.3",
+"r3": [
+"03.11.02"
+],
+"relationship": "Withdrawn in Rev 3 (03.11.03): Incorporated into 03.11.02."
+},
+"CA.L2-3.12.1": {
+"r2": "3.12.1",
+"r3": [
+"03.12.01"
+],
+"relationship": "No Significant Change; new organization-defined parameter(s)"
+},
+"CA.L2-3.12.2": {
+"r2": "3.12.2",
+"r3": [
+"03.12.02"
+],
+"relationship": "Significant Change"
+},
+"CA.L2-3.12.3": {
+"r2": "3.12.3",
+"r3": [
+"03.12.03"
+],
+"relationship": "Minor Change"
+},
+"CA.L2-3.12.4": {
+"r2": "3.12.4",
+"r3": [
+"03.15.02"
+],
+"relationship": "Minor Change; new organization-defined parameter(s)"
+},
+"SC.L2-3.13.1": {
+"r2": "3.13.1",
+"r3": [
+"03.13.01"
+],
+"relationship": "Significant Change"
+},
+"SC.L2-3.13.3": {
+"r2": "3.13.3",
+"r3": [
+"03.01.01",
+"03.01.02",
+"03.01.03",
+"03.01.04",
+"03.01.05",
+"03.01.06",
+"03.01.07"
+],
+"relationship": "Withdrawn in Rev 3 (03.13.03): Addressed by 03.01.01, 03.01.02, 03.01.03, 03.01.04, 03.01.05, 03.01.06, and 03.01.07."
+},
+"SC.L2-3.13.4": {
+"r2": "3.13.4",
+"r3": [
+"03.13.04"
+],
+"relationship": "No Significant Change"
+},
+"SC.L2-3.13.5": {
+"r2": "3.13.5",
+"r3": [
+"03.13.01"
+],
+"relationship": "Withdrawn in Rev 3 (03.13.05): Incorporated into 03.13.01."
+},
+"SC.L2-3.13.6": {
+"r2": "3.13.6",
+"r3": [
+"03.13.06"
+],
+"relationship": "No Significant Change"
+},
+"SC.L2-3.13.7": {
+"r2": "3.13.7",
+"r3": [
+"03.01.12",
+"03.04.02",
+"03.04.06"
+],
+"relationship": "Withdrawn in Rev 3 (03.13.07): Addressed by 03.01.12, 03.04.02 and 03.04.06."
+},
+"SC.L2-3.13.8": {
+"r2": "3.13.8",
+"r3": [
+"03.13.08"
+],
+"relationship": "No Significant Change"
+},
+"SC.L2-3.13.9": {
+"r2": "3.13.9",
+"r3": [
+"03.13.09"
+],
+"relationship": "Minor Change; new organization-defined parameter(s)"
+},
+"SC.L2-3.13.10": {
+"r2": "3.13.10",
+"r3": [
+"03.13.10"
+],
+"relationship": "Minor Change; new organization-defined parameter(s)"
+},
+"SC.L2-3.13.11": {
+"r2": "3.13.11",
+"r3": [
+"03.13.11"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"SC.L2-3.13.12": {
+"r2": "3.13.12",
+"r3": [
+"03.13.12"
+],
+"relationship": "Minor Change; new organization-defined parameter(s)"
+},
+"SC.L2-3.13.13": {
+"r2": "3.13.13",
+"r3": [
+"03.13.13"
+],
+"relationship": "Minor Change"
+},
+"SC.L2-3.13.15": {
+"r2": "3.13.15",
+"r3": [
+"03.13.15"
+],
+"relationship": "No Significant Change"
+},
+"SC.L2-3.13.16": {
+"r2": "3.13.16",
+"r3": [
+"03.13.08"
+],
+"relationship": "Withdrawn in Rev 3 (03.13.16): Incorporated into 03.13.08."
+},
+"SI.L2-3.14.1": {
+"r2": "3.14.1",
+"r3": [
+"03.14.01"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"SI.L2-3.14.2": {
+"r2": "3.14.2",
+"r3": [
+"03.14.02"
+],
+"relationship": "Significant Change; new organization-defined parameter(s)"
+},
+"SI.L2-3.14.3": {
+"r2": "3.14.3",
+"r3": [
+"03.14.03"
+],
+"relationship": "Significant Change"
+},
+"SI.L2-3.14.4": {
+"r2": "3.14.4",
+"r3": [
+"03.14.02"
+],
+"relationship": "Withdrawn in Rev 3 (03.14.04): Incorporated into 03.14.02."
+},
+"SI.L2-3.14.5": {
+"r2": "3.14.5",
+"r3": [
+"03.14.02"
+],
+"relationship": "Withdrawn in Rev 3 (03.14.05): Addressed by 03.14.02."
+},
+"SI.L2-3.14.6": {
+"r2": "3.14.6",
+"r3": [
+"03.14.06"
+],
+"relationship": "Minor Change"
+},
+"SI.L2-3.14.7": {
+"r2": "3.14.7",
+"r3": [
+"03.14.06"
+],
+"relationship": "Withdrawn in Rev 3 (03.14.07): Incorporated into 03.14.06."
+}
+},
+"not_joined": {
+"IA.L2-3.5.6": {
+"r2": "3.5.6",
+"r3": [],
+"relationship": "Withdrawn in Rev 3 (03.05.06): Consistency with SP 800-53.",
+"reason": "NIST withdrew SP 800-171 Rev 2 3.5.6 in Rev 3 (Consistency with SP 800-53.) and names no Rev 3 requirement that carries it, so there is no Rev 3 requirement and no source control to join; benchmark results never reach this practice"
+},
+"IA.L2-3.5.8": {
+"r2": "3.5.8",
+"r3": [],
+"relationship": "Withdrawn in Rev 3 (03.05.08): Consistency with SP 800-53.",
+"reason": "NIST withdrew SP 800-171 Rev 2 3.5.8 in Rev 3 (Consistency with SP 800-53.) and names no Rev 3 requirement that carries it, so there is no Rev 3 requirement and no source control to join; benchmark results never reach this practice"
+},
+"IA.L2-3.5.9": {
+"r2": "3.5.9",
+"r3": [],
+"relationship": "Withdrawn in Rev 3 (03.05.09): Consistency with SP 800-53.",
+"reason": "NIST withdrew SP 800-171 Rev 2 3.5.9 in Rev 3 (Consistency with SP 800-53.) and names no Rev 3 requirement that carries it, so there is no Rev 3 requirement and no source control to join; benchmark results never reach this practice"
+},
+"MA.L2-3.7.1": {
+"r2": "3.7.1",
+"r3": [],
+"relationship": "Withdrawn in Rev 3 (03.07.01): Recategorized as NCO.",
+"reason": "NIST withdrew SP 800-171 Rev 2 3.7.1 in Rev 3 (Recategorized as NCO.) and names no Rev 3 requirement that carries it, so there is no Rev 3 requirement and no source control to join; benchmark results never reach this practice"
+},
+"SC.L2-3.13.2": {
+"r2": "3.13.2",
+"r3": [],
+"relationship": "Withdrawn in Rev 3 (03.13.02): Recategorized as NCO.",
+"reason": "NIST withdrew SP 800-171 Rev 2 3.13.2 in Rev 3 (Recategorized as NCO.) and names no Rev 3 requirement that carries it, so there is no Rev 3 requirement and no source control to join; benchmark results never reach this practice"
+},
+"SC.L2-3.13.14": {
+"r2": "3.13.14",
+"r3": [],
+"relationship": "Withdrawn in Rev 3 (03.13.14): Technology-specific.",
+"reason": "NIST withdrew SP 800-171 Rev 2 3.13.14 in Rev 3 (Technology-specific.) and names no Rev 3 requirement that carries it, so there is no Rev 3 requirement and no source control to join; benchmark results never reach this practice"
+}
+}
 }
 },
 "catalog_800_53": {
