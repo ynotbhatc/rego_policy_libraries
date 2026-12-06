@@ -5,15 +5,6 @@
 #   framework: stig_juniper_srx_sg_alg
 #   source: disa
 #   domains: [network]
-#   coverage:
-#     checks: 24
-#     cited: 24
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.juniper_srx_sg_alg.core
 
 # DISA STIG — Juniper SRX Services Gateway ALG Security Technical Implementation Guide
@@ -528,6 +519,7 @@ r_jusx_ag_000019 if {
 		some p in _entries_in(c, ["policy"])
 		_strs_in(p, ["match", "source-identity"])
 	}
+	is_boolean(input.declared.user_role_firewall_used)
 }
 
 default na_r_jusx_ag_000019 := false

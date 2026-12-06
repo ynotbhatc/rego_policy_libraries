@@ -933,6 +933,14 @@ test_r_jusx_vn_000023_pass if {
 	juniper_srx_sg_vpn.core.status_r_jusx_vn_000023 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_jusx_vn_000023_selector_text if {
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000023 == "Open" with input as object.union(green_fixture, {"declared": {"classified_over_unclassified": "false"}})
+}
+
+test_r_jusx_vn_000023_selector_null if {
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000023 == "Open" with input as object.union(green_fixture, {"declared": {"classified_over_unclassified": null}})
+}
+
 test_r_jusx_vn_000023_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000023 with input as object.union(green_fixture, {"attest": {"ike_proposals_csfc_compliant": false}})
 	f.status == "Open"

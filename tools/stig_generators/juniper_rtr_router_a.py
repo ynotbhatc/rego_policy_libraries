@@ -152,7 +152,9 @@ RULES = {
     # server is deployed; any other unnecessary service attested.
     "JUNI-RT-000070": MA(DM([['not _set(["system", "services", "finger"])', 'not _set(["system", "services", "ftp"])',
                               'not _set(["system", "services", "telnet"])',
-                              '_rt_allowed_if("web-management", "jweb_used")', '_rt_allowed_if("dhcp-local-server", "dhcp_server_deployed")']],
+                              '_rt_allowed_if("web-management", "jweb_used")', '_rt_allowed_if("dhcp-local-server", "dhcp_server_deployed")',
+                              # the two declarations are evidence: only a boolean answers them, configured service or not
+                              "is_boolean(input.declared.jweb_used)", "is_boolean(input.declared.dhcp_server_deployed)"]],
                             "finger, ftp and telnet must not be configured; web-management only with declared.jweb_used, dhcp-local-server only with declared.dhcp_server_deployed",
                             [S("system.services.telnet", N), S("system.services.ftp", N), S("system.services.finger", N),
                              S("system.services.web-management", {"https": {"interface": ["ge-0/0/0.0"]}}),

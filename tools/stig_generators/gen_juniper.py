@@ -47,6 +47,38 @@ _IDLE_NEW = '\t\tt := _n_in(c, ["idle-timeout"])\n\t\tis_number(t)\n\t\tt >= 1\n
 assert L.HELPERS.count(_IDLE_OLD) == 1, "gen_juniper_lib._idle_timeout_le changed shape"
 HELPERS = L.HELPERS.replace(_IDLE_OLD, _IDLE_NEW)
 
+# N/A selectors are evidence (bad-input check, scripts/check_bad_input_fails.py): a declared or collected fact an N/A
+# clause compares (input.declared.X == true / false / "text", or a helper standing for one) joins the rule's evidence
+# (absent or null: evidence missing) and every alternative checks its type, so a selector that is not a real answer
+# leaves the rule Open instead of quietly taking the evaluated branch.
+_SEL_EQ = re.compile(r'\binput\.((?:declared|facts)\.[\w.]+) == (true|false|"[^"]*")')
+SELECTOR_HELPERS = {"_rt_backbone": ("declared.dodin_backbone", "true"), "_rt_true_oobm": ("declared.true_oobm", "true"),
+                    "_ex_true_oobm": ("declared.true_oobm", "true")}
+
+
+def typed_selectors(rules):
+    """rules, and {selector path: the value that does not trigger its N/A clause} for the green fixture"""
+    defaults = {}
+    for spec in rules.values():
+        found = []
+        for alt in spec.get("na") or []:
+            for line in alt:
+                found += _SEL_EQ.findall(line)
+                found += [v for h, v in SELECTOR_HELPERS.items() if re.search(rf"(?<![\w.]){re.escape(h)}\b", line)]
+        paths, checks = [], []
+        for path, val in found:
+            t = tuple(path.split("."))
+            if t not in paths:
+                paths.append(t)
+                checks.append(f"is_boolean(input.{path})" if val in ("true", "false") else f"is_string(input.{path})")
+                if val in ("true", "false"):
+                    defaults.setdefault(t, val == "false")
+        if paths:
+            spec["selectors"] = paths
+            spec["ev"] = list(spec["ev"]) + [p for p in paths if p not in spec["ev"]]
+            spec["alts"] = [list(a) + [c for c in checks if c not in a] for a in spec["alts"]]
+    return rules, defaults
+
 REPO = os.path.join(HERE, "..", "..", "benchmarks", "stig")
 CATS = os.path.join(HERE, "catalogs")
 
@@ -142,7 +174,7 @@ def mut_expr(green, m, base="green_fixture"):
 def emit(key, cfg):
     cat = json.load(open(os.path.join(CATS, f"{key}.json")))
     by = {r["stig_id"]: r for r in cat["rules"]}
-    rules = cfg["rules"]
+    rules, sel_defaults = typed_selectors(cfg["rules"])
     missing = [sid for sid in rules if sid not in by]
     if missing:
         raise SystemExit(f"{key}: logic entries without a catalog rule: {missing}")
@@ -189,6 +221,12 @@ def emit(key, cfg):
     for sid in sorted(rules):
         L.jmerge(green, rules[sid]["green"], sid)
     green = L.jmerge(json.loads(json.dumps(cfg["base"])), green)
+    # a selector the green fixture does not declare: the answer that leaves its rule evaluated
+    for path, v in sel_defaults.items():
+        cur = green
+        for k in path[:-1]:
+            cur = cur.setdefault(k, {})
+        cur.setdefault(path[-1], v)
     finds, tests = [], []
     for sid in sorted(rules):
         s, r = rules[sid], by[sid]
@@ -232,6 +270,15 @@ def emit(key, cfg):
         finds.append(f"finding_{i}")
         m = f"{pkg}.core"
         tests += [f"test_{i}_pass if {{", f'\t{m}.status_{i} == "Not_a_Finding" with input as green_fixture', "}", ""]
+        if s.get("selectors"):
+            # the N/A selector as text and as null: neither Not Applicable nor a pass
+            sp = s["selectors"][0]
+            for case, v in (("text", "true" if sel_defaults.get(sp) is False else "false"), ("null", None)):
+                patch = v
+                for k in reversed(sp):
+                    patch = {k: patch}
+                tests += [f"test_{i}_selector_{case} if {{",
+                          f'\t{m}.status_{i} == "Open" with input as object.union(green_fixture, {json.dumps(patch)})', "}", ""]
         if not s["bads"]:
             raise SystemExit(f"{key}: {sid} has no fail mutation")
         for n, b in enumerate(s["bads"], 1):

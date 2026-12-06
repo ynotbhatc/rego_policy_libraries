@@ -657,6 +657,7 @@ _zone_idp(n) if {
 
 def idp_base():
     b = srx_fw_base()
+    b.pop("collection_status")   # no IDPS rule reads it (no rule needs the whole configuration tree)
     c = b["config"]
     c["security"]["policies"]["policy"][0]["policy"][0]["then"]["permit"] = {"application-services": {"idp-policy": "idp-std"}}
     c["security"]["idp"] = {

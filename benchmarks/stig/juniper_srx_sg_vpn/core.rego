@@ -5,15 +5,6 @@
 #   framework: stig_juniper_srx_sg_vpn
 #   source: disa
 #   domains: [network]
-#   coverage:
-#     checks: 28
-#     cited: 28
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.juniper_srx_sg_vpn.core
 
 # DISA STIG — Juniper SRX Services Gateway VPN Security Technical Implementation Guide
@@ -1301,6 +1292,7 @@ default r_jusx_vn_000023 := false
 r_jusx_vn_000023 if {
 	count(missing_r_jusx_vn_000023) == 0
 	input.attest.ike_proposals_csfc_compliant == true
+	is_boolean(input.declared.classified_over_unclassified)
 }
 
 default na_r_jusx_vn_000023 := false

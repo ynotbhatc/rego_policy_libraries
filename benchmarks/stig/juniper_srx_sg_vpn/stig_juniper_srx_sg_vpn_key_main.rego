@@ -5,15 +5,6 @@
 #   framework: stig_juniper_srx_sg_vpn
 #   source: disa
 #   domains: [network]
-#   coverage:
-#     checks: 0
-#     cited: 0
-#     density: orchestrator
-#     basis: role
-#     tested: false
-#     entrypoint: compliance_report
-#     guard: self
-#     as_of: v2.5.0
 package stig_juniper_srx_sg_vpn.main
 
 # Framework-key entrypoint bridge. The product addresses every framework by key at

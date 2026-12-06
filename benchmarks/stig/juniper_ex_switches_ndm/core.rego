@@ -5,15 +5,6 @@
 #   framework: stig_juniper_ex_switches_ndm
 #   source: disa
 #   domains: [network]
-#   coverage:
-#     checks: 55
-#     cited: 55
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.juniper_ex_switches_ndm.core
 
 # DISA STIG — Juniper EX Series Switches Network Device Management Security Technical Implementation Guide
@@ -598,7 +589,7 @@ finding_r_juex_nm_000020 := {
 
 # JUEX-NM-000060 | V-253883 | CAT I | machine+attestation
 # reads: system.login.user[].class, system.login.class[]
-missing_r_juex_nm_000060 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000060 := [concat(".", p) | some p in [["config"], ["declared", "aaa_broker_assigns_authorization"]]; not _collected(p)]
 
 default r_juex_nm_000060 := false
 
@@ -606,6 +597,7 @@ r_juex_nm_000060 if {
 	count(missing_r_juex_nm_000060) == 0
 	_users_have_class
 	input.attest.login_classes_grant_appropriate_privilege == true
+	is_boolean(input.declared.aaa_broker_assigns_authorization)
 }
 
 default na_r_juex_nm_000060 := false
@@ -2303,7 +2295,7 @@ finding_r_juex_nm_000910 := {
 
 # JUEX-NM-000930 | V-253947 | CAT I | machine+attestation
 # reads: system.login.user[].class, system.login.class[]
-missing_r_juex_nm_000930 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000930 := [concat(".", p) | some p in [["config"], ["declared", "aaa_broker_assigns_authorization"]]; not _collected(p)]
 
 default r_juex_nm_000930 := false
 
@@ -2311,6 +2303,7 @@ r_juex_nm_000930 if {
 	count(missing_r_juex_nm_000930) == 0
 	_users_have_class
 	input.attest.nonprivileged_classes_cannot_alter_safeguards == true
+	is_boolean(input.declared.aaa_broker_assigns_authorization)
 }
 
 default na_r_juex_nm_000930 := false

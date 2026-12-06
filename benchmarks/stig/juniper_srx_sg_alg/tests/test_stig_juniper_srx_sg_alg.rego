@@ -256,6 +256,14 @@ test_r_jusx_ag_000019_pass if {
 	juniper_srx_sg_alg.core.status_r_jusx_ag_000019 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_jusx_ag_000019_selector_text if {
+	juniper_srx_sg_alg.core.status_r_jusx_ag_000019 == "Open" with input as object.union(green_fixture, {"declared": {"user_role_firewall_used": "false"}})
+}
+
+test_r_jusx_ag_000019_selector_null if {
+	juniper_srx_sg_alg.core.status_r_jusx_ag_000019 == "Open" with input as object.union(green_fixture, {"declared": {"user_role_firewall_used": null}})
+}
+
 test_r_jusx_ag_000019_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000019 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"

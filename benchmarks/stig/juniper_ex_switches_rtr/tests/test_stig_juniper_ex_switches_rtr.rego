@@ -3116,6 +3116,7 @@ green_fixture := {
 				"vc_id": 13,
 			},
 		},
+		"sdn_provisioned": false,
 	},
 	"attest": {
 		"flow_control_policy_enforced": true,
@@ -3197,6 +3198,14 @@ test_r_juex_rt_000010_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000010 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000010_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000010 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000010_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000010 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_000010_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000010 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}], "rpf-check": [null]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}, "output": {"filter-name": "EXT_OUT6"}}, "address": [{"name": "2001:db8:1::2/64"}], "rpf-check": [null], "no-redirects": [null]}}}], "no-gratuitous-arp-request": [null], "no-gratuitous-arp-reply": [null]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "EX_PROTECT_RE"}}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
@@ -3243,6 +3252,12 @@ test_r_juex_rt_000010_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000010 with input as json.remove(green_fixture, ["declared/internal_interfaces"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.internal_interfaces")
+}
+
+test_r_juex_rt_000010_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000010 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_000010_not_applicable_1 if {
@@ -3467,6 +3482,14 @@ test_r_juex_rt_000050_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000050 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000050_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000050 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000050_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000050 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_000050_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000050 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "EX_BGP_DISCARD", "term": [{"name": "BOGONS", "from": {"route-filter-list": [{"name": "EX_BOGON4"}, {"name": "EX_BOGON6"}]}, "then": {"reject": [null]}}, {"name": "LOCAL", "from": {"route-filter-list": [{"name": "EX_LOCAL"}]}, "then": {"reject": [null]}}, {"name": "LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}]}, {"name": "EX_EXT_ACCEPT", "term": [{"name": "ALL", "then": {"accept": [null]}}]}, {"name": "EX_CUST1_IN", "term": [{"name": "ALLOW", "from": {"as-path": ["AS_CUST1"], "route-filter-list": [{"name": "EX_CUST1"}]}, "then": {"accept": [null]}}, {"name": "ELSE", "then": {"reject": [null]}}]}, {"name": "EX_EXPORT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "LOCAL", "from": {"route-filter-list": [{"name": "EX_LOCAL"}]}, "then": {"accept": [null]}}, {"name": "CUST1", "from": {"route-filter-list": [{"name": "EX_CUST1"}]}, "then": {"accept": [null]}}]}, {"name": "EX_IGP_EXPORT", "term": [{"name": "NO_STATIC", "then": {"reject": [null]}, "from": {"protocol": ["static"]}}, {"name": "NO_MGMT", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "192.0.2.128/26", "orlonger": [null]}]}}]}, {"name": "EX_MGMT_EXPORT", "term": [{"name": "MGMT", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "192.0.2.128/26", "orlonger": [null]}]}}, {"name": "DEFAULT", "then": {"reject": [null]}}]}]}}})
 	f.status == "Open"
@@ -3501,6 +3524,12 @@ test_r_juex_rt_000050_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000050 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000050_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000050 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_000050_not_applicable_1 if {
@@ -3728,6 +3757,14 @@ test_r_juex_rt_000100_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000100 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000100_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000100 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000100_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000100 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_000100_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000100 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "EX_BGP_DISCARD", "term": [{"name": "BOGONS", "from": {"route-filter-list": [{"name": "EX_BOGON4"}, {"name": "EX_BOGON6"}]}, "then": {"reject": [null]}}, {"name": "LOCAL", "from": {"route-filter-list": [{"name": "EX_LOCAL"}]}, "then": {"reject": [null]}}, {"name": "LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}]}, {"name": "EX_EXT_ACCEPT", "term": [{"name": "ALL", "then": {"accept": [null]}}]}, {"name": "EX_CUST1_IN", "term": [{"name": "ALLOW", "from": {"route-filter-list": [{"name": "EX_CUST1"}]}, "then": {"accept": [null]}}, {"name": "ELSE", "then": {"reject": [null]}}]}, {"name": "EX_EXPORT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "LOCAL", "from": {"route-filter-list": [{"name": "EX_LOCAL"}]}, "then": {"accept": [null]}}, {"name": "CUST1", "from": {"route-filter-list": [{"name": "EX_CUST1"}]}, "then": {"accept": [null]}}, {"name": "DEFAULT", "then": {"reject": [null]}}]}, {"name": "EX_IGP_EXPORT", "term": [{"name": "NO_STATIC", "then": {"reject": [null]}, "from": {"protocol": ["static"]}}, {"name": "NO_MGMT", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "192.0.2.128/26", "orlonger": [null]}]}}]}, {"name": "EX_MGMT_EXPORT", "term": [{"name": "MGMT", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "192.0.2.128/26", "orlonger": [null]}]}}, {"name": "DEFAULT", "then": {"reject": [null]}}]}]}}})
 	f.status == "Open"
@@ -3768,6 +3805,12 @@ test_r_juex_rt_000100_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000100 with input as json.remove(green_fixture, ["declared/ce_bgp_neighbors"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.ce_bgp_neighbors")
+}
+
+test_r_juex_rt_000100_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000100 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_000100_not_applicable_1 if {
@@ -3924,6 +3967,14 @@ test_r_juex_rt_000140_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000140 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000140_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000140 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000140_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000140 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_000140_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000140 with input as object.union(green_fixture, {"config": {"protocols": {"pim": {"interface": [{"name": "ge-0/1/0.0", "mode": "sparse"}]}}}})
 	f.status == "Open"
@@ -3958,6 +4009,12 @@ test_r_juex_rt_000140_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000140 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000140_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000140 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_000140_not_applicable_1 if {
@@ -4152,6 +4209,14 @@ test_r_juex_rt_000170_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000170_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000170_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_000170_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000170 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "EX_BOGONS4"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_UNREACH", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["unreachable"]}}, {"name": "BLOCK_MASK_REPLY", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-reply"]}}, {"name": "BLOCK_UDP_MGT", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap", "2055", "9995", "9996"]}}, {"name": "BLOCK_TCP_MGT", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh", "tacacs"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"], "destination-prefix-list": [{"name": "NOC"}]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"], "destination-prefix-list": [{"name": "NOC"}]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EX_PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "MSDP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.251/32"}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "BGP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}, {"name": "192.0.2.66/32"}, {"name": "192.0.2.252/32"}], "protocol": ["tcp"], "port": ["bgp"]}}, {"name": "IGP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}], "protocol": ["ospf", "pim"]}}, {"name": "LDP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.252/32"}], "protocol": ["tcp", "udp"], "port": ["ldp"]}}, {"name": "SSH", "then": {"policer": "OTHER_POL", "accept": [null]}, "from": {"source-prefix-list": [{"name": "OOBM"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ICMP", "then": {"policer": "OTHER_POL", "accept": [null]}, "from": {"source-prefix-list": [{"name": "OOBM"}], "protocol": ["icmp"]}}, {"name": "DEFAULT", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
@@ -4212,6 +4277,12 @@ test_r_juex_rt_000170_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.gateway_interfaces")
 }
 
+test_r_juex_rt_000170_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000170 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000170_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -4250,6 +4321,14 @@ test_r_juex_rt_000170_pass_2 if {
 
 test_r_juex_rt_000180_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000180 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000180_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000180 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000180_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000180 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000180_fail_1 if {
@@ -4294,6 +4373,12 @@ test_r_juex_rt_000180_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.gateway_provider_as")
 }
 
+test_r_juex_rt_000180_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000180 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000180_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000180 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -4304,6 +4389,14 @@ test_r_juex_rt_000180_pass_2 if {
 
 test_r_juex_rt_000190_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000190 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000190_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000190 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000190_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000190 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000190_fail_1 if {
@@ -4348,6 +4441,12 @@ test_r_juex_rt_000190_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.alternate_gateway_next_hops")
 }
 
+test_r_juex_rt_000190_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000190 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000190_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000190 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -4362,6 +4461,14 @@ test_r_juex_rt_000190_pass_3 if {
 
 test_r_juex_rt_000200_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000200_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000200_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000200_fail_1 if {
@@ -4398,6 +4505,12 @@ test_r_juex_rt_000200_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000200 with input as json.remove(green_fixture, ["declared/oobm_interfaces"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.oobm_interfaces")
+}
+
+test_r_juex_rt_000200_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000200 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_000200_not_applicable_1 if {
@@ -4442,6 +4555,14 @@ test_r_juex_rt_000200_pass_3 if {
 
 test_r_juex_rt_000210_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000210 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000210_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000210 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000210_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000210 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000210_fail_1 if {
@@ -4496,6 +4617,12 @@ test_r_juex_rt_000210_evidence_missing_4 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000210 with input as json.remove(green_fixture, ["declared/oobm_interfaces"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.oobm_interfaces")
+}
+
+test_r_juex_rt_000210_evidence_missing_5 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000210 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_000210_not_applicable_1 if {
@@ -5267,6 +5394,14 @@ test_r_juex_rt_000370_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000370 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000370_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000370 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000370_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000370 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_000370_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000370 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "address": [{"name": "198.51.100.2/30"}], "rpf-check": [null]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}, "output": {"filter-name": "EXT_OUT6"}}, "address": [{"name": "2001:db8:1::2/64"}], "rpf-check": [null], "no-redirects": [null]}}}], "no-gratuitous-arp-request": [null], "no-gratuitous-arp-reply": [null]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "EX_PROTECT_RE"}}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
@@ -5307,6 +5442,12 @@ test_r_juex_rt_000370_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000370 with input as json.remove(green_fixture, ["declared/external_interfaces"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.external_interfaces")
+}
+
+test_r_juex_rt_000370_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000370 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_000370_not_applicable_1 if {
@@ -5403,6 +5544,14 @@ test_r_juex_rt_000400_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000400 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000400_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000400 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000400_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000400 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_000400_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000400 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}], "rpf-check": [null]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}, "output": {"filter-name": "EXT_OUT6"}}, "address": [{"name": "2001:db8:1::2/64"}], "rpf-check": [null], "no-redirects": [null]}}}], "no-gratuitous-arp-request": [null], "no-gratuitous-arp-reply": [null]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "EX_PROTECT_RE"}}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
@@ -5433,6 +5582,12 @@ test_r_juex_rt_000400_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000400_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000400 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000400_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000400 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -5443,6 +5598,14 @@ test_r_juex_rt_000400_pass_2 if {
 
 test_r_juex_rt_000410_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000410 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000410_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000410 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000410_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000410 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000410_fail_1 if {
@@ -5481,6 +5644,12 @@ test_r_juex_rt_000410_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000410_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000410 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000410_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000410 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -5491,6 +5660,14 @@ test_r_juex_rt_000410_pass_2 if {
 
 test_r_juex_rt_000420_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000420 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000420_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000420 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000420_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000420 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000420_fail_1 if {
@@ -5527,6 +5704,12 @@ test_r_juex_rt_000420_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000420 with input as json.remove(green_fixture, ["declared/internal_interfaces"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.internal_interfaces")
+}
+
+test_r_juex_rt_000420_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000420 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_000420_not_applicable_1 if {
@@ -5741,6 +5924,14 @@ test_r_juex_rt_000460_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000460_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000460_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_000460_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000460 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"security-association": [{"name": "OSPF_SA", "mode": "transport", "manual": {"direction": [{"name": "bidirectional", "protocol": "ah", "spi": 256, "authentication": {"algorithm": "hmac-sha1-96"}}]}}, {"name": "MGMT_SA", "mode": "transport", "dynamic": {"ipsec-policy": "IPSEC_POL"}}]}}}})
 	f.status == "Open"
@@ -5775,6 +5966,12 @@ test_r_juex_rt_000460_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000460 with input as json.remove(green_fixture, ["declared/oobm_transport"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.oobm_transport")
+}
+
+test_r_juex_rt_000460_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000460 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_000460_not_applicable_1 if {
@@ -5821,6 +6018,14 @@ test_r_juex_rt_000470_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000470 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000470_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000470 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000470_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000470 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_000470_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000470 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}], "rpf-check": [null]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}, "output": {"filter-name": "EXT_OUT6"}}, "address": [{"name": "2001:db8:1::2/64"}], "rpf-check": [null], "no-redirects": [null]}}}], "no-gratuitous-arp-request": [null], "no-gratuitous-arp-reply": [null]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "EX_PROTECT_RE"}}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
@@ -5863,6 +6068,12 @@ test_r_juex_rt_000470_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.oobm_interfaces")
 }
 
+test_r_juex_rt_000470_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000470 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000470_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000470 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -5887,6 +6098,14 @@ test_r_juex_rt_000470_pass_2 if {
 
 test_r_juex_rt_000480_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000480 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000480_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000480 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000480_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000480 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000480_fail_1 if {
@@ -5919,6 +6138,12 @@ test_r_juex_rt_000480_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.router_roles")
 }
 
+test_r_juex_rt_000480_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000480 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000480_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000480 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -5943,6 +6168,14 @@ test_r_juex_rt_000480_pass_2 if {
 
 test_r_juex_rt_000490_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000490 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000490_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000490 == "Open" with input as object.union(green_fixture, {"declared": {"true_oobm": "true"}})
+}
+
+test_r_juex_rt_000490_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000490 == "Open" with input as object.union(green_fixture, {"declared": {"true_oobm": null}})
 }
 
 test_r_juex_rt_000490_fail_1 if {
@@ -5981,6 +6214,12 @@ test_r_juex_rt_000490_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.oobm_interfaces")
 }
 
+test_r_juex_rt_000490_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000490 with input as json.remove(green_fixture, ["declared/true_oobm"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.true_oobm")
+}
+
 test_r_juex_rt_000490_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000490 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"oobm_interfaces": ["me0.0"], "true_oobm": true}})
 }
@@ -5991,6 +6230,14 @@ test_r_juex_rt_000490_pass_2 if {
 
 test_r_juex_rt_000500_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000500 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000500_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000500 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000500_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000500 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000500_fail_1 if {
@@ -6029,6 +6276,12 @@ test_r_juex_rt_000500_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.internal_interfaces")
 }
 
+test_r_juex_rt_000500_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000500 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000500_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000500 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -6047,6 +6300,14 @@ test_r_juex_rt_000500_pass_4 if {
 
 test_r_juex_rt_000510_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000510 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000510_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000510 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000510_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000510 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000510_fail_1 if {
@@ -6083,6 +6344,12 @@ test_r_juex_rt_000510_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000510 with input as json.remove(green_fixture, ["declared/external_interfaces"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.external_interfaces")
+}
+
+test_r_juex_rt_000510_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000510 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_000510_not_applicable_1 if {
@@ -6232,6 +6499,14 @@ test_r_juex_rt_000550_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000550 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000550_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000550 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000550_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000550 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_000550_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000550 with input as object.union(green_fixture, {"config": {"security": {"authentication-key-chains": {"key-chain": [{"name": "BGP_KEY", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2026-1-1.00:00:00 +0000"}]}, {"name": "BGP_KEY2", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "BGP_KEY3", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "LDP_KEY", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "ISIS_KEY", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000", "algorithm": "hmac-sha-1", "options": "isis-enhanced"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000", "algorithm": "hmac-sha-1", "options": "isis-enhanced"}]}]}}}})
 	f.status == "Open"
@@ -6266,6 +6541,12 @@ test_r_juex_rt_000550_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000550 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000550_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000550 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_000550_not_applicable_1 if {
@@ -6376,6 +6657,14 @@ test_r_juex_rt_000580_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000580 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000580_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000580 == "Open" with input as object.union(green_fixture, {"declared": {"sdn_provisioned": "true"}})
+}
+
+test_r_juex_rt_000580_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000580 == "Open" with input as object.union(green_fixture, {"declared": {"sdn_provisioned": null}})
+}
+
 test_r_juex_rt_000580_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000580 with input as object.union(green_fixture, {"config": {"system": {"auto-configuration": [null]}}})
 	f.status == "Open"
@@ -6410,6 +6699,12 @@ test_r_juex_rt_000580_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000580 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000580_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000580 with input as json.remove(green_fixture, ["declared/sdn_provisioned"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.sdn_provisioned")
 }
 
 test_r_juex_rt_000580_not_applicable_1 if {
@@ -6695,6 +6990,14 @@ test_r_juex_rt_000660_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000660 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000660_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000660 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000660_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000660 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_000660_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000660 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "EX_BGP_DISCARD", "term": [{"name": "BOGONS", "from": {"route-filter-list": [{"name": "EX_BOGON4"}, {"name": "EX_BOGON6"}]}, "then": {"reject": [null]}}, {"name": "LOCAL", "from": {"route-filter-list": [{"name": "EX_LOCAL"}]}, "then": {"reject": [null]}}]}, {"name": "EX_EXT_ACCEPT", "term": [{"name": "ALL", "then": {"accept": [null]}}]}, {"name": "EX_CUST1_IN", "term": [{"name": "ALLOW", "from": {"as-path": ["AS_CUST1"], "route-filter-list": [{"name": "EX_CUST1"}]}, "then": {"accept": [null]}}, {"name": "ELSE", "then": {"reject": [null]}}]}, {"name": "EX_EXPORT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "LOCAL", "from": {"route-filter-list": [{"name": "EX_LOCAL"}]}, "then": {"accept": [null]}}, {"name": "CUST1", "from": {"route-filter-list": [{"name": "EX_CUST1"}]}, "then": {"accept": [null]}}, {"name": "DEFAULT", "then": {"reject": [null]}}]}, {"name": "EX_IGP_EXPORT", "term": [{"name": "NO_STATIC", "then": {"reject": [null]}, "from": {"protocol": ["static"]}}, {"name": "NO_MGMT", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "192.0.2.128/26", "orlonger": [null]}]}}]}, {"name": "EX_MGMT_EXPORT", "term": [{"name": "MGMT", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "192.0.2.128/26", "orlonger": [null]}]}}, {"name": "DEFAULT", "then": {"reject": [null]}}]}]}}})
 	f.status == "Open"
@@ -6723,6 +7026,12 @@ test_r_juex_rt_000660_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000660 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000660_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000660 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_000660_not_applicable_1 if {
@@ -7059,6 +7368,14 @@ test_r_juex_rt_000730_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000730 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000730_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000730 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000730_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000730 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_000730_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000730 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "EX_BOGONS4"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_UNREACH", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["unreachable"]}}, {"name": "BLOCK_MASK_REPLY", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-reply"]}}, {"name": "BLOCK_UDP_MGT", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap", "2055", "9995", "9996"]}}, {"name": "BLOCK_TCP_MGT", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh", "tacacs"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"], "destination-prefix-list": [{"name": "NOC"}]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"], "destination-prefix-list": [{"name": "NOC"}]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EX_PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "MSDP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.251/32"}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "BGP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}, {"name": "192.0.2.66/32"}, {"name": "192.0.2.252/32"}], "protocol": ["tcp"], "port": ["bgp"]}}, {"name": "IGP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}], "protocol": ["ospf", "pim"]}}, {"name": "LDP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.252/32"}], "protocol": ["tcp", "udp"], "port": ["ldp"]}}, {"name": "SSH", "then": {"policer": "OTHER_POL", "accept": [null]}, "from": {"source-prefix-list": [{"name": "OOBM"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ICMP", "then": {"policer": "OTHER_POL", "accept": [null]}, "from": {"source-prefix-list": [{"name": "OOBM"}], "protocol": ["icmp"]}}, {"name": "DEFAULT", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
@@ -7101,6 +7418,12 @@ test_r_juex_rt_000730_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.internal_interfaces")
 }
 
+test_r_juex_rt_000730_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000730 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000730_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000730 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -7111,6 +7434,14 @@ test_r_juex_rt_000730_pass_2 if {
 
 test_r_juex_rt_000740_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000740 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000740_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000740 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000740_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000740 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000740_fail_1 if {
@@ -7161,6 +7492,12 @@ test_r_juex_rt_000740_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000740_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000740 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000740_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000740 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -7171,6 +7508,14 @@ test_r_juex_rt_000740_pass_2 if {
 
 test_r_juex_rt_000750_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000750 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000750_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000750 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000750_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000750 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000750_fail_1 if {
@@ -7209,6 +7554,12 @@ test_r_juex_rt_000750_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000750_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000750 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000750_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000750 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -7227,6 +7578,14 @@ test_r_juex_rt_000750_pass_4 if {
 
 test_r_juex_rt_000760_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000760 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000760_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000760 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000760_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000760 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000760_fail_1 if {
@@ -7265,6 +7624,12 @@ test_r_juex_rt_000760_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000760_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000760 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000760_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000760 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -7275,6 +7640,14 @@ test_r_juex_rt_000760_pass_2 if {
 
 test_r_juex_rt_000770_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000770 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000770_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000770 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000770_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000770 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000770_fail_1 if {
@@ -7319,6 +7692,12 @@ test_r_juex_rt_000770_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000770_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000770 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000770_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000770 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -7329,6 +7708,14 @@ test_r_juex_rt_000770_pass_2 if {
 
 test_r_juex_rt_000780_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000780 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000780_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000780 == "Open" with input as object.union(green_fixture, {"declared": {"multicast_asm": "true"}})
+}
+
+test_r_juex_rt_000780_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000780 == "Open" with input as object.union(green_fixture, {"declared": {"multicast_asm": null}})
 }
 
 test_r_juex_rt_000780_fail_1 if {
@@ -7353,6 +7740,12 @@ test_r_juex_rt_000780_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000780 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000780_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000780 with input as json.remove(green_fixture, ["declared/multicast_asm"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.multicast_asm")
 }
 
 test_r_juex_rt_000780_not_applicable_1 if {
@@ -7380,6 +7773,14 @@ test_r_juex_rt_000790_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000790 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000790_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000790 == "Open" with input as object.union(green_fixture, {"declared": {"multicast_asm": "true"}})
+}
+
+test_r_juex_rt_000790_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000790 == "Open" with input as object.union(green_fixture, {"declared": {"multicast_asm": null}})
+}
+
 test_r_juex_rt_000790_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000790 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "EX_BGP_DISCARD", "term": [{"name": "BOGONS", "from": {"route-filter-list": [{"name": "EX_BOGON4"}, {"name": "EX_BOGON6"}]}, "then": {"reject": [null]}}, {"name": "LOCAL", "from": {"route-filter-list": [{"name": "EX_LOCAL"}]}, "then": {"reject": [null]}}, {"name": "LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}]}, {"name": "EX_EXT_ACCEPT", "term": [{"name": "ALL", "then": {"accept": [null]}}]}, {"name": "EX_CUST1_IN", "term": [{"name": "ALLOW", "from": {"as-path": ["AS_CUST1"], "route-filter-list": [{"name": "EX_CUST1"}]}, "then": {"accept": [null]}}, {"name": "ELSE", "then": {"reject": [null]}}]}, {"name": "EX_EXPORT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "LOCAL", "from": {"route-filter-list": [{"name": "EX_LOCAL"}]}, "then": {"accept": [null]}}, {"name": "CUST1", "from": {"route-filter-list": [{"name": "EX_CUST1"}]}, "then": {"accept": [null]}}, {"name": "DEFAULT", "then": {"reject": [null]}}]}, {"name": "EX_IGP_EXPORT", "term": [{"name": "NO_STATIC", "then": {"reject": [null]}, "from": {"protocol": ["static"]}}, {"name": "NO_MGMT", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "192.0.2.128/26", "orlonger": [null]}]}}]}, {"name": "EX_MGMT_EXPORT", "term": [{"name": "MGMT", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "192.0.2.128/26", "orlonger": [null]}]}}, {"name": "DEFAULT", "then": {"reject": [null]}}]}]}}})
 	f.status == "Open"
@@ -7402,6 +7803,12 @@ test_r_juex_rt_000790_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000790 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000790_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000790 with input as json.remove(green_fixture, ["declared/multicast_asm"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.multicast_asm")
 }
 
 test_r_juex_rt_000790_not_applicable_1 if {
@@ -7489,6 +7896,14 @@ test_r_juex_rt_000810_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000810 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000810_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000810 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000810_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000810 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_000810_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000810 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "BLOCK_BOGONS6", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "EX_BOGONS6"}]}}, {"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "DEST_OPT", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null], "destination-address": [{"name": "2001:db8:1::/64"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT6", "term": [{"name": "BLOCK_UDP_MGT6", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["udp"], "port": ["snmp", "snmptrap", "2055", "9995", "9996"]}}, {"name": "BLOCK_TCP_MGT6", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["tcp"], "port": ["ssh", "tacacs"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}]}}}}})
 	f.status == "Open"
@@ -7531,6 +7946,12 @@ test_r_juex_rt_000810_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000810_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000810 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000810_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000810 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -7545,6 +7966,14 @@ test_r_juex_rt_000810_pass_3 if {
 
 test_r_juex_rt_000820_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000820 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000820_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000820 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000820_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000820 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000820_fail_1 if {
@@ -7589,6 +8018,12 @@ test_r_juex_rt_000820_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000820_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000820 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000820_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000820 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -7603,6 +8038,14 @@ test_r_juex_rt_000820_pass_3 if {
 
 test_r_juex_rt_000830_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000830 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000830_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000830 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000830_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000830 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000830_fail_1 if {
@@ -7641,6 +8084,12 @@ test_r_juex_rt_000830_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000830_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000830 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000830_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000830 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -7655,6 +8104,14 @@ test_r_juex_rt_000830_pass_3 if {
 
 test_r_juex_rt_000840_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000840 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000840_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000840 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000840_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000840 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000840_fail_1 if {
@@ -7693,6 +8150,12 @@ test_r_juex_rt_000840_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000840_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000840 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000840_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000840 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -7707,6 +8170,14 @@ test_r_juex_rt_000840_pass_3 if {
 
 test_r_juex_rt_000850_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000850 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000850_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000850 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000850_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000850 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000850_fail_1 if {
@@ -7745,6 +8216,12 @@ test_r_juex_rt_000850_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000850_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000850 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000850_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000850 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -7759,6 +8236,14 @@ test_r_juex_rt_000850_pass_3 if {
 
 test_r_juex_rt_000860_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000860 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000860_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000860 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000860_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000860 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000860_fail_1 if {
@@ -7797,6 +8282,12 @@ test_r_juex_rt_000860_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000860_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000860 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juex_rt_000860_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000860 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -7811,6 +8302,14 @@ test_r_juex_rt_000860_pass_3 if {
 
 test_r_juex_rt_000870_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000870 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juex_rt_000870_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000870 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000870_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000870 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juex_rt_000870_fail_1 if {
@@ -7853,6 +8352,12 @@ test_r_juex_rt_000870_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000870 with input as json.remove(green_fixture, ["declared/external_interfaces"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.external_interfaces")
+}
+
+test_r_juex_rt_000870_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000870 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_000870_not_applicable_1 if {
@@ -8428,6 +8933,14 @@ test_r_juex_rt_000990_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000990 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_000990_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000990 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_000990_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000990 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_000990_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000990 with input as object.union(green_fixture, {"config": {"protocols": {"router-advertisement": {"interface": [{"name": "ge-0/1/0.0", "current-hop-limit": 31}]}}}})
 	f.status == "Open"
@@ -8462,6 +8975,12 @@ test_r_juex_rt_000990_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000990 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000990_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000990 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_000990_not_applicable_1 if {
@@ -8531,6 +9050,14 @@ test_r_juex_rt_001010_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_001010 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_rt_001010_selector_text if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_001010 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juex_rt_001010_selector_null if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_001010 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juex_rt_001010_fail_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_001010 with input as object.union(green_fixture, {"config": {"protocols": {"router-advertisement": {"interface": [{"name": "ge-0/0/0.0"}]}}}})
 	f.status == "Open"
@@ -8565,6 +9092,12 @@ test_r_juex_rt_001010_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_001010 with input as json.remove(green_fixture, ["declared/external_interfaces"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.external_interfaces")
+}
+
+test_r_juex_rt_001010_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_001010 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juex_rt_001010_not_applicable_1 if {
@@ -8679,65 +9212,69 @@ test_differential_17_r_juex_rt_000930 if {
 }
 
 test_differential_18_r_juex_rt_000990 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000990 == "Not_a_Finding" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000990 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
 }
 
-test_differential_19_r_juex_rt_000580 if {
+test_differential_19_r_juex_rt_000990 if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000990 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
+test_differential_20_r_juex_rt_000580 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000580 == "Open" with input as object.union(green_fixture, {"collection_status": {"config": "partial"}, "declared": {"sdn_provisioned": true}})
 }
 
-test_differential_20_r_juex_rt_000490 if {
+test_differential_21_r_juex_rt_000490 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000490 == "Open" with input as object.union(green_fixture, {"collection_status": {"config": "partial"}, "declared": {"oobm_interfaces": ["me0.0"], "true_oobm": true}})
 }
 
-test_differential_21_r_juex_rt_000370 if {
+test_differential_22_r_juex_rt_000370 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000370 == "Open" with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "ANYPL", "from": {"source-prefix-list": [{"name": "ANYPL"}]}, "then": {"accept": [null]}}, {"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "EX_BOGONS4"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"], "destination-address": [{"name": "198.51.100.2/32"}]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_UNREACH", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["unreachable"]}}, {"name": "BLOCK_MASK_REPLY", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-reply"]}}, {"name": "BLOCK_UDP_MGT", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap", "2055", "9995", "9996"]}}, {"name": "BLOCK_TCP_MGT", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh", "tacacs"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"], "destination-prefix-list": [{"name": "NOC"}]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"], "destination-prefix-list": [{"name": "NOC"}]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EX_PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "MSDP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.251/32"}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "BGP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}, {"name": "192.0.2.66/32"}, {"name": "192.0.2.252/32"}], "protocol": ["tcp"], "port": ["bgp"]}}, {"name": "IGP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}], "protocol": ["ospf", "pim"]}}, {"name": "LDP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.252/32"}], "protocol": ["tcp", "udp"], "port": ["ldp"]}}, {"name": "SSH", "then": {"policer": "OTHER_POL", "accept": [null]}, "from": {"source-prefix-list": [{"name": "OOBM"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ICMP", "then": {"policer": "OTHER_POL", "accept": [null]}, "from": {"source-prefix-list": [{"name": "OOBM"}], "protocol": ["icmp"]}}, {"name": "DEFAULT", "then": {"syslog": [null], "discard": [null]}}]}]}}}, "policy-options": {"prefix-list": [{"name": "BOGONS", "prefix-list-item": [{"name": "0.0.0.0/8"}, {"name": "10.0.0.0/8"}, {"name": "100.64.0.0/10"}, {"name": "127.0.0.0/8"}, {"name": "169.254.0.0/16"}, {"name": "172.16.0.0/12"}, {"name": "192.0.0.0/24"}, {"name": "192.0.2.0/24"}, {"name": "192.168.0.0/16"}, {"name": "198.18.0.0/15"}, {"name": "198.51.100.0/24"}, {"name": "203.0.113.0/24"}, {"name": "224.0.0.0/4"}, {"name": "240.0.0.0/4"}]}, {"name": "OUR_PREFIXES", "prefix-list-item": [{"name": "203.0.113.0/25"}]}, {"name": "CUST1_PREFIXES", "prefix-list-item": [{"name": "192.0.2.64/27"}]}, {"name": "CORE_PREFIXES", "prefix-list-item": [{"name": "192.0.2.192/27"}]}, {"name": "PIM_NBRS", "prefix-list-item": [{"name": "192.0.2.2/32"}]}, {"name": "EX_BOGONS4", "prefix-list-item": [{"name": "0.0.0.0/8"}, {"name": "10.0.0.0/8"}, {"name": "100.64.0.0/10"}, {"name": "127.0.0.0/8"}, {"name": "169.254.0.0/16"}, {"name": "172.16.0.0/12"}, {"name": "192.0.0.0/24"}, {"name": "192.0.2.0/24"}, {"name": "192.88.99.0/24"}, {"name": "192.168.0.0/16"}, {"name": "198.18.0.0/15"}, {"name": "198.51.100.0/24"}, {"name": "203.0.113.0/24"}, {"name": "224.0.0.0/4"}, {"name": "240.0.0.0/4"}]}, {"name": "EX_BOGONS6", "prefix-list-item": [{"name": "::/128"}, {"name": "::1/128"}, {"name": "::/96"}, {"name": "::ffff:0:0/96"}, {"name": "3ffe::/16"}, {"name": "64:ff9b::/96"}, {"name": "100::/64"}, {"name": "2001:10::/28"}, {"name": "2001:db8::/32"}, {"name": "2001:2::/48"}, {"name": "2001::/32"}, {"name": "2001::/23"}, {"name": "2002::/16"}, {"name": "fc00::/7"}, {"name": "fe80::/10"}, {"name": "fec0::/10"}, {"name": "ff00::/8"}]}, {"name": "OOBM", "prefix-list-item": [{"name": "192.0.2.128/26"}]}, {"name": "NOC", "prefix-list-item": [{"name": "198.51.100.128/25"}]}, {"name": "ANYPL", "prefix-list-item": [{"name": "0.0.0.0/0"}]}]}}})
 }
 
-test_differential_22_r_juex_rt_000920 if {
+test_differential_23_r_juex_rt_000920 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000920 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"router_roles": ["perimeter"]}})
 }
 
-test_differential_23_r_juex_rt_000340 if {
+test_differential_24_r_juex_rt_000340 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000340 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"router_roles": ["perimeter"]}})
 }
 
-test_differential_24_r_juex_rt_000150 if {
+test_differential_25_r_juex_rt_000150 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000150 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"router_roles": ["perimeter"]}})
 }
 
-test_differential_25_r_juex_rt_000460 if {
+test_differential_26_r_juex_rt_000460 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"router_roles": ["perimeter"]}})
 }
 
-test_differential_26_r_juex_rt_000160 if {
+test_differential_27_r_juex_rt_000160 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000160 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"unused_interfaces": []}})
 }
 
-test_differential_27_r_juex_rt_000170 if {
+test_differential_28_r_juex_rt_000170 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"gateway_interfaces": []}})
 }
 
-test_differential_28_r_juex_rt_000370 if {
+test_differential_29_r_juex_rt_000370 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000370 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"dodin_backbone": true}})
 }
 
-test_differential_29_r_juex_rt_000010 if {
+test_differential_30_r_juex_rt_000010 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000010 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"dodin_backbone": true}})
 }
 
-test_differential_30_r_juex_rt_000750 if {
+test_differential_31_r_juex_rt_000750 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000750 == "Open" with input as object.union(green_fixture, {"config": {"protocols": {"lldp": {"interface": [{"name": "ge-0/0/0"}]}}}, "declared": {"external_interfaces": "ge-0/0/0.0"}})
 }
 
-test_differential_31_r_juex_rt_000700 if {
+test_differential_32_r_juex_rt_000700 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000700 == "Open" with input as object.union(json.remove(green_fixture, ["config/protocols/pim", "config/protocols/igmp/interface"]), {"config": {"protocols": {"igmp": {"interface": {"name": "ge-0/1/0.0"}}}}})
 }
 
-test_differential_32_r_juex_rt_000570 if {
+test_differential_33_r_juex_rt_000570 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000570 == "Open" with input as object.union(json.remove(green_fixture, ["config/protocols/msdp/group"]), {"config": {"protocols": {"msdp": {"group": {"name": "x"}}}}})
 }
 
-test_differential_33_r_juex_rt_000560 if {
+test_differential_34_r_juex_rt_000560 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000560 == "Open" with input as object.union(json.remove(green_fixture, ["config/protocols/l2circuit/neighbor"]), {"config": {"protocols": {"l2circuit": {"neighbor": {"name": "192.0.2.252"}}}, "routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}]}}})
 }

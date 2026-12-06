@@ -273,9 +273,6 @@ green_fixture := {
 			],
 		},
 	},
-	"collection_status": {
-		"config": "ok",
-	},
 	"declared": {
 		"user_role_firewall_used": true,
 		"inbound_zones": [

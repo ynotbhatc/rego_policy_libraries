@@ -5,15 +5,6 @@
 #   framework: stig_juniper_ex_switches_rtr
 #   source: disa
 #   domains: [network]
-#   coverage:
-#     checks: 102
-#     cited: 102
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.juniper_ex_switches_rtr.core
 
 # DISA STIG — Juniper EX Series Switches Router Security Technical Implementation Guide
@@ -3422,7 +3413,7 @@ _ex_hop_ok(e) if {
 
 # JUEX-RT-000010 | V-253973 | CAT II | machine+attestation
 # reads: internal interfaces' family inet/inet6 filter input / input-list, firewall filters
-missing_r_juex_rt_000010 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000010 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000010 := false
 
@@ -3433,6 +3424,7 @@ r_juex_rt_000010 if {
 		_ex_dd_all(n, "input")
 	}
 	input.attest.flow_control_policy_enforced == true
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000010 := false
@@ -3617,7 +3609,7 @@ finding_r_juex_rt_000040 := {
 
 # JUEX-RT-000050 | V-253977 | CAT II | machine+attestation
 # reads: eBGP export policies, policy-options
-missing_r_juex_rt_000050 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+missing_r_juex_rt_000050 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000050 := false
 
@@ -3629,6 +3621,7 @@ r_juex_rt_000050 if {
 	}
 	input.attest.export_lists_local_and_customer == true
 	count(_rt_ebgp_nbrs) > 0
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000050 := false
@@ -3872,7 +3865,7 @@ finding_r_juex_rt_000090 := {
 
 # JUEX-RT-000100 | V-253982 | CAT III | machine+attestation
 # reads: CE neighbors' import policies, policy-options.as-path
-missing_r_juex_rt_000100 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "ce_bgp_neighbors"]]; not _collected(p)]
+missing_r_juex_rt_000100 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "ce_bgp_neighbors"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000100 := false
 
@@ -3885,6 +3878,7 @@ r_juex_rt_000100 if {
 	}
 	input.attest.ce_as_path_matches_customer == true
 	count(_rt_decl_list("ce_bgp_neighbors")) > 0
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000100 := false
@@ -4047,7 +4041,7 @@ finding_r_juex_rt_000130 := {
 
 # JUEX-RT-000140 | V-253986 | CAT II | machine
 # reads: protocols.pim.interface[].neighbor-policy, policy-options
-missing_r_juex_rt_000140 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+missing_r_juex_rt_000140 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000140 := false
 
@@ -4058,6 +4052,7 @@ r_juex_rt_000140 if {
 		_ex_nbr_pol(e)
 	}
 	count(_ex_pim_on) > 0
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000140 := false
@@ -4201,7 +4196,7 @@ finding_r_juex_rt_000160 := {
 
 # JUEX-RT-000170 | V-253989 | CAT I | machine+attestation
 # reads: alternate-gateway interfaces' inbound filters
-missing_r_juex_rt_000170 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "gateway_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000170 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "gateway_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000170 := false
 
@@ -4215,6 +4210,7 @@ r_juex_rt_000170 if {
 	}
 	input.attest.gateway_filter_site_space == true
 	count(_rt_decl_list("gateway_interfaces")) > 0
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000170 := false
@@ -4263,7 +4259,7 @@ finding_r_juex_rt_000170 := {
 
 # JUEX-RT-000180 | V-253990 | CAT I | machine
 # reads: protocols.bgp group/neighbor peer-as
-missing_r_juex_rt_000180 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "gateway_provider_as"]]; not _collected(p)]
+missing_r_juex_rt_000180 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "gateway_provider_as"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000180 := false
 
@@ -4274,6 +4270,7 @@ r_juex_rt_000180 if {
 	every x in _rt_bgp_nbrs {
 		not _rt_gw_peer(x)
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000180 := false
@@ -4310,7 +4307,7 @@ finding_r_juex_rt_000180 := {
 
 # JUEX-RT-000190 | V-253991 | CAT III | machine
 # reads: routing-options static / rib static, export policies
-missing_r_juex_rt_000190 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "alternate_gateway_next_hops"]]; not _collected(p)]
+missing_r_juex_rt_000190 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "alternate_gateway_next_hops"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000190 := false
 
@@ -4318,6 +4315,7 @@ r_juex_rt_000190 if {
 	count(missing_r_juex_rt_000190) == 0
 	_full
 	_ex_no_alt_redist
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000190 := false
@@ -4354,7 +4352,7 @@ finding_r_juex_rt_000190 := {
 
 # JUEX-RT-000200 | V-253992 | CAT II | machine
 # reads: routing-instances, protocols IGP interfaces, system.management-instance
-missing_r_juex_rt_000200 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000200 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000200 := false
 
@@ -4367,6 +4365,7 @@ r_juex_rt_000200 if {
 		_ex_oobm_sep(n)
 	}
 	_rt_role("oobm_gateway")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000200 := false
@@ -4415,7 +4414,7 @@ finding_r_juex_rt_000200 := {
 
 # JUEX-RT-000210 | V-253993 | CAT II | machine+attestation
 # reads: rib-groups, routing-instances, IGP export policies
-missing_r_juex_rt_000210 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000210 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000210 := false
 
@@ -4428,6 +4427,7 @@ r_juex_rt_000210 if {
 	_ex_igp_exports
 	input.attest.mgmt_managed_no_redistribution == true
 	_rt_role("oobm_gateway")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000210 := false
@@ -5130,7 +5130,7 @@ finding_r_juex_rt_000360 := {
 
 # JUEX-RT-000370 | V-254009 | CAT I | machine
 # reads: external interfaces' inbound filters
-missing_r_juex_rt_000370 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000370 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000370 := false
 
@@ -5140,6 +5140,7 @@ r_juex_rt_000370 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_dd_all(n, "input")
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000370 := false
@@ -5257,7 +5258,7 @@ finding_r_juex_rt_000390 := {
 
 # JUEX-RT-000400 | V-254012 | CAT II | machine+attestation
 # reads: external interfaces' inbound filters
-missing_r_juex_rt_000400 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000400 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000400 := false
 
@@ -5268,6 +5269,7 @@ r_juex_rt_000400 if {
 		_ex_dd_all(n, "input")
 	}
 	input.attest.dod_8551_ppsm_filtering == true
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000400 := false
@@ -5304,7 +5306,7 @@ finding_r_juex_rt_000400 := {
 
 # JUEX-RT-000410 | V-254013 | CAT II | machine
 # reads: external interfaces' filter input / input-list
-missing_r_juex_rt_000410 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000410 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000410 := false
 
@@ -5314,6 +5316,7 @@ r_juex_rt_000410 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_filtered(n, "input")
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000410 := false
@@ -5350,7 +5353,7 @@ finding_r_juex_rt_000410 := {
 
 # JUEX-RT-000420 | V-254014 | CAT II | machine
 # reads: internal interfaces' filter input / input-list
-missing_r_juex_rt_000420 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000420 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000420 := false
 
@@ -5360,6 +5363,7 @@ r_juex_rt_000420 if {
 	every n in _rt_decl_list("internal_interfaces") {
 		_ex_filtered(n, "input")
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000420 := false
@@ -5533,7 +5537,7 @@ finding_r_juex_rt_000450 := {
 
 # JUEX-RT-000460 | V-254018 | CAT II | machine
 # reads: security.ipsec, filter terms then ipsec-sa, static routes
-missing_r_juex_rt_000460 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_transport"]]; not _collected(p)]
+missing_r_juex_rt_000460 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_transport"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000460 := false
 
@@ -5544,6 +5548,7 @@ r_juex_rt_000460 if {
 	input.declared.oobm_transport == "ipsec"
 	_ex_ipsec_transport
 	_rt_role("oobm_gateway")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 r_juex_rt_000460 if {
@@ -5553,6 +5558,7 @@ r_juex_rt_000460 if {
 	input.declared.oobm_transport in {"dedicated_circuit", "mpls_vpn"}
 	input.attest.oobm_transport_dedicated_or_mpls_vpn == true
 	_rt_role("oobm_gateway")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000460 := false
@@ -5601,7 +5607,7 @@ finding_r_juex_rt_000460 := {
 
 # JUEX-RT-000470 | V-254019 | CAT II | machine+attestation
 # reads: OOBM interfaces' outbound filters
-missing_r_juex_rt_000470 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000470 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000470 := false
 
@@ -5616,6 +5622,7 @@ r_juex_rt_000470 if {
 	}
 	input.attest.oobm_forwards_only_management == true
 	_rt_role("oobm_gateway")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000470 := false
@@ -5664,7 +5671,7 @@ finding_r_juex_rt_000470 := {
 
 # JUEX-RT-000480 | V-254020 | CAT II | machine+attestation
 # reads: lo0 inbound filters
-missing_r_juex_rt_000480 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"]]; not _collected(p)]
+missing_r_juex_rt_000480 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000480 := false
 
@@ -5676,6 +5683,7 @@ r_juex_rt_000480 if {
 	_ex_lo_src
 	input.attest.lo0_sources_oobm_or_noc == true
 	_rt_role("oobm_gateway")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 r_juex_rt_000480 if {
@@ -5690,6 +5698,7 @@ r_juex_rt_000480 if {
 	}
 	input.attest.lo0_sources_oobm_or_noc == true
 	_rt_role("oobm_gateway")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000480 := false
@@ -5738,7 +5747,7 @@ finding_r_juex_rt_000480 := {
 
 # JUEX-RT-000490 | V-254021 | CAT II | machine
 # reads: management interfaces' inbound/outbound filters
-missing_r_juex_rt_000490 := [concat(".", p) | some p in [["config"], ["declared", "oobm_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000490 := [concat(".", p) | some p in [["config"], ["declared", "oobm_interfaces"], ["declared", "true_oobm"]]; not _collected(p)]
 
 default r_juex_rt_000490 := false
 
@@ -5749,6 +5758,7 @@ r_juex_rt_000490 if {
 		_ex_mgmt_in(n)
 		_ex_dd_all(n, "output")
 	}
+	is_boolean(input.declared.true_oobm)
 }
 
 default na_r_juex_rt_000490 := false
@@ -5785,7 +5795,7 @@ finding_r_juex_rt_000490 := {
 
 # JUEX-RT-000500 | V-254022 | CAT I | machine
 # reads: internal interfaces' rpf-check and inbound filters
-missing_r_juex_rt_000500 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000500 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000500 := false
 
@@ -5795,6 +5805,7 @@ r_juex_rt_000500 if {
 	every n in _rt_decl_list("internal_interfaces") {
 		_ex_urpf_or_src(n)
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000500 := false
@@ -5831,7 +5842,7 @@ finding_r_juex_rt_000500 := {
 
 # JUEX-RT-000510 | V-254023 | CAT II | machine
 # reads: external inbound filters (ip-options)
-missing_r_juex_rt_000510 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000510 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000510 := false
 
@@ -5841,6 +5852,7 @@ r_juex_rt_000510 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_ipopt(n)
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000510 := false
@@ -6004,7 +6016,7 @@ finding_r_juex_rt_000540 := {
 
 # JUEX-RT-000550 | V-254027 | CAT II | machine+attestation
 # reads: security.authentication-key-chains, ospf interface authentication md5
-missing_r_juex_rt_000550 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+missing_r_juex_rt_000550 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000550 := false
 
@@ -6013,6 +6025,7 @@ r_juex_rt_000550 if {
 	_full
 	_ex_key_lifetimes
 	input.attest.routing_keys_replaced_within_180_days == true
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000550 := false
@@ -6143,7 +6156,7 @@ finding_r_juex_rt_000570 := {
 
 # JUEX-RT-000580 | V-254030 | CAT II | machine
 # reads: system.auto-configuration, system.phone-home, chassis.auto-image-upgrade, system.root-authentication
-missing_r_juex_rt_000580 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+missing_r_juex_rt_000580 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "sdn_provisioned"]]; not _collected(p)]
 
 default r_juex_rt_000580 := false
 
@@ -6154,6 +6167,7 @@ r_juex_rt_000580 if {
 	not _set(["system", "phone-home"])
 	not _set(["chassis", "auto-image-upgrade"])
 	not _ex_factory
+	is_boolean(input.declared.sdn_provisioned)
 }
 
 default na_r_juex_rt_000580 := false
@@ -6438,7 +6452,7 @@ finding_r_juex_rt_000650 := {
 
 # JUEX-RT-000660 | V-254038 | CAT III | machine
 # reads: eBGP import policies route-filter
-missing_r_juex_rt_000660 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+missing_r_juex_rt_000660 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000660 := false
 
@@ -6449,6 +6463,7 @@ r_juex_rt_000660 if {
 		_ex_long_ok(x)
 	}
 	count(_rt_ebgp_nbrs) > 0
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000660 := false
@@ -6787,7 +6802,7 @@ finding_r_juex_rt_000720 := {
 
 # JUEX-RT-000730 | V-254045 | CAT II | machine+attestation
 # reads: external and internal interfaces' inbound filters
-missing_r_juex_rt_000730 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "internal_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000730 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000730 := false
 
@@ -6804,6 +6819,7 @@ r_juex_rt_000730 if {
 		_ex_permits_name(n, "input", "src")
 	}
 	input.attest.inbound_sources_destinations_authorized == true
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000730 := false
@@ -6840,7 +6856,7 @@ finding_r_juex_rt_000730 := {
 
 # JUEX-RT-000740 | V-254046 | CAT II | machine+attestation
 # reads: external inbound filters, policy-options.prefix-list[]
-missing_r_juex_rt_000740 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000740 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000740 := false
 
@@ -6851,6 +6867,7 @@ r_juex_rt_000740 if {
 		_ex_bogon_block(n)
 	}
 	input.attest.isp_full_bogons_current == true
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000740 := false
@@ -6887,7 +6904,7 @@ finding_r_juex_rt_000740 := {
 
 # JUEX-RT-000750 | V-254047 | CAT III | machine
 # reads: protocols.lldp, protocols.lldp-med
-missing_r_juex_rt_000750 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000750 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000750 := false
 
@@ -6897,6 +6914,7 @@ r_juex_rt_000750 if {
 	is_array(input.declared.external_interfaces)
 	_ex_lldp_ok("lldp")
 	_ex_lldp_ok("lldp-med")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000750 := false
@@ -6933,7 +6951,7 @@ finding_r_juex_rt_000750 := {
 
 # JUEX-RT-000760 | V-254048 | CAT II | machine
 # reads: interfaces ... unit proxy-arp
-missing_r_juex_rt_000760 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000760 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000760 := false
 
@@ -6944,6 +6962,7 @@ r_juex_rt_000760 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_no_proxy_arp(n)
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000760 := false
@@ -6980,7 +6999,7 @@ finding_r_juex_rt_000760 := {
 
 # JUEX-RT-000770 | V-254049 | CAT II | machine+attestation
 # reads: external interfaces' outbound filters
-missing_r_juex_rt_000770 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000770 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000770 := false
 
@@ -6991,6 +7010,7 @@ r_juex_rt_000770 if {
 		_ex_mgmt_blocked(n)
 	}
 	input.attest.all_outbound_management_blocked == true
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000770 := false
@@ -7027,7 +7047,7 @@ finding_r_juex_rt_000770 := {
 
 # JUEX-RT-000780 | V-254050 | CAT III | machine
 # reads: protocols.igmp / mld interface group-policy
-missing_r_juex_rt_000780 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+missing_r_juex_rt_000780 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "multicast_asm"]]; not _collected(p)]
 
 default r_juex_rt_000780 := false
 
@@ -7036,6 +7056,7 @@ r_juex_rt_000780 if {
 	_full
 	_rt_igmp_filters("route-filter")
 	count(_rt_igmp_ifs) > 0
+	is_boolean(input.declared.multicast_asm)
 }
 
 default na_r_juex_rt_000780 := false
@@ -7086,7 +7107,7 @@ finding_r_juex_rt_000780 := {
 
 # JUEX-RT-000790 | V-254051 | CAT II | machine
 # reads: protocols.igmp / mld interface group-policy
-missing_r_juex_rt_000790 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+missing_r_juex_rt_000790 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "multicast_asm"]]; not _collected(p)]
 
 default r_juex_rt_000790 := false
 
@@ -7095,6 +7116,7 @@ r_juex_rt_000790 if {
 	_full
 	_rt_igmp_filters("source-address-filter")
 	count(_rt_igmp_ifs) > 0
+	is_boolean(input.declared.multicast_asm)
 }
 
 default na_r_juex_rt_000790 := false
@@ -7202,7 +7224,7 @@ finding_r_juex_rt_000800 := {
 
 # JUEX-RT-000810 | V-254053 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000810 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000810 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000810 := false
 
@@ -7212,6 +7234,7 @@ r_juex_rt_000810 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["fragment"])
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000810 := false
@@ -7248,7 +7271,7 @@ finding_r_juex_rt_000810 := {
 
 # JUEX-RT-000820 | V-254054 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000820 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000820 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000820 := false
 
@@ -7258,6 +7281,7 @@ r_juex_rt_000820 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["routing"])
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000820 := false
@@ -7294,7 +7318,7 @@ finding_r_juex_rt_000820 := {
 
 # JUEX-RT-000830 | V-254055 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000830 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000830 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000830 := false
 
@@ -7304,6 +7328,7 @@ r_juex_rt_000830 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["hop-by-hop"])
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000830 := false
@@ -7340,7 +7365,7 @@ finding_r_juex_rt_000830 := {
 
 # JUEX-RT-000840 | V-254056 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000840 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000840 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000840 := false
 
@@ -7350,6 +7375,7 @@ r_juex_rt_000840 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["dstopts"])
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000840 := false
@@ -7386,7 +7412,7 @@ finding_r_juex_rt_000840 := {
 
 # JUEX-RT-000850 | V-254057 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000850 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000850 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000850 := false
 
@@ -7396,6 +7422,7 @@ r_juex_rt_000850 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["hop-by-hop", "dstopts"])
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000850 := false
@@ -7432,7 +7459,7 @@ finding_r_juex_rt_000850 := {
 
 # JUEX-RT-000860 | V-254058 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000860 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000860 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000860 := false
 
@@ -7442,6 +7469,7 @@ r_juex_rt_000860 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["dstopts"])
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000860 := false
@@ -7478,7 +7506,7 @@ finding_r_juex_rt_000860 := {
 
 # JUEX-RT-000870 | V-254059 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000870 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000870 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000870 := false
 
@@ -7488,6 +7516,7 @@ r_juex_rt_000870 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["hop-by-hop", "dstopts"])
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000870 := false
@@ -8054,7 +8083,7 @@ finding_r_juex_rt_000980 := {
 
 # JUEX-RT-000990 | V-254071 | CAT III | machine
 # reads: protocols.router-advertisement.interface[].current-hop-limit
-missing_r_juex_rt_000990 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+missing_r_juex_rt_000990 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_000990 := false
 
@@ -8065,6 +8094,7 @@ r_juex_rt_000990 if {
 		_ex_hop_ok(e)
 	}
 	_rt_uses("router-advertisement")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_000990 := false
@@ -8146,7 +8176,7 @@ finding_r_juex_rt_001000 := {
 
 # JUEX-RT-001010 | V-254073 | CAT II | machine
 # reads: protocols.router-advertisement.interface[]
-missing_r_juex_rt_001010 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_001010 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juex_rt_001010 := false
 
@@ -8158,6 +8188,7 @@ r_juex_rt_001010 if {
 		_rt_unit(n)
 		not _rt_ra_on(n)
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juex_rt_001010 := false

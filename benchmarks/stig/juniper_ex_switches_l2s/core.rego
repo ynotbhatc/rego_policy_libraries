@@ -5,15 +5,6 @@
 #   framework: stig_juniper_ex_switches_l2s
 #   source: disa
 #   domains: [network]
-#   coverage:
-#     checks: 24
-#     cited: 24
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.juniper_ex_switches_l2s.core
 
 # DISA STIG — Juniper EX Series Switches Layer 2 Switch Security Technical Implementation Guide

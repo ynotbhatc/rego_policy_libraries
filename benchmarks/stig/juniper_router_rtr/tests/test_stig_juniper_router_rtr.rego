@@ -2285,6 +2285,14 @@ test_r_juni_rt_000010_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000010 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juni_rt_000010_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000010 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000010_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000010 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juni_rt_000010_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000010 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
@@ -2313,6 +2321,12 @@ test_r_juni_rt_000010_evidence_missing_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000010 with input as json.remove(green_fixture, ["declared/internal_interfaces"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.internal_interfaces")
+}
+
+test_r_juni_rt_000010_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000010 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juni_rt_000010_not_applicable_1 if {
@@ -2400,6 +2414,14 @@ test_r_juni_rt_000030_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000030 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juni_rt_000030_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000030 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000030_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000030 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juni_rt_000030_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000030 with input as object.union(green_fixture, {"config": {"security": {"authentication-key-chains": {"key-chain": [{"name": "BGP_KEY", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2026-1-1.00:00:00 +0000"}]}, {"name": "BGP_KEY2", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "BGP_KEY3", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "LDP_KEY", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "ISIS_KEY", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000", "algorithm": "hmac-sha-1", "options": "isis-enhanced"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000", "algorithm": "hmac-sha-1", "options": "isis-enhanced"}]}]}}}})
 	f.status == "Open"
@@ -2428,6 +2450,12 @@ test_r_juni_rt_000030_evidence_missing_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000030 with input as json.remove(green_fixture, ["config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_rt_000030_evidence_missing_2 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000030 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juni_rt_000030_not_applicable_1 if {
@@ -3060,6 +3088,14 @@ test_r_juni_rt_000240_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000240 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juni_rt_000240_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000240 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000240_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000240 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juni_rt_000240_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000240 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
@@ -3102,6 +3138,12 @@ test_r_juni_rt_000240_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000240_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000240 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000240_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000240 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3112,6 +3154,14 @@ test_r_juni_rt_000240_pass_2 if {
 
 test_r_juni_rt_000250_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000250 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000250_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000250 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000250_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000250 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000250_fail_1 if {
@@ -3162,6 +3212,12 @@ test_r_juni_rt_000250_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000250_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000250 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000250_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000250 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3172,6 +3228,14 @@ test_r_juni_rt_000250_pass_2 if {
 
 test_r_juni_rt_000260_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000260 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000260_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000260 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000260_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000260 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000260_fail_1 if {
@@ -3222,6 +3286,12 @@ test_r_juni_rt_000260_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000260_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000260 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000260_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000260 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3232,6 +3302,14 @@ test_r_juni_rt_000260_pass_2 if {
 
 test_r_juni_rt_000270_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000270 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000270_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000270 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000270_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000270 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000270_fail_1 if {
@@ -3270,6 +3348,12 @@ test_r_juni_rt_000270_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000270_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000270 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000270_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000270 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3280,6 +3364,14 @@ test_r_juni_rt_000270_pass_2 if {
 
 test_r_juni_rt_000280_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000280 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000280_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000280 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000280_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000280 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000280_fail_1 if {
@@ -3318,6 +3410,12 @@ test_r_juni_rt_000280_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.gateway_interfaces")
 }
 
+test_r_juni_rt_000280_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000280 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000280_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000280 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3328,6 +3426,14 @@ test_r_juni_rt_000280_pass_2 if {
 
 test_r_juni_rt_000290_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000290 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000290_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000290 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000290_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000290 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000290_fail_1 if {
@@ -3366,6 +3472,12 @@ test_r_juni_rt_000290_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.gateway_provider_as")
 }
 
+test_r_juni_rt_000290_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000290 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000290_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000290 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3376,6 +3488,14 @@ test_r_juni_rt_000290_pass_2 if {
 
 test_r_juni_rt_000300_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000300 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000300_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000300 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000300_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000300 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000300_fail_1 if {
@@ -3408,6 +3528,12 @@ test_r_juni_rt_000300_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.alternate_gateway_next_hops")
 }
 
+test_r_juni_rt_000300_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000300 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000300_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000300 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3422,6 +3548,14 @@ test_r_juni_rt_000300_pass_3 if {
 
 test_r_juni_rt_000310_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000310 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000310_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000310 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000310_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000310 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000310_fail_1 if {
@@ -3454,6 +3588,12 @@ test_r_juni_rt_000310_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.internal_interfaces")
 }
 
+test_r_juni_rt_000310_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000310 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000310_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000310 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3472,6 +3612,14 @@ test_r_juni_rt_000310_pass_4 if {
 
 test_r_juni_rt_000320_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000320 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000320_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000320 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000320_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000320 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000320_fail_1 if {
@@ -3522,6 +3670,12 @@ test_r_juni_rt_000320_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000320_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000320 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000320_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000320 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3532,6 +3686,14 @@ test_r_juni_rt_000320_pass_2 if {
 
 test_r_juni_rt_000330_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000330 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000330_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000330 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000330_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000330 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000330_fail_1 if {
@@ -3570,6 +3732,12 @@ test_r_juni_rt_000330_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000330_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000330 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000330_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000330 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3580,6 +3748,14 @@ test_r_juni_rt_000330_pass_2 if {
 
 test_r_juni_rt_000340_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000340 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000340_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000340 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000340_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000340 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000340_fail_1 if {
@@ -3612,6 +3788,12 @@ test_r_juni_rt_000340_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.internal_interfaces")
 }
 
+test_r_juni_rt_000340_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000340 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000340_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000340 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3622,6 +3804,14 @@ test_r_juni_rt_000340_pass_2 if {
 
 test_r_juni_rt_000350_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000350 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000350_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000350 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000350_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000350 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000350_fail_1 if {
@@ -3654,6 +3844,12 @@ test_r_juni_rt_000350_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000350_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000350 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000350_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000350 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3664,6 +3860,14 @@ test_r_juni_rt_000350_pass_2 if {
 
 test_r_juni_rt_000360_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000360 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000360_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000360 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000360_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000360 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000360_fail_1 if {
@@ -3694,6 +3898,12 @@ test_r_juni_rt_000360_evidence_missing_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000360 with input as json.remove(green_fixture, ["declared/external_interfaces"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.external_interfaces")
+}
+
+test_r_juni_rt_000360_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000360 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juni_rt_000360_not_applicable_1 if {
@@ -3756,6 +3966,14 @@ test_r_juni_rt_000380_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000380 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juni_rt_000380_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000380 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000380_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000380 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juni_rt_000380_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000380 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
@@ -3786,6 +4004,12 @@ test_r_juni_rt_000380_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000380_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000380 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000380_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000380 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3796,6 +4020,14 @@ test_r_juni_rt_000380_pass_2 if {
 
 test_r_juni_rt_000381_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000381 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000381_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000381 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000381_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000381 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000381_fail_1 if {
@@ -3828,6 +4060,12 @@ test_r_juni_rt_000381_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000381_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000381 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000381_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000381 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3838,6 +4076,14 @@ test_r_juni_rt_000381_pass_2 if {
 
 test_r_juni_rt_000382_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000382 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000382_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000382 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000382_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000382 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000382_fail_1 if {
@@ -3882,6 +4128,12 @@ test_r_juni_rt_000382_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000382_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000382 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000382_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000382 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3896,6 +4148,14 @@ test_r_juni_rt_000382_pass_3 if {
 
 test_r_juni_rt_000383_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000383 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000383_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000383 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000383_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000383 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000383_fail_1 if {
@@ -3940,6 +4200,12 @@ test_r_juni_rt_000383_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000383_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000383 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000383_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000383 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -3954,6 +4220,14 @@ test_r_juni_rt_000383_pass_3 if {
 
 test_r_juni_rt_000384_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000384 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000384_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000384 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000384_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000384 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000384_fail_1 if {
@@ -3998,6 +4272,12 @@ test_r_juni_rt_000384_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000384_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000384 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000384_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000384 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -4012,6 +4292,14 @@ test_r_juni_rt_000384_pass_3 if {
 
 test_r_juni_rt_000385_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000385 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000385_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000385 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000385_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000385 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000385_fail_1 if {
@@ -4062,6 +4350,12 @@ test_r_juni_rt_000385_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000385_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000385 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000385_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000385 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -4076,6 +4370,14 @@ test_r_juni_rt_000385_pass_3 if {
 
 test_r_juni_rt_000386_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000386 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000386_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000386 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000386_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000386 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000386_fail_1 if {
@@ -4120,6 +4422,12 @@ test_r_juni_rt_000386_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000386_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000386 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000386_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000386 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -4134,6 +4442,14 @@ test_r_juni_rt_000386_pass_3 if {
 
 test_r_juni_rt_000387_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000387 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000387_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000387 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000387_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000387 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000387_fail_1 if {
@@ -4184,6 +4500,12 @@ test_r_juni_rt_000387_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000387_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000387 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000387_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000387 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -4198,6 +4520,14 @@ test_r_juni_rt_000387_pass_3 if {
 
 test_r_juni_rt_000390_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000390 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000390_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000390 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000390_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000390 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000390_fail_1 if {
@@ -4240,6 +4570,12 @@ test_r_juni_rt_000390_evidence_missing_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000390 with input as json.remove(green_fixture, ["declared/oobm_transport"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.oobm_transport")
+}
+
+test_r_juni_rt_000390_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000390 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juni_rt_000390_not_applicable_1 if {
@@ -4286,6 +4622,14 @@ test_r_juni_rt_000400_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000400 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juni_rt_000400_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000400 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000400_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000400 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juni_rt_000400_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000400 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
@@ -4320,6 +4664,12 @@ test_r_juni_rt_000400_evidence_missing_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000400 with input as json.remove(green_fixture, ["declared/oobm_interfaces"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.oobm_interfaces")
+}
+
+test_r_juni_rt_000400_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000400 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juni_rt_000400_not_applicable_1 if {
@@ -4362,6 +4712,14 @@ test_r_juni_rt_000410_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000410 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juni_rt_000410_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000410 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000410_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000410 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juni_rt_000410_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000410 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}}]}}})
 	f.status == "Open"
@@ -4398,6 +4756,12 @@ test_r_juni_rt_000410_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.oobm_interfaces")
 }
 
+test_r_juni_rt_000410_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000410 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000410_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000410 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -4422,6 +4786,14 @@ test_r_juni_rt_000410_pass_2 if {
 
 test_r_juni_rt_000420_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000420 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000420_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000420 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000420_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000420 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000420_fail_1 if {
@@ -4466,6 +4838,12 @@ test_r_juni_rt_000420_evidence_missing_4 if {
 	contains(f.detail, "evidence missing — declared.oobm_interfaces")
 }
 
+test_r_juni_rt_000420_evidence_missing_5 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000420 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000420_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000420 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -4490,6 +4868,14 @@ test_r_juni_rt_000420_pass_2 if {
 
 test_r_juni_rt_000430_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000430 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000430_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000430 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000430_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000430 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000430_fail_1 if {
@@ -4522,6 +4908,12 @@ test_r_juni_rt_000430_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.router_roles")
 }
 
+test_r_juni_rt_000430_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000430 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
 test_r_juni_rt_000430_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000430 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
@@ -4546,6 +4938,14 @@ test_r_juni_rt_000430_pass_2 if {
 
 test_r_juni_rt_000440_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000440 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000440_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000440 == "Open" with input as object.union(green_fixture, {"declared": {"true_oobm": "true"}})
+}
+
+test_r_juni_rt_000440_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000440 == "Open" with input as object.union(green_fixture, {"declared": {"true_oobm": null}})
 }
 
 test_r_juni_rt_000440_fail_1 if {
@@ -4584,12 +4984,26 @@ test_r_juni_rt_000440_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.oobm_interfaces")
 }
 
+test_r_juni_rt_000440_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000440 with input as json.remove(green_fixture, ["declared/true_oobm"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.true_oobm")
+}
+
 test_r_juni_rt_000440_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000440 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"oobm_interfaces": ["fxp0.0"], "true_oobm": true}})
 }
 
 test_r_juni_rt_000450_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000450 == "Not_a_Finding" with input as green_fixture
+}
+
+test_r_juni_rt_000450_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000450 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000450_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000450 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
 test_r_juni_rt_000450_fail_1 if {
@@ -4620,6 +5034,12 @@ test_r_juni_rt_000450_evidence_missing_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000450 with input as json.remove(green_fixture, ["declared/router_roles"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.router_roles")
+}
+
+test_r_juni_rt_000450_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000450 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juni_rt_000450_not_applicable_1 if {
@@ -4890,6 +5310,14 @@ test_r_juni_rt_000510_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000510 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juni_rt_000510_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000510 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000510_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000510 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juni_rt_000510_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000510 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
@@ -4918,6 +5346,12 @@ test_r_juni_rt_000510_evidence_missing_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000510 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juni_rt_000510_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000510 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juni_rt_000510_not_applicable_1 if {
@@ -5031,6 +5465,14 @@ test_r_juni_rt_000535_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000535 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juni_rt_000535_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000535 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000535_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000535 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juni_rt_000535_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000535 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
@@ -5059,6 +5501,12 @@ test_r_juni_rt_000535_evidence_missing_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000535 with input as json.remove(green_fixture, ["declared/ce_bgp_neighbors"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.ce_bgp_neighbors")
+}
+
+test_r_juni_rt_000535_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000535 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juni_rt_000535_not_applicable_1 if {
@@ -5138,6 +5586,14 @@ test_r_juni_rt_000550_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000550 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juni_rt_000550_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000550 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000550_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000550 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juni_rt_000550_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000550 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
@@ -5160,6 +5616,12 @@ test_r_juni_rt_000550_evidence_missing_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000550 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juni_rt_000550_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000550 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juni_rt_000550_not_applicable_1 if {
@@ -6194,6 +6656,14 @@ test_r_juni_rt_000790_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000790 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juni_rt_000790_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000790 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
+}
+
+test_r_juni_rt_000790_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000790 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
+}
+
 test_r_juni_rt_000790_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000790 with input as object.union(green_fixture, {"config": {"protocols": {"pim": {"interface": [{"name": "ge-0/1/0.0", "mode": "sparse"}]}}}})
 	f.status == "Open"
@@ -6216,6 +6686,12 @@ test_r_juni_rt_000790_evidence_missing_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000790 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juni_rt_000790_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000790 with input as json.remove(green_fixture, ["declared/dodin_backbone"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
 test_r_juni_rt_000790_not_applicable_1 if {
@@ -6463,6 +6939,14 @@ test_r_juni_rt_000850_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000850 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juni_rt_000850_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000850 == "Open" with input as object.union(green_fixture, {"declared": {"multicast_asm": "true"}})
+}
+
+test_r_juni_rt_000850_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000850 == "Open" with input as object.union(green_fixture, {"declared": {"multicast_asm": null}})
+}
+
 test_r_juni_rt_000850_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000850 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
@@ -6485,6 +6969,12 @@ test_r_juni_rt_000850_evidence_missing_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000850 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juni_rt_000850_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000850 with input as json.remove(green_fixture, ["declared/multicast_asm"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.multicast_asm")
 }
 
 test_r_juni_rt_000850_not_applicable_1 if {
@@ -6512,6 +7002,14 @@ test_r_juni_rt_000860_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000860 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juni_rt_000860_selector_text if {
+	juniper_router_rtr.core.status_r_juni_rt_000860 == "Open" with input as object.union(green_fixture, {"declared": {"multicast_asm": "true"}})
+}
+
+test_r_juni_rt_000860_selector_null if {
+	juniper_router_rtr.core.status_r_juni_rt_000860 == "Open" with input as object.union(green_fixture, {"declared": {"multicast_asm": null}})
+}
+
 test_r_juni_rt_000860_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000860 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
@@ -6534,6 +7032,12 @@ test_r_juni_rt_000860_evidence_missing_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000860 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juni_rt_000860_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000860 with input as json.remove(green_fixture, ["declared/multicast_asm"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.multicast_asm")
 }
 
 test_r_juni_rt_000860_not_applicable_1 if {

@@ -155,7 +155,9 @@ PROBES = [
     # VPN instances of other types are in scope; forwarding instances are not
     ("JUEX-RT-000930", MAC_VRF, "Open"),
     # a missing configuration is never Not_Applicable
-    ("JUEX-RT-000990", seq(decl(dodin_backbone="true")), "Not_a_Finding"),
+    # a wrongly typed or null backbone declaration is neither N/A nor a pass (gen_juniper.py typed_selectors)
+    ("JUEX-RT-000990", seq(decl(dodin_backbone="true")), "Open"),
+    ("JUEX-RT-000990", seq(decl(dodin_backbone=None)), "Open"),
 ]
 PROBES += [
     # Not_Applicable never on a partial fetch

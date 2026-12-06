@@ -5,15 +5,6 @@
 #   framework: stig_juniper_router_rtr
 #   source: disa
 #   domains: [network]
-#   coverage:
-#     checks: 96
-#     cited: 96
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.juniper_router_rtr.core
 
 # DISA STIG — Juniper Router RTR Security Technical Implementation Guide
@@ -2058,7 +2049,7 @@ _rt_msdp_sa(x, dir) if {
 
 # JUNI-RT-000010 | V-217011 | CAT II | machine+attestation
 # reads: internal interfaces' inet input filters, firewall filters
-missing_r_juni_rt_000010 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000010 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000010 := false
 
@@ -2069,6 +2060,7 @@ r_juni_rt_000010 if {
 		_rt_default_deny(_rt_chain(n, "inet", "input"))
 	}
 	input.attest.flow_control_policy_enforced == true
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000010 := false
@@ -2149,7 +2141,7 @@ finding_r_juni_rt_000020 := {
 
 # JUNI-RT-000030 | V-217013 | CAT II | machine+attestation
 # reads: security.authentication-key-chains.key-chain[].key[].start-time
-missing_r_juni_rt_000030 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_rt_000030 := [concat(".", p) | some p in [["config"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000030 := false
 
@@ -2157,6 +2149,7 @@ r_juni_rt_000030 if {
 	count(missing_r_juni_rt_000030) == 0
 	_rt_key_lifetimes
 	input.attest.routing_keys_replaced_within_180_days == true
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000030 := false
@@ -2343,6 +2336,8 @@ r_juni_rt_000070 if {
 	not _set(["system", "services", "telnet"])
 	_rt_allowed_if("web-management", "jweb_used")
 	_rt_allowed_if("dhcp-local-server", "dhcp_server_deployed")
+	is_boolean(input.declared.jweb_used)
+	is_boolean(input.declared.dhcp_server_deployed)
 	input.attest.no_unnecessary_services == true
 }
 
@@ -2770,7 +2765,7 @@ finding_r_juni_rt_000235 := {
 
 # JUNI-RT-000240 | V-217029 | CAT I | machine
 # reads: external interfaces' inet (and inet6) input filters, firewall filters
-missing_r_juni_rt_000240 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000240 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000240 := false
 
@@ -2780,6 +2775,7 @@ r_juni_rt_000240 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_ext_dd(n)
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000240 := false
@@ -2814,7 +2810,7 @@ finding_r_juni_rt_000240 := {
 
 # JUNI-RT-000250 | V-217030 | CAT II | machine+attestation
 # reads: external interfaces' inet (and inet6) input filters, firewall filters
-missing_r_juni_rt_000250 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000250 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000250 := false
 
@@ -2825,6 +2821,7 @@ r_juni_rt_000250 if {
 		_rt_ext_dd(n)
 	}
 	input.attest.interconnection_flow_policy_enforced == true
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000250 := false
@@ -2859,7 +2856,7 @@ finding_r_juni_rt_000250 := {
 
 # JUNI-RT-000260 | V-217031 | CAT II | machine+attestation
 # reads: external interfaces' inet (and inet6) input filters, firewall filters
-missing_r_juni_rt_000260 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000260 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000260 := false
 
@@ -2870,6 +2867,7 @@ r_juni_rt_000260 if {
 		_rt_ext_dd(n)
 	}
 	input.attest.inbound_sources_destinations_authorized == true
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000260 := false
@@ -2904,7 +2902,7 @@ finding_r_juni_rt_000260 := {
 
 # JUNI-RT-000270 | V-217032 | CAT II | machine+attestation
 # reads: external inbound filters, policy-options.prefix-list[]
-missing_r_juni_rt_000270 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000270 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000270 := false
 
@@ -2915,6 +2913,7 @@ r_juni_rt_000270 if {
 		_rt_bogon_block(n)
 	}
 	input.attest.isp_full_bogons_current == true
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000270 := false
@@ -2949,7 +2948,7 @@ finding_r_juni_rt_000270 := {
 
 # JUNI-RT-000280 | V-217033 | CAT I | machine+attestation
 # reads: gateway interfaces' inbound filters
-missing_r_juni_rt_000280 := [concat(".", p) | some p in [["config"], ["declared", "gateway_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000280 := [concat(".", p) | some p in [["config"], ["declared", "gateway_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000280 := false
 
@@ -2960,6 +2959,7 @@ r_juni_rt_000280 if {
 		_rt_dest_restricted(n)
 	}
 	input.attest.gateway_filter_site_space == true
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000280 := false
@@ -2994,7 +2994,7 @@ finding_r_juni_rt_000280 := {
 
 # JUNI-RT-000290 | V-217034 | CAT I | machine
 # reads: protocols.bgp group/neighbor peer-as
-missing_r_juni_rt_000290 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "gateway_provider_as"]]; not _collected(p)]
+missing_r_juni_rt_000290 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "gateway_provider_as"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000290 := false
 
@@ -3005,6 +3005,7 @@ r_juni_rt_000290 if {
 	every x in _rt_bgp_nbrs {
 		not _rt_gw_peer(x)
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000290 := false
@@ -3039,7 +3040,7 @@ finding_r_juni_rt_000290 := {
 
 # JUNI-RT-000300 | V-217035 | CAT III | machine
 # reads: routing-options.static.route[], export policies, policy-options.policy-statement[]
-missing_r_juni_rt_000300 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "alternate_gateway_next_hops"]]; not _collected(p)]
+missing_r_juni_rt_000300 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "alternate_gateway_next_hops"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000300 := false
 
@@ -3047,6 +3048,7 @@ r_juni_rt_000300 if {
 	count(missing_r_juni_rt_000300) == 0
 	_full
 	_rt_no_alt_redist
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000300 := false
@@ -3081,7 +3083,7 @@ finding_r_juni_rt_000300 := {
 
 # JUNI-RT-000310 | V-217036 | CAT I | machine
 # reads: internal interfaces' rpf-check and inbound filters
-missing_r_juni_rt_000310 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000310 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000310 := false
 
@@ -3091,6 +3093,7 @@ r_juni_rt_000310 if {
 	every n in _rt_decl_list("internal_interfaces") {
 		_rt_urpf_or_egress(n)
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000310 := false
@@ -3125,7 +3128,7 @@ finding_r_juni_rt_000310 := {
 
 # JUNI-RT-000320 | V-217037 | CAT II | machine+attestation
 # reads: external interfaces' inet (and inet6) input filters, firewall filters
-missing_r_juni_rt_000320 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000320 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000320 := false
 
@@ -3136,6 +3139,7 @@ r_juni_rt_000320 if {
 		_rt_ext_dd(n)
 	}
 	input.attest.dod_8551_ppsm_filtering == true
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000320 := false
@@ -3170,7 +3174,7 @@ finding_r_juni_rt_000320 := {
 
 # JUNI-RT-000330 | V-217038 | CAT II | machine
 # reads: external interfaces' family inet/inet6 filter input
-missing_r_juni_rt_000330 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000330 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000330 := false
 
@@ -3180,6 +3184,7 @@ r_juni_rt_000330 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_in_filtered(n)
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000330 := false
@@ -3214,7 +3219,7 @@ finding_r_juni_rt_000330 := {
 
 # JUNI-RT-000340 | V-217039 | CAT II | machine
 # reads: internal interfaces' family inet/inet6 filter input
-missing_r_juni_rt_000340 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000340 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000340 := false
 
@@ -3224,6 +3229,7 @@ r_juni_rt_000340 if {
 	every n in _rt_decl_list("internal_interfaces") {
 		_rt_in_filtered(n)
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000340 := false
@@ -3258,7 +3264,7 @@ finding_r_juni_rt_000340 := {
 
 # JUNI-RT-000350 | V-217040 | CAT II | machine
 # reads: external inbound filters (from ip-options)
-missing_r_juni_rt_000350 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000350 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000350 := false
 
@@ -3268,6 +3274,7 @@ r_juni_rt_000350 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_ipopt_drop(n)
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000350 := false
@@ -3302,7 +3309,7 @@ finding_r_juni_rt_000350 := {
 
 # JUNI-RT-000360 | V-217041 | CAT III | machine
 # reads: protocols.lldp
-missing_r_juni_rt_000360 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000360 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000360 := false
 
@@ -3310,6 +3317,7 @@ r_juni_rt_000360 if {
 	count(missing_r_juni_rt_000360) == 0
 	_full
 	_rt_lldp_ok
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000360 := false
@@ -3379,7 +3387,7 @@ finding_r_juni_rt_000370 := {
 
 # JUNI-RT-000380 | V-217043 | CAT II | machine+attestation
 # reads: external interfaces' inet output filters
-missing_r_juni_rt_000380 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000380 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000380 := false
 
@@ -3390,6 +3398,7 @@ r_juni_rt_000380 if {
 		_rt_mgmt_blocked(n)
 	}
 	input.attest.all_outbound_management_blocked == true
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000380 := false
@@ -3424,7 +3433,7 @@ finding_r_juni_rt_000380 := {
 
 # JUNI-RT-000381 | V-233292 | CAT II | machine
 # reads: protocols.router-advertisement.interface[]
-missing_r_juni_rt_000381 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000381 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000381 := false
 
@@ -3435,6 +3444,7 @@ r_juni_rt_000381 if {
 	every n in _rt_decl_list("external_interfaces") {
 		not _rt_ra_on(n)
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000381 := false
@@ -3469,7 +3479,7 @@ finding_r_juni_rt_000381 := {
 
 # JUNI-RT-000382 | V-233294 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juni_rt_000382 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000382 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000382 := false
 
@@ -3480,6 +3490,7 @@ r_juni_rt_000382 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_v6_hdrs(n, ["routing"])
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000382 := false
@@ -3514,7 +3525,7 @@ finding_r_juni_rt_000382 := {
 
 # JUNI-RT-000383 | V-233295 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juni_rt_000383 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000383 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000383 := false
 
@@ -3525,6 +3536,7 @@ r_juni_rt_000383 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_v6_hdrs(n, ["hop-by-hop"])
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000383 := false
@@ -3559,7 +3571,7 @@ finding_r_juni_rt_000383 := {
 
 # JUNI-RT-000384 | V-233296 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juni_rt_000384 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000384 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000384 := false
 
@@ -3570,6 +3582,7 @@ r_juni_rt_000384 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_v6_hdrs(n, ["dstopts"])
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000384 := false
@@ -3604,7 +3617,7 @@ finding_r_juni_rt_000384 := {
 
 # JUNI-RT-000385 | V-233297 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juni_rt_000385 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000385 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000385 := false
 
@@ -3615,6 +3628,7 @@ r_juni_rt_000385 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_v6_hdrs(n, ["hop-by-hop", "dstopts"])
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000385 := false
@@ -3649,7 +3663,7 @@ finding_r_juni_rt_000385 := {
 
 # JUNI-RT-000386 | V-233298 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juni_rt_000386 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000386 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000386 := false
 
@@ -3660,6 +3674,7 @@ r_juni_rt_000386 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_v6_hdrs(n, ["dstopts"])
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000386 := false
@@ -3694,7 +3709,7 @@ finding_r_juni_rt_000386 := {
 
 # JUNI-RT-000387 | V-233299 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juni_rt_000387 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000387 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000387 := false
 
@@ -3705,6 +3720,7 @@ r_juni_rt_000387 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_v6_hdrs(n, ["hop-by-hop", "dstopts"])
 	}
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000387 := false
@@ -3739,7 +3755,7 @@ finding_r_juni_rt_000387 := {
 
 # JUNI-RT-000390 | V-217044 | CAT II | machine
 # reads: security.ipsec.security-association[], firewall filter terms then ipsec-sa
-missing_r_juni_rt_000390 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_transport"]]; not _collected(p)]
+missing_r_juni_rt_000390 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_transport"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000390 := false
 
@@ -3750,6 +3766,7 @@ r_juni_rt_000390 if {
 	input.declared.oobm_transport == "ipsec"
 	_rt_ipsec_mgmt
 	_rt_role("oobm_gateway")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 r_juni_rt_000390 if {
@@ -3759,6 +3776,7 @@ r_juni_rt_000390 if {
 	input.declared.oobm_transport in {"dedicated_circuit", "mpls_vpn"}
 	input.attest.oobm_transport_dedicated_or_mpls_vpn == true
 	_rt_role("oobm_gateway")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000390 := false
@@ -3805,7 +3823,7 @@ finding_r_juni_rt_000390 := {
 
 # JUNI-RT-000400 | V-217045 | CAT II | machine+attestation
 # reads: OOBM interfaces' outbound filters
-missing_r_juni_rt_000400 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000400 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000400 := false
 
@@ -3819,6 +3837,7 @@ r_juni_rt_000400 if {
 	}
 	input.attest.oobm_forwards_only_management == true
 	_rt_role("oobm_gateway")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000400 := false
@@ -3865,7 +3884,7 @@ finding_r_juni_rt_000400 := {
 
 # JUNI-RT-000410 | V-217046 | CAT II | machine
 # reads: routing-instances.instance[], protocols IGP interfaces
-missing_r_juni_rt_000410 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000410 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000410 := false
 
@@ -3878,6 +3897,7 @@ r_juni_rt_000410 if {
 		_rt_oobm_separate(n)
 	}
 	_rt_role("oobm_gateway")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000410 := false
@@ -3924,7 +3944,7 @@ finding_r_juni_rt_000410 := {
 
 # JUNI-RT-000420 | V-217047 | CAT II | machine
 # reads: routing-options.rib-groups, routing-instances
-missing_r_juni_rt_000420 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000420 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000420 := false
 
@@ -3935,6 +3955,7 @@ r_juni_rt_000420 if {
 	_rt_role("oobm_gateway")
 	_rt_no_leak
 	_rt_role("oobm_gateway")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000420 := false
@@ -3981,7 +4002,7 @@ finding_r_juni_rt_000420 := {
 
 # JUNI-RT-000430 | V-217048 | CAT II | machine+attestation
 # reads: lo0 inbound filter
-missing_r_juni_rt_000430 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"]]; not _collected(p)]
+missing_r_juni_rt_000430 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000430 := false
 
@@ -3992,6 +4013,7 @@ r_juni_rt_000430 if {
 	_rt_lo_src_restricted
 	input.attest.lo0_sources_oobm_or_noc == true
 	_rt_role("oobm_gateway")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000430 := false
@@ -4038,7 +4060,7 @@ finding_r_juni_rt_000430 := {
 
 # JUNI-RT-000440 | V-217049 | CAT II | machine
 # reads: management interfaces' inbound/outbound filters
-missing_r_juni_rt_000440 := [concat(".", p) | some p in [["config"], ["declared", "oobm_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000440 := [concat(".", p) | some p in [["config"], ["declared", "oobm_interfaces"], ["declared", "true_oobm"]]; not _collected(p)]
 
 default r_juni_rt_000440 := false
 
@@ -4048,6 +4070,7 @@ r_juni_rt_000440 if {
 	every n in _rt_decl_list("oobm_interfaces") {
 		_rt_oobm_filtered(n)
 	}
+	is_boolean(input.declared.true_oobm)
 }
 
 default na_r_juni_rt_000440 := false
@@ -4082,7 +4105,7 @@ finding_r_juni_rt_000440 := {
 
 # JUNI-RT-000450 | V-217050 | CAT II | machine+attestation
 # reads: security.ipsec, firewall filter terms then ipsec-sa
-missing_r_juni_rt_000450 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"]]; not _collected(p)]
+missing_r_juni_rt_000450 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000450 := false
 
@@ -4093,6 +4116,7 @@ r_juni_rt_000450 if {
 	_rt_ipsec_mgmt
 	input.attest.all_inband_mgmt_via_ipsec == true
 	_rt_role("noc_inband")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000450 := false
@@ -4385,7 +4409,7 @@ finding_r_juni_rt_000500 := {
 
 # JUNI-RT-000510 | V-217056 | CAT II | machine+attestation
 # reads: eBGP export policies
-missing_r_juni_rt_000510 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+missing_r_juni_rt_000510 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000510 := false
 
@@ -4397,6 +4421,7 @@ r_juni_rt_000510 if {
 	}
 	input.attest.export_lists_local_and_customer == true
 	count(_rt_ebgp_nbrs) > 0
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000510 := false
@@ -4543,7 +4568,7 @@ finding_r_juni_rt_000530 := {
 
 # JUNI-RT-000535 | V-217059 | CAT III | machine+attestation
 # reads: CE neighbors' import policies, policy-options.as-path
-missing_r_juni_rt_000535 := [concat(".", p) | some p in [["config"], ["declared", "ce_bgp_neighbors"]]; not _collected(p)]
+missing_r_juni_rt_000535 := [concat(".", p) | some p in [["config"], ["declared", "ce_bgp_neighbors"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000535 := false
 
@@ -4555,6 +4580,7 @@ r_juni_rt_000535 if {
 	}
 	input.attest.ce_as_path_matches_customer == true
 	count(_rt_decl_list("ce_bgp_neighbors")) > 0
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000535 := false
@@ -4650,7 +4676,7 @@ finding_r_juni_rt_000540 := {
 
 # JUNI-RT-000550 | V-217061 | CAT III | machine
 # reads: eBGP import policies route-filter
-missing_r_juni_rt_000550 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+missing_r_juni_rt_000550 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000550 := false
 
@@ -4661,6 +4687,7 @@ r_juni_rt_000550 if {
 		_rt_long_reject(_rt_pols(x, "import"))
 	}
 	count(_rt_ebgp_nbrs) > 0
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000550 := false
@@ -5721,7 +5748,7 @@ finding_r_juni_rt_000780 := {
 
 # JUNI-RT-000790 | V-217083 | CAT II | machine
 # reads: protocols.pim.interface[].neighbor-policy
-missing_r_juni_rt_000790 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+missing_r_juni_rt_000790 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "dodin_backbone"]]; not _collected(p)]
 
 default r_juni_rt_000790 := false
 
@@ -5732,6 +5759,7 @@ r_juni_rt_000790 if {
 		_rt_pim_nbr_pol(e)
 	}
 	_rt_uses("pim")
+	is_boolean(input.declared.dodin_backbone)
 }
 
 default na_r_juni_rt_000790 := false
@@ -6014,7 +6042,7 @@ finding_r_juni_rt_000840 := {
 
 # JUNI-RT-000850 | V-217089 | CAT III | machine
 # reads: protocols.igmp/mld interface group-policy
-missing_r_juni_rt_000850 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+missing_r_juni_rt_000850 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "multicast_asm"]]; not _collected(p)]
 
 default r_juni_rt_000850 := false
 
@@ -6023,6 +6051,7 @@ r_juni_rt_000850 if {
 	_full
 	_rt_igmp_filters("route-filter")
 	count(_rt_igmp_ifs) > 0
+	is_boolean(input.declared.multicast_asm)
 }
 
 default na_r_juni_rt_000850 := false
@@ -6073,7 +6102,7 @@ finding_r_juni_rt_000850 := {
 
 # JUNI-RT-000860 | V-217090 | CAT II | machine
 # reads: protocols.igmp/mld interface group-policy
-missing_r_juni_rt_000860 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
+missing_r_juni_rt_000860 := [concat(".", p) | some p in [["config"], ["collection_status", "config"], ["declared", "multicast_asm"]]; not _collected(p)]
 
 default r_juni_rt_000860 := false
 
@@ -6082,6 +6111,7 @@ r_juni_rt_000860 if {
 	_full
 	_rt_igmp_filters("source-address-filter")
 	count(_rt_igmp_ifs) > 0
+	is_boolean(input.declared.multicast_asm)
 }
 
 default na_r_juni_rt_000860 := false

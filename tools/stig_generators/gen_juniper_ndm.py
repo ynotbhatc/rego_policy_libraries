@@ -562,7 +562,9 @@ def ex_probes():
         ("JUEX-NM-000010", D("system.services.netconf.ssh.connection-limit"), "Open"),
         ("JUEX-NM-000010", D("system.services.netconf"), "Not_a_Finding"),
         ("JUEX-NM-000330", S("system.login.user.lastresort.authentication", {"encrypted-password": "$1$a$b"}), "Open"),
-        ("JUEX-NM-000060", lambda g: {**g, "declared": {"aaa_broker_assigns_authorization": "yes"}}, "Not_a_Finding"),
+        # a wrongly typed or null N/A declaration is neither N/A nor a pass (gen_juniper.py typed_selectors)
+        ("JUEX-NM-000060", lambda g: {**g, "declared": {"aaa_broker_assigns_authorization": "yes"}}, "Open"),
+        ("JUEX-NM-000060", lambda g: {**g, "declared": {"aaa_broker_assigns_authorization": None}}, "Open"),
         ("JUEX-NM-000060", seq(D("system.radius-server"), lambda g: {**g, "declared": {"aaa_broker_assigns_authorization": True}}),
          "Not_a_Finding"),                                                           # no AAA server: no NA, evaluated
         ("JUEX-NM-000930", seq(D("system.radius-server"), D("system.login.user.remote-auditor.class"),

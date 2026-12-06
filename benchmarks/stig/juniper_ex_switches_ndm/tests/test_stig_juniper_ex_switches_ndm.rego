@@ -356,6 +356,9 @@ green_fixture := {
 		"last_resort_credentials_changed_on_admin_departure": true,
 		"nonprivileged_classes_cannot_alter_safeguards": true,
 	},
+	"declared": {
+		"aaa_broker_assigns_authorization": false,
+	},
 }
 
 test_report_wellformed_on_empty_input if {
@@ -473,6 +476,14 @@ test_r_juex_nm_000060_pass if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000060 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_nm_000060_selector_text if {
+	juniper_ex_switches_ndm.core.status_r_juex_nm_000060 == "Open" with input as object.union(green_fixture, {"declared": {"aaa_broker_assigns_authorization": "true"}})
+}
+
+test_r_juex_nm_000060_selector_null if {
+	juniper_ex_switches_ndm.core.status_r_juex_nm_000060 == "Open" with input as object.union(green_fixture, {"declared": {"aaa_broker_assigns_authorization": null}})
+}
+
 test_r_juex_nm_000060_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000060 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}})
 	f.status == "Open"
@@ -495,6 +506,12 @@ test_r_juex_nm_000060_evidence_missing_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000060 with input as json.remove(green_fixture, ["config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_nm_000060_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000060 with input as json.remove(green_fixture, ["declared/aaa_broker_assigns_authorization"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.aaa_broker_assigns_authorization")
 }
 
 test_r_juex_nm_000060_not_applicable_1 if {
@@ -2208,6 +2225,14 @@ test_r_juex_nm_000930_pass if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000930 == "Not_a_Finding" with input as green_fixture
 }
 
+test_r_juex_nm_000930_selector_text if {
+	juniper_ex_switches_ndm.core.status_r_juex_nm_000930 == "Open" with input as object.union(green_fixture, {"declared": {"aaa_broker_assigns_authorization": "true"}})
+}
+
+test_r_juex_nm_000930_selector_null if {
+	juniper_ex_switches_ndm.core.status_r_juex_nm_000930 == "Open" with input as object.union(green_fixture, {"declared": {"aaa_broker_assigns_authorization": null}})
+}
+
 test_r_juex_nm_000930_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000930 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}})
 	f.status == "Open"
@@ -2230,6 +2255,12 @@ test_r_juex_nm_000930_evidence_missing_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000930 with input as json.remove(green_fixture, ["config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_nm_000930_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000930 with input as json.remove(green_fixture, ["declared/aaa_broker_assigns_authorization"])
+	f.status == "Open"
+	contains(f.detail, "evidence missing — declared.aaa_broker_assigns_authorization")
 }
 
 test_r_juex_nm_000930_not_applicable_1 if {
@@ -2378,13 +2409,17 @@ test_differential_28_r_juex_nm_000330 if {
 }
 
 test_differential_29_r_juex_nm_000060 if {
-	juniper_ex_switches_ndm.core.status_r_juex_nm_000060 == "Not_a_Finding" with input as object.union(green_fixture, {"declared": {"aaa_broker_assigns_authorization": "yes"}})
+	juniper_ex_switches_ndm.core.status_r_juex_nm_000060 == "Open" with input as object.union(green_fixture, {"declared": {"aaa_broker_assigns_authorization": "yes"}})
 }
 
 test_differential_30_r_juex_nm_000060 if {
+	juniper_ex_switches_ndm.core.status_r_juex_nm_000060 == "Open" with input as object.union(green_fixture, {"declared": {"aaa_broker_assigns_authorization": null}})
+}
+
+test_differential_31_r_juex_nm_000060 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000060 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/system/radius-server"]), {"declared": {"aaa_broker_assigns_authorization": true}})
 }
 
-test_differential_31_r_juex_nm_000930 if {
+test_differential_32_r_juex_nm_000930 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000930 == "Open" with input as object.union(json.remove(green_fixture, ["config/system/radius-server"]), {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}, "declared": {"aaa_broker_assigns_authorization": true}})
 }
