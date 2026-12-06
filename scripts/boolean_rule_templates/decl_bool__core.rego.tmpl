@@ -1,0 +1,11 @@
+# Variant decl_bool__core: first registered from benchmarks/stig/cisco_nx_os_switch_rtr/core.rego (root rule _decl_bool).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.decl_bool__core
+
+import rego.v1
+
+_decl_bool(name) := v if {
+	v := input.declared[name]
+	is_boolean(v)
+}
