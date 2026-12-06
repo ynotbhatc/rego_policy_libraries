@@ -74,5 +74,55 @@ def main(cci_path, keys):
     open(DATA, "w").write(json.dumps(data, indent=0) + "\n")   # the file's existing layout: one key per line, no indent
 
 
+def add(cci_path, pairs):
+    """Join catalogs whose rule ids do not share one prefix, or may collide with another STIG's ids.
+
+        python3 tools/stig_generators/gen_crosswalk.py --add <U_CCI_List.xml> <catalog key>=<framework key> ...
+
+    DISA reuses rule ids across STIGs of one family (CISC-ND-000210 is in both the IOS XE Router NDM and the
+    NX-OS Switch NDM STIG, with different CCIs; AD.0017 is in both Active Directory STIGs). `map` is keyed by rule
+    id alone, so for each rule of each catalog:
+      id not in map                      -> added to map
+      id in map with the same controls   -> nothing to do
+      id in map with other controls      -> written to overrides[<framework key>][id]; map keeps its entry
+    crosswalk.correlation reads overrides for a report that names its benchmark. Entries this STIG wrote on an
+    earlier run (recorded in meta.benchmarks[<framework key>].ids) and that it no longer carries are removed.
+    """
+    ccis, cci_ver = cci_map(cci_path)
+    data = json.load(open(DATA))
+    over = data.setdefault("overrides", {})
+    bench = data["meta"].setdefault("benchmarks", {})
+    for pair in pairs:
+        key, fw = pair.split("=", 1)
+        cat = json.load(open(os.path.join(CATS, f"{key}.json")))
+        fresh = {r["stig_id"]: sorted({c for cci in r["ccis"] for c in ccis.get(cci, [])}) for r in cat["rules"]}
+        fresh = {k: v for k, v in fresh.items() if v}
+        owned = set(bench.get(fw, {}).get("ids", []))
+        for k in owned - set(fresh):
+            data["map"].pop(k, None)
+        mine, ov = [], {}
+        for k, v in fresh.items():
+            if k not in data["map"] or k in owned:
+                data["map"][k] = v
+                mine.append(k)
+            elif data["map"][k] != v:
+                ov[k] = v
+        if ov:
+            over[fw] = ov
+        else:
+            over.pop(fw, None)
+        bench[fw] = {"title": f"{cat['benchmark']} {cat['version']} ({cat['release_date']})",
+                     "rules": len(cat["rules"]), "mapped": len(fresh), "overrides": len(ov), "ids": sorted(mine)}
+        print(f"{fw}: {len(fresh)} of {len(cat['rules'])} rules mapped, {len(mine)} in map, "
+              f"{len(fresh) - len(mine) - len(ov)} shared with another STIG, {len(ov)} overrides")
+    data["meta"]["rule_count"] = len(data["map"])
+    data["meta"]["cci_list"] = cci_ver
+    data["meta"]["generated"] = datetime.date.today().isoformat()
+    open(DATA, "w").write(json.dumps(data, indent=0) + "\n")
+
+
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2:])
+    if sys.argv[1] == "--add":
+        add(sys.argv[2], sys.argv[3:])
+    else:
+        main(sys.argv[1], sys.argv[2:])

@@ -35,6 +35,13 @@ import rego.v1
 #                    "Not_Applicable" | "Not_Reviewed"}, ... ] — one row per rule, passes included
 #   input.findings : [ { "stig_id": "RHEL-09-255010", "status": ... }, ... ]   (the older shape)
 #
+# Rule ids are not unique across STIGs: DISA reuses them within a product family (CISC-ND-000210 is a rule of
+# both the IOS XE Router NDM and the NX-OS Switch NDM STIG, with different CCIs). The map is keyed by rule id, so
+# where two STIGs give one id different controls, the second STIG's controls are held in
+# data.crosswalk.stig_800_53.overrides[<benchmark>][<rule id>]. A report (or a finding) that names its benchmark
+# in a string field `benchmark` (the STIG's framework key, e.g. "stig_cisco_nx_os_switch_ndm") is read through
+# that table first. Without the field the map's entry is used, as before.
+#
 # Output:
 #   control_status[<800-53 control>] =
 #     gap            — at least one mapped rule is Open
@@ -58,19 +65,33 @@ import rego.v1
 
 crosswalk := data.crosswalk.stig_800_53.map
 
+_overrides := object.get(data.crosswalk.stig_800_53, "overrides", {})
+
+# The controls of one supplied rule: the benchmark's own entry where the benchmark is named and has one,
+# otherwise the map's.
+_controls(rule, bench) := ctls if {
+	ctls := _overrides[bench][rule]
+} else := ctls if {
+	ctls := crosswalk[rule]
+}
+
+_bench(x) := x.benchmark if {
+	is_string(x.benchmark)
+} else := ""
+
 _known := {"Not_a_Finding", "Open", "Not_Applicable", "Not_Reviewed"}
 
 _norm(s) := s if s in _known
 
 else := "Open"
 
-# [rule, status] rows from both input shapes.
-_rows contains [f.stig_id, _norm(f.status)] if {
+# [rule, status, benchmark] rows from both input shapes; benchmark is "" when the report does not name one.
+_rows contains [f.stig_id, _norm(f.status), _bench(f)] if {
 	some f in input.findings
 	is_string(f.stig_id)
 }
 
-_rows contains [r.rule, _status_in(rep, r)] if {
+_rows contains [r.rule, _status_in(rep, r), _bench(rep)] if {
 	some rep in input.reports
 	some r in rep.rule_results
 	is_string(r.rule)
@@ -82,7 +103,7 @@ _status_in(rep, r) := "Open" if {
 
 _statuses[ctrl] contains st if {
 	some row in _rows
-	some ctrl in crosswalk[row[0]]
+	some ctrl in _controls(row[0], row[2])
 	st := row[1]
 }
 
@@ -113,7 +134,7 @@ not_applicable_controls := {c | some c, s in control_status; s == "not_applicabl
 # Rule ids behind each control's verdict, grouped by the status they were supplied with.
 _rules_by[ctrl][st] contains rule if {
 	some row in _rows
-	some ctrl in crosswalk[row[0]]
+	some ctrl in _controls(row[0], row[2])
 	rule := row[0]
 	st := row[1]
 }
@@ -147,7 +168,7 @@ _family(ctrl) := split(ctrl, "-")[0]
 families_touched := {_family(c) | some c in evaluated_controls}
 
 # Supplied rules the crosswalk has no entry for: they cannot speak to any 800-53 control.
-unmapped_rules := {row[0] | some row in _rows; not crosswalk[row[0]]}
+unmapped_rules := {row[0] | some row in _rows; not _controls(row[0], row[2])}
 
 summary := {
 	"controls_evaluated": count(evaluated_controls),

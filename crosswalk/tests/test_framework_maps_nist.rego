@@ -189,15 +189,15 @@ test_enhancement_keeps_a_requirement_from_satisfied if {
 	ev.not_evaluated == ["AC-2(13)", "AC-2(3)", "AC-2(5)"]
 }
 
-# ---- measured reach of the shipped STIG spine (65 base controls) into each map; reach is not compliance
+# ---- measured reach of the shipped STIG spine (76 base controls) into each map; reach is not compliance
 test_measured_reach_with_every_stig_rule_passing if {
 	all_pass := {"findings": [{"stig_id": sid, "status": "Not_a_Finding"} | some sid, _ in stig_800_53.map]}
 	cov := framework_overlay.coverage with input as all_pass
 	reached := {key: count([fc | some fc, e in framework_overlay.control_evidence[key]; count(e.spine) > 0]) | some key in _generated} with input as all_pass
-	reached == {"nist_csf_2_0": 30, "nist_800_171_r3": 42, "iso_27001_2022": 38}
+	reached == {"nist_csf_2_0": 38, "nist_800_171_r3": 46, "iso_27001_2022": 50}
 	cov.nist_csf_2_0.controls_satisfied == 2
-	cov.nist_800_171_r3.controls_satisfied == 26
-	cov.iso_27001_2022.controls_satisfied == 11
+	cov.nist_800_171_r3.controls_satisfied == 27
+	cov.iso_27001_2022.controls_satisfied == 13
 	every key in _generated {
 		c := cov[key]
 		c.controls_total == (count(c.satisfied) + count(c.gaps)) + count(c.not_covered)
