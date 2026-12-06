@@ -5,7 +5,7 @@ policy[]) and security.policies.global.policy[]; screens from security.screen.id
 security-zone[].screen binding. Site knowledge is declared (input.declared.<key>); each module header lists its keys.
 """
 import copy
-from gen_juniper_lib import A, C, D, FULL, Fx, M, MA, S, seq, spec
+from gen_juniper_lib import A, C, D, FULL, Fx, M, MA, NA_FEATURE, S, seq, spec
 
 SRX_FW_HELPERS = r'''
 # ── SRX zones, screens, policies ───────────────────────────────────────────────────────────────
@@ -41,6 +41,13 @@ _decl_list(k) := v if {
 }
 
 _service_names_in(holder) := {_name(s) | some s in _entries_in(holder, ["host-inbound-traffic", "system-services"])}
+
+# a security zone or one of its interfaces offers system service svc (named, or through "all")
+_zone_offers(svc) if {
+	some z in _zones
+	some h in array.concat([z], _entries_in(z, ["interfaces"]))
+	_holder_offers(h, svc)
+}
 
 _zone_service_names_all := {n |
 	some z in _zones
@@ -128,11 +135,17 @@ def alg_rules():
                              S("system.syslog.file", [{"name": "traffic-log", "contents": [{"name": "any", "any": [None]}], "match": "UI_COMMIT"}])],
                             reads="system.syslog.file[].match/match-strings/contents, security.log.mode"),
         "JUSX-AG-000083": A("services_match_documented_role", "show system license lists only services that are part of the documented role"),
-        "JUSX-AG-000084": M([['not "ntp" in _zone_service_names_all']],
+        "JUSX-AG-000084": M([["_zone_holders_typed(_zones)", 'not _zone_offers("ntp")']],
                             "no security zone or zone interface may list ntp in host-inbound-traffic system-services",
                             [S("security.zones.security-zone.trust.host-inbound-traffic", {"system-services": [{"name": "ntp"}]}),
                              S("security.zones.security-zone.trust.interfaces", [{"name": "ge-0/0/1.0", "host-inbound-traffic": {
-                                 "system-services": [{"name": "ntp"}]}}])], full=True, reads="security.zones host-inbound-traffic"),
+                                 "system-services": [{"name": "ntp"}]}}]),
+                             # "all" includes NTP; a wrongly typed service list cannot be read as "no NTP"
+                             S("security.zones.security-zone.trust.host-inbound-traffic", {"system-services": [{"name": "all"}]}),
+                             S("security.zones.security-zone.trust.host-inbound-traffic", {"system-services": {"name": "ntp"}})],
+                            full=True, reads="security.zones host-inbound-traffic",
+                            pass_cases=[S("security.zones.security-zone.trust.host-inbound-traffic",
+                                          {"system-services": [{"name": "all"}, {"name": "ntp", "except": [None]}]})]),
         "JUSX-AG-000085": M([['not _set(["system", "services", "dns"])']], "no system services dns stanza may exist",
                             [S("system.services.dns", {"forwarders": [{"name": "192.0.2.53"}]})], full=True, reads="system.services.dns"),
         "JUSX-AG-000086": M([['not _set(["system", "services", "dhcp"])', 'not _set(["system", "services", "dhcp-local-server"])']],
@@ -320,7 +333,7 @@ _ike_inbound(gw) if {
 	some i in _entries_in(z, ["interfaces"])
 	_name(i) == ifn
 	some holder in [z, i]
-	"ike" in _service_names_in(holder)
+	_holder_offers(holder, "ike")
 }
 
 _vpn_conn_limit_ok(n) if n in {1, 3}
@@ -368,7 +381,7 @@ def vpn_rules():
                                     + ([S("access.profile.vpn-users.authentication-order", ["ldap", "password"])] if extra else []),
                                     extra_ev=[("declared", "vpn_access_profile")], reads="access.profile[declared].authentication-order")
     r = {
-        "JUSX-VN-000001": M([['every g in _ike_gws {\n\t\t_gw_limit_ok(g)\n\t}']],
+        "JUSX-VN-000001": M([['some g0 in _ike_gws', '_get(g0, ["dynamic"])', 'every g in _ike_gws {\n\t\t_gw_limit_ok(g)\n\t}']],
                             "every dynamic (remote access) IKE gateway must set connections-limit 1 (users) or 3 (administrators), "
                             "or declared.vpn_connections_limit",
                             [S(f"{gw}.dynamic.connections-limit", 5), D(f"{gw}.dynamic.connections-limit")],
@@ -409,8 +422,7 @@ def vpn_rules():
                             [D("security.ipsec.vpn.vpn1.ike"), S("security.ipsec.vpn.vpn1.manual", {"spi": 300})],
                             reads="security.ipsec.vpn[].ike.gateway / manual"),
         "JUSX-VN-000011": A("vpn_traffic_routed_to_idps", "configuration or architecture drawings show all inbound VPN traffic routed to the IDPS"),
-        "JUSX-VN-000012": M([["_full", "not _pki_used"],
-                             ['count(_entries(["security", "pki", "ca-profile"])) > 0',
+        "JUSX-VN-000012": M([['count(_entries(["security", "pki", "ca-profile"])) > 0',
                               'every ca in _entries(["security", "pki", "ca-profile"]) {\n\t\t_revocation_on(ca)\n\t}']],
                             "with PKI authentication, every CA profile must enable revocation-check (crl or ocsp, not disable)",
                             [S("security.pki.ca-profile.DOD_CA.revocation-check", {"disable": [None]}),
@@ -426,7 +438,9 @@ def vpn_rules():
                             "every IPsec proposal must use protocol esp, and each IKE gateway's external interface must be in a zone "
                             "allowing host-inbound-traffic system-services ike",
                             [S(f"{IPSP}.protocol", "ah"), D("security.zones.security-zone.untrust.host-inbound-traffic")],
-                            reads="security.ipsec.proposal[].protocol, security.ike.gateway[].external-interface, zones host-inbound-traffic"),
+                            reads="security.ipsec.proposal[].protocol, security.ike.gateway[].external-interface, zones host-inbound-traffic",
+                            pass_cases=[S("security.zones.security-zone.untrust.host-inbound-traffic",
+                                          {"system-services": [{"name": "all"}]})]),   # "all" includes ike
         "JUSX-VN-000015": A("services_match_documented_role", "show system license lists only services that are part of the documented role"),
         "JUSX-VN-000016": M([['_all_in(_ike_gws, "version", {"v2-only"})']], "every IKE gateway must set version v2-only",
                             [S(f"{gw}.version", "v1-only"), D(f"{gw}.version")], reads="security.ike.gateway[].version"),
@@ -476,10 +490,36 @@ def vpn_rules():
         pol = "security.ike.policy.ike-pol" if kind == "ike" else "security.ipsec.policy.ipsec-pol"
         r[sid]["bads"] = r[sid]["bads"] + [seq(D(f"{pol}.proposals"), S(f"{pol}.proposal-set", "compatible"))]
         r[sid]["expect"] += f"; every {kind} policy must name explicit proposals (no proposal-set)"
-    r["JUSX-VN-000028"]["bads"] = [seq(S("security.dynamic-vpn", {"clients": [{"name": "all"}]}),
-                                       noatt("dynamic_vpn_split_tunneling_disabled"))]
     r["JUSX-VN-000012"]["ev"] = [C, FULL]
     r["JUSX-VN-000012"]["green"] = {"collection_status": {"config": "ok"}}
+    # feature-absent Not_Applicable (library reading; DISA's text states no N/A clause): no remote-access
+    # (dynamic) IKE gateway, no PKI authentication, no dynamic VPN
+    r["JUSX-VN-000001"] = NA_FEATURE(r["JUSX-VN-000001"], "remote-access (dynamic) IKE gateway",
+                                     ["is_array(_ike_gws)", 'count([g | some g in _ike_gws; _get(g, ["dynamic"])]) == 0'],
+                                     [D("security.ike.gateway.gw1.dynamic")])
+    # PKI is absent only when no proposal uses signatures, no IKE policy names a certificate or a suiteb
+    # proposal-set (ECDSA certificates), and no security pki stanza exists
+    r["JUSX-VN-000012"] = NA_FEATURE(r["JUSX-VN-000012"], "PKI (certificate) authentication",
+                                     ["is_array(_ike_props)", "not _pki_used", 'not _set(["security", "pki"])',
+                                      'every p in _entries(["security", "ike", "policy"]) {\n\t\tnot _get(p, ["certificate"])\n\t\t'
+                                      'not regex.match("^suiteb", sprintf("%v", [object.get(p, "proposal-set", "")]))\n\t}'],
+                                     [seq(S("security.ike.proposal.ike-p1.authentication-method", "pre-shared-keys"),
+                                          D("security.pki"), D("security.ike.policy.ike-pol.certificate"))])
+    # split tunneling is read from the configuration: every dynamic-vpn client configuration must protect
+    # 0.0.0.0/0 (all client traffic enters the tunnel); a narrower remote-protected-resources list is a split tunnel
+    s28 = M([['clients := _entries(["security", "dynamic-vpn", "clients"])', "count(clients) > 0",
+              'every c in clients {\n\t\t"0.0.0.0/0" in {_name(x) | some x in _entries_in(c, ["remote-protected-resources"])}\n\t}']],
+            "every dynamic-vpn client configuration must list remote-protected-resources 0.0.0.0/0 (no split tunnel)",
+            [S("security.dynamic-vpn.clients.all.remote-protected-resources", [{"name": "192.0.2.0/24"}]),
+             D("security.dynamic-vpn.clients.all.remote-protected-resources"),
+             S("security.dynamic-vpn.clients", {"name": "all"})],
+            reads="security.dynamic-vpn.clients[].remote-protected-resources[]",
+            green={"config": {"security": {"dynamic-vpn": {"access-profile": "remote-users",
+                                                           "clients": [{"name": "all", "remote-protected-resources": [{"name": "0.0.0.0/0"}]}]}}}})
+    # absent only with neither dynamic VPN nor Juniper Secure Connect (security remote-access)
+    r["JUSX-VN-000028"] = NA_FEATURE(s28, "dynamic VPN (remote-access client VPN)",
+                                     ['not _set(["security", "dynamic-vpn"])', 'not _set(["security", "remote-access"])'],
+                                     [D("security.dynamic-vpn")])
     return r
 
 
@@ -514,10 +554,22 @@ def vpn_probes():
                                                          {"name": "p3", "protocol": "esp", "encryption-algorithm": "aes-256-cbc"}]), "Open"),
         ("JUSX-VN-000005", S("security.ipsec.proposal.ipsec-p2.encryption-algorithm", "aes-256-gcm"), "Not_a_Finding"),
         ("JUSX-VN-000012", seq(S("security.ike.proposal.ike-p1.authentication-method", "pre-shared-keys"),
-                               D("security.pki")), "Not_a_Finding"),
+                               D("security.pki"), D("security.ike.policy.ike-pol.certificate")), "Not_Applicable"),
+        # a certificate on the IKE policy (or a suiteb proposal-set) is PKI even with pre-shared-keys proposals
+        ("JUSX-VN-000012", seq(S("security.ike.proposal.ike-p1.authentication-method", "pre-shared-keys"),
+                               D("security.pki")), "Open"),
+        ("JUSX-VN-000012", seq(S("security.ike.proposal.ike-p1.authentication-method", "pre-shared-keys"),
+                               D("security.pki"), D("security.ike.policy.ike-pol.certificate"),
+                               S("security.ike.policy.ike-pol.proposal-set", "suiteb-gcm-256")), "Open"),
+        # a dynamic-vpn client that protects only part of the address space is a split tunnel
+        ("JUSX-VN-000028", S("security.dynamic-vpn.clients.all.remote-protected-resources", [{"name": "192.0.2.0/24"}]), "Open"),
+        # Juniper Secure Connect (security remote-access) without dynamic-vpn is not "no remote-access VPN"
+        ("JUSX-VN-000028", seq(D("security.dynamic-vpn"), S("security.remote-access", {"profile": [{"name": "ra"}]})), "Open"),
         ("JUSX-VN-000023", lambda g: {**g, "declared": {k: v for k, v in g["declared"].items() if k != "classified_over_unclassified"}}, "Open"),
         ("JUSX-VN-000021", decl(vpn_access_profile="missing-profile"), "Open"),
-        ("JUSX-VN-000001", D("security.ike.gateway.gw1.dynamic"), "Not_a_Finding"),
+        ("JUSX-VN-000001", D("security.ike.gateway.gw1.dynamic"), "Not_Applicable"),
+        # a wrongly typed gateway list is not "no remote-access gateway"
+        ("JUSX-VN-000001", S("security.ike.gateway", {"name": "gw1", "dynamic": {"connections-limit": 50}}), "Open"),
         ("JUSX-VN-000006", S("security.ike.policy", [{"name": "ike-pol", "proposals": ["ike-p1"]},
                                                      {"name": "legacy", "proposal-set": "standard"}]), "Open"),
     ]
@@ -528,7 +580,6 @@ from gen_juniper_lib import OR  # noqa: E402
 PLATFORMS["juniper_srx_sg_vpn"] = {"pkg": "juniper_srx_sg_vpn", "platform": "Juniper SRX Services Gateway (VPN)",
                                    "domains": "[network]", "helpers": SRX_FW_HELPERS + VPN_HELPERS + VPN_EXTRA,
                                    "rules": vpn_rules(), "base": vpn_base(), "probes": vpn_probes(),
-                                   "partial_exempt": ["JUSX-VN-000028"],   # attestation alternative
                                    "header": ["SRX VPN declared facts: vpn_access_profile (access profile name), vpn_connections_limit (number),",
                                               "classified_over_unclassified (bool)"]}
 

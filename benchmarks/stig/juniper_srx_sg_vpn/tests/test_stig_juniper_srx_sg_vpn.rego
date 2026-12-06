@@ -253,6 +253,19 @@ green_fixture := {
 					},
 				],
 			},
+			"dynamic-vpn": {
+				"access-profile": "remote-users",
+				"clients": [
+					{
+						"name": "all",
+						"remote-protected-resources": [
+							{
+								"name": "0.0.0.0/0",
+							},
+						],
+					},
+				],
+			},
 		},
 		"applications": {
 			"application": [
@@ -304,7 +317,6 @@ green_fixture := {
 		"ike_proposals_csfc_compliant": true,
 		"vpn_trusts_only_dod_pki_cas": true,
 		"vpn_zones_allow_only_authorized_flows": true,
-		"dynamic_vpn_split_tunneling_disabled": true,
 	},
 }
 
@@ -387,6 +399,19 @@ test_r_jusx_vn_000001_evidence_missing_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000001 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_jusx_vn_000001_feature_absent_1 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000001 with input as object.union(green_fixture, {"config": {"security": {"ike": {"gateway": [{"name": "gw1", "ike-policy": "ike-pol", "address": ["192.0.2.100"], "external-interface": "ge-0/0/0.0", "version": "v2-only", "dead-peer-detection": {"interval": 10, "threshold": 5}}]}}}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_jusx_vn_000001_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"config": {"security": {"ike": {"gateway": [{"name": "gw1", "ike-policy": "ike-pol", "address": ["192.0.2.100"], "external-interface": "ge-0/0/0.0", "version": "v2-only", "dead-peer-detection": {"interval": 10, "threshold": 5}}]}}}})
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000001 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000001 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000001 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_jusx_vn_000001_pass_2 if {
@@ -679,6 +704,19 @@ test_r_jusx_vn_000012_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
+test_r_jusx_vn_000012_feature_absent_1 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000012 with input as object.union(json.remove(green_fixture, ["config/security/pki"]), {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "pre-shared-keys", "dh-group": "group20", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 28800}], "policy": [{"name": "ike-pol", "proposals": ["ike-p1"]}]}}}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_jusx_vn_000012_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/security/pki"]), {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "pre-shared-keys", "dh-group": "group20", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 28800}], "policy": [{"name": "ike-pol", "proposals": ["ike-p1"]}]}}}})
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000012 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000012 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000012 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_jusx_vn_000012_pass_2 if {
 	juniper_srx_sg_vpn.core.status_r_jusx_vn_000012 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"security": {"pki": {"ca-profile": [{"name": "DOD_CA", "ca-identity": "ca.example.com", "revocation-check": {"ocsp": {"url": ["http://ocsp.example.com"]}}}]}}}})
 }
@@ -719,6 +757,10 @@ test_r_jusx_vn_000014_evidence_missing_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000014 with input as json.remove(green_fixture, ["config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_jusx_vn_000014_pass_2 if {
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000014 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/1.0"}]}, {"name": "untrust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/0.0"}], "host-inbound-traffic": {"system-services": [{"name": "all"}]}}]}}}})
 }
 
 test_r_jusx_vn_000015_pass if {
@@ -982,7 +1024,19 @@ test_r_jusx_vn_000028_pass if {
 }
 
 test_r_jusx_vn_000028_fail_1 if {
-	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000028 with input as object.union(green_fixture, {"config": {"security": {"dynamic-vpn": {"clients": [{"name": "all"}]}}}, "attest": {"dynamic_vpn_split_tunneling_disabled": false}})
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000028 with input as object.union(green_fixture, {"config": {"security": {"dynamic-vpn": {"clients": [{"name": "all", "remote-protected-resources": [{"name": "192.0.2.0/24"}]}]}}}})
+	f.status == "Open"
+	contains(f.detail, "check failed")
+}
+
+test_r_jusx_vn_000028_fail_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000028 with input as object.union(green_fixture, {"config": {"security": {"dynamic-vpn": {"clients": [{"name": "all"}]}}}})
+	f.status == "Open"
+	contains(f.detail, "check failed")
+}
+
+test_r_jusx_vn_000028_fail_3 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000028 with input as object.union(json.remove(green_fixture, ["config/security/dynamic-vpn/clients"]), {"config": {"security": {"dynamic-vpn": {"clients": {"name": "all"}}}}})
 	f.status == "Open"
 	contains(f.detail, "check failed")
 }
@@ -991,6 +1045,19 @@ test_r_jusx_vn_000028_evidence_missing_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000028 with input as json.remove(green_fixture, ["config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_jusx_vn_000028_feature_absent_1 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000028 with input as json.remove(green_fixture, ["config/security/dynamic-vpn"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_jusx_vn_000028_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/security/dynamic-vpn"])
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000028 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000028 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000028 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_jusx_vn_000031_pass if {
@@ -1012,8 +1079,26 @@ test_r_jusx_vn_000031_evidence_missing_1 if {
 test_partial_fetch_passes_no_machine_rule if {
 	inp := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "partial"}})
 	fs := juniper_srx_sg_vpn.core.findings with input as inp
-	passed := [f.stig_id | some f in fs; f.check_type != "attestation"; f.status == "Not_a_Finding"; not f.stig_id in {"JUSX-VN-000028"}]
+	passed := [f.stig_id | some f in fs; f.check_type != "attestation"; f.status == "Not_a_Finding"; not f.stig_id in set()]
 	count(passed) == 0
+}
+
+# an empty tree reported as whole is not evidence that anything is absent
+test_empty_tree_reported_whole_passes_no_machine_rule if {
+	inp := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "ok"}})
+	fs := juniper_srx_sg_vpn.core.findings with input as inp
+	passed := [f.stig_id | some f in fs; f.check_type != "attestation"; f.status == "Not_a_Finding"; not f.stig_id in set()]
+	count(passed) == 0
+}
+
+# no feature-absent Not_Applicable on a partial fetch or on an empty tree reported as whole
+test_partial_or_empty_fetch_gives_no_feature_not_applicable if {
+	part := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "partial"}})
+	empty := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "ok"}})
+	fp := juniper_srx_sg_vpn.core.findings with input as part
+	fe := juniper_srx_sg_vpn.core.findings with input as empty
+	count([f | some f in fp; f.stig_id in {"JUSX-VN-000001", "JUSX-VN-000012", "JUSX-VN-000028"}; f.status == "Not_Applicable"]) == 0
+	count([f | some f in fe; f.stig_id in {"JUSX-VN-000001", "JUSX-VN-000012", "JUSX-VN-000028"}; f.status == "Not_Applicable"]) == 0
 }
 
 test_differential_01_r_jusx_vn_000002 if {
@@ -1025,21 +1110,41 @@ test_differential_02_r_jusx_vn_000005 if {
 }
 
 test_differential_03_r_jusx_vn_000012 if {
-	juniper_srx_sg_vpn.core.status_r_jusx_vn_000012 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/security/pki"]), {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "pre-shared-keys", "dh-group": "group20", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 28800}]}}}})
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000012 == "Not_Applicable" with input as object.union(json.remove(green_fixture, ["config/security/pki"]), {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "pre-shared-keys", "dh-group": "group20", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 28800}], "policy": [{"name": "ike-pol", "proposals": ["ike-p1"]}]}}}})
 }
 
-test_differential_04_r_jusx_vn_000023 if {
+test_differential_04_r_jusx_vn_000012 if {
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000012 == "Open" with input as object.union(json.remove(green_fixture, ["config/security/pki"]), {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "pre-shared-keys", "dh-group": "group20", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 28800}]}}}})
+}
+
+test_differential_05_r_jusx_vn_000012 if {
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000012 == "Open" with input as object.union(json.remove(green_fixture, ["config/security/pki"]), {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "pre-shared-keys", "dh-group": "group20", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 28800}], "policy": [{"name": "ike-pol", "proposals": ["ike-p1"], "proposal-set": "suiteb-gcm-256"}]}}}})
+}
+
+test_differential_06_r_jusx_vn_000028 if {
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000028 == "Open" with input as object.union(green_fixture, {"config": {"security": {"dynamic-vpn": {"clients": [{"name": "all", "remote-protected-resources": [{"name": "192.0.2.0/24"}]}]}}}})
+}
+
+test_differential_07_r_jusx_vn_000028 if {
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000028 == "Open" with input as object.union(json.remove(green_fixture, ["config/security/dynamic-vpn"]), {"config": {"security": {"remote-access": {"profile": [{"name": "ra"}]}}}})
+}
+
+test_differential_08_r_jusx_vn_000023 if {
 	juniper_srx_sg_vpn.core.status_r_jusx_vn_000023 == "Open" with input as json.remove(green_fixture, ["declared/classified_over_unclassified"])
 }
 
-test_differential_05_r_jusx_vn_000021 if {
+test_differential_09_r_jusx_vn_000021 if {
 	juniper_srx_sg_vpn.core.status_r_jusx_vn_000021 == "Open" with input as object.union(green_fixture, {"declared": {"vpn_access_profile": "missing-profile"}})
 }
 
-test_differential_06_r_jusx_vn_000001 if {
-	juniper_srx_sg_vpn.core.status_r_jusx_vn_000001 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"security": {"ike": {"gateway": [{"name": "gw1", "ike-policy": "ike-pol", "address": ["192.0.2.100"], "external-interface": "ge-0/0/0.0", "version": "v2-only", "dead-peer-detection": {"interval": 10, "threshold": 5}}]}}}})
+test_differential_10_r_jusx_vn_000001 if {
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000001 == "Not_Applicable" with input as object.union(green_fixture, {"config": {"security": {"ike": {"gateway": [{"name": "gw1", "ike-policy": "ike-pol", "address": ["192.0.2.100"], "external-interface": "ge-0/0/0.0", "version": "v2-only", "dead-peer-detection": {"interval": 10, "threshold": 5}}]}}}})
 }
 
-test_differential_07_r_jusx_vn_000006 if {
+test_differential_11_r_jusx_vn_000001 if {
+	juniper_srx_sg_vpn.core.status_r_jusx_vn_000001 == "Open" with input as object.union(json.remove(green_fixture, ["config/security/ike/gateway"]), {"config": {"security": {"ike": {"gateway": {"name": "gw1", "dynamic": {"connections-limit": 50}}}}}})
+}
+
+test_differential_12_r_jusx_vn_000006 if {
 	juniper_srx_sg_vpn.core.status_r_jusx_vn_000006 == "Open" with input as object.union(green_fixture, {"config": {"security": {"ike": {"policy": [{"name": "ike-pol", "proposals": ["ike-p1"]}, {"name": "legacy", "proposal-set": "standard"}]}}}})
 }

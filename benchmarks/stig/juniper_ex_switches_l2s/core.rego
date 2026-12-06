@@ -46,6 +46,14 @@ package stig.juniper_ex_switches_l2s.core
 #     trunks_requiring_default_vlan: trunk interfaces that must carry the default VLAN ([] if none)
 #   Interface ranges (interfaces.interface-range[]) count as interfaces; a declared interface may be a range member
 #   (member[] names; collectors expand member-range into member names).
+# FEATURE-ABSENT NOT_APPLICABLE (the library's reading; DISA's text for these rules states no N/A
+# clause for the absent feature, though some carry DISA's DoDIN-backbone clause, which still decides
+# first): a control is not evidenced by the absence of the feature it governs, so where the
+# feature, protocol or role is absent the rule is Not_Applicable, not Not_a_Finding. This needs a
+# whole-tree fetch (collection_status.config == "ok") of a real Junos tree and, where scope is
+# declared, a present, correctly typed declaration; otherwise the rule stays Open. Rules:
+#   JUEX-L2-000020 (user-facing access interface (declared.user_facing_interfaces empty)), JUEX-L2-000070 (user-facing access interface (declared.user_facing_interfaces empty)), JUEX-L2-000080 (STP port to an access-layer switch (declared.access_switch_stp_ports empty)), JUEX-L2-000100 (non-designated STP port (declared.non_designated_stp_ports empty)), JUEX-L2-000150 (user-facing access interface (declared.user_facing_interfaces empty))
+#   JUEX-L2-000170 (STP (declared.stp_required false)), JUEX-L2-000180 (fiber interswitch link (declared.fiber_interswitch_interfaces empty)), JUEX-L2-000200 (L2 control-traffic VLAN (declared.l2_control_vlans empty)), JUEX-L2-000210 (trunk interface), JUEX-L2-000230 (user-facing access interface (declared.user_facing_interfaces empty))
 
 import rego.v1
 
@@ -56,7 +64,16 @@ _collected(path) if object.get(input, path, null) != null
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-_full if input.collection_status.config == "ok"
+# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+_full if {
+	input.collection_status.config == "ok"
+	is_object(_cfg.system)
+	count(object.keys(_cfg.system)) > 0
+}
+
+# evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
+# tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
+_na_evidence if _full
 
 # ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
 # _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
@@ -91,7 +108,15 @@ _set(path) if _at(path)
 
 # active entries of a named list (Junos lists of objects with "name"); [] when the list is absent,
 # undefined when the value is not a list (wrong type fails closed)
-_entries_in(obj, path) := [e | some e in _raw_list(obj, path); is_object(e); not _entry_inactive(e)]
+# (a comprehension over an undefined list would silently be [], so the list is bound first: a value that
+# is not a list, or a list holding a non-object, leaves the entries undefined)
+_entries_in(obj, path) := r if {
+	l := _raw_list(obj, path)
+	every e in l {
+		is_object(e)
+	}
+	r := [e | some e in l; not _entry_inactive(e)]
+}
 
 _entries(path) := _entries_in(_cfg, path)
 
@@ -276,6 +301,14 @@ _snmp_used if count(_entries(["snmp", "trap-group"])) > 0
 
 _snmp_used if _set(["snmp", "v3", "usm", "remote-engine"])
 
+# a community, trap-group or USM user list that is present but not a list of objects is wrongly typed: treat SNMP as
+# used, so the SNMPv3 check (which then cannot read the list) fails closed instead of passing on absence
+_snmp_used if {
+	some p in [["snmp", "community"], ["snmp", "trap-group"], ["snmp", "v3", "usm", "local-engine", "user"]]
+	_at(p)
+	not _entries(p)
+}
+
 _sha_auth := {"authentication-sha", "authentication-sha224", "authentication-sha256", "authentication-sha384", "authentication-sha512"}
 
 # no SNMPv1/v2c: no community, no trap-group (v1/v2c traps), and every v3 target-parameters uses the v3
@@ -356,6 +389,38 @@ _fw_filters(fam) := {_name(f) | some f in array.concat(_entries(["firewall", "fa
 _fam_legacy("inet") := _entries(["firewall", "filter"])
 
 _fam_legacy(fam) := [] if fam != "inet"
+
+# security zones: every zone (and zone interface) host-inbound-traffic system-services list is well typed
+# (a wrongly typed zone list or service list is undefined here, so a rule that passes on a service's
+# absence fails closed instead)
+_zone_holders_typed(zs) if {
+	every z in zs {
+		ifs := _entries_in(z, ["interfaces"])
+		every h in array.concat([z], ifs) {
+			is_array(_entries_in(h, ["host-inbound-traffic", "system-services"]))
+		}
+	}
+}
+
+# holder h (a zone or zone interface) offers system service svc: by name, or through "all" without
+# "svc except"
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	not _get(s, ["except"])
+}
+
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == "all"
+	not _svc_excepted(h, svc)
+}
+
+_svc_excepted(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	_get(s, ["except"])
+}
 
 # ── DoD Notice and Consent banner (system login message), compared on letters and digits only ──
 # (literal "\n" escapes become spaces first, so formatting, punctuation and case do not matter)
@@ -672,16 +737,29 @@ default r_juex_l2_000020 := false
 
 r_juex_l2_000020 if {
 	count(missing_r_juex_l2_000020) == 0
+	count(_decl_list("user_facing_interfaces")) > 0
 	every n in _decl_list("user_facing_interfaces") {
 		_endpoint_auth(n)
 	}
 }
 
-status_r_juex_l2_000020 := "Not_a_Finding" if r_juex_l2_000020
+default fna_r_juex_l2_000020 := false
+
+fna_r_juex_l2_000020 if {
+	_na_evidence
+	is_array(input.declared.user_facing_interfaces)
+	count(input.declared.user_facing_interfaces) == 0
+}
+
+status_r_juex_l2_000020 := "Not_Applicable" if fna_r_juex_l2_000020
+
+else := "Not_a_Finding" if r_juex_l2_000020
 
 else := "Open"
 
-detail_r_juex_l2_000020 := "JUEX-L2-000020: Not_a_Finding" if r_juex_l2_000020
+detail_r_juex_l2_000020 := "JUEX-L2-000020: Not_Applicable — user-facing access interface (declared.user_facing_interfaces empty) not configured: requirement not applicable" if fna_r_juex_l2_000020
+
+else := "JUEX-L2-000020: Not_a_Finding" if r_juex_l2_000020
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000020", concat(", ", missing_r_juex_l2_000020)]) if count(missing_r_juex_l2_000020) > 0
 
@@ -846,16 +924,29 @@ default r_juex_l2_000070 := false
 
 r_juex_l2_000070 if {
 	count(missing_r_juex_l2_000070) == 0
+	count(_decl_list("user_facing_interfaces")) > 0
 	every n in _decl_list("user_facing_interfaces") {
 		_endpoint_auth(n)
 	}
 }
 
-status_r_juex_l2_000070 := "Not_a_Finding" if r_juex_l2_000070
+default fna_r_juex_l2_000070 := false
+
+fna_r_juex_l2_000070 if {
+	_na_evidence
+	is_array(input.declared.user_facing_interfaces)
+	count(input.declared.user_facing_interfaces) == 0
+}
+
+status_r_juex_l2_000070 := "Not_Applicable" if fna_r_juex_l2_000070
+
+else := "Not_a_Finding" if r_juex_l2_000070
 
 else := "Open"
 
-detail_r_juex_l2_000070 := "JUEX-L2-000070: Not_a_Finding" if r_juex_l2_000070
+detail_r_juex_l2_000070 := "JUEX-L2-000070: Not_Applicable — user-facing access interface (declared.user_facing_interfaces empty) not configured: requirement not applicable" if fna_r_juex_l2_000070
+
+else := "JUEX-L2-000070: Not_a_Finding" if r_juex_l2_000070
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000070", concat(", ", missing_r_juex_l2_000070)]) if count(missing_r_juex_l2_000070) > 0
 
@@ -879,16 +970,29 @@ default r_juex_l2_000080 := false
 
 r_juex_l2_000080 if {
 	count(missing_r_juex_l2_000080) == 0
+	count(_decl_list("access_switch_stp_ports")) > 0
 	every n in _decl_list("access_switch_stp_ports") {
 		_stp_if_has(n, ["no-root-port"])
 	}
 }
 
-status_r_juex_l2_000080 := "Not_a_Finding" if r_juex_l2_000080
+default fna_r_juex_l2_000080 := false
+
+fna_r_juex_l2_000080 if {
+	_na_evidence
+	is_array(input.declared.access_switch_stp_ports)
+	count(input.declared.access_switch_stp_ports) == 0
+}
+
+status_r_juex_l2_000080 := "Not_Applicable" if fna_r_juex_l2_000080
+
+else := "Not_a_Finding" if r_juex_l2_000080
 
 else := "Open"
 
-detail_r_juex_l2_000080 := "JUEX-L2-000080: Not_a_Finding" if r_juex_l2_000080
+detail_r_juex_l2_000080 := "JUEX-L2-000080: Not_Applicable — STP port to an access-layer switch (declared.access_switch_stp_ports empty) not configured: requirement not applicable" if fna_r_juex_l2_000080
+
+else := "JUEX-L2-000080: Not_a_Finding" if r_juex_l2_000080
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000080", concat(", ", missing_r_juex_l2_000080)]) if count(missing_r_juex_l2_000080) > 0
 
@@ -947,16 +1051,29 @@ default r_juex_l2_000100 := false
 
 r_juex_l2_000100 if {
 	count(missing_r_juex_l2_000100) == 0
+	count(_decl_list("non_designated_stp_ports")) > 0
 	every n in _decl_list("non_designated_stp_ports") {
 		_stp_if_has(n, ["bpdu-timeout-action", "block"])
 	}
 }
 
-status_r_juex_l2_000100 := "Not_a_Finding" if r_juex_l2_000100
+default fna_r_juex_l2_000100 := false
+
+fna_r_juex_l2_000100 if {
+	_na_evidence
+	is_array(input.declared.non_designated_stp_ports)
+	count(input.declared.non_designated_stp_ports) == 0
+}
+
+status_r_juex_l2_000100 := "Not_Applicable" if fna_r_juex_l2_000100
+
+else := "Not_a_Finding" if r_juex_l2_000100
 
 else := "Open"
 
-detail_r_juex_l2_000100 := "JUEX-L2-000100: Not_a_Finding" if r_juex_l2_000100
+detail_r_juex_l2_000100 := "JUEX-L2-000100: Not_Applicable — non-designated STP port (declared.non_designated_stp_ports empty) not configured: requirement not applicable" if fna_r_juex_l2_000100
+
+else := "JUEX-L2-000100: Not_a_Finding" if r_juex_l2_000100
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000100", concat(", ", missing_r_juex_l2_000100)]) if count(missing_r_juex_l2_000100) > 0
 
@@ -1112,17 +1229,30 @@ default r_juex_l2_000150 := false
 
 r_juex_l2_000150 if {
 	count(missing_r_juex_l2_000150) == 0
+	count(_decl_list("user_facing_interfaces")) > 0
 	every n in _decl_list("user_facing_interfaces") {
 		_storm_ok(n)
 	}
 	input.attest.storm_control_thresholds_appropriate == true
 }
 
-status_r_juex_l2_000150 := "Not_a_Finding" if r_juex_l2_000150
+default fna_r_juex_l2_000150 := false
+
+fna_r_juex_l2_000150 if {
+	_na_evidence
+	is_array(input.declared.user_facing_interfaces)
+	count(input.declared.user_facing_interfaces) == 0
+}
+
+status_r_juex_l2_000150 := "Not_Applicable" if fna_r_juex_l2_000150
+
+else := "Not_a_Finding" if r_juex_l2_000150
 
 else := "Open"
 
-detail_r_juex_l2_000150 := "JUEX-L2-000150: Not_a_Finding" if r_juex_l2_000150
+detail_r_juex_l2_000150 := "JUEX-L2-000150: Not_Applicable — user-facing access interface (declared.user_facing_interfaces empty) not configured: requirement not applicable" if fna_r_juex_l2_000150
+
+else := "JUEX-L2-000150: Not_a_Finding" if r_juex_l2_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000150", concat(", ", missing_r_juex_l2_000150)]) if count(missing_r_juex_l2_000150) > 0
 
@@ -1181,21 +1311,27 @@ default r_juex_l2_000170 := false
 
 r_juex_l2_000170 if {
 	count(missing_r_juex_l2_000170) == 0
-	input.declared.stp_required == false
-}
-
-r_juex_l2_000170 if {
-	count(missing_r_juex_l2_000170) == 0
 	input.declared.stp_required == true
 	some p in ["rstp", "mstp"]
 	_set(["protocols", p])
 }
 
-status_r_juex_l2_000170 := "Not_a_Finding" if r_juex_l2_000170
+default fna_r_juex_l2_000170 := false
+
+fna_r_juex_l2_000170 if {
+	_na_evidence
+	input.declared.stp_required == false
+}
+
+status_r_juex_l2_000170 := "Not_Applicable" if fna_r_juex_l2_000170
+
+else := "Not_a_Finding" if r_juex_l2_000170
 
 else := "Open"
 
-detail_r_juex_l2_000170 := "JUEX-L2-000170: Not_a_Finding" if r_juex_l2_000170
+detail_r_juex_l2_000170 := "JUEX-L2-000170: Not_Applicable — STP (declared.stp_required false) not configured: requirement not applicable" if fna_r_juex_l2_000170
+
+else := "JUEX-L2-000170: Not_a_Finding" if r_juex_l2_000170
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000170", concat(", ", missing_r_juex_l2_000170)]) if count(missing_r_juex_l2_000170) > 0
 
@@ -1219,16 +1355,29 @@ default r_juex_l2_000180 := false
 
 r_juex_l2_000180 if {
 	count(missing_r_juex_l2_000180) == 0
+	count(_decl_list("fiber_interswitch_interfaces")) > 0
 	every n in _decl_list("fiber_interswitch_interfaces") {
 		_oam_or_lag(n)
 	}
 }
 
-status_r_juex_l2_000180 := "Not_a_Finding" if r_juex_l2_000180
+default fna_r_juex_l2_000180 := false
+
+fna_r_juex_l2_000180 if {
+	_na_evidence
+	is_array(input.declared.fiber_interswitch_interfaces)
+	count(input.declared.fiber_interswitch_interfaces) == 0
+}
+
+status_r_juex_l2_000180 := "Not_Applicable" if fna_r_juex_l2_000180
+
+else := "Not_a_Finding" if r_juex_l2_000180
 
 else := "Open"
 
-detail_r_juex_l2_000180 := "JUEX-L2-000180: Not_a_Finding" if r_juex_l2_000180
+detail_r_juex_l2_000180 := "JUEX-L2-000180: Not_Applicable — fiber interswitch link (declared.fiber_interswitch_interfaces empty) not configured: requirement not applicable" if fna_r_juex_l2_000180
+
+else := "JUEX-L2-000180: Not_a_Finding" if r_juex_l2_000180
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000180", concat(", ", missing_r_juex_l2_000180)]) if count(missing_r_juex_l2_000180) > 0
 
@@ -1284,6 +1433,7 @@ default r_juex_l2_000200 := false
 
 r_juex_l2_000200 if {
 	count(missing_r_juex_l2_000200) == 0
+	count(_decl_list("l2_control_vlans")) > 0
 	_full
 	every x in _access_units {
 		every m in _members(x[2]) {
@@ -1292,11 +1442,23 @@ r_juex_l2_000200 if {
 	}
 }
 
-status_r_juex_l2_000200 := "Not_a_Finding" if r_juex_l2_000200
+default fna_r_juex_l2_000200 := false
+
+fna_r_juex_l2_000200 if {
+	_na_evidence
+	is_array(input.declared.l2_control_vlans)
+	count(input.declared.l2_control_vlans) == 0
+}
+
+status_r_juex_l2_000200 := "Not_Applicable" if fna_r_juex_l2_000200
+
+else := "Not_a_Finding" if r_juex_l2_000200
 
 else := "Open"
 
-detail_r_juex_l2_000200 := "JUEX-L2-000200: Not_a_Finding" if r_juex_l2_000200
+detail_r_juex_l2_000200 := "JUEX-L2-000200: Not_Applicable — L2 control-traffic VLAN (declared.l2_control_vlans empty) not configured: requirement not applicable" if fna_r_juex_l2_000200
+
+else := "JUEX-L2-000200: Not_a_Finding" if r_juex_l2_000200
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000200", concat(", ", missing_r_juex_l2_000200)]) if count(missing_r_juex_l2_000200) > 0
 
@@ -1320,17 +1482,33 @@ default r_juex_l2_000210 := false
 
 r_juex_l2_000210 if {
 	count(missing_r_juex_l2_000210) == 0
+	count(_trunk_units) > 0
 	_full
 	every x in _trunk_units {
 		_trunk_default_ok(x)
 	}
 }
 
-status_r_juex_l2_000210 := "Not_a_Finding" if r_juex_l2_000210
+default fna_r_juex_l2_000210 := false
+
+fna_r_juex_l2_000210 if {
+	_na_evidence
+	is_array(_l2_ifaces)
+	every i in _l2_ifaces {
+		is_array(_units(i))
+	}
+	count(_trunk_units) == 0
+}
+
+status_r_juex_l2_000210 := "Not_Applicable" if fna_r_juex_l2_000210
+
+else := "Not_a_Finding" if r_juex_l2_000210
 
 else := "Open"
 
-detail_r_juex_l2_000210 := "JUEX-L2-000210: Not_a_Finding" if r_juex_l2_000210
+detail_r_juex_l2_000210 := "JUEX-L2-000210: Not_Applicable — trunk interface not configured: requirement not applicable" if fna_r_juex_l2_000210
+
+else := "JUEX-L2-000210: Not_a_Finding" if r_juex_l2_000210
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000210", concat(", ", missing_r_juex_l2_000210)]) if count(missing_r_juex_l2_000210) > 0
 
@@ -1388,16 +1566,29 @@ default r_juex_l2_000230 := false
 
 r_juex_l2_000230 if {
 	count(missing_r_juex_l2_000230) == 0
+	count(_decl_list("user_facing_interfaces")) > 0
 	every n in _decl_list("user_facing_interfaces") {
 		_no_trunk(n)
 	}
 }
 
-status_r_juex_l2_000230 := "Not_a_Finding" if r_juex_l2_000230
+default fna_r_juex_l2_000230 := false
+
+fna_r_juex_l2_000230 if {
+	_na_evidence
+	is_array(input.declared.user_facing_interfaces)
+	count(input.declared.user_facing_interfaces) == 0
+}
+
+status_r_juex_l2_000230 := "Not_Applicable" if fna_r_juex_l2_000230
+
+else := "Not_a_Finding" if r_juex_l2_000230
 
 else := "Open"
 
-detail_r_juex_l2_000230 := "JUEX-L2-000230: Not_a_Finding" if r_juex_l2_000230
+detail_r_juex_l2_000230 := "JUEX-L2-000230: Not_Applicable — user-facing access interface (declared.user_facing_interfaces empty) not configured: requirement not applicable" if fna_r_juex_l2_000230
+
+else := "JUEX-L2-000230: Not_a_Finding" if r_juex_l2_000230
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000230", concat(", ", missing_r_juex_l2_000230)]) if count(missing_r_juex_l2_000230) > 0
 

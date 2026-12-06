@@ -1245,8 +1245,17 @@ test_r_juni_nd_001120_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
-test_r_juni_nd_001120_pass_2 if {
-	juniper_router_ndm.core.status_r_juni_nd_001120 == "Not_a_Finding" with input as json.remove(green_fixture, ["config/snmp"])
+test_r_juni_nd_001120_feature_absent_1 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_001120 with input as json.remove(green_fixture, ["config/snmp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juni_nd_001120_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/snmp"])
+	juniper_router_ndm.core.status_r_juni_nd_001120 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_router_ndm.core.status_r_juni_nd_001120 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_router_ndm.core.status_r_juni_nd_001120 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juni_nd_001130_pass if {
@@ -1307,8 +1316,17 @@ test_r_juni_nd_001130_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
-test_r_juni_nd_001130_pass_2 if {
-	juniper_router_ndm.core.status_r_juni_nd_001130 == "Not_a_Finding" with input as json.remove(green_fixture, ["config/snmp"])
+test_r_juni_nd_001130_feature_absent_1 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_001130 with input as json.remove(green_fixture, ["config/snmp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juni_nd_001130_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/snmp"])
+	juniper_router_ndm.core.status_r_juni_nd_001130 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_router_ndm.core.status_r_juni_nd_001130 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_router_ndm.core.status_r_juni_nd_001130 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juni_nd_001140_pass if {
@@ -1748,30 +1766,56 @@ test_partial_fetch_passes_no_machine_rule if {
 	count(passed) == 0
 }
 
-test_differential_01_r_juni_nd_001030 if {
+# an empty tree reported as whole is not evidence that anything is absent
+test_empty_tree_reported_whole_passes_no_machine_rule if {
+	inp := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "ok"}})
+	fs := juniper_router_ndm.core.findings with input as inp
+	passed := [f.stig_id | some f in fs; f.check_type != "attestation"; f.status == "Not_a_Finding"; not f.stig_id in set()]
+	count(passed) == 0
+}
+
+# no feature-absent Not_Applicable on a partial fetch or on an empty tree reported as whole
+test_partial_or_empty_fetch_gives_no_feature_not_applicable if {
+	part := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "partial"}})
+	empty := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "ok"}})
+	fp := juniper_router_ndm.core.findings with input as part
+	fe := juniper_router_ndm.core.findings with input as empty
+	count([f | some f in fp; f.stig_id in {"JUNI-ND-001120", "JUNI-ND-001130"}; f.status == "Not_Applicable"]) == 0
+	count([f | some f in fe; f.stig_id in {"JUNI-ND-001120", "JUNI-ND-001130"}; f.status == "Not_Applicable"]) == 0
+}
+
+test_differential_01_r_juni_nd_001120 if {
+	juniper_router_ndm.core.status_r_juni_nd_001120 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/v3", "config/snmp/health-monitor"]), {"config": {"snmp": {"community": ["public"]}}})
+}
+
+test_differential_02_r_juni_nd_001130 if {
+	juniper_router_ndm.core.status_r_juni_nd_001130 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/v3", "config/snmp/health-monitor"]), {"config": {"snmp": {"community": {"name": "public"}}}})
+}
+
+test_differential_03_r_juni_nd_001030 if {
 	juniper_router_ndm.core.status_r_juni_nd_001030 == "Not_a_Finding" with input as json.remove(green_fixture, ["config/system/time-zone"])
 }
 
-test_differential_02_r_juni_nd_000990 if {
+test_differential_04_r_juni_nd_000990 if {
 	juniper_router_ndm.core.status_r_juni_nd_000990 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "error": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "error": [null]}], "structured-data": {}}]}}}})
 }
 
-test_differential_03_r_juni_nd_000990 if {
+test_differential_05_r_juni_nd_000990 if {
 	juniper_router_ndm.core.status_r_juni_nd_000990 == "Open" with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "authorization", "info": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "authorization", "info": [null]}], "structured-data": {}}]}}}})
 }
 
-test_differential_04_r_juni_nd_001360 if {
+test_differential_06_r_juni_nd_001360 if {
 	juniper_router_ndm.core.status_r_juni_nd_001360 == "Open" with input as object.union(green_fixture, {"config": {"system": {"authentication-order": ["tacplus", "radius"]}}})
 }
 
-test_differential_05_r_juni_nd_001130 if {
+test_differential_07_r_juni_nd_001130 if {
 	juniper_router_ndm.core.status_r_juni_nd_001130 == "Open" with input as object.union(green_fixture, {"collection_status": {"config": "partial"}})
 }
 
-test_differential_06_r_juni_nd_000150 if {
+test_differential_08_r_juni_nd_000150 if {
 	juniper_router_ndm.core.status_r_juni_nd_000150 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"login": {"retry-options": {"lockout-period": "15"}}}}})
 }
 
-test_differential_07_r_juni_nd_000710 if {
+test_differential_09_r_juni_nd_000710 if {
 	juniper_router_ndm.core.status_r_juni_nd_000710 == "Open" with input as object.union(green_fixture, {"config": {"system": {"login": {"class": [{"name": "sec-admin", "idle-timeout": 5, "permissions": ["all"], "deny-commands": "^clear (log|security log)|^rollback"}, {"name": "auditor", "idle-timeout": "6", "permissions": ["view-configuration"], "security-role": "audit-administrator"}]}}}})
 }

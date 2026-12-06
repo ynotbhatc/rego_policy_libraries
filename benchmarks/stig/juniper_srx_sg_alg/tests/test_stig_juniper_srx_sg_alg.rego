@@ -356,6 +356,18 @@ test_r_jusx_ag_000084_fail_2 if {
 	contains(f.detail, "check failed")
 }
 
+test_r_jusx_ag_000084_fail_3 if {
+	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000084 with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/1.0"}], "host-inbound-traffic": {"system-services": [{"name": "all"}]}}, {"name": "untrust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/0.0"}]}]}}}})
+	f.status == "Open"
+	contains(f.detail, "check failed")
+}
+
+test_r_jusx_ag_000084_fail_4 if {
+	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000084 with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/1.0"}], "host-inbound-traffic": {"system-services": {"name": "ntp"}}}, {"name": "untrust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/0.0"}]}]}}}})
+	f.status == "Open"
+	contains(f.detail, "check failed")
+}
+
 test_r_jusx_ag_000084_evidence_missing_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000084 with input as json.remove(green_fixture, ["config"])
 	f.status == "Open"
@@ -366,6 +378,10 @@ test_r_jusx_ag_000084_evidence_missing_2 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000084 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_jusx_ag_000084_pass_2 if {
+	juniper_srx_sg_alg.core.status_r_jusx_ag_000084 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/1.0"}], "host-inbound-traffic": {"system-services": [{"name": "all"}, {"name": "ntp", "except": [null]}]}}, {"name": "untrust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/0.0"}]}]}}}})
 }
 
 test_r_jusx_ag_000085_pass if {
@@ -706,6 +722,14 @@ test_r_jusx_ag_000150_evidence_missing_1 if {
 
 test_partial_fetch_passes_no_machine_rule if {
 	inp := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "partial"}})
+	fs := juniper_srx_sg_alg.core.findings with input as inp
+	passed := [f.stig_id | some f in fs; f.check_type != "attestation"; f.status == "Not_a_Finding"; not f.stig_id in set()]
+	count(passed) == 0
+}
+
+# an empty tree reported as whole is not evidence that anything is absent
+test_empty_tree_reported_whole_passes_no_machine_rule if {
+	inp := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "ok"}})
 	fs := juniper_srx_sg_alg.core.findings with input as inp
 	passed := [f.stig_id | some f in fs; f.check_type != "attestation"; f.status == "Not_a_Finding"; not f.stig_id in set()]
 	count(passed) == 0

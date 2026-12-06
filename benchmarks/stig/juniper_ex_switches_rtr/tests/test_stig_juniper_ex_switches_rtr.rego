@@ -3037,6 +3037,7 @@ green_fixture := {
 		"router_roles": [
 			"perimeter",
 			"pe",
+			"p",
 			"oobm_gateway",
 			"noc_inband",
 			"multicast_edge",
@@ -3314,6 +3315,19 @@ test_r_juex_rt_000020_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
+test_r_juex_rt_000020_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000020 with input as json.remove(green_fixture, ["config/protocols/bgp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000020_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/bgp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000020 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000020 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000020 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_juex_rt_000020_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000020 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EX_BGP_DISCARD", "EX_EXT_ACCEPT"], "export": ["EX_EXPORT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}, "inet6": {"unicast": {"prefix-limit": {"maximum": 100}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["EX_BGP_DISCARD", "EX_CUST1_IN"], "export": ["EX_EXPORT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 }
@@ -3362,6 +3376,19 @@ test_r_juex_rt_000030_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000030 with input as json.remove(green_fixture, ["declared/local_prefixes"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.local_prefixes")
+}
+
+test_r_juex_rt_000030_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000030 with input as json.remove(green_fixture, ["config/protocols/bgp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000030_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/bgp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000030 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000030 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000030 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000040_pass if {
@@ -3422,6 +3449,20 @@ test_r_juex_rt_000040_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.ce_bgp_neighbors")
 }
 
+test_r_juex_rt_000040_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000040 with input as object.union(green_fixture, {"declared": {"ce_bgp_neighbors": []}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000040_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"ce_bgp_neighbors": []}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000040 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000040 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000040 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000040 == "Open" with input as object.union(inp, {"declared": {"ce_bgp_neighbors": "x"}})
+}
+
 test_r_juex_rt_000050_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000050 == "Not_a_Finding" with input as green_fixture
 }
@@ -3466,6 +3507,19 @@ test_r_juex_rt_000050_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000050 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
 
+test_r_juex_rt_000050_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000050 with input as json.remove(green_fixture, ["config/protocols/bgp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000050_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/bgp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000050 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000050 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000050 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_juex_rt_000050_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000050 == "Not_a_Finding" with input as green_fixture
 }
@@ -3496,6 +3550,19 @@ test_r_juex_rt_000060_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000060 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000060_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000060 with input as json.remove(green_fixture, ["config/protocols/bgp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000060_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/bgp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000060 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000060 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000060 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000060_pass_2 if {
@@ -3536,6 +3603,19 @@ test_r_juex_rt_000070_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
+test_r_juex_rt_000070_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000070 with input as json.remove(green_fixture, ["config/protocols/msdp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000070_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/msdp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000070 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000070 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000070 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_juex_rt_000070_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000070 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/protocols/msdp/import"]), {"config": {"protocols": {"msdp": {"group": [{"name": "MSDP", "peer": [{"name": "192.0.2.251", "authentication-key": "$9$placeholder", "local-address": "192.0.2.250", "active-source-limit": {"maximum": 500}, "import": ["SA_IMPORT"]}]}]}}}})
 }
@@ -3572,6 +3652,19 @@ test_r_juex_rt_000080_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000080 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000080_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000080 with input as json.remove(green_fixture, ["config/protocols/msdp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000080_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/msdp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000080 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000080 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000080 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000090_pass if {
@@ -3612,6 +3705,19 @@ test_r_juex_rt_000090_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000090 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000090_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000090 with input as json.remove(green_fixture, ["config/protocols/msdp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000090_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/msdp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000090 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000090 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000090 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000090_pass_2 if {
@@ -3666,6 +3772,20 @@ test_r_juex_rt_000100_evidence_missing_3 if {
 
 test_r_juex_rt_000100_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000100 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
+}
+
+test_r_juex_rt_000100_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000100 with input as object.union(green_fixture, {"declared": {"ce_bgp_neighbors": []}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000100_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"ce_bgp_neighbors": []}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000100 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000100 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000100 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000100 == "Open" with input as object.union(inp, {"declared": {"ce_bgp_neighbors": "x"}})
 }
 
 test_r_juex_rt_000100_pass_2 if {
@@ -3844,11 +3964,33 @@ test_r_juex_rt_000140_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000140 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
 
-test_r_juex_rt_000140_pass_2 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000140 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"protocols": {"pim": {"disable": [null]}}}})
+test_r_juex_rt_000140_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000140 with input as json.remove(green_fixture, ["config/protocols/pim"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
 }
 
-test_r_juex_rt_000140_pass_3 if {
+test_r_juex_rt_000140_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/pim"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000140 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000140 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000140 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
+test_r_juex_rt_000140_feature_absent_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000140 with input as object.union(green_fixture, {"config": {"protocols": {"pim": {"disable": [null]}}}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000140_feature_absent_2_needs_evidence if {
+	inp := object.union(green_fixture, {"config": {"protocols": {"pim": {"disable": [null]}}}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000140 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000140 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000140 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
+test_r_juex_rt_000140_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000140 == "Not_a_Finding" with input as green_fixture
 }
 
@@ -3892,11 +4034,35 @@ test_r_juex_rt_000150_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.router_roles")
 }
 
-test_r_juex_rt_000150_pass_2 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000150 == "Not_a_Finding" with input as object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "oobm_gateway", "noc_inband"]}})
+test_r_juex_rt_000150_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000150 with input as object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "p", "oobm_gateway", "noc_inband"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
 }
 
-test_r_juex_rt_000150_pass_3 if {
+test_r_juex_rt_000150_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "p", "oobm_gateway", "noc_inband"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000150 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000150 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000150 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000150 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
+test_r_juex_rt_000150_feature_absent_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000150 with input as object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "oobm_gateway", "noc_inband"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000150_feature_absent_2_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "oobm_gateway", "noc_inband"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000150 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000150 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000150 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000150 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
+test_r_juex_rt_000150_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000150 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/routing-options/multicast/scope"]), {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "EX_BGP_DISCARD", "term": [{"name": "BOGONS", "from": {"route-filter-list": [{"name": "EX_BOGON4"}, {"name": "EX_BOGON6"}]}, "then": {"reject": [null]}}, {"name": "LOCAL", "from": {"route-filter-list": [{"name": "EX_LOCAL"}]}, "then": {"reject": [null]}}, {"name": "LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}]}, {"name": "EX_EXT_ACCEPT", "term": [{"name": "ALL", "then": {"accept": [null]}}]}, {"name": "EX_CUST1_IN", "term": [{"name": "ALLOW", "from": {"as-path": ["AS_CUST1"], "route-filter-list": [{"name": "EX_CUST1"}]}, "then": {"accept": [null]}}, {"name": "ELSE", "then": {"reject": [null]}}]}, {"name": "EX_EXPORT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "LOCAL", "from": {"route-filter-list": [{"name": "EX_LOCAL"}]}, "then": {"accept": [null]}}, {"name": "CUST1", "from": {"route-filter-list": [{"name": "EX_CUST1"}]}, "then": {"accept": [null]}}, {"name": "DEFAULT", "then": {"reject": [null]}}]}, {"name": "EX_IGP_EXPORT", "term": [{"name": "NO_STATIC", "then": {"reject": [null]}, "from": {"protocol": ["static"]}}, {"name": "NO_MGMT", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "192.0.2.128/26", "orlonger": [null]}]}}]}, {"name": "EX_MGMT_EXPORT", "term": [{"name": "MGMT", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "192.0.2.128/26", "orlonger": [null]}]}}, {"name": "DEFAULT", "then": {"reject": [null]}}]}, {"name": "SCOPE_POL", "term": [{"name": "1", "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}, "then": {"reject": [null]}}]}]}, "routing-options": {"multicast": {"scope-policy": ["SCOPE_POL"]}}}})
 }
 
@@ -3946,15 +4112,39 @@ test_r_juex_rt_000160_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.unused_interfaces")
 }
 
-test_r_juex_rt_000160_pass_2 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000160 == "Not_a_Finding" with input as object.union(green_fixture, {"declared": {"unused_interfaces": []}})
+test_r_juex_rt_000160_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000160 with input as object.union(green_fixture, {"declared": {"unused_interfaces": []}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
 }
 
-test_r_juex_rt_000160_pass_3 if {
+test_r_juex_rt_000160_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"unused_interfaces": []}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000160 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000160 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000160 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000160 == "Open" with input as object.union(inp, {"declared": {"unused_interfaces": "x"}})
+}
+
+test_r_juex_rt_000160_feature_absent_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000160 with input as object.union(green_fixture, {"declared": {"unused_interfaces": []}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000160_feature_absent_2_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"unused_interfaces": []}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000160 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000160 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000160 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000160 == "Open" with input as object.union(inp, {"declared": {"unused_interfaces": "x"}})
+}
+
+test_r_juex_rt_000160_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000160 == "Not_a_Finding" with input as object.union(green_fixture, {"declared": {"unused_interfaces": ["ge-0/0/9"]}})
 }
 
-test_r_juex_rt_000160_pass_4 if {
+test_r_juex_rt_000160_pass_3 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000160 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"interfaces": {"interface-range": [{"name": "R", "member-range": [{"name": "ge-0/0/5", "end-range": "ge-0/0/10"}], "disable": [null]}]}}, "declared": {"unused_interfaces": ["ge-0/0/9"]}})
 }
 
@@ -4026,11 +4216,35 @@ test_r_juex_rt_000170_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
 
-test_r_juex_rt_000170_pass_2 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Not_a_Finding" with input as object.union(green_fixture, {"declared": {"gateway_interfaces": []}})
+test_r_juex_rt_000170_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000170 with input as object.union(green_fixture, {"declared": {"gateway_interfaces": []}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
 }
 
-test_r_juex_rt_000170_pass_3 if {
+test_r_juex_rt_000170_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"gateway_interfaces": []}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Open" with input as object.union(inp, {"declared": {"gateway_interfaces": "x"}})
+}
+
+test_r_juex_rt_000170_feature_absent_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000170 with input as object.union(green_fixture, {"declared": {"gateway_interfaces": []}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000170_feature_absent_2_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"gateway_interfaces": []}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Open" with input as object.union(inp, {"declared": {"gateway_interfaces": "x"}})
+}
+
+test_r_juex_rt_000170_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Not_a_Finding" with input as green_fixture
 }
 
@@ -4190,15 +4404,39 @@ test_r_juex_rt_000200_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
 
-test_r_juex_rt_000200_pass_2 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Not_a_Finding" with input as object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "noc_inband", "multicast_edge"]}})
+test_r_juex_rt_000200_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000200 with input as object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "p", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
 }
 
-test_r_juex_rt_000200_pass_3 if {
+test_r_juex_rt_000200_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "p", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
+test_r_juex_rt_000200_feature_absent_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000200 with input as object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000200_feature_absent_2_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
+test_r_juex_rt_000200_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"management-instance": [null]}, "routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}, "interface-mac-limit": {"limit": 1000}}, "pim-snooping": [null], "igmp-snooping": {"vlan": [{"name": "all"}]}}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}, {"name": "mgmt_junos"}]}}, "declared": {"oobm_interfaces": ["me0.0"]}})
 }
 
-test_r_juex_rt_000200_pass_4 if {
+test_r_juex_rt_000200_pass_3 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Not_a_Finding" with input as green_fixture
 }
 
@@ -4264,6 +4502,20 @@ test_r_juex_rt_000210_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000210 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
 
+test_r_juex_rt_000210_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000210 with input as object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "p", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000210_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "p", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000210 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000210 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000210 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000210 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
 test_r_juex_rt_000210_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000210 == "Not_a_Finding" with input as green_fixture
 }
@@ -4302,8 +4554,30 @@ test_r_juex_rt_000220_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
-test_r_juex_rt_000220_pass_2 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000220 == "Not_a_Finding" with input as json.remove(green_fixture, ["config/protocols/pim/rp/local"])
+test_r_juex_rt_000220_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000220 with input as json.remove(green_fixture, ["config/protocols/pim"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000220_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/pim"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000220 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000220 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000220 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
+test_r_juex_rt_000220_feature_absent_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000220 with input as json.remove(green_fixture, ["config/protocols/pim/rp/local"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000220_feature_absent_2_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/pim/rp/local"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000220 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000220 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000220 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000230_pass if {
@@ -4338,6 +4612,19 @@ test_r_juex_rt_000230_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000230 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000230_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000230 with input as json.remove(green_fixture, ["config/protocols/pim"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000230_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/pim"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000230 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000230 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000230 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000230_pass_2 if {
@@ -4546,6 +4833,19 @@ test_r_juex_rt_000290_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
+test_r_juex_rt_000290_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000290 with input as object.union(json.remove(green_fixture, ["config/protocols/bgp", "config/protocols/ospf", "config/protocols/ldp"]), {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}, "interface-mac-limit": {"limit": 1000}}, "pim-snooping": [null], "igmp-snooping": {"vlan": [{"name": "all"}]}}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {}}]}}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000290_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/protocols/bgp", "config/protocols/ospf", "config/protocols/ldp"]), {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}, "interface-mac-limit": {"limit": 1000}}, "pim-snooping": [null], "igmp-snooping": {"vlan": [{"name": "all"}]}}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {}}]}}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000290 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000290 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000290 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_juex_rt_000290_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000290 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EX_BGP_DISCARD", "EX_EXT_ACCEPT"], "export": ["EX_EXPORT"], "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}], "ipsec-sa": "OSPF_SA"}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["EX_BGP_DISCARD", "EX_CUST1_IN"], "export": ["EX_EXPORT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 }
@@ -4590,6 +4890,19 @@ test_r_juex_rt_000300_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
+test_r_juex_rt_000300_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000300 with input as object.union(json.remove(green_fixture, ["config/protocols/bgp", "config/protocols/ospf", "config/protocols/ldp"]), {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}, "interface-mac-limit": {"limit": 1000}}, "pim-snooping": [null], "igmp-snooping": {"vlan": [{"name": "all"}]}}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {}}]}}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000300_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/protocols/bgp", "config/protocols/ospf", "config/protocols/ldp"]), {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}, "interface-mac-limit": {"limit": 1000}}, "pim-snooping": [null], "igmp-snooping": {"vlan": [{"name": "all"}]}}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {}}]}}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000300 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000300 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000300 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_juex_rt_000300_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000300 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EX_BGP_DISCARD", "EX_EXT_ACCEPT"], "export": ["EX_EXPORT"], "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}], "ipsec-sa": "OSPF_SA"}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["EX_BGP_DISCARD", "EX_CUST1_IN"], "export": ["EX_EXPORT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 }
@@ -4626,6 +4939,19 @@ test_r_juex_rt_000310_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000310 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000310_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000310 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}]}}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000310_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}]}}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000310 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000310 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000310 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000310_pass_2 if {
@@ -4666,6 +4992,32 @@ test_r_juex_rt_000320_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_rt_000320_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000320 with input as json.remove(green_fixture, ["config/protocols/rsvp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000320_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/rsvp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000320 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000320 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000320 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
+test_r_juex_rt_000320_feature_absent_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000320 with input as json.remove(green_fixture, ["config/protocols/rsvp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000320_feature_absent_2_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/rsvp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000320 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000320 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000320 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_juex_rt_000320_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000320 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"version": "14.1X53-D47"}})
 }
@@ -4675,10 +5027,6 @@ test_r_juex_rt_000320_pass_3 if {
 }
 
 test_r_juex_rt_000320_pass_4 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000320 == "Not_a_Finding" with input as json.remove(green_fixture, ["config/protocols/rsvp"])
-}
-
-test_r_juex_rt_000320_pass_5 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000320 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"protocols": {"rsvp": {"interface": [{"name": "ge-0/1/0.0", "aggregate": [null], "reliable": [null], "no-reliable": [null]}]}}}, "attest": {"rsvp_reliable_delivery_not_required": true}})
 }
 
@@ -4714,6 +5062,19 @@ test_r_juex_rt_000330_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000330 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000330_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000330 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}]}}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000330_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}]}}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000330 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000330 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000330 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000340_pass if {
@@ -4762,8 +5123,32 @@ test_r_juex_rt_000340_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.router_roles")
 }
 
-test_r_juex_rt_000340_pass_2 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000340 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter"]}})
+test_r_juex_rt_000340_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000340 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000340_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000340 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000340 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000340 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000340 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
+test_r_juex_rt_000340_feature_absent_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000340 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000340_feature_absent_2_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000340 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000340 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000340 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000340 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
 }
 
 test_r_juex_rt_000350_pass if {
@@ -4812,6 +5197,20 @@ test_r_juex_rt_000350_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.router_roles")
 }
 
+test_r_juex_rt_000350_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000350 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000350_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000350 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000350 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000350 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000350 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
 test_r_juex_rt_000360_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000360 == "Not_a_Finding" with input as green_fixture
 }
@@ -4844,6 +5243,20 @@ test_r_juex_rt_000360_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000360 with input as json.remove(green_fixture, ["declared/router_roles"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.router_roles")
+}
+
+test_r_juex_rt_000360_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000360 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000360_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000360 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000360 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000360 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000360 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
 }
 
 test_r_juex_rt_000360_pass_2 if {
@@ -5234,12 +5647,36 @@ test_r_juex_rt_000440_evidence_missing_4 if {
 	contains(f.detail, "evidence missing — declared.core_prefixes")
 }
 
-test_r_juex_rt_000440_pass_2 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000440 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "EX_BOGONS4"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"], "destination-address": [{"name": "198.51.100.2/32"}]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_UNREACH", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["unreachable"]}}, {"name": "BLOCK_MASK_REPLY", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-reply"]}}, {"name": "BLOCK_UDP_MGT", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap", "2055", "9995", "9996"]}}, {"name": "BLOCK_TCP_MGT", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh", "tacacs"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "ECHO", "from": {"protocol": ["icmp"], "icmp-type": ["echo-request"]}, "then": {"accept": [null]}}, {"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"], "destination-prefix-list": [{"name": "NOC"}]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"], "destination-prefix-list": [{"name": "NOC"}]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EX_PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "MSDP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.251/32"}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "BGP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}, {"name": "192.0.2.66/32"}, {"name": "192.0.2.252/32"}], "protocol": ["tcp"], "port": ["bgp"]}}, {"name": "IGP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}], "protocol": ["ospf", "pim"]}}, {"name": "LDP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.252/32"}], "protocol": ["tcp", "udp"], "port": ["ldp"]}}, {"name": "SSH", "then": {"policer": "OTHER_POL", "accept": [null]}, "from": {"source-prefix-list": [{"name": "OOBM"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ICMP", "then": {"policer": "OTHER_POL", "accept": [null]}, "from": {"source-prefix-list": [{"name": "OOBM"}], "protocol": ["icmp"]}}, {"name": "DEFAULT", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
+test_r_juex_rt_000440_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000440 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
 }
 
-test_r_juex_rt_000440_pass_3 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000440 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter"]}})
+test_r_juex_rt_000440_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000440 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000440 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000440 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000440 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
+test_r_juex_rt_000440_feature_absent_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000440 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000440_feature_absent_2_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000440 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000440 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000440 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000440 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
+test_r_juex_rt_000440_pass_2 if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000440 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "EX_BOGONS4"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"], "destination-address": [{"name": "198.51.100.2/32"}]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_UNREACH", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["unreachable"]}}, {"name": "BLOCK_MASK_REPLY", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-reply"]}}, {"name": "BLOCK_UDP_MGT", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap", "2055", "9995", "9996"]}}, {"name": "BLOCK_TCP_MGT", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh", "tacacs"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "ECHO", "from": {"protocol": ["icmp"], "icmp-type": ["echo-request"]}, "then": {"accept": [null]}}, {"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"], "destination-prefix-list": [{"name": "NOC"}]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"], "destination-prefix-list": [{"name": "NOC"}]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EX_PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "MSDP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.251/32"}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "BGP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}, {"name": "192.0.2.66/32"}, {"name": "192.0.2.252/32"}], "protocol": ["tcp"], "port": ["bgp"]}}, {"name": "IGP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}], "protocol": ["ospf", "pim"]}}, {"name": "LDP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.252/32"}], "protocol": ["tcp", "udp"], "port": ["ldp"]}}, {"name": "SSH", "then": {"policer": "OTHER_POL", "accept": [null]}, "from": {"source-prefix-list": [{"name": "OOBM"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ICMP", "then": {"policer": "OTHER_POL", "accept": [null]}, "from": {"source-prefix-list": [{"name": "OOBM"}], "protocol": ["icmp"]}}, {"name": "DEFAULT", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 }
 
 test_r_juex_rt_000450_pass if {
@@ -5280,6 +5717,20 @@ test_r_juex_rt_000450_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000450 with input as json.remove(green_fixture, ["declared/ce_facing_interfaces"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.ce_facing_interfaces")
+}
+
+test_r_juex_rt_000450_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000450 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000450_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000450 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000450 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000450 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000450 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
 }
 
 test_r_juex_rt_000450_pass_2 if {
@@ -5330,15 +5781,39 @@ test_r_juex_rt_000460_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
 
-test_r_juex_rt_000460_pass_2 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Not_a_Finding" with input as object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "noc_inband", "multicast_edge"]}})
+test_r_juex_rt_000460_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000460 with input as object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "p", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
 }
 
-test_r_juex_rt_000460_pass_3 if {
+test_r_juex_rt_000460_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "p", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
+test_r_juex_rt_000460_feature_absent_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000460 with input as object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000460_feature_absent_2_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
+test_r_juex_rt_000460_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Not_a_Finding" with input as object.union(green_fixture, {"declared": {"oobm_transport": "dedicated_circuit"}, "attest": {"oobm_transport_dedicated_or_mpls_vpn": true}})
 }
 
-test_r_juex_rt_000460_pass_4 if {
+test_r_juex_rt_000460_pass_3 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Not_a_Finding" with input as green_fixture
 }
 
@@ -5392,6 +5867,20 @@ test_r_juex_rt_000470_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000470 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
 
+test_r_juex_rt_000470_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000470 with input as object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "p", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000470_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "p", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000470 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000470 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000470 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000470 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
 test_r_juex_rt_000470_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000470 == "Not_a_Finding" with input as green_fixture
 }
@@ -5432,6 +5921,20 @@ test_r_juex_rt_000480_evidence_missing_2 if {
 
 test_r_juex_rt_000480_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000480 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
+}
+
+test_r_juex_rt_000480_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000480 with input as object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "p", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000480_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"router_roles": ["perimeter", "pe", "p", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000480 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000480 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000480 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000480 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
 }
 
 test_r_juex_rt_000480_pass_2 if {
@@ -5624,8 +6127,32 @@ test_r_juex_rt_000520_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.ce_facing_interfaces")
 }
 
-test_r_juex_rt_000520_pass_2 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000520 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter"]}})
+test_r_juex_rt_000520_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000520 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000520_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000520 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000520 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000520 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000520 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
+test_r_juex_rt_000520_feature_absent_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000520 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000520_feature_absent_2_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000520 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000520 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000520 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000520 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
 }
 
 test_r_juex_rt_000530_pass if {
@@ -5672,6 +6199,19 @@ test_r_juex_rt_000530_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000530 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000530_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000530 with input as object.union(json.remove(green_fixture, ["config/protocols/bgp", "config/protocols/ospf", "config/protocols/ldp"]), {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}, "interface-mac-limit": {"limit": 1000}}, "pim-snooping": [null], "igmp-snooping": {"vlan": [{"name": "all"}]}}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {}}]}}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000530_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/protocols/bgp", "config/protocols/ospf", "config/protocols/ldp"]), {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}, "interface-mac-limit": {"limit": 1000}}, "pim-snooping": [null], "igmp-snooping": {"vlan": [{"name": "all"}]}}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {}}]}}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000530 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000530 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000530 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000530_pass_2 if {
@@ -5780,6 +6320,19 @@ test_r_juex_rt_000560_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
+test_r_juex_rt_000560_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000560 with input as object.union(json.remove(green_fixture, ["config/protocols/l2circuit"]), {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}]}}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000560_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/protocols/l2circuit"]), {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}]}}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000560 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000560 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000560 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_juex_rt_000570_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000570 == "Not_a_Finding" with input as green_fixture
 }
@@ -5800,6 +6353,19 @@ test_r_juex_rt_000570_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000570 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000570_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000570 with input as json.remove(green_fixture, ["config/protocols/msdp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000570_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/msdp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000570 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000570 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000570 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000570_pass_2 if {
@@ -6108,6 +6674,19 @@ test_r_juex_rt_000650_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
+test_r_juex_rt_000650_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000650 with input as json.remove(green_fixture, ["config/protocols/bgp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000650_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/bgp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000650 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000650 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000650 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_juex_rt_000650_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000650 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EX_BGP_DISCARD", "EX_EXT_ACCEPT"], "export": ["EX_EXPORT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"accepted-prefix-limit": {"maximum": "500"}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["EX_BGP_DISCARD", "EX_CUST1_IN"], "export": ["EX_EXPORT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 }
@@ -6150,6 +6729,19 @@ test_r_juex_rt_000660_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000660 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
 }
 
+test_r_juex_rt_000660_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000660 with input as json.remove(green_fixture, ["config/protocols/bgp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000660_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/bgp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000660 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000660 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000660 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_juex_rt_000660_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000660 == "Not_a_Finding" with input as green_fixture
 }
@@ -6180,6 +6772,19 @@ test_r_juex_rt_000670_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000670 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000670_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000670 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}]}}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000670_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}]}}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000670 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000670 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000670 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000670_pass_2 if {
@@ -6220,8 +6825,30 @@ test_r_juex_rt_000680_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
-test_r_juex_rt_000680_pass_2 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000680 == "Not_a_Finding" with input as json.remove(green_fixture, ["config/protocols/pim/rp/local"])
+test_r_juex_rt_000680_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000680 with input as json.remove(green_fixture, ["config/protocols/pim"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000680_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/pim"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000680 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000680 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000680 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
+test_r_juex_rt_000680_feature_absent_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000680 with input as json.remove(green_fixture, ["config/protocols/pim/rp/local"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000680_feature_absent_2_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/pim/rp/local"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000680 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000680 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000680 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000690_pass if {
@@ -6256,6 +6883,19 @@ test_r_juex_rt_000690_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000690 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000690_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000690 with input as json.remove(green_fixture, ["config/protocols/pim"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000690_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/pim"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000690 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000690 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000690 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000700_pass if {
@@ -6298,6 +6938,19 @@ test_r_juex_rt_000700_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
+test_r_juex_rt_000700_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000700 with input as json.remove(green_fixture, ["config/protocols/pim", "config/protocols/igmp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000700_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/pim", "config/protocols/igmp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000700 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000700 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000700 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_juex_rt_000710_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000710 == "Not_a_Finding" with input as green_fixture
 }
@@ -6330,6 +6983,19 @@ test_r_juex_rt_000710_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000710 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000710_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000710 with input as json.remove(green_fixture, ["config/protocols/pim"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000710_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/pim"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000710 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000710 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000710 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000720_pass if {
@@ -6370,6 +7036,19 @@ test_r_juex_rt_000720_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000720 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000720_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000720 with input as json.remove(green_fixture, ["config/protocols/bgp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000720_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/bgp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000720 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000720 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000720 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000720_pass_2 if {
@@ -6680,6 +7359,19 @@ test_r_juex_rt_000780_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000780 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"multicast_asm": true}})
 }
 
+test_r_juex_rt_000780_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000780 with input as json.remove(green_fixture, ["config/protocols/pim", "config/protocols/igmp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000780_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/pim", "config/protocols/igmp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000780 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000780 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000780 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_juex_rt_000780_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000780 == "Not_a_Finding" with input as green_fixture
 }
@@ -6714,6 +7406,19 @@ test_r_juex_rt_000790_evidence_missing_2 if {
 
 test_r_juex_rt_000790_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000790 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"multicast_asm": true}})
+}
+
+test_r_juex_rt_000790_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000790 with input as json.remove(green_fixture, ["config/protocols/pim", "config/protocols/igmp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000790_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/pim", "config/protocols/igmp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000790 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000790 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000790 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000790_pass_2 if {
@@ -6754,8 +7459,30 @@ test_r_juex_rt_000800_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
-test_r_juex_rt_000800_pass_2 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000800 == "Not_a_Finding" with input as json.remove(green_fixture, ["config/protocols/msdp"])
+test_r_juex_rt_000800_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000800 with input as json.remove(green_fixture, ["config/protocols/msdp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000800_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/msdp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000800 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000800 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000800 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
+test_r_juex_rt_000800_feature_absent_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000800 with input as json.remove(green_fixture, ["config/protocols/msdp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000800_feature_absent_2_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/msdp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000800 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000800 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000800 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000810_pass if {
@@ -7168,6 +7895,19 @@ test_r_juex_rt_000880_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
+test_r_juex_rt_000880_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000880 with input as json.remove(green_fixture, ["config/protocols/bgp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000880_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/bgp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000880 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000880 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000880 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_juex_rt_000880_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000880 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EX_BGP_DISCARD", "EX_EXT_ACCEPT"], "export": ["EX_EXPORT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["EX_BGP_DISCARD", "EX_CUST1_IN"], "export": ["EX_EXPORT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}], "local-interface": "lo0.0"}]}}}})
 }
@@ -7198,6 +7938,19 @@ test_r_juex_rt_000890_evidence_missing_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000890 with input as json.remove(green_fixture, ["config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_rt_000890_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000890 with input as json.remove(green_fixture, ["config/protocols/ldp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000890_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/ldp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000890 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000890 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000890 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000890_pass_2 if {
@@ -7238,6 +7991,19 @@ test_r_juex_rt_000900_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
+test_r_juex_rt_000900_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000900 with input as json.remove(green_fixture, ["config/protocols/ldp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000900_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/ldp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000900 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000900 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000900 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_juex_rt_000910_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000910 == "Not_a_Finding" with input as green_fixture
 }
@@ -7264,6 +8030,19 @@ test_r_juex_rt_000910_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000910 with input as json.remove(green_fixture, ["collection_status/config"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — collection_status.config")
+}
+
+test_r_juex_rt_000910_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000910 with input as json.remove(green_fixture, ["config/protocols/mpls"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000910_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/mpls"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000910 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000910 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000910 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000920_pass if {
@@ -7318,15 +8097,39 @@ test_r_juex_rt_000920_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.vrf_plan")
 }
 
-test_r_juex_rt_000920_pass_2 if {
-	juniper_ex_switches_rtr.core.status_r_juex_rt_000920 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter"]}})
+test_r_juex_rt_000920_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000920 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
 }
 
-test_r_juex_rt_000920_pass_3 if {
+test_r_juex_rt_000920_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000920 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000920 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000920 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000920 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
+test_r_juex_rt_000920_feature_absent_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000920 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000920_feature_absent_2_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000920 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000920 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000920 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000920 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
+test_r_juex_rt_000920_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000920 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}, "interface-mac-limit": {"limit": 1000}}, "pim-snooping": [null], "igmp-snooping": {"vlan": [{"name": "all"}]}}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}, {"name": "mgmt_junos", "routing-options": {"static": {"route": [{"name": "0.0.0.0/0"}]}}}]}}})
 }
 
-test_r_juex_rt_000920_pass_4 if {
+test_r_juex_rt_000920_pass_3 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000920 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}, "interface-mac-limit": {"limit": 1000}}, "pim-snooping": [null], "igmp-snooping": {"vlan": [{"name": "all"}]}}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}, {"name": "FBF", "instance-type": "forwarding"}]}}})
 }
 
@@ -7370,6 +8173,20 @@ test_r_juex_rt_000930_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.vrf_plan")
 }
 
+test_r_juex_rt_000930_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000930 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000930_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000930 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000930 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000930 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000930 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
 test_r_juex_rt_000930_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000930 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"import": "target:64500:1", "export": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}, "interface-mac-limit": {"limit": 1000}}, "pim-snooping": [null], "igmp-snooping": {"vlan": [{"name": "all"}]}}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}]}}})
 }
@@ -7406,6 +8223,20 @@ test_r_juex_rt_000940_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000940 with input as json.remove(green_fixture, ["declared/vrf_plan"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.vrf_plan")
+}
+
+test_r_juex_rt_000940_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000940 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000940_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000940 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000940 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000940 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000940 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
 }
 
 test_r_juex_rt_000950_pass if {
@@ -7460,6 +8291,20 @@ test_r_juex_rt_000950_evidence_missing_4 if {
 	contains(f.detail, "evidence missing — declared.l2circuit_plan")
 }
 
+test_r_juex_rt_000950_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000950 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000950_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000950 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000950 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000950 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000950 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
+}
+
 test_r_juex_rt_000960_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000960 == "Not_a_Finding" with input as green_fixture
 }
@@ -7498,6 +8343,20 @@ test_r_juex_rt_000960_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000960 with input as json.remove(green_fixture, ["declared/vrf_plan"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.vrf_plan")
+}
+
+test_r_juex_rt_000960_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000960 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000960_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000960 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000960 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000960 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000960 == "Open" with input as object.union(inp, {"declared": {"router_roles": "x"}})
 }
 
 test_r_juex_rt_000970_pass if {
@@ -7548,6 +8407,19 @@ test_r_juex_rt_000980_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
+test_r_juex_rt_000980_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000980 with input as json.remove(green_fixture, ["config/protocols/msdp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000980_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/msdp"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000980 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000980 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000980 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+}
+
 test_r_juex_rt_000980_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000980 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"protocols": {"msdp": {"group": [{"name": "MSDP", "peer": [{"name": "192.0.2.251", "authentication-key": "$9$placeholder", "active-source-limit": {"maximum": 500}}]}], "local-address": "192.0.2.250"}}}})
 }
@@ -7588,6 +8460,19 @@ test_r_juex_rt_000990_evidence_missing_2 if {
 
 test_r_juex_rt_000990_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000990 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}})
+}
+
+test_r_juex_rt_000990_feature_absent_1 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000990 with input as json.remove(green_fixture, ["config/protocols/router-advertisement"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_rt_000990_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/protocols/router-advertisement"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000990 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000990 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000990 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_rt_000990_pass_2 if {
@@ -7699,6 +8584,24 @@ test_partial_fetch_passes_no_machine_rule if {
 	fs := juniper_ex_switches_rtr.core.findings with input as inp
 	passed := [f.stig_id | some f in fs; f.check_type != "attestation"; f.status == "Not_a_Finding"; not f.stig_id in set()]
 	count(passed) == 0
+}
+
+# an empty tree reported as whole is not evidence that anything is absent
+test_empty_tree_reported_whole_passes_no_machine_rule if {
+	inp := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "ok"}})
+	fs := juniper_ex_switches_rtr.core.findings with input as inp
+	passed := [f.stig_id | some f in fs; f.check_type != "attestation"; f.status == "Not_a_Finding"; not f.stig_id in set()]
+	count(passed) == 0
+}
+
+# no feature-absent Not_Applicable on a partial fetch or on an empty tree reported as whole
+test_partial_or_empty_fetch_gives_no_feature_not_applicable if {
+	part := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "partial"}})
+	empty := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "ok"}})
+	fp := juniper_ex_switches_rtr.core.findings with input as part
+	fe := juniper_ex_switches_rtr.core.findings with input as empty
+	count([f | some f in fp; f.stig_id in {"JUEX-RT-000020", "JUEX-RT-000030", "JUEX-RT-000040", "JUEX-RT-000050", "JUEX-RT-000060", "JUEX-RT-000070", "JUEX-RT-000080", "JUEX-RT-000090", "JUEX-RT-000100", "JUEX-RT-000140", "JUEX-RT-000150", "JUEX-RT-000160", "JUEX-RT-000170", "JUEX-RT-000200", "JUEX-RT-000210", "JUEX-RT-000220", "JUEX-RT-000230", "JUEX-RT-000290", "JUEX-RT-000300", "JUEX-RT-000310", "JUEX-RT-000320", "JUEX-RT-000330", "JUEX-RT-000340", "JUEX-RT-000350", "JUEX-RT-000360", "JUEX-RT-000440", "JUEX-RT-000450", "JUEX-RT-000460", "JUEX-RT-000470", "JUEX-RT-000480", "JUEX-RT-000520", "JUEX-RT-000530", "JUEX-RT-000560", "JUEX-RT-000570", "JUEX-RT-000650", "JUEX-RT-000660", "JUEX-RT-000670", "JUEX-RT-000680", "JUEX-RT-000690", "JUEX-RT-000700", "JUEX-RT-000710", "JUEX-RT-000720", "JUEX-RT-000780", "JUEX-RT-000790", "JUEX-RT-000800", "JUEX-RT-000880", "JUEX-RT-000890", "JUEX-RT-000900", "JUEX-RT-000910", "JUEX-RT-000920", "JUEX-RT-000930", "JUEX-RT-000940", "JUEX-RT-000950", "JUEX-RT-000960", "JUEX-RT-000980", "JUEX-RT-000990"}; f.status == "Not_Applicable"]) == 0
+	count([f | some f in fe; f.stig_id in {"JUEX-RT-000020", "JUEX-RT-000030", "JUEX-RT-000040", "JUEX-RT-000050", "JUEX-RT-000060", "JUEX-RT-000070", "JUEX-RT-000080", "JUEX-RT-000090", "JUEX-RT-000100", "JUEX-RT-000140", "JUEX-RT-000150", "JUEX-RT-000160", "JUEX-RT-000170", "JUEX-RT-000200", "JUEX-RT-000210", "JUEX-RT-000220", "JUEX-RT-000230", "JUEX-RT-000290", "JUEX-RT-000300", "JUEX-RT-000310", "JUEX-RT-000320", "JUEX-RT-000330", "JUEX-RT-000340", "JUEX-RT-000350", "JUEX-RT-000360", "JUEX-RT-000440", "JUEX-RT-000450", "JUEX-RT-000460", "JUEX-RT-000470", "JUEX-RT-000480", "JUEX-RT-000520", "JUEX-RT-000530", "JUEX-RT-000560", "JUEX-RT-000570", "JUEX-RT-000650", "JUEX-RT-000660", "JUEX-RT-000670", "JUEX-RT-000680", "JUEX-RT-000690", "JUEX-RT-000700", "JUEX-RT-000710", "JUEX-RT-000720", "JUEX-RT-000780", "JUEX-RT-000790", "JUEX-RT-000800", "JUEX-RT-000880", "JUEX-RT-000890", "JUEX-RT-000900", "JUEX-RT-000910", "JUEX-RT-000920", "JUEX-RT-000930", "JUEX-RT-000940", "JUEX-RT-000950", "JUEX-RT-000960", "JUEX-RT-000980", "JUEX-RT-000990"}; f.status == "Not_Applicable"]) == 0
 }
 
 test_differential_01_r_juex_rt_000010 if {
@@ -7819,4 +8722,16 @@ test_differential_29_r_juex_rt_000010 if {
 
 test_differential_30_r_juex_rt_000750 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000750 == "Open" with input as object.union(green_fixture, {"config": {"protocols": {"lldp": {"interface": [{"name": "ge-0/0/0"}]}}}, "declared": {"external_interfaces": "ge-0/0/0.0"}})
+}
+
+test_differential_31_r_juex_rt_000700 if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000700 == "Open" with input as object.union(json.remove(green_fixture, ["config/protocols/pim", "config/protocols/igmp/interface"]), {"config": {"protocols": {"igmp": {"interface": {"name": "ge-0/1/0.0"}}}}})
+}
+
+test_differential_32_r_juex_rt_000570 if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000570 == "Open" with input as object.union(json.remove(green_fixture, ["config/protocols/msdp/group"]), {"config": {"protocols": {"msdp": {"group": {"name": "x"}}}}})
+}
+
+test_differential_33_r_juex_rt_000560 if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000560 == "Open" with input as object.union(json.remove(green_fixture, ["config/protocols/l2circuit/neighbor"]), {"config": {"protocols": {"l2circuit": {"neighbor": {"name": "192.0.2.252"}}}, "routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}]}}})
 }

@@ -16,7 +16,7 @@ Interface ranges (interfaces.interface-range[]) count as interfaces; a declared 
 (member[] names; collectors expand member-range into member names).
 """
 import copy
-from gen_juniper_lib import A, C, D, FULL, Fx, M, MA, S, seq, spec
+from gen_juniper_lib import A, C, D, FULL, Fx, M, MA, NA_FEATURE, S, seq, spec
 
 L2_HELPERS = r'''
 # ── layer 2 ────────────────────────────────────────────────────────────────────────────────────
@@ -437,6 +437,31 @@ def l2s_rules():
                             full=True, reads="interfaces[].native-vlan-id, access-mode vlan members, vlans.vlan[].vlan-id"),
     }
     r["JUEX-L2-000240"]["kind"] = "machine+attestation"
+    # feature-absent Not_Applicable (library reading, DISA states no N/A clause): an explicitly empty declared
+    # scope list (or STP declared not required, or no trunk configured) leaves nothing for the rule to govern.
+    # The checked alternative then needs a non-empty scope, so a partial fetch cannot pass it vacuously.
+    def scope_na(sid, key, feature):
+        s = r[sid]
+        s["alts"] = [[f'count(_decl_list("{key}")) > 0'] + a for a in s["alts"]]
+        r[sid] = NA_FEATURE(s, feature, [f"is_array(input.declared.{key})", f"count(input.declared.{key}) == 0"],
+                            [decl(**{key: []})], decl_key=key)
+    for sid in ("JUEX-L2-000020", "JUEX-L2-000070", "JUEX-L2-000150", "JUEX-L2-000230"):
+        scope_na(sid, "user_facing_interfaces", "user-facing access interface (declared.user_facing_interfaces empty)")
+    scope_na("JUEX-L2-000080", "access_switch_stp_ports", "STP port to an access-layer switch (declared.access_switch_stp_ports empty)")
+    scope_na("JUEX-L2-000100", "non_designated_stp_ports", "non-designated STP port (declared.non_designated_stp_ports empty)")
+    scope_na("JUEX-L2-000180", "fiber_interswitch_interfaces", "fiber interswitch link (declared.fiber_interswitch_interfaces empty)")
+    scope_na("JUEX-L2-000200", "l2_control_vlans", "L2 control-traffic VLAN (declared.l2_control_vlans empty)")
+    s = r["JUEX-L2-000170"]
+    s["alts"] = [a for a in s["alts"] if "input.declared.stp_required == false" not in a]
+    s["pass_cases"] = []
+    r["JUEX-L2-000170"] = NA_FEATURE(s, "STP (declared.stp_required false)", ["input.declared.stp_required == false"],
+                                     [seq(decl(stp_required=False), D("protocols.mstp"))], decl_key="stp_required")
+    s = r["JUEX-L2-000210"]
+    s["alts"] = [["count(_trunk_units) > 0"] + a for a in s["alts"]]
+    r["JUEX-L2-000210"] = NA_FEATURE(s, "trunk interface", ["is_array(_l2_ifaces)", "every i in _l2_ifaces {\n\t\tis_array(_units(i))\n\t}",
+                                                            "count(_trunk_units) == 0"],
+                                     [Fx(lambda c: c["interfaces"]["interface"].__setitem__(
+                                         slice(None), [i for i in c["interfaces"]["interface"] if i["name"] != "ae0"]))])
     return r
 
 
@@ -503,6 +528,8 @@ _disabled_unit_ok(x, uv) if {
 def l2s_probes():
     return [
         ("JUEX-L2-000020", decl(user_facing_interfaces="ge-0/0/0"), "Open"),           # wrong type
+        # a wrongly typed unit list is not "no trunk"
+        ("JUEX-L2-000210", Fx(lambda c: [i.__setitem__("unit", i["unit"][0]) for i in c["interfaces"]["interface"] if i["name"] == "ae0"]), "Open"),
         ("JUEX-L2-000020", decl(user_facing_interfaces=["ge-0/0/7"]), "Open"),          # no dot1x on it
         ("JUEX-L2-000120", lambda g: {**g, "declared": {k: v for k, v in g["declared"].items() if k != "user_vlans"}}, "Open"),
         ("JUEX-L2-000230", decl(user_facing_interfaces=["ge-0/0/9"]), "Open"),          # not configured

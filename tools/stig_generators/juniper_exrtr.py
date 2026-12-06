@@ -35,6 +35,24 @@ HEADER = [
 ]
 
 
+# rules whose requirement governs a feature, protocol or role: absent (on whole-tree evidence) gives
+# Not_Applicable, the library's reading where DISA's text states no N/A clause (juniper_rtr_common.apply_feature_na)
+_EXF = {
+    "ebgp": ["020", "030", "050", "060", "650", "660", "720"], "ce_bgp": ["040", "100"],
+    "msdp_peers": ["070", "080", "090", "570", "980"], "msdp": ["800"], "ex_pim": ["140", "710"],
+    "multicast_edge": ["150"], "unused_ifs": ["160"], "gw_ifs": ["170"],
+    "oobm_gateway": ["200", "210", "460", "470", "480"], "rp": ["220", "230", "680", "690"],
+    "routing": ["290", "300", "530"], "ex_vpls": ["310", "330", "670"], "rsvp": ["320"],
+    "ex_pe": ["340", "350", "360", "440", "450", "520", "920", "930", "940", "950", "960"], "ex_tldp": ["560"],
+    "igmp": ["700", "780", "790"], "ibgp": ["880"], "ldp": ["890", "900"], "mpls": ["910"], "ra": ["990"],
+}
+EX_FEATURE_NA = {f"JUEX-RT-000{n}": k for k, ns in _EXF.items() for n in ns}
+# pass_cases that removed the feature (they passed vacuously) become feature-absent cases
+for _n, _ix in {"140": [0], "150": [0], "160": [0], "170": [0], "200": [0], "220": [0], "320": [2], "340": [0],
+                "440": [1], "460": [0], "520": [0], "680": [0], "800": [0], "920": [0]}.items():
+    EX_FEATURE_NA[f"JUEX-RT-000{_n}"] = (EX_FEATURE_NA[f"JUEX-RT-000{_n}"], _ix)
+
+
 def _router_helpers():
     out = ""
     for p in "abcdefgh":
@@ -59,6 +77,8 @@ def platform():
             continue
         probes += getattr(mod, "PROBES", [])
         extra += getattr(mod, "HELPERS", "")
+    from juniper_rtr_common import apply_feature_na
+    rules = apply_feature_na(rules, EX_FEATURE_NA)
     return {"pkg": KEY, "platform": "Juniper EX Series Switches Router (RTR)", "domains": "[network]",
             "helpers": RT_FILTERS + RT_ROUTING + _router_helpers() + EX_FILTERS + EX_DROPS + EX_POLICY + extra,
             "rules": rules, "base": ex_base(), "probes": probes,

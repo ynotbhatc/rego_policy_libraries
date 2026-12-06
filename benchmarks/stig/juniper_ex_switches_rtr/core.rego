@@ -48,6 +48,24 @@ package stig.juniper_ex_switches_rtr.core
 #     prefix-list-filter {list_name, orlonger}; interfaces.interface-range[] {member[], member-range[] {name, end-range}, disable};
 #     security.authentication-key-chains.key-chain[].key[] with start-time "YYYY-M-D.HH:MM:SS +0000"; config.version is the
 #     Junos release string (e.g. 23.4R2.13).
+# FEATURE-ABSENT NOT_APPLICABLE (the library's reading; DISA's text for these rules states no N/A
+# clause for the absent feature, though some carry DISA's DoDIN-backbone clause, which still decides
+# first): a control is not evidenced by the absence of the feature it governs, so where the
+# feature, protocol or role is absent the rule is Not_Applicable, not Not_a_Finding. This needs a
+# whole-tree fetch (collection_status.config == "ok") of a real Junos tree and, where scope is
+# declared, a present, correctly typed declaration; otherwise the rule stays Open. Rules:
+#   JUEX-RT-000020 (eBGP neighbor), JUEX-RT-000030 (eBGP neighbor), JUEX-RT-000040 (CE BGP neighbor (declared.ce_bgp_neighbors empty)), JUEX-RT-000050 (eBGP neighbor), JUEX-RT-000060 (eBGP neighbor)
+#   JUEX-RT-000070 (MSDP peer), JUEX-RT-000080 (MSDP peer), JUEX-RT-000090 (MSDP peer), JUEX-RT-000100 (CE BGP neighbor (declared.ce_bgp_neighbors empty)), JUEX-RT-000140 (enabled PIM)
+#   JUEX-RT-000150 (multicast domain edge role (declared)), JUEX-RT-000160 (unused interface (declared.unused_interfaces empty)), JUEX-RT-000170 (alternate-gateway interface (declared.gateway_interfaces empty)), JUEX-RT-000200 (OOBM gateway role (declared)), JUEX-RT-000210 (OOBM gateway role (declared))
+#   JUEX-RT-000220 (PIM rendezvous point (pim rp local)), JUEX-RT-000230 (PIM rendezvous point (pim rp local)), JUEX-RT-000290 (routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP)), JUEX-RT-000300 (routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP)), JUEX-RT-000310 (VPLS instance)
+#   JUEX-RT-000320 (RSVP), JUEX-RT-000330 (VPLS instance), JUEX-RT-000340 (PE role (declared pe, VPN instances or l2circuit)), JUEX-RT-000350 (PE role (declared pe, VPN instances or l2circuit)), JUEX-RT-000360 (PE role (declared pe, VPN instances or l2circuit))
+#   JUEX-RT-000440 (PE role (declared pe, VPN instances or l2circuit)), JUEX-RT-000450 (PE role (declared pe, VPN instances or l2circuit)), JUEX-RT-000460 (OOBM gateway role (declared)), JUEX-RT-000470 (OOBM gateway role (declared)), JUEX-RT-000480 (OOBM gateway role (declared))
+#   JUEX-RT-000520 (PE role (declared pe, VPN instances or l2circuit)), JUEX-RT-000530 (routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP)), JUEX-RT-000560 (targeted LDP peer (l2circuit / LDP VPLS)), JUEX-RT-000570 (MSDP peer), JUEX-RT-000650 (eBGP neighbor)
+#   JUEX-RT-000660 (eBGP neighbor), JUEX-RT-000670 (VPLS instance), JUEX-RT-000680 (PIM rendezvous point (pim rp local)), JUEX-RT-000690 (PIM rendezvous point (pim rp local)), JUEX-RT-000700 (IGMP/MLD interface (and PIM))
+#   JUEX-RT-000710 (enabled PIM), JUEX-RT-000720 (eBGP neighbor), JUEX-RT-000780 (IGMP/MLD interface (and PIM)), JUEX-RT-000790 (IGMP/MLD interface (and PIM)), JUEX-RT-000800 (MSDP)
+#   JUEX-RT-000880 (iBGP neighbor), JUEX-RT-000890 (LDP), JUEX-RT-000900 (LDP), JUEX-RT-000910 (MPLS), JUEX-RT-000920 (PE role (declared pe, VPN instances or l2circuit))
+#   JUEX-RT-000930 (PE role (declared pe, VPN instances or l2circuit)), JUEX-RT-000940 (PE role (declared pe, VPN instances or l2circuit)), JUEX-RT-000950 (PE role (declared pe, VPN instances or l2circuit)), JUEX-RT-000960 (PE role (declared pe, VPN instances or l2circuit)), JUEX-RT-000980 (MSDP peer)
+#   JUEX-RT-000990 (IPv6 router advertisement)
 
 import rego.v1
 
@@ -58,7 +76,16 @@ _collected(path) if object.get(input, path, null) != null
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-_full if input.collection_status.config == "ok"
+# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+_full if {
+	input.collection_status.config == "ok"
+	is_object(_cfg.system)
+	count(object.keys(_cfg.system)) > 0
+}
+
+# evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
+# tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
+_na_evidence if _full
 
 # ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
 # _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
@@ -93,7 +120,15 @@ _set(path) if _at(path)
 
 # active entries of a named list (Junos lists of objects with "name"); [] when the list is absent,
 # undefined when the value is not a list (wrong type fails closed)
-_entries_in(obj, path) := [e | some e in _raw_list(obj, path); is_object(e); not _entry_inactive(e)]
+# (a comprehension over an undefined list would silently be [], so the list is bound first: a value that
+# is not a list, or a list holding a non-object, leaves the entries undefined)
+_entries_in(obj, path) := r if {
+	l := _raw_list(obj, path)
+	every e in l {
+		is_object(e)
+	}
+	r := [e | some e in l; not _entry_inactive(e)]
+}
 
 _entries(path) := _entries_in(_cfg, path)
 
@@ -278,6 +313,14 @@ _snmp_used if count(_entries(["snmp", "trap-group"])) > 0
 
 _snmp_used if _set(["snmp", "v3", "usm", "remote-engine"])
 
+# a community, trap-group or USM user list that is present but not a list of objects is wrongly typed: treat SNMP as
+# used, so the SNMPv3 check (which then cannot read the list) fails closed instead of passing on absence
+_snmp_used if {
+	some p in [["snmp", "community"], ["snmp", "trap-group"], ["snmp", "v3", "usm", "local-engine", "user"]]
+	_at(p)
+	not _entries(p)
+}
+
 _sha_auth := {"authentication-sha", "authentication-sha224", "authentication-sha256", "authentication-sha384", "authentication-sha512"}
 
 # no SNMPv1/v2c: no community, no trap-group (v1/v2c traps), and every v3 target-parameters uses the v3
@@ -359,6 +402,38 @@ _fam_legacy("inet") := _entries(["firewall", "filter"])
 
 _fam_legacy(fam) := [] if fam != "inet"
 
+# security zones: every zone (and zone interface) host-inbound-traffic system-services list is well typed
+# (a wrongly typed zone list or service list is undefined here, so a rule that passes on a service's
+# absence fails closed instead)
+_zone_holders_typed(zs) if {
+	every z in zs {
+		ifs := _entries_in(z, ["interfaces"])
+		every h in array.concat([z], ifs) {
+			is_array(_entries_in(h, ["host-inbound-traffic", "system-services"]))
+		}
+	}
+}
+
+# holder h (a zone or zone interface) offers system service svc: by name, or through "all" without
+# "svc except"
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	not _get(s, ["except"])
+}
+
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == "all"
+	not _svc_excepted(h, svc)
+}
+
+_svc_excepted(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	_get(s, ["except"])
+}
+
 # ── DoD Notice and Consent banner (system login message), compared on letters and digits only ──
 # (literal "\n" escapes become spaces first, so formatting, punctuation and case do not matter)
 _banner_norm(s) := regex.replace(lower(replace(s, "\\n", " ")), `[^a-z0-9]`, "")
@@ -416,6 +491,13 @@ _rt_inactive_item(x) if {
 }
 
 _rt_str(x) := sprintf("%v", [x.name]) if is_object(x)
+
+# a list reference in a policy term (prefix-list-filter / route-filter-list) may carry its name as
+# list_name (the Junos XML element name); an object with neither name nor list_name is undefined (fails closed)
+_rt_str(x) := sprintf("%v", [x.list_name]) if {
+	is_object(x)
+	not x.name
+}
 
 _rt_str(x) := sprintf("%v", [x]) if not is_object(x)
 
@@ -490,6 +572,15 @@ _rt_permits(t) if {
 }
 
 _rt_nofrom(t) if count(object.keys(_rt_from(t))) == 0
+
+# a deny term counts for "X is dropped before any permit" only when it matches nothing narrower than X:
+# every match condition of the term is one of ks (a term that also matches, say, protocol tcp drops X
+# for TCP only)
+_rt_only_from(t, ks) if {
+	every k, _ in _rt_from(t) {
+		k in ks
+	}
+}
 
 # the chain ends in an explicit deny: the first unconditional term (no from, not next term) denies
 _rt_ends_deny(terms) if {
@@ -705,6 +796,93 @@ _rt_lo_addrs := {split(a, "/")[0] |
 }
 
 _rt_lo_chain(fam) := _rt_chain("lo0.0", fam, "input")
+
+_rt_obj_or_absent(o, p) if not _get(o, p)
+
+_rt_obj_or_absent(o, p) if is_object(_get(o, p))
+
+_rt_roots_ok if {
+	is_object(_cfg)
+	_rt_obj_or_absent(_cfg, ["protocols"])
+	is_array(_rt_ri)
+	every ri in _rt_ri {
+		_rt_obj_or_absent(ri, ["protocols"])
+	}
+}
+
+# protocol k is absent or an object in every protocol root
+_rt_proto_typed(k) if {
+	_rt_roots_ok
+	every r in _rt_roots {
+		_rt_obj_or_absent(r, [k])
+	}
+}
+
+_rt_routing_protos := ["bgp", "ospf", "ospf3", "isis", "ldp", "rip"]
+
+_rt_routing_used if {
+	some k in _rt_routing_protos
+	_rt_uses(k)
+}
+
+_rt_routing_typed if {
+	every k in _rt_routing_protos {
+		_rt_proto_typed(k)
+	}
+}
+
+# BGP group and neighbor lists are well typed
+_rt_bgp_typed if {
+	_rt_proto_typed("bgp")
+	every b in _rt_proto("bgp") {
+		gs := _entries_in(b, ["group"])
+		every g in gs {
+			is_array(_entries_in(g, ["neighbor"]))
+		}
+	}
+}
+
+# every BGP neighbor resolves to type external or internal (else it is in neither list)
+_rt_bgp_kinds_known if {
+	every x in _rt_bgp_nbrs {
+		_rt_eff(x, "type") in {"external", "internal"}
+	}
+}
+
+# inner named lists that the absence counts read are well typed (a comprehension drops a mistyped list)
+_rt_igmp_typed if {
+	every k in ["igmp", "mld"] {
+		_rt_proto_typed(k)
+		every x in _rt_proto(k) {
+			is_array(_entries_in(x, ["interface"]))
+		}
+	}
+}
+
+_rt_msdp_typed if {
+	_rt_proto_typed("msdp")
+	every m in _rt_proto("msdp") {
+		is_array(_entries_in(m, ["peer"]))
+		gs := _entries_in(m, ["group"])
+		every g in gs {
+			is_array(_entries_in(g, ["peer"]))
+		}
+	}
+}
+
+_rt_l2c_typed if {
+	_rt_proto_typed("l2circuit")
+	every x in _rt_proto("l2circuit") {
+		ns := _entries_in(x, ["neighbor"])
+		every nb in ns {
+			is_array(_entries_in(nb, ["interface"]))
+		}
+	}
+}
+
+_rt_pe_or_p if _rt_pe
+
+_rt_pe_or_p if _rt_role("p")
 
 # ── RTR: routing-protocol authentication ───────────────────────────────────────────────────────
 # OSPF / OSPFv3 interfaces that form adjacencies (passive and loopback interfaces do not)
@@ -928,6 +1106,7 @@ _rt_icmp_frag_drop if {
 	ts := _rt_lo_chain("inet")
 	some i, t in ts
 	_on_in(_rt_from(t), ["is-fragment"])
+	_rt_only_from(t, {"is-fragment", "protocol"})
 	_rt_proto_may(t, "icmp")
 	_rt_deny(t)
 	_rt_before_permit(ts, i, "icmp")
@@ -940,6 +1119,7 @@ _rt_mask_drop if {
 	"icmp" in _rt_protos(t)
 	some m in _rt_items(_rt_from(t), ["icmp-type"])
 	m in {"mask-request", "17"}
+	_rt_only_from(t, {"protocol", "icmp-type"})
 	_rt_discard(t)
 	_rt_before_permit(ts, i, "icmp")
 }
@@ -1024,7 +1204,7 @@ _rt_bogons := {"0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8", "169.2
 # inbound chain on n drops every RFC 5735 / RFC 6598 bogon source before any permitting term
 _rt_bogon_block(n) if {
 	ts := _rt_chain(n, "inet", "input")
-	covered := {b | some i, t in ts; _rt_deny(t); _rt_before_permit(ts, i, "any"); some b in _rt_src_set(t); b in _rt_bogons}
+	covered := {b | some i, t in ts; _rt_deny(t); _rt_only_from(t, {"source-address", "source-prefix-list"}); _rt_before_permit(ts, i, "any"); some b in _rt_src_set(t); b in _rt_bogons}
 	count(_rt_bogons - covered) == 0
 }
 
@@ -1034,6 +1214,7 @@ _rt_dest_restricted(n) if {
 	ts := _rt_chain(n, "inet", "input")
 	some i, t in ts
 	_rt_deny(t)
+	_rt_only_from(t, {"destination-address"})
 	"0.0.0.0/0" in _rt_addrs(t, "destination-address")
 	count(_rt_excepts(t, "destination-address")) > 0
 	_rt_before_permit(ts, i, "any")
@@ -1134,6 +1315,7 @@ _rt_v6_filtered(n) if _rt_has_filter(n, "inet6", "input")
 _rt_drop_first(ts, k, vals) if {
 	some i, t in ts
 	_rt_deny(t)
+	_rt_only_from(t, {k})
 	some v in _rt_items(_rt_from(t), [k])
 	v in vals
 	_rt_before_permit(ts, i, "any")
@@ -1614,7 +1796,7 @@ _rt_core_blocked(n) if {
 	ts := _rt_chain(n, "inet", "input")
 	want := {p | some p in _rt_decl_list("core_prefixes")}
 	count(want) > 0
-	got := {p | some i, t in ts; _rt_deny(t); _rt_logs(t); _rt_before_permit(ts, i, "any"); some p in _rt_dst_set(t)}
+	got := {p | some i, t in ts; _rt_deny(t); _rt_logs(t); _rt_only_from(t, {"destination-address", "destination-prefix-list", "protocol-except"}); _rt_before_permit(ts, i, "any"); some p in _rt_dst_set(t)}
 	count(want - got) == 0
 }
 
@@ -1825,6 +2007,7 @@ _rt_msdp_lo if {
 	ts := _rt_lo_chain("inet")
 	some i, t in ts
 	_rt_deny(t)
+	_rt_only_from(t, {"source-address", "protocol", "port", "destination-port"})
 	"639" in _rt_term_ports(t)
 	"0.0.0.0/0" in _rt_addrs(t, "source-address")
 	count(_rt_msdp_addrs - _rt_excepts(t, "source-address")) == 0
@@ -3279,13 +3462,28 @@ r_juex_rt_000020 if {
 	every x in _rt_ebgp_nbrs {
 		_ex_rejects_first(_rt_pols(x, "import"), _ex_nbr_bogons(x), "orlonger")
 	}
+	count(_rt_ebgp_nbrs) > 0
 }
 
-status_r_juex_rt_000020 := "Not_a_Finding" if r_juex_rt_000020
+default fna_r_juex_rt_000020 := false
+
+fna_r_juex_rt_000020 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
+status_r_juex_rt_000020 := "Not_Applicable" if fna_r_juex_rt_000020
+
+else := "Not_a_Finding" if r_juex_rt_000020
 
 else := "Open"
 
-detail_r_juex_rt_000020 := "JUEX-RT-000020: Not_a_Finding" if r_juex_rt_000020
+detail_r_juex_rt_000020 := "JUEX-RT-000020: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juex_rt_000020
+
+else := "JUEX-RT-000020: Not_a_Finding" if r_juex_rt_000020
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000020", concat(", ", missing_r_juex_rt_000020)]) if count(missing_r_juex_rt_000020) > 0
 
@@ -3314,13 +3512,28 @@ r_juex_rt_000030 if {
 	every x in _rt_ebgp_nbrs {
 		_ex_rejects_first(_rt_pols(x, "import"), {p | some p in _rt_decl_list("local_prefixes")}, "orlonger")
 	}
+	count(_rt_ebgp_nbrs) > 0
 }
 
-status_r_juex_rt_000030 := "Not_a_Finding" if r_juex_rt_000030
+default fna_r_juex_rt_000030 := false
+
+fna_r_juex_rt_000030 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
+status_r_juex_rt_000030 := "Not_Applicable" if fna_r_juex_rt_000030
+
+else := "Not_a_Finding" if r_juex_rt_000030
 
 else := "Open"
 
-detail_r_juex_rt_000030 := "JUEX-RT-000030: Not_a_Finding" if r_juex_rt_000030
+detail_r_juex_rt_000030 := "JUEX-RT-000030: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juex_rt_000030
+
+else := "JUEX-RT-000030: Not_a_Finding" if r_juex_rt_000030
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000030", concat(", ", missing_r_juex_rt_000030)]) if count(missing_r_juex_rt_000030) > 0
 
@@ -3350,13 +3563,26 @@ r_juex_rt_000040 if {
 		_ex_allow_pol(_rt_pols(x, "import"), {"prefix-list", "route-filter", "route-filter-list", "prefix-list-filter"})
 	}
 	input.attest.ce_prefix_lists_match_allocation == true
+	count(_rt_decl_list("ce_bgp_neighbors")) > 0
 }
 
-status_r_juex_rt_000040 := "Not_a_Finding" if r_juex_rt_000040
+default fna_r_juex_rt_000040 := false
+
+fna_r_juex_rt_000040 if {
+	_na_evidence
+	is_array(input.declared.ce_bgp_neighbors)
+	count(input.declared.ce_bgp_neighbors) == 0
+}
+
+status_r_juex_rt_000040 := "Not_Applicable" if fna_r_juex_rt_000040
+
+else := "Not_a_Finding" if r_juex_rt_000040
 
 else := "Open"
 
-detail_r_juex_rt_000040 := "JUEX-RT-000040: Not_a_Finding" if r_juex_rt_000040
+detail_r_juex_rt_000040 := "JUEX-RT-000040: Not_Applicable — CE BGP neighbor (declared.ce_bgp_neighbors empty) not configured: requirement not applicable" if fna_r_juex_rt_000040
+
+else := "JUEX-RT-000040: Not_a_Finding" if r_juex_rt_000040
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000040", concat(", ", missing_r_juex_rt_000040)]) if count(missing_r_juex_rt_000040) > 0
 
@@ -3385,6 +3611,7 @@ r_juex_rt_000050 if {
 		_ex_allow_pol(_rt_pols(x, "export"), {"prefix-list", "route-filter", "route-filter-list", "prefix-list-filter"})
 	}
 	input.attest.export_lists_local_and_customer == true
+	count(_rt_ebgp_nbrs) > 0
 }
 
 default na_r_juex_rt_000050 := false
@@ -3395,13 +3622,27 @@ na_r_juex_rt_000050 if {
 	_rt_backbone
 }
 
+default fna_r_juex_rt_000050 := false
+
+fna_r_juex_rt_000050 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
 status_r_juex_rt_000050 := "Not_Applicable" if na_r_juex_rt_000050
+
+else := "Not_Applicable" if fna_r_juex_rt_000050
 
 else := "Not_a_Finding" if r_juex_rt_000050
 
 else := "Open"
 
 detail_r_juex_rt_000050 := "JUEX-RT-000050: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juex_rt_000050
+
+else := "JUEX-RT-000050: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juex_rt_000050
 
 else := "JUEX-RT-000050: Not_a_Finding" if r_juex_rt_000050
 
@@ -3431,13 +3672,28 @@ r_juex_rt_000060 if {
 	every x in _rt_ebgp_nbrs {
 		_rt_eff_on(x, "enforce-first-as")
 	}
+	count(_rt_ebgp_nbrs) > 0
 }
 
-status_r_juex_rt_000060 := "Not_a_Finding" if r_juex_rt_000060
+default fna_r_juex_rt_000060 := false
+
+fna_r_juex_rt_000060 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
+status_r_juex_rt_000060 := "Not_Applicable" if fna_r_juex_rt_000060
+
+else := "Not_a_Finding" if r_juex_rt_000060
 
 else := "Open"
 
-detail_r_juex_rt_000060 := "JUEX-RT-000060: Not_a_Finding" if r_juex_rt_000060
+detail_r_juex_rt_000060 := "JUEX-RT-000060: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juex_rt_000060
+
+else := "JUEX-RT-000060: Not_a_Finding" if r_juex_rt_000060
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000060", concat(", ", missing_r_juex_rt_000060)]) if count(missing_r_juex_rt_000060) > 0
 
@@ -3465,13 +3721,27 @@ r_juex_rt_000070 if {
 	every x in _rt_msdp_peers {
 		_rt_msdp_sa(x, "import")
 	}
+	count(_rt_msdp_peers) > 0
 }
 
-status_r_juex_rt_000070 := "Not_a_Finding" if r_juex_rt_000070
+default fna_r_juex_rt_000070 := false
+
+fna_r_juex_rt_000070 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_msdp_typed
+	count(_rt_msdp_peers) == 0
+}
+
+status_r_juex_rt_000070 := "Not_Applicable" if fna_r_juex_rt_000070
+
+else := "Not_a_Finding" if r_juex_rt_000070
 
 else := "Open"
 
-detail_r_juex_rt_000070 := "JUEX-RT-000070: Not_a_Finding" if r_juex_rt_000070
+detail_r_juex_rt_000070 := "JUEX-RT-000070: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juex_rt_000070
+
+else := "JUEX-RT-000070: Not_a_Finding" if r_juex_rt_000070
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000070", concat(", ", missing_r_juex_rt_000070)]) if count(missing_r_juex_rt_000070) > 0
 
@@ -3499,13 +3769,27 @@ r_juex_rt_000080 if {
 	every x in _rt_msdp_peers {
 		_rt_msdp_sa(x, "export")
 	}
+	count(_rt_msdp_peers) > 0
 }
 
-status_r_juex_rt_000080 := "Not_a_Finding" if r_juex_rt_000080
+default fna_r_juex_rt_000080 := false
+
+fna_r_juex_rt_000080 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_msdp_typed
+	count(_rt_msdp_peers) == 0
+}
+
+status_r_juex_rt_000080 := "Not_Applicable" if fna_r_juex_rt_000080
+
+else := "Not_a_Finding" if r_juex_rt_000080
 
 else := "Open"
 
-detail_r_juex_rt_000080 := "JUEX-RT-000080: Not_a_Finding" if r_juex_rt_000080
+detail_r_juex_rt_000080 := "JUEX-RT-000080: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juex_rt_000080
+
+else := "JUEX-RT-000080: Not_a_Finding" if r_juex_rt_000080
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000080", concat(", ", missing_r_juex_rt_000080)]) if count(missing_r_juex_rt_000080) > 0
 
@@ -3533,13 +3817,27 @@ r_juex_rt_000090 if {
 	every x in _rt_msdp_peers {
 		_ex_sa_limit(x)
 	}
+	count(_rt_msdp_peers) > 0
 }
 
-status_r_juex_rt_000090 := "Not_a_Finding" if r_juex_rt_000090
+default fna_r_juex_rt_000090 := false
+
+fna_r_juex_rt_000090 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_msdp_typed
+	count(_rt_msdp_peers) == 0
+}
+
+status_r_juex_rt_000090 := "Not_Applicable" if fna_r_juex_rt_000090
+
+else := "Not_a_Finding" if r_juex_rt_000090
 
 else := "Open"
 
-detail_r_juex_rt_000090 := "JUEX-RT-000090: Not_a_Finding" if r_juex_rt_000090
+detail_r_juex_rt_000090 := "JUEX-RT-000090: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juex_rt_000090
+
+else := "JUEX-RT-000090: Not_a_Finding" if r_juex_rt_000090
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000090", concat(", ", missing_r_juex_rt_000090)]) if count(missing_r_juex_rt_000090) > 0
 
@@ -3569,6 +3867,7 @@ r_juex_rt_000100 if {
 		_ex_allow_pol(_rt_pols(x, "import"), {"as-path"})
 	}
 	input.attest.ce_as_path_matches_customer == true
+	count(_rt_decl_list("ce_bgp_neighbors")) > 0
 }
 
 default na_r_juex_rt_000100 := false
@@ -3579,13 +3878,25 @@ na_r_juex_rt_000100 if {
 	_rt_backbone
 }
 
+default fna_r_juex_rt_000100 := false
+
+fna_r_juex_rt_000100 if {
+	_na_evidence
+	is_array(input.declared.ce_bgp_neighbors)
+	count(input.declared.ce_bgp_neighbors) == 0
+}
+
 status_r_juex_rt_000100 := "Not_Applicable" if na_r_juex_rt_000100
+
+else := "Not_Applicable" if fna_r_juex_rt_000100
 
 else := "Not_a_Finding" if r_juex_rt_000100
 
 else := "Open"
 
 detail_r_juex_rt_000100 := "JUEX-RT-000100: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juex_rt_000100
+
+else := "JUEX-RT-000100: Not_Applicable — CE BGP neighbor (declared.ce_bgp_neighbors empty) not configured: requirement not applicable" if fna_r_juex_rt_000100
 
 else := "JUEX-RT-000100: Not_a_Finding" if r_juex_rt_000100
 
@@ -3729,6 +4040,7 @@ r_juex_rt_000140 if {
 	every e in _ex_pim_ifs {
 		_ex_nbr_pol(e)
 	}
+	count(_ex_pim_on) > 0
 }
 
 default na_r_juex_rt_000140 := false
@@ -3739,13 +4051,26 @@ na_r_juex_rt_000140 if {
 	_rt_backbone
 }
 
+default fna_r_juex_rt_000140 := false
+
+fna_r_juex_rt_000140 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("pim")
+	count(_ex_pim_on) == 0
+}
+
 status_r_juex_rt_000140 := "Not_Applicable" if na_r_juex_rt_000140
+
+else := "Not_Applicable" if fna_r_juex_rt_000140
 
 else := "Not_a_Finding" if r_juex_rt_000140
 
 else := "Open"
 
 detail_r_juex_rt_000140 := "JUEX-RT-000140: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juex_rt_000140
+
+else := "JUEX-RT-000140: Not_Applicable — enabled PIM not configured: requirement not applicable" if fna_r_juex_rt_000140
 
 else := "JUEX-RT-000140: Not_a_Finding" if r_juex_rt_000140
 
@@ -3772,22 +4097,28 @@ default r_juex_rt_000150 := false
 r_juex_rt_000150 if {
 	count(missing_r_juex_rt_000150) == 0
 	is_array(input.declared.router_roles)
-	_full
+	_rt_role("multicast_edge")
+	_ex_admin_scope
+	_rt_role("multicast_edge")
+}
+
+default fna_r_juex_rt_000150 := false
+
+fna_r_juex_rt_000150 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
 	not _rt_role("multicast_edge")
 }
 
-r_juex_rt_000150 if {
-	count(missing_r_juex_rt_000150) == 0
-	is_array(input.declared.router_roles)
-	_rt_role("multicast_edge")
-	_ex_admin_scope
-}
+status_r_juex_rt_000150 := "Not_Applicable" if fna_r_juex_rt_000150
 
-status_r_juex_rt_000150 := "Not_a_Finding" if r_juex_rt_000150
+else := "Not_a_Finding" if r_juex_rt_000150
 
 else := "Open"
 
-detail_r_juex_rt_000150 := "JUEX-RT-000150: Not_a_Finding" if r_juex_rt_000150
+detail_r_juex_rt_000150 := "JUEX-RT-000150: Not_Applicable — multicast domain edge role (declared) not configured: requirement not applicable" if fna_r_juex_rt_000150
+
+else := "JUEX-RT-000150: Not_a_Finding" if r_juex_rt_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000150", concat(", ", missing_r_juex_rt_000150)]) if count(missing_r_juex_rt_000150) > 0
 
@@ -3816,13 +4147,26 @@ r_juex_rt_000160 if {
 	every n in _rt_decl_list("unused_interfaces") {
 		_ex_unused_ok(n)
 	}
+	count(_rt_decl_list("unused_interfaces")) > 0
 }
 
-status_r_juex_rt_000160 := "Not_a_Finding" if r_juex_rt_000160
+default fna_r_juex_rt_000160 := false
+
+fna_r_juex_rt_000160 if {
+	_na_evidence
+	is_array(input.declared.unused_interfaces)
+	count(input.declared.unused_interfaces) == 0
+}
+
+status_r_juex_rt_000160 := "Not_Applicable" if fna_r_juex_rt_000160
+
+else := "Not_a_Finding" if r_juex_rt_000160
 
 else := "Open"
 
-detail_r_juex_rt_000160 := "JUEX-RT-000160: Not_a_Finding" if r_juex_rt_000160
+detail_r_juex_rt_000160 := "JUEX-RT-000160: Not_Applicable — unused interface (declared.unused_interfaces empty) not configured: requirement not applicable" if fna_r_juex_rt_000160
+
+else := "JUEX-RT-000160: Not_a_Finding" if r_juex_rt_000160
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000160", concat(", ", missing_r_juex_rt_000160)]) if count(missing_r_juex_rt_000160) > 0
 
@@ -3853,6 +4197,7 @@ r_juex_rt_000170 if {
 		_ex_permits_name(n, "input", "dst")
 	}
 	input.attest.gateway_filter_site_space == true
+	count(_rt_decl_list("gateway_interfaces")) > 0
 }
 
 default na_r_juex_rt_000170 := false
@@ -3863,13 +4208,25 @@ na_r_juex_rt_000170 if {
 	_rt_backbone
 }
 
+default fna_r_juex_rt_000170 := false
+
+fna_r_juex_rt_000170 if {
+	_na_evidence
+	is_array(input.declared.gateway_interfaces)
+	count(input.declared.gateway_interfaces) == 0
+}
+
 status_r_juex_rt_000170 := "Not_Applicable" if na_r_juex_rt_000170
+
+else := "Not_Applicable" if fna_r_juex_rt_000170
 
 else := "Not_a_Finding" if r_juex_rt_000170
 
 else := "Open"
 
 detail_r_juex_rt_000170 := "JUEX-RT-000170: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juex_rt_000170
+
+else := "JUEX-RT-000170: Not_Applicable — alternate-gateway interface (declared.gateway_interfaces empty) not configured: requirement not applicable" if fna_r_juex_rt_000170
 
 else := "JUEX-RT-000170: Not_a_Finding" if r_juex_rt_000170
 
@@ -3987,18 +4344,12 @@ default r_juex_rt_000200 := false
 r_juex_rt_000200 if {
 	count(missing_r_juex_rt_000200) == 0
 	is_array(input.declared.router_roles)
-	_full
-	not _rt_role("oobm_gateway")
-}
-
-r_juex_rt_000200 if {
-	count(missing_r_juex_rt_000200) == 0
-	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	count(_rt_decl_list("oobm_interfaces")) > 0
 	every n in _rt_decl_list("oobm_interfaces") {
 		_ex_oobm_sep(n)
 	}
+	_rt_role("oobm_gateway")
 }
 
 default na_r_juex_rt_000200 := false
@@ -4009,13 +4360,25 @@ na_r_juex_rt_000200 if {
 	_rt_backbone
 }
 
+default fna_r_juex_rt_000200 := false
+
+fna_r_juex_rt_000200 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	not _rt_role("oobm_gateway")
+}
+
 status_r_juex_rt_000200 := "Not_Applicable" if na_r_juex_rt_000200
+
+else := "Not_Applicable" if fna_r_juex_rt_000200
 
 else := "Not_a_Finding" if r_juex_rt_000200
 
 else := "Open"
 
 detail_r_juex_rt_000200 := "JUEX-RT-000200: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juex_rt_000200
+
+else := "JUEX-RT-000200: Not_Applicable — OOBM gateway role (declared) not configured: requirement not applicable" if fna_r_juex_rt_000200
 
 else := "JUEX-RT-000200: Not_a_Finding" if r_juex_rt_000200
 
@@ -4043,19 +4406,11 @@ r_juex_rt_000210 if {
 	count(missing_r_juex_rt_000210) == 0
 	_full
 	is_array(input.declared.router_roles)
-	_full
-	not _rt_role("oobm_gateway")
-	input.attest.mgmt_managed_no_redistribution == true
-}
-
-r_juex_rt_000210 if {
-	count(missing_r_juex_rt_000210) == 0
-	_full
-	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	_rt_no_leak
 	_ex_igp_exports
 	input.attest.mgmt_managed_no_redistribution == true
+	_rt_role("oobm_gateway")
 }
 
 default na_r_juex_rt_000210 := false
@@ -4066,13 +4421,25 @@ na_r_juex_rt_000210 if {
 	_rt_backbone
 }
 
+default fna_r_juex_rt_000210 := false
+
+fna_r_juex_rt_000210 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	not _rt_role("oobm_gateway")
+}
+
 status_r_juex_rt_000210 := "Not_Applicable" if na_r_juex_rt_000210
+
+else := "Not_Applicable" if fna_r_juex_rt_000210
 
 else := "Not_a_Finding" if r_juex_rt_000210
 
 else := "Open"
 
 detail_r_juex_rt_000210 := "JUEX-RT-000210: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juex_rt_000210
+
+else := "JUEX-RT-000210: Not_Applicable — OOBM gateway role (declared) not configured: requirement not applicable" if fna_r_juex_rt_000210
 
 else := "JUEX-RT-000210: Not_a_Finding" if r_juex_rt_000210
 
@@ -4100,13 +4467,27 @@ r_juex_rt_000220 if {
 	count(missing_r_juex_rt_000220) == 0
 	_full
 	_rt_rp_register_ok
+	_rt_rp
 }
 
-status_r_juex_rt_000220 := "Not_a_Finding" if r_juex_rt_000220
+default fna_r_juex_rt_000220 := false
+
+fna_r_juex_rt_000220 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("pim")
+	not _rt_rp
+}
+
+status_r_juex_rt_000220 := "Not_Applicable" if fna_r_juex_rt_000220
+
+else := "Not_a_Finding" if r_juex_rt_000220
 
 else := "Open"
 
-detail_r_juex_rt_000220 := "JUEX-RT-000220: Not_a_Finding" if r_juex_rt_000220
+detail_r_juex_rt_000220 := "JUEX-RT-000220: Not_Applicable — PIM rendezvous point (pim rp local) not configured: requirement not applicable" if fna_r_juex_rt_000220
+
+else := "JUEX-RT-000220: Not_a_Finding" if r_juex_rt_000220
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000220", concat(", ", missing_r_juex_rt_000220)]) if count(missing_r_juex_rt_000220) > 0
 
@@ -4134,19 +4515,34 @@ r_juex_rt_000230 if {
 	every p in _rt_proto("pim") {
 		_ex_rp_join(p)
 	}
+	_rt_rp
 }
 
 r_juex_rt_000230 if {
 	count(missing_r_juex_rt_000230) == 0
 	_full
 	input.attest.all_drs_filter_igmp_reports == true
+	_rt_rp
 }
 
-status_r_juex_rt_000230 := "Not_a_Finding" if r_juex_rt_000230
+default fna_r_juex_rt_000230 := false
+
+fna_r_juex_rt_000230 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("pim")
+	not _rt_rp
+}
+
+status_r_juex_rt_000230 := "Not_Applicable" if fna_r_juex_rt_000230
+
+else := "Not_a_Finding" if r_juex_rt_000230
 
 else := "Open"
 
-detail_r_juex_rt_000230 := "JUEX-RT-000230: Not_a_Finding" if r_juex_rt_000230
+detail_r_juex_rt_000230 := "JUEX-RT-000230: Not_Applicable — PIM rendezvous point (pim rp local) not configured: requirement not applicable" if fna_r_juex_rt_000230
+
+else := "JUEX-RT-000230: Not_a_Finding" if r_juex_rt_000230
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000230", concat(", ", missing_r_juex_rt_000230)]) if count(missing_r_juex_rt_000230) > 0
 
@@ -4339,13 +4735,27 @@ r_juex_rt_000290 if {
 	_ex_cp_auth
 	_rt_no_clear_auth
 	_ex_keys_encrypted
+	_rt_routing_used
 }
 
-status_r_juex_rt_000290 := "Not_a_Finding" if r_juex_rt_000290
+default fna_r_juex_rt_000290 := false
+
+fna_r_juex_rt_000290 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_routing_typed
+	not _rt_routing_used
+}
+
+status_r_juex_rt_000290 := "Not_Applicable" if fna_r_juex_rt_000290
+
+else := "Not_a_Finding" if r_juex_rt_000290
 
 else := "Open"
 
-detail_r_juex_rt_000290 := "JUEX-RT-000290: Not_a_Finding" if r_juex_rt_000290
+detail_r_juex_rt_000290 := "JUEX-RT-000290: Not_Applicable — routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP) not configured: requirement not applicable" if fna_r_juex_rt_000290
+
+else := "JUEX-RT-000290: Not_a_Finding" if r_juex_rt_000290
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000290", concat(", ", missing_r_juex_rt_000290)]) if count(missing_r_juex_rt_000290) > 0
 
@@ -4371,13 +4781,27 @@ r_juex_rt_000300 if {
 	count(missing_r_juex_rt_000300) == 0
 	_full
 	_ex_mac_fips
+	_rt_routing_used
 }
 
-status_r_juex_rt_000300 := "Not_a_Finding" if r_juex_rt_000300
+default fna_r_juex_rt_000300 := false
+
+fna_r_juex_rt_000300 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_routing_typed
+	not _rt_routing_used
+}
+
+status_r_juex_rt_000300 := "Not_Applicable" if fna_r_juex_rt_000300
+
+else := "Not_a_Finding" if r_juex_rt_000300
 
 else := "Open"
 
-detail_r_juex_rt_000300 := "JUEX-RT-000300: Not_a_Finding" if r_juex_rt_000300
+detail_r_juex_rt_000300 := "JUEX-RT-000300: Not_Applicable — routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP) not configured: requirement not applicable" if fna_r_juex_rt_000300
+
+else := "JUEX-RT-000300: Not_a_Finding" if r_juex_rt_000300
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000300", concat(", ", missing_r_juex_rt_000300)]) if count(missing_r_juex_rt_000300) > 0
 
@@ -4405,13 +4829,26 @@ r_juex_rt_000310 if {
 	every ri in _ex_vpls_ris {
 		_ex_mac_ok(ri)
 	}
+	count(_ex_vpls_ris) > 0
 }
 
-status_r_juex_rt_000310 := "Not_a_Finding" if r_juex_rt_000310
+default fna_r_juex_rt_000310 := false
+
+fna_r_juex_rt_000310 if {
+	_na_evidence
+	_rt_roots_ok
+	count(_ex_vpls_ris) == 0
+}
+
+status_r_juex_rt_000310 := "Not_Applicable" if fna_r_juex_rt_000310
+
+else := "Not_a_Finding" if r_juex_rt_000310
 
 else := "Open"
 
-detail_r_juex_rt_000310 := "JUEX-RT-000310: Not_a_Finding" if r_juex_rt_000310
+detail_r_juex_rt_000310 := "JUEX-RT-000310: Not_Applicable — VPLS instance not configured: requirement not applicable" if fna_r_juex_rt_000310
+
+else := "JUEX-RT-000310: Not_a_Finding" if r_juex_rt_000310
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000310", concat(", ", missing_r_juex_rt_000310)]) if count(missing_r_juex_rt_000310) > 0
 
@@ -4435,21 +4872,29 @@ default r_juex_rt_000320 := false
 
 r_juex_rt_000320 if {
 	count(missing_r_juex_rt_000320) == 0
-	_full
+	_rt_uses("rsvp")
+	_ex_rsvp_ok
+	_rt_uses("rsvp")
+}
+
+default fna_r_juex_rt_000320 := false
+
+fna_r_juex_rt_000320 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("rsvp")
 	not _rt_uses("rsvp")
 }
 
-r_juex_rt_000320 if {
-	count(missing_r_juex_rt_000320) == 0
-	_rt_uses("rsvp")
-	_ex_rsvp_ok
-}
+status_r_juex_rt_000320 := "Not_Applicable" if fna_r_juex_rt_000320
 
-status_r_juex_rt_000320 := "Not_a_Finding" if r_juex_rt_000320
+else := "Not_a_Finding" if r_juex_rt_000320
 
 else := "Open"
 
-detail_r_juex_rt_000320 := "JUEX-RT-000320: Not_a_Finding" if r_juex_rt_000320
+detail_r_juex_rt_000320 := "JUEX-RT-000320: Not_Applicable — RSVP not configured: requirement not applicable" if fna_r_juex_rt_000320
+
+else := "JUEX-RT-000320: Not_a_Finding" if r_juex_rt_000320
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000320", concat(", ", missing_r_juex_rt_000320)]) if count(missing_r_juex_rt_000320) > 0
 
@@ -4477,13 +4922,26 @@ r_juex_rt_000330 if {
 	every ri in _ex_vpls_ris {
 		_ex_storm(ri)
 	}
+	count(_ex_vpls_ris) > 0
 }
 
-status_r_juex_rt_000330 := "Not_a_Finding" if r_juex_rt_000330
+default fna_r_juex_rt_000330 := false
+
+fna_r_juex_rt_000330 if {
+	_na_evidence
+	_rt_roots_ok
+	count(_ex_vpls_ris) == 0
+}
+
+status_r_juex_rt_000330 := "Not_Applicable" if fna_r_juex_rt_000330
+
+else := "Not_a_Finding" if r_juex_rt_000330
 
 else := "Open"
 
-detail_r_juex_rt_000330 := "JUEX-RT-000330: Not_a_Finding" if r_juex_rt_000330
+detail_r_juex_rt_000330 := "JUEX-RT-000330: Not_Applicable — VPLS instance not configured: requirement not applicable" if fna_r_juex_rt_000330
+
+else := "JUEX-RT-000330: Not_a_Finding" if r_juex_rt_000330
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000330", concat(", ", missing_r_juex_rt_000330)]) if count(missing_r_juex_rt_000330) > 0
 
@@ -4508,14 +4966,6 @@ default r_juex_rt_000340 := false
 r_juex_rt_000340 if {
 	count(missing_r_juex_rt_000340) == 0
 	is_array(input.declared.router_roles)
-	_full
-	not _ex_pe
-	input.attest.qos_capacity_mission_critical == true
-}
-
-r_juex_rt_000340 if {
-	count(missing_r_juex_rt_000340) == 0
-	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_fc_defined
 	_ex_cls_defined
@@ -4523,13 +4973,28 @@ r_juex_rt_000340 if {
 	_ex_cls_any
 	_ex_sched_any
 	input.attest.qos_capacity_mission_critical == true
+	_ex_pe
 }
 
-status_r_juex_rt_000340 := "Not_a_Finding" if r_juex_rt_000340
+default fna_r_juex_rt_000340 := false
+
+fna_r_juex_rt_000340 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _ex_pe
+}
+
+status_r_juex_rt_000340 := "Not_Applicable" if fna_r_juex_rt_000340
+
+else := "Not_a_Finding" if r_juex_rt_000340
 
 else := "Open"
 
-detail_r_juex_rt_000340 := "JUEX-RT-000340: Not_a_Finding" if r_juex_rt_000340
+detail_r_juex_rt_000340 := "JUEX-RT-000340: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juex_rt_000340
+
+else := "JUEX-RT-000340: Not_a_Finding" if r_juex_rt_000340
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000340", concat(", ", missing_r_juex_rt_000340)]) if count(missing_r_juex_rt_000340) > 0
 
@@ -4554,26 +5019,33 @@ default r_juex_rt_000350 := false
 r_juex_rt_000350 if {
 	count(missing_r_juex_rt_000350) == 0
 	is_array(input.declared.router_roles)
-	_full
-	not _ex_pe
-	input.attest.qos_per_gtp_0009 == true
-}
-
-r_juex_rt_000350 if {
-	count(missing_r_juex_rt_000350) == 0
-	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_cls_defined
 	_ex_rw_defined
 	_ex_sched_all
 	input.attest.qos_per_gtp_0009 == true
+	_ex_pe
 }
 
-status_r_juex_rt_000350 := "Not_a_Finding" if r_juex_rt_000350
+default fna_r_juex_rt_000350 := false
+
+fna_r_juex_rt_000350 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _ex_pe
+}
+
+status_r_juex_rt_000350 := "Not_Applicable" if fna_r_juex_rt_000350
+
+else := "Not_a_Finding" if r_juex_rt_000350
 
 else := "Open"
 
-detail_r_juex_rt_000350 := "JUEX-RT-000350: Not_a_Finding" if r_juex_rt_000350
+detail_r_juex_rt_000350 := "JUEX-RT-000350: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juex_rt_000350
+
+else := "JUEX-RT-000350: Not_a_Finding" if r_juex_rt_000350
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000350", concat(", ", missing_r_juex_rt_000350)]) if count(missing_r_juex_rt_000350) > 0
 
@@ -4598,25 +5070,32 @@ default r_juex_rt_000360 := false
 r_juex_rt_000360 if {
 	count(missing_r_juex_rt_000360) == 0
 	is_array(input.declared.router_roles)
-	_full
-	not _ex_pe
-	input.attest.qos_per_gtp_0009 == true
-}
-
-r_juex_rt_000360 if {
-	count(missing_r_juex_rt_000360) == 0
-	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_cls_defined
 	_ex_cls_all
 	input.attest.qos_per_gtp_0009 == true
+	_ex_pe
 }
 
-status_r_juex_rt_000360 := "Not_a_Finding" if r_juex_rt_000360
+default fna_r_juex_rt_000360 := false
+
+fna_r_juex_rt_000360 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _ex_pe
+}
+
+status_r_juex_rt_000360 := "Not_Applicable" if fna_r_juex_rt_000360
+
+else := "Not_a_Finding" if r_juex_rt_000360
 
 else := "Open"
 
-detail_r_juex_rt_000360 := "JUEX-RT-000360: Not_a_Finding" if r_juex_rt_000360
+detail_r_juex_rt_000360 := "JUEX-RT-000360: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juex_rt_000360
+
+else := "JUEX-RT-000360: Not_a_Finding" if r_juex_rt_000360
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000360", concat(", ", missing_r_juex_rt_000360)]) if count(missing_r_juex_rt_000360) > 0
 
@@ -4942,25 +5421,33 @@ default r_juex_rt_000440 := false
 r_juex_rt_000440 if {
 	count(missing_r_juex_rt_000440) == 0
 	is_array(input.declared.router_roles)
-	_full
-	not _ex_pe
-}
-
-r_juex_rt_000440 if {
-	count(missing_r_juex_rt_000440) == 0
-	is_array(input.declared.router_roles)
 	_ex_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
 	every n in _rt_decl_list("ce_facing_interfaces") {
 		_ex_core_blocked(n)
 	}
+	_ex_pe
 }
 
-status_r_juex_rt_000440 := "Not_a_Finding" if r_juex_rt_000440
+default fna_r_juex_rt_000440 := false
+
+fna_r_juex_rt_000440 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _ex_pe
+}
+
+status_r_juex_rt_000440 := "Not_Applicable" if fna_r_juex_rt_000440
+
+else := "Not_a_Finding" if r_juex_rt_000440
 
 else := "Open"
 
-detail_r_juex_rt_000440 := "JUEX-RT-000440: Not_a_Finding" if r_juex_rt_000440
+detail_r_juex_rt_000440 := "JUEX-RT-000440: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juex_rt_000440
+
+else := "JUEX-RT-000440: Not_a_Finding" if r_juex_rt_000440
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000440", concat(", ", missing_r_juex_rt_000440)]) if count(missing_r_juex_rt_000440) > 0
 
@@ -4985,25 +5472,33 @@ default r_juex_rt_000450 := false
 r_juex_rt_000450 if {
 	count(missing_r_juex_rt_000450) == 0
 	is_array(input.declared.router_roles)
-	_full
-	not _ex_pe
-}
-
-r_juex_rt_000450 if {
-	count(missing_r_juex_rt_000450) == 0
-	is_array(input.declared.router_roles)
 	_ex_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
 	every n in _rt_decl_list("ce_facing_interfaces") {
 		_ex_urpf_or_src(n)
 	}
+	_ex_pe
 }
 
-status_r_juex_rt_000450 := "Not_a_Finding" if r_juex_rt_000450
+default fna_r_juex_rt_000450 := false
+
+fna_r_juex_rt_000450 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _ex_pe
+}
+
+status_r_juex_rt_000450 := "Not_Applicable" if fna_r_juex_rt_000450
+
+else := "Not_a_Finding" if r_juex_rt_000450
 
 else := "Open"
 
-detail_r_juex_rt_000450 := "JUEX-RT-000450: Not_a_Finding" if r_juex_rt_000450
+detail_r_juex_rt_000450 := "JUEX-RT-000450: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juex_rt_000450
+
+else := "JUEX-RT-000450: Not_a_Finding" if r_juex_rt_000450
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000450", concat(", ", missing_r_juex_rt_000450)]) if count(missing_r_juex_rt_000450) > 0
 
@@ -5028,16 +5523,10 @@ default r_juex_rt_000460 := false
 r_juex_rt_000460 if {
 	count(missing_r_juex_rt_000460) == 0
 	is_array(input.declared.router_roles)
-	_full
-	not _rt_role("oobm_gateway")
-}
-
-r_juex_rt_000460 if {
-	count(missing_r_juex_rt_000460) == 0
-	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	input.declared.oobm_transport == "ipsec"
 	_ex_ipsec_transport
+	_rt_role("oobm_gateway")
 }
 
 r_juex_rt_000460 if {
@@ -5046,6 +5535,7 @@ r_juex_rt_000460 if {
 	_rt_role("oobm_gateway")
 	input.declared.oobm_transport in {"dedicated_circuit", "mpls_vpn"}
 	input.attest.oobm_transport_dedicated_or_mpls_vpn == true
+	_rt_role("oobm_gateway")
 }
 
 default na_r_juex_rt_000460 := false
@@ -5056,13 +5546,25 @@ na_r_juex_rt_000460 if {
 	_rt_backbone
 }
 
+default fna_r_juex_rt_000460 := false
+
+fna_r_juex_rt_000460 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	not _rt_role("oobm_gateway")
+}
+
 status_r_juex_rt_000460 := "Not_Applicable" if na_r_juex_rt_000460
+
+else := "Not_Applicable" if fna_r_juex_rt_000460
 
 else := "Not_a_Finding" if r_juex_rt_000460
 
 else := "Open"
 
 detail_r_juex_rt_000460 := "JUEX-RT-000460: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juex_rt_000460
+
+else := "JUEX-RT-000460: Not_Applicable — OOBM gateway role (declared) not configured: requirement not applicable" if fna_r_juex_rt_000460
 
 else := "JUEX-RT-000460: Not_a_Finding" if r_juex_rt_000460
 
@@ -5089,14 +5591,6 @@ default r_juex_rt_000470 := false
 r_juex_rt_000470 if {
 	count(missing_r_juex_rt_000470) == 0
 	is_array(input.declared.router_roles)
-	_full
-	not _rt_role("oobm_gateway")
-	input.attest.oobm_forwards_only_management == true
-}
-
-r_juex_rt_000470 if {
-	count(missing_r_juex_rt_000470) == 0
-	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	count(_rt_decl_list("oobm_interfaces")) > 0
 	every n in _rt_decl_list("oobm_interfaces") {
@@ -5104,6 +5598,7 @@ r_juex_rt_000470 if {
 		_ex_permits_name(n, "output", "dst")
 	}
 	input.attest.oobm_forwards_only_management == true
+	_rt_role("oobm_gateway")
 }
 
 default na_r_juex_rt_000470 := false
@@ -5114,13 +5609,25 @@ na_r_juex_rt_000470 if {
 	_rt_backbone
 }
 
+default fna_r_juex_rt_000470 := false
+
+fna_r_juex_rt_000470 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	not _rt_role("oobm_gateway")
+}
+
 status_r_juex_rt_000470 := "Not_Applicable" if na_r_juex_rt_000470
+
+else := "Not_Applicable" if fna_r_juex_rt_000470
 
 else := "Not_a_Finding" if r_juex_rt_000470
 
 else := "Open"
 
 detail_r_juex_rt_000470 := "JUEX-RT-000470: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juex_rt_000470
+
+else := "JUEX-RT-000470: Not_Applicable — OOBM gateway role (declared) not configured: requirement not applicable" if fna_r_juex_rt_000470
 
 else := "JUEX-RT-000470: Not_a_Finding" if r_juex_rt_000470
 
@@ -5147,18 +5654,11 @@ default r_juex_rt_000480 := false
 r_juex_rt_000480 if {
 	count(missing_r_juex_rt_000480) == 0
 	is_array(input.declared.router_roles)
-	_full
-	not _rt_role("oobm_gateway")
-	input.attest.lo0_sources_oobm_or_noc == true
-}
-
-r_juex_rt_000480 if {
-	count(missing_r_juex_rt_000480) == 0
-	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	_ex_lo_dd
 	_ex_lo_src
 	input.attest.lo0_sources_oobm_or_noc == true
+	_rt_role("oobm_gateway")
 }
 
 r_juex_rt_000480 if {
@@ -5172,6 +5672,7 @@ r_juex_rt_000480 if {
 		_ex_permits_name(n, "input", "src")
 	}
 	input.attest.lo0_sources_oobm_or_noc == true
+	_rt_role("oobm_gateway")
 }
 
 default na_r_juex_rt_000480 := false
@@ -5182,13 +5683,25 @@ na_r_juex_rt_000480 if {
 	_rt_backbone
 }
 
+default fna_r_juex_rt_000480 := false
+
+fna_r_juex_rt_000480 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	not _rt_role("oobm_gateway")
+}
+
 status_r_juex_rt_000480 := "Not_Applicable" if na_r_juex_rt_000480
+
+else := "Not_Applicable" if fna_r_juex_rt_000480
 
 else := "Not_a_Finding" if r_juex_rt_000480
 
 else := "Open"
 
 detail_r_juex_rt_000480 := "JUEX-RT-000480: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juex_rt_000480
+
+else := "JUEX-RT-000480: Not_Applicable — OOBM gateway role (declared) not configured: requirement not applicable" if fna_r_juex_rt_000480
 
 else := "JUEX-RT-000480: Not_a_Finding" if r_juex_rt_000480
 
@@ -5354,25 +5867,33 @@ default r_juex_rt_000520 := false
 r_juex_rt_000520 if {
 	count(missing_r_juex_rt_000520) == 0
 	is_array(input.declared.router_roles)
-	_full
-	not _ex_pe
-}
-
-r_juex_rt_000520 if {
-	count(missing_r_juex_rt_000520) == 0
-	is_array(input.declared.router_roles)
 	_ex_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
 	every n in _rt_decl_list("ce_facing_interfaces") {
 		_ex_ipopt(n)
 	}
+	_ex_pe
 }
 
-status_r_juex_rt_000520 := "Not_a_Finding" if r_juex_rt_000520
+default fna_r_juex_rt_000520 := false
+
+fna_r_juex_rt_000520 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _ex_pe
+}
+
+status_r_juex_rt_000520 := "Not_Applicable" if fna_r_juex_rt_000520
+
+else := "Not_a_Finding" if r_juex_rt_000520
 
 else := "Open"
 
-detail_r_juex_rt_000520 := "JUEX-RT-000520: Not_a_Finding" if r_juex_rt_000520
+detail_r_juex_rt_000520 := "JUEX-RT-000520: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juex_rt_000520
+
+else := "JUEX-RT-000520: Not_a_Finding" if r_juex_rt_000520
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000520", concat(", ", missing_r_juex_rt_000520)]) if count(missing_r_juex_rt_000520) > 0
 
@@ -5398,13 +5919,27 @@ r_juex_rt_000530 if {
 	count(missing_r_juex_rt_000530) == 0
 	_full
 	_ex_cp_auth
+	_rt_routing_used
 }
 
-status_r_juex_rt_000530 := "Not_a_Finding" if r_juex_rt_000530
+default fna_r_juex_rt_000530 := false
+
+fna_r_juex_rt_000530 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_routing_typed
+	not _rt_routing_used
+}
+
+status_r_juex_rt_000530 := "Not_Applicable" if fna_r_juex_rt_000530
+
+else := "Not_a_Finding" if r_juex_rt_000530
 
 else := "Open"
 
-detail_r_juex_rt_000530 := "JUEX-RT-000530: Not_a_Finding" if r_juex_rt_000530
+detail_r_juex_rt_000530 := "JUEX-RT-000530: Not_Applicable — routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP) not configured: requirement not applicable" if fna_r_juex_rt_000530
+
+else := "JUEX-RT-000530: Not_a_Finding" if r_juex_rt_000530
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000530", concat(", ", missing_r_juex_rt_000530)]) if count(missing_r_juex_rt_000530) > 0
 
@@ -5505,13 +6040,27 @@ r_juex_rt_000560 if {
 	count(missing_r_juex_rt_000560) == 0
 	_full
 	_ex_tldp_auth
+	count(_ex_tldp_peers) > 0
 }
 
-status_r_juex_rt_000560 := "Not_a_Finding" if r_juex_rt_000560
+default fna_r_juex_rt_000560 := false
+
+fna_r_juex_rt_000560 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_l2c_typed
+	count(_ex_tldp_peers) == 0
+}
+
+status_r_juex_rt_000560 := "Not_Applicable" if fna_r_juex_rt_000560
+
+else := "Not_a_Finding" if r_juex_rt_000560
 
 else := "Open"
 
-detail_r_juex_rt_000560 := "JUEX-RT-000560: Not_a_Finding" if r_juex_rt_000560
+detail_r_juex_rt_000560 := "JUEX-RT-000560: Not_Applicable — targeted LDP peer (l2circuit / LDP VPLS) not configured: requirement not applicable" if fna_r_juex_rt_000560
+
+else := "JUEX-RT-000560: Not_a_Finding" if r_juex_rt_000560
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000560", concat(", ", missing_r_juex_rt_000560)]) if count(missing_r_juex_rt_000560) > 0
 
@@ -5539,13 +6088,27 @@ r_juex_rt_000570 if {
 	every x in _rt_msdp_peers {
 		_rt_eff(x, "authentication-key")
 	}
+	count(_rt_msdp_peers) > 0
 }
 
-status_r_juex_rt_000570 := "Not_a_Finding" if r_juex_rt_000570
+default fna_r_juex_rt_000570 := false
+
+fna_r_juex_rt_000570 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_msdp_typed
+	count(_rt_msdp_peers) == 0
+}
+
+status_r_juex_rt_000570 := "Not_Applicable" if fna_r_juex_rt_000570
+
+else := "Not_a_Finding" if r_juex_rt_000570
 
 else := "Open"
 
-detail_r_juex_rt_000570 := "JUEX-RT-000570: Not_a_Finding" if r_juex_rt_000570
+detail_r_juex_rt_000570 := "JUEX-RT-000570: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juex_rt_000570
+
+else := "JUEX-RT-000570: Not_a_Finding" if r_juex_rt_000570
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000570", concat(", ", missing_r_juex_rt_000570)]) if count(missing_r_juex_rt_000570) > 0
 
@@ -5819,13 +6382,28 @@ r_juex_rt_000650 if {
 	every x in _rt_ebgp_nbrs {
 		_rt_plim_ok(x)
 	}
+	count(_rt_ebgp_nbrs) > 0
 }
 
-status_r_juex_rt_000650 := "Not_a_Finding" if r_juex_rt_000650
+default fna_r_juex_rt_000650 := false
+
+fna_r_juex_rt_000650 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
+status_r_juex_rt_000650 := "Not_Applicable" if fna_r_juex_rt_000650
+
+else := "Not_a_Finding" if r_juex_rt_000650
 
 else := "Open"
 
-detail_r_juex_rt_000650 := "JUEX-RT-000650: Not_a_Finding" if r_juex_rt_000650
+detail_r_juex_rt_000650 := "JUEX-RT-000650: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juex_rt_000650
+
+else := "JUEX-RT-000650: Not_a_Finding" if r_juex_rt_000650
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000650", concat(", ", missing_r_juex_rt_000650)]) if count(missing_r_juex_rt_000650) > 0
 
@@ -5853,6 +6431,7 @@ r_juex_rt_000660 if {
 	every x in _rt_ebgp_nbrs {
 		_ex_long_ok(x)
 	}
+	count(_rt_ebgp_nbrs) > 0
 }
 
 default na_r_juex_rt_000660 := false
@@ -5863,13 +6442,27 @@ na_r_juex_rt_000660 if {
 	_rt_backbone
 }
 
+default fna_r_juex_rt_000660 := false
+
+fna_r_juex_rt_000660 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
 status_r_juex_rt_000660 := "Not_Applicable" if na_r_juex_rt_000660
+
+else := "Not_Applicable" if fna_r_juex_rt_000660
 
 else := "Not_a_Finding" if r_juex_rt_000660
 
 else := "Open"
 
 detail_r_juex_rt_000660 := "JUEX-RT-000660: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juex_rt_000660
+
+else := "JUEX-RT-000660: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juex_rt_000660
 
 else := "JUEX-RT-000660: Not_a_Finding" if r_juex_rt_000660
 
@@ -5899,13 +6492,26 @@ r_juex_rt_000670 if {
 	every ri in _ex_vpls_ris {
 		_ex_snoop(ri)
 	}
+	count(_ex_vpls_ris) > 0
 }
 
-status_r_juex_rt_000670 := "Not_a_Finding" if r_juex_rt_000670
+default fna_r_juex_rt_000670 := false
+
+fna_r_juex_rt_000670 if {
+	_na_evidence
+	_rt_roots_ok
+	count(_ex_vpls_ris) == 0
+}
+
+status_r_juex_rt_000670 := "Not_Applicable" if fna_r_juex_rt_000670
+
+else := "Not_a_Finding" if r_juex_rt_000670
 
 else := "Open"
 
-detail_r_juex_rt_000670 := "JUEX-RT-000670: Not_a_Finding" if r_juex_rt_000670
+detail_r_juex_rt_000670 := "JUEX-RT-000670: Not_Applicable — VPLS instance not configured: requirement not applicable" if fna_r_juex_rt_000670
+
+else := "JUEX-RT-000670: Not_a_Finding" if r_juex_rt_000670
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000670", concat(", ", missing_r_juex_rt_000670)]) if count(missing_r_juex_rt_000670) > 0
 
@@ -5929,21 +6535,29 @@ default r_juex_rt_000680 := false
 
 r_juex_rt_000680 if {
 	count(missing_r_juex_rt_000680) == 0
-	_full
+	_rt_rp
+	_ex_fc_ok
+	_rt_rp
+}
+
+default fna_r_juex_rt_000680 := false
+
+fna_r_juex_rt_000680 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("pim")
 	not _rt_rp
 }
 
-r_juex_rt_000680 if {
-	count(missing_r_juex_rt_000680) == 0
-	_rt_rp
-	_ex_fc_ok
-}
+status_r_juex_rt_000680 := "Not_Applicable" if fna_r_juex_rt_000680
 
-status_r_juex_rt_000680 := "Not_a_Finding" if r_juex_rt_000680
+else := "Not_a_Finding" if r_juex_rt_000680
 
 else := "Open"
 
-detail_r_juex_rt_000680 := "JUEX-RT-000680: Not_a_Finding" if r_juex_rt_000680
+detail_r_juex_rt_000680 := "JUEX-RT-000680: Not_Applicable — PIM rendezvous point (pim rp local) not configured: requirement not applicable" if fna_r_juex_rt_000680
+
+else := "JUEX-RT-000680: Not_a_Finding" if r_juex_rt_000680
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000680", concat(", ", missing_r_juex_rt_000680)]) if count(missing_r_juex_rt_000680) > 0
 
@@ -5971,13 +6585,27 @@ r_juex_rt_000690 if {
 	every p in _rt_proto("pim") {
 		_ex_reg_limit(p)
 	}
+	_rt_rp
 }
 
-status_r_juex_rt_000690 := "Not_a_Finding" if r_juex_rt_000690
+default fna_r_juex_rt_000690 := false
+
+fna_r_juex_rt_000690 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("pim")
+	not _rt_rp
+}
+
+status_r_juex_rt_000690 := "Not_Applicable" if fna_r_juex_rt_000690
+
+else := "Not_a_Finding" if r_juex_rt_000690
 
 else := "Open"
 
-detail_r_juex_rt_000690 := "JUEX-RT-000690: Not_a_Finding" if r_juex_rt_000690
+detail_r_juex_rt_000690 := "JUEX-RT-000690: Not_Applicable — PIM rendezvous point (pim rp local) not configured: requirement not applicable" if fna_r_juex_rt_000690
+
+else := "JUEX-RT-000690: Not_a_Finding" if r_juex_rt_000690
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000690", concat(", ", missing_r_juex_rt_000690)]) if count(missing_r_juex_rt_000690) > 0
 
@@ -6005,13 +6633,29 @@ r_juex_rt_000700 if {
 	every e in _rt_igmp_ifs {
 		_ex_between(_get(e, ["group-limit"]), 1, 32767)
 	}
+	count(_rt_igmp_ifs) > 0
 }
 
-status_r_juex_rt_000700 := "Not_a_Finding" if r_juex_rt_000700
+default fna_r_juex_rt_000700 := false
+
+fna_r_juex_rt_000700 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_igmp_typed
+	_rt_proto_typed("pim")
+	count(_rt_igmp_ifs) == 0
+	not _rt_uses("pim")
+}
+
+status_r_juex_rt_000700 := "Not_Applicable" if fna_r_juex_rt_000700
+
+else := "Not_a_Finding" if r_juex_rt_000700
 
 else := "Open"
 
-detail_r_juex_rt_000700 := "JUEX-RT-000700: Not_a_Finding" if r_juex_rt_000700
+detail_r_juex_rt_000700 := "JUEX-RT-000700: Not_Applicable — IGMP/MLD interface (and PIM) not configured: requirement not applicable" if fna_r_juex_rt_000700
+
+else := "JUEX-RT-000700: Not_a_Finding" if r_juex_rt_000700
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000700", concat(", ", missing_r_juex_rt_000700)]) if count(missing_r_juex_rt_000700) > 0
 
@@ -6039,13 +6683,27 @@ r_juex_rt_000710 if {
 	every p in _ex_pim_on {
 		_ex_spt_inf(p)
 	}
+	count(_ex_pim_on) > 0
 }
 
-status_r_juex_rt_000710 := "Not_a_Finding" if r_juex_rt_000710
+default fna_r_juex_rt_000710 := false
+
+fna_r_juex_rt_000710 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("pim")
+	count(_ex_pim_on) == 0
+}
+
+status_r_juex_rt_000710 := "Not_Applicable" if fna_r_juex_rt_000710
+
+else := "Not_a_Finding" if r_juex_rt_000710
 
 else := "Open"
 
-detail_r_juex_rt_000710 := "JUEX-RT-000710: Not_a_Finding" if r_juex_rt_000710
+detail_r_juex_rt_000710 := "JUEX-RT-000710: Not_Applicable — enabled PIM not configured: requirement not applicable" if fna_r_juex_rt_000710
+
+else := "JUEX-RT-000710: Not_a_Finding" if r_juex_rt_000710
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000710", concat(", ", missing_r_juex_rt_000710)]) if count(missing_r_juex_rt_000710) > 0
 
@@ -6073,13 +6731,28 @@ r_juex_rt_000720 if {
 	every x in _rt_ebgp_nbrs {
 		_ex_gtsm_nbr(x)
 	}
+	count(_rt_ebgp_nbrs) > 0
 }
 
-status_r_juex_rt_000720 := "Not_a_Finding" if r_juex_rt_000720
+default fna_r_juex_rt_000720 := false
+
+fna_r_juex_rt_000720 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
+status_r_juex_rt_000720 := "Not_Applicable" if fna_r_juex_rt_000720
+
+else := "Not_a_Finding" if r_juex_rt_000720
 
 else := "Open"
 
-detail_r_juex_rt_000720 := "JUEX-RT-000720: Not_a_Finding" if r_juex_rt_000720
+detail_r_juex_rt_000720 := "JUEX-RT-000720: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juex_rt_000720
+
+else := "JUEX-RT-000720: Not_a_Finding" if r_juex_rt_000720
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000720", concat(", ", missing_r_juex_rt_000720)]) if count(missing_r_juex_rt_000720) > 0
 
@@ -6345,6 +7018,7 @@ r_juex_rt_000780 if {
 	count(missing_r_juex_rt_000780) == 0
 	_full
 	_rt_igmp_filters("route-filter")
+	count(_rt_igmp_ifs) > 0
 }
 
 default na_r_juex_rt_000780 := false
@@ -6354,13 +7028,28 @@ na_r_juex_rt_000780 if {
 	_rt_rp_any
 }
 
+default fna_r_juex_rt_000780 := false
+
+fna_r_juex_rt_000780 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_igmp_typed
+	_rt_proto_typed("pim")
+	count(_rt_igmp_ifs) == 0
+	not _rt_uses("pim")
+}
+
 status_r_juex_rt_000780 := "Not_Applicable" if na_r_juex_rt_000780
+
+else := "Not_Applicable" if fna_r_juex_rt_000780
 
 else := "Not_a_Finding" if r_juex_rt_000780
 
 else := "Open"
 
 detail_r_juex_rt_000780 := "JUEX-RT-000780: Not_Applicable — declared.multicast_asm is true and an RP is configured (DISA: not applicable to ASM, the RP filters)" if na_r_juex_rt_000780
+
+else := "JUEX-RT-000780: Not_Applicable — IGMP/MLD interface (and PIM) not configured: requirement not applicable" if fna_r_juex_rt_000780
 
 else := "JUEX-RT-000780: Not_a_Finding" if r_juex_rt_000780
 
@@ -6388,6 +7077,7 @@ r_juex_rt_000790 if {
 	count(missing_r_juex_rt_000790) == 0
 	_full
 	_rt_igmp_filters("source-address-filter")
+	count(_rt_igmp_ifs) > 0
 }
 
 default na_r_juex_rt_000790 := false
@@ -6397,13 +7087,28 @@ na_r_juex_rt_000790 if {
 	_rt_rp_any
 }
 
+default fna_r_juex_rt_000790 := false
+
+fna_r_juex_rt_000790 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_igmp_typed
+	_rt_proto_typed("pim")
+	count(_rt_igmp_ifs) == 0
+	not _rt_uses("pim")
+}
+
 status_r_juex_rt_000790 := "Not_Applicable" if na_r_juex_rt_000790
+
+else := "Not_Applicable" if fna_r_juex_rt_000790
 
 else := "Not_a_Finding" if r_juex_rt_000790
 
 else := "Open"
 
 detail_r_juex_rt_000790 := "JUEX-RT-000790: Not_Applicable — declared.multicast_asm is true and an RP is configured (DISA: not applicable to ASM, the RP filters)" if na_r_juex_rt_000790
+
+else := "JUEX-RT-000790: Not_Applicable — IGMP/MLD interface (and PIM) not configured: requirement not applicable" if fna_r_juex_rt_000790
 
 else := "JUEX-RT-000790: Not_a_Finding" if r_juex_rt_000790
 
@@ -6429,14 +7134,9 @@ default r_juex_rt_000800 := false
 
 r_juex_rt_000800 if {
 	count(missing_r_juex_rt_000800) == 0
-	_full
-	not _rt_uses("msdp")
-}
-
-r_juex_rt_000800 if {
-	count(missing_r_juex_rt_000800) == 0
 	_rt_uses("msdp")
 	_ex_msdp_if(_ex_lo)
+	_rt_uses("msdp")
 }
 
 r_juex_rt_000800 if {
@@ -6446,13 +7146,28 @@ r_juex_rt_000800 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_msdp_if(n)
 	}
+	_rt_uses("msdp")
 }
 
-status_r_juex_rt_000800 := "Not_a_Finding" if r_juex_rt_000800
+default fna_r_juex_rt_000800 := false
+
+fna_r_juex_rt_000800 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("msdp")
+	_rt_msdp_typed
+	not _rt_uses("msdp")
+}
+
+status_r_juex_rt_000800 := "Not_Applicable" if fna_r_juex_rt_000800
+
+else := "Not_a_Finding" if r_juex_rt_000800
 
 else := "Open"
 
-detail_r_juex_rt_000800 := "JUEX-RT-000800: Not_a_Finding" if r_juex_rt_000800
+detail_r_juex_rt_000800 := "JUEX-RT-000800: Not_Applicable — MSDP not configured: requirement not applicable" if fna_r_juex_rt_000800
+
+else := "JUEX-RT-000800: Not_a_Finding" if r_juex_rt_000800
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000800", concat(", ", missing_r_juex_rt_000800)]) if count(missing_r_juex_rt_000800) > 0
 
@@ -6802,13 +7517,28 @@ r_juex_rt_000880 if {
 	every x in _rt_ibgp_nbrs {
 		_ex_ibgp_lo(x)
 	}
+	count(_rt_ibgp_nbrs) > 0
 }
 
-status_r_juex_rt_000880 := "Not_a_Finding" if r_juex_rt_000880
+default fna_r_juex_rt_000880 := false
+
+fna_r_juex_rt_000880 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ibgp_nbrs) == 0
+}
+
+status_r_juex_rt_000880 := "Not_Applicable" if fna_r_juex_rt_000880
+
+else := "Not_a_Finding" if r_juex_rt_000880
 
 else := "Open"
 
-detail_r_juex_rt_000880 := "JUEX-RT-000880: Not_a_Finding" if r_juex_rt_000880
+detail_r_juex_rt_000880 := "JUEX-RT-000880: Not_Applicable — iBGP neighbor not configured: requirement not applicable" if fna_r_juex_rt_000880
+
+else := "JUEX-RT-000880: Not_a_Finding" if r_juex_rt_000880
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000880", concat(", ", missing_r_juex_rt_000880)]) if count(missing_r_juex_rt_000880) > 0
 
@@ -6832,21 +7562,29 @@ default r_juex_rt_000890 := false
 
 r_juex_rt_000890 if {
 	count(missing_r_juex_rt_000890) == 0
-	_full
+	_rt_uses("ldp")
+	_rt_ldp_lo
+	_rt_uses("ldp")
+}
+
+default fna_r_juex_rt_000890 := false
+
+fna_r_juex_rt_000890 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("ldp")
 	not _rt_uses("ldp")
 }
 
-r_juex_rt_000890 if {
-	count(missing_r_juex_rt_000890) == 0
-	_rt_uses("ldp")
-	_rt_ldp_lo
-}
+status_r_juex_rt_000890 := "Not_Applicable" if fna_r_juex_rt_000890
 
-status_r_juex_rt_000890 := "Not_a_Finding" if r_juex_rt_000890
+else := "Not_a_Finding" if r_juex_rt_000890
 
 else := "Open"
 
-detail_r_juex_rt_000890 := "JUEX-RT-000890: Not_a_Finding" if r_juex_rt_000890
+detail_r_juex_rt_000890 := "JUEX-RT-000890: Not_Applicable — LDP not configured: requirement not applicable" if fna_r_juex_rt_000890
+
+else := "JUEX-RT-000890: Not_a_Finding" if r_juex_rt_000890
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000890", concat(", ", missing_r_juex_rt_000890)]) if count(missing_r_juex_rt_000890) > 0
 
@@ -6874,13 +7612,27 @@ r_juex_rt_000900 if {
 	every i in _rt_igp_ldp_ifs {
 		_ex_sync_if(i)
 	}
+	_rt_uses("ldp")
 }
 
-status_r_juex_rt_000900 := "Not_a_Finding" if r_juex_rt_000900
+default fna_r_juex_rt_000900 := false
+
+fna_r_juex_rt_000900 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("ldp")
+	not _rt_uses("ldp")
+}
+
+status_r_juex_rt_000900 := "Not_Applicable" if fna_r_juex_rt_000900
+
+else := "Not_a_Finding" if r_juex_rt_000900
 
 else := "Open"
 
-detail_r_juex_rt_000900 := "JUEX-RT-000900: Not_a_Finding" if r_juex_rt_000900
+detail_r_juex_rt_000900 := "JUEX-RT-000900: Not_Applicable — LDP not configured: requirement not applicable" if fna_r_juex_rt_000900
+
+else := "JUEX-RT-000900: Not_a_Finding" if r_juex_rt_000900
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000900", concat(", ", missing_r_juex_rt_000900)]) if count(missing_r_juex_rt_000900) > 0
 
@@ -6906,13 +7658,27 @@ r_juex_rt_000910 if {
 	count(missing_r_juex_rt_000910) == 0
 	_full
 	_rt_mpls_no_ttl
+	_rt_uses("mpls")
 }
 
-status_r_juex_rt_000910 := "Not_a_Finding" if r_juex_rt_000910
+default fna_r_juex_rt_000910 := false
+
+fna_r_juex_rt_000910 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("mpls")
+	not _rt_uses("mpls")
+}
+
+status_r_juex_rt_000910 := "Not_Applicable" if fna_r_juex_rt_000910
+
+else := "Not_a_Finding" if r_juex_rt_000910
 
 else := "Open"
 
-detail_r_juex_rt_000910 := "JUEX-RT-000910: Not_a_Finding" if r_juex_rt_000910
+detail_r_juex_rt_000910 := "JUEX-RT-000910: Not_Applicable — MPLS not configured: requirement not applicable" if fna_r_juex_rt_000910
+
+else := "JUEX-RT-000910: Not_a_Finding" if r_juex_rt_000910
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000910", concat(", ", missing_r_juex_rt_000910)]) if count(missing_r_juex_rt_000910) > 0
 
@@ -6937,25 +7703,33 @@ default r_juex_rt_000920 := false
 r_juex_rt_000920 if {
 	count(missing_r_juex_rt_000920) == 0
 	is_array(input.declared.router_roles)
-	_full
-	not _ex_pe
-}
-
-r_juex_rt_000920 if {
-	count(missing_r_juex_rt_000920) == 0
-	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_plan_covers
 	every ri in _ex_vpn_ris {
 		_ex_bound(ri)
 	}
+	_ex_pe
 }
 
-status_r_juex_rt_000920 := "Not_a_Finding" if r_juex_rt_000920
+default fna_r_juex_rt_000920 := false
+
+fna_r_juex_rt_000920 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _ex_pe
+}
+
+status_r_juex_rt_000920 := "Not_Applicable" if fna_r_juex_rt_000920
+
+else := "Not_a_Finding" if r_juex_rt_000920
 
 else := "Open"
 
-detail_r_juex_rt_000920 := "JUEX-RT-000920: Not_a_Finding" if r_juex_rt_000920
+detail_r_juex_rt_000920 := "JUEX-RT-000920: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juex_rt_000920
+
+else := "JUEX-RT-000920: Not_a_Finding" if r_juex_rt_000920
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000920", concat(", ", missing_r_juex_rt_000920)]) if count(missing_r_juex_rt_000920) > 0
 
@@ -6980,25 +7754,33 @@ default r_juex_rt_000930 := false
 r_juex_rt_000930 if {
 	count(missing_r_juex_rt_000930) == 0
 	is_array(input.declared.router_roles)
-	_full
-	not _ex_pe
-}
-
-r_juex_rt_000930 if {
-	count(missing_r_juex_rt_000930) == 0
-	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_plan_covers
 	every ri in _ex_rt_ris {
 		_rt_rt_ok(ri)
 	}
+	_ex_pe
 }
 
-status_r_juex_rt_000930 := "Not_a_Finding" if r_juex_rt_000930
+default fna_r_juex_rt_000930 := false
+
+fna_r_juex_rt_000930 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _ex_pe
+}
+
+status_r_juex_rt_000930 := "Not_Applicable" if fna_r_juex_rt_000930
+
+else := "Not_a_Finding" if r_juex_rt_000930
 
 else := "Open"
 
-detail_r_juex_rt_000930 := "JUEX-RT-000930: Not_a_Finding" if r_juex_rt_000930
+detail_r_juex_rt_000930 := "JUEX-RT-000930: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juex_rt_000930
+
+else := "JUEX-RT-000930: Not_a_Finding" if r_juex_rt_000930
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000930", concat(", ", missing_r_juex_rt_000930)]) if count(missing_r_juex_rt_000930) > 0
 
@@ -7023,25 +7805,33 @@ default r_juex_rt_000940 := false
 r_juex_rt_000940 if {
 	count(missing_r_juex_rt_000940) == 0
 	is_array(input.declared.router_roles)
-	_full
-	not _ex_pe
-}
-
-r_juex_rt_000940 if {
-	count(missing_r_juex_rt_000940) == 0
-	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_plan_covers
 	every ri in _ex_rt_ris {
 		_rt_rd_ok(ri)
 	}
+	_ex_pe
 }
 
-status_r_juex_rt_000940 := "Not_a_Finding" if r_juex_rt_000940
+default fna_r_juex_rt_000940 := false
+
+fna_r_juex_rt_000940 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _ex_pe
+}
+
+status_r_juex_rt_000940 := "Not_Applicable" if fna_r_juex_rt_000940
+
+else := "Not_a_Finding" if r_juex_rt_000940
 
 else := "Open"
 
-detail_r_juex_rt_000940 := "JUEX-RT-000940: Not_a_Finding" if r_juex_rt_000940
+detail_r_juex_rt_000940 := "JUEX-RT-000940: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juex_rt_000940
+
+else := "JUEX-RT-000940: Not_a_Finding" if r_juex_rt_000940
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000940", concat(", ", missing_r_juex_rt_000940)]) if count(missing_r_juex_rt_000940) > 0
 
@@ -7067,25 +7857,32 @@ r_juex_rt_000950 if {
 	count(missing_r_juex_rt_000950) == 0
 	_full
 	is_array(input.declared.router_roles)
-	_full
-	not _ex_pe
-}
-
-r_juex_rt_000950 if {
-	count(missing_r_juex_rt_000950) == 0
-	_full
-	is_array(input.declared.router_roles)
 	_ex_pe
 	_rt_l2c_plan
 	_rt_vc_ok
 	_ex_vc_unique
+	_ex_pe
 }
 
-status_r_juex_rt_000950 := "Not_a_Finding" if r_juex_rt_000950
+default fna_r_juex_rt_000950 := false
+
+fna_r_juex_rt_000950 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _ex_pe
+}
+
+status_r_juex_rt_000950 := "Not_Applicable" if fna_r_juex_rt_000950
+
+else := "Not_a_Finding" if r_juex_rt_000950
 
 else := "Open"
 
-detail_r_juex_rt_000950 := "JUEX-RT-000950: Not_a_Finding" if r_juex_rt_000950
+detail_r_juex_rt_000950 := "JUEX-RT-000950: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juex_rt_000950
+
+else := "JUEX-RT-000950: Not_a_Finding" if r_juex_rt_000950
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000950", concat(", ", missing_r_juex_rt_000950)]) if count(missing_r_juex_rt_000950) > 0
 
@@ -7110,25 +7907,33 @@ default r_juex_rt_000960 := false
 r_juex_rt_000960 if {
 	count(missing_r_juex_rt_000960) == 0
 	is_array(input.declared.router_roles)
-	_full
-	not _ex_pe
-}
-
-r_juex_rt_000960 if {
-	count(missing_r_juex_rt_000960) == 0
-	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_plan_covers
 	every ri in _ex_vpls_ris {
 		_ex_vpls_ok(ri)
 	}
+	_ex_pe
 }
 
-status_r_juex_rt_000960 := "Not_a_Finding" if r_juex_rt_000960
+default fna_r_juex_rt_000960 := false
+
+fna_r_juex_rt_000960 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _ex_pe
+}
+
+status_r_juex_rt_000960 := "Not_Applicable" if fna_r_juex_rt_000960
+
+else := "Not_a_Finding" if r_juex_rt_000960
 
 else := "Open"
 
-detail_r_juex_rt_000960 := "JUEX-RT-000960: Not_a_Finding" if r_juex_rt_000960
+detail_r_juex_rt_000960 := "JUEX-RT-000960: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juex_rt_000960
+
+else := "JUEX-RT-000960: Not_a_Finding" if r_juex_rt_000960
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000960", concat(", ", missing_r_juex_rt_000960)]) if count(missing_r_juex_rt_000960) > 0
 
@@ -7194,13 +7999,27 @@ r_juex_rt_000980 if {
 	every x in _rt_msdp_peers {
 		_rt_str(_rt_eff(x, "local-address")) in _ex_lo_addrs
 	}
+	count(_rt_msdp_peers) > 0
 }
 
-status_r_juex_rt_000980 := "Not_a_Finding" if r_juex_rt_000980
+default fna_r_juex_rt_000980 := false
+
+fna_r_juex_rt_000980 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_msdp_typed
+	count(_rt_msdp_peers) == 0
+}
+
+status_r_juex_rt_000980 := "Not_Applicable" if fna_r_juex_rt_000980
+
+else := "Not_a_Finding" if r_juex_rt_000980
 
 else := "Open"
 
-detail_r_juex_rt_000980 := "JUEX-RT-000980: Not_a_Finding" if r_juex_rt_000980
+detail_r_juex_rt_000980 := "JUEX-RT-000980: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juex_rt_000980
+
+else := "JUEX-RT-000980: Not_a_Finding" if r_juex_rt_000980
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000980", concat(", ", missing_r_juex_rt_000980)]) if count(missing_r_juex_rt_000980) > 0
 
@@ -7228,6 +8047,7 @@ r_juex_rt_000990 if {
 	every e in _ex_ra_ifs {
 		_ex_hop_ok(e)
 	}
+	_rt_uses("router-advertisement")
 }
 
 default na_r_juex_rt_000990 := false
@@ -7238,13 +8058,26 @@ na_r_juex_rt_000990 if {
 	_rt_backbone
 }
 
+default fna_r_juex_rt_000990 := false
+
+fna_r_juex_rt_000990 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("router-advertisement")
+	not _rt_uses("router-advertisement")
+}
+
 status_r_juex_rt_000990 := "Not_Applicable" if na_r_juex_rt_000990
+
+else := "Not_Applicable" if fna_r_juex_rt_000990
 
 else := "Not_a_Finding" if r_juex_rt_000990
 
 else := "Open"
 
 detail_r_juex_rt_000990 := "JUEX-RT-000990: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juex_rt_000990
+
+else := "JUEX-RT-000990: Not_Applicable — IPv6 router advertisement not configured: requirement not applicable" if fna_r_juex_rt_000990
 
 else := "JUEX-RT-000990: Not_a_Finding" if r_juex_rt_000990
 

@@ -503,6 +503,20 @@ test_r_juex_l2_000020_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.user_facing_interfaces")
 }
 
+test_r_juex_l2_000020_feature_absent_1 if {
+	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000020 with input as object.union(green_fixture, {"declared": {"user_facing_interfaces": []}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_l2_000020_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"user_facing_interfaces": []}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000020 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000020 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000020 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000020 == "Open" with input as object.union(inp, {"declared": {"user_facing_interfaces": "x"}})
+}
+
 test_r_juex_l2_000030_pass if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000030 == "Not_a_Finding" with input as green_fixture
 }
@@ -645,6 +659,20 @@ test_r_juex_l2_000070_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.user_facing_interfaces")
 }
 
+test_r_juex_l2_000070_feature_absent_1 if {
+	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000070 with input as object.union(green_fixture, {"declared": {"user_facing_interfaces": []}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_l2_000070_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"user_facing_interfaces": []}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000070 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000070 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000070 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000070 == "Open" with input as object.union(inp, {"declared": {"user_facing_interfaces": "x"}})
+}
+
 test_r_juex_l2_000070_pass_2 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000070 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"protocols": {"dot1x": {"authenticator": {"interface": [{"name": "ge-0/0/0.0", "supplicant": "single-secure"}], "static": [{"name": "00:00:5e:00:53:01/48", "interface": "ge-0/0/1.0"}]}}}}})
 }
@@ -669,6 +697,20 @@ test_r_juex_l2_000080_evidence_missing_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000080 with input as json.remove(green_fixture, ["declared/access_switch_stp_ports"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.access_switch_stp_ports")
+}
+
+test_r_juex_l2_000080_feature_absent_1 if {
+	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000080 with input as object.union(green_fixture, {"declared": {"access_switch_stp_ports": []}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_l2_000080_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"access_switch_stp_ports": []}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000080 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000080 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000080 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000080 == "Open" with input as object.union(inp, {"declared": {"access_switch_stp_ports": "x"}})
 }
 
 test_r_juex_l2_000090_pass if {
@@ -719,6 +761,20 @@ test_r_juex_l2_000100_evidence_missing_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000100 with input as json.remove(green_fixture, ["declared/non_designated_stp_ports"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.non_designated_stp_ports")
+}
+
+test_r_juex_l2_000100_feature_absent_1 if {
+	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000100 with input as object.union(green_fixture, {"declared": {"non_designated_stp_ports": []}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_l2_000100_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"non_designated_stp_ports": []}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000100 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000100 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000100 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000100 == "Open" with input as object.union(inp, {"declared": {"non_designated_stp_ports": "x"}})
 }
 
 test_r_juex_l2_000120_pass if {
@@ -833,6 +889,20 @@ test_r_juex_l2_000150_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.user_facing_interfaces")
 }
 
+test_r_juex_l2_000150_feature_absent_1 if {
+	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000150 with input as object.union(green_fixture, {"declared": {"user_facing_interfaces": []}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_l2_000150_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"user_facing_interfaces": []}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000150 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000150 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000150 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000150 == "Open" with input as object.union(inp, {"declared": {"user_facing_interfaces": "x"}})
+}
+
 test_r_juex_l2_000160_pass if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000160 == "Not_a_Finding" with input as green_fixture
 }
@@ -881,8 +951,18 @@ test_r_juex_l2_000170_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.stp_required")
 }
 
-test_r_juex_l2_000170_pass_2 if {
-	juniper_ex_switches_l2s.core.status_r_juex_l2_000170 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/protocols/mstp"]), {"declared": {"stp_required": false}})
+test_r_juex_l2_000170_feature_absent_1 if {
+	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000170 with input as object.union(json.remove(green_fixture, ["config/protocols/mstp"]), {"declared": {"stp_required": false}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_l2_000170_feature_absent_1_needs_evidence if {
+	inp := object.union(json.remove(green_fixture, ["config/protocols/mstp"]), {"declared": {"stp_required": false}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000170 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000170 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000170 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000170 == "Open" with input as object.union(inp, {"declared": {"stp_required": "x"}})
 }
 
 test_r_juex_l2_000180_pass if {
@@ -911,6 +991,20 @@ test_r_juex_l2_000180_evidence_missing_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000180 with input as json.remove(green_fixture, ["declared/fiber_interswitch_interfaces"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.fiber_interswitch_interfaces")
+}
+
+test_r_juex_l2_000180_feature_absent_1 if {
+	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000180 with input as object.union(green_fixture, {"declared": {"fiber_interswitch_interfaces": []}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_l2_000180_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"fiber_interswitch_interfaces": []}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000180 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000180 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000180 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000180 == "Open" with input as object.union(inp, {"declared": {"fiber_interswitch_interfaces": "x"}})
 }
 
 test_r_juex_l2_000190_pass if {
@@ -975,6 +1069,20 @@ test_r_juex_l2_000200_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.l2_control_vlans")
 }
 
+test_r_juex_l2_000200_feature_absent_1 if {
+	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000200 with input as object.union(green_fixture, {"declared": {"l2_control_vlans": []}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_l2_000200_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"l2_control_vlans": []}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000200 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000200 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000200 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000200 == "Open" with input as object.union(inp, {"declared": {"l2_control_vlans": "x"}})
+}
+
 test_r_juex_l2_000210_pass if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000210 == "Not_a_Finding" with input as green_fixture
 }
@@ -1007,6 +1115,19 @@ test_r_juex_l2_000210_evidence_missing_3 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000210 with input as json.remove(green_fixture, ["declared/trunks_requiring_default_vlan"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.trunks_requiring_default_vlan")
+}
+
+test_r_juex_l2_000210_feature_absent_1 if {
+	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000210 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_l2_000210_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000210 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000210 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000210 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_juex_l2_000210_pass_2 if {
@@ -1055,6 +1176,20 @@ test_r_juex_l2_000230_evidence_missing_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000230 with input as json.remove(green_fixture, ["declared/user_facing_interfaces"])
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.user_facing_interfaces")
+}
+
+test_r_juex_l2_000230_feature_absent_1 if {
+	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000230 with input as object.union(green_fixture, {"declared": {"user_facing_interfaces": []}})
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_juex_l2_000230_feature_absent_1_needs_evidence if {
+	inp := object.union(green_fixture, {"declared": {"user_facing_interfaces": []}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000230 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000230 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000230 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000230 == "Open" with input as object.union(inp, {"declared": {"user_facing_interfaces": "x"}})
 }
 
 test_r_juex_l2_000240_pass if {
@@ -1124,34 +1259,56 @@ test_partial_fetch_passes_no_machine_rule if {
 	count(passed) == 0
 }
 
+# an empty tree reported as whole is not evidence that anything is absent
+test_empty_tree_reported_whole_passes_no_machine_rule if {
+	inp := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "ok"}})
+	fs := juniper_ex_switches_l2s.core.findings with input as inp
+	passed := [f.stig_id | some f in fs; f.check_type != "attestation"; f.status == "Not_a_Finding"; not f.stig_id in set()]
+	count(passed) == 0
+}
+
+# no feature-absent Not_Applicable on a partial fetch or on an empty tree reported as whole
+test_partial_or_empty_fetch_gives_no_feature_not_applicable if {
+	part := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "partial"}})
+	empty := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "ok"}})
+	fp := juniper_ex_switches_l2s.core.findings with input as part
+	fe := juniper_ex_switches_l2s.core.findings with input as empty
+	count([f | some f in fp; f.stig_id in {"JUEX-L2-000020", "JUEX-L2-000070", "JUEX-L2-000080", "JUEX-L2-000100", "JUEX-L2-000150", "JUEX-L2-000170", "JUEX-L2-000180", "JUEX-L2-000200", "JUEX-L2-000210", "JUEX-L2-000230"}; f.status == "Not_Applicable"]) == 0
+	count([f | some f in fe; f.stig_id in {"JUEX-L2-000020", "JUEX-L2-000070", "JUEX-L2-000080", "JUEX-L2-000100", "JUEX-L2-000150", "JUEX-L2-000170", "JUEX-L2-000180", "JUEX-L2-000200", "JUEX-L2-000210", "JUEX-L2-000230"}; f.status == "Not_Applicable"]) == 0
+}
+
 test_differential_01_r_juex_l2_000020 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000020 == "Open" with input as object.union(green_fixture, {"declared": {"user_facing_interfaces": "ge-0/0/0"}})
 }
 
-test_differential_02_r_juex_l2_000020 if {
+test_differential_02_r_juex_l2_000210 if {
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000210 == "Open" with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": {"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
+}
+
+test_differential_03_r_juex_l2_000020 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000020 == "Open" with input as object.union(green_fixture, {"declared": {"user_facing_interfaces": ["ge-0/0/7"]}})
 }
 
-test_differential_03_r_juex_l2_000120 if {
+test_differential_04_r_juex_l2_000120 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000120 == "Open" with input as json.remove(green_fixture, ["declared/user_vlans"])
 }
 
-test_differential_04_r_juex_l2_000230 if {
+test_differential_05_r_juex_l2_000230 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000230 == "Open" with input as object.union(green_fixture, {"declared": {"user_facing_interfaces": ["ge-0/0/9"]}})
 }
 
-test_differential_05_r_juex_l2_000250 if {
+test_differential_06_r_juex_l2_000250 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000250 == "Open" with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": "10", "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 }
 
-test_differential_06_r_juex_l2_000210 if {
+test_differential_07_r_juex_l2_000210 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000210 == "Open" with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "1"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 }
 
-test_differential_07_r_juex_l2_000190 if {
+test_differential_08_r_juex_l2_000190 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000190 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["999"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 }
 
-test_differential_08_r_juex_l2_000010 if {
+test_differential_09_r_juex_l2_000010 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000010 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"services": {"web-management": {"@": {"inactive": true}, "http": [null]}}}}})
 }

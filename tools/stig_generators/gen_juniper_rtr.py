@@ -63,6 +63,30 @@ def _fill_partial(key, rules):
     return rules
 
 
+# rules whose requirement governs a feature, protocol or role: absent (on whole-tree evidence) gives
+# Not_Applicable, the library's reading where DISA's text states no N/A clause (juniper_rtr_common.apply_feature_na)
+ROUTER_FEATURE_NA = {
+    "JUNI-RT-000020": "routing", "JUNI-RT-000040": "routing", "JUNI-RT-000050": "routing",
+    "JUNI-RT-000060": ("unused_ifs", [0]),
+    "JUNI-RT-000390": ("oobm_gateway", [0]), "JUNI-RT-000400": ("oobm_gateway", [0]), "JUNI-RT-000410": "oobm_gateway",
+    "JUNI-RT-000420": "oobm_gateway", "JUNI-RT-000430": "oobm_gateway", "JUNI-RT-000450": "noc_inband",
+    "JUNI-RT-000460": "ebgp", "JUNI-RT-000470": "ebgp", "JUNI-RT-000480": "ebgp", "JUNI-RT-000490": "ebgp",
+    "JUNI-RT-000510": "ebgp", "JUNI-RT-000520": "ebgp", "JUNI-RT-000530": "ebgp", "JUNI-RT-000540": "ebgp",
+    "JUNI-RT-000550": "ebgp", "JUNI-RT-000500": "ce_bgp", "JUNI-RT-000535": "ce_bgp", "JUNI-RT-000560": "ibgp",
+    "JUNI-RT-000570": "ldp", "JUNI-RT-000580": "ldp", "JUNI-RT-000590": "rsvp", "JUNI-RT-000600": "mpls",
+    "JUNI-RT-000640": "tldp",
+    "JUNI-RT-000610": ("pe", [0]), "JUNI-RT-000620": "pe", "JUNI-RT-000630": "pe", "JUNI-RT-000650": "pe", "JUNI-RT-000660": "pe",
+    "JUNI-RT-000710": "pe", "JUNI-RT-000720": "pe", "JUNI-RT-000730": "pe", "JUNI-RT-000740": "pe",
+    "JUNI-RT-000680": "vpls", "JUNI-RT-000690": "vpls", "JUNI-RT-000700": "vpls",
+    "JUNI-RT-000750": "p", "JUNI-RT-000770": "pe_or_p",
+    "JUNI-RT-000790": "pim", "JUNI-RT-000880": "pim", "JUNI-RT-000800": ("multicast_edge", [0]),
+    "JUNI-RT-000810": "rp", "JUNI-RT-000820": "rp", "JUNI-RT-000830": "rp", "JUNI-RT-000840": "rp",
+    "JUNI-RT-000850": "igmp", "JUNI-RT-000860": "igmp", "JUNI-RT-000870": "igmp",
+    "JUNI-RT-000890": "msdp", "JUNI-RT-000900": "msdp_peers", "JUNI-RT-000910": "msdp_peers",
+    "JUNI-RT-000920": "msdp_peers", "JUNI-RT-000930": "msdp_peers", "JUNI-RT-000940": "msdp_peers",
+}
+
+
 def _router():
     from juniper_rtr_base_b import rtr_base
     rules = _fill_partial("juniper_router_rtr", _tables("juniper_rtr_router", "abcdefgh"))
@@ -78,6 +102,8 @@ def _router():
             extra += importlib.import_module(f"juniper_rtr_router_{p}").HELPERS
         except (ModuleNotFoundError, AttributeError):
             pass
+    from juniper_rtr_common import apply_feature_na
+    rules = apply_feature_na(rules, ROUTER_FEATURE_NA)
     return {"pkg": "juniper_router_rtr", "platform": "Juniper Router (RTR)", "domains": "[network]",
             "helpers": RT_FILTERS + RT_ROUTING + extra, "rules": rules, "base": rtr_base(), "probes": probes,
             "partial_exempt": [s for s, r in rules.items() if r.get("partial_exempt")],

@@ -4,7 +4,7 @@ The three STIGs share subjects but each rule here was written against its own ch
 take the values each text states (they are not shared defaults).
 """
 import copy
-from gen_juniper_lib import (A, AND, C, D, FULL, Fx, M, MA, NA_AAA, OR, P, S, inactive, num_bads, seq)
+from gen_juniper_lib import (A, AND, C, D, FULL, Fx, M, MA, NA_AAA, NA_FEATURE, OR, P, S, inactive, num_bads, seq)
 
 SSH = "system.services.ssh"
 PW = "system.login.password"
@@ -136,6 +136,13 @@ def snmp_sha(expect="SNMP, if used, must be SNMPv3 only with every USM user on a
     return M([["_snmp_ok_if_used"]], expect, list(SNMP_BADS), full=True,
              reads="snmp.community, snmp.v3.usm.local-engine.user[].authentication-*",
              pass_cases=[D("snmp")])
+
+
+def snmp_sha_na(expect="SNMP must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512"):
+    """the rule governs SNMP alone: with SNMP not configured it is Not_Applicable (library reading), not a pass"""
+    s = M([["_snmp_v3_sha"]], expect, list(SNMP_BADS), full=True,
+          reads="snmp.community, snmp.trap-group, snmp.v3.usm.local-engine.user[].authentication-*")
+    return NA_FEATURE(s, "SNMP", ["not _snmp_used"], [D("snmp")])
 
 
 def logging(fac, expect):
@@ -359,7 +366,7 @@ def ex_rules():
                                            "only privileged login classes can install software (maintenance bit / deny-commands)"),
         "JUEX-NM-000460": classes_assigned("config_change_restricted_by_class",
                                            "login class permissions restrict configuration changes to authorized administrators"),
-        "JUEX-NM-000480": snmp_sha(),
+        "JUEX-NM-000480": snmp_sha_na(),
         "JUEX-NM-000490": MA(ntp_auth(["sha1", "sha256"]), "ntp_servers_trusted_dod_sources",
                              "the NTP servers are a trusted source or DoD-compliant enterprise/local servers"),
         "JUEX-NM-000510": AND(snmp_sha(), ssh_crypto(["aes256-ctr"])),
@@ -462,12 +469,18 @@ _limit_ok(n) if {
 	n == input.declared.max_concurrent_management_sessions
 }
 
-_netconf_session_limit_ok if not _set(["system", "services", "netconf", "ssh"])
+_netconf_session_limit_ok if {
+	_full
+	not _set(["system", "services", "netconf", "ssh"])
+}
 
 _netconf_session_limit_ok if _limit_ok(_n(["system", "services", "netconf", "ssh", "connection-limit"]))
 
 # NETCONF over SSH, when configured, carries its own connection-limit and rate-limit (1..250)
-_netconf_limits_ok if not _set(["system", "services", "netconf", "ssh"])
+_netconf_limits_ok if {
+	_full
+	not _set(["system", "services", "netconf", "ssh"])
+}
 
 _netconf_limits_ok if {
 	every k in ["connection-limit", "rate-limit"] {
@@ -501,6 +514,7 @@ _var_partition_ok if {
 	some fu in _entries_in(p, ["level"])
 	_name(fu) == "full"
 	_free_pct(hi) >= _free_pct(fu)
+	_free_pct(fu) >= 1
 }
 '''
 
@@ -519,6 +533,19 @@ def ex_probes():
         ("JUEX-NM-000480", lambda g: {**g, "collection_status": {"config": "partial"}}, "Open"),
         ("JUEX-NM-000480", S("snmp.trap-group", [{"name": "nms"}]), "Open"),          # trap-group = v1/v2c traps
         ("JUEX-NM-000480", seq(D("snmp.v3"), S("snmp.trap-group", [{"name": "nms"}])), "Open"),
+        # a wrongly typed community list (an object, not a list) must not read as "SNMP not used"
+        ("JUEX-NM-000480", seq(D("snmp.v3"), S("snmp.community", {"name": "public"})), "Open"),
+        ("JUEX-NM-000480", S("snmp", {"community": ["public"]}), "Open"),        # list of strings, not of objects
+        # NETCONF absent passes only on a whole-tree fetch
+        ("JUEX-NM-000010", seq(D("system.services.netconf"),
+                               lambda g: {**g, "collection_status": {"config": "partial"}}), "Open"),
+        # free-space 0 percent at level full alerts only once the disk is already full (a disabling value)
+        ("JUEX-NM-000420", seq(D("snmp.health-monitor"), S("chassis", {"disk-partition": [{"name": "/var", "level": [
+            {"name": "full", "free-space": {"value": 0, "percent": [None]}},
+            {"name": "high", "free-space": {"value": 20, "percent": [None]}}]}]})), "Open"),
+        ("JUEX-NM-000420", seq(D("snmp.health-monitor"), S("chassis", {"disk-partition": [{"name": "/var", "level": [
+            {"name": "full", "free-space": "10 percent"},
+            {"name": "high", "free-space": {"value": 20, "percent": [None]}}]}]})), "Open"),
         ("JUEX-NM-000090", S("system.login.message", DOD_BANNER.replace("\\n", " ").upper()), "Not_a_Finding"),
         ("JUEX-NM-000090", S("system.login.message", DOD_BANNER[:-40]), "Open"),
         ("JUEX-NM-000090", seq(D("system.login.message"), S("system.login.announcement", DOD_BANNER)), "Open"),
@@ -635,6 +662,7 @@ _tz_utc if _str(["system", "time-zone"]) in {"UTC", "GMT"}
 
 _tz_utc if {
 	_full
+	is_object(_at(["system"]))
 	not _at(["system", "time-zone"])
 }
 '''
@@ -708,13 +736,13 @@ def router_rules():
                              seq(D("system.time-zone"), lambda g: {**g, "collection_status": {"config": "partial"}})],
                             extra_ev=[], reads="system.time-zone", pass_cases=[D("system.time-zone")]),
         "JUNI-ND-001060": cls("software_install_restricted_by_class", "only explicitly privileged classes can install software"),
-        "JUNI-ND-001120": snmp_sha("SNMP, if used, must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512"),
-        "JUNI-ND-001130": M([["_snmp_priv_ok_if_used"]],
-                            "SNMP, if used, must be SNMPv3 only with every USM user on SHA authentication and privacy-aes128, every target-parameters at security-level privacy",
+        "JUNI-ND-001120": snmp_sha_na(),
+        "JUNI-ND-001130": NA_FEATURE(M([["_snmp_v3_priv"]],
+                            "SNMP must be SNMPv3 only with every USM user on SHA authentication and privacy-aes128, every target-parameters at security-level privacy",
                             list(SNMP_BADS) + [D("snmp.v3.usm.local-engine.user.nms.privacy-aes128"),
                                                S("snmp.v3.target-parameters", [{"name": "TP1", "parameters": {"security-level": "authentication"}}])],
-                            full=True, reads="snmp.community, snmp.v3.usm.local-engine.user[], snmp.v3.target-parameters[]",
-                            pass_cases=[D("snmp")]),
+                            full=True, reads="snmp.community, snmp.v3.usm.local-engine.user[], snmp.v3.target-parameters[]"),
+                            "SNMP", ["not _snmp_used"], [D("snmp")]),
         "JUNI-ND-001140": ntp_auth(["md5", "sha1", "sha256"]),
         "JUNI-ND-001190": macs(),
         "JUNI-ND-001200": AND(ssh_v2(), subset(f"{SSH}.ciphers", R_SSH_CIPHERS, "ssh ciphers must be FIPS-approved AES modes only", ["3des-cbc"])),
@@ -769,6 +797,8 @@ def router_base():
 
 def router_probes():
     return [
+        ("JUNI-ND-001120", S("snmp", {"community": ["public"]}), "Open"),        # wrongly typed: not "SNMP absent"
+        ("JUNI-ND-001130", S("snmp", {"community": {"name": "public"}}), "Open"),
         ("JUNI-ND-001030", lambda g: {**g, "config": {**g["config"], "system": {k: v for k, v in g["config"]["system"].items() if k != "time-zone"}}}, "Not_a_Finding"),
         ("JUNI-ND-000990", Fx(lambda c: [h.__setitem__("contents", [{"name": "any", "error": [None]}]) for h in c["system"]["syslog"]["host"]]), "Not_a_Finding"),
         ("JUNI-ND-000990", Fx(lambda c: [h.__setitem__("contents", [{"name": "authorization", "info": [None]}]) for h in c["system"]["syslog"]["host"]]), "Open"),
@@ -887,7 +917,7 @@ _lo0_dual_filtered if {
 }
 
 _lo0_absent if {
-	_full
+	_na_evidence
 	count([i | some i in _ifaces; _name(i) == "lo0"]) == 0
 }
 
@@ -904,6 +934,7 @@ _zone_service_names := [_name(s) |
 ]
 
 _zone_services_ssh_only if {
+	_zone_holders_typed(_zone_objs)
 	every n in _zone_service_names {
 		n == "ssh"
 	}
@@ -1129,17 +1160,19 @@ def srx_rules():
         "JUSX-DM-000132": pw("minimum-numerics", 1, "one numeric"),
         "JUSX-DM-000133": pw("minimum-punctuations", 1, "one special character"),
         "JUSX-DM-000136": eq_str(f"{PW}.format", ["sha256", "sha512"], "system login password format must be sha256 or sha512", "sha1"),
-        "JUSX-DM-000146": M([["_full", "not _snmp_used"], ["_snmp_v3_sha256"]],
-                            "SNMP, if used, must be SNMPv3 with every USM user on authentication-sha256/384/512",
+        "JUSX-DM-000146": NA_FEATURE(M([["_full", "_snmp_v3_sha256"]],
+                            "SNMP must be SNMPv3 with every USM user on authentication-sha256/384/512",
                             [S("snmp.v3.usm.local-engine.user.nms", {"name": "nms", "authentication-sha": {"authentication-key": "x"}}),
                              S("snmp.community", [{"name": "public"}])], extra_ev=[FULL],
-                            green={"collection_status": {"config": "ok"}}, reads="snmp.v3.usm.local-engine.user[]", pass_cases=[D("snmp")]),
+                            green={"collection_status": {"config": "ok"}}, reads="snmp.v3.usm.local-engine.user[]"),
+                            "SNMP", ["not _snmp_used"], [D("snmp")]),
         "JUSX-DM-000147": AND(ssh_v2(), subset(f"{SSH}.macs", FIPS_MACS, f"ssh macs must be only {', '.join(FIPS_MACS)}", ["hmac-sha1"])),
-        "JUSX-DM-000149": M([["_full", "not _snmp_used"], ["_snmp_v3_aes"]],
-                            "SNMP, if used, must be SNMPv3 with every USM user on privacy-aes128",
+        "JUSX-DM-000149": NA_FEATURE(M([["_full", "_snmp_v3_aes"]],
+                            "SNMP must be SNMPv3 with every USM user on privacy-aes128",
                             [D("snmp.v3.usm.local-engine.user.nms.privacy-aes128"), S("snmp.community", [{"name": "public"}])],
                             extra_ev=[FULL], green={"collection_status": {"config": "ok"}},
-                            reads="snmp.v3.usm.local-engine.user[].privacy-*", pass_cases=[D("snmp")]),
+                            reads="snmp.v3.usm.local-engine.user[].privacy-*"),
+                            "SNMP", ["not _snmp_used"], [D("snmp")]),
         "JUSX-DM-000150": AND(ssh_v2(), subset(f"{SSH}.ciphers", R_SSH_CIPHERS, "ssh ciphers must be AES only", ["3des-cbc"]),
                               subset(f"{SSH}.key-exchange", FIPS_KEX, f"ssh key-exchange must be set to {', '.join(FIPS_KEX)} only",
                                      ["dh-group1-sha1"])),
@@ -1250,6 +1283,8 @@ def srx_base():
 
 def srx_probes():
     return [
+        ("JUSX-DM-000146", S("snmp", {"community": ["public"]}), "Open"),        # wrongly typed: not "SNMP absent"
+        ("JUSX-DM-000149", S("snmp", {"v3": {"usm": {"local-engine": {"user": {"name": "nms"}}}}}), "Open"),
         ("JUSX-DM-000001", S(f"{SSH}.connection-limit", 11), "Open"),
         ("JUSX-DM-000059", Fx(lambda c: _console(c, [{"name": "daemon", "error": [None]}])), "Not_a_Finding"),
         ("JUSX-DM-000060", Fx(lambda c: _console(c, [{"name": "daemon", "emergency": [None]}])), "Open"),
@@ -1258,6 +1293,9 @@ def srx_probes():
         ("JUSX-DM-000111", D("snmp"), "Not_a_Finding"),
         ("JUSX-DM-000111", seq(D("snmp"), lambda g: {**g, "collection_status": {}}), "Open"),
         ("JUSX-DM-000113", S("system.login.class.auditor.permissions", ["shell"]), "Open"),
+        # a wrongly typed zone list or service list must not read as "no services"
+        ("JUSX-DM-000152", S("security.zones.security-zone", {"name": "trust", "host-inbound-traffic": {"system-services": [{"name": "all"}]}}), "Open"),
+        ("JUSX-DM-000152", S("security.zones.security-zone.trust.host-inbound-traffic.system-services", {"name": "https"}), "Open"),
         ("JUSX-DM-000152", S("security.zones.security-zone.trust.interfaces", [{"name": "ge-0/0/1.0", "host-inbound-traffic": {"system-services": [{"name": "http"}]}}]), "Open"),
         ("JUSX-DM-000164", lambda g: {**g, "declared": {"service_redundancy_required": "no"}}, "Open"),
         ("JUSX-DM-000166", S("version", "12.1R1"), "Open"),

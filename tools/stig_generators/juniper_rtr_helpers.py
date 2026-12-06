@@ -54,6 +54,13 @@ _rt_inactive_item(x) if {
 
 _rt_str(x) := sprintf("%v", [x.name]) if is_object(x)
 
+# a list reference in a policy term (prefix-list-filter / route-filter-list) may carry its name as
+# list_name (the Junos XML element name); an object with neither name nor list_name is undefined (fails closed)
+_rt_str(x) := sprintf("%v", [x.list_name]) if {
+	is_object(x)
+	not x.name
+}
+
 _rt_str(x) := sprintf("%v", [x]) if not is_object(x)
 
 # ── RTR: firewall filters, in the order they are applied ────────────────────────────────────────
@@ -127,6 +134,15 @@ _rt_permits(t) if {
 }
 
 _rt_nofrom(t) if count(object.keys(_rt_from(t))) == 0
+
+# a deny term counts for "X is dropped before any permit" only when it matches nothing narrower than X:
+# every match condition of the term is one of ks (a term that also matches, say, protocol tcp drops X
+# for TCP only)
+_rt_only_from(t, ks) if {
+	every k, _ in _rt_from(t) {
+		k in ks
+	}
+}
 
 # the chain ends in an explicit deny: the first unconditional term (no from, not next term) denies
 _rt_ends_deny(terms) if {

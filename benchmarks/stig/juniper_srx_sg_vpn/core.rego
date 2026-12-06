@@ -34,6 +34,13 @@ package stig.juniper_srx_sg_vpn.core
 #     input.attest.<key>           : organizational attestations (see each rule)
 #   SRX VPN declared facts: vpn_access_profile (access profile name), vpn_connections_limit (number),
 #   classified_over_unclassified (bool)
+# FEATURE-ABSENT NOT_APPLICABLE (the library's reading; DISA's text for these rules states no N/A
+# clause for the absent feature, though some carry DISA's DoDIN-backbone clause, which still decides
+# first): a control is not evidenced by the absence of the feature it governs, so where the
+# feature, protocol or role is absent the rule is Not_Applicable, not Not_a_Finding. This needs a
+# whole-tree fetch (collection_status.config == "ok") of a real Junos tree and, where scope is
+# declared, a present, correctly typed declaration; otherwise the rule stays Open. Rules:
+#   JUSX-VN-000001 (remote-access (dynamic) IKE gateway), JUSX-VN-000012 (PKI (certificate) authentication), JUSX-VN-000028 (dynamic VPN (remote-access client VPN))
 
 import rego.v1
 
@@ -44,7 +51,16 @@ _collected(path) if object.get(input, path, null) != null
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-_full if input.collection_status.config == "ok"
+# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+_full if {
+	input.collection_status.config == "ok"
+	is_object(_cfg.system)
+	count(object.keys(_cfg.system)) > 0
+}
+
+# evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
+# tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
+_na_evidence if _full
 
 # ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
 # _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
@@ -79,7 +95,15 @@ _set(path) if _at(path)
 
 # active entries of a named list (Junos lists of objects with "name"); [] when the list is absent,
 # undefined when the value is not a list (wrong type fails closed)
-_entries_in(obj, path) := [e | some e in _raw_list(obj, path); is_object(e); not _entry_inactive(e)]
+# (a comprehension over an undefined list would silently be [], so the list is bound first: a value that
+# is not a list, or a list holding a non-object, leaves the entries undefined)
+_entries_in(obj, path) := r if {
+	l := _raw_list(obj, path)
+	every e in l {
+		is_object(e)
+	}
+	r := [e | some e in l; not _entry_inactive(e)]
+}
 
 _entries(path) := _entries_in(_cfg, path)
 
@@ -264,6 +288,14 @@ _snmp_used if count(_entries(["snmp", "trap-group"])) > 0
 
 _snmp_used if _set(["snmp", "v3", "usm", "remote-engine"])
 
+# a community, trap-group or USM user list that is present but not a list of objects is wrongly typed: treat SNMP as
+# used, so the SNMPv3 check (which then cannot read the list) fails closed instead of passing on absence
+_snmp_used if {
+	some p in [["snmp", "community"], ["snmp", "trap-group"], ["snmp", "v3", "usm", "local-engine", "user"]]
+	_at(p)
+	not _entries(p)
+}
+
 _sha_auth := {"authentication-sha", "authentication-sha224", "authentication-sha256", "authentication-sha384", "authentication-sha512"}
 
 # no SNMPv1/v2c: no community, no trap-group (v1/v2c traps), and every v3 target-parameters uses the v3
@@ -345,6 +377,38 @@ _fam_legacy("inet") := _entries(["firewall", "filter"])
 
 _fam_legacy(fam) := [] if fam != "inet"
 
+# security zones: every zone (and zone interface) host-inbound-traffic system-services list is well typed
+# (a wrongly typed zone list or service list is undefined here, so a rule that passes on a service's
+# absence fails closed instead)
+_zone_holders_typed(zs) if {
+	every z in zs {
+		ifs := _entries_in(z, ["interfaces"])
+		every h in array.concat([z], ifs) {
+			is_array(_entries_in(h, ["host-inbound-traffic", "system-services"]))
+		}
+	}
+}
+
+# holder h (a zone or zone interface) offers system service svc: by name, or through "all" without
+# "svc except"
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	not _get(s, ["except"])
+}
+
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == "all"
+	not _svc_excepted(h, svc)
+}
+
+_svc_excepted(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	_get(s, ["except"])
+}
+
 # ── DoD Notice and Consent banner (system login message), compared on letters and digits only ──
 # (literal "\n" escapes become spaces first, so formatting, punctuation and case do not matter)
 _banner_norm(s) := regex.replace(lower(replace(s, "\\n", " ")), `[^a-z0-9]`, "")
@@ -386,6 +450,13 @@ _decl_list(k) := v if {
 }
 
 _service_names_in(holder) := {_name(s) | some s in _entries_in(holder, ["host-inbound-traffic", "system-services"])}
+
+# a security zone or one of its interfaces offers system service svc (named, or through "all")
+_zone_offers(svc) if {
+	some z in _zones
+	some h in array.concat([z], _entries_in(z, ["interfaces"]))
+	_holder_offers(h, svc)
+}
 
 _zone_service_names_all := {n |
 	some z in _zones
@@ -452,7 +523,7 @@ _ike_inbound(gw) if {
 	some i in _entries_in(z, ["interfaces"])
 	_name(i) == ifn
 	some holder in [z, i]
-	"ike" in _service_names_in(holder)
+	_holder_offers(holder, "ike")
 }
 
 _vpn_conn_limit_ok(n) if n in {1, 3}
@@ -492,16 +563,30 @@ default r_jusx_vn_000001 := false
 r_jusx_vn_000001 if {
 	count(missing_r_jusx_vn_000001) == 0
 	_full
+	some g0 in _ike_gws
+	_get(g0, ["dynamic"])
 	every g in _ike_gws {
 		_gw_limit_ok(g)
 	}
 }
 
-status_r_jusx_vn_000001 := "Not_a_Finding" if r_jusx_vn_000001
+default fna_r_jusx_vn_000001 := false
+
+fna_r_jusx_vn_000001 if {
+	_na_evidence
+	is_array(_ike_gws)
+	count([g | some g in _ike_gws; _get(g, ["dynamic"])]) == 0
+}
+
+status_r_jusx_vn_000001 := "Not_Applicable" if fna_r_jusx_vn_000001
+
+else := "Not_a_Finding" if r_jusx_vn_000001
 
 else := "Open"
 
-detail_r_jusx_vn_000001 := "JUSX-VN-000001: Not_a_Finding" if r_jusx_vn_000001
+detail_r_jusx_vn_000001 := "JUSX-VN-000001: Not_Applicable — remote-access (dynamic) IKE gateway not configured: requirement not applicable" if fna_r_jusx_vn_000001
+
+else := "JUSX-VN-000001: Not_a_Finding" if r_jusx_vn_000001
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000001", concat(", ", missing_r_jusx_vn_000001)]) if count(missing_r_jusx_vn_000001) > 0
 
@@ -857,23 +942,34 @@ default r_jusx_vn_000012 := false
 
 r_jusx_vn_000012 if {
 	count(missing_r_jusx_vn_000012) == 0
-	_full
-	not _pki_used
-}
-
-r_jusx_vn_000012 if {
-	count(missing_r_jusx_vn_000012) == 0
 	count(_entries(["security", "pki", "ca-profile"])) > 0
 	every ca in _entries(["security", "pki", "ca-profile"]) {
 		_revocation_on(ca)
 	}
 }
 
-status_r_jusx_vn_000012 := "Not_a_Finding" if r_jusx_vn_000012
+default fna_r_jusx_vn_000012 := false
+
+fna_r_jusx_vn_000012 if {
+	_na_evidence
+	is_array(_ike_props)
+	not _pki_used
+	not _set(["security", "pki"])
+	every p in _entries(["security", "ike", "policy"]) {
+		not _get(p, ["certificate"])
+		not regex.match("^suiteb", sprintf("%v", [object.get(p, "proposal-set", "")]))
+	}
+}
+
+status_r_jusx_vn_000012 := "Not_Applicable" if fna_r_jusx_vn_000012
+
+else := "Not_a_Finding" if r_jusx_vn_000012
 
 else := "Open"
 
-detail_r_jusx_vn_000012 := "JUSX-VN-000012: Not_a_Finding" if r_jusx_vn_000012
+detail_r_jusx_vn_000012 := "JUSX-VN-000012: Not_Applicable — PKI (certificate) authentication not configured: requirement not applicable" if fna_r_jusx_vn_000012
+
+else := "JUSX-VN-000012: Not_a_Finding" if r_jusx_vn_000012
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000012", concat(", ", missing_r_jusx_vn_000012)]) if count(missing_r_jusx_vn_000012) > 0
 
@@ -1348,31 +1444,41 @@ finding_r_jusx_vn_000027 := {
 }
 
 # JUSX-VN-000028 | V-214695 | CAT II | machine
-# reads: security.dynamic-vpn
+# reads: security.dynamic-vpn.clients[].remote-protected-resources[]
 missing_r_jusx_vn_000028 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
 
 default r_jusx_vn_000028 := false
 
 r_jusx_vn_000028 if {
 	count(missing_r_jusx_vn_000028) == 0
-	_full
+	clients := _entries(["security", "dynamic-vpn", "clients"])
+	count(clients) > 0
+	every c in clients {
+		"0.0.0.0/0" in {_name(x) | some x in _entries_in(c, ["remote-protected-resources"])}
+	}
+}
+
+default fna_r_jusx_vn_000028 := false
+
+fna_r_jusx_vn_000028 if {
+	_na_evidence
 	not _set(["security", "dynamic-vpn"])
+	not _set(["security", "remote-access"])
 }
 
-r_jusx_vn_000028 if {
-	count(missing_r_jusx_vn_000028) == 0
-	input.attest.dynamic_vpn_split_tunneling_disabled == true
-}
+status_r_jusx_vn_000028 := "Not_Applicable" if fna_r_jusx_vn_000028
 
-status_r_jusx_vn_000028 := "Not_a_Finding" if r_jusx_vn_000028
+else := "Not_a_Finding" if r_jusx_vn_000028
 
 else := "Open"
 
-detail_r_jusx_vn_000028 := "JUSX-VN-000028: Not_a_Finding" if r_jusx_vn_000028
+detail_r_jusx_vn_000028 := "JUSX-VN-000028: Not_Applicable — dynamic VPN (remote-access client VPN) not configured: requirement not applicable" if fna_r_jusx_vn_000028
+
+else := "JUSX-VN-000028: Not_a_Finding" if r_jusx_vn_000028
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000028", concat(", ", missing_r_jusx_vn_000028)]) if count(missing_r_jusx_vn_000028) > 0
 
-else := "JUSX-VN-000028: check failed — no dynamic-vpn configured, or split-tunneling attested disabled for the dynamic-vpn access profile"
+else := "JUSX-VN-000028: check failed — every dynamic-vpn client configuration must list remote-protected-resources 0.0.0.0/0 (no split tunnel)"
 
 finding_r_jusx_vn_000028 := {
 	"vuln_id": "V-214695",

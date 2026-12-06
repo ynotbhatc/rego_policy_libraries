@@ -160,7 +160,7 @@ _rt_core_blocked(n) if {
 	ts := _rt_chain(n, "inet", "input")
 	want := {p | some p in _rt_decl_list("core_prefixes")}
 	count(want) > 0
-	got := {p | some i, t in ts; _rt_deny(t); _rt_logs(t); _rt_before_permit(ts, i, "any"); some p in _rt_dst_set(t)}
+	got := {p | some i, t in ts; _rt_deny(t); _rt_logs(t); _rt_only_from(t, {"destination-address", "destination-prefix-list", "protocol-except"}); _rt_before_permit(ts, i, "any"); some p in _rt_dst_set(t)}
 	count(want - got) == 0
 }
 

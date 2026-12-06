@@ -1006,6 +1006,14 @@ test_partial_fetch_passes_no_machine_rule if {
 	count(passed) == 0
 }
 
+# an empty tree reported as whole is not evidence that anything is absent
+test_empty_tree_reported_whole_passes_no_machine_rule if {
+	inp := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "ok"}})
+	fs := juniper_srx_sg_idps.core.findings with input as inp
+	passed := [f.stig_id | some f in fs; f.check_type != "attestation"; f.status == "Not_a_Finding"; not f.stig_id in {"JUSX-IP-000031"}]
+	count(passed) == 0
+}
+
 test_differential_01_r_jusx_ip_000003 if {
 	juniper_srx_sg_idps.core.status_r_jusx_ip_000003 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"security": {"idp": {"active-policy": "unused"}}}})
 }

@@ -24,6 +24,7 @@ _rt_v6_filtered(n) if _rt_has_filter(n, "inet6", "input")
 _rt_drop_first(ts, k, vals) if {
 	some i, t in ts
 	_rt_deny(t)
+	_rt_only_from(t, {k})
 	some v in _rt_items(_rt_from(t), [k])
 	v in vals
 	_rt_before_permit(ts, i, "any")

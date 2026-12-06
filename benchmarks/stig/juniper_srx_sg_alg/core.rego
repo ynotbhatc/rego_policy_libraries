@@ -43,7 +43,16 @@ _collected(path) if object.get(input, path, null) != null
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-_full if input.collection_status.config == "ok"
+# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+_full if {
+	input.collection_status.config == "ok"
+	is_object(_cfg.system)
+	count(object.keys(_cfg.system)) > 0
+}
+
+# evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
+# tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
+_na_evidence if _full
 
 # ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
 # _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
@@ -78,7 +87,15 @@ _set(path) if _at(path)
 
 # active entries of a named list (Junos lists of objects with "name"); [] when the list is absent,
 # undefined when the value is not a list (wrong type fails closed)
-_entries_in(obj, path) := [e | some e in _raw_list(obj, path); is_object(e); not _entry_inactive(e)]
+# (a comprehension over an undefined list would silently be [], so the list is bound first: a value that
+# is not a list, or a list holding a non-object, leaves the entries undefined)
+_entries_in(obj, path) := r if {
+	l := _raw_list(obj, path)
+	every e in l {
+		is_object(e)
+	}
+	r := [e | some e in l; not _entry_inactive(e)]
+}
 
 _entries(path) := _entries_in(_cfg, path)
 
@@ -263,6 +280,14 @@ _snmp_used if count(_entries(["snmp", "trap-group"])) > 0
 
 _snmp_used if _set(["snmp", "v3", "usm", "remote-engine"])
 
+# a community, trap-group or USM user list that is present but not a list of objects is wrongly typed: treat SNMP as
+# used, so the SNMPv3 check (which then cannot read the list) fails closed instead of passing on absence
+_snmp_used if {
+	some p in [["snmp", "community"], ["snmp", "trap-group"], ["snmp", "v3", "usm", "local-engine", "user"]]
+	_at(p)
+	not _entries(p)
+}
+
 _sha_auth := {"authentication-sha", "authentication-sha224", "authentication-sha256", "authentication-sha384", "authentication-sha512"}
 
 # no SNMPv1/v2c: no community, no trap-group (v1/v2c traps), and every v3 target-parameters uses the v3
@@ -344,6 +369,38 @@ _fam_legacy("inet") := _entries(["firewall", "filter"])
 
 _fam_legacy(fam) := [] if fam != "inet"
 
+# security zones: every zone (and zone interface) host-inbound-traffic system-services list is well typed
+# (a wrongly typed zone list or service list is undefined here, so a rule that passes on a service's
+# absence fails closed instead)
+_zone_holders_typed(zs) if {
+	every z in zs {
+		ifs := _entries_in(z, ["interfaces"])
+		every h in array.concat([z], ifs) {
+			is_array(_entries_in(h, ["host-inbound-traffic", "system-services"]))
+		}
+	}
+}
+
+# holder h (a zone or zone interface) offers system service svc: by name, or through "all" without
+# "svc except"
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	not _get(s, ["except"])
+}
+
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == "all"
+	not _svc_excepted(h, svc)
+}
+
+_svc_excepted(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	_get(s, ["except"])
+}
+
 # ── DoD Notice and Consent banner (system login message), compared on letters and digits only ──
 # (literal "\n" escapes become spaces first, so formatting, punctuation and case do not matter)
 _banner_norm(s) := regex.replace(lower(replace(s, "\\n", " ")), `[^a-z0-9]`, "")
@@ -385,6 +442,13 @@ _decl_list(k) := v if {
 }
 
 _service_names_in(holder) := {_name(s) | some s in _entries_in(holder, ["host-inbound-traffic", "system-services"])}
+
+# a security zone or one of its interfaces offers system service svc (named, or through "all")
+_zone_offers(svc) if {
+	some z in _zones
+	some h in array.concat([z], _entries_in(z, ["interfaces"]))
+	_holder_offers(h, svc)
+}
 
 _zone_service_names_all := {n |
 	some z in _zones
@@ -645,7 +709,8 @@ default r_jusx_ag_000084 := false
 r_jusx_ag_000084 if {
 	count(missing_r_jusx_ag_000084) == 0
 	_full
-	not "ntp" in _zone_service_names_all
+	_zone_holders_typed(_zones)
+	not _zone_offers("ntp")
 }
 
 status_r_jusx_ag_000084 := "Not_a_Finding" if r_jusx_ag_000084

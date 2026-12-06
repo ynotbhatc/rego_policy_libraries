@@ -1,6 +1,6 @@
 """Rego helpers for the Juniper RTR STIGs, part B: routing protocols, policies, prefix lists, ports."""
 
-RT_ROUTING = r'''
+RT_ROUTING_BASE = r'''
 # ── RTR: protocol roots (the global protocols and every routing instance's protocols) ────────────
 _rt_ri := _entries(["routing-instances", "instance"])
 
@@ -118,3 +118,96 @@ _rt_lo_addrs := {split(a, "/")[0] |
 
 _rt_lo_chain(fam) := _rt_chain("lo0.0", fam, "input")
 '''
+
+# ── RTR: well-typed protocol roots (a feature-absent Not_Applicable needs them; a wrongly typed stanza or
+# list is never read as "feature absent") ──────────────────────────────────────────────────────────
+RT_TYPED = r'''
+_rt_obj_or_absent(o, p) if not _get(o, p)
+
+_rt_obj_or_absent(o, p) if is_object(_get(o, p))
+
+_rt_roots_ok if {
+	is_object(_cfg)
+	_rt_obj_or_absent(_cfg, ["protocols"])
+	is_array(_rt_ri)
+	every ri in _rt_ri {
+		_rt_obj_or_absent(ri, ["protocols"])
+	}
+}
+
+# protocol k is absent or an object in every protocol root
+_rt_proto_typed(k) if {
+	_rt_roots_ok
+	every r in _rt_roots {
+		_rt_obj_or_absent(r, [k])
+	}
+}
+
+_rt_routing_protos := ["bgp", "ospf", "ospf3", "isis", "ldp", "rip"]
+
+_rt_routing_used if {
+	some k in _rt_routing_protos
+	_rt_uses(k)
+}
+
+_rt_routing_typed if {
+	every k in _rt_routing_protos {
+		_rt_proto_typed(k)
+	}
+}
+
+# BGP group and neighbor lists are well typed
+_rt_bgp_typed if {
+	_rt_proto_typed("bgp")
+	every b in _rt_proto("bgp") {
+		gs := _entries_in(b, ["group"])
+		every g in gs {
+			is_array(_entries_in(g, ["neighbor"]))
+		}
+	}
+}
+
+# every BGP neighbor resolves to type external or internal (else it is in neither list)
+_rt_bgp_kinds_known if {
+	every x in _rt_bgp_nbrs {
+		_rt_eff(x, "type") in {"external", "internal"}
+	}
+}
+
+# inner named lists that the absence counts read are well typed (a comprehension drops a mistyped list)
+_rt_igmp_typed if {
+	every k in ["igmp", "mld"] {
+		_rt_proto_typed(k)
+		every x in _rt_proto(k) {
+			is_array(_entries_in(x, ["interface"]))
+		}
+	}
+}
+
+_rt_msdp_typed if {
+	_rt_proto_typed("msdp")
+	every m in _rt_proto("msdp") {
+		is_array(_entries_in(m, ["peer"]))
+		gs := _entries_in(m, ["group"])
+		every g in gs {
+			is_array(_entries_in(g, ["peer"]))
+		}
+	}
+}
+
+_rt_l2c_typed if {
+	_rt_proto_typed("l2circuit")
+	every x in _rt_proto("l2circuit") {
+		ns := _entries_in(x, ["neighbor"])
+		every nb in ns {
+			is_array(_entries_in(nb, ["interface"]))
+		}
+	}
+}
+
+_rt_pe_or_p if _rt_pe
+
+_rt_pe_or_p if _rt_role("p")
+'''
+
+RT_ROUTING = RT_ROUTING_BASE + RT_TYPED

@@ -111,6 +111,7 @@ _rt_msdp_lo if {
 	ts := _rt_lo_chain("inet")
 	some i, t in ts
 	_rt_deny(t)
+	_rt_only_from(t, {"source-address", "protocol", "port", "destination-port"})
 	"639" in _rt_term_ports(t)
 	"0.0.0.0/0" in _rt_addrs(t, "source-address")
 	count(_rt_msdp_addrs - _rt_excepts(t, "source-address")) == 0

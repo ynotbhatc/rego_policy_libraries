@@ -1889,8 +1889,17 @@ test_r_jusx_dm_000146_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
-test_r_jusx_dm_000146_pass_2 if {
-	juniper_srx_sg_ndm.core.status_r_jusx_dm_000146 == "Not_a_Finding" with input as json.remove(green_fixture, ["config/snmp"])
+test_r_jusx_dm_000146_feature_absent_1 if {
+	f := juniper_srx_sg_ndm.core.finding_r_jusx_dm_000146 with input as json.remove(green_fixture, ["config/snmp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_jusx_dm_000146_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/snmp"])
+	juniper_srx_sg_ndm.core.status_r_jusx_dm_000146 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_srx_sg_ndm.core.status_r_jusx_dm_000146 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_srx_sg_ndm.core.status_r_jusx_dm_000146 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_jusx_dm_000147_pass if {
@@ -1961,8 +1970,17 @@ test_r_jusx_dm_000149_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — collection_status.config")
 }
 
-test_r_jusx_dm_000149_pass_2 if {
-	juniper_srx_sg_ndm.core.status_r_jusx_dm_000149 == "Not_a_Finding" with input as json.remove(green_fixture, ["config/snmp"])
+test_r_jusx_dm_000149_feature_absent_1 if {
+	f := juniper_srx_sg_ndm.core.finding_r_jusx_dm_000149 with input as json.remove(green_fixture, ["config/snmp"])
+	f.status == "Not_Applicable"
+	contains(f.detail, "not configured: requirement not applicable")
+}
+
+test_r_jusx_dm_000149_feature_absent_1_needs_evidence if {
+	inp := json.remove(green_fixture, ["config/snmp"])
+	juniper_srx_sg_ndm.core.status_r_jusx_dm_000149 == "Open" with input as object.union(inp, {"collection_status": {"config": "partial"}})
+	juniper_srx_sg_ndm.core.status_r_jusx_dm_000149 == "Open" with input as json.remove(inp, ["collection_status"])
+	juniper_srx_sg_ndm.core.status_r_jusx_dm_000149 == "Open" with input as object.union(inp, {"config": {"system": "x"}})
 }
 
 test_r_jusx_dm_000150_pass if {
@@ -2280,50 +2298,84 @@ test_partial_fetch_passes_no_machine_rule if {
 	count(passed) == 0
 }
 
-test_differential_01_r_jusx_dm_000001 if {
+# an empty tree reported as whole is not evidence that anything is absent
+test_empty_tree_reported_whole_passes_no_machine_rule if {
+	inp := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "ok"}})
+	fs := juniper_srx_sg_ndm.core.findings with input as inp
+	passed := [f.stig_id | some f in fs; f.check_type != "attestation"; f.status == "Not_a_Finding"; not f.stig_id in {"JUSX-DM-000099", "JUSX-DM-000115"}]
+	count(passed) == 0
+}
+
+# no feature-absent Not_Applicable on a partial fetch or on an empty tree reported as whole
+test_partial_or_empty_fetch_gives_no_feature_not_applicable if {
+	part := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "partial"}})
+	empty := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "ok"}})
+	fp := juniper_srx_sg_ndm.core.findings with input as part
+	fe := juniper_srx_sg_ndm.core.findings with input as empty
+	count([f | some f in fp; f.stig_id in {"JUSX-DM-000146", "JUSX-DM-000149"}; f.status == "Not_Applicable"]) == 0
+	count([f | some f in fe; f.stig_id in {"JUSX-DM-000146", "JUSX-DM-000149"}; f.status == "Not_Applicable"]) == 0
+}
+
+test_differential_01_r_jusx_dm_000146 if {
+	juniper_srx_sg_ndm.core.status_r_jusx_dm_000146 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/v3", "config/snmp/health-monitor"]), {"config": {"snmp": {"community": ["public"]}}})
+}
+
+test_differential_02_r_jusx_dm_000149 if {
+	juniper_srx_sg_ndm.core.status_r_jusx_dm_000149 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/health-monitor", "config/snmp/v3/notify-filter", "config/snmp/v3/usm/local-engine/user"]), {"config": {"snmp": {"v3": {"usm": {"local-engine": {"user": {"name": "nms"}}}}}}})
+}
+
+test_differential_03_r_jusx_dm_000001 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000001 == "Open" with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"connection-limit": 11}}}}})
 }
 
-test_differential_02_r_jusx_dm_000059 if {
+test_differential_04_r_jusx_dm_000059 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000059 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"syslog": {"user": [{"name": "*", "contents": [{"name": "daemon", "error": [null]}]}]}}}})
 }
 
-test_differential_03_r_jusx_dm_000060 if {
+test_differential_05_r_jusx_dm_000060 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000060 == "Open" with input as object.union(green_fixture, {"config": {"system": {"syslog": {"user": [{"name": "*", "contents": [{"name": "daemon", "emergency": [null]}]}]}}}})
 }
 
-test_differential_04_r_jusx_dm_000019 if {
+test_differential_06_r_jusx_dm_000019 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000019 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/system/syslog/user"]), {"config": {"system": {"syslog": {"console": {"contents": [{"name": "change-log", "info": [null]}]}}}}})
 }
 
-test_differential_05_r_jusx_dm_000084 if {
+test_differential_07_r_jusx_dm_000084 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000084 == "Open" with input as object.union(green_fixture, {"config": {"interfaces": {"interface": []}}, "collection_status": {"config": "partial"}})
 }
 
-test_differential_06_r_jusx_dm_000111 if {
+test_differential_08_r_jusx_dm_000111 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000111 == "Not_a_Finding" with input as json.remove(green_fixture, ["config/snmp"])
 }
 
-test_differential_07_r_jusx_dm_000111 if {
+test_differential_09_r_jusx_dm_000111 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000111 == "Open" with input as json.remove(green_fixture, ["config/snmp", "collection_status/config"])
 }
 
-test_differential_08_r_jusx_dm_000113 if {
+test_differential_10_r_jusx_dm_000113 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000113 == "Open" with input as object.union(green_fixture, {"config": {"system": {"login": {"class": [{"name": "sec-admin", "idle-timeout": 5, "permissions": ["all"], "deny-commands": "(start shell)|^rollback"}, {"name": "auditor", "idle-timeout": 5, "permissions": ["shell"], "security-role": "audit-administrator"}]}}}})
 }
 
-test_differential_09_r_jusx_dm_000152 if {
+test_differential_11_r_jusx_dm_000152 if {
+	juniper_srx_sg_ndm.core.status_r_jusx_dm_000152 == "Open" with input as object.union(json.remove(green_fixture, ["config/security/zones/security-zone"]), {"config": {"security": {"zones": {"security-zone": {"name": "trust", "host-inbound-traffic": {"system-services": [{"name": "all"}]}}}}}})
+}
+
+test_differential_12_r_jusx_dm_000152 if {
+	juniper_srx_sg_ndm.core.status_r_jusx_dm_000152 == "Open" with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "host-inbound-traffic": {"system-services": {"name": "https"}}, "interfaces": [{"name": "ge-0/0/1.0"}]}]}}}})
+}
+
+test_differential_13_r_jusx_dm_000152 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000152 == "Open" with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "host-inbound-traffic": {"system-services": [{"name": "ssh"}]}, "interfaces": [{"name": "ge-0/0/1.0", "host-inbound-traffic": {"system-services": [{"name": "http"}]}}]}]}}}})
 }
 
-test_differential_10_r_jusx_dm_000164 if {
+test_differential_14_r_jusx_dm_000164 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000164 == "Open" with input as object.union(json.remove(green_fixture, ["declared/triggered_logout_required"]), {"declared": {"service_redundancy_required": "no"}})
 }
 
-test_differential_11_r_jusx_dm_000166 if {
+test_differential_15_r_jusx_dm_000166 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000166 == "Open" with input as object.union(green_fixture, {"config": {"version": "12.1R1"}})
 }
 
-test_differential_12_r_jusx_dm_000007 if {
+test_differential_16_r_jusx_dm_000007 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000007 == "Open" with input as json.remove(green_fixture, ["declared/triggered_logout_required", "declared/service_redundancy_required"])
 }

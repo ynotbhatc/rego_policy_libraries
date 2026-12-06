@@ -96,6 +96,26 @@ def NA_AAA(s, what="the AAA broker assigns authorization levels from centralized
     return s
 
 
+def NA_FEATURE(s, feature, absent, cases, keep_alts=None, extra=(), decl_key=None):
+    """the library's reading (DISA's text states no N/A clause): the requirement governs <feature>, so a device
+    without it is Not_Applicable, never Not_a_Finding. absent: Rego lines true when the feature is absent
+    (they must not succeed on wrongly typed data); cases: mutations of the green fixture that remove the
+    feature (each must give Not_Applicable). keep_alts: the alternatives that still decide when the feature
+    is present (default: every alternative). extra: further evidence lines (declarations, correctly typed).
+    Needs _na_evidence (whole tree fetched, real Junos tree): partial or empty evidence stays Open."""
+    s = copy.deepcopy(s)
+    if keep_alts is not None:
+        s["alts"] = keep_alts
+    # kept apart from a Not_Applicable clause DISA states (na / na_expect / na_cases), which decides first
+    s["fna"] = [["_na_evidence"] + list(extra) + list(absent)]
+    s["fna_expect"] = f"{feature} not configured: requirement not applicable"
+    s["fna_cases"] = list(cases)
+    s["na_feature"] = feature
+    if decl_key:                                        # scope declared: a wrongly typed declaration stays Open
+        s["fna_decl"] = decl_key
+    return s
+
+
 # ── merging ───────────────────────────────────────────────────────────────────────────────────────
 def jmerge(a, b, where=""):
     """merge b into a; Junos named lists (lists of objects with "name") merge entry by entry"""
@@ -253,7 +273,16 @@ _collected(path) if object.get(input, path, null) != null
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-_full if input.collection_status.config == "ok"
+# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+_full if {
+	input.collection_status.config == "ok"
+	is_object(_cfg.system)
+	count(object.keys(_cfg.system)) > 0
+}
+
+# evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
+# tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
+_na_evidence if _full
 
 # ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
 # _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
@@ -288,7 +317,15 @@ _set(path) if _at(path)
 
 # active entries of a named list (Junos lists of objects with "name"); [] when the list is absent,
 # undefined when the value is not a list (wrong type fails closed)
-_entries_in(obj, path) := [e | some e in _raw_list(obj, path); is_object(e); not _entry_inactive(e)]
+# (a comprehension over an undefined list would silently be [], so the list is bound first: a value that
+# is not a list, or a list holding a non-object, leaves the entries undefined)
+_entries_in(obj, path) := r if {
+	l := _raw_list(obj, path)
+	every e in l {
+		is_object(e)
+	}
+	r := [e | some e in l; not _entry_inactive(e)]
+}
 
 _entries(path) := _entries_in(_cfg, path)
 
@@ -473,6 +510,14 @@ _snmp_used if count(_entries(["snmp", "trap-group"])) > 0
 
 _snmp_used if _set(["snmp", "v3", "usm", "remote-engine"])
 
+# a community, trap-group or USM user list that is present but not a list of objects is wrongly typed: treat SNMP as
+# used, so the SNMPv3 check (which then cannot read the list) fails closed instead of passing on absence
+_snmp_used if {
+	some p in [["snmp", "community"], ["snmp", "trap-group"], ["snmp", "v3", "usm", "local-engine", "user"]]
+	_at(p)
+	not _entries(p)
+}
+
 _sha_auth := {"authentication-sha", "authentication-sha224", "authentication-sha256", "authentication-sha384", "authentication-sha512"}
 
 # no SNMPv1/v2c: no community, no trap-group (v1/v2c traps), and every v3 target-parameters uses the v3
@@ -552,6 +597,38 @@ _fw_filters(fam) := {_name(f) | some f in array.concat(_entries(["firewall", "fa
 _fam_legacy("inet") := _entries(["firewall", "filter"])
 
 _fam_legacy(fam) := [] if fam != "inet"
+
+# security zones: every zone (and zone interface) host-inbound-traffic system-services list is well typed
+# (a wrongly typed zone list or service list is undefined here, so a rule that passes on a service's
+# absence fails closed instead)
+_zone_holders_typed(zs) if {
+	every z in zs {
+		ifs := _entries_in(z, ["interfaces"])
+		every h in array.concat([z], ifs) {
+			is_array(_entries_in(h, ["host-inbound-traffic", "system-services"]))
+		}
+	}
+}
+
+# holder h (a zone or zone interface) offers system service svc: by name, or through "all" without
+# "svc except"
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	not _get(s, ["except"])
+}
+
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == "all"
+	not _svc_excepted(h, svc)
+}
+
+_svc_excepted(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	_get(s, ["except"])
+}
 
 # ── DoD Notice and Consent banner (system login message), compared on letters and digits only ──
 # (literal "\n" escapes become spaces first, so formatting, punctuation and case do not matter)

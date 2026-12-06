@@ -166,6 +166,16 @@ def emit(key, cfg):
     lines += ["#   " + l.rstrip() for l in contract.split("\n")[1:] if l.strip()]
     for l in cfg.get("header", []):
         lines.append("#   " + l)
+    feat = sorted(sid for sid, s in rules.items() if s.get("na_feature"))
+    if feat:
+        lines += ["# FEATURE-ABSENT NOT_APPLICABLE (the library's reading; DISA's text for these rules states no N/A",
+                  "# clause for the absent feature, though some carry DISA's DoDIN-backbone clause, which still decides",
+                  "# first): a control is not evidenced by the absence of the feature it governs, so where the",
+                  "# feature, protocol or role is absent the rule is Not_Applicable, not Not_a_Finding. This needs a",
+                  "# whole-tree fetch (collection_status.config == \"ok\") of a real Junos tree and, where scope is",
+                  "# declared, a present, correctly typed declaration; otherwise the rule stays Open. Rules:"]
+        for n in range(0, len(feat), 5):
+            lines.append("#   " + ", ".join(f"{sid} ({rules[sid]['na_feature']})" for sid in feat[n:n + 5]))
     lines += ["", "import rego.v1", L.HELPERS.rstrip(), cfg.get("helpers", "").rstrip(), ""]
     green = {}
     for sid in sorted(rules):
@@ -188,12 +198,19 @@ def emit(key, cfg):
             lines += [f"default na_{i} := false", ""]
             for alt in s["na"]:
                 lines += [f"na_{i} if {{"] + rego_lines(alt) + ["}", ""]
+        if s.get("fna"):
+            lines += [f"default fna_{i} := false", ""]
+            for alt in s["fna"]:
+                lines += [f"fna_{i} if {{"] + rego_lines(alt) + ["}", ""]
         fail_word = "not attested" if s["kind"] == "attestation" else "check failed"
         # a Not Applicable clause stated by DISA (on an explicit declaration) decides before the check
         st, dt = [], []
         if s.get("na"):
             st.append(f'status_{i} := "Not_Applicable" if na_{i}')
             dt.append(f'detail_{i} := "{sid}: Not_Applicable — {esc(s["na_expect"])}" if na_{i}')
+        if s.get("fna"):        # feature absent (library reading; see the module header)
+            st.append(("else := " if st else f"status_{i} := ") + f'"Not_Applicable" if fna_{i}')
+            dt.append(("else := " if dt else f"detail_{i} := ") + f'"{sid}: Not_Applicable — {esc(s["fna_expect"])}" if fna_{i}')
         st.append(("else := " if st else f"status_{i} := ") + f'"Not_a_Finding" if {i}')
         dt.append(("else := " if dt else f"detail_{i} := ") + f'"{sid}: Not_a_Finding" if {i}')
         st.append('else := "Open"')
@@ -219,6 +236,23 @@ def emit(key, cfg):
         for n, na in enumerate(s.get("na_cases", []), 1):
             tests += [f"test_{i}_not_applicable_{n} if {{",
                       f'\t{m}.status_{i} == "Not_Applicable" with input as {mut_expr(green, na)}', "}", ""]
+        for n, na in enumerate(s.get("fna_cases", []), 1):
+            tests += [f"test_{i}_feature_absent_{n} if {{",
+                      f"\tf := {m}.finding_{i} with input as {mut_expr(green, na)}",
+                      '\tf.status == "Not_Applicable"', '\tcontains(f.detail, "not configured: requirement not applicable")', "}", ""]
+            if True:
+                # the same feature-absent input without whole-tree evidence stays Open
+                base = mut_expr(green, na)
+                if s.get("na_strip_attest"):        # an attestation alternative would pass on any fetch
+                    base = f'json.remove({base}, ["attest"])'
+                tests += [f"test_{i}_feature_absent_{n}_needs_evidence if {{",
+                          f"\tinp := {base}",
+                          f'\t{m}.status_{i} == "Open" with input as object.union(inp, {{"collection_status": {{"config": "partial"}}}})',
+                          f'\t{m}.status_{i} == "Open" with input as json.remove(inp, ["collection_status"])',
+                          f'\t{m}.status_{i} == "Open" with input as object.union(inp, {{"config": {{"system": "x"}}}})']
+                if s.get("fna_decl"):
+                    tests += [f'\t{m}.status_{i} == "Open" with input as object.union(inp, {{"declared": {{"{s["fna_decl"]}": "x"}}}})']
+                tests += ["}", ""]
         for n, ok in enumerate(s.get("pass_cases", []), 2):
             tests += [f"test_{i}_pass_{n} if {{",
                       f'\t{m}.status_{i} == "Not_a_Finding" with input as {mut_expr(green, ok)}', "}", ""]
@@ -295,7 +329,23 @@ def emit(key, cfg):
           '	inp := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "partial"}})',
           f"	fs := {pkg}.core.findings with input as inp",
           f"	passed := [f.stig_id | some f in fs; f.check_type != \"attestation\"; f.status == \"Not_a_Finding\"; not f.stig_id in {json.dumps(exempt).replace('[', '{').replace(']', '}') if exempt else 'set()'}]",
+          "	count(passed) == 0", "}", "",
+          "# an empty tree reported as whole is not evidence that anything is absent",
+          "test_empty_tree_reported_whole_passes_no_machine_rule if {",
+          '	inp := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "ok"}})',
+          f"	fs := {pkg}.core.findings with input as inp",
+          f"	passed := [f.stig_id | some f in fs; f.check_type != \"attestation\"; f.status == \"Not_a_Finding\"; not f.stig_id in {json.dumps(exempt).replace('[', '{').replace(']', '}') if exempt else 'set()'}]",
           "	count(passed) == 0", "}", ""]
+    if feat:
+        fs = json.dumps(feat).replace("[", "{").replace("]", "}")
+        t += ["# no feature-absent Not_Applicable on a partial fetch or on an empty tree reported as whole",
+              "test_partial_or_empty_fetch_gives_no_feature_not_applicable if {",
+              '	part := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "partial"}})',
+              '	empty := object.union(json.remove(green_fixture, ["config"]), {"config": {}, "collection_status": {"config": "ok"}})',
+              f"	fp := {pkg}.core.findings with input as part",
+              f"	fe := {pkg}.core.findings with input as empty",
+              f'	count([f | some f in fp; f.stig_id in {fs}; f.status == "Not_Applicable"]) == 0',
+              f'	count([f | some f in fe; f.stig_id in {fs}; f.status == "Not_Applicable"]) == 0', "}", ""]
     for n, (sid, m, want) in enumerate(cfg.get("probes", []), 1):
         if sid not in rules:
             raise SystemExit(f"{key}: probe for unknown rule {sid}")

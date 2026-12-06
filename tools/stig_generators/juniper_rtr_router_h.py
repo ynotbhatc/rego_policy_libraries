@@ -37,3 +37,36 @@ PROBES = [
     # a declared external interface that is not configured
     ("JUNI-RT-000382", decl(external_interfaces=["ge-0/0/0.0", "ge-5/5/5.0"]), "Open"),
 ]
+
+
+# ── wrongly typed inner lists never read as "feature absent" (feature-absent Not_Applicable stays Open) ──
+def _ty_pop(*ks):
+    def f(c):
+        for r in [c.get("protocols", {})] + [ri.get("protocols", {}) for ri in c.get("routing-instances", {}).get("instance", [])]:
+            for k in ks:
+                r.pop(k, None)
+    return f
+
+
+def _ty_igmp(c):
+    _ty_pop("pim")(c)
+    c["protocols"]["igmp"]["interface"] = {"name": "ge-0/1/0.0"}
+
+
+def _ty_msdp(c):
+    for k in ("group", "peer"):
+        if k in c["protocols"]["msdp"]:
+            c["protocols"]["msdp"][k] = {"name": "x"}
+
+
+def _ty_l2c(c):
+    ris = c["routing-instances"]["instance"]
+    c["routing-instances"]["instance"] = [ri for ri in ris if ri.get("instance-type") != "vpls" and "vpls" not in ri.get("protocols", {})]
+    c["protocols"]["l2circuit"]["neighbor"] = {"name": "192.0.2.252"}
+
+
+PROBES += [
+    ("JUNI-RT-000870", Fx(_ty_igmp), "Open"),
+    ("JUNI-RT-000900", Fx(_ty_msdp), "Open"),
+    ("JUNI-RT-000640", Fx(_ty_l2c), "Open"),
+]

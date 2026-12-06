@@ -179,3 +179,36 @@ PROBES += [
     # wrong-typed external_interfaces does not hide LLDP on the external port
     ("JUEX-RT-000750", seq(decl(external_interfaces="ge-0/0/0.0"), S("protocols.lldp.interface", [{"name": "ge-0/0/0"}])), "Open"),
 ]
+
+
+# ── wrongly typed inner lists never read as "feature absent" (feature-absent Not_Applicable stays Open) ──
+def _ty_pop(*ks):
+    def f(c):
+        for r in [c.get("protocols", {})] + [ri.get("protocols", {}) for ri in c.get("routing-instances", {}).get("instance", [])]:
+            for k in ks:
+                r.pop(k, None)
+    return f
+
+
+def _ty_igmp(c):
+    _ty_pop("pim")(c)
+    c["protocols"]["igmp"]["interface"] = {"name": "ge-0/1/0.0"}
+
+
+def _ty_msdp(c):
+    for k in ("group", "peer"):
+        if k in c["protocols"]["msdp"]:
+            c["protocols"]["msdp"][k] = {"name": "x"}
+
+
+def _ty_l2c(c):
+    ris = c["routing-instances"]["instance"]
+    c["routing-instances"]["instance"] = [ri for ri in ris if ri.get("instance-type") != "vpls" and "vpls" not in ri.get("protocols", {})]
+    c["protocols"]["l2circuit"]["neighbor"] = {"name": "192.0.2.252"}
+
+
+PROBES += [
+    ("JUEX-RT-000700", Fx(_ty_igmp), "Open"),
+    ("JUEX-RT-000570", Fx(_ty_msdp), "Open"),
+    ("JUEX-RT-000560", Fx(_ty_l2c), "Open"),
+]

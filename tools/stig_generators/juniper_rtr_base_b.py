@@ -123,7 +123,7 @@ def rtr_base():
                 {"name": "CS1", "loss-priority": [{"name": "high", "code-point": "001000"}]}]}]},
             "interfaces": [{"name": "all", "scheduler-map": "QOS_MAP", "unit": [cos_unit]}]},
     }, "collection_status": {"config": "ok"},
-        "declared": {"dodin_backbone": False, "router_roles": ["perimeter", "pe", "oobm_gateway", "noc_inband", "multicast_edge"],
+        "declared": {"dodin_backbone": False, "router_roles": ["perimeter", "pe", "p", "oobm_gateway", "noc_inband", "multicast_edge"],
                      "external_interfaces": ["ge-0/0/0.0"], "internal_interfaces": ["ge-0/1/0.0"], "core_facing_interfaces": ["ge-0/1/0.0"],
                      "ce_facing_interfaces": ["ge-0/2/0.0"], "gateway_interfaces": ["ge-0/0/0.0"],
                      "oobm_interfaces": ["ge-0/3/0.0"], "unused_interfaces": ["ge-1/1/0"],

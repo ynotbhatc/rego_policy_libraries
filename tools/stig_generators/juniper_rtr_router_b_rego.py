@@ -48,7 +48,7 @@ _rt_bogons := {"0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8", "169.2
 # inbound chain on n drops every RFC 5735 / RFC 6598 bogon source before any permitting term
 _rt_bogon_block(n) if {
 	ts := _rt_chain(n, "inet", "input")
-	covered := {b | some i, t in ts; _rt_deny(t); _rt_before_permit(ts, i, "any"); some b in _rt_src_set(t); b in _rt_bogons}
+	covered := {b | some i, t in ts; _rt_deny(t); _rt_only_from(t, {"source-address", "source-prefix-list"}); _rt_before_permit(ts, i, "any"); some b in _rt_src_set(t); b in _rt_bogons}
 	count(_rt_bogons - covered) == 0
 }
 
@@ -58,6 +58,7 @@ _rt_dest_restricted(n) if {
 	ts := _rt_chain(n, "inet", "input")
 	some i, t in ts
 	_rt_deny(t)
+	_rt_only_from(t, {"destination-address"})
 	"0.0.0.0/0" in _rt_addrs(t, "destination-address")
 	count(_rt_excepts(t, "destination-address")) > 0
 	_rt_before_permit(ts, i, "any")

@@ -50,6 +50,24 @@ package stig.juniper_router_rtr.core
 #   policy-options.policy-statement[] with term[] (or from/then on the statement), prefix-list[].prefix-list-item[];
 #   route-filter / source-address-filter entries are objects with address; routing-instances.instance[];
 #   security.authentication-key-chains.key-chain[].key[] with start-time "YYYY-M-D.HH:MM:SS +0000".
+# FEATURE-ABSENT NOT_APPLICABLE (the library's reading; DISA's text for these rules states no N/A
+# clause for the absent feature, though some carry DISA's DoDIN-backbone clause, which still decides
+# first): a control is not evidenced by the absence of the feature it governs, so where the
+# feature, protocol or role is absent the rule is Not_Applicable, not Not_a_Finding. This needs a
+# whole-tree fetch (collection_status.config == "ok") of a real Junos tree and, where scope is
+# declared, a present, correctly typed declaration; otherwise the rule stays Open. Rules:
+#   JUNI-RT-000020 (routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP)), JUNI-RT-000040 (routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP)), JUNI-RT-000050 (routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP)), JUNI-RT-000060 (unused interface (declared.unused_interfaces empty)), JUNI-RT-000390 (OOBM gateway role (declared))
+#   JUNI-RT-000400 (OOBM gateway role (declared)), JUNI-RT-000410 (OOBM gateway role (declared)), JUNI-RT-000420 (OOBM gateway role (declared)), JUNI-RT-000430 (OOBM gateway role (declared)), JUNI-RT-000450 (in-band NOC connectivity role (declared))
+#   JUNI-RT-000460 (eBGP neighbor), JUNI-RT-000470 (eBGP neighbor), JUNI-RT-000480 (eBGP neighbor), JUNI-RT-000490 (eBGP neighbor), JUNI-RT-000500 (CE BGP neighbor (declared.ce_bgp_neighbors empty))
+#   JUNI-RT-000510 (eBGP neighbor), JUNI-RT-000520 (eBGP neighbor), JUNI-RT-000530 (eBGP neighbor), JUNI-RT-000535 (CE BGP neighbor (declared.ce_bgp_neighbors empty)), JUNI-RT-000540 (eBGP neighbor)
+#   JUNI-RT-000550 (eBGP neighbor), JUNI-RT-000560 (iBGP neighbor), JUNI-RT-000570 (LDP), JUNI-RT-000580 (LDP), JUNI-RT-000590 (RSVP)
+#   JUNI-RT-000600 (MPLS), JUNI-RT-000610 (PE role (declared pe, VPN instances or l2circuit)), JUNI-RT-000620 (PE role (declared pe, VPN instances or l2circuit)), JUNI-RT-000630 (PE role (declared pe, VPN instances or l2circuit)), JUNI-RT-000640 (targeted LDP peer (l2circuit / LDP VPLS))
+#   JUNI-RT-000650 (PE role (declared pe, VPN instances or l2circuit)), JUNI-RT-000660 (PE role (declared pe, VPN instances or l2circuit)), JUNI-RT-000680 (VPLS instance), JUNI-RT-000690 (VPLS instance), JUNI-RT-000700 (VPLS instance)
+#   JUNI-RT-000710 (PE role (declared pe, VPN instances or l2circuit)), JUNI-RT-000720 (PE role (declared pe, VPN instances or l2circuit)), JUNI-RT-000730 (PE role (declared pe, VPN instances or l2circuit)), JUNI-RT-000740 (PE role (declared pe, VPN instances or l2circuit)), JUNI-RT-000750 (P role (declared))
+#   JUNI-RT-000770 (PE or P role), JUNI-RT-000790 (PIM), JUNI-RT-000800 (multicast domain edge role (declared)), JUNI-RT-000810 (PIM rendezvous point (pim rp local)), JUNI-RT-000820 (PIM rendezvous point (pim rp local))
+#   JUNI-RT-000830 (PIM rendezvous point (pim rp local)), JUNI-RT-000840 (PIM rendezvous point (pim rp local)), JUNI-RT-000850 (IGMP/MLD interface (and PIM)), JUNI-RT-000860 (IGMP/MLD interface (and PIM)), JUNI-RT-000870 (IGMP/MLD interface (and PIM))
+#   JUNI-RT-000880 (PIM), JUNI-RT-000890 (MSDP), JUNI-RT-000900 (MSDP peer), JUNI-RT-000910 (MSDP peer), JUNI-RT-000920 (MSDP peer)
+#   JUNI-RT-000930 (MSDP peer), JUNI-RT-000940 (MSDP peer)
 
 import rego.v1
 
@@ -60,7 +78,16 @@ _collected(path) if object.get(input, path, null) != null
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-_full if input.collection_status.config == "ok"
+# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+_full if {
+	input.collection_status.config == "ok"
+	is_object(_cfg.system)
+	count(object.keys(_cfg.system)) > 0
+}
+
+# evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
+# tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
+_na_evidence if _full
 
 # ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
 # _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
@@ -95,7 +122,15 @@ _set(path) if _at(path)
 
 # active entries of a named list (Junos lists of objects with "name"); [] when the list is absent,
 # undefined when the value is not a list (wrong type fails closed)
-_entries_in(obj, path) := [e | some e in _raw_list(obj, path); is_object(e); not _entry_inactive(e)]
+# (a comprehension over an undefined list would silently be [], so the list is bound first: a value that
+# is not a list, or a list holding a non-object, leaves the entries undefined)
+_entries_in(obj, path) := r if {
+	l := _raw_list(obj, path)
+	every e in l {
+		is_object(e)
+	}
+	r := [e | some e in l; not _entry_inactive(e)]
+}
 
 _entries(path) := _entries_in(_cfg, path)
 
@@ -280,6 +315,14 @@ _snmp_used if count(_entries(["snmp", "trap-group"])) > 0
 
 _snmp_used if _set(["snmp", "v3", "usm", "remote-engine"])
 
+# a community, trap-group or USM user list that is present but not a list of objects is wrongly typed: treat SNMP as
+# used, so the SNMPv3 check (which then cannot read the list) fails closed instead of passing on absence
+_snmp_used if {
+	some p in [["snmp", "community"], ["snmp", "trap-group"], ["snmp", "v3", "usm", "local-engine", "user"]]
+	_at(p)
+	not _entries(p)
+}
+
 _sha_auth := {"authentication-sha", "authentication-sha224", "authentication-sha256", "authentication-sha384", "authentication-sha512"}
 
 # no SNMPv1/v2c: no community, no trap-group (v1/v2c traps), and every v3 target-parameters uses the v3
@@ -361,6 +404,38 @@ _fam_legacy("inet") := _entries(["firewall", "filter"])
 
 _fam_legacy(fam) := [] if fam != "inet"
 
+# security zones: every zone (and zone interface) host-inbound-traffic system-services list is well typed
+# (a wrongly typed zone list or service list is undefined here, so a rule that passes on a service's
+# absence fails closed instead)
+_zone_holders_typed(zs) if {
+	every z in zs {
+		ifs := _entries_in(z, ["interfaces"])
+		every h in array.concat([z], ifs) {
+			is_array(_entries_in(h, ["host-inbound-traffic", "system-services"]))
+		}
+	}
+}
+
+# holder h (a zone or zone interface) offers system service svc: by name, or through "all" without
+# "svc except"
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	not _get(s, ["except"])
+}
+
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == "all"
+	not _svc_excepted(h, svc)
+}
+
+_svc_excepted(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	_get(s, ["except"])
+}
+
 # ── DoD Notice and Consent banner (system login message), compared on letters and digits only ──
 # (literal "\n" escapes become spaces first, so formatting, punctuation and case do not matter)
 _banner_norm(s) := regex.replace(lower(replace(s, "\\n", " ")), `[^a-z0-9]`, "")
@@ -418,6 +493,13 @@ _rt_inactive_item(x) if {
 }
 
 _rt_str(x) := sprintf("%v", [x.name]) if is_object(x)
+
+# a list reference in a policy term (prefix-list-filter / route-filter-list) may carry its name as
+# list_name (the Junos XML element name); an object with neither name nor list_name is undefined (fails closed)
+_rt_str(x) := sprintf("%v", [x.list_name]) if {
+	is_object(x)
+	not x.name
+}
 
 _rt_str(x) := sprintf("%v", [x]) if not is_object(x)
 
@@ -492,6 +574,15 @@ _rt_permits(t) if {
 }
 
 _rt_nofrom(t) if count(object.keys(_rt_from(t))) == 0
+
+# a deny term counts for "X is dropped before any permit" only when it matches nothing narrower than X:
+# every match condition of the term is one of ks (a term that also matches, say, protocol tcp drops X
+# for TCP only)
+_rt_only_from(t, ks) if {
+	every k, _ in _rt_from(t) {
+		k in ks
+	}
+}
 
 # the chain ends in an explicit deny: the first unconditional term (no from, not next term) denies
 _rt_ends_deny(terms) if {
@@ -707,6 +798,93 @@ _rt_lo_addrs := {split(a, "/")[0] |
 }
 
 _rt_lo_chain(fam) := _rt_chain("lo0.0", fam, "input")
+
+_rt_obj_or_absent(o, p) if not _get(o, p)
+
+_rt_obj_or_absent(o, p) if is_object(_get(o, p))
+
+_rt_roots_ok if {
+	is_object(_cfg)
+	_rt_obj_or_absent(_cfg, ["protocols"])
+	is_array(_rt_ri)
+	every ri in _rt_ri {
+		_rt_obj_or_absent(ri, ["protocols"])
+	}
+}
+
+# protocol k is absent or an object in every protocol root
+_rt_proto_typed(k) if {
+	_rt_roots_ok
+	every r in _rt_roots {
+		_rt_obj_or_absent(r, [k])
+	}
+}
+
+_rt_routing_protos := ["bgp", "ospf", "ospf3", "isis", "ldp", "rip"]
+
+_rt_routing_used if {
+	some k in _rt_routing_protos
+	_rt_uses(k)
+}
+
+_rt_routing_typed if {
+	every k in _rt_routing_protos {
+		_rt_proto_typed(k)
+	}
+}
+
+# BGP group and neighbor lists are well typed
+_rt_bgp_typed if {
+	_rt_proto_typed("bgp")
+	every b in _rt_proto("bgp") {
+		gs := _entries_in(b, ["group"])
+		every g in gs {
+			is_array(_entries_in(g, ["neighbor"]))
+		}
+	}
+}
+
+# every BGP neighbor resolves to type external or internal (else it is in neither list)
+_rt_bgp_kinds_known if {
+	every x in _rt_bgp_nbrs {
+		_rt_eff(x, "type") in {"external", "internal"}
+	}
+}
+
+# inner named lists that the absence counts read are well typed (a comprehension drops a mistyped list)
+_rt_igmp_typed if {
+	every k in ["igmp", "mld"] {
+		_rt_proto_typed(k)
+		every x in _rt_proto(k) {
+			is_array(_entries_in(x, ["interface"]))
+		}
+	}
+}
+
+_rt_msdp_typed if {
+	_rt_proto_typed("msdp")
+	every m in _rt_proto("msdp") {
+		is_array(_entries_in(m, ["peer"]))
+		gs := _entries_in(m, ["group"])
+		every g in gs {
+			is_array(_entries_in(g, ["peer"]))
+		}
+	}
+}
+
+_rt_l2c_typed if {
+	_rt_proto_typed("l2circuit")
+	every x in _rt_proto("l2circuit") {
+		ns := _entries_in(x, ["neighbor"])
+		every nb in ns {
+			is_array(_entries_in(nb, ["interface"]))
+		}
+	}
+}
+
+_rt_pe_or_p if _rt_pe
+
+_rt_pe_or_p if _rt_role("p")
 
 # ── RTR: routing-protocol authentication ───────────────────────────────────────────────────────
 # OSPF / OSPFv3 interfaces that form adjacencies (passive and loopback interfaces do not)
@@ -930,6 +1108,7 @@ _rt_icmp_frag_drop if {
 	ts := _rt_lo_chain("inet")
 	some i, t in ts
 	_on_in(_rt_from(t), ["is-fragment"])
+	_rt_only_from(t, {"is-fragment", "protocol"})
 	_rt_proto_may(t, "icmp")
 	_rt_deny(t)
 	_rt_before_permit(ts, i, "icmp")
@@ -942,6 +1121,7 @@ _rt_mask_drop if {
 	"icmp" in _rt_protos(t)
 	some m in _rt_items(_rt_from(t), ["icmp-type"])
 	m in {"mask-request", "17"}
+	_rt_only_from(t, {"protocol", "icmp-type"})
 	_rt_discard(t)
 	_rt_before_permit(ts, i, "icmp")
 }
@@ -1026,7 +1206,7 @@ _rt_bogons := {"0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8", "169.2
 # inbound chain on n drops every RFC 5735 / RFC 6598 bogon source before any permitting term
 _rt_bogon_block(n) if {
 	ts := _rt_chain(n, "inet", "input")
-	covered := {b | some i, t in ts; _rt_deny(t); _rt_before_permit(ts, i, "any"); some b in _rt_src_set(t); b in _rt_bogons}
+	covered := {b | some i, t in ts; _rt_deny(t); _rt_only_from(t, {"source-address", "source-prefix-list"}); _rt_before_permit(ts, i, "any"); some b in _rt_src_set(t); b in _rt_bogons}
 	count(_rt_bogons - covered) == 0
 }
 
@@ -1036,6 +1216,7 @@ _rt_dest_restricted(n) if {
 	ts := _rt_chain(n, "inet", "input")
 	some i, t in ts
 	_rt_deny(t)
+	_rt_only_from(t, {"destination-address"})
 	"0.0.0.0/0" in _rt_addrs(t, "destination-address")
 	count(_rt_excepts(t, "destination-address")) > 0
 	_rt_before_permit(ts, i, "any")
@@ -1136,6 +1317,7 @@ _rt_v6_filtered(n) if _rt_has_filter(n, "inet6", "input")
 _rt_drop_first(ts, k, vals) if {
 	some i, t in ts
 	_rt_deny(t)
+	_rt_only_from(t, {k})
 	some v in _rt_items(_rt_from(t), [k])
 	v in vals
 	_rt_before_permit(ts, i, "any")
@@ -1616,7 +1798,7 @@ _rt_core_blocked(n) if {
 	ts := _rt_chain(n, "inet", "input")
 	want := {p | some p in _rt_decl_list("core_prefixes")}
 	count(want) > 0
-	got := {p | some i, t in ts; _rt_deny(t); _rt_logs(t); _rt_before_permit(ts, i, "any"); some p in _rt_dst_set(t)}
+	got := {p | some i, t in ts; _rt_deny(t); _rt_logs(t); _rt_only_from(t, {"destination-address", "destination-prefix-list", "protocol-except"}); _rt_before_permit(ts, i, "any"); some p in _rt_dst_set(t)}
 	count(want - got) == 0
 }
 
@@ -1827,6 +2009,7 @@ _rt_msdp_lo if {
 	ts := _rt_lo_chain("inet")
 	some i, t in ts
 	_rt_deny(t)
+	_rt_only_from(t, {"source-address", "protocol", "port", "destination-port"})
 	"639" in _rt_term_ports(t)
 	"0.0.0.0/0" in _rt_addrs(t, "source-address")
 	count(_rt_msdp_addrs - _rt_excepts(t, "source-address")) == 0
@@ -1917,13 +2100,27 @@ r_juni_rt_000020 if {
 	count(missing_r_juni_rt_000020) == 0
 	_full
 	_rt_cp_auth
+	_rt_routing_used
 }
 
-status_r_juni_rt_000020 := "Not_a_Finding" if r_juni_rt_000020
+default fna_r_juni_rt_000020 := false
+
+fna_r_juni_rt_000020 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_routing_typed
+	not _rt_routing_used
+}
+
+status_r_juni_rt_000020 := "Not_Applicable" if fna_r_juni_rt_000020
+
+else := "Not_a_Finding" if r_juni_rt_000020
 
 else := "Open"
 
-detail_r_juni_rt_000020 := "JUNI-RT-000020: Not_a_Finding" if r_juni_rt_000020
+detail_r_juni_rt_000020 := "JUNI-RT-000020: Not_Applicable — routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP) not configured: requirement not applicable" if fna_r_juni_rt_000020
+
+else := "JUNI-RT-000020: Not_a_Finding" if r_juni_rt_000020
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000020", concat(", ", missing_r_juni_rt_000020)]) if count(missing_r_juni_rt_000020) > 0
 
@@ -1992,13 +2189,27 @@ r_juni_rt_000040 if {
 	_full
 	_rt_cp_auth
 	_rt_no_clear_auth
+	_rt_routing_used
 }
 
-status_r_juni_rt_000040 := "Not_a_Finding" if r_juni_rt_000040
+default fna_r_juni_rt_000040 := false
+
+fna_r_juni_rt_000040 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_routing_typed
+	not _rt_routing_used
+}
+
+status_r_juni_rt_000040 := "Not_Applicable" if fna_r_juni_rt_000040
+
+else := "Not_a_Finding" if r_juni_rt_000040
 
 else := "Open"
 
-detail_r_juni_rt_000040 := "JUNI-RT-000040: Not_a_Finding" if r_juni_rt_000040
+detail_r_juni_rt_000040 := "JUNI-RT-000040: Not_Applicable — routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP) not configured: requirement not applicable" if fna_r_juni_rt_000040
+
+else := "JUNI-RT-000040: Not_a_Finding" if r_juni_rt_000040
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000040", concat(", ", missing_r_juni_rt_000040)]) if count(missing_r_juni_rt_000040) > 0
 
@@ -2024,13 +2235,27 @@ r_juni_rt_000050 if {
 	count(missing_r_juni_rt_000050) == 0
 	_full
 	_rt_mac_fips
+	_rt_routing_used
 }
 
-status_r_juni_rt_000050 := "Not_a_Finding" if r_juni_rt_000050
+default fna_r_juni_rt_000050 := false
+
+fna_r_juni_rt_000050 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_routing_typed
+	not _rt_routing_used
+}
+
+status_r_juni_rt_000050 := "Not_Applicable" if fna_r_juni_rt_000050
+
+else := "Not_a_Finding" if r_juni_rt_000050
 
 else := "Open"
 
-detail_r_juni_rt_000050 := "JUNI-RT-000050: Not_a_Finding" if r_juni_rt_000050
+detail_r_juni_rt_000050 := "JUNI-RT-000050: Not_Applicable — routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP) not configured: requirement not applicable" if fna_r_juni_rt_000050
+
+else := "JUNI-RT-000050: Not_a_Finding" if r_juni_rt_000050
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000050", concat(", ", missing_r_juni_rt_000050)]) if count(missing_r_juni_rt_000050) > 0
 
@@ -2058,13 +2283,26 @@ r_juni_rt_000060 if {
 	every n in _rt_decl_list("unused_interfaces") {
 		_rt_unused_off(n)
 	}
+	count(_rt_decl_list("unused_interfaces")) > 0
 }
 
-status_r_juni_rt_000060 := "Not_a_Finding" if r_juni_rt_000060
+default fna_r_juni_rt_000060 := false
+
+fna_r_juni_rt_000060 if {
+	_na_evidence
+	is_array(input.declared.unused_interfaces)
+	count(input.declared.unused_interfaces) == 0
+}
+
+status_r_juni_rt_000060 := "Not_Applicable" if fna_r_juni_rt_000060
+
+else := "Not_a_Finding" if r_juni_rt_000060
 
 else := "Open"
 
-detail_r_juni_rt_000060 := "JUNI-RT-000060: Not_a_Finding" if r_juni_rt_000060
+detail_r_juni_rt_000060 := "JUNI-RT-000060: Not_Applicable — unused interface (declared.unused_interfaces empty) not configured: requirement not applicable" if fna_r_juni_rt_000060
+
+else := "JUNI-RT-000060: Not_a_Finding" if r_juni_rt_000060
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000060", concat(", ", missing_r_juni_rt_000060)]) if count(missing_r_juni_rt_000060) > 0
 
@@ -3497,15 +3735,10 @@ default r_juni_rt_000390 := false
 r_juni_rt_000390 if {
 	count(missing_r_juni_rt_000390) == 0
 	is_array(input.declared.router_roles)
-	not _rt_role("oobm_gateway")
-}
-
-r_juni_rt_000390 if {
-	count(missing_r_juni_rt_000390) == 0
-	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	input.declared.oobm_transport == "ipsec"
 	_rt_ipsec_mgmt
+	_rt_role("oobm_gateway")
 }
 
 r_juni_rt_000390 if {
@@ -3514,6 +3747,7 @@ r_juni_rt_000390 if {
 	_rt_role("oobm_gateway")
 	input.declared.oobm_transport in {"dedicated_circuit", "mpls_vpn"}
 	input.attest.oobm_transport_dedicated_or_mpls_vpn == true
+	_rt_role("oobm_gateway")
 }
 
 default na_r_juni_rt_000390 := false
@@ -3522,13 +3756,25 @@ na_r_juni_rt_000390 if {
 	_rt_backbone
 }
 
+default fna_r_juni_rt_000390 := false
+
+fna_r_juni_rt_000390 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	not _rt_role("oobm_gateway")
+}
+
 status_r_juni_rt_000390 := "Not_Applicable" if na_r_juni_rt_000390
+
+else := "Not_Applicable" if fna_r_juni_rt_000390
 
 else := "Not_a_Finding" if r_juni_rt_000390
 
 else := "Open"
 
 detail_r_juni_rt_000390 := "JUNI-RT-000390: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000390
+
+else := "JUNI-RT-000390: Not_Applicable — OOBM gateway role (declared) not configured: requirement not applicable" if fna_r_juni_rt_000390
 
 else := "JUNI-RT-000390: Not_a_Finding" if r_juni_rt_000390
 
@@ -3555,19 +3801,13 @@ default r_juni_rt_000400 := false
 r_juni_rt_000400 if {
 	count(missing_r_juni_rt_000400) == 0
 	is_array(input.declared.router_roles)
-	not _rt_role("oobm_gateway")
-	input.attest.oobm_forwards_only_management == true
-}
-
-r_juni_rt_000400 if {
-	count(missing_r_juni_rt_000400) == 0
-	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	count(_rt_decl_list("oobm_interfaces")) > 0
 	every n in _rt_decl_list("oobm_interfaces") {
 		_rt_default_deny(_rt_chain(n, "inet", "output"))
 	}
 	input.attest.oobm_forwards_only_management == true
+	_rt_role("oobm_gateway")
 }
 
 default na_r_juni_rt_000400 := false
@@ -3576,13 +3816,25 @@ na_r_juni_rt_000400 if {
 	_rt_backbone
 }
 
+default fna_r_juni_rt_000400 := false
+
+fna_r_juni_rt_000400 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	not _rt_role("oobm_gateway")
+}
+
 status_r_juni_rt_000400 := "Not_Applicable" if na_r_juni_rt_000400
+
+else := "Not_Applicable" if fna_r_juni_rt_000400
 
 else := "Not_a_Finding" if r_juni_rt_000400
 
 else := "Open"
 
 detail_r_juni_rt_000400 := "JUNI-RT-000400: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000400
+
+else := "JUNI-RT-000400: Not_Applicable — OOBM gateway role (declared) not configured: requirement not applicable" if fna_r_juni_rt_000400
 
 else := "JUNI-RT-000400: Not_a_Finding" if r_juni_rt_000400
 
@@ -3609,17 +3861,12 @@ default r_juni_rt_000410 := false
 r_juni_rt_000410 if {
 	count(missing_r_juni_rt_000410) == 0
 	is_array(input.declared.router_roles)
-	not _rt_role("oobm_gateway")
-}
-
-r_juni_rt_000410 if {
-	count(missing_r_juni_rt_000410) == 0
-	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	count(_rt_decl_list("oobm_interfaces")) > 0
 	every n in _rt_decl_list("oobm_interfaces") {
 		_rt_oobm_separate(n)
 	}
+	_rt_role("oobm_gateway")
 }
 
 default na_r_juni_rt_000410 := false
@@ -3628,13 +3875,25 @@ na_r_juni_rt_000410 if {
 	_rt_backbone
 }
 
+default fna_r_juni_rt_000410 := false
+
+fna_r_juni_rt_000410 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	not _rt_role("oobm_gateway")
+}
+
 status_r_juni_rt_000410 := "Not_Applicable" if na_r_juni_rt_000410
+
+else := "Not_Applicable" if fna_r_juni_rt_000410
 
 else := "Not_a_Finding" if r_juni_rt_000410
 
 else := "Open"
 
 detail_r_juni_rt_000410 := "JUNI-RT-000410: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000410
+
+else := "JUNI-RT-000410: Not_Applicable — OOBM gateway role (declared) not configured: requirement not applicable" if fna_r_juni_rt_000410
 
 else := "JUNI-RT-000410: Not_a_Finding" if r_juni_rt_000410
 
@@ -3662,15 +3921,9 @@ r_juni_rt_000420 if {
 	count(missing_r_juni_rt_000420) == 0
 	_full
 	is_array(input.declared.router_roles)
-	not _rt_role("oobm_gateway")
-}
-
-r_juni_rt_000420 if {
-	count(missing_r_juni_rt_000420) == 0
-	_full
-	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	_rt_no_leak
+	_rt_role("oobm_gateway")
 }
 
 default na_r_juni_rt_000420 := false
@@ -3679,13 +3932,25 @@ na_r_juni_rt_000420 if {
 	_rt_backbone
 }
 
+default fna_r_juni_rt_000420 := false
+
+fna_r_juni_rt_000420 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	not _rt_role("oobm_gateway")
+}
+
 status_r_juni_rt_000420 := "Not_Applicable" if na_r_juni_rt_000420
+
+else := "Not_Applicable" if fna_r_juni_rt_000420
 
 else := "Not_a_Finding" if r_juni_rt_000420
 
 else := "Open"
 
 detail_r_juni_rt_000420 := "JUNI-RT-000420: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000420
+
+else := "JUNI-RT-000420: Not_Applicable — OOBM gateway role (declared) not configured: requirement not applicable" if fna_r_juni_rt_000420
 
 else := "JUNI-RT-000420: Not_a_Finding" if r_juni_rt_000420
 
@@ -3712,16 +3977,10 @@ default r_juni_rt_000430 := false
 r_juni_rt_000430 if {
 	count(missing_r_juni_rt_000430) == 0
 	is_array(input.declared.router_roles)
-	not _rt_role("oobm_gateway")
-	input.attest.lo0_sources_oobm_or_noc == true
-}
-
-r_juni_rt_000430 if {
-	count(missing_r_juni_rt_000430) == 0
-	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	_rt_lo_src_restricted
 	input.attest.lo0_sources_oobm_or_noc == true
+	_rt_role("oobm_gateway")
 }
 
 default na_r_juni_rt_000430 := false
@@ -3730,13 +3989,25 @@ na_r_juni_rt_000430 if {
 	_rt_backbone
 }
 
+default fna_r_juni_rt_000430 := false
+
+fna_r_juni_rt_000430 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	not _rt_role("oobm_gateway")
+}
+
 status_r_juni_rt_000430 := "Not_Applicable" if na_r_juni_rt_000430
+
+else := "Not_Applicable" if fna_r_juni_rt_000430
 
 else := "Not_a_Finding" if r_juni_rt_000430
 
 else := "Open"
 
 detail_r_juni_rt_000430 := "JUNI-RT-000430: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000430
+
+else := "JUNI-RT-000430: Not_Applicable — OOBM gateway role (declared) not configured: requirement not applicable" if fna_r_juni_rt_000430
 
 else := "JUNI-RT-000430: Not_a_Finding" if r_juni_rt_000430
 
@@ -3807,16 +4078,10 @@ default r_juni_rt_000450 := false
 r_juni_rt_000450 if {
 	count(missing_r_juni_rt_000450) == 0
 	is_array(input.declared.router_roles)
-	not _rt_role("noc_inband")
-	input.attest.all_inband_mgmt_via_ipsec == true
-}
-
-r_juni_rt_000450 if {
-	count(missing_r_juni_rt_000450) == 0
-	is_array(input.declared.router_roles)
 	_rt_role("noc_inband")
 	_rt_ipsec_mgmt
 	input.attest.all_inband_mgmt_via_ipsec == true
+	_rt_role("noc_inband")
 }
 
 default na_r_juni_rt_000450 := false
@@ -3825,13 +4090,25 @@ na_r_juni_rt_000450 if {
 	_rt_backbone
 }
 
+default fna_r_juni_rt_000450 := false
+
+fna_r_juni_rt_000450 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	not _rt_role("noc_inband")
+}
+
 status_r_juni_rt_000450 := "Not_Applicable" if na_r_juni_rt_000450
+
+else := "Not_Applicable" if fna_r_juni_rt_000450
 
 else := "Not_a_Finding" if r_juni_rt_000450
 
 else := "Open"
 
 detail_r_juni_rt_000450 := "JUNI-RT-000450: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000450
+
+else := "JUNI-RT-000450: Not_Applicable — in-band NOC connectivity role (declared) not configured: requirement not applicable" if fna_r_juni_rt_000450
 
 else := "JUNI-RT-000450: Not_a_Finding" if r_juni_rt_000450
 
@@ -3861,13 +4138,28 @@ r_juni_rt_000460 if {
 	every x in _rt_ebgp_nbrs {
 		_rt_gtsm(x)
 	}
+	count(_rt_ebgp_nbrs) > 0
 }
 
-status_r_juni_rt_000460 := "Not_a_Finding" if r_juni_rt_000460
+default fna_r_juni_rt_000460 := false
+
+fna_r_juni_rt_000460 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
+status_r_juni_rt_000460 := "Not_Applicable" if fna_r_juni_rt_000460
+
+else := "Not_a_Finding" if r_juni_rt_000460
 
 else := "Open"
 
-detail_r_juni_rt_000460 := "JUNI-RT-000460: Not_a_Finding" if r_juni_rt_000460
+detail_r_juni_rt_000460 := "JUNI-RT-000460: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000460
+
+else := "JUNI-RT-000460: Not_a_Finding" if r_juni_rt_000460
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000460", concat(", ", missing_r_juni_rt_000460)]) if count(missing_r_juni_rt_000460) > 0
 
@@ -3897,13 +4189,28 @@ r_juni_rt_000470 if {
 	}
 	not _rt_chain_shared
 	input.attest.bgp_keys_unique_per_as == true
+	count(_rt_ebgp_nbrs) > 0
 }
 
-status_r_juni_rt_000470 := "Not_a_Finding" if r_juni_rt_000470
+default fna_r_juni_rt_000470 := false
+
+fna_r_juni_rt_000470 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
+status_r_juni_rt_000470 := "Not_Applicable" if fna_r_juni_rt_000470
+
+else := "Not_a_Finding" if r_juni_rt_000470
 
 else := "Open"
 
-detail_r_juni_rt_000470 := "JUNI-RT-000470: Not_a_Finding" if r_juni_rt_000470
+detail_r_juni_rt_000470 := "JUNI-RT-000470: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000470
+
+else := "JUNI-RT-000470: Not_a_Finding" if r_juni_rt_000470
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000470", concat(", ", missing_r_juni_rt_000470)]) if count(missing_r_juni_rt_000470) > 0
 
@@ -3931,13 +4238,28 @@ r_juni_rt_000480 if {
 	every x in _rt_ebgp_nbrs {
 		_rt_rejects_all(_rt_pols(x, "import"), _rt_bogons)
 	}
+	count(_rt_ebgp_nbrs) > 0
 }
 
-status_r_juni_rt_000480 := "Not_a_Finding" if r_juni_rt_000480
+default fna_r_juni_rt_000480 := false
+
+fna_r_juni_rt_000480 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
+status_r_juni_rt_000480 := "Not_Applicable" if fna_r_juni_rt_000480
+
+else := "Not_a_Finding" if r_juni_rt_000480
 
 else := "Open"
 
-detail_r_juni_rt_000480 := "JUNI-RT-000480: Not_a_Finding" if r_juni_rt_000480
+detail_r_juni_rt_000480 := "JUNI-RT-000480: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000480
+
+else := "JUNI-RT-000480: Not_a_Finding" if r_juni_rt_000480
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000480", concat(", ", missing_r_juni_rt_000480)]) if count(missing_r_juni_rt_000480) > 0
 
@@ -3965,13 +4287,28 @@ r_juni_rt_000490 if {
 	every x in _rt_ebgp_nbrs {
 		_rt_rejects_all(_rt_pols(x, "import"), {p | some p in _rt_decl_list("local_prefixes")})
 	}
+	count(_rt_ebgp_nbrs) > 0
 }
 
-status_r_juni_rt_000490 := "Not_a_Finding" if r_juni_rt_000490
+default fna_r_juni_rt_000490 := false
+
+fna_r_juni_rt_000490 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
+status_r_juni_rt_000490 := "Not_Applicable" if fna_r_juni_rt_000490
+
+else := "Not_a_Finding" if r_juni_rt_000490
 
 else := "Open"
 
-detail_r_juni_rt_000490 := "JUNI-RT-000490: Not_a_Finding" if r_juni_rt_000490
+detail_r_juni_rt_000490 := "JUNI-RT-000490: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000490
+
+else := "JUNI-RT-000490: Not_a_Finding" if r_juni_rt_000490
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000490", concat(", ", missing_r_juni_rt_000490)]) if count(missing_r_juni_rt_000490) > 0
 
@@ -4000,13 +4337,26 @@ r_juni_rt_000500 if {
 		_rt_allow_list_pol(_rt_pols(x, "import"), "prefix-list")
 	}
 	input.attest.ce_prefix_lists_match_allocation == true
+	count(_rt_decl_list("ce_bgp_neighbors")) > 0
 }
 
-status_r_juni_rt_000500 := "Not_a_Finding" if r_juni_rt_000500
+default fna_r_juni_rt_000500 := false
+
+fna_r_juni_rt_000500 if {
+	_na_evidence
+	is_array(input.declared.ce_bgp_neighbors)
+	count(input.declared.ce_bgp_neighbors) == 0
+}
+
+status_r_juni_rt_000500 := "Not_Applicable" if fna_r_juni_rt_000500
+
+else := "Not_a_Finding" if r_juni_rt_000500
 
 else := "Open"
 
-detail_r_juni_rt_000500 := "JUNI-RT-000500: Not_a_Finding" if r_juni_rt_000500
+detail_r_juni_rt_000500 := "JUNI-RT-000500: Not_Applicable — CE BGP neighbor (declared.ce_bgp_neighbors empty) not configured: requirement not applicable" if fna_r_juni_rt_000500
+
+else := "JUNI-RT-000500: Not_a_Finding" if r_juni_rt_000500
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000500", concat(", ", missing_r_juni_rt_000500)]) if count(missing_r_juni_rt_000500) > 0
 
@@ -4035,6 +4385,7 @@ r_juni_rt_000510 if {
 		_rt_allow_list_pol(_rt_pols(x, "export"), "prefix-list")
 	}
 	input.attest.export_lists_local_and_customer == true
+	count(_rt_ebgp_nbrs) > 0
 }
 
 default na_r_juni_rt_000510 := false
@@ -4043,13 +4394,27 @@ na_r_juni_rt_000510 if {
 	_rt_backbone
 }
 
+default fna_r_juni_rt_000510 := false
+
+fna_r_juni_rt_000510 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
 status_r_juni_rt_000510 := "Not_Applicable" if na_r_juni_rt_000510
+
+else := "Not_Applicable" if fna_r_juni_rt_000510
 
 else := "Not_a_Finding" if r_juni_rt_000510
 
 else := "Open"
 
 detail_r_juni_rt_000510 := "JUNI-RT-000510: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000510
+
+else := "JUNI-RT-000510: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000510
 
 else := "JUNI-RT-000510: Not_a_Finding" if r_juni_rt_000510
 
@@ -4079,13 +4444,28 @@ r_juni_rt_000520 if {
 	every x in _rt_ebgp_nbrs {
 		_rt_rejects_first(_rt_pols(x, "export"), {p | some p in _rt_decl_list("core_prefixes")})
 	}
+	count(_rt_ebgp_nbrs) > 0
 }
 
-status_r_juni_rt_000520 := "Not_a_Finding" if r_juni_rt_000520
+default fna_r_juni_rt_000520 := false
+
+fna_r_juni_rt_000520 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
+status_r_juni_rt_000520 := "Not_Applicable" if fna_r_juni_rt_000520
+
+else := "Not_a_Finding" if r_juni_rt_000520
 
 else := "Open"
 
-detail_r_juni_rt_000520 := "JUNI-RT-000520: Not_a_Finding" if r_juni_rt_000520
+detail_r_juni_rt_000520 := "JUNI-RT-000520: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000520
+
+else := "JUNI-RT-000520: Not_a_Finding" if r_juni_rt_000520
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000520", concat(", ", missing_r_juni_rt_000520)]) if count(missing_r_juni_rt_000520) > 0
 
@@ -4113,13 +4493,28 @@ r_juni_rt_000530 if {
 	every x in _rt_ebgp_nbrs {
 		_rt_eff_on(x, "enforce-first-as")
 	}
+	count(_rt_ebgp_nbrs) > 0
 }
 
-status_r_juni_rt_000530 := "Not_a_Finding" if r_juni_rt_000530
+default fna_r_juni_rt_000530 := false
+
+fna_r_juni_rt_000530 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
+status_r_juni_rt_000530 := "Not_Applicable" if fna_r_juni_rt_000530
+
+else := "Not_a_Finding" if r_juni_rt_000530
 
 else := "Open"
 
-detail_r_juni_rt_000530 := "JUNI-RT-000530: Not_a_Finding" if r_juni_rt_000530
+detail_r_juni_rt_000530 := "JUNI-RT-000530: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000530
+
+else := "JUNI-RT-000530: Not_a_Finding" if r_juni_rt_000530
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000530", concat(", ", missing_r_juni_rt_000530)]) if count(missing_r_juni_rt_000530) > 0
 
@@ -4148,6 +4543,7 @@ r_juni_rt_000535 if {
 		_rt_allow_list_pol(_rt_pols(x, "import"), "as-path")
 	}
 	input.attest.ce_as_path_matches_customer == true
+	count(_rt_decl_list("ce_bgp_neighbors")) > 0
 }
 
 default na_r_juni_rt_000535 := false
@@ -4156,13 +4552,25 @@ na_r_juni_rt_000535 if {
 	_rt_backbone
 }
 
+default fna_r_juni_rt_000535 := false
+
+fna_r_juni_rt_000535 if {
+	_na_evidence
+	is_array(input.declared.ce_bgp_neighbors)
+	count(input.declared.ce_bgp_neighbors) == 0
+}
+
 status_r_juni_rt_000535 := "Not_Applicable" if na_r_juni_rt_000535
+
+else := "Not_Applicable" if fna_r_juni_rt_000535
 
 else := "Not_a_Finding" if r_juni_rt_000535
 
 else := "Open"
 
 detail_r_juni_rt_000535 := "JUNI-RT-000535: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000535
+
+else := "JUNI-RT-000535: Not_Applicable — CE BGP neighbor (declared.ce_bgp_neighbors empty) not configured: requirement not applicable" if fna_r_juni_rt_000535
 
 else := "JUNI-RT-000535: Not_a_Finding" if r_juni_rt_000535
 
@@ -4192,13 +4600,28 @@ r_juni_rt_000540 if {
 	every x in _rt_ebgp_nbrs {
 		_rt_plim_ok(x)
 	}
+	count(_rt_ebgp_nbrs) > 0
 }
 
-status_r_juni_rt_000540 := "Not_a_Finding" if r_juni_rt_000540
+default fna_r_juni_rt_000540 := false
+
+fna_r_juni_rt_000540 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
+status_r_juni_rt_000540 := "Not_Applicable" if fna_r_juni_rt_000540
+
+else := "Not_a_Finding" if r_juni_rt_000540
 
 else := "Open"
 
-detail_r_juni_rt_000540 := "JUNI-RT-000540: Not_a_Finding" if r_juni_rt_000540
+detail_r_juni_rt_000540 := "JUNI-RT-000540: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000540
+
+else := "JUNI-RT-000540: Not_a_Finding" if r_juni_rt_000540
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000540", concat(", ", missing_r_juni_rt_000540)]) if count(missing_r_juni_rt_000540) > 0
 
@@ -4226,6 +4649,7 @@ r_juni_rt_000550 if {
 	every x in _rt_ebgp_nbrs {
 		_rt_long_reject(_rt_pols(x, "import"))
 	}
+	count(_rt_ebgp_nbrs) > 0
 }
 
 default na_r_juni_rt_000550 := false
@@ -4234,13 +4658,27 @@ na_r_juni_rt_000550 if {
 	_rt_backbone
 }
 
+default fna_r_juni_rt_000550 := false
+
+fna_r_juni_rt_000550 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ebgp_nbrs) == 0
+}
+
 status_r_juni_rt_000550 := "Not_Applicable" if na_r_juni_rt_000550
+
+else := "Not_Applicable" if fna_r_juni_rt_000550
 
 else := "Not_a_Finding" if r_juni_rt_000550
 
 else := "Open"
 
 detail_r_juni_rt_000550 := "JUNI-RT-000550: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000550
+
+else := "JUNI-RT-000550: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000550
 
 else := "JUNI-RT-000550: Not_a_Finding" if r_juni_rt_000550
 
@@ -4270,13 +4708,28 @@ r_juni_rt_000560 if {
 	every x in _rt_ibgp_nbrs {
 		_rt_eff(x, "local-address") in _rt_lo_addrs
 	}
+	count(_rt_ibgp_nbrs) > 0
 }
 
-status_r_juni_rt_000560 := "Not_a_Finding" if r_juni_rt_000560
+default fna_r_juni_rt_000560 := false
+
+fna_r_juni_rt_000560 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_bgp_typed
+	_rt_bgp_kinds_known
+	count(_rt_ibgp_nbrs) == 0
+}
+
+status_r_juni_rt_000560 := "Not_Applicable" if fna_r_juni_rt_000560
+
+else := "Not_a_Finding" if r_juni_rt_000560
 
 else := "Open"
 
-detail_r_juni_rt_000560 := "JUNI-RT-000560: Not_a_Finding" if r_juni_rt_000560
+detail_r_juni_rt_000560 := "JUNI-RT-000560: Not_Applicable — iBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000560
+
+else := "JUNI-RT-000560: Not_a_Finding" if r_juni_rt_000560
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000560", concat(", ", missing_r_juni_rt_000560)]) if count(missing_r_juni_rt_000560) > 0
 
@@ -4302,13 +4755,27 @@ r_juni_rt_000570 if {
 	count(missing_r_juni_rt_000570) == 0
 	_full
 	_rt_ldp_lo
+	_rt_uses("ldp")
 }
 
-status_r_juni_rt_000570 := "Not_a_Finding" if r_juni_rt_000570
+default fna_r_juni_rt_000570 := false
+
+fna_r_juni_rt_000570 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("ldp")
+	not _rt_uses("ldp")
+}
+
+status_r_juni_rt_000570 := "Not_Applicable" if fna_r_juni_rt_000570
+
+else := "Not_a_Finding" if r_juni_rt_000570
 
 else := "Open"
 
-detail_r_juni_rt_000570 := "JUNI-RT-000570: Not_a_Finding" if r_juni_rt_000570
+detail_r_juni_rt_000570 := "JUNI-RT-000570: Not_Applicable — LDP not configured: requirement not applicable" if fna_r_juni_rt_000570
+
+else := "JUNI-RT-000570: Not_a_Finding" if r_juni_rt_000570
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000570", concat(", ", missing_r_juni_rt_000570)]) if count(missing_r_juni_rt_000570) > 0
 
@@ -4334,13 +4801,27 @@ r_juni_rt_000580 if {
 	count(missing_r_juni_rt_000580) == 0
 	_full
 	_rt_ldp_sync
+	_rt_uses("ldp")
 }
 
-status_r_juni_rt_000580 := "Not_a_Finding" if r_juni_rt_000580
+default fna_r_juni_rt_000580 := false
+
+fna_r_juni_rt_000580 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("ldp")
+	not _rt_uses("ldp")
+}
+
+status_r_juni_rt_000580 := "Not_Applicable" if fna_r_juni_rt_000580
+
+else := "Not_a_Finding" if r_juni_rt_000580
 
 else := "Open"
 
-detail_r_juni_rt_000580 := "JUNI-RT-000580: Not_a_Finding" if r_juni_rt_000580
+detail_r_juni_rt_000580 := "JUNI-RT-000580: Not_Applicable — LDP not configured: requirement not applicable" if fna_r_juni_rt_000580
+
+else := "JUNI-RT-000580: Not_a_Finding" if r_juni_rt_000580
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000580", concat(", ", missing_r_juni_rt_000580)]) if count(missing_r_juni_rt_000580) > 0
 
@@ -4366,13 +4847,27 @@ r_juni_rt_000590 if {
 	count(missing_r_juni_rt_000590) == 0
 	_full
 	_rt_rsvp_rr
+	_rt_uses("rsvp")
 }
 
-status_r_juni_rt_000590 := "Not_a_Finding" if r_juni_rt_000590
+default fna_r_juni_rt_000590 := false
+
+fna_r_juni_rt_000590 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("rsvp")
+	not _rt_uses("rsvp")
+}
+
+status_r_juni_rt_000590 := "Not_Applicable" if fna_r_juni_rt_000590
+
+else := "Not_a_Finding" if r_juni_rt_000590
 
 else := "Open"
 
-detail_r_juni_rt_000590 := "JUNI-RT-000590: Not_a_Finding" if r_juni_rt_000590
+detail_r_juni_rt_000590 := "JUNI-RT-000590: Not_Applicable — RSVP not configured: requirement not applicable" if fna_r_juni_rt_000590
+
+else := "JUNI-RT-000590: Not_a_Finding" if r_juni_rt_000590
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000590", concat(", ", missing_r_juni_rt_000590)]) if count(missing_r_juni_rt_000590) > 0
 
@@ -4398,13 +4893,27 @@ r_juni_rt_000600 if {
 	count(missing_r_juni_rt_000600) == 0
 	_full
 	_rt_mpls_no_ttl
+	_rt_uses("mpls")
 }
 
-status_r_juni_rt_000600 := "Not_a_Finding" if r_juni_rt_000600
+default fna_r_juni_rt_000600 := false
+
+fna_r_juni_rt_000600 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("mpls")
+	not _rt_uses("mpls")
+}
+
+status_r_juni_rt_000600 := "Not_Applicable" if fna_r_juni_rt_000600
+
+else := "Not_a_Finding" if r_juni_rt_000600
 
 else := "Open"
 
-detail_r_juni_rt_000600 := "JUNI-RT-000600: Not_a_Finding" if r_juni_rt_000600
+detail_r_juni_rt_000600 := "JUNI-RT-000600: Not_Applicable — MPLS not configured: requirement not applicable" if fna_r_juni_rt_000600
+
+else := "JUNI-RT-000600: Not_a_Finding" if r_juni_rt_000600
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000600", concat(", ", missing_r_juni_rt_000600)]) if count(missing_r_juni_rt_000600) > 0
 
@@ -4429,21 +4938,30 @@ default r_juni_rt_000610 := false
 r_juni_rt_000610 if {
 	count(missing_r_juni_rt_000610) == 0
 	is_array(input.declared.router_roles)
+	_rt_pe
+	_rt_vrf_bound
+	_rt_pe
+}
+
+default fna_r_juni_rt_000610 := false
+
+fna_r_juni_rt_000610 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
 	not _rt_pe
 }
 
-r_juni_rt_000610 if {
-	count(missing_r_juni_rt_000610) == 0
-	is_array(input.declared.router_roles)
-	_rt_pe
-	_rt_vrf_bound
-}
+status_r_juni_rt_000610 := "Not_Applicable" if fna_r_juni_rt_000610
 
-status_r_juni_rt_000610 := "Not_a_Finding" if r_juni_rt_000610
+else := "Not_a_Finding" if r_juni_rt_000610
 
 else := "Open"
 
-detail_r_juni_rt_000610 := "JUNI-RT-000610: Not_a_Finding" if r_juni_rt_000610
+detail_r_juni_rt_000610 := "JUNI-RT-000610: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000610
+
+else := "JUNI-RT-000610: Not_a_Finding" if r_juni_rt_000610
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000610", concat(", ", missing_r_juni_rt_000610)]) if count(missing_r_juni_rt_000610) > 0
 
@@ -4468,24 +4986,33 @@ default r_juni_rt_000620 := false
 r_juni_rt_000620 if {
 	count(missing_r_juni_rt_000620) == 0
 	is_array(input.declared.router_roles)
-	not _rt_pe
-}
-
-r_juni_rt_000620 if {
-	count(missing_r_juni_rt_000620) == 0
-	is_array(input.declared.router_roles)
 	_rt_pe
 	_rt_plan_covers
 	every ri in _rt_vpn_ris {
 		_rt_rt_ok(ri)
 	}
+	_rt_pe
 }
 
-status_r_juni_rt_000620 := "Not_a_Finding" if r_juni_rt_000620
+default fna_r_juni_rt_000620 := false
+
+fna_r_juni_rt_000620 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _rt_pe
+}
+
+status_r_juni_rt_000620 := "Not_Applicable" if fna_r_juni_rt_000620
+
+else := "Not_a_Finding" if r_juni_rt_000620
 
 else := "Open"
 
-detail_r_juni_rt_000620 := "JUNI-RT-000620: Not_a_Finding" if r_juni_rt_000620
+detail_r_juni_rt_000620 := "JUNI-RT-000620: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000620
+
+else := "JUNI-RT-000620: Not_a_Finding" if r_juni_rt_000620
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000620", concat(", ", missing_r_juni_rt_000620)]) if count(missing_r_juni_rt_000620) > 0
 
@@ -4510,24 +5037,33 @@ default r_juni_rt_000630 := false
 r_juni_rt_000630 if {
 	count(missing_r_juni_rt_000630) == 0
 	is_array(input.declared.router_roles)
-	not _rt_pe
-}
-
-r_juni_rt_000630 if {
-	count(missing_r_juni_rt_000630) == 0
-	is_array(input.declared.router_roles)
 	_rt_pe
 	_rt_plan_covers
 	every ri in _rt_vpn_ris {
 		_rt_rd_ok(ri)
 	}
+	_rt_pe
 }
 
-status_r_juni_rt_000630 := "Not_a_Finding" if r_juni_rt_000630
+default fna_r_juni_rt_000630 := false
+
+fna_r_juni_rt_000630 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _rt_pe
+}
+
+status_r_juni_rt_000630 := "Not_Applicable" if fna_r_juni_rt_000630
+
+else := "Not_a_Finding" if r_juni_rt_000630
 
 else := "Open"
 
-detail_r_juni_rt_000630 := "JUNI-RT-000630: Not_a_Finding" if r_juni_rt_000630
+detail_r_juni_rt_000630 := "JUNI-RT-000630: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000630
+
+else := "JUNI-RT-000630: Not_a_Finding" if r_juni_rt_000630
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000630", concat(", ", missing_r_juni_rt_000630)]) if count(missing_r_juni_rt_000630) > 0
 
@@ -4553,13 +5089,27 @@ r_juni_rt_000640 if {
 	count(missing_r_juni_rt_000640) == 0
 	_full
 	_rt_tldp_auth
+	count(_rt_tldp_peers) > 0
 }
 
-status_r_juni_rt_000640 := "Not_a_Finding" if r_juni_rt_000640
+default fna_r_juni_rt_000640 := false
+
+fna_r_juni_rt_000640 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_l2c_typed
+	count(_rt_tldp_peers) == 0
+}
+
+status_r_juni_rt_000640 := "Not_Applicable" if fna_r_juni_rt_000640
+
+else := "Not_a_Finding" if r_juni_rt_000640
 
 else := "Open"
 
-detail_r_juni_rt_000640 := "JUNI-RT-000640: Not_a_Finding" if r_juni_rt_000640
+detail_r_juni_rt_000640 := "JUNI-RT-000640: Not_Applicable — targeted LDP peer (l2circuit / LDP VPLS) not configured: requirement not applicable" if fna_r_juni_rt_000640
+
+else := "JUNI-RT-000640: Not_a_Finding" if r_juni_rt_000640
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000640", concat(", ", missing_r_juni_rt_000640)]) if count(missing_r_juni_rt_000640) > 0
 
@@ -4585,23 +5135,31 @@ r_juni_rt_000650 if {
 	count(missing_r_juni_rt_000650) == 0
 	_full
 	is_array(input.declared.router_roles)
-	not _rt_pe
-}
-
-r_juni_rt_000650 if {
-	count(missing_r_juni_rt_000650) == 0
-	_full
-	is_array(input.declared.router_roles)
 	_rt_pe
 	_rt_l2c_plan
 	_rt_vc_ok
+	_rt_pe
 }
 
-status_r_juni_rt_000650 := "Not_a_Finding" if r_juni_rt_000650
+default fna_r_juni_rt_000650 := false
+
+fna_r_juni_rt_000650 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _rt_pe
+}
+
+status_r_juni_rt_000650 := "Not_Applicable" if fna_r_juni_rt_000650
+
+else := "Not_a_Finding" if r_juni_rt_000650
 
 else := "Open"
 
-detail_r_juni_rt_000650 := "JUNI-RT-000650: Not_a_Finding" if r_juni_rt_000650
+detail_r_juni_rt_000650 := "JUNI-RT-000650: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000650
+
+else := "JUNI-RT-000650: Not_a_Finding" if r_juni_rt_000650
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000650", concat(", ", missing_r_juni_rt_000650)]) if count(missing_r_juni_rt_000650) > 0
 
@@ -4626,25 +5184,34 @@ default r_juni_rt_000660 := false
 r_juni_rt_000660 if {
 	count(missing_r_juni_rt_000660) == 0
 	is_array(input.declared.router_roles)
-	not _rt_pe
-}
-
-r_juni_rt_000660 if {
-	count(missing_r_juni_rt_000660) == 0
-	is_array(input.declared.router_roles)
 	_rt_pe
 	_rt_plan_covers
 	every ri in _rt_vpls_ris {
 		_rt_vpls_id_ok(ri)
 		_rt_ri_ifs(ri) == _rt_plan_ifs(_name(ri))
 	}
+	_rt_pe
 }
 
-status_r_juni_rt_000660 := "Not_a_Finding" if r_juni_rt_000660
+default fna_r_juni_rt_000660 := false
+
+fna_r_juni_rt_000660 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _rt_pe
+}
+
+status_r_juni_rt_000660 := "Not_Applicable" if fna_r_juni_rt_000660
+
+else := "Not_a_Finding" if r_juni_rt_000660
 
 else := "Open"
 
-detail_r_juni_rt_000660 := "JUNI-RT-000660: Not_a_Finding" if r_juni_rt_000660
+detail_r_juni_rt_000660 := "JUNI-RT-000660: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000660
+
+else := "JUNI-RT-000660: Not_a_Finding" if r_juni_rt_000660
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000660", concat(", ", missing_r_juni_rt_000660)]) if count(missing_r_juni_rt_000660) > 0
 
@@ -4672,13 +5239,26 @@ r_juni_rt_000680 if {
 	every ri in _rt_vpls_ris {
 		_rt_storm(ri)
 	}
+	count(_rt_vpls_ris) > 0
 }
 
-status_r_juni_rt_000680 := "Not_a_Finding" if r_juni_rt_000680
+default fna_r_juni_rt_000680 := false
+
+fna_r_juni_rt_000680 if {
+	_na_evidence
+	_rt_roots_ok
+	count(_rt_vpls_ris) == 0
+}
+
+status_r_juni_rt_000680 := "Not_Applicable" if fna_r_juni_rt_000680
+
+else := "Not_a_Finding" if r_juni_rt_000680
 
 else := "Open"
 
-detail_r_juni_rt_000680 := "JUNI-RT-000680: Not_a_Finding" if r_juni_rt_000680
+detail_r_juni_rt_000680 := "JUNI-RT-000680: Not_Applicable — VPLS instance not configured: requirement not applicable" if fna_r_juni_rt_000680
+
+else := "JUNI-RT-000680: Not_a_Finding" if r_juni_rt_000680
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000680", concat(", ", missing_r_juni_rt_000680)]) if count(missing_r_juni_rt_000680) > 0
 
@@ -4706,13 +5286,26 @@ r_juni_rt_000690 if {
 	every ri in _rt_vpls_ris {
 		_on_in(ri, ["protocols", "pim-snooping"])
 	}
+	count(_rt_vpls_ris) > 0
 }
 
-status_r_juni_rt_000690 := "Not_a_Finding" if r_juni_rt_000690
+default fna_r_juni_rt_000690 := false
+
+fna_r_juni_rt_000690 if {
+	_na_evidence
+	_rt_roots_ok
+	count(_rt_vpls_ris) == 0
+}
+
+status_r_juni_rt_000690 := "Not_Applicable" if fna_r_juni_rt_000690
+
+else := "Not_a_Finding" if r_juni_rt_000690
 
 else := "Open"
 
-detail_r_juni_rt_000690 := "JUNI-RT-000690: Not_a_Finding" if r_juni_rt_000690
+detail_r_juni_rt_000690 := "JUNI-RT-000690: Not_Applicable — VPLS instance not configured: requirement not applicable" if fna_r_juni_rt_000690
+
+else := "JUNI-RT-000690: Not_a_Finding" if r_juni_rt_000690
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000690", concat(", ", missing_r_juni_rt_000690)]) if count(missing_r_juni_rt_000690) > 0
 
@@ -4740,13 +5333,26 @@ r_juni_rt_000700 if {
 	every ri in _rt_vpls_ris {
 		_rt_mac_limit(ri)
 	}
+	count(_rt_vpls_ris) > 0
 }
 
-status_r_juni_rt_000700 := "Not_a_Finding" if r_juni_rt_000700
+default fna_r_juni_rt_000700 := false
+
+fna_r_juni_rt_000700 if {
+	_na_evidence
+	_rt_roots_ok
+	count(_rt_vpls_ris) == 0
+}
+
+status_r_juni_rt_000700 := "Not_Applicable" if fna_r_juni_rt_000700
+
+else := "Not_a_Finding" if r_juni_rt_000700
 
 else := "Open"
 
-detail_r_juni_rt_000700 := "JUNI-RT-000700: Not_a_Finding" if r_juni_rt_000700
+detail_r_juni_rt_000700 := "JUNI-RT-000700: Not_Applicable — VPLS instance not configured: requirement not applicable" if fna_r_juni_rt_000700
+
+else := "JUNI-RT-000700: Not_a_Finding" if r_juni_rt_000700
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000700", concat(", ", missing_r_juni_rt_000700)]) if count(missing_r_juni_rt_000700) > 0
 
@@ -4771,24 +5377,33 @@ default r_juni_rt_000710 := false
 r_juni_rt_000710 if {
 	count(missing_r_juni_rt_000710) == 0
 	is_array(input.declared.router_roles)
-	not _rt_pe
-}
-
-r_juni_rt_000710 if {
-	count(missing_r_juni_rt_000710) == 0
-	is_array(input.declared.router_roles)
 	_rt_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
 	every n in _rt_decl_list("ce_facing_interfaces") {
 		_rt_core_blocked(n)
 	}
+	_rt_pe
 }
 
-status_r_juni_rt_000710 := "Not_a_Finding" if r_juni_rt_000710
+default fna_r_juni_rt_000710 := false
+
+fna_r_juni_rt_000710 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _rt_pe
+}
+
+status_r_juni_rt_000710 := "Not_Applicable" if fna_r_juni_rt_000710
+
+else := "Not_a_Finding" if r_juni_rt_000710
 
 else := "Open"
 
-detail_r_juni_rt_000710 := "JUNI-RT-000710: Not_a_Finding" if r_juni_rt_000710
+detail_r_juni_rt_000710 := "JUNI-RT-000710: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000710
+
+else := "JUNI-RT-000710: Not_a_Finding" if r_juni_rt_000710
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000710", concat(", ", missing_r_juni_rt_000710)]) if count(missing_r_juni_rt_000710) > 0
 
@@ -4813,24 +5428,33 @@ default r_juni_rt_000720 := false
 r_juni_rt_000720 if {
 	count(missing_r_juni_rt_000720) == 0
 	is_array(input.declared.router_roles)
-	not _rt_pe
-}
-
-r_juni_rt_000720 if {
-	count(missing_r_juni_rt_000720) == 0
-	is_array(input.declared.router_roles)
 	_rt_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
 	every n in _rt_decl_list("ce_facing_interfaces") {
 		_rt_loose(n)
 	}
+	_rt_pe
 }
 
-status_r_juni_rt_000720 := "Not_a_Finding" if r_juni_rt_000720
+default fna_r_juni_rt_000720 := false
+
+fna_r_juni_rt_000720 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _rt_pe
+}
+
+status_r_juni_rt_000720 := "Not_Applicable" if fna_r_juni_rt_000720
+
+else := "Not_a_Finding" if r_juni_rt_000720
 
 else := "Open"
 
-detail_r_juni_rt_000720 := "JUNI-RT-000720: Not_a_Finding" if r_juni_rt_000720
+detail_r_juni_rt_000720 := "JUNI-RT-000720: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000720
+
+else := "JUNI-RT-000720: Not_a_Finding" if r_juni_rt_000720
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000720", concat(", ", missing_r_juni_rt_000720)]) if count(missing_r_juni_rt_000720) > 0
 
@@ -4855,24 +5479,33 @@ default r_juni_rt_000730 := false
 r_juni_rt_000730 if {
 	count(missing_r_juni_rt_000730) == 0
 	is_array(input.declared.router_roles)
-	not _rt_pe
-}
-
-r_juni_rt_000730 if {
-	count(missing_r_juni_rt_000730) == 0
-	is_array(input.declared.router_roles)
 	_rt_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
 	every n in _rt_decl_list("ce_facing_interfaces") {
 		_rt_ipopt_drop(n)
 	}
+	_rt_pe
 }
 
-status_r_juni_rt_000730 := "Not_a_Finding" if r_juni_rt_000730
+default fna_r_juni_rt_000730 := false
+
+fna_r_juni_rt_000730 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _rt_pe
+}
+
+status_r_juni_rt_000730 := "Not_Applicable" if fna_r_juni_rt_000730
+
+else := "Not_a_Finding" if r_juni_rt_000730
 
 else := "Open"
 
-detail_r_juni_rt_000730 := "JUNI-RT-000730: Not_a_Finding" if r_juni_rt_000730
+detail_r_juni_rt_000730 := "JUNI-RT-000730: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000730
+
+else := "JUNI-RT-000730: Not_a_Finding" if r_juni_rt_000730
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000730", concat(", ", missing_r_juni_rt_000730)]) if count(missing_r_juni_rt_000730) > 0
 
@@ -4897,23 +5530,31 @@ default r_juni_rt_000740 := false
 r_juni_rt_000740 if {
 	count(missing_r_juni_rt_000740) == 0
 	is_array(input.declared.router_roles)
-	not _rt_pe
-	input.attest.qos_per_gtp_0009 == true
-}
-
-r_juni_rt_000740 if {
-	count(missing_r_juni_rt_000740) == 0
-	is_array(input.declared.router_roles)
 	_rt_pe
 	_rt_ba_all
 	input.attest.qos_per_gtp_0009 == true
+	_rt_pe
 }
 
-status_r_juni_rt_000740 := "Not_a_Finding" if r_juni_rt_000740
+default fna_r_juni_rt_000740 := false
+
+fna_r_juni_rt_000740 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _rt_pe
+}
+
+status_r_juni_rt_000740 := "Not_Applicable" if fna_r_juni_rt_000740
+
+else := "Not_a_Finding" if r_juni_rt_000740
 
 else := "Open"
 
-detail_r_juni_rt_000740 := "JUNI-RT-000740: Not_a_Finding" if r_juni_rt_000740
+detail_r_juni_rt_000740 := "JUNI-RT-000740: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000740
+
+else := "JUNI-RT-000740: Not_a_Finding" if r_juni_rt_000740
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000740", concat(", ", missing_r_juni_rt_000740)]) if count(missing_r_juni_rt_000740) > 0
 
@@ -4938,23 +5579,29 @@ default r_juni_rt_000750 := false
 r_juni_rt_000750 if {
 	count(missing_r_juni_rt_000750) == 0
 	is_array(input.declared.router_roles)
-	not _rt_role("p")
-	input.attest.qos_per_gtp_0009 == true
-}
-
-r_juni_rt_000750 if {
-	count(missing_r_juni_rt_000750) == 0
-	is_array(input.declared.router_roles)
 	_rt_role("p")
 	_rt_ba_all
 	input.attest.qos_per_gtp_0009 == true
+	_rt_role("p")
 }
 
-status_r_juni_rt_000750 := "Not_a_Finding" if r_juni_rt_000750
+default fna_r_juni_rt_000750 := false
+
+fna_r_juni_rt_000750 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
+	not _rt_role("p")
+}
+
+status_r_juni_rt_000750 := "Not_Applicable" if fna_r_juni_rt_000750
+
+else := "Not_a_Finding" if r_juni_rt_000750
 
 else := "Open"
 
-detail_r_juni_rt_000750 := "JUNI-RT-000750: Not_a_Finding" if r_juni_rt_000750
+detail_r_juni_rt_000750 := "JUNI-RT-000750: Not_Applicable — P role (declared) not configured: requirement not applicable" if fna_r_juni_rt_000750
+
+else := "JUNI-RT-000750: Not_a_Finding" if r_juni_rt_000750
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000750", concat(", ", missing_r_juni_rt_000750)]) if count(missing_r_juni_rt_000750) > 0
 
@@ -4981,6 +5628,7 @@ r_juni_rt_000770 if {
 	is_array(input.declared.router_roles)
 	_rt_pe
 	_rt_scavenger_pe
+	_rt_pe_or_p
 }
 
 r_juni_rt_000770 if {
@@ -4989,20 +5637,28 @@ r_juni_rt_000770 if {
 	not _rt_pe
 	_rt_role("p")
 	_rt_scavenger_p
+	_rt_pe_or_p
 }
 
-r_juni_rt_000770 if {
-	count(missing_r_juni_rt_000770) == 0
+default fna_r_juni_rt_000770 := false
+
+fna_r_juni_rt_000770 if {
+	_na_evidence
 	is_array(input.declared.router_roles)
-	not _rt_pe
-	not _rt_role("p")
+	_rt_roots_ok
+	_rt_l2c_typed
+	not _rt_pe_or_p
 }
 
-status_r_juni_rt_000770 := "Not_a_Finding" if r_juni_rt_000770
+status_r_juni_rt_000770 := "Not_Applicable" if fna_r_juni_rt_000770
+
+else := "Not_a_Finding" if r_juni_rt_000770
 
 else := "Open"
 
-detail_r_juni_rt_000770 := "JUNI-RT-000770: Not_a_Finding" if r_juni_rt_000770
+detail_r_juni_rt_000770 := "JUNI-RT-000770: Not_Applicable — PE or P role not configured: requirement not applicable" if fna_r_juni_rt_000770
+
+else := "JUNI-RT-000770: Not_a_Finding" if r_juni_rt_000770
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000770", concat(", ", missing_r_juni_rt_000770)]) if count(missing_r_juni_rt_000770) > 0
 
@@ -5064,6 +5720,7 @@ r_juni_rt_000790 if {
 	every e in _rt_pim_ifs {
 		_rt_pim_nbr_pol(e)
 	}
+	_rt_uses("pim")
 }
 
 default na_r_juni_rt_000790 := false
@@ -5072,13 +5729,26 @@ na_r_juni_rt_000790 if {
 	_rt_backbone
 }
 
+default fna_r_juni_rt_000790 := false
+
+fna_r_juni_rt_000790 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("pim")
+	not _rt_uses("pim")
+}
+
 status_r_juni_rt_000790 := "Not_Applicable" if na_r_juni_rt_000790
+
+else := "Not_Applicable" if fna_r_juni_rt_000790
 
 else := "Not_a_Finding" if r_juni_rt_000790
 
 else := "Open"
 
 detail_r_juni_rt_000790 := "JUNI-RT-000790: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000790
+
+else := "JUNI-RT-000790: Not_Applicable — PIM not configured: requirement not applicable" if fna_r_juni_rt_000790
 
 else := "JUNI-RT-000790: Not_a_Finding" if r_juni_rt_000790
 
@@ -5105,21 +5775,28 @@ default r_juni_rt_000800 := false
 r_juni_rt_000800 if {
 	count(missing_r_juni_rt_000800) == 0
 	is_array(input.declared.router_roles)
+	_rt_role("multicast_edge")
+	_rt_admin_scope
+	_rt_role("multicast_edge")
+}
+
+default fna_r_juni_rt_000800 := false
+
+fna_r_juni_rt_000800 if {
+	_na_evidence
+	is_array(input.declared.router_roles)
 	not _rt_role("multicast_edge")
 }
 
-r_juni_rt_000800 if {
-	count(missing_r_juni_rt_000800) == 0
-	is_array(input.declared.router_roles)
-	_rt_role("multicast_edge")
-	_rt_admin_scope
-}
+status_r_juni_rt_000800 := "Not_Applicable" if fna_r_juni_rt_000800
 
-status_r_juni_rt_000800 := "Not_a_Finding" if r_juni_rt_000800
+else := "Not_a_Finding" if r_juni_rt_000800
 
 else := "Open"
 
-detail_r_juni_rt_000800 := "JUNI-RT-000800: Not_a_Finding" if r_juni_rt_000800
+detail_r_juni_rt_000800 := "JUNI-RT-000800: Not_Applicable — multicast domain edge role (declared) not configured: requirement not applicable" if fna_r_juni_rt_000800
+
+else := "JUNI-RT-000800: Not_a_Finding" if r_juni_rt_000800
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000800", concat(", ", missing_r_juni_rt_000800)]) if count(missing_r_juni_rt_000800) > 0
 
@@ -5144,21 +5821,29 @@ default r_juni_rt_000810 := false
 r_juni_rt_000810 if {
 	count(missing_r_juni_rt_000810) == 0
 	_full
+	_rt_rp
+	_n(["routing-options", "multicast", "forwarding-cache", "threshold", "suppress"]) > 0
+	_rt_rp
+}
+
+default fna_r_juni_rt_000810 := false
+
+fna_r_juni_rt_000810 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("pim")
 	not _rt_rp
 }
 
-r_juni_rt_000810 if {
-	count(missing_r_juni_rt_000810) == 0
-	_full
-	_rt_rp
-	_n(["routing-options", "multicast", "forwarding-cache", "threshold", "suppress"]) > 0
-}
+status_r_juni_rt_000810 := "Not_Applicable" if fna_r_juni_rt_000810
 
-status_r_juni_rt_000810 := "Not_a_Finding" if r_juni_rt_000810
+else := "Not_a_Finding" if r_juni_rt_000810
 
 else := "Open"
 
-detail_r_juni_rt_000810 := "JUNI-RT-000810: Not_a_Finding" if r_juni_rt_000810
+detail_r_juni_rt_000810 := "JUNI-RT-000810: Not_Applicable — PIM rendezvous point (pim rp local) not configured: requirement not applicable" if fna_r_juni_rt_000810
+
+else := "JUNI-RT-000810: Not_a_Finding" if r_juni_rt_000810
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000810", concat(", ", missing_r_juni_rt_000810)]) if count(missing_r_juni_rt_000810) > 0
 
@@ -5184,13 +5869,27 @@ r_juni_rt_000820 if {
 	count(missing_r_juni_rt_000820) == 0
 	_full
 	_rt_rp_register_ok
+	_rt_rp
 }
 
-status_r_juni_rt_000820 := "Not_a_Finding" if r_juni_rt_000820
+default fna_r_juni_rt_000820 := false
+
+fna_r_juni_rt_000820 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("pim")
+	not _rt_rp
+}
+
+status_r_juni_rt_000820 := "Not_Applicable" if fna_r_juni_rt_000820
+
+else := "Not_a_Finding" if r_juni_rt_000820
 
 else := "Open"
 
-detail_r_juni_rt_000820 := "JUNI-RT-000820: Not_a_Finding" if r_juni_rt_000820
+detail_r_juni_rt_000820 := "JUNI-RT-000820: Not_Applicable — PIM rendezvous point (pim rp local) not configured: requirement not applicable" if fna_r_juni_rt_000820
+
+else := "JUNI-RT-000820: Not_a_Finding" if r_juni_rt_000820
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000820", concat(", ", missing_r_juni_rt_000820)]) if count(missing_r_juni_rt_000820) > 0
 
@@ -5218,13 +5917,27 @@ r_juni_rt_000830 if {
 	every p in _rt_proto("pim") {
 		_rt_rp_join_one(p)
 	}
+	_rt_rp
 }
 
-status_r_juni_rt_000830 := "Not_a_Finding" if r_juni_rt_000830
+default fna_r_juni_rt_000830 := false
+
+fna_r_juni_rt_000830 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("pim")
+	not _rt_rp
+}
+
+status_r_juni_rt_000830 := "Not_Applicable" if fna_r_juni_rt_000830
+
+else := "Not_a_Finding" if r_juni_rt_000830
 
 else := "Open"
 
-detail_r_juni_rt_000830 := "JUNI-RT-000830: Not_a_Finding" if r_juni_rt_000830
+detail_r_juni_rt_000830 := "JUNI-RT-000830: Not_Applicable — PIM rendezvous point (pim rp local) not configured: requirement not applicable" if fna_r_juni_rt_000830
+
+else := "JUNI-RT-000830: Not_a_Finding" if r_juni_rt_000830
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000830", concat(", ", missing_r_juni_rt_000830)]) if count(missing_r_juni_rt_000830) > 0
 
@@ -5252,13 +5965,27 @@ r_juni_rt_000840 if {
 	every p in _rt_proto("pim") {
 		_rt_rp_limit_one(p)
 	}
+	_rt_rp
 }
 
-status_r_juni_rt_000840 := "Not_a_Finding" if r_juni_rt_000840
+default fna_r_juni_rt_000840 := false
+
+fna_r_juni_rt_000840 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("pim")
+	not _rt_rp
+}
+
+status_r_juni_rt_000840 := "Not_Applicable" if fna_r_juni_rt_000840
+
+else := "Not_a_Finding" if r_juni_rt_000840
 
 else := "Open"
 
-detail_r_juni_rt_000840 := "JUNI-RT-000840: Not_a_Finding" if r_juni_rt_000840
+detail_r_juni_rt_000840 := "JUNI-RT-000840: Not_Applicable — PIM rendezvous point (pim rp local) not configured: requirement not applicable" if fna_r_juni_rt_000840
+
+else := "JUNI-RT-000840: Not_a_Finding" if r_juni_rt_000840
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000840", concat(", ", missing_r_juni_rt_000840)]) if count(missing_r_juni_rt_000840) > 0
 
@@ -5284,6 +6011,7 @@ r_juni_rt_000850 if {
 	count(missing_r_juni_rt_000850) == 0
 	_full
 	_rt_igmp_filters("route-filter")
+	count(_rt_igmp_ifs) > 0
 }
 
 default na_r_juni_rt_000850 := false
@@ -5293,13 +6021,28 @@ na_r_juni_rt_000850 if {
 	_rt_rp_any
 }
 
+default fna_r_juni_rt_000850 := false
+
+fna_r_juni_rt_000850 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_igmp_typed
+	_rt_proto_typed("pim")
+	count(_rt_igmp_ifs) == 0
+	not _rt_uses("pim")
+}
+
 status_r_juni_rt_000850 := "Not_Applicable" if na_r_juni_rt_000850
+
+else := "Not_Applicable" if fna_r_juni_rt_000850
 
 else := "Not_a_Finding" if r_juni_rt_000850
 
 else := "Open"
 
 detail_r_juni_rt_000850 := "JUNI-RT-000850: Not_Applicable — declared.multicast_asm is true and an RP is configured: Any Source Multicast, filtering is done by the RP" if na_r_juni_rt_000850
+
+else := "JUNI-RT-000850: Not_Applicable — IGMP/MLD interface (and PIM) not configured: requirement not applicable" if fna_r_juni_rt_000850
 
 else := "JUNI-RT-000850: Not_a_Finding" if r_juni_rt_000850
 
@@ -5327,6 +6070,7 @@ r_juni_rt_000860 if {
 	count(missing_r_juni_rt_000860) == 0
 	_full
 	_rt_igmp_filters("source-address-filter")
+	count(_rt_igmp_ifs) > 0
 }
 
 default na_r_juni_rt_000860 := false
@@ -5336,13 +6080,28 @@ na_r_juni_rt_000860 if {
 	_rt_rp_any
 }
 
+default fna_r_juni_rt_000860 := false
+
+fna_r_juni_rt_000860 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_igmp_typed
+	_rt_proto_typed("pim")
+	count(_rt_igmp_ifs) == 0
+	not _rt_uses("pim")
+}
+
 status_r_juni_rt_000860 := "Not_Applicable" if na_r_juni_rt_000860
+
+else := "Not_Applicable" if fna_r_juni_rt_000860
 
 else := "Not_a_Finding" if r_juni_rt_000860
 
 else := "Open"
 
 detail_r_juni_rt_000860 := "JUNI-RT-000860: Not_Applicable — declared.multicast_asm is true and an RP is configured: Any Source Multicast, filtering is done by the RP" if na_r_juni_rt_000860
+
+else := "JUNI-RT-000860: Not_Applicable — IGMP/MLD interface (and PIM) not configured: requirement not applicable" if fna_r_juni_rt_000860
 
 else := "JUNI-RT-000860: Not_a_Finding" if r_juni_rt_000860
 
@@ -5372,13 +6131,29 @@ r_juni_rt_000870 if {
 	every e in _rt_igmp_ifs {
 		_n_in(e, ["group-limit"]) > 0
 	}
+	count(_rt_igmp_ifs) > 0
 }
 
-status_r_juni_rt_000870 := "Not_a_Finding" if r_juni_rt_000870
+default fna_r_juni_rt_000870 := false
+
+fna_r_juni_rt_000870 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_igmp_typed
+	_rt_proto_typed("pim")
+	count(_rt_igmp_ifs) == 0
+	not _rt_uses("pim")
+}
+
+status_r_juni_rt_000870 := "Not_Applicable" if fna_r_juni_rt_000870
+
+else := "Not_a_Finding" if r_juni_rt_000870
 
 else := "Open"
 
-detail_r_juni_rt_000870 := "JUNI-RT-000870: Not_a_Finding" if r_juni_rt_000870
+detail_r_juni_rt_000870 := "JUNI-RT-000870: Not_Applicable — IGMP/MLD interface (and PIM) not configured: requirement not applicable" if fna_r_juni_rt_000870
+
+else := "JUNI-RT-000870: Not_a_Finding" if r_juni_rt_000870
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000870", concat(", ", missing_r_juni_rt_000870)]) if count(missing_r_juni_rt_000870) > 0
 
@@ -5406,13 +6181,27 @@ r_juni_rt_000880 if {
 	every p in _rt_proto("pim") {
 		_rt_spt_inf(p)
 	}
+	_rt_uses("pim")
 }
 
-status_r_juni_rt_000880 := "Not_a_Finding" if r_juni_rt_000880
+default fna_r_juni_rt_000880 := false
+
+fna_r_juni_rt_000880 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("pim")
+	not _rt_uses("pim")
+}
+
+status_r_juni_rt_000880 := "Not_Applicable" if fna_r_juni_rt_000880
+
+else := "Not_a_Finding" if r_juni_rt_000880
 
 else := "Open"
 
-detail_r_juni_rt_000880 := "JUNI-RT-000880: Not_a_Finding" if r_juni_rt_000880
+detail_r_juni_rt_000880 := "JUNI-RT-000880: Not_Applicable — PIM not configured: requirement not applicable" if fna_r_juni_rt_000880
+
+else := "JUNI-RT-000880: Not_a_Finding" if r_juni_rt_000880
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000880", concat(", ", missing_r_juni_rt_000880)]) if count(missing_r_juni_rt_000880) > 0
 
@@ -5437,21 +6226,30 @@ default r_juni_rt_000890 := false
 r_juni_rt_000890 if {
 	count(missing_r_juni_rt_000890) == 0
 	_full
+	_rt_uses("msdp")
+	_rt_msdp_lo
+	_rt_uses("msdp")
+}
+
+default fna_r_juni_rt_000890 := false
+
+fna_r_juni_rt_000890 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_proto_typed("msdp")
+	_rt_msdp_typed
 	not _rt_uses("msdp")
 }
 
-r_juni_rt_000890 if {
-	count(missing_r_juni_rt_000890) == 0
-	_full
-	_rt_uses("msdp")
-	_rt_msdp_lo
-}
+status_r_juni_rt_000890 := "Not_Applicable" if fna_r_juni_rt_000890
 
-status_r_juni_rt_000890 := "Not_a_Finding" if r_juni_rt_000890
+else := "Not_a_Finding" if r_juni_rt_000890
 
 else := "Open"
 
-detail_r_juni_rt_000890 := "JUNI-RT-000890: Not_a_Finding" if r_juni_rt_000890
+detail_r_juni_rt_000890 := "JUNI-RT-000890: Not_Applicable — MSDP not configured: requirement not applicable" if fna_r_juni_rt_000890
+
+else := "JUNI-RT-000890: Not_a_Finding" if r_juni_rt_000890
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000890", concat(", ", missing_r_juni_rt_000890)]) if count(missing_r_juni_rt_000890) > 0
 
@@ -5479,13 +6277,27 @@ r_juni_rt_000900 if {
 	every x in _rt_msdp_peers {
 		_rt_eff(x, "authentication-key")
 	}
+	count(_rt_msdp_peers) > 0
 }
 
-status_r_juni_rt_000900 := "Not_a_Finding" if r_juni_rt_000900
+default fna_r_juni_rt_000900 := false
+
+fna_r_juni_rt_000900 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_msdp_typed
+	count(_rt_msdp_peers) == 0
+}
+
+status_r_juni_rt_000900 := "Not_Applicable" if fna_r_juni_rt_000900
+
+else := "Not_a_Finding" if r_juni_rt_000900
 
 else := "Open"
 
-detail_r_juni_rt_000900 := "JUNI-RT-000900: Not_a_Finding" if r_juni_rt_000900
+detail_r_juni_rt_000900 := "JUNI-RT-000900: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juni_rt_000900
+
+else := "JUNI-RT-000900: Not_a_Finding" if r_juni_rt_000900
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000900", concat(", ", missing_r_juni_rt_000900)]) if count(missing_r_juni_rt_000900) > 0
 
@@ -5513,13 +6325,27 @@ r_juni_rt_000910 if {
 	every x in _rt_msdp_peers {
 		_rt_msdp_sa(x, "import")
 	}
+	count(_rt_msdp_peers) > 0
 }
 
-status_r_juni_rt_000910 := "Not_a_Finding" if r_juni_rt_000910
+default fna_r_juni_rt_000910 := false
+
+fna_r_juni_rt_000910 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_msdp_typed
+	count(_rt_msdp_peers) == 0
+}
+
+status_r_juni_rt_000910 := "Not_Applicable" if fna_r_juni_rt_000910
+
+else := "Not_a_Finding" if r_juni_rt_000910
 
 else := "Open"
 
-detail_r_juni_rt_000910 := "JUNI-RT-000910: Not_a_Finding" if r_juni_rt_000910
+detail_r_juni_rt_000910 := "JUNI-RT-000910: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juni_rt_000910
+
+else := "JUNI-RT-000910: Not_a_Finding" if r_juni_rt_000910
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000910", concat(", ", missing_r_juni_rt_000910)]) if count(missing_r_juni_rt_000910) > 0
 
@@ -5547,13 +6373,27 @@ r_juni_rt_000920 if {
 	every x in _rt_msdp_peers {
 		_rt_msdp_sa(x, "export")
 	}
+	count(_rt_msdp_peers) > 0
 }
 
-status_r_juni_rt_000920 := "Not_a_Finding" if r_juni_rt_000920
+default fna_r_juni_rt_000920 := false
+
+fna_r_juni_rt_000920 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_msdp_typed
+	count(_rt_msdp_peers) == 0
+}
+
+status_r_juni_rt_000920 := "Not_Applicable" if fna_r_juni_rt_000920
+
+else := "Not_a_Finding" if r_juni_rt_000920
 
 else := "Open"
 
-detail_r_juni_rt_000920 := "JUNI-RT-000920: Not_a_Finding" if r_juni_rt_000920
+detail_r_juni_rt_000920 := "JUNI-RT-000920: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juni_rt_000920
+
+else := "JUNI-RT-000920: Not_a_Finding" if r_juni_rt_000920
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000920", concat(", ", missing_r_juni_rt_000920)]) if count(missing_r_juni_rt_000920) > 0
 
@@ -5581,13 +6421,27 @@ r_juni_rt_000930 if {
 	every x in _rt_msdp_peers {
 		_n_in(_rt_eff(x, "active-source-limit"), ["maximum"]) > 0
 	}
+	count(_rt_msdp_peers) > 0
 }
 
-status_r_juni_rt_000930 := "Not_a_Finding" if r_juni_rt_000930
+default fna_r_juni_rt_000930 := false
+
+fna_r_juni_rt_000930 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_msdp_typed
+	count(_rt_msdp_peers) == 0
+}
+
+status_r_juni_rt_000930 := "Not_Applicable" if fna_r_juni_rt_000930
+
+else := "Not_a_Finding" if r_juni_rt_000930
 
 else := "Open"
 
-detail_r_juni_rt_000930 := "JUNI-RT-000930: Not_a_Finding" if r_juni_rt_000930
+detail_r_juni_rt_000930 := "JUNI-RT-000930: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juni_rt_000930
+
+else := "JUNI-RT-000930: Not_a_Finding" if r_juni_rt_000930
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000930", concat(", ", missing_r_juni_rt_000930)]) if count(missing_r_juni_rt_000930) > 0
 
@@ -5615,13 +6469,27 @@ r_juni_rt_000940 if {
 	every x in _rt_msdp_peers {
 		_rt_eff(x, "local-address") in _rt_lo_addrs
 	}
+	count(_rt_msdp_peers) > 0
 }
 
-status_r_juni_rt_000940 := "Not_a_Finding" if r_juni_rt_000940
+default fna_r_juni_rt_000940 := false
+
+fna_r_juni_rt_000940 if {
+	_na_evidence
+	_rt_roots_ok
+	_rt_msdp_typed
+	count(_rt_msdp_peers) == 0
+}
+
+status_r_juni_rt_000940 := "Not_Applicable" if fna_r_juni_rt_000940
+
+else := "Not_a_Finding" if r_juni_rt_000940
 
 else := "Open"
 
-detail_r_juni_rt_000940 := "JUNI-RT-000940: Not_a_Finding" if r_juni_rt_000940
+detail_r_juni_rt_000940 := "JUNI-RT-000940: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juni_rt_000940
+
+else := "JUNI-RT-000940: Not_a_Finding" if r_juni_rt_000940
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000940", concat(", ", missing_r_juni_rt_000940)]) if count(missing_r_juni_rt_000940) > 0
 

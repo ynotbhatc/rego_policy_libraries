@@ -117,7 +117,28 @@ RULES = {
                             pass_cases=[D(f"{INTIF}.rpf-check"), D(f"{INTIF}.filter")])),
 }
 
+def _narrow(fname, term, fam="inet"):
+    """a deny term that also matches protocol tcp drops its traffic for TCP only"""
+    return Fx(lambda c: [t for f in c["firewall"]["family"][fam]["filter"] if f["name"] == fname
+                         for t in f["term"] if t["name"] == term][0]["from"].__setitem__("protocol", ["tcp"]))
+
+
+def _bgp_types(v):
+    return Fx(lambda c: [g.__setitem__("type", v) for g in c["protocols"]["bgp"]["group"]])
+
+
 PROBES = [
+    # IGMP runs on PIM interfaces without an igmp stanza: no IGMP stanza with PIM kept is not "feature absent"
+    ("JUNI-RT-000870", Fx(lambda c: c["protocols"].pop("igmp")), "Open"),
+    # a BGP neighbor whose type does not resolve is in neither the eBGP nor the iBGP list: not "no eBGP"
+    ("JUNI-RT-000530", _bgp_types(["external"]), "Open"),
+    ("JUNI-RT-000560", _bgp_types("confederation"), "Open"),
+    ("JUNI-RT-000270", _narrow("EXT_IN", "BLOCK_BOGONS"), "Open"),
+    ("JUNI-RT-000280", _narrow("EXT_IN", "RESTRICT_DEST"), "Open"),
+    ("JUNI-RT-000350", _narrow("EXT_IN", "DROP_IP_OPTIONS"), "Open"),
+    ("JUNI-RT-000140", Fx(lambda c: [t for f in c["firewall"]["family"]["inet"]["filter"] if f["name"] == "PROTECT_RE"
+                                     for t in f["term"] if t["name"] == "BLOCK_ICMP_FRAG"][0]["from"].__setitem__(
+                                         "source-address", [{"name": "192.0.2.0/24"}])), "Open"),
     ("JUNI-RT-000240", _ins("EXT_IN", {"name": "LOG_ONLY", "then": {"syslog": N}}), "Open"),   # no-from term without action accepts
     ("JUNI-RT-000230", S(AUX, {"disable": N, "@disable": {"inactive": True}}), "Open"),
 ]

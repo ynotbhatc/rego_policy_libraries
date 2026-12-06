@@ -34,6 +34,13 @@ package stig.juniper_srx_sg_ndm.core
 #     input.attest.<key>           : organizational attestations (see each rule)
 #   SRX NDM declared facts: triggered_logout_required (bool), ssh_connection_limit (number),
 #   service_redundancy_required (bool), management_interfaces
+# FEATURE-ABSENT NOT_APPLICABLE (the library's reading; DISA's text for these rules states no N/A
+# clause for the absent feature, though some carry DISA's DoDIN-backbone clause, which still decides
+# first): a control is not evidenced by the absence of the feature it governs, so where the
+# feature, protocol or role is absent the rule is Not_Applicable, not Not_a_Finding. This needs a
+# whole-tree fetch (collection_status.config == "ok") of a real Junos tree and, where scope is
+# declared, a present, correctly typed declaration; otherwise the rule stays Open. Rules:
+#   JUSX-DM-000146 (SNMP), JUSX-DM-000149 (SNMP)
 
 import rego.v1
 
@@ -44,7 +51,16 @@ _collected(path) if object.get(input, path, null) != null
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-_full if input.collection_status.config == "ok"
+# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+_full if {
+	input.collection_status.config == "ok"
+	is_object(_cfg.system)
+	count(object.keys(_cfg.system)) > 0
+}
+
+# evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
+# tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
+_na_evidence if _full
 
 # ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
 # _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
@@ -79,7 +95,15 @@ _set(path) if _at(path)
 
 # active entries of a named list (Junos lists of objects with "name"); [] when the list is absent,
 # undefined when the value is not a list (wrong type fails closed)
-_entries_in(obj, path) := [e | some e in _raw_list(obj, path); is_object(e); not _entry_inactive(e)]
+# (a comprehension over an undefined list would silently be [], so the list is bound first: a value that
+# is not a list, or a list holding a non-object, leaves the entries undefined)
+_entries_in(obj, path) := r if {
+	l := _raw_list(obj, path)
+	every e in l {
+		is_object(e)
+	}
+	r := [e | some e in l; not _entry_inactive(e)]
+}
 
 _entries(path) := _entries_in(_cfg, path)
 
@@ -264,6 +288,14 @@ _snmp_used if count(_entries(["snmp", "trap-group"])) > 0
 
 _snmp_used if _set(["snmp", "v3", "usm", "remote-engine"])
 
+# a community, trap-group or USM user list that is present but not a list of objects is wrongly typed: treat SNMP as
+# used, so the SNMPv3 check (which then cannot read the list) fails closed instead of passing on absence
+_snmp_used if {
+	some p in [["snmp", "community"], ["snmp", "trap-group"], ["snmp", "v3", "usm", "local-engine", "user"]]
+	_at(p)
+	not _entries(p)
+}
+
 _sha_auth := {"authentication-sha", "authentication-sha224", "authentication-sha256", "authentication-sha384", "authentication-sha512"}
 
 # no SNMPv1/v2c: no community, no trap-group (v1/v2c traps), and every v3 target-parameters uses the v3
@@ -345,6 +377,38 @@ _fam_legacy("inet") := _entries(["firewall", "filter"])
 
 _fam_legacy(fam) := [] if fam != "inet"
 
+# security zones: every zone (and zone interface) host-inbound-traffic system-services list is well typed
+# (a wrongly typed zone list or service list is undefined here, so a rule that passes on a service's
+# absence fails closed instead)
+_zone_holders_typed(zs) if {
+	every z in zs {
+		ifs := _entries_in(z, ["interfaces"])
+		every h in array.concat([z], ifs) {
+			is_array(_entries_in(h, ["host-inbound-traffic", "system-services"]))
+		}
+	}
+}
+
+# holder h (a zone or zone interface) offers system service svc: by name, or through "all" without
+# "svc except"
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	not _get(s, ["except"])
+}
+
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == "all"
+	not _svc_excepted(h, svc)
+}
+
+_svc_excepted(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	_get(s, ["except"])
+}
+
 # ── DoD Notice and Consent banner (system login message), compared on letters and digits only ──
 # (literal "\n" escapes become spaces first, so formatting, punctuation and case do not matter)
 _banner_norm(s) := regex.replace(lower(replace(s, "\\n", " ")), `[^a-z0-9]`, "")
@@ -403,12 +467,18 @@ _limit_ok(n) if {
 	n == input.declared.max_concurrent_management_sessions
 }
 
-_netconf_session_limit_ok if not _set(["system", "services", "netconf", "ssh"])
+_netconf_session_limit_ok if {
+	_full
+	not _set(["system", "services", "netconf", "ssh"])
+}
 
 _netconf_session_limit_ok if _limit_ok(_n(["system", "services", "netconf", "ssh", "connection-limit"]))
 
 # NETCONF over SSH, when configured, carries its own connection-limit and rate-limit (1..250)
-_netconf_limits_ok if not _set(["system", "services", "netconf", "ssh"])
+_netconf_limits_ok if {
+	_full
+	not _set(["system", "services", "netconf", "ssh"])
+}
 
 _netconf_limits_ok if {
 	every k in ["connection-limit", "rate-limit"] {
@@ -442,6 +512,7 @@ _var_partition_ok if {
 	some fu in _entries_in(p, ["level"])
 	_name(fu) == "full"
 	_free_pct(hi) >= _free_pct(fu)
+	_free_pct(fu) >= 1
 }
 
 _sev_rank := {"emergency": 0, "alert": 1, "critical": 2, "error": 3, "warning": 4, "notice": 5, "info": 6, "any": 7}
@@ -544,7 +615,7 @@ _lo0_dual_filtered if {
 }
 
 _lo0_absent if {
-	_full
+	_na_evidence
 	count([i | some i in _ifaces; _name(i) == "lo0"]) == 0
 }
 
@@ -561,6 +632,7 @@ _zone_service_names := [_name(s) |
 ]
 
 _zone_services_ssh_only if {
+	_zone_holders_typed(_zone_objs)
 	every n in _zone_service_names {
 		n == "ssh"
 	}
@@ -2411,23 +2483,29 @@ default r_jusx_dm_000146 := false
 r_jusx_dm_000146 if {
 	count(missing_r_jusx_dm_000146) == 0
 	_full
-	not _snmp_used
-}
-
-r_jusx_dm_000146 if {
-	count(missing_r_jusx_dm_000146) == 0
 	_snmp_v3_sha256
 }
 
-status_r_jusx_dm_000146 := "Not_a_Finding" if r_jusx_dm_000146
+default fna_r_jusx_dm_000146 := false
+
+fna_r_jusx_dm_000146 if {
+	_na_evidence
+	not _snmp_used
+}
+
+status_r_jusx_dm_000146 := "Not_Applicable" if fna_r_jusx_dm_000146
+
+else := "Not_a_Finding" if r_jusx_dm_000146
 
 else := "Open"
 
-detail_r_jusx_dm_000146 := "JUSX-DM-000146: Not_a_Finding" if r_jusx_dm_000146
+detail_r_jusx_dm_000146 := "JUSX-DM-000146: Not_Applicable — SNMP not configured: requirement not applicable" if fna_r_jusx_dm_000146
+
+else := "JUSX-DM-000146: Not_a_Finding" if r_jusx_dm_000146
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000146", concat(", ", missing_r_jusx_dm_000146)]) if count(missing_r_jusx_dm_000146) > 0
 
-else := "JUSX-DM-000146: check failed — SNMP, if used, must be SNMPv3 with every USM user on authentication-sha256/384/512"
+else := "JUSX-DM-000146: check failed — SNMP must be SNMPv3 with every USM user on authentication-sha256/384/512"
 
 finding_r_jusx_dm_000146 := {
 	"vuln_id": "V-223224",
@@ -2479,23 +2557,29 @@ default r_jusx_dm_000149 := false
 r_jusx_dm_000149 if {
 	count(missing_r_jusx_dm_000149) == 0
 	_full
-	not _snmp_used
-}
-
-r_jusx_dm_000149 if {
-	count(missing_r_jusx_dm_000149) == 0
 	_snmp_v3_aes
 }
 
-status_r_jusx_dm_000149 := "Not_a_Finding" if r_jusx_dm_000149
+default fna_r_jusx_dm_000149 := false
+
+fna_r_jusx_dm_000149 if {
+	_na_evidence
+	not _snmp_used
+}
+
+status_r_jusx_dm_000149 := "Not_Applicable" if fna_r_jusx_dm_000149
+
+else := "Not_a_Finding" if r_jusx_dm_000149
 
 else := "Open"
 
-detail_r_jusx_dm_000149 := "JUSX-DM-000149: Not_a_Finding" if r_jusx_dm_000149
+detail_r_jusx_dm_000149 := "JUSX-DM-000149: Not_Applicable — SNMP not configured: requirement not applicable" if fna_r_jusx_dm_000149
+
+else := "JUSX-DM-000149: Not_a_Finding" if r_jusx_dm_000149
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000149", concat(", ", missing_r_jusx_dm_000149)]) if count(missing_r_jusx_dm_000149) > 0
 
-else := "JUSX-DM-000149: check failed — SNMP, if used, must be SNMPv3 with every USM user on privacy-aes128"
+else := "JUSX-DM-000149: check failed — SNMP must be SNMPv3 with every USM user on privacy-aes128"
 
 finding_r_jusx_dm_000149 := {
 	"vuln_id": "V-223226",

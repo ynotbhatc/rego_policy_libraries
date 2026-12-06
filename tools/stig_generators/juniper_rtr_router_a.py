@@ -29,6 +29,7 @@ _rt_icmp_frag_drop if {
 	ts := _rt_lo_chain("inet")
 	some i, t in ts
 	_on_in(_rt_from(t), ["is-fragment"])
+	_rt_only_from(t, {"is-fragment", "protocol"})
 	_rt_proto_may(t, "icmp")
 	_rt_deny(t)
 	_rt_before_permit(ts, i, "icmp")
@@ -41,6 +42,7 @@ _rt_mask_drop if {
 	"icmp" in _rt_protos(t)
 	some m in _rt_items(_rt_from(t), ["icmp-type"])
 	m in {"mask-request", "17"}
+	_rt_only_from(t, {"protocol", "icmp-type"})
 	_rt_discard(t)
 	_rt_before_permit(ts, i, "icmp")
 }
