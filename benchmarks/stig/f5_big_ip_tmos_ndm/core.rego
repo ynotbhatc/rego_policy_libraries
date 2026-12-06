@@ -1152,8 +1152,7 @@ default na_r_f5bi_dm_300055 := false
 na_r_f5bi_dm_300055 if {
 	count(na_missing_r_f5bi_dm_300055) == 0
 	not r_f5bi_dm_300055
-	is_string(input.bigip.auth.source.type)
-	input.bigip.auth.source.type != "cert-ldap"
+	input.bigip.auth.source.type in {"local", "ldap", "active-directory", "radius", "tacacs"}
 }
 
 default detail_r_f5bi_dm_300055 := ""
@@ -1210,8 +1209,7 @@ default na_r_f5bi_dm_300056 := false
 na_r_f5bi_dm_300056 if {
 	count(na_missing_r_f5bi_dm_300056) == 0
 	not r_f5bi_dm_300056
-	is_string(input.bigip.auth.source.type)
-	input.bigip.auth.source.type != "cert-ldap"
+	input.bigip.auth.source.type in {"local", "ldap", "active-directory", "radius", "tacacs"}
 }
 
 default detail_r_f5bi_dm_300056 := ""
