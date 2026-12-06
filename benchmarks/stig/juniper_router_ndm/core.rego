@@ -5,6 +5,15 @@
 #   framework: stig_juniper_router_ndm
 #   source: disa
 #   domains: [network]
+#   coverage:
+#     checks: 49
+#     cited: 49
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.juniper_router_ndm.core
 
 # DISA STIG — Juniper Router NDM Security Technical Implementation Guide

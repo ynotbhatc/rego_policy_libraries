@@ -5,6 +5,15 @@
 #   framework: stig_cisco_asa_firewall
 #   source: disa
 #   domains: [network, cisco]
+#   coverage:
+#     checks: 21
+#     cited: 21
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.cisco_asa_firewall.core
 
 # DISA STIG — Cisco ASA Firewall Security Technical Implementation Guide

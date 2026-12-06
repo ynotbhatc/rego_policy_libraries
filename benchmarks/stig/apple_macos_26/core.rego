@@ -5,6 +5,15 @@
 #   framework: stig_apple_macos_26
 #   source: disa
 #   domains: [endpoint]
+#   coverage:
+#     checks: 160
+#     cited: 160
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.apple_macos_26.core
 
 # DISA STIG — Apple macOS 26 (Tahoe) Security Technical Implementation Guide

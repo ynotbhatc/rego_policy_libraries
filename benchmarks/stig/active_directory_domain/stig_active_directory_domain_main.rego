@@ -14,6 +14,15 @@
 #   framework: stig_active_directory_domain
 #   source: disa
 #   domains: [windows, identity]
+#   coverage:
+#     checks: 0
+#     cited: 0
+#     density: orchestrator
+#     basis: role
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.active_directory_domain.main
 
 import data.stig.active_directory_domain

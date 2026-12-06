@@ -5,6 +5,15 @@
 #   framework: stig_juniper_ex_switches_rtr
 #   source: disa
 #   domains: [network]
+#   coverage:
+#     checks: 2
+#     cited: 2
+#     density: orchestrator
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.juniper_ex_switches_rtr
 
 # DISA STIG — Juniper EX Series Switches Router Security Technical Implementation Guide — Master Aggregator

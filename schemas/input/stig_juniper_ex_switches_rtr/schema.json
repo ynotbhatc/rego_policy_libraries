@@ -3976,7 +3976,12 @@
      ]
     },
     "sdn_provisioned": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "true_oobm": {
      "description": "Read in core.rego.",

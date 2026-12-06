@@ -177,47 +177,47 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `sentinel_terraform` | experimental |  |  |
 | `soc2` | experimental |  |  |
 | `sox` | experimental |  |  |
-| `stig.active_directory_domain` | experimental (unlabelled) |  |  |
-| `stig.active_directory_forest` | experimental (unlabelled) |  |  |
-| `stig.almalinux_9` | experimental (unlabelled) |  |  |
+| `stig.active_directory_domain` | experimental |  |  |
+| `stig.active_directory_forest` | experimental |  |  |
+| `stig.almalinux_9` | experimental |  |  |
 | `stig.amazon_linux_2023` | experimental |  |  |
-| `stig.ansible_automation_controller_as` | experimental (unlabelled) |  |  |
-| `stig.ansible_automation_controller_ws` | experimental (unlabelled) |  |  |
+| `stig.ansible_automation_controller_as` | experimental |  |  |
+| `stig.ansible_automation_controller_ws` | experimental |  |  |
 | `stig.apache_2_4_unix` | experimental |  |  |
-| `stig.apache_tomcat_9` | experimental (unlabelled) |  |  |
-| `stig.apple_macos_26` | experimental (unlabelled) |  |  |
-| `stig.cisco_asa_firewall` | experimental (unlabelled) |  |  |
-| `stig.cisco_asa_ips` | experimental (unlabelled) |  |  |
-| `stig.cisco_asa_ndm` | experimental (unlabelled) |  |  |
-| `stig.cisco_asa_vpn` | experimental (unlabelled) |  |  |
+| `stig.apache_tomcat_9` | experimental |  |  |
+| `stig.apple_macos_26` | experimental |  |  |
+| `stig.cisco_asa_firewall` | experimental |  |  |
+| `stig.cisco_asa_ips` | experimental |  |  |
+| `stig.cisco_asa_ndm` | experimental |  |  |
+| `stig.cisco_asa_vpn` | experimental |  |  |
 | `stig.cisco_ios_xe_router` | experimental |  |  |
-| `stig.cisco_nx_os_switch_l2s` | experimental (unlabelled) |  |  |
-| `stig.cisco_nx_os_switch_ndm` | experimental (unlabelled) |  |  |
-| `stig.cisco_nx_os_switch_rtr` | experimental (unlabelled) |  |  |
-| `stig.f5_big_ip_tmos_alg` | experimental (unlabelled) |  |  |
-| `stig.f5_big_ip_tmos_dns` | experimental (unlabelled) |  |  |
-| `stig.f5_big_ip_tmos_fw` | experimental (unlabelled) |  |  |
-| `stig.f5_big_ip_tmos_ndm` | experimental (unlabelled) |  |  |
-| `stig.f5_big_ip_tmos_vpn` | experimental (unlabelled) |  |  |
-| `stig.google_chrome` | experimental (unlabelled) |  |  |
-| `stig.iis_10_server` | experimental (unlabelled) |  |  |
-| `stig.iis_10_site` | experimental (unlabelled) |  |  |
-| `stig.jboss_eap_6_3` | experimental (unlabelled) |  |  |
-| `stig.juniper_ex_switches_l2s` | experimental (unlabelled) |  |  |
-| `stig.juniper_ex_switches_ndm` | experimental (unlabelled) |  |  |
-| `stig.juniper_ex_switches_rtr` | experimental (unlabelled) |  |  |
-| `stig.juniper_router_ndm` | experimental (unlabelled) |  |  |
-| `stig.juniper_router_rtr` | experimental (unlabelled) |  |  |
-| `stig.juniper_srx_sg_alg` | experimental (unlabelled) |  |  |
-| `stig.juniper_srx_sg_idps` | experimental (unlabelled) |  |  |
-| `stig.juniper_srx_sg_ndm` | experimental (unlabelled) |  |  |
-| `stig.juniper_srx_sg_vpn` | experimental (unlabelled) |  |  |
+| `stig.cisco_nx_os_switch_l2s` | experimental |  |  |
+| `stig.cisco_nx_os_switch_ndm` | experimental |  |  |
+| `stig.cisco_nx_os_switch_rtr` | experimental |  |  |
+| `stig.f5_big_ip_tmos_alg` | experimental |  |  |
+| `stig.f5_big_ip_tmos_dns` | experimental |  |  |
+| `stig.f5_big_ip_tmos_fw` | experimental |  |  |
+| `stig.f5_big_ip_tmos_ndm` | experimental |  |  |
+| `stig.f5_big_ip_tmos_vpn` | experimental |  |  |
+| `stig.google_chrome` | experimental |  |  |
+| `stig.iis_10_server` | experimental |  |  |
+| `stig.iis_10_site` | experimental |  |  |
+| `stig.jboss_eap_6_3` | experimental |  |  |
+| `stig.juniper_ex_switches_l2s` | experimental |  |  |
+| `stig.juniper_ex_switches_ndm` | experimental |  |  |
+| `stig.juniper_ex_switches_rtr` | experimental |  |  |
+| `stig.juniper_router_ndm` | experimental |  |  |
+| `stig.juniper_router_rtr` | experimental |  |  |
+| `stig.juniper_srx_sg_alg` | experimental |  |  |
+| `stig.juniper_srx_sg_idps` | experimental |  |  |
+| `stig.juniper_srx_sg_ndm` | experimental |  |  |
+| `stig.juniper_srx_sg_vpn` | experimental |  |  |
 | `stig.kubernetes` | experimental |  |  |
-| `stig.mariadb_enterprise_10` | experimental (unlabelled) |  |  |
-| `stig.microsoft_edge` | experimental (unlabelled) |  |  |
-| `stig.mongodb_enterprise_7` | experimental (unlabelled) |  |  |
+| `stig.mariadb_enterprise_10` | experimental |  |  |
+| `stig.microsoft_edge` | experimental |  |  |
+| `stig.mongodb_enterprise_7` | experimental |  |  |
 | `stig.ms_sql_2016` | experimental |  |  |
-| `stig.office_365_proplus` | experimental (unlabelled) |  |  |
+| `stig.office_365_proplus` | experimental |  |  |
 | `stig.openshift_4` | experimental |  |  |
 | `stig.oracle_database_19c` | experimental |  |  |
 | `stig.oracle_linux_8` | experimental |  |  |
@@ -236,34 +236,34 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `stig.windows_server_2019` | experimental |  |  |
 | `stig.windows_server_2022` | experimental |  |  |
 | `stig.windows_server_2025` | experimental |  |  |
-| `stig.windows_server_dns` | experimental (unlabelled) |  |  |
+| `stig.windows_server_dns` | experimental |  |  |
 | `stig_amazon_linux_2023` | experimental |  |  |
-| `stig_ansible_automation_controller_as` | experimental (unlabelled) |  |  |
-| `stig_ansible_automation_controller_ws` | experimental (unlabelled) |  |  |
+| `stig_ansible_automation_controller_as` | experimental |  |  |
+| `stig_ansible_automation_controller_ws` | experimental |  |  |
 | `stig_apache_2_4` | experimental |  |  |
-| `stig_apache_tomcat_9` | experimental (unlabelled) |  |  |
-| `stig_apple_macos_26` | experimental (unlabelled) |  |  |
+| `stig_apache_tomcat_9` | experimental |  |  |
+| `stig_apple_macos_26` | experimental |  |  |
 | `stig_cisco_ios_xe_router` | experimental |  |  |
-| `stig_f5_big_ip_tmos_alg` | experimental (unlabelled) |  |  |
-| `stig_f5_big_ip_tmos_dns` | experimental (unlabelled) |  |  |
-| `stig_f5_big_ip_tmos_fw` | experimental (unlabelled) |  |  |
-| `stig_f5_big_ip_tmos_ndm` | experimental (unlabelled) |  |  |
-| `stig_f5_big_ip_tmos_vpn` | experimental (unlabelled) |  |  |
-| `stig_google_chrome` | experimental (unlabelled) |  |  |
-| `stig_jboss_eap_6_3` | experimental (unlabelled) |  |  |
-| `stig_juniper_ex_switches_l2s` | experimental (unlabelled) |  |  |
-| `stig_juniper_ex_switches_ndm` | experimental (unlabelled) |  |  |
-| `stig_juniper_ex_switches_rtr` | experimental (unlabelled) |  |  |
-| `stig_juniper_router_ndm` | experimental (unlabelled) |  |  |
-| `stig_juniper_router_rtr` | experimental (unlabelled) |  |  |
-| `stig_juniper_srx_sg_alg` | experimental (unlabelled) |  |  |
-| `stig_juniper_srx_sg_idps` | experimental (unlabelled) |  |  |
-| `stig_juniper_srx_sg_ndm` | experimental (unlabelled) |  |  |
-| `stig_juniper_srx_sg_vpn` | experimental (unlabelled) |  |  |
+| `stig_f5_big_ip_tmos_alg` | experimental |  |  |
+| `stig_f5_big_ip_tmos_dns` | experimental |  |  |
+| `stig_f5_big_ip_tmos_fw` | experimental |  |  |
+| `stig_f5_big_ip_tmos_ndm` | experimental |  |  |
+| `stig_f5_big_ip_tmos_vpn` | experimental |  |  |
+| `stig_google_chrome` | experimental |  |  |
+| `stig_jboss_eap_6_3` | experimental |  |  |
+| `stig_juniper_ex_switches_l2s` | experimental |  |  |
+| `stig_juniper_ex_switches_ndm` | experimental |  |  |
+| `stig_juniper_ex_switches_rtr` | experimental |  |  |
+| `stig_juniper_router_ndm` | experimental |  |  |
+| `stig_juniper_router_rtr` | experimental |  |  |
+| `stig_juniper_srx_sg_alg` | experimental |  |  |
+| `stig_juniper_srx_sg_idps` | experimental |  |  |
+| `stig_juniper_srx_sg_ndm` | experimental |  |  |
+| `stig_juniper_srx_sg_vpn` | experimental |  |  |
 | `stig_kubernetes` | experimental |  |  |
-| `stig_microsoft_edge` | experimental (unlabelled) |  |  |
+| `stig_microsoft_edge` | experimental |  |  |
 | `stig_ms_sql_2016` | experimental |  |  |
-| `stig_office_365_proplus` | experimental (unlabelled) |  |  |
+| `stig_office_365_proplus` | experimental |  |  |
 | `stig_openshift_4` | experimental |  |  |
 | `stig_postgresql_16` | experimental |  |  |
 | `stig_rhel8` | experimental |  |  |

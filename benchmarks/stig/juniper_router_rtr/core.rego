@@ -5,6 +5,15 @@
 #   framework: stig_juniper_router_rtr
 #   source: disa
 #   domains: [network]
+#   coverage:
+#     checks: 96
+#     cited: 96
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.juniper_router_rtr.core
 
 # DISA STIG — Juniper Router RTR Security Technical Implementation Guide

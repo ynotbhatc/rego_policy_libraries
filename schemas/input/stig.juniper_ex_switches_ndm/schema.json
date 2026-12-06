@@ -1427,7 +1427,12 @@
    "type": "object",
    "properties": {
     "aaa_broker_assigns_authorization": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "management_interfaces": {
      "description": "Read in core.rego."

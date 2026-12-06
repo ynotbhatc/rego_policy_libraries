@@ -160,12 +160,7 @@
    "type": "object",
    "properties": {
     "config": {
-     "description": "Read in core.rego.",
-     "type": "string",
-     "x-type-source": "fixture",
-     "examples": [
-      "ok"
-     ]
+     "description": "Read in core.rego."
     }
    }
   },

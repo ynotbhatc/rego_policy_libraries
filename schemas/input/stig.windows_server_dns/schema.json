@@ -1174,12 +1174,7 @@
    "type": "object",
    "properties": {
     "hostname": {
-     "description": "Read in stig_windows_server_dns_complete.rego.",
-     "type": "string",
-     "x-type-source": "fixture",
-     "examples": [
-      "ns1.example.com"
-     ]
+     "description": "Read in stig_windows_server_dns_complete.rego."
     }
    }
   },

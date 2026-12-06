@@ -10,7 +10,7 @@
   "benchmarks/stig/iis_10_server/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.stig.iis_10_server_test.green_fixture",
+ "x-fixture": "data.stig.iis_10_server_test.applicable_r_iist_sv_000149",
  "type": "object",
  "properties": {
   "attest": {
@@ -760,12 +760,7 @@
        "type": "object",
        "properties": {
         "enabled": {
-         "description": "Read in core.rego.",
-         "type": "boolean",
-         "x-type-source": "fixture",
-         "examples": [
-          false
-         ]
+         "description": "Read in core.rego."
         },
         "installed": {
          "description": "Read in core.rego.",
@@ -1060,12 +1055,7 @@
    "type": "object",
    "properties": {
     "hostname": {
-     "description": "Read in stig_iis_10_server_complete.rego.",
-     "type": "string",
-     "x-type-source": "fixture",
-     "examples": [
-      "web01.example.com"
-     ]
+     "description": "Read in stig_iis_10_server_complete.rego."
     }
    }
   }

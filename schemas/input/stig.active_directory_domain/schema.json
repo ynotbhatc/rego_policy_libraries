@@ -1159,12 +1159,7 @@
    "type": "object",
    "properties": {
     "hostname": {
-     "description": "Read in stig_active_directory_domain_complete.rego.",
-     "type": "string",
-     "x-type-source": "fixture",
-     "examples": [
-      "dc01.example.com"
-     ]
+     "description": "Read in stig_active_directory_domain_complete.rego."
     }
    }
   }

@@ -5,6 +5,15 @@
 #   framework: stig_cisco_asa_ips
 #   source: disa
 #   domains: [network, cisco]
+#   coverage:
+#     checks: 23
+#     cited: 23
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.cisco_asa_ips.core
 
 # DISA STIG — Cisco ASA IPS Security Technical Implementation Guide

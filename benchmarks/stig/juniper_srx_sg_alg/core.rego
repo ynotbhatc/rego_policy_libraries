@@ -5,6 +5,15 @@
 #   framework: stig_juniper_srx_sg_alg
 #   source: disa
 #   domains: [network]
+#   coverage:
+#     checks: 24
+#     cited: 24
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.juniper_srx_sg_alg.core
 
 # DISA STIG — Juniper SRX Services Gateway ALG Security Technical Implementation Guide

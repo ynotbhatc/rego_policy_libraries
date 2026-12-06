@@ -5,6 +5,15 @@
 #   framework: stig_apple_macos_26
 #   source: disa
 #   domains: [endpoint]
+#   coverage:
+#     checks: 2
+#     cited: 2
+#     density: orchestrator
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.apple_macos_26
 
 # DISA STIG — Apple macOS 26 (Tahoe) Security Technical Implementation Guide — Master Aggregator

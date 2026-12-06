@@ -14,6 +14,15 @@
 #   framework: stig_windows_server_dns
 #   source: disa
 #   domains: [windows, network]
+#   coverage:
+#     checks: 0
+#     cited: 0
+#     density: orchestrator
+#     basis: role
+#     tested: false
+#     entrypoint: compliance_report
+#     guard: self
+#     as_of: v2.5.0
 package stig.windows_server_dns.main
 
 import data.stig.windows_server_dns

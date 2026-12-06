@@ -5,6 +5,15 @@
 #   framework: stig_iis_10_server
 #   source: disa
 #   domains: [windows, web-server]
+#   coverage:
+#     checks: 40
+#     cited: 40
+#     density: sized
+#     basis: size
+#     tested: false
+#     entrypoint: none
+#     guard: n/a
+#     as_of: v2.5.0
 package stig.iis_10_server.core
 
 # DISA STIG — Microsoft IIS 10.0 Server Security Technical Implementation Guide

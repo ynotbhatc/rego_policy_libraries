@@ -10,7 +10,7 @@
   "benchmarks/stig/iis_10_site/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.stig.iis_10_site_test.green_fixture",
+ "x-fixture": "data.stig.iis_10_site_test.applicable_r_iist_si_000204",
  "type": "object",
  "properties": {
   "attest": {
@@ -325,7 +325,7 @@
        "type": "boolean",
        "x-type-source": "fixture",
        "examples": [
-        false
+        true
        ]
       },
       "public_requires_auth": {
@@ -333,7 +333,7 @@
        "type": "boolean",
        "x-type-source": "fixture",
        "examples": [
-        false
+        true
        ]
       },
       "scep_ndes": {
@@ -1033,12 +1033,7 @@
    "type": "object",
    "properties": {
     "hostname": {
-     "description": "Read in stig_iis_10_site_complete.rego.",
-     "type": "string",
-     "x-type-source": "fixture",
-     "examples": [
-      "web01.example.com"
-     ]
+     "description": "Read in stig_iis_10_site_complete.rego."
     }
    }
   }
