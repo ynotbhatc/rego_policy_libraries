@@ -37,11 +37,14 @@
 #   Re-verified 2026-12-03 against the documents: IR 8547 final (Tables 2, 4,
 #     8, §3.2, §4.1.3), EO 14412 Sec. 4(b) and 6(c), OMB M-26-15 §4 and §5
 #
-# Spine context (public crosswalk, docs/CONTROL_CORRELATION_PATTERN.md):
-# PQC obligations land on the 800-53 cryptographic controls the spine
-# already carries — SC-8, SC-12, SC-13, SC-28, IA-5 — so a PQC assessment
-# here discharges the quantum-readiness dimension of those controls for
-# every framework that inherits them. The ISO 27001 cryptography module's
+# Spine context (crosswalk/pqc_readiness.rego, docs/SPINE.md): this report
+# can be placed in input.reports of the crosswalk as it is. The post-quantum
+# readiness lane then shows, beside each 800-53 control a finding concerns
+# (SC-8, SC-12, SC-13, SC-28, CM-8, RA-3 and others), whether what the control
+# protects is ready, for every framework that inherits the control. It never
+# changes the control's own verdict: SP 800-53 Rev. 5 does not require
+# post-quantum algorithms. This module does not read the crosswalk, and no
+# benchmark result counts towards readiness. The ISO 27001 cryptography module's
 # `quantum_resistance_planned` (frameworks/management/iso27001/) is the
 # shallow self-attestation hook; this module is the deep, algorithm-level
 # assessment behind it.
@@ -1435,6 +1438,8 @@ _failed_controls := count(_failed_control_ids & _controls)
 
 compliance_report := {
 	"framework": "Post-Quantum Cryptography Readiness",
+	# the name crosswalk/pqc_readiness.rego recognises this report by in input.reports
+	"benchmark": "Post-Quantum Cryptography Readiness",
 	"version": "1.1",
 	"sources": [
 		"FIPS 203/204/205 (Aug 2024)",
@@ -1453,6 +1458,7 @@ compliance_report := {
 	"total_controls": _controls_evaluated,
 	"failed_controls": _failed_controls,
 	"failed_control_ids": sort([c | some c in (_failed_control_ids & _controls)]),
+	"evaluated_control_ids": sort([c | some c in _controls]),
 	"inventory_assets_total": _inventory_total,
 	"inventory_assets_pqc": count(_pqc_assets),
 	"inventory_assets_quantum_vulnerable": count(_vulnerable_assets),

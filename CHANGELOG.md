@@ -8,6 +8,25 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — post-quantum readiness on the 800-53 spine, in a lane of its own (2026-12-07)
+`crosswalk/pqc_readiness.rego` (`data.crosswalk.pqc_readiness.report`) places the findings of PQC Readiness
+(`pqc.main`) beside the 800-53 controls they concern, for every framework that inherits those controls: 24 of the
+27 controls of `pqc.main` on 10 base controls (CM-8, CP-2, RA-3, RA-5, RA-7, SC-8, SC-12, SC-13, SC-28, SI-7).
+- It never changes a control's verdict: SP 800-53 Rev. 5 does not require post-quantum algorithms. Statuses are
+  `ready` and `not_ready`; the report carries `"lane": "pqc_readiness"` and `"affects_control_verdict": false`.
+  `crosswalk.correlation` and `crosswalk.framework_overlay` do not read the map and are unchanged by a PQC report.
+- It runs one way: a benchmark result never counts towards readiness.
+- The map (`crosswalk/editorial_800_53/data.json`, `pqc_readiness`) has two steps. The capability to control step
+  is NIST CSWP 48 (initial public draft, 2025-09-18), Table 2, recorded as printed; which capability a control of
+  `pqc.main` belongs to is the library's assignment. Three controls about suppliers and contracts are not placed,
+  with the reason. Revise the map when NIST publishes the final.
+- `pqc.main.compliance_report` gains `benchmark` and `evaluated_control_ids`, so the report can be put in
+  `input.reports` as it is. No existing field changes.
+- The header of `pqc_main.rego` said a PQC assessment "discharges the quantum-readiness dimension" of the
+  cryptographic controls for every framework. Nothing implemented that; the comment now says what the code does.
+Docs: `docs/SPINE.md` v1.2, `crosswalk/README.md`. Tests: `crosswalk/tests/test_pqc_readiness_lane.rego`.
+
+
 ### Fixed — values checked against the publisher's benchmark text: CIS Microsoft 365 v7.0.0, Debian 11, Ubuntu 20.04, MySQL 8.0, Oracle 19c (2026-12-07)
 **Stricter, and breaking for collectors.** These modules were written without the benchmark text in hand; each check
 was now read against it. Results change for systems that passed before, and several checks need facts that

@@ -185,6 +185,28 @@ Shipped today: `sap_abap_baseline`, 21 Baseline requirements to 23 base controls
 requirement, from its title and its checks, and is data: correct the table in `editorial_800_53/data.json`, not
 the rules. To report both lanes, evaluate both entry points on the same input and show them side by side.
 
+
+## The post-quantum readiness lane
+
+`pqc_readiness.rego` (`data.crosswalk.pqc_readiness.report`) places the findings of `pqc.main` beside the 800-53
+controls they concern. It is a lane of its own, like the editorial lane, with one more restriction: it never
+states a control's verdict.
+
+| | |
+|---|---|
+| Input | `input.reports`, with the `pqc.main.compliance_report` object as one entry (it carries `benchmark`, `evaluated_control_ids` and `failed_control_ids`) |
+| Data | `editorial_800_53/data.json`, map `pqc_readiness`: `components` (NIST CSWP 48 ipd, Table 2, "Supports" rows as printed), `by_control` (the library's assignment of each `pqc.main` control to a capability and to controls NIST lists for it), `not_mapped` (three controls, with the reason) |
+| Output | `control_readiness` (`ready` / `not_ready` per base control), `failed_pqc_controls_by_control`, `pqc_controls_by_control`, `framework_readiness` (per framework that inherits from 800-53: requirements reached, ready and not ready), `unmapped_controls`, `summary` |
+
+- A control is `not_ready` when one `pqc.main` control that speaks to it failed, and `ready` when every one that
+  was evaluated passed. A control no evaluated `pqc.main` control reaches is absent.
+- A `pqc.main` control outside the profile the assessment chose (general, federal, nss) gives no row.
+- A PQC report whose lists are missing, empty or not lists of strings is counted in `summary.unreadable_reports`
+  and is not evidence. A failed id the report did not list as evaluated still counts.
+- A control id the map does not know is reported in `unmapped_controls`.
+- `tests/test_pqc_readiness_lane.rego` proves that every assigned control is one NIST lists for the capability,
+  that every control of `pqc.main` is placed or stated, and that a PQC report leaves the publisher lane unchanged.
+
 ## Framework modules read the spine
 
 A framework module can take a control's technical verdict from benchmark results instead of only from declared

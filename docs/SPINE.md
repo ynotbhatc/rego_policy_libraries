@@ -1,7 +1,7 @@
 # The Compliance Spine
 
-**Version:** v1.1
-**Date:** 2026-12-05
+**Version:** v1.2
+**Date:** 2026-12-07
 **Authors:** Tim Coulter (Red Hat) with Claude (Anthropic)
 
 A technical check is run once, on the system it applies to. Its result is then reported against every standard
@@ -134,6 +134,31 @@ writes and labels as its own. The SAP Security Baseline Template (ABAP) is the f
 assigned to 23 base controls in `crosswalk/editorial_800_53/data.json`, and `crosswalk/editorial.rego` reports
 the result under `"lane": "editorial"`. The publisher lane does not read that data, so a figure in the
 "What is measured" section above never includes an editorial assignment. Details: `crosswalk/README.md`.
+
+## The post-quantum readiness lane
+
+The PQC Readiness module (`pqc.main`) assesses how far a system has moved to quantum-resistant cryptography. Its
+findings concern what the cryptographic and inventory controls of 800-53 protect, so
+`crosswalk/pqc_readiness.rego` places them beside those controls, for every framework that inherits them. A
+report can then say, for example, that SC-13 is met on the benchmark evidence and that what it protects is not
+ready for the move, with the failed PQC controls named.
+
+Three rules keep this lane apart:
+
+- **It never changes a control's verdict.** SP 800-53 Rev. 5 does not require post-quantum algorithms. A system
+  can meet SC-13 in full and hold only quantum-vulnerable algorithms; the federal obligation comes from the OMB
+  memoranda and the executive order `pqc.main` cites. The statuses are `ready` and `not_ready`, and the report
+  carries `"lane": "pqc_readiness"` and `"affects_control_verdict": false`.
+- **It runs one way.** A benchmark result never counts towards readiness. The STIG rules on SC-13 and SC-8 check
+  for FIPS-validated or approved algorithms, which today are classical.
+- **The publisher lane does not read it.** A PQC report in `input.reports` changes nothing in
+  `crosswalk.correlation` or `crosswalk.framework_overlay`.
+
+The map has two steps, and the report states both. NIST CSWP 48 (initial public draft, September 2025) says which
+800-53 controls each capability of the NCCoE Migration to PQC project supports. Which capability a control of
+`pqc.main` belongs to is this library's assignment. 24 of the 27 controls are placed, on 10 base controls (CM-8,
+CP-2, RA-3, RA-5, RA-7, SC-8, SC-12, SC-13, SC-28, SI-7); the three about suppliers and contracts are not, and the
+report says why. The map is to be revised when NIST publishes the final. Details: `crosswalk/README.md`.
 
 ## Reach of the non-identity maps, and what is not yet wired
 
