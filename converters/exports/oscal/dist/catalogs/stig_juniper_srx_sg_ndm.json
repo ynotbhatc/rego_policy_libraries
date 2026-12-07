@@ -1,0 +1,2444 @@
+{
+ "catalog": {
+  "uuid": "cb3484ab-a463-575a-b2a9-9a0f8d0a4e3a",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_juniper_srx_sg_ndm (DISA STIG — Juniper SRX Services Gateway NDM Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_juniper_srx_sg_ndm"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_juniper_srx_sg_ndm-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Juniper SRX Services Gateway NDM Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.juniper_srx_sg_ndm.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/juniper_srx_sg_ndm/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000001",
+      "title": "The Juniper SRX Services Gateway must limit the number of concurrent sessions to a maximum of 10 or less for remote access using SSH.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000001_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must limit the number of concurrent sessions to a maximum of 10 or less for remote access using SSH."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000007",
+      "title": "The Juniper SRX Services Gateway must automatically terminate a network administrator session after organization-defined conditions or trigger events requiring session disconnect.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000007"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000007"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000007_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must automatically terminate a network administrator session after organization-defined conditions or trigger events requiring session disconnect."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000015",
+      "title": "For local accounts created on the device, the Juniper SRX Services Gateway must automatically generate log records for account creation events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000015_stmt",
+        "name": "statement",
+        "prose": "For local accounts created on the device, the Juniper SRX Services Gateway must automatically generate log records for account creation events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000016",
+      "title": "For local accounts created on the device, the Juniper SRX Services Gateway must automatically generate log records for account modification events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000016"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000016"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000016_stmt",
+        "name": "statement",
+        "prose": "For local accounts created on the device, the Juniper SRX Services Gateway must automatically generate log records for account modification events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000017",
+      "title": "For local accounts created on the device, the Juniper SRX Services Gateway must automatically generate log records for account disabling events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000017_stmt",
+        "name": "statement",
+        "prose": "For local accounts created on the device, the Juniper SRX Services Gateway must automatically generate log records for account disabling events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000018",
+      "title": "For local accounts created on the device, the Juniper SRX Services Gateway must automatically generate log records for account removal events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000018"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000018"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000018_stmt",
+        "name": "statement",
+        "prose": "For local accounts created on the device, the Juniper SRX Services Gateway must automatically generate log records for account removal events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000019",
+      "title": "For local accounts, the Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system ad",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000019"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000019"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000019_stmt",
+        "name": "statement",
+        "prose": "For local accounts, the Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when lo"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000020",
+      "title": "The Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when th",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000020_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when the local accounts (i."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000021",
+      "title": "The Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when ac",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000021"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000021"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000021_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when accounts are disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000022",
+      "title": "The Juniper SRX Services Gateway must generate alerts to the management console and generate a log record that can be forwarded to the ISSO and designated system administrators when the local accounts",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000022"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000022"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000022_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must generate alerts to the management console and generate a log record that can be forwarded to the ISSO and designated system administrators when the local accounts (i.e., the account "
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000023",
+      "title": "The Juniper SRX Services Gateway must automatically generate a log event when accounts are enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000023"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000023"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000023_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must automatically generate a log event when accounts are enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000024",
+      "title": "The Juniper SRX Services Gateway must generate an immediate alert message to the management console for account enabling actions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000024"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000024"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000024_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must generate an immediate alert message to the management console for account enabling actions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000025",
+      "title": "The Juniper SRX Services Gateway must enforce the assigned privilege level for each administrator and authorizations for access to all commands by assigning a login class to all AAA-authenticated user",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000025"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000025"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000025_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must enforce the assigned privilege level for each administrator and authorizations for access to all commands by assigning a login class to all AAA-authenticated users."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000029",
+      "title": "The Juniper SRX Services Gateway must generate a log event when privileged commands are executed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000029"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000029"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000029_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must generate a log event when privileged commands are executed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000030",
+      "title": "For local accounts created on the device, the Juniper SRX Services Gateway must enforce the limit of three consecutive invalid logon attempts by a user during a 15-minute time period.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000030_stmt",
+        "name": "statement",
+        "prose": "For local accounts created on the device, the Juniper SRX Services Gateway must enforce the limit of three consecutive invalid logon attempts by a user during a 15-minute time period."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000032",
+      "title": "The Juniper SRX Services Gateway must display the Standard Mandatory DoD Notice and Consent Banner before granting access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000032"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000032"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000032_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must display the Standard Mandatory DoD Notice and Consent Banner before granting access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000039",
+      "title": "The Juniper SRX Services Gateway must allow only the information system security manager (ISSM) (or administrators/roles appointed by the ISSM) to select which auditable events are to be generated and",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000039"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000039"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000039_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must allow only the information system security manager (ISSM) (or administrators/roles appointed by the ISSM) to select which auditable events are to be generated and forwarded to the sy"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000040",
+      "title": "The Juniper SRX Services Gateway must generate log records when successful attempts to configure the device and use commands occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000040_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must generate log records when successful attempts to configure the device and use commands occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000041",
+      "title": "The Juniper SRX Services Gateway must generate log records when changes are made to administrator privileges.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000041"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000041"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000041_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must generate log records when changes are made to administrator privileges."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000042",
+      "title": "The Juniper SRX Services Gateway must generate log records when administrator privileges are deleted.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000042"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000042"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000042_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must generate log records when administrator privileges are deleted."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000043",
+      "title": "The Juniper SRX Services Gateway must generate log records when logon events occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000043"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000043"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000043_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must generate log records when logon events occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000044",
+      "title": "The Juniper SRX Services Gateway must generate log records when privileged commands are executed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000044"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000044"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000044_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must generate log records when privileged commands are executed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000046",
+      "title": "The Juniper SRX Services Gateway must generate log records when concurrent logons from different workstations occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000046"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000046"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000046_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must generate log records when concurrent logons from different workstations occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000055",
+      "title": "The Juniper SRX Services Gateway must generate log records containing the full-text recording of privileged commands.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000055"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000055"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000055_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must generate log records containing the full-text recording of privileged commands."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000056",
+      "title": "For local log files, the Juniper SRX Services Gateway must allocate log storage capacity in accordance with organization-defined log record storage requirements so that the log files do not grow to a ",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000056"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000056"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000056_stmt",
+        "name": "statement",
+        "prose": "For local log files, the Juniper SRX Services Gateway must allocate log storage capacity in accordance with organization-defined log record storage requirements so that the log files do not grow to a size that causes ope"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000059",
+      "title": "The Juniper SRX Services Gateway must generate an immediate system alert message to the management console when a log processing failure is detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000059"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000059"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000059_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must generate an immediate system alert message to the management console when a log processing failure is detected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000060",
+      "title": "For local logging, the Juniper SRX Services Gateway must generate a message to the system management console when a log processing failure occurs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000060_stmt",
+        "name": "statement",
+        "prose": "For local logging, the Juniper SRX Services Gateway must generate a message to the system management console when a log processing failure occurs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000061",
+      "title": "In the event that communications with the events server is lost, the Juniper SRX Services Gateway must continue to queue log records locally.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000061"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000061"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000061_stmt",
+        "name": "statement",
+        "prose": "In the event that communications with the events server is lost, the Juniper SRX Services Gateway must continue to queue log records locally."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000065",
+      "title": "The Juniper SRX Services Gateway must record time stamps for log records using Coordinated Universal Time (UTC).",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000065"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000065"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000065_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must record time stamps for log records using Coordinated Universal Time (UTC)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000077",
+      "title": "The Juniper SRX Services Gateway must implement logon roles to ensure only authorized roles are allowed to install software and updates.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000077"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000077"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000077_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must implement logon roles to ensure only authorized roles are allowed to install software and updates."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000084",
+      "title": "If the loopback interface is used, the Juniper SRX Services Gateway must protect the loopback interface with firewall filters for known attacks that may exploit this interface.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000084"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000084"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000084_stmt",
+        "name": "statement",
+        "prose": "If the loopback interface is used, the Juniper SRX Services Gateway must protect the loopback interface with firewall filters for known attacks that may exploit this interface."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000087",
+      "title": "The Juniper SRX Services Gateway must have the number of rollbacks set to 5 or more.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000087"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000087"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000087_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must have the number of rollbacks set to 5 or more."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000094",
+      "title": "The Juniper SRX Services Gateway must be configured to synchronize internal information system clocks with the primary and secondary NTP servers for the network.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000094"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000094"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000094_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must be configured to synchronize internal information system clocks with the primary and secondary NTP servers for the network."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000095",
+      "title": "The Juniper SRX Services Gateway must be configured to use an authentication server to centrally manage authentication and logon settings for remote and nonlocal access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000095"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000095"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000095_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must be configured to use an authentication server to centrally manage authentication and logon settings for remote and nonlocal access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000096",
+      "title": "The Juniper SRX Services Gateway must be configured to use an authentication server to centrally apply authentication and logon settings for remote and nonlocal access for device management.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000096"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000096"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000096_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must be configured to use an authentication server to centrally apply authentication and logon settings for remote and nonlocal access for device management."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000097",
+      "title": "The Juniper SRX Services Gateway must be configured to use a centralized authentication server to authenticate privileged users for remote and nonlocal access for device management.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000097"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000097"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000097_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must be configured to use a centralized authentication server to authenticate privileged users for remote and nonlocal access for device management."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000098",
+      "title": "The Juniper SRX Services Gateway must specify the order in which authentication servers are used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000098"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000098"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000098_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must specify the order in which authentication servers are used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000099",
+      "title": "The Juniper SRX Services Gateway must detect the addition of components and issue a priority 1 alert to the ISSM and SA, at a minimum.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000099"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000099"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000099_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must detect the addition of components and issue a priority 1 alert to the ISSM and SA, at a minimum."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000105",
+      "title": "The Juniper SRX Services Gateway must use DOD-approved PKI rather than proprietary or self-signed device certificates.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000105"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000105"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000105_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must use DOD-approved PKI rather than proprietary or self-signed device certificates."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000106",
+      "title": "The Juniper SRX Services Gateway must generate an alarm or send an alert message to the management console when a component failure is detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000106"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000106"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000106_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must generate an alarm or send an alert message to the management console when a component failure is detected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000108",
+      "title": "The Juniper SRX Services Gateway must be configured to prohibit the use of unnecessary and/or nonsecure functions, ports, protocols, and/or services, as defined in the PPSM CAL and vulnerability asses",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000108"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000108"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000108_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must be configured to prohibit the use of unnecessary and/or nonsecure functions, ports, protocols, and/or services, as defined in the PPSM CAL and vulnerability assessments."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000109",
+      "title": "For nonlocal maintenance sessions, the Juniper SRX Services Gateway must remove or explicitly deny the use of nonsecure protocols.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000109"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000109"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000109_stmt",
+        "name": "statement",
+        "prose": "For nonlocal maintenance sessions, the Juniper SRX Services Gateway must remove or explicitly deny the use of nonsecure protocols."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000111",
+      "title": "The Juniper SRX Services Gateway must use and securely configure SNMPv3 if SNMP is enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000111"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000111"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000111_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must use and securely configure SNMPv3 if SNMP is enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000112",
+      "title": "The Juniper SRX Services Gateway must ensure SSH is disabled for root user logon to prevent remote access using the root account.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000112"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000112"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000112_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must ensure SSH is disabled for root user logon to prevent remote access using the root account."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000113",
+      "title": "The Juniper SRX Services Gateway must ensure access to start a UNIX-level shell is restricted to only the root account.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000113"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000113"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000113_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must ensure access to start a UNIX-level shell is restricted to only the root account."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000114",
+      "title": "The Juniper SRX Services Gateway must ensure TCP forwarding is disabled for SSH to prevent unauthorized access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000114"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000114"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000114_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must ensure TCP forwarding is disabled for SSH to prevent unauthorized access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000115",
+      "title": "The Juniper SRX Services Gateway must be configured with only one local user account to be used as the account of last resort.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000115"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000115"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000115_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must be configured with only one local user account to be used as the account of last resort."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000124",
+      "title": "The Juniper SRX Services Gateway must implement replay-resistant authentication mechanisms for network access to privileged accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000124"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000124"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000124_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must implement replay-resistant authentication mechanisms for network access to privileged accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000128",
+      "title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce a minimum 15-character password length.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000128"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000128"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000128_stmt",
+        "name": "statement",
+        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce a minimum 15-character password length."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000129",
+      "title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by setting the password chan",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000129"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000129"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000129_stmt",
+        "name": "statement",
+        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by setting the password change type to character"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000130",
+      "title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one up",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000130_stmt",
+        "name": "statement",
+        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one uppercase character be"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000131",
+      "title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one lo",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000131"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000131"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000131_stmt",
+        "name": "statement",
+        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one lowercase character be"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000132",
+      "title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one nu",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000132"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000132"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000132_stmt",
+        "name": "statement",
+        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one numeric character be u"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000133",
+      "title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one sp",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000133"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000133"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000133_stmt",
+        "name": "statement",
+        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one special character be u"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000136",
+      "title": "The Juniper SRX Services Gateway must use the SHA256 or later protocol for password authentication for local accounts using password authentication (i.e., the root account and the account of last reso",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000136"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000136"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000136_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must use the SHA256 or later protocol for password authentication for local accounts using password authentication (i.e., the root account and the account of last resort)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000146",
+      "title": "For nonlocal maintenance sessions using SNMP, the Juniper SRX Services Gateway must use and securely configure SNMPv3 with SHA256 or higher to protect the integrity of maintenance and diagnostic commu",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000146"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000146"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000146_stmt",
+        "name": "statement",
+        "prose": "For nonlocal maintenance sessions using SNMP, the Juniper SRX Services Gateway must use and securely configure SNMPv3 with SHA256 or higher to protect the integrity of maintenance and diagnostic communications."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000147",
+      "title": "The Juniper SRX Services Gateway must securely configure SSHv2 FIPS 140-2/140-3 validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of maintenance and diagnostic communica",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000147"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000147"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000147_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must securely configure SSHv2 FIPS 140-2/140-3 validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of maintenance and diagnostic communications for nonlocal m"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000149",
+      "title": "The Juniper SRX Services Gateway must securely configure SNMPv3 with privacy options to protect the confidentiality of nonlocal maintenance and diagnostic communications using SNMP.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000149"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000149"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000149_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must securely configure SNMPv3 with privacy options to protect the confidentiality of nonlocal maintenance and diagnostic communications using SNMP."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000150",
+      "title": "The Juniper SRX Services Gateway must use SSHv2 with privacy options to protect the confidentiality of maintenance and diagnostic communications for nonlocal maintenance sessions using SSH.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000150_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must use SSHv2 with privacy options to protect the confidentiality of maintenance and diagnostic communications for nonlocal maintenance sessions using SSH."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000152",
+      "title": "For nonlocal maintenance sessions, the Juniper SRX Services Gateway must ensure only zones where management functionality is desired have host-inbound-traffic system-services configured.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000152"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000152"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000152_stmt",
+        "name": "statement",
+        "prose": "For nonlocal maintenance sessions, the Juniper SRX Services Gateway must ensure only zones where management functionality is desired have host-inbound-traffic system-services configured."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000156",
+      "title": "The Juniper SRX Services Gateway must terminate a device management session after 10 minutes of inactivity, except to fulfill documented and validated mission requirements.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000156"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000156"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000156_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must terminate a device management session after 10 minutes of inactivity, except to fulfill documented and validated mission requirements."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000157",
+      "title": "The Juniper SRX Services Gateway must terminate a device management session if the keep-alive count is exceeded.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000157"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000157"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000157_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must terminate a device management session if the keep-alive count is exceeded."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000162",
+      "title": "The Juniper SRX Services Gateway must configure the control plane to protect against or limit the effects of common types of Denial of Service (DoS) attacks on the device itself by configuring applica",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000162"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000162"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000162_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must configure the control plane to protect against or limit the effects of common types of Denial of Service (DoS) attacks on the device itself by configuring applicable system options a"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000163",
+      "title": "The Juniper SRX Services Gateway must limit the number of sessions per minute to an organization-defined number for SSH to protect remote access management from unauthorized access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000163"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000163"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000163_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must limit the number of sessions per minute to an organization-defined number for SSH to protect remote access management from unauthorized access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000164",
+      "title": "The Juniper SRX Services Gateway must implement service redundancy to protect against or limit the effects of common types of Denial of Service (DoS) attacks on the device itself.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000164"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000164"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000164_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must implement service redundancy to protect against or limit the effects of common types of Denial of Service (DoS) attacks on the device itself."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000165",
+      "title": "The Juniper SRX Services Gateway must reveal log messages or management console alerts only to the ISSO, ISSM, and SA roles).",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000165"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000165"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000165_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must reveal log messages or management console alerts only to the ISSO, ISSM, and SA roles)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000166",
+      "title": "The Juniper SRX Services Gateway must be configured to use Junos 12.1 X46 or later to meet the minimum required version for DoD.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000166"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000166"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000166_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must be configured to use Junos 12.1 X46 or later to meet the minimum required version for DoD."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000167",
+      "title": "For nonlocal maintenance sessions, the Juniper SRX Services Gateway must explicitly deny the use of J-Web.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-DM-000167"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-DM-000167"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8a9b87de-9727-5623-8d60-b220ed96689a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000167_stmt",
+        "name": "statement",
+        "prose": "For nonlocal maintenance sessions, the Juniper SRX Services Gateway must explicitly deny the use of J-Web."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_juniper_srx_sg_ndm-stig_juniper_srx_sg_ndm_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Juniper SRX Services Gateway NDM Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.juniper_srx_sg_ndm"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/juniper_srx_sg_ndm/stig_juniper_srx_sg_ndm_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_juniper_srx_sg_ndm-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/juniper_srx_sg_ndm/stig_juniper_srx_sg_ndm_complete.rego (package stig.juniper_srx_sg_ndm); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e029db8a-b169-5588-99af-21578beb9453",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/juniper_srx_sg_ndm/stig_juniper_srx_sg_ndm_complete.rego (package stig.juniper_srx_sg_ndm); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_ndm-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/juniper_srx_sg_ndm/stig_juniper_srx_sg_ndm_complete.rego (package stig.juniper_srx_sg_ndm); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_ndm"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e029db8a-b169-5588-99af-21578beb9453",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_ndm-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/juniper_srx_sg_ndm/stig_juniper_srx_sg_ndm_complete.rego (package stig.juniper_srx_sg_ndm); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "8a9b87de-9727-5623-8d60-b220ed96689a",
+     "title": "DISA STIG — Juniper SRX Services Gateway NDM Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.juniper_srx_sg_ndm.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/juniper_srx_sg_ndm/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "e029db8a-b169-5588-99af-21578beb9453",
+     "title": "DISA STIG — Juniper SRX Services Gateway NDM Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.juniper_srx_sg_ndm"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/juniper_srx_sg_ndm/stig_juniper_srx_sg_ndm_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

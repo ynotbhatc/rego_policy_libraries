@@ -1,0 +1,1179 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig_jboss_eap_6_3/schema.json",
+ "title": "Input facts for stig_jboss_eap_6_3",
+ "description": "Facts the module in benchmarks/stig/jboss_eap_6_3/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig_jboss_eap_6_3",
+ "x-entrypoint": "data.stig_jboss_eap_6_3.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/jboss_eap_6_3/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.jboss_eap_6_3_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "jboss_app_logs_identify_hosted_application": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_auditor_role_members_issm_approved": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_console_data_usage_collection_disabled": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_deployments_documented_authorized": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_ha_lb_configured_per_requirements": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_ha_lb_not_required_or_provided_elsewhere": {
+     "description": "Read in core.rego."
+    },
+    "jboss_jre_patch_process_documented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_keystore_password_encryption_procedure": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_log_deleters_documented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_log_modifiers_documented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_log_readers_documented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_logs_offloaded_weekly": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_mgmt_accounts_individual": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_mgmt_address_access_restricted": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_mgmt_users_file_access_documented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_mgmt_users_in_appropriate_roles": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_performs_no_pki_functions": {
+     "description": "Read in core.rego."
+    },
+    "jboss_ports_ppsm_cal_approved": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_rotated_logs_transferred_weekly": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_security_policy_restricts_apps_per_documentation": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_vault_dir_access_sysadmins_only": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "jboss_vendor_support_active": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "collection_status": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "cacerts": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "home_entries": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "log_dirs": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "sudo_privileged_users": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    }
+   }
+  },
+  "host": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "getent_passwd": {
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "jboss": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "x"
+        ]
+       },
+       "examples": [
+        [
+         "x",
+         "1002",
+         "1002"
+        ]
+       ]
+      },
+      "root": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "x"
+        ]
+       },
+       "examples": [
+        [
+         "x",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     },
+     "additionalProperties": {
+      "description": "Read in core.rego."
+     },
+     "x-variable-key": "<user>"
+    },
+    "group_members": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "wheel": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      }
+     }
+    },
+    "sudo_privileged_users": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "root"
+      ]
+     },
+     "examples": [
+      [
+       "root"
+      ]
+     ]
+    }
+   }
+  },
+  "jboss": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "audit_loggers": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "enabled": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "scope": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "standalone"
+        ]
+       }
+      }
+     }
+    },
+    "cacerts": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "issuer": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "CN=DoD Root CA 3, OU=PKI, OU=DoD, O=U.S. Government, C=US"
+        ]
+       },
+       "subject": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "CN=DoD Root CA 3, OU=PKI, OU=DoD, O=U.S. Government, C=US"
+        ]
+       }
+      }
+     }
+    },
+    "conf_java_opts": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "-Xms1303m"
+      ]
+     },
+     "examples": [
+      [
+       "-Xms1303m",
+       "-Djava.security.manager",
+       "-Djava.security.policy==/opt/jboss/server.policy"
+      ]
+     ]
+    },
+    "deployment_scanners": {
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "default": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "scan-enabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      }
+     },
+     "additionalProperties": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "properties": {
+       "scan-enabled": {
+        "description": "Read in core.rego."
+       }
+      }
+     },
+     "x-variable-key": "<n>"
+    },
+    "files": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "home": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "jboss"
+         ]
+        },
+        "mode": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0750"
+         ]
+        },
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "jboss"
+         ]
+        }
+       }
+      },
+      "mgmt_users_properties": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "jboss"
+         ]
+        },
+        "mode": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0660"
+         ]
+        },
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "jboss"
+         ]
+        }
+       }
+      },
+      "vault_dir": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "jboss"
+         ]
+        },
+        "mode": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0750"
+         ]
+        },
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "jboss"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "home_entries": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "bin"
+      ]
+     },
+     "examples": [
+      [
+       "bin",
+       "modules",
+       "standalone"
+      ]
+     ]
+    },
+    "is_domain_controller": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "java_major_version": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      8
+     ]
+    },
+    "launch_type": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "STANDALONE"
+     ]
+    },
+    "ldap_outbound_bindings": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "host": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ldap.example.com"
+        ]
+       },
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ldap_connection"
+        ]
+       },
+       "port": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         636
+        ]
+       }
+      }
+     }
+    },
+    "log_dirs": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "group": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "jboss"
+        ]
+       },
+       "mode": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "0770"
+        ]
+       },
+       "owner": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "jboss"
+        ]
+       },
+       "path": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "/opt/jboss/standalone/log"
+        ]
+       }
+      }
+     }
+    },
+    "log_dirs_default_location": {
+     "description": "Read in core.rego."
+    },
+    "management": {
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "authorization": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "provider": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "rbac"
+         ]
+        }
+       }
+      },
+      "interfaces": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "http-interface": {
+         "description": "Read in core.rego.",
+         "type": "object",
+         "properties": {
+          "console-enabled": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            false
+           ]
+          },
+          "secure-port": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+          },
+          "secure-socket-binding": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "management-https"
+           ]
+          },
+          "security-realm": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "ManagementRealm"
+           ]
+          }
+         }
+        },
+        "native-interface": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "security-realm": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "ManagementRealm"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "ldap_connections": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "ldap_connection": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "url": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "ldaps://ldap.example.com:636"
+           ]
+          }
+         }
+        }
+       },
+       "additionalProperties": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "properties": {
+         "url": {
+          "description": "Read in core.rego."
+         }
+        }
+       },
+       "x-variable-key": "<n>"
+      },
+      "security_realms": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "ApplicationRealm": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "authentication": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "properties": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "object",
+             "properties": {
+              "path": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "string",
+               "x-type-source": "fixture",
+               "examples": [
+                "application-users.properties"
+               ]
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "ManagementRealm": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "authentication": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "ldap": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "object",
+             "properties": {
+              "allow-empty-passwords": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "boolean",
+               "x-type-source": "fixture",
+               "examples": [
+                false
+               ]
+              },
+              "base-dn": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "string",
+               "x-type-source": "fixture",
+               "examples": [
+                "ou=people,dc=example,dc=com"
+               ]
+              },
+              "connection": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "string",
+               "x-type-source": "fixture",
+               "examples": [
+                "ldap_connection"
+               ]
+              },
+              "username-attribute": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "string",
+               "x-type-source": "fixture",
+               "examples": [
+                "uid"
+               ]
+              }
+             }
+            },
+            "truststore": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "object",
+             "properties": {
+              "keystore-path": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "string",
+               "x-type-source": "fixture",
+               "examples": [
+                "mgmt.truststore"
+               ]
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       },
+       "additionalProperties": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "properties": {
+         "authentication": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "ldap": {
+            "description": "Read in core.rego."
+           }
+          }
+         }
+        }
+       },
+       "x-variable-key": "<r>"
+      }
+     }
+    },
+    "process_args": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "/usr/bin/java"
+      ]
+     },
+     "examples": [
+      [
+       "/usr/bin/java",
+       "-D[Standalone]",
+       "-Djboss.home.dir=/opt/jboss"
+      ]
+     ]
+    },
+    "process_user": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "jboss"
+     ]
+    },
+    "profiles": {
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "standalone": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "jmx_remoting_connector": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        },
+        "periodic_rotating_file_handlers": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "FILE"
+          ]
+         },
+         "examples": [
+          [
+           "FILE"
+          ]
+         ]
+        },
+        "root_logger_level": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "INFO"
+         ]
+        },
+        "syslog_handlers": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "SYSLOG"
+          ]
+         },
+         "examples": [
+          [
+           "SYSLOG"
+          ]
+         ]
+        },
+        "web_connectors": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "https": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "object",
+           "properties": {
+            "scheme": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "string",
+             "x-type-source": "fixture",
+             "examples": [
+              "https"
+             ]
+            },
+            "ssl": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "object",
+             "properties": {
+              "cipher_suite": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "string",
+               "x-type-source": "fixture",
+               "examples": [
+                "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_RSA_WITH_AES_256_CBC_SHA256"
+               ]
+              },
+              "protocol": {
+               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+               "type": "string",
+               "x-type-source": "fixture",
+               "examples": [
+                "TLSv1.2"
+               ]
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "additionalProperties": {
+      "description": "Read in core.rego.",
+      "properties": {
+       "syslog_handlers": {
+        "description": "Read in core.rego."
+       }
+      }
+     },
+     "x-variable-key": "<pn>"
+    },
+    "vault": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "vault_options": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "KEYSTORE_ALIAS": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "vault"
+         ]
+        },
+        "KEYSTORE_URL": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/opt/jboss/vault/vault.keystore"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "welcome_page_served": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_jboss_eap_6_3_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.jboss_app_logs_identify_hosted_application",
+  "attest.jboss_auditor_role_members_issm_approved",
+  "attest.jboss_console_data_usage_collection_disabled",
+  "attest.jboss_deployments_documented_authorized",
+  "attest.jboss_ha_lb_configured_per_requirements",
+  "attest.jboss_ha_lb_not_required_or_provided_elsewhere",
+  "attest.jboss_jre_patch_process_documented",
+  "attest.jboss_keystore_password_encryption_procedure",
+  "attest.jboss_log_deleters_documented",
+  "attest.jboss_log_modifiers_documented",
+  "attest.jboss_log_readers_documented",
+  "attest.jboss_logs_offloaded_weekly",
+  "attest.jboss_mgmt_accounts_individual",
+  "attest.jboss_mgmt_address_access_restricted",
+  "attest.jboss_mgmt_users_file_access_documented",
+  "attest.jboss_mgmt_users_in_appropriate_roles",
+  "attest.jboss_performs_no_pki_functions",
+  "attest.jboss_ports_ppsm_cal_approved",
+  "attest.jboss_rotated_logs_transferred_weekly",
+  "attest.jboss_security_policy_restricts_apps_per_documentation",
+  "attest.jboss_vault_dir_access_sysadmins_only",
+  "attest.jboss_vendor_support_active",
+  "collection_status",
+  "collection_status.cacerts",
+  "collection_status.home_entries",
+  "collection_status.log_dirs",
+  "collection_status.sudo_privileged_users",
+  "host",
+  "host.getent_passwd",
+  "host.getent_passwd.jboss",
+  "host.getent_passwd.root",
+  "host.group_members",
+  "host.group_members.wheel",
+  "host.sudo_privileged_users",
+  "jboss",
+  "jboss.audit_loggers",
+  "jboss.audit_loggers[].enabled",
+  "jboss.audit_loggers[].scope",
+  "jboss.cacerts",
+  "jboss.cacerts[].issuer",
+  "jboss.cacerts[].subject",
+  "jboss.conf_java_opts",
+  "jboss.deployment_scanners",
+  "jboss.deployment_scanners.default",
+  "jboss.deployment_scanners.default[\"scan-enabled\"]",
+  "jboss.deployment_scanners[\"<n>\"][\"scan-enabled\"]",
+  "jboss.files",
+  "jboss.files.home",
+  "jboss.files.home.group",
+  "jboss.files.home.mode",
+  "jboss.files.home.owner",
+  "jboss.files.mgmt_users_properties",
+  "jboss.files.mgmt_users_properties.group",
+  "jboss.files.mgmt_users_properties.mode",
+  "jboss.files.mgmt_users_properties.owner",
+  "jboss.files.vault_dir",
+  "jboss.files.vault_dir.group",
+  "jboss.files.vault_dir.mode",
+  "jboss.files.vault_dir.owner",
+  "jboss.home_entries",
+  "jboss.is_domain_controller",
+  "jboss.java_major_version",
+  "jboss.launch_type",
+  "jboss.ldap_outbound_bindings",
+  "jboss.ldap_outbound_bindings[].host",
+  "jboss.ldap_outbound_bindings[].name",
+  "jboss.ldap_outbound_bindings[].port",
+  "jboss.log_dirs",
+  "jboss.log_dirs[].group",
+  "jboss.log_dirs[].mode",
+  "jboss.log_dirs[].owner",
+  "jboss.log_dirs[].path",
+  "jboss.log_dirs_default_location",
+  "jboss.management",
+  "jboss.management.authorization",
+  "jboss.management.authorization.provider",
+  "jboss.management.interfaces",
+  "jboss.management.interfaces[\"http-interface\"]",
+  "jboss.management.interfaces[\"http-interface\"][\"console-enabled\"]",
+  "jboss.management.interfaces[\"http-interface\"][\"secure-port\"]",
+  "jboss.management.interfaces[\"http-interface\"][\"secure-socket-binding\"]",
+  "jboss.management.interfaces[\"http-interface\"][\"security-realm\"]",
+  "jboss.management.interfaces[\"native-interface\"]",
+  "jboss.management.interfaces[\"native-interface\"][\"security-realm\"]",
+  "jboss.management.ldap_connections",
+  "jboss.management.ldap_connections.ldap_connection",
+  "jboss.management.ldap_connections.ldap_connection.url",
+  "jboss.management.ldap_connections[\"<n>\"].url",
+  "jboss.management.security_realms",
+  "jboss.management.security_realms.ApplicationRealm",
+  "jboss.management.security_realms.ApplicationRealm.authentication",
+  "jboss.management.security_realms.ApplicationRealm.authentication.properties",
+  "jboss.management.security_realms.ApplicationRealm.authentication.properties.path",
+  "jboss.management.security_realms.ManagementRealm",
+  "jboss.management.security_realms.ManagementRealm.authentication",
+  "jboss.management.security_realms.ManagementRealm.authentication.ldap",
+  "jboss.management.security_realms.ManagementRealm.authentication.ldap.connection",
+  "jboss.management.security_realms.ManagementRealm.authentication.ldap[\"allow-empty-passwords\"]",
+  "jboss.management.security_realms.ManagementRealm.authentication.ldap[\"base-dn\"]",
+  "jboss.management.security_realms.ManagementRealm.authentication.ldap[\"username-attribute\"]",
+  "jboss.management.security_realms.ManagementRealm.authentication.truststore",
+  "jboss.management.security_realms.ManagementRealm.authentication.truststore[\"keystore-path\"]",
+  "jboss.management.security_realms[\"<r>\"].authentication",
+  "jboss.management.security_realms[\"<r>\"].authentication.ldap",
+  "jboss.process_args",
+  "jboss.process_user",
+  "jboss.profiles",
+  "jboss.profiles.standalone",
+  "jboss.profiles.standalone.jmx_remoting_connector",
+  "jboss.profiles.standalone.periodic_rotating_file_handlers",
+  "jboss.profiles.standalone.root_logger_level",
+  "jboss.profiles.standalone.syslog_handlers",
+  "jboss.profiles.standalone.web_connectors",
+  "jboss.profiles.standalone.web_connectors.https",
+  "jboss.profiles.standalone.web_connectors.https.scheme",
+  "jboss.profiles.standalone.web_connectors.https.ssl",
+  "jboss.profiles.standalone.web_connectors.https.ssl.cipher_suite",
+  "jboss.profiles.standalone.web_connectors.https.ssl.protocol",
+  "jboss.profiles[\"<pn>\"].syslog_handlers",
+  "jboss.vault",
+  "jboss.vault.vault_options",
+  "jboss.vault.vault_options.KEYSTORE_ALIAS",
+  "jboss.vault.vault_options.KEYSTORE_URL",
+  "jboss.welcome_page_served",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

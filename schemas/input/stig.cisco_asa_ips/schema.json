@@ -1,0 +1,595 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.cisco_asa_ips/schema.json",
+ "title": "Input facts for stig.cisco_asa_ips",
+ "description": "Facts the module in benchmarks/stig/cisco_asa_ips/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.cisco_asa_ips",
+ "x-entrypoint": "data.stig.cisco_asa_ips.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/cisco_asa_ips/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.cisco_asa_ips_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "egress_acl_sources_legitimate": {
+     "description": "Read in core.rego."
+    },
+    "vdb_updates_installed_regularly": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "config": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "lines": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "hostname example"
+      ]
+     },
+     "examples": [
+      [
+       "hostname example",
+       "logging host inside 192.0.2.50 6/1514",
+       "access-list FIREPOWER_REDIRECT extended permit ip any any"
+      ]
+     ]
+    },
+    "sections": {
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "class-map FIREPOWER_SFR": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match access-list FIREPOWER_REDIRECT"
+        ]
+       },
+       "examples": [
+        [
+         "match access-list FIREPOWER_REDIRECT"
+        ]
+       ]
+      },
+      "policy-map global_policy": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "class inspection_default"
+        ]
+       },
+       "examples": [
+        [
+         "class inspection_default",
+         "class FIREPOWER_SFR"
+        ]
+       ]
+      },
+      "policy-map global_policy > class FIREPOWER_SFR": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "sfr fail-open"
+        ]
+       },
+       "examples": [
+        [
+         "sfr fail-open"
+        ]
+       ]
+      },
+      "policy-map global_policy > class inspection_default": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "inspect dns"
+        ]
+       },
+       "examples": [
+        [
+         "inspect dns"
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "config_all": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "lines": {
+     "description": "Read in core.rego."
+    }
+   }
+  },
+  "declared": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "alert_recipients": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "soc@example.com"
+      ]
+     },
+     "examples": [
+      [
+       "soc@example.com"
+      ]
+     ]
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in core.rego."
+   },
+   "x-variable-key": "<name>"
+  },
+  "firepower": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "access_policy": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "name": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ASA_ACP"
+       ]
+      },
+      "network_analysis_policy": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "Balanced Security and Connectivity"
+       ]
+      },
+      "rules": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "action": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "BLOCK_RESET_INTERACTIVE"
+          ]
+         },
+         "enableSyslog": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "enabled": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "filePolicy": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "BLOCK_MALWARE"
+          ]
+         },
+         "ipsPolicy": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "DOD_IPS"
+          ]
+         },
+         "logBegin": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           false
+          ]
+         },
+         "logEnd": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "INSPECT_ALL"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "amp_alert_responses": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "SOC_MAIL"
+      ]
+     },
+     "examples": [
+      [
+       "SOC_MAIL"
+      ]
+     ]
+    },
+    "email_alerts": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "SOC_MAIL"
+        ]
+       },
+       "relay_host": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "192.0.2.25"
+        ]
+       },
+       "to": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "soc@example.com"
+         ]
+        },
+        "examples": [
+         [
+          "soc@example.com"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    "file_policies": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "BLOCK_MALWARE"
+        ]
+       },
+       "rules": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "action": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "BLOCK_MALWARE"
+           ]
+          },
+          "protocols": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "ANY"
+            ]
+           },
+           "examples": [
+            [
+             "ANY"
+            ]
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "intrusion_policies": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "DOD_IPS"
+        ]
+       },
+       "syslog_alerting": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       }
+      }
+     }
+    },
+    "rule_updates": {
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "frequency": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "DAILY"
+       ]
+      },
+      "reapply_access_policies": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "reapply_intrusion_policies": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "recurring": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "security_intelligence_feed": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "frequency": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2 hours"
+       ]
+      }
+     }
+    },
+    "syslog_alerts": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "facility": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "LOCAL4"
+        ]
+       },
+       "host": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "192.0.2.50"
+        ]
+       },
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "SIEM"
+        ]
+       },
+       "port": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         1514
+        ]
+       },
+       "severity": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ALERT"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_cisco_asa_ips_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.egress_acl_sources_legitimate",
+  "attest.vdb_updates_installed_regularly",
+  "config",
+  "config.lines",
+  "config.sections",
+  "config.sections[\"class-map FIREPOWER_SFR\"]",
+  "config.sections[\"policy-map global_policy > class FIREPOWER_SFR\"]",
+  "config.sections[\"policy-map global_policy > class inspection_default\"]",
+  "config.sections[\"policy-map global_policy\"]",
+  "config_all",
+  "config_all.lines",
+  "declared",
+  "declared.alert_recipients",
+  "firepower",
+  "firepower.access_policy",
+  "firepower.access_policy.name",
+  "firepower.access_policy.network_analysis_policy",
+  "firepower.access_policy.rules",
+  "firepower.access_policy.rules[].action",
+  "firepower.access_policy.rules[].enableSyslog",
+  "firepower.access_policy.rules[].enabled",
+  "firepower.access_policy.rules[].filePolicy",
+  "firepower.access_policy.rules[].ipsPolicy",
+  "firepower.access_policy.rules[].logBegin",
+  "firepower.access_policy.rules[].logEnd",
+  "firepower.access_policy.rules[].name",
+  "firepower.amp_alert_responses",
+  "firepower.email_alerts",
+  "firepower.email_alerts[].name",
+  "firepower.email_alerts[].relay_host",
+  "firepower.email_alerts[].to",
+  "firepower.file_policies",
+  "firepower.file_policies[].name",
+  "firepower.file_policies[].rules",
+  "firepower.file_policies[].rules[].action",
+  "firepower.file_policies[].rules[].protocols",
+  "firepower.intrusion_policies",
+  "firepower.intrusion_policies[].name",
+  "firepower.intrusion_policies[].syslog_alerting",
+  "firepower.rule_updates",
+  "firepower.rule_updates.frequency",
+  "firepower.rule_updates.reapply_access_policies",
+  "firepower.rule_updates.reapply_intrusion_policies",
+  "firepower.rule_updates.recurring",
+  "firepower.security_intelligence_feed",
+  "firepower.security_intelligence_feed.frequency",
+  "firepower.syslog_alerts",
+  "firepower.syslog_alerts[].facility",
+  "firepower.syslog_alerts[].host",
+  "firepower.syslog_alerts[].name",
+  "firepower.syslog_alerts[].port",
+  "firepower.syslog_alerts[].severity",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

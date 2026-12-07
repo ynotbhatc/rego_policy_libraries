@@ -228,21 +228,129 @@ frameworks:
       - {standard: CIS Critical Security Controls, version: v8.1, publisher: CIS, literal: "CIS Controls v8.1", check: {method: page_regex, url: "https://www.cisecurity.org/controls/cis-controls-list", pattern: 'CIS Controls v(\d+(?:\.\d+)?)'}}
 
   # ---------------------------------------------------------------- DISA STIGs
+  stig_active_directory_domain:
+    standards:
+      - {standard: DISA Active Directory Domain STIG, version: V3R8, publisher: DISA, literal: "V3R8", check: {method: disa_stig_zip, stem: U_Active_Directory_Domain}}
+  stig_active_directory_forest:
+    standards:
+      - {standard: DISA Active Directory Forest STIG, version: V3R2, publisher: DISA, literal: "V3R2", check: {method: disa_stig_zip, stem: U_Active_Directory_Forest}}
+  stig_almalinux_9:
+    standards:
+      - {standard: DISA Cloud Linux AlmaLinux OS 9 STIG, version: V1R8, publisher: DISA, literal: "V1R8", check: {method: disa_stig_zip, stem: U_CL_AlmaLinux_OS_9}}
   stig_amazon_linux_2023:
     standards:
       - {standard: DISA Amazon Linux 2023 STIG, version: V1R5, publisher: DISA, literal: "V1R5", check: {method: disa_stig_zip, stem: U_Amazon_Linux_2023}}
+  stig_ansible_automation_controller_as:
+    standards:
+      - {standard: DISA Red Hat Ansible Automation Controller Application Server STIG, version: V2R4, publisher: DISA, literal: "V2R4", check: {family: disa}}
+  stig_ansible_automation_controller_ws:
+    standards:
+      - {standard: DISA Red Hat Ansible Automation Controller Web Server STIG, version: V2R4, publisher: DISA, literal: "V2R4", check: {family: disa}}
   stig_apache_2_4_unix:
     standards:
       - {standard: DISA Apache Server 2.4 UNIX Server STIG, version: V3R3, publisher: DISA, literal: "V3R3", check: {family: disa}}
+  stig_apache_tomcat_9:
+    standards:
+      - {standard: DISA Apache Tomcat Application Server 9 STIG, version: V3R5, publisher: DISA, literal: "V3R5", check: {method: disa_stig_zip, stem: U_Apache_Tomcat_Application_Server_9}}
+  stig_apple_macos_26:
+    standards:
+      - {standard: DISA Apple macOS 26 (Tahoe) STIG, version: V1R4, publisher: DISA, literal: "V1R4", check: {method: disa_stig_zip, stem: U_Apple_macOS_26}}
+  stig_cisco_asa_firewall:
+    standards:
+      - {standard: DISA Cisco ASA Firewall STIG, version: V2R1, publisher: DISA, literal: "V2R1", check: {family: disa}}
+  stig_cisco_asa_ips:
+    standards:
+      - {standard: DISA Cisco ASA IPS STIG, version: V2R1, publisher: DISA, literal: "V2R1", check: {family: disa}}
+  stig_cisco_asa_ndm:
+    standards:
+      - {standard: DISA Cisco ASA NDM STIG, version: V2R5, publisher: DISA, literal: "V2R5", check: {family: disa}}
+  stig_cisco_asa_vpn:
+    standards:
+      - {standard: DISA Cisco ASA VPN STIG, version: V2R2, publisher: DISA, literal: "V2R2", check: {family: disa}}
   stig_cisco_ios_xe_router:
     standards:
       - {standard: DISA Cisco IOS XE Router STIG, version: V3R7, publisher: DISA, literal: "V3R7", check: {method: disa_dated_zip, stem: U_Cisco_IOS-XE_Router, released: "2026-04"}}
+  stig_cisco_nx_os_switch_l2s:
+    standards:
+      - {standard: DISA Cisco NX OS Switch L2S STIG, version: V3R4, publisher: DISA, literal: "V3R4", check: {family: disa}}
+  stig_cisco_nx_os_switch_ndm:
+    standards:
+      - {standard: DISA Cisco NX OS Switch NDM STIG, version: V3R6, publisher: DISA, literal: "V3R6", check: {family: disa}}
+  stig_cisco_nx_os_switch_rtr:
+    standards:
+      - {standard: DISA Cisco NX OS Switch RTR STIG, version: V3R4, publisher: DISA, literal: "V3R4", check: {family: disa}}
+  stig_f5_big_ip_tmos_alg:
+    standards:
+      - {standard: DISA F5 BIG-IP TMOS ALG STIG, version: V1R4, publisher: DISA, literal: "V1R4", check: {family: disa}}
+  stig_f5_big_ip_tmos_dns:
+    standards:
+      - {standard: DISA F5 BIG-IP TMOS DNS STIG, version: V1R2, publisher: DISA, literal: "V1R2", check: {family: disa}}
+  stig_f5_big_ip_tmos_fw:
+    standards:
+      - {standard: DISA F5 BIG-IP TMOS Firewall STIG, version: V1R2, publisher: DISA, literal: "V1R2", check: {family: disa}}
+  stig_f5_big_ip_tmos_ndm:
+    standards:
+      - {standard: DISA F5 BIG-IP TMOS NDM STIG, version: V1R3, publisher: DISA, literal: "V1R3", check: {family: disa}}
+  stig_f5_big_ip_tmos_vpn:
+    standards:
+      - {standard: DISA F5 BIG-IP TMOS VPN STIG, version: V1R2, publisher: DISA, literal: "V1R2", check: {family: disa}}
+  stig_google_chrome:
+    standards:
+      - {standard: DISA Google Chrome Current Windows STIG, version: V2R11, publisher: DISA, literal: "V2R11", check: {method: disa_stig_zip, stem: U_Google_Chrome}}
+  stig_iis_10_server:
+    standards:
+      - {standard: DISA Microsoft IIS 10.0 Server STIG, version: V3R8, publisher: DISA, literal: "V3R8", check: {family: disa}}
+  stig_iis_10_site:
+    standards:
+      - {standard: DISA Microsoft IIS 10.0 Site STIG, version: V2R17, publisher: DISA, literal: "V2R17", check: {family: disa}}
+  stig_jboss_eap_6_3:
+    standards:
+      - {standard: DISA JBoss Enterprise Application Platform 6.3 STIG, version: V2R6, publisher: DISA, literal: "V2R6", check: {method: disa_stig_zip, stem: U_JBoss_EAP_6-3}}
+  stig_juniper_ex_switches_l2s:
+    standards:
+      - {standard: DISA Juniper EX Series Switches Layer 2 Switch STIG, version: V2R5, publisher: DISA, literal: "V2R5", check: {family: disa}}
+  stig_juniper_ex_switches_ndm:
+    standards:
+      - {standard: DISA Juniper EX Series Switches Network Device Management STIG, version: V2R5, publisher: DISA, literal: "V2R5", check: {family: disa}}
+  stig_juniper_ex_switches_rtr:
+    standards:
+      - {standard: DISA Juniper EX Series Switches Router STIG, version: V2R1, publisher: DISA, literal: "V2R1", check: {family: disa}}
+  stig_juniper_router_ndm:
+    standards:
+      - {standard: DISA Juniper Router NDM STIG, version: V3R2, publisher: DISA, literal: "V3R2", check: {family: disa}}
+  stig_juniper_router_rtr:
+    standards:
+      - {standard: DISA Juniper Router RTR STIG, version: V3R2, publisher: DISA, literal: "V3R2", check: {family: disa}}
+  stig_juniper_srx_sg_alg:
+    standards:
+      - {standard: DISA Juniper SRX Services Gateway ALG STIG, version: V3R3, publisher: DISA, literal: "V3R3", check: {family: disa}}
+  stig_juniper_srx_sg_idps:
+    standards:
+      - {standard: DISA Juniper SRX Services Gateway IDPS STIG, version: V2R1, publisher: DISA, literal: "V2R1", check: {family: disa}}
+  stig_juniper_srx_sg_ndm:
+    standards:
+      - {standard: DISA Juniper SRX Services Gateway NDM STIG, version: V3R3, publisher: DISA, literal: "V3R3", check: {family: disa}}
+  stig_juniper_srx_sg_vpn:
+    standards:
+      - {standard: DISA Juniper SRX Services Gateway VPN STIG, version: V3R2, publisher: DISA, literal: "V3R2", check: {family: disa}}
   stig_kubernetes:
     standards:
       - {standard: DISA Kubernetes STIG, version: V2R6, publisher: DISA, literal: "V2R6", check: {method: disa_stig_zip, stem: U_Kubernetes}}
+  stig_mariadb_enterprise_10:
+    standards:
+      - {standard: DISA MariaDB Enterprise 10.x STIG, version: V2R6, publisher: DISA, literal: "V2R6", check: {method: disa_stig_zip, stem: U_MariaDB_Enterprise_10-x}}
+  stig_microsoft_edge:
+    standards:
+      - {standard: DISA Microsoft Edge STIG, version: V2R5, publisher: DISA, literal: "V2R5", check: {method: disa_stig_zip, stem: U_MS_Edge}}
+  stig_mongodb_enterprise_7:
+    standards:
+      - {standard: DISA MongoDB Enterprise Advanced 7.x STIG, version: V1R2, publisher: DISA, literal: "V1R2", check: {method: disa_stig_zip, stem: U_MongoDB_Enterprise_Advanced_7-x}}
   stig_ms_sql_2016:
     standards:
       - {standard: DISA MS SQL Server 2016 Instance STIG, version: V3R6, publisher: DISA, literal: "V3R6", check: {method: disa_dated_zip, stem: U_MS_SQL_Server_2016, released: "2026-04"}}
+  stig_office_365_proplus:
+    standards:
+      - {standard: DISA Microsoft Office 365 ProPlus STIG, version: V3R5, publisher: DISA, literal: "V3R5", check: {method: disa_stig_zip, stem: U_MS_Office_365_ProPlus}}
   stig_openshift_4:
     standards:
       - {standard: DISA Red Hat OpenShift Container Platform 4.x STIG, version: V2R7, publisher: DISA, literal: "V2R7", check: {method: disa_stig_zip, stem: U_RH_OpenShift_Container_Platform_4-x}}
@@ -303,6 +411,9 @@ frameworks:
   stig_windows_server_2025:
     standards:
       - {standard: DISA Microsoft Windows Server 2025 STIG, version: V1R4, publisher: DISA, literal: "V1R4", check: {method: disa_stig_zip, stem: U_MS_Windows_Server_2025}}
+  stig_windows_server_dns:
+    standards:
+      - {standard: DISA Microsoft Windows Server Domain Name System (DNS) STIG, version: V2R6, publisher: DISA, literal: "V2R6", check: {method: disa_stig_zip, stem: U_MS_Windows_Server_DNS}}
 
   # ---------------------------------------------------------------- NIST and US federal
   nist_sp_800_53:

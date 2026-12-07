@@ -1,0 +1,430 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.cisco_asa_vpn/schema.json",
+ "title": "Input facts for stig.cisco_asa_vpn",
+ "description": "Facts the module in benchmarks/stig/cisco_asa_vpn/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.cisco_asa_vpn",
+ "x-entrypoint": "data.stig.cisco_asa_vpn.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/cisco_asa_vpn/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.cisco_asa_vpn_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "egress_acl_sources_legitimate": {
+     "description": "Read in core.rego."
+    },
+    "tunnel_acl_flow_policy_reviewed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "config": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "lines": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "hostname example"
+      ]
+     },
+     "examples": [
+      [
+       "hostname example",
+       "logging enable",
+       "logging timestamp"
+      ]
+     ]
+    },
+    "sections": {
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "aaa-server RADIUS_GROUP (inside) host 192.0.2.10": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "key *****"
+        ]
+       },
+       "examples": [
+        [
+         "key *****"
+        ]
+       ]
+      },
+      "aaa-server RA_LDAP (inside) host 192.0.2.40": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ldap-over-ssl enable"
+        ]
+       },
+       "examples": [
+        [
+         "ldap-over-ssl enable"
+        ]
+       ]
+      },
+      "crypto ca trustpoint CA_X": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "enrollment terminal"
+        ]
+       },
+       "examples": [
+        [
+         "enrollment terminal",
+         "validation-usage ipsec-client ssl-client",
+         "revocation-check ocsp"
+        ]
+       ]
+      },
+      "crypto ikev2 policy 1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "encryption aes-256"
+        ]
+       },
+       "examples": [
+        [
+         "encryption aes-256",
+         "integrity sha384",
+         "group 24"
+        ]
+       ]
+      },
+      "crypto ikev2 policy 2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "encryption aes-gcm-256"
+        ]
+       },
+       "examples": [
+        [
+         "encryption aes-gcm-256",
+         "integrity null",
+         "group 19"
+        ]
+       ]
+      },
+      "crypto ipsec ikev2 ipsec-proposal IPSEC_TRANS": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "protocol esp encryption aes-256"
+        ]
+       },
+       "examples": [
+        [
+         "protocol esp encryption aes-256",
+         "protocol esp integrity sha-384"
+        ]
+       ]
+      },
+      "group-policy GP_ANYCONNECT attributes": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "banner value I've read & consent to terms in IS user agreem't."
+        ]
+       },
+       "examples": [
+        [
+         "banner value I've read & consent to terms in IS user agreem't.",
+         "split-tunnel-policy tunnelall"
+        ]
+       ]
+      },
+      "tunnel-group 203.0.113.1 ipsec-attributes": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ikev2 remote-authentication pre-shared-key *****"
+        ]
+       },
+       "examples": [
+        [
+         "ikev2 remote-authentication pre-shared-key *****",
+         "ikev2 local-authentication pre-shared-key *****"
+        ]
+       ]
+      },
+      "tunnel-group ANY_CONNECT general-attributes": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "authentication-server-group RA_LDAP"
+        ]
+       },
+       "examples": [
+        [
+         "authentication-server-group RA_LDAP",
+         "authorization-server-group RA_LDAP",
+         "default-group-policy GP_ANYCONNECT"
+        ]
+       ]
+      },
+      "tunnel-group ANY_CONNECT webvpn-attributes": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "authentication certificate"
+        ]
+       },
+       "examples": [
+        [
+         "authentication certificate"
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "config_all": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "lines": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "hostname example"
+      ]
+     },
+     "examples": [
+      [
+       "hostname example",
+       "ssl server-version tlsv1.2 dtlsv1.2",
+       "ssl cipher tlsv1.2 fips"
+      ]
+     ]
+    }
+   }
+  },
+  "declared": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "approved_ca_organizations": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "U.S. Government"
+      ]
+     },
+     "examples": [
+      [
+       "U.S. Government"
+      ]
+     ]
+    },
+    "authorized_split_exclude_domains": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
+    },
+    "classified_remote_access": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "transports_classified": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in core.rego."
+   },
+   "x-variable-key": "<name>"
+  },
+  "facts": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "ca_certificates": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "issuer_cn": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "DoD Root CA 6"
+        ]
+       },
+       "issuer_o": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "U.S. Government"
+        ]
+       },
+       "issuer_ou": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "PKI"
+        ]
+       },
+       "trustpoint": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "CA_X"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_cisco_asa_vpn_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.egress_acl_sources_legitimate",
+  "attest.tunnel_acl_flow_policy_reviewed",
+  "config",
+  "config.lines",
+  "config.sections",
+  "config.sections[\"aaa-server RADIUS_GROUP (inside) host 192.0.2.10\"]",
+  "config.sections[\"aaa-server RA_LDAP (inside) host 192.0.2.40\"]",
+  "config.sections[\"crypto ca trustpoint CA_X\"]",
+  "config.sections[\"crypto ikev2 policy 1\"]",
+  "config.sections[\"crypto ikev2 policy 2\"]",
+  "config.sections[\"crypto ipsec ikev2 ipsec-proposal IPSEC_TRANS\"]",
+  "config.sections[\"group-policy GP_ANYCONNECT attributes\"]",
+  "config.sections[\"tunnel-group 203.0.113.1 ipsec-attributes\"]",
+  "config.sections[\"tunnel-group ANY_CONNECT general-attributes\"]",
+  "config.sections[\"tunnel-group ANY_CONNECT webvpn-attributes\"]",
+  "config_all",
+  "config_all.lines",
+  "declared",
+  "declared.approved_ca_organizations",
+  "declared.authorized_split_exclude_domains",
+  "declared.classified_remote_access",
+  "declared.transports_classified",
+  "facts",
+  "facts.ca_certificates",
+  "facts.ca_certificates[].issuer_cn",
+  "facts.ca_certificates[].issuer_o",
+  "facts.ca_certificates[].issuer_ou",
+  "facts.ca_certificates[].trustpoint",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

@@ -316,6 +316,70 @@
     "variant": "finding__aad_validation_0213ce"
    }
   ],
+  "benchmarks/stig/almalinux_9/account_auth.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/almalinux_9/audit_logging.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/almalinux_9/configuration_management.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   },
+   {
+    "root": "_gs_bool",
+    "variant": "gs_bool__configuration_management"
+   }
+  ],
+  "benchmarks/stig/almalinux_9/file_permissions.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/almalinux_9/network.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/almalinux_9/pki_crypto.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/almalinux_9/services.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/almalinux_9/software_integrity.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/almalinux_9/ssh_config.rego": [
+   {
+    "root": "_attested",
+    "variant": "attested__core"
+   }
+  ],
+  "benchmarks/stig/cisco_nx_os_switch_rtr/core.rego": [
+   {
+    "root": "_decl_bool",
+    "variant": "decl_bool__core"
+   }
+  ],
   "benchmarks/stig/openshift_4/core.rego": [
    {
     "root": "_attested",
@@ -2017,6 +2081,11 @@
    "description": "first registered from benchmarks/cis/aks/cis_aks.rego",
    "root": "_cv_not_boolean",
    "template": "cv_not_boolean__cis_aks.rego.tmpl"
+  },
+  "decl_bool__core": {
+   "description": "first registered from benchmarks/stig/cisco_nx_os_switch_rtr/core.rego",
+   "root": "_decl_bool",
+   "template": "decl_bool__core.rego.tmpl"
   },
   "dlp_readable__purview_validation": {
    "description": "first registered from benchmarks/cis/saas/m365_v7/purview_validation.rego",

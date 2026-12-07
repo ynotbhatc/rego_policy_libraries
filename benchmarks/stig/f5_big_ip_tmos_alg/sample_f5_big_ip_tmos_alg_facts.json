@@ -1,0 +1,255 @@
+{
+  "bigip": {
+    "apm": {
+      "access_profiles": {
+        "/Common/ap_remote_access": {
+          "type": "all",
+          "max_sessions_per_user": 1,
+          "max_in_progress_sessions_per_ip": 10,
+          "inactivity_timeout": 900,
+          "restrict_to_single_client_ip": "true",
+          "httponly_cookie": "true",
+          "secure_cookie": "true",
+          "persistent_cookie": "false",
+          "uses_connectivity_resources": true,
+          "log_settings": [
+            "/Common/default-log-setting"
+          ],
+          "agents": [
+            {
+              "type": "message-box",
+              "message": "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions: -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations. -At any time, the USG may inspect and seize data stored on this IS. -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose. -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy. -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details."
+            },
+            {
+              "type": "aaa",
+              "server_type": "radius"
+            },
+            {
+              "type": "ocsp-auth",
+              "cert_type": "user",
+              "fallback": "deny"
+            },
+            {
+              "type": "ocsp-auth",
+              "cert_type": "machine",
+              "fallback": "deny"
+            },
+            {
+              "type": "resource-assign",
+              "expressions": [
+                {
+                  "acls": [
+                    "/Common/acl_vpn_users"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "log_settings": {
+        "/Common/default-log-setting": {
+          "access_system_logs": "enabled",
+          "levels": {
+            "access_control": "notice",
+            "access_per_request": "notice",
+            "sso": "notice",
+            "secure_web_gateway": "notice"
+          }
+        }
+      },
+      "network_access": {
+        "/Common/na_vpn": {
+          "split_tunneling": "false"
+        }
+      },
+      "connectivity_profiles": {
+        "/Common/cp_vpn": {
+          "windows_always_connected_mode": "true",
+          "windows_machine_tunnel_service": "true"
+        }
+      }
+    },
+    "ltm": {
+      "virtual_servers": {
+        "/Common/vs_https": {
+          "port": 443,
+          "ip_protocol": "tcp",
+          "asm_policy": "/Common/asm_app",
+          "client_ssl_profiles": [
+            "/Common/clientssl_dod"
+          ],
+          "smtp_profile": "/Common/smtp_sec",
+          "ftp_profile": "/Common/ftp_sec",
+          "protocol_inspection_profile": "/Common/pi_default"
+        },
+        "/Common/vs_smtp": {
+          "port": 443,
+          "ip_protocol": "tcp",
+          "asm_policy": "/Common/asm_app",
+          "client_ssl_profiles": [
+            "/Common/clientssl_dod"
+          ],
+          "smtp_profile": "/Common/smtp_sec",
+          "ftp_profile": "/Common/ftp_sec",
+          "protocol_inspection_profile": "/Common/pi_default"
+        },
+        "/Common/vs_ftp": {
+          "port": 443,
+          "ip_protocol": "tcp",
+          "asm_policy": "/Common/asm_app",
+          "client_ssl_profiles": [
+            "/Common/clientssl_dod"
+          ],
+          "smtp_profile": "/Common/smtp_sec",
+          "ftp_profile": "/Common/ftp_sec",
+          "protocol_inspection_profile": "/Common/pi_default"
+        }
+      },
+      "client_ssl_profiles": {
+        "/Common/clientssl_dod": {
+          "options": [
+            "no-sslv3",
+            "no-tlsv1",
+            "no-tlsv1.1",
+            "no-dtls"
+          ],
+          "ciphers": "ECDHE+AES-GCM"
+        }
+      },
+      "smtp_profiles": {
+        "/Common/smtp_sec": {
+          "protocol_security": "enabled"
+        }
+      },
+      "ftp_profiles": {
+        "/Common/ftp_sec": {
+          "protocol_security": "enabled"
+        }
+      }
+    },
+    "asm": {
+      "policies": {
+        "/Common/asm_app": {
+          "enforcement_mode": "blocking",
+          "http_protocol_compliance": "enabled",
+          "attack_types": {
+            "XPath Injection": {
+              "signatures": 40,
+              "blocking_enforced": 40
+            },
+            "LDAP Injection": {
+              "signatures": 40,
+              "blocking_enforced": 40
+            },
+            "Buffer Overflow": {
+              "signatures": 40,
+              "blocking_enforced": 40
+            },
+            "Server Side Code Injection": {
+              "signatures": 40,
+              "blocking_enforced": 40
+            },
+            "SQL-Injection": {
+              "signatures": 40,
+              "blocking_enforced": 40
+            }
+          }
+        }
+      }
+    },
+    "afm": {
+      "active_policies": {
+        "global": {
+          "policy_type": "enforced"
+        }
+      },
+      "policies": {
+        "/Common/afm_enforced": {
+          "rules": [
+            {
+              "name": "classify",
+              "classification_policy": "/Common/cp_unapproved"
+            }
+          ]
+        }
+      }
+    },
+    "dos": {
+      "device_protection": {
+        "network": {
+          "dynamic_signatures": "enabled",
+          "vectors": {
+            "tcp-syn-flood": {
+              "state": "mitigate"
+            },
+            "udp-flood": {
+              "state": "mitigate"
+            }
+          }
+        }
+      }
+    },
+    "sys": {
+      "software_update": {
+        "auto_check": "enabled"
+      },
+      "live_update": {
+        "/Common/asm-sigs": {
+          "installation": "realtime"
+        }
+      },
+      "httpd": {
+        "auth_pam_validate_ip": "on"
+      }
+    },
+    "security_log": {
+      "global_network": {
+        "classification_publisher": "/Common/pub_remote_hsl"
+      }
+    }
+  },
+  "site": {
+    "roles": {
+      "user_access_control": true,
+      "remote_access": true,
+      "tls_intermediary": true,
+      "content_filtering": true,
+      "smtp_proxy": true,
+      "ftp_proxy": true,
+      "http_proxy": true,
+      "pki_user_auth": true
+    },
+    "remote_access_virtual_servers": [
+      "/Common/vs_https"
+    ],
+    "smtp_virtual_servers": [
+      "/Common/vs_smtp"
+    ],
+    "ftp_virtual_servers": [
+      "/Common/vs_ftp"
+    ],
+    "http_virtual_servers": [
+      "/Common/vs_https"
+    ],
+    "ppsm_approved_ports": [
+      443
+    ],
+    "dos_families": [
+      "network"
+    ]
+  },
+  "attest": {
+    "client_ssl_profiles_use_fips_validated_ciphers": true,
+    "afm_rules_enforce_approved_authorizations": true,
+    "asm_http_compliance_criteria_appropriate": true,
+    "asm_parameters_validate_all_inputs": true,
+    "afm_rules_detect_unapproved_network_services": true,
+    "client_ssl_ciphers_nsa_approved_for_nss": true,
+    "access_profiles_identify_endpoint_devices": true
+  },
+  "collection_status": {
+    "apm_access_profiles": "ok",
+    "virtual_servers": "ok"
+  }
+}

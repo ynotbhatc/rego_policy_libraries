@@ -1,0 +1,2411 @@
+{
+ "catalog": {
+  "uuid": "99d60753-6d19-56e1-aba5-45a4872f5255",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_jboss_eap_6_3 (DISA STIG — JBoss Enterprise Application Platform 6.3 Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_jboss_eap_6_3"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_jboss_eap_6_3-core",
+    "class": "rego-module",
+    "title": "DISA STIG — JBoss Enterprise Application Platform 6.3 Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.jboss_eap_6_3.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/jboss_eap_6_3/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000010",
+      "title": "HTTP management session traffic must be encrypted.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000010_stmt",
+        "name": "statement",
+        "prose": "HTTP management session traffic must be encrypted."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000015",
+      "title": "HTTPS must be enabled for JBoss web interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000015_stmt",
+        "name": "statement",
+        "prose": "HTTPS must be enabled for JBoss web interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000025",
+      "title": "Java permissions must be set for hosted applications.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000025"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000025"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000025_stmt",
+        "name": "statement",
+        "prose": "Java permissions must be set for hosted applications."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000030",
+      "title": "The Java Security Manager must be enabled for the JBoss application server.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000030_stmt",
+        "name": "statement",
+        "prose": "The Java Security Manager must be enabled for the JBoss application server."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000035",
+      "title": "The JBoss server must be configured with Role Based Access Controls.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000035"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000035"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000035_stmt",
+        "name": "statement",
+        "prose": "The JBoss server must be configured with Role Based Access Controls."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000040",
+      "title": "Users in JBoss Management Security Realms must be in the appropriate role.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000040_stmt",
+        "name": "statement",
+        "prose": "Users in JBoss Management Security Realms must be in the appropriate role."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000045",
+      "title": "Silent Authentication must be removed from the Default Application Security Realm.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000045"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000045"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000045_stmt",
+        "name": "statement",
+        "prose": "Silent Authentication must be removed from the Default Application Security Realm."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000050",
+      "title": "Silent Authentication must be removed from the Default Management Security Realm.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000050_stmt",
+        "name": "statement",
+        "prose": "Silent Authentication must be removed from the Default Management Security Realm."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000075",
+      "title": "JBoss management interfaces must be secured.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000075"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000075"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000075_stmt",
+        "name": "statement",
+        "prose": "JBoss management interfaces must be secured."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000080",
+      "title": "The JBoss server must generate log records for access and authentication events to the management interface.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000080_stmt",
+        "name": "statement",
+        "prose": "The JBoss server must generate log records for access and authentication events to the management interface."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000085",
+      "title": "JBoss must be configured to allow only the ISSM (or individuals or roles appointed by the ISSM) to select which loggable events are to be logged.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000085"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000085"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000085_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to allow only the ISSM (or individuals or roles appointed by the ISSM) to select which loggable events are to be logged."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000095",
+      "title": "JBoss must be configured to initiate session logging upon startup.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000095"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000095"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000095_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to initiate session logging upon startup."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000105",
+      "title": "JBoss must be configured to log the IP address of the remote system connecting to the JBoss system/cluster.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000105"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000105"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000105_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to log the IP address of the remote system connecting to the JBoss system/cluster."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000110",
+      "title": "JBoss must be configured to produce log records containing information to establish what type of events occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000110_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to produce log records containing information to establish what type of events occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000115",
+      "title": "JBoss Log Formatter must be configured to produce log records that establish the date and time the events occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000115"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000115"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000115_stmt",
+        "name": "statement",
+        "prose": "JBoss Log Formatter must be configured to produce log records that establish the date and time the events occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000120",
+      "title": "JBoss must be configured to produce log records that establish which hosted application triggered the events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000120_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to produce log records that establish which hosted application triggered the events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000125",
+      "title": "JBoss must be configured to record the IP address and port information used by management interface network traffic.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000125"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000125"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000125_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to record the IP address and port information used by management interface network traffic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000130",
+      "title": "The application server must produce log records that contain sufficient information to establish the outcome of events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000130_stmt",
+        "name": "statement",
+        "prose": "The application server must produce log records that contain sufficient information to establish the outcome of events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000135",
+      "title": "JBoss ROOT logger must be configured to utilize the appropriate logging level.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000135"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000135"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000135_stmt",
+        "name": "statement",
+        "prose": "JBoss ROOT logger must be configured to utilize the appropriate logging level."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000165",
+      "title": "File permissions must be configured to protect log information from any type of unauthorized read access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000165"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000165"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000165_stmt",
+        "name": "statement",
+        "prose": "File permissions must be configured to protect log information from any type of unauthorized read access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000170",
+      "title": "File permissions must be configured to protect log information from unauthorized modification.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000170_stmt",
+        "name": "statement",
+        "prose": "File permissions must be configured to protect log information from unauthorized modification."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000175",
+      "title": "File permissions must be configured to protect log information from unauthorized deletion.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000175"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000175"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000175_stmt",
+        "name": "statement",
+        "prose": "File permissions must be configured to protect log information from unauthorized deletion."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000195",
+      "title": "JBoss log records must be off-loaded onto a different system or system component a minimum of every seven days.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000195"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000195"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000195_stmt",
+        "name": "statement",
+        "prose": "JBoss log records must be off-loaded onto a different system or system component a minimum of every seven days."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000210",
+      "title": "mgmt-users.properties file permissions must be set to allow access to authorized users only.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000210_stmt",
+        "name": "statement",
+        "prose": "mgmt-users.properties file permissions must be set to allow access to authorized users only."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000220",
+      "title": "JBoss process owner interactive access must be restricted.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000220_stmt",
+        "name": "statement",
+        "prose": "JBoss process owner interactive access must be restricted."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000225",
+      "title": "Google Analytics must be disabled in EAP Console.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000225"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000225"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000225_stmt",
+        "name": "statement",
+        "prose": "Google Analytics must be disabled in EAP Console."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000230",
+      "title": "JBoss process owner execution permissions must be limited.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000230"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000230"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000230_stmt",
+        "name": "statement",
+        "prose": "JBoss process owner execution permissions must be limited."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000235",
+      "title": "JBoss QuickStarts must be removed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000235"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000235"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000235_stmt",
+        "name": "statement",
+        "prose": "JBoss QuickStarts must be removed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000240",
+      "title": "Remote access to JMX subsystem must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000240_stmt",
+        "name": "statement",
+        "prose": "Remote access to JMX subsystem must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000245",
+      "title": "Welcome Web Application must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000245"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000245"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000245_stmt",
+        "name": "statement",
+        "prose": "Welcome Web Application must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000250",
+      "title": "Any unapproved applications must be removed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000250"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000250"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000250_stmt",
+        "name": "statement",
+        "prose": "Any unapproved applications must be removed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000255",
+      "title": "JBoss application and management ports must be approved by the PPSM CAL.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000255"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000255"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000255_stmt",
+        "name": "statement",
+        "prose": "JBoss application and management ports must be approved by the PPSM CAL."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000260",
+      "title": "The JBoss Server must be configured to utilize a centralized authentication mechanism such as AD or LDAP.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000260"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000260"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000260_stmt",
+        "name": "statement",
+        "prose": "The JBoss Server must be configured to utilize a centralized authentication mechanism such as AD or LDAP."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000265",
+      "title": "The JBoss Server must be configured to use certificates to authenticate admins.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000265"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000265"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000265_stmt",
+        "name": "statement",
+        "prose": "The JBoss Server must be configured to use certificates to authenticate admins."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000275",
+      "title": "The JBoss server must be configured to use individual accounts and not generic or shared accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000275"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000275"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000275_stmt",
+        "name": "statement",
+        "prose": "The JBoss server must be configured to use individual accounts and not generic or shared accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000285",
+      "title": "The JBoss server must be configured to bind the management interfaces to only management networks.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000285"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000285"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000285_stmt",
+        "name": "statement",
+        "prose": "The JBoss server must be configured to bind the management interfaces to only management networks."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000290",
+      "title": "JBoss management Interfaces must be integrated with a centralized authentication mechanism that is configured to manage accounts according to DoD policy.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000290"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000290"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000290_stmt",
+        "name": "statement",
+        "prose": "JBoss management Interfaces must be integrated with a centralized authentication mechanism that is configured to manage accounts according to DoD policy."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000295",
+      "title": "The JBoss Password Vault must be used for storing passwords or other sensitive configuration information.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000295"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000295"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000295_stmt",
+        "name": "statement",
+        "prose": "The JBoss Password Vault must be used for storing passwords or other sensitive configuration information."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000300",
+      "title": "JBoss KeyStore and Truststore passwords must not be stored in clear text.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000300_stmt",
+        "name": "statement",
+        "prose": "JBoss KeyStore and Truststore passwords must not be stored in clear text."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000305",
+      "title": "LDAP enabled security realm value allow-empty-passwords must be set to false.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000305"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000305"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000305_stmt",
+        "name": "statement",
+        "prose": "LDAP enabled security realm value allow-empty-passwords must be set to false."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000310",
+      "title": "JBoss must utilize encryption when using LDAP for authentication.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000310"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000310"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000310_stmt",
+        "name": "statement",
+        "prose": "JBoss must utilize encryption when using LDAP for authentication."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000320",
+      "title": "The JBoss server must be configured to restrict access to the web servers private key to authenticated system administrators.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000320"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000320"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000320_stmt",
+        "name": "statement",
+        "prose": "The JBoss server must be configured to restrict access to the web servers private key to authenticated system administrators."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000355",
+      "title": "The JBoss server must separate hosted application functionality from application server management functionality.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000355"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000355"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000355_stmt",
+        "name": "statement",
+        "prose": "The JBoss server must separate hosted application functionality from application server management functionality."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000400",
+      "title": "JBoss file permissions must be configured to protect the confidentiality and integrity of application files.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000400"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000400"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000400_stmt",
+        "name": "statement",
+        "prose": "JBoss file permissions must be configured to protect the confidentiality and integrity of application files."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000425",
+      "title": "Access to JBoss log files must be restricted to authorized users.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000425"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000425"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000425_stmt",
+        "name": "statement",
+        "prose": "Access to JBoss log files must be restricted to authorized users."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000470",
+      "title": "Network access to HTTP management must be disabled on domain-enabled application servers not designated as the domain controller.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000470"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000470"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000470_stmt",
+        "name": "statement",
+        "prose": "Network access to HTTP management must be disabled on domain-enabled application servers not designated as the domain controller."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000475",
+      "title": "The application server must prevent non-privileged users from executing privileged functions to include disabling, circumventing, or altering implemented security safeguards/countermeasures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000475"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000475"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000475_stmt",
+        "name": "statement",
+        "prose": "The application server must prevent non-privileged users from executing privileged functions to include disabling, circumventing, or altering implemented security safeguards/countermeasures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000480",
+      "title": "The JBoss server must be configured to log all admin activity.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000480"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000480"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000480_stmt",
+        "name": "statement",
+        "prose": "The JBoss server must be configured to log all admin activity."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000505",
+      "title": "The JBoss server must be configured to utilize syslog logging.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000505"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000505"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000505_stmt",
+        "name": "statement",
+        "prose": "The JBoss server must be configured to utilize syslog logging."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000545",
+      "title": "Production JBoss servers must not allow automatic application deployment.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000545"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000545"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000545_stmt",
+        "name": "statement",
+        "prose": "Production JBoss servers must not allow automatic application deployment."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000550",
+      "title": "Production JBoss servers must log when failed application deployments occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000550"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000550"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000550_stmt",
+        "name": "statement",
+        "prose": "Production JBoss servers must log when failed application deployments occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000555",
+      "title": "Production JBoss servers must log when successful application deployments occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000555"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000555"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000555_stmt",
+        "name": "statement",
+        "prose": "Production JBoss servers must log when successful application deployments occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000625",
+      "title": "JBoss must be configured to use DoD PKI-established certificate authorities for verification of the establishment of protected sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000625"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000625"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000625_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to use DoD PKI-established certificate authorities for verification of the establishment of protected sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000640",
+      "title": "The JBoss server, when hosting mission critical applications, must be in a high-availability (HA) cluster.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000640"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000640"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000640_stmt",
+        "name": "statement",
+        "prose": "The JBoss server, when hosting mission critical applications, must be in a high-availability (HA) cluster."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000650",
+      "title": "JBoss must be configured to use an approved TLS version.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000650"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000650"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000650_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to use an approved TLS version."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000655",
+      "title": "JBoss must be configured to use an approved cryptographic algorithm in conjunction with TLS.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000655"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000655"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000655_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to use an approved cryptographic algorithm in conjunction with TLS."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000680",
+      "title": "Production JBoss servers must be supported by the vendor.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000680"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000680"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000680_stmt",
+        "name": "statement",
+        "prose": "Production JBoss servers must be supported by the vendor."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000685",
+      "title": "The JRE installed on the JBoss server must be kept up to date.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000685"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000685"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000685_stmt",
+        "name": "statement",
+        "prose": "The JRE installed on the JBoss server must be kept up to date."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000690",
+      "title": "JBoss must be configured to generate log records when successful/unsuccessful attempts to modify privileges occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000690"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000690"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000690_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to generate log records when successful/unsuccessful attempts to modify privileges occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000695",
+      "title": "JBoss must be configured to generate log records when successful/unsuccessful attempts to delete privileges occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000695"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000695"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000695_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to generate log records when successful/unsuccessful attempts to delete privileges occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000700",
+      "title": "JBoss must be configured to generate log records when successful/unsuccessful logon attempts occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000700"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000700"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000700_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to generate log records when successful/unsuccessful logon attempts occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000705",
+      "title": "JBoss must be configured to generate log records for privileged activities.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000705"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000705"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000705_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to generate log records for privileged activities."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000710",
+      "title": "JBoss must be configured to generate log records that show starting and ending times for access to the application server management interface.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000710"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000710"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000710_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to generate log records that show starting and ending times for access to the application server management interface."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000715",
+      "title": "JBoss must be configured to generate log records when concurrent logons from different workstations occur to the application server management interface.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000715"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000715"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000715_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to generate log records when concurrent logons from different workstations occur to the application server management interface."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000720",
+      "title": "JBoss must be configured to generate log records for all account creations, modifications, disabling, and termination events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000720"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000720"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000720_stmt",
+        "name": "statement",
+        "prose": "JBoss must be configured to generate log records for all account creations, modifications, disabling, and termination events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000730",
+      "title": "The JBoss server must be configured to use DoD- or CNSS-approved PKI Class 3 or Class 4 certificates.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000730"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000730"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000730_stmt",
+        "name": "statement",
+        "prose": "The JBoss server must be configured to use DoD- or CNSS-approved PKI Class 3 or Class 4 certificates."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-JBOS-AS-000735",
+      "title": "JBoss servers must be configured to roll over and transfer logs on a minimum weekly basis.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JBOS-AS-000735"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JBOS-AS-000735"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5248a084-567d-5747-bfce-09970051c165",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-JBOS-AS-000735_stmt",
+        "name": "statement",
+        "prose": "JBoss servers must be configured to roll over and transfer logs on a minimum weekly basis."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_jboss_eap_6_3-stig_jboss_eap_6_3_complete",
+    "class": "rego-module",
+    "title": "V2R6 | Release: 6 Benchmark Date: 02 Apr 2025",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.jboss_eap_6_3"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/jboss_eap_6_3/stig_jboss_eap_6_3_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_jboss_eap_6_3-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/jboss_eap_6_3/stig_jboss_eap_6_3_complete.rego (package stig.jboss_eap_6_3); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4727474f-e5dc-54fc-aeb8-d175ec85645f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/jboss_eap_6_3/stig_jboss_eap_6_3_complete.rego (package stig.jboss_eap_6_3); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_jboss_eap_6_3-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/jboss_eap_6_3/stig_jboss_eap_6_3_complete.rego (package stig.jboss_eap_6_3); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.jboss_eap_6_3"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4727474f-e5dc-54fc-aeb8-d175ec85645f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_jboss_eap_6_3-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/jboss_eap_6_3/stig_jboss_eap_6_3_complete.rego (package stig.jboss_eap_6_3); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "5248a084-567d-5747-bfce-09970051c165",
+     "title": "DISA STIG — JBoss Enterprise Application Platform 6.3 Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.jboss_eap_6_3.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/jboss_eap_6_3/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "4727474f-e5dc-54fc-aeb8-d175ec85645f",
+     "title": "V2R6 | Release: 6 Benchmark Date: 02 Apr 2025",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.jboss_eap_6_3"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/jboss_eap_6_3/stig_jboss_eap_6_3_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -111,13 +111,13 @@ test_the_meta_says_the_map_is_composed if {
 	_entry.meta.counts.relationships == {"carried": 77, "carried, renumbered": 1, "incorporated into": 21, "addressed by": 5, "withdrawn, no successor": 6}
 }
 
-# Measured reach (docs/SPINE.md): of the 104 joined practices, 55 are reached by at least one STIG rule and 26
+# Measured reach (docs/SPINE.md): of the 104 joined practices, 58 are reached by at least one STIG rule and 27
 # can read satisfied (every mapped id is a control on the spine). Reach is not compliance.
 test_measured_reach if {
 	spine := {c | some _, cs in data.crosswalk.stig_800_53.map; some c in cs}
 	reached := {p | some p, cs in _entry.map; some c in cs; c in spine}
 	can_satisfy := {p | some p, cs in _entry.map; every c in cs { c in spine }}
 	count(_entry.map) == 104
-	count(reached) == 55
-	count(can_satisfy) == 26
+	count(reached) == 58
+	count(can_satisfy) == 27
 }

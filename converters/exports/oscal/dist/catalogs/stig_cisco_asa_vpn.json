@@ -1,0 +1,1685 @@
+{
+ "catalog": {
+  "uuid": "94ba9349-4671-503d-a0e1-8e2402cc8fbb",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_cisco_asa_vpn (DISA STIG — Cisco ASA VPN Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_cisco_asa_vpn"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_cisco_asa_vpn-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Cisco ASA VPN Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.cisco_asa_vpn.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/cisco_asa_vpn/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_cisco_asa_vpn-aes256",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_vpn/core.rego (package stig.cisco_asa_vpn.core); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "aes256"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "aes256"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-aes256_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_vpn/core.rego (package stig.cisco_asa_vpn.core); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-fips",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_vpn/core.rego (package stig.cisco_asa_vpn.core); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "fips"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "fips"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-fips_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_vpn/core.rego (package stig.cisco_asa_vpn.core); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-sha2",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_vpn/core.rego (package stig.cisco_asa_vpn.core); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "sha2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "sha2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-sha2_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_vpn/core.rego (package stig.cisco_asa_vpn.core); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-sha384",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_vpn/core.rego (package stig.cisco_asa_vpn.core); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "sha384"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "sha384"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-sha384_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_vpn/core.rego (package stig.cisco_asa_vpn.core); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000010",
+      "title": "The Cisco ASA must be configured to generate log records containing information to establish what type of VPN events occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000010_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate log records containing information to establish what type of VPN events occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000020",
+      "title": "The Cisco ASA must be configured to generate log records containing information to establish when the events occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000020_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate log records containing information to establish when the events occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000080",
+      "title": "The Cisco ASA must be configured to queue log records locally in the event that the central audit server is down or not reachable.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000080_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to queue log records locally in the event that the central audit server is down or not reachable."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000090",
+      "title": "The Cisco ASA must be configured to generate an alert that can be forwarded as an alert to organization-defined personnel and/or firewall administrator of all log failure events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000090_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate an alert that can be forwarded as an alert to organization-defined personnel and/or firewall administrator of all log failure events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000120",
+      "title": "The Cisco ASA must be configured to validate certificates via a trustpoint that identifies a DoD or DoD-approved certificate authority.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000120_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to validate certificates via a trustpoint that identifies a DoD or DoD-approved certificate authority."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000130",
+      "title": "The Cisco ASA must be configured to not accept certificates that have been revoked when using PKI for authentication.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000130_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to not accept certificates that have been revoked when using PKI for authentication."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000150",
+      "title": "The Cisco ASA must be configured to use Internet Key Exchange (IKE) for all IPsec security associations.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000150_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to use Internet Key Exchange (IKE) for all IPsec security associations."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000160",
+      "title": "The Cisco ASA must be configured to use Internet Key Exchange v2 (IKEv2) for all IPsec security associations.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000160"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000160"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000160_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to use Internet Key Exchange v2 (IKEv2) for all IPsec security associations."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000170",
+      "title": "The Cisco ASA must be configured to use NIST FIPS-validated cryptography for Internet Key Exchange (IKE) Phase 1.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000170_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to use NIST FIPS-validated cryptography for Internet Key Exchange (IKE) Phase 1."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000180",
+      "title": "The Cisco ASA must be configured to specify Perfect Forward Secrecy (PFS) for the IPsec Security Association (SA) during IKE Phase 2 negotiation.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000180"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000180"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000180_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to specify Perfect Forward Secrecy (PFS) for the IPsec Security Association (SA) during IKE Phase 2 negotiation."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000190",
+      "title": "The Cisco ASA must be configured to use a FIPS-validated cryptographic module to generate cryptographic hashes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000190"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000190"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000190_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to use a FIPS-validated cryptographic module to generate cryptographic hashes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000200",
+      "title": "The Cisco ASA must be configured to use a FIPS-validated cryptographic module to implement IPsec encryption services.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000200_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to use a FIPS-validated cryptographic module to implement IPsec encryption services."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000210",
+      "title": "The Cisco ASA must be configured to use a Diffie-Hellman (DH) Group of 16 or greater for Internet Key Exchange (IKE) Phase 1.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000210_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to use a Diffie-Hellman (DH) Group of 16 or greater for Internet Key Exchange (IKE) Phase 1."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000230",
+      "title": "The Cisco ASA must be configured to use FIPS-validated SHA-2 at 384 bits or higher for Internet Key Exchange (IKE) Phase 1.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000230"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000230"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000230_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to use FIPS-validated SHA-2 at 384 bits or higher for Internet Key Exchange (IKE) Phase 1."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000240",
+      "title": "The Cisco ASA must be configured to use FIPS-validated SHA-2 or higher for Internet Key Exchange (IKE) Phase 2.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000240_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to use FIPS-validated SHA-2 or higher for Internet Key Exchange (IKE) Phase 2."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000300",
+      "title": "The Cisco ASA VPN gateway must be configured to restrict what traffic is transported via the IPsec tunnel according to flow control policies.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000300_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA VPN gateway must be configured to restrict what traffic is transported via the IPsec tunnel according to flow control policies."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000310",
+      "title": "The Cisco ASA VPN gateway must be configured to identify all peers before establishing a connection.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000310"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000310"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000310_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA VPN gateway must be configured to identify all peers before establishing a connection."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000340",
+      "title": "The Cisco ASA VPN gateway must use cryptographic algorithms approved by NSA to protect NSS when transporting classified traffic across an unclassified network.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000340"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000340"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000340_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA VPN gateway must use cryptographic algorithms approved by NSA to protect NSS when transporting classified traffic across an unclassified network."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000350",
+      "title": "The Cisco ASA VPN gateway must be configured to renegotiate the IPsec Security Association after eight hours or less.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000350"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000350"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000350_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA VPN gateway must be configured to renegotiate the IPsec Security Association after eight hours or less."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000360",
+      "title": "The Cisco ASA VPN gateway must be configured to renegotiate the IKE security association after 24 hours or less.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000360"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000360"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000360_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA VPN gateway must be configured to renegotiate the IKE security association after 24 hours or less."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000390",
+      "title": "The Cisco ASA remote access VPN server must be configured to use a separate authentication server than that used for administrative access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000390"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000390"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000390_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA remote access VPN server must be configured to use a separate authentication server than that used for administrative access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000400",
+      "title": "The Cisco ASA remote access VPN server must be configured to use LDAP over SSL to determine authorization for granting access to the network.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000400"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000400"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000400_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA remote access VPN server must be configured to use LDAP over SSL to determine authorization for granting access to the network."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000410",
+      "title": "The Cisco ASA remote access VPN server must be configured to identify and authenticate users before granting access to the network.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000410"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000410"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000410_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA remote access VPN server must be configured to identify and authenticate users before granting access to the network."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000440",
+      "title": "The Cisco ASA remote access VPN server must be configured to enforce certificate-based authentication before granting access to the network.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000440"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000440"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000440_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA remote access VPN server must be configured to enforce certificate-based authentication before granting access to the network."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000450",
+      "title": "The Cisco ASA remote access VPN server must be configured to map the distinguished name (DN) from the client’s certificate to entries in the authentication server to determine authorization to access ",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000450"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000450"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000450_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA remote access VPN server must be configured to map the distinguished name (DN) from the client’s certificate to entries in the authentication server to determine authorization to access the network."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000460",
+      "title": "The Cisco ASA remote access VPN server must be configured to display the Standard Mandatory DoD Notice and Consent Banner before granting access to the network.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000460"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000460"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000460_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA remote access VPN server must be configured to display the Standard Mandatory DoD Notice and Consent Banner before granting access to the network."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000500",
+      "title": "The Cisco ASA remote access VPN server must be configured to generate log records containing information that establishes the identity of any individual or process associated with the event.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000500"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000500"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000500_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA remote access VPN server must be configured to generate log records containing information that establishes the identity of any individual or process associated with the event."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000510",
+      "title": "The Cisco ASA remote access VPN server must be configured to generate log records containing information to establish where the events occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000510"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000510"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000510_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA remote access VPN server must be configured to generate log records containing information to establish where the events occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000520",
+      "title": "The Cisco ASA remote access VPN server must be configured to generate log records containing information to establish the source of the events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000520"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000520"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000520_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA remote access VPN server must be configured to generate log records containing information to establish the source of the events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000530",
+      "title": "The Cisco ASA remote access VPN server must be configured to produce log records containing information to establish the outcome of the events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000530"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000530"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000530_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA remote access VPN server must be configured to produce log records containing information to establish the outcome of the events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000550",
+      "title": "The Cisco ASA remote access VPN server must be configured to use TLS 1.2 or higher to protect the confidentiality of remote access connections.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000550"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000550"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000550_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA remote access VPN server must be configured to use TLS 1.2 or higher to protect the confidentiality of remote access connections."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000560",
+      "title": "The Cisco ASA remote access VPN server must be configured to use a FIPS-validated algorithm and hash function to protect the integrity of TLS remote access sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000560"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000560"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000560_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA remote access VPN server must be configured to use a FIPS-validated algorithm and hash function to protect the integrity of TLS remote access sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000610",
+      "title": "The Cisco ASA remote access VPN server must be configured to generate unique session identifiers using a FIPS-validated Random Number Generator (RNG) based on the Deterministic Random Bit Generators (",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000610"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000610"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000610_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA remote access VPN server must be configured to generate unique session identifiers using a FIPS-validated Random Number Generator (RNG) based on the Deterministic Random Bit Generators (DRBG) algorithm."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000630",
+      "title": "The Cisco ASA remote access VPN server must be configured to use SHA-2 at 384 bits or greater for hashing to protect the integrity of IPsec remote access sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000630"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000630"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000630_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA remote access VPN server must be configured to use SHA-2 at 384 bits or greater for hashing to protect the integrity of IPsec remote access sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000640",
+      "title": "The Cisco VPN remote access server must be configured to use AES256 or greater encryption for the Internet Key Exchange (IKE) Phase 1 to protect confidentiality of remote access sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000640"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000640"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000640_stmt",
+        "name": "statement",
+        "prose": "The Cisco VPN remote access server must be configured to use AES256 or greater encryption for the Internet Key Exchange (IKE) Phase 1 to protect confidentiality of remote access sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000650",
+      "title": "The Cisco ASA VPN remote access server must be configured to use AES256 or greater encryption for the IPsec security association to protect the confidentiality of remote access sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000650"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000650"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000650_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA VPN remote access server must be configured to use AES256 or greater encryption for the IPsec security association to protect the confidentiality of remote access sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000660",
+      "title": "The Cisco VPN remote access server must be configured to accept Common Access Card (CAC) credential credentials.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000660"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000660"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000660_stmt",
+        "name": "statement",
+        "prose": "The Cisco VPN remote access server must be configured to accept Common Access Card (CAC) credential credentials."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000700",
+      "title": "The Cisco ASA VPN remote access server must be configured to disable split-tunneling for remote clients.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000700"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000700"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000700_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA VPN remote access server must be configured to disable split-tunneling for remote clients."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000720",
+      "title": "The Cisco ASA VPN remote access server must be configured to generate log records when successful and/or unsuccessful VPN connection attempts occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000720"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000720"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000720_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA VPN remote access server must be configured to generate log records when successful and/or unsuccessful VPN connection attempts occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000730",
+      "title": "The Cisco ASA VPN remote access server must be configured to validate certificates used for Transport Layer Security (TLS) functions by performing RFC 5280-compliant certification path validation.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000730"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000730"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000730_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA VPN remote access server must be configured to validate certificates used for Transport Layer Security (TLS) functions by performing RFC 5280-compliant certification path validation."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-CASA-VN-000760",
+      "title": "The Cisco ASA VPN remote access server must be configured to use an approved High Assurance Commercial Solution for Classified (CSfC) cryptographic algorithm for remote access to a classified network.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-VN-000760"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-VN-000760"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c3a8013-eb2f-58b9-864e-14c9cb816207",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-CASA-VN-000760_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA VPN remote access server must be configured to use an approved High Assurance Commercial Solution for Classified (CSfC) cryptographic algorithm for remote access to a classified network."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_cisco_asa_vpn-stig_cisco_asa_vpn_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Cisco ASA VPN Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.cisco_asa_vpn"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/cisco_asa_vpn/stig_cisco_asa_vpn_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_cisco_asa_vpn-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_vpn/stig_cisco_asa_vpn_complete.rego (package stig.cisco_asa_vpn); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e4ee38b3-540f-5346-bbd4-7074f2ee017d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_vpn/stig_cisco_asa_vpn_complete.rego (package stig.cisco_asa_vpn); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_vpn-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_vpn/stig_cisco_asa_vpn_complete.rego (package stig.cisco_asa_vpn); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_vpn"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e4ee38b3-540f-5346-bbd4-7074f2ee017d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_vpn-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_vpn/stig_cisco_asa_vpn_complete.rego (package stig.cisco_asa_vpn); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "7c3a8013-eb2f-58b9-864e-14c9cb816207",
+     "title": "DISA STIG — Cisco ASA VPN Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.cisco_asa_vpn.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/cisco_asa_vpn/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "e4ee38b3-540f-5346-bbd4-7074f2ee017d",
+     "title": "DISA STIG — Cisco ASA VPN Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.cisco_asa_vpn"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/cisco_asa_vpn/stig_cisco_asa_vpn_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

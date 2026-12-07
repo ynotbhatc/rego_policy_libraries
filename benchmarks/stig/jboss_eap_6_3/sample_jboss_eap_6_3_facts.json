@@ -1,0 +1,205 @@
+{
+  "jboss": {
+    "launch_type": "STANDALONE",
+    "is_domain_controller": false,
+    "management": {
+      "interfaces": {
+        "http-interface": {
+          "security-realm": "ManagementRealm",
+          "secure-socket-binding": "management-https",
+          "secure-port": null,
+          "console-enabled": false
+        },
+        "native-interface": {
+          "security-realm": "ManagementRealm"
+        }
+      },
+      "security_realms": {
+        "ManagementRealm": {
+          "authentication": {
+            "ldap": {
+              "connection": "ldap_connection",
+              "base-dn": "ou=people,dc=example,dc=com",
+              "allow-empty-passwords": false,
+              "username-attribute": "uid"
+            },
+            "truststore": {
+              "keystore-path": "mgmt.truststore"
+            }
+          }
+        },
+        "ApplicationRealm": {
+          "authentication": {
+            "properties": {
+              "path": "application-users.properties"
+            }
+          }
+        }
+      },
+      "ldap_connections": {
+        "ldap_connection": {
+          "url": "ldaps://ldap.example.com:636"
+        }
+      },
+      "authorization": {
+        "provider": "rbac"
+      }
+    },
+    "audit_loggers": [
+      {
+        "scope": "standalone",
+        "enabled": true
+      }
+    ],
+    "profiles": {
+      "standalone": {
+        "web_connectors": {
+          "https": {
+            "scheme": "https",
+            "ssl": {
+              "protocol": "TLSv1.2",
+              "cipher_suite": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_RSA_WITH_AES_256_CBC_SHA256"
+            }
+          }
+        },
+        "jmx_remoting_connector": false,
+        "root_logger_level": "INFO",
+        "syslog_handlers": [
+          "SYSLOG"
+        ],
+        "periodic_rotating_file_handlers": [
+          "FILE"
+        ]
+      }
+    },
+    "deployment_scanners": {
+      "default": {
+        "scan-enabled": false
+      }
+    },
+    "ldap_outbound_bindings": [
+      {
+        "name": "ldap_connection",
+        "host": "ldap.example.com",
+        "port": 636
+      }
+    ],
+    "vault": {
+      "vault_options": {
+        "KEYSTORE_URL": "/opt/jboss/vault/vault.keystore",
+        "KEYSTORE_ALIAS": "vault"
+      }
+    },
+    "conf_java_opts": [
+      "-Xms1303m",
+      "-Djava.security.manager",
+      "-Djava.security.policy==/opt/jboss/server.policy",
+      "-Djboss.modules.policy-permissions=true"
+    ],
+    "java_major_version": 8,
+    "process_args": [
+      "/usr/bin/java",
+      "-D[Standalone]",
+      "-Djboss.home.dir=/opt/jboss",
+      "org.jboss.as.standalone",
+      "-b",
+      "192.0.2.40",
+      "-bmanagement",
+      "192.0.2.41"
+    ],
+    "process_user": "jboss",
+    "home_entries": [
+      "bin",
+      "modules",
+      "standalone",
+      "domain",
+      "vault"
+    ],
+    "welcome_page_served": false,
+    "files": {
+      "home": {
+        "mode": "0750",
+        "owner": "jboss",
+        "group": "jboss"
+      },
+      "vault_dir": {
+        "mode": "0750",
+        "owner": "jboss",
+        "group": "jboss"
+      },
+      "mgmt_users_properties": {
+        "mode": "0660",
+        "owner": "jboss",
+        "group": "jboss"
+      }
+    },
+    "log_dirs": [
+      {
+        "path": "/opt/jboss/standalone/log",
+        "mode": "0770",
+        "owner": "jboss",
+        "group": "jboss"
+      }
+    ],
+    "cacerts": [
+      {
+        "subject": "CN=DoD Root CA 3, OU=PKI, OU=DoD, O=U.S. Government, C=US",
+        "issuer": "CN=DoD Root CA 3, OU=PKI, OU=DoD, O=U.S. Government, C=US"
+      }
+    ]
+  },
+  "host": {
+    "getent_passwd": {
+      "root": [
+        "x",
+        "0",
+        "0",
+        "root",
+        "/root",
+        "/bin/bash"
+      ],
+      "jboss": [
+        "x",
+        "1002",
+        "1002",
+        "JBoss EAP",
+        "/opt/jboss",
+        "/sbin/nologin"
+      ]
+    },
+    "sudo_privileged_users": [
+      "root"
+    ],
+    "group_members": {
+      "wheel": []
+    }
+  },
+  "collection_status": {
+    "home_entries": "ok",
+    "log_dirs": "ok",
+    "cacerts": "ok",
+    "sudo_privileged_users": "ok"
+  },
+  "attest": {
+    "jboss_security_policy_restricts_apps_per_documentation": true,
+    "jboss_mgmt_users_in_appropriate_roles": true,
+    "jboss_auditor_role_members_issm_approved": true,
+    "jboss_app_logs_identify_hosted_application": true,
+    "jboss_log_readers_documented": true,
+    "jboss_log_modifiers_documented": true,
+    "jboss_log_deleters_documented": true,
+    "jboss_logs_offloaded_weekly": true,
+    "jboss_mgmt_users_file_access_documented": true,
+    "jboss_console_data_usage_collection_disabled": true,
+    "jboss_deployments_documented_authorized": true,
+    "jboss_ports_ppsm_cal_approved": true,
+    "jboss_mgmt_accounts_individual": true,
+    "jboss_mgmt_address_access_restricted": true,
+    "jboss_keystore_password_encryption_procedure": true,
+    "jboss_vault_dir_access_sysadmins_only": true,
+    "jboss_ha_lb_configured_per_requirements": true,
+    "jboss_vendor_support_active": true,
+    "jboss_jre_patch_process_documented": true,
+    "jboss_rotated_logs_transferred_weekly": true
+  }
+}

@@ -25,8 +25,9 @@ OUT = os.path.join(ROOT, "benchmarks", "stig", "LINUX_COLLECTOR_CONTRACT.md")
 import gen_rhel9  # noqa: E402  (PLATFORMS, SECTIONS, HELPERS: importing it runs nothing)
 from linux_stig_table import _chunks, _idents  # noqa: E402
 
-NAMES = {"rhel_9": "RHEL 9", "oracle_linux_9": "Oracle Linux 9", "oracle_linux_8": "Oracle Linux 8", "rhel_10": "RHEL 10"}
-SHORT = {"rhel_9": "R9", "oracle_linux_9": "OL9", "oracle_linux_8": "OL8", "rhel_10": "R10"}
+NAMES = {"rhel_9": "RHEL 9", "oracle_linux_9": "Oracle Linux 9", "oracle_linux_8": "Oracle Linux 8", "rhel_10": "RHEL 10",
+         "almalinux_9": "AlmaLinux 9"}
+SHORT = {"rhel_9": "R9", "oracle_linux_9": "OL9", "oracle_linux_8": "OL8", "rhel_10": "R10", "almalinux_9": "AL9"}
 ACCESSORS = {
     "_str": "string, or integer (read as its decimal text); trimmed",
     "_kw": "string, or integer; trimmed and compared case-insensitively",

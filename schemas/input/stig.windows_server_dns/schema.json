@@ -1,0 +1,1396 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.windows_server_dns/schema.json",
+ "title": "Input facts for stig.windows_server_dns",
+ "description": "Facts the module in benchmarks/stig/windows_server_dns/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.windows_server_dns",
+ "x-entrypoint": "data.stig.windows_server_dns.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/windows_server_dns/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.windows_server_dns_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "aaaa_hosts_dual_stack": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "component_failure_notification": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "dns_audit_records_backed_up_weekly": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "dns_identity_validation_errors_notified": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "dns_key_backups_protected": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "dnssec_tsig_breakage_notified": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "dow_system_monitoring_installed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "external_ns_unreachable_from_inside": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "file_zone_permissions_restricted": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "file_zone_records_validated_annually": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "forwarders_dow_managed_or_ers": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "internal_external_dns_separated": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "internal_ns_unreachable_from_outside": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "name_servers_geographically_dispersed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "name_servers_on_different_segments": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "no_private_keys_on_static_primary": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "no_records_resolving_to_other_zones": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "no_stale_zone_spanning_cnames": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "nonlocal_maintenance_mfa": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "revocation_data_cached_locally": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "secondary_reroling_procedure_documented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "signed_zone_transfer_anomalies_notified": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "split_zone_records_separated": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "txt_records_not_revealing": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "unique_tsig_key_per_host_pair": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "zone_data_matches_environment": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "zsk_private_key_only_on_dynamic_update_server": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "collection_status": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "adapters": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "ipsec_rules": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "nrpt_policies": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "trust_anchors": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "zones": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    }
+   }
+  },
+  "dns": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "crypto_folder_exists": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "crypto_keys_acl": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "access_type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Allow"
+        ]
+       },
+       "identity": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "NT AUTHORITY\\SYSTEM"
+        ]
+       },
+       "path": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "C:\\ProgramData\\Microsoft\\Crypto\\Keys"
+        ]
+       },
+       "rights": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "FullControl"
+        ]
+       }
+      }
+     }
+    },
+    "crypto_keys_folder_exists": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "crypto_owners": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "owner": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "NT AUTHORITY\\SYSTEM"
+        ]
+       },
+       "path": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "C:\\ProgramData\\Microsoft\\Crypto"
+        ]
+       }
+      }
+     }
+    },
+    "designations": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "auditors_group": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "Auditors"
+       ]
+      },
+      "dns_server_ips": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "192.0.2.10"
+        ]
+       },
+       "examples": [
+        [
+         "192.0.2.10",
+         "192.0.2.11"
+        ]
+       ]
+      },
+      "internal_ca": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "CN=Example Issuing CA, DC=example, DC=com"
+       ]
+      },
+      "internal_root_servers": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      },
+      "security_log_app_accounts": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      }
+     }
+    },
+    "environment": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "all_dns_servers_ad_integrated": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "all_zone_name_servers_are_dcs": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "caching_only": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "caching_server": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "classified": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "non_ad_secondaries": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "sinkhole_not_authoritative": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      }
+     }
+    },
+    "ipsec_rules": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "first_auth_methods": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "ca_issuer": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "CN=Example Issuing CA, DC=example, DC=com"
+           ]
+          },
+          "method": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "MachineCert"
+           ]
+          }
+         }
+        }
+       },
+       "inbound_security": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Request"
+        ]
+       },
+       "local_ports": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "53"
+         ]
+        },
+        "examples": [
+         [
+          "53"
+         ]
+        ]
+       },
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "DNS-TCP-53"
+        ]
+       },
+       "outbound_security": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Request"
+        ]
+       },
+       "protocol": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "TCP"
+        ]
+       },
+       "remote_addresses": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "192.0.2.10"
+         ]
+        },
+        "examples": [
+         [
+          "192.0.2.10",
+          "192.0.2.11"
+         ]
+        ]
+       },
+       "signing_algorithm": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "RSA"
+        ]
+       }
+      }
+     }
+    },
+    "log_acl": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "access_type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Allow"
+        ]
+       },
+       "identity": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "NT SERVICE\\EventLog"
+        ]
+       },
+       "rights": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "FullControl"
+        ]
+       }
+      }
+     }
+    },
+    "nrpt_policies": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "dnssec_validation_required": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "namespace": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         ".example.com"
+        ]
+       }
+      }
+     }
+    },
+    "server": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "enable_dnssec": {
+       "description": "Read in core.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      },
+      "enable_version_query": {
+       "description": "Read in core.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        0
+       ]
+      },
+      "event_log_level": {
+       "description": "Read in core.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        4
+       ]
+      },
+      "forwarders": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "192.0.2.53"
+        ]
+       },
+       "examples": [
+        [
+         "192.0.2.53"
+        ]
+       ]
+      },
+      "recursion_enabled": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "root_hints": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      },
+      "rrl_mode": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "Enable"
+       ]
+      },
+      "use_root_hint": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      }
+     }
+    },
+    "service_account": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "LocalSystem"
+     ]
+    },
+    "trust_anchors": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "DNSKEY"
+        ]
+       },
+       "zone": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ext.example.com"
+        ]
+       }
+      }
+     }
+    },
+    "zones": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "aaaa_addresses": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "2001:db8::10"
+         ]
+        },
+        "examples": [
+         []
+        ]
+       },
+       "delegated_children": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "corp.ext.example.com"
+         ]
+        },
+        "examples": [
+         [
+          "corp.ext.example.com"
+         ]
+        ]
+       },
+       "dnssec": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "algorithms": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "array",
+          "x-type-source": "fixture",
+          "items": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "RsaSha256"
+           ]
+          },
+          "examples": [
+           [
+            "RsaSha256"
+           ]
+          ]
+         },
+         "dnskey_inception": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "2026-12-01T00:00:00Z"
+          ]
+         },
+         "ds_validity_hours": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "number",
+          "x-type-source": "fixture",
+          "examples": [
+           168
+          ]
+         },
+         "ksk_auto_rollover": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "array",
+          "x-type-source": "fixture",
+          "items": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
+          },
+          "examples": [
+           [
+            true
+           ]
+          ]
+         },
+         "ksk_dnskey_validity_hours": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "number",
+          "x-type-source": "fixture",
+          "examples": [
+           168
+          ]
+         },
+         "nsec3param_inception": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "2026-12-01T00:00:00Z"
+          ]
+         },
+         "zsk_dnskey_validity_hours": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "number",
+          "x-type-source": "fixture",
+          "examples": [
+           168
+          ]
+         }
+        }
+       },
+       "ds_owners": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "corp.ext.example.com"
+         ]
+        },
+        "examples": [
+         [
+          "corp.ext.example.com"
+         ]
+        ]
+       },
+       "dynamic_update": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Secure"
+        ]
+       },
+       "is_auto_created": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         false
+        ]
+       },
+       "is_ds_integrated": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "example.com"
+        ]
+       },
+       "notify": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "NoNotify"
+        ]
+       },
+       "ns_checks": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "authoritative": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
+          },
+          "responded": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
+          },
+          "server": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "dc01.example.com"
+           ]
+          }
+         }
+        }
+       },
+       "ns_soa_serials": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "serial": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "number",
+           "x-type-source": "fixture",
+           "examples": [
+            2026120501
+           ]
+          },
+          "server": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "ns2.example.com"
+           ]
+          }
+         }
+        }
+       },
+       "rr_types": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "SOA"
+         ]
+        },
+        "examples": [
+         [
+          "SOA",
+          "NS",
+          "A"
+         ]
+        ]
+       },
+       "rrsig_query_ok": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         false
+        ]
+       },
+       "secure_secondaries": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "NoTransfer"
+        ]
+       },
+       "soa_serial": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         2026120501
+        ]
+       },
+       "wins_lookup": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         false
+        ]
+       },
+       "zone_type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Primary"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "network": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "adapters": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "dhcp_enabled": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         false
+        ]
+       },
+       "gateways": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "192.0.2.1"
+         ]
+        },
+        "examples": [
+         [
+          "192.0.2.1"
+         ]
+        ]
+       },
+       "ip_addresses": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "192.0.2.10"
+         ]
+        },
+        "examples": [
+         [
+          "192.0.2.10"
+         ]
+        ]
+       },
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Ethernet0"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_windows_server_dns_complete.rego."
+    }
+   }
+  },
+  "user_rights": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "SeDenyInteractiveLogonRight": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "BUILTIN\\Guests"
+      ]
+     },
+     "examples": [
+      [
+       "BUILTIN\\Guests"
+      ]
+     ]
+    },
+    "SeDenyNetworkLogonRight": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "BUILTIN\\Guests"
+      ]
+     },
+     "examples": [
+      [
+       "BUILTIN\\Guests"
+      ]
+     ]
+    },
+    "SeRemoteInteractiveLogonRight": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "BUILTIN\\Administrators"
+      ]
+     },
+     "examples": [
+      [
+       "BUILTIN\\Administrators"
+      ]
+     ]
+    },
+    "SeSecurityPrivilege": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "BUILTIN\\Administrators"
+      ]
+     },
+     "examples": [
+      [
+       "BUILTIN\\Administrators"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.aaaa_hosts_dual_stack",
+  "attest.component_failure_notification",
+  "attest.dns_audit_records_backed_up_weekly",
+  "attest.dns_identity_validation_errors_notified",
+  "attest.dns_key_backups_protected",
+  "attest.dnssec_tsig_breakage_notified",
+  "attest.dow_system_monitoring_installed",
+  "attest.external_ns_unreachable_from_inside",
+  "attest.file_zone_permissions_restricted",
+  "attest.file_zone_records_validated_annually",
+  "attest.forwarders_dow_managed_or_ers",
+  "attest.internal_external_dns_separated",
+  "attest.internal_ns_unreachable_from_outside",
+  "attest.name_servers_geographically_dispersed",
+  "attest.name_servers_on_different_segments",
+  "attest.no_private_keys_on_static_primary",
+  "attest.no_records_resolving_to_other_zones",
+  "attest.no_stale_zone_spanning_cnames",
+  "attest.nonlocal_maintenance_mfa",
+  "attest.revocation_data_cached_locally",
+  "attest.secondary_reroling_procedure_documented",
+  "attest.signed_zone_transfer_anomalies_notified",
+  "attest.split_zone_records_separated",
+  "attest.txt_records_not_revealing",
+  "attest.unique_tsig_key_per_host_pair",
+  "attest.zone_data_matches_environment",
+  "attest.zsk_private_key_only_on_dynamic_update_server",
+  "collection_status",
+  "collection_status.adapters",
+  "collection_status.ipsec_rules",
+  "collection_status.nrpt_policies",
+  "collection_status.trust_anchors",
+  "collection_status.zones",
+  "dns",
+  "dns.crypto_folder_exists",
+  "dns.crypto_keys_acl",
+  "dns.crypto_keys_acl[].access_type",
+  "dns.crypto_keys_acl[].identity",
+  "dns.crypto_keys_acl[].path",
+  "dns.crypto_keys_acl[].rights",
+  "dns.crypto_keys_folder_exists",
+  "dns.crypto_owners",
+  "dns.crypto_owners[].owner",
+  "dns.crypto_owners[].path",
+  "dns.designations",
+  "dns.designations.auditors_group",
+  "dns.designations.dns_server_ips",
+  "dns.designations.internal_ca",
+  "dns.designations.internal_root_servers",
+  "dns.designations.security_log_app_accounts",
+  "dns.environment",
+  "dns.environment.all_dns_servers_ad_integrated",
+  "dns.environment.all_zone_name_servers_are_dcs",
+  "dns.environment.caching_only",
+  "dns.environment.caching_server",
+  "dns.environment.classified",
+  "dns.environment.non_ad_secondaries",
+  "dns.environment.sinkhole_not_authoritative",
+  "dns.ipsec_rules",
+  "dns.ipsec_rules[].first_auth_methods",
+  "dns.ipsec_rules[].first_auth_methods[].ca_issuer",
+  "dns.ipsec_rules[].first_auth_methods[].method",
+  "dns.ipsec_rules[].inbound_security",
+  "dns.ipsec_rules[].local_ports",
+  "dns.ipsec_rules[].name",
+  "dns.ipsec_rules[].outbound_security",
+  "dns.ipsec_rules[].protocol",
+  "dns.ipsec_rules[].remote_addresses",
+  "dns.ipsec_rules[].signing_algorithm",
+  "dns.log_acl",
+  "dns.log_acl[].access_type",
+  "dns.log_acl[].identity",
+  "dns.log_acl[].rights",
+  "dns.nrpt_policies",
+  "dns.nrpt_policies[].dnssec_validation_required",
+  "dns.nrpt_policies[].namespace",
+  "dns.server",
+  "dns.server.enable_dnssec",
+  "dns.server.enable_version_query",
+  "dns.server.event_log_level",
+  "dns.server.forwarders",
+  "dns.server.recursion_enabled",
+  "dns.server.root_hints",
+  "dns.server.rrl_mode",
+  "dns.server.use_root_hint",
+  "dns.service_account",
+  "dns.trust_anchors",
+  "dns.trust_anchors[].type",
+  "dns.trust_anchors[].zone",
+  "dns.zones",
+  "dns.zones[].aaaa_addresses",
+  "dns.zones[].delegated_children",
+  "dns.zones[].dnssec",
+  "dns.zones[].dnssec.algorithms",
+  "dns.zones[].dnssec.dnskey_inception",
+  "dns.zones[].dnssec.ds_validity_hours",
+  "dns.zones[].dnssec.ksk_auto_rollover",
+  "dns.zones[].dnssec.ksk_dnskey_validity_hours",
+  "dns.zones[].dnssec.nsec3param_inception",
+  "dns.zones[].dnssec.zsk_dnskey_validity_hours",
+  "dns.zones[].ds_owners",
+  "dns.zones[].dynamic_update",
+  "dns.zones[].is_auto_created",
+  "dns.zones[].is_ds_integrated",
+  "dns.zones[].name",
+  "dns.zones[].notify",
+  "dns.zones[].ns_checks",
+  "dns.zones[].ns_checks[].authoritative",
+  "dns.zones[].ns_checks[].responded",
+  "dns.zones[].ns_checks[].server",
+  "dns.zones[].ns_soa_serials",
+  "dns.zones[].ns_soa_serials[].serial",
+  "dns.zones[].ns_soa_serials[].server",
+  "dns.zones[].rr_types",
+  "dns.zones[].rrsig_query_ok",
+  "dns.zones[].secure_secondaries",
+  "dns.zones[].soa_serial",
+  "dns.zones[].wins_lookup",
+  "dns.zones[].zone_type",
+  "network",
+  "network.adapters",
+  "network.adapters[].dhcp_enabled",
+  "network.adapters[].gateways",
+  "network.adapters[].ip_addresses",
+  "network.adapters[].name",
+  "system_info",
+  "system_info.hostname",
+  "user_rights",
+  "user_rights.SeDenyInteractiveLogonRight",
+  "user_rights.SeDenyNetworkLogonRight",
+  "user_rights.SeRemoteInteractiveLogonRight",
+  "user_rights.SeSecurityPrivilege"
+ ]
+}

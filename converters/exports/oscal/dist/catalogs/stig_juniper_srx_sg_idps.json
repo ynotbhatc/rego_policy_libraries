@@ -1,0 +1,1124 @@
+{
+ "catalog": {
+  "uuid": "21be1e3b-638b-52ca-841e-c0bb54047a75",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_juniper_srx_sg_idps (DISA STIG — Juniper SRX Services Gateway IDPS Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_juniper_srx_sg_idps"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_juniper_srx_sg_idps-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Juniper SRX Services Gateway IDPS Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.juniper_srx_sg_idps.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/juniper_srx_sg_idps/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000001",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must provide audit record generation capability for detecting events based on implementation of policy filters, rules, and signatures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000001_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must provide audit record generation capability for detecting events based on implementation of policy filters, rules, and signatures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000002",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must enforce approved authorizations by restricting or blocking the flow of harmful or suspicious communications traffic within the network as defined in t",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000002_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must enforce approved authorizations by restricting or blocking the flow of harmful or suspicious communications traffic within the network as defined in the PPSM CAL and vuln"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000003",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must restrict or block harmful or suspicious communications traffic between interconnected networks based on attribute- and content-based inspection of the",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000003_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must restrict or block harmful or suspicious communications traffic between interconnected networks based on attribute- and content-based inspection of the source, destination"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000004",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must provide audit record generation with a configurable severity and escalation level capability.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000004"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000004"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000004_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must provide audit record generation with a configurable severity and escalation level capability."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000005",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must block outbound traffic containing known and unknown DoS attacks by ensuring that rules are applied to outbound communications traffic.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000005"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000005"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000005_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must block outbound traffic containing known and unknown DoS attacks by ensuring that rules are applied to outbound communications traffic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000006",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must block outbound traffic containing known and unknown DoS attacks by ensuring that signature-based objects are applied to outbound communications traffi",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000006"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000006"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000006_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must block outbound traffic containing known and unknown DoS attacks by ensuring that signature-based objects are applied to outbound communications traffic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000007",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must block outbound traffic containing known and unknown DoS attacks by ensuring that anomaly-based attack objects are applied to outbound communications t",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000007"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000007"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000007_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must block outbound traffic containing known and unknown DoS attacks by ensuring that anomaly-based attack objects are applied to outbound communications traffic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000008",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must detect, at a minimum, mobile code that is unsigned or exhibiting unusual behavior, has not undergone a risk assessment, or is prohibited for use based",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000008"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000008"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000008_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must detect, at a minimum, mobile code that is unsigned or exhibiting unusual behavior, has not undergone a risk assessment, or is prohibited for use based on a risk assessmen"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000009",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must block any prohibited mobile code at the enclave boundary when it is detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000009"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000009"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000009_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must block any prohibited mobile code at the enclave boundary when it is detected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000010",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must install updates for predefined signature objects, applications signatures, IDPS policy templates, and device software when new releases are available ",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000010_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must install updates for predefined signature objects, applications signatures, IDPS policy templates, and device software when new releases are available in accordance with o"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000011",
+      "title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against data storage objects, including, at a minimum, databases,",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000011"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000011"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000011_stmt",
+        "name": "statement",
+        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against data storage objects, including, at a minimum, databases, database records, q"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000012",
+      "title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against application objects, including, at a minimum, application",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000012_stmt",
+        "name": "statement",
+        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against application objects, including, at a minimum, application URLs and applicatio"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000013",
+      "title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent SQL injection attacks launched against data storage objects, including, at a minimum, databases, ",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000013"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000013"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000013_stmt",
+        "name": "statement",
+        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, an"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000014",
+      "title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against data storage objects, including, at a minimum, databases, ",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000014_stmt",
+        "name": "statement",
+        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against data storage objects, including, at a minimum, databases, database records, qu"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000015",
+      "title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against application objects, including, at a minimum, application ",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000015_stmt",
+        "name": "statement",
+        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against application objects, including, at a minimum, application URLs and application"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000016",
+      "title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect SQL injection attacks launched against data storage objects, including, at a minimum, databases, d",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000016"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000016"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000016_stmt",
+        "name": "statement",
+        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, and"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000017",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must protect against or limit the effects of known and unknown types of Denial of Service (DoS) attacks by employing rate-based attack prevention behavior ",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000017_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must protect against or limit the effects of known and unknown types of Denial of Service (DoS) attacks by employing rate-based attack prevention behavior analysis."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000018",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must protect against or limit the effects of known and unknown types of Denial of Service (DoS) attacks by employing anomaly-based detection.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000018"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000018"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000018_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must protect against or limit the effects of known and unknown types of Denial of Service (DoS) attacks by employing anomaly-based detection."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000019",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must protect against or limit the effects of known types of Denial of Service (DoS) attacks by employing signatures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000019"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000019"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000019_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must protect against or limit the effects of known types of Denial of Service (DoS) attacks by employing signatures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000023",
+      "title": "The IDPS must send an alert to, at a minimum, the ISSO and ISSM when intrusion detection events are detected that indicate a compromise or potential for compromise.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000023"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000023"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000023_stmt",
+        "name": "statement",
+        "prose": "The IDPS must send an alert to, at a minimum, the ISSO and ISSM when intrusion detection events are detected that indicate a compromise or potential for compromise."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000024",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must generate an alert to, at a minimum, the ISSO and ISSM when root-level intrusion events that provide unauthorized privileged access are detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000024"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000024"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000024_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must generate an alert to, at a minimum, the ISSO and ISSM when root-level intrusion events that provide unauthorized privileged access are detected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000025",
+      "title": "The IDPS must send an alert to, at a minimum, the ISSO and ISSM when DoS incidents are detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000025"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000025"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000025_stmt",
+        "name": "statement",
+        "prose": "The IDPS must send an alert to, at a minimum, the ISSO and ISSM when DoS incidents are detected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000026",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must automatically install updates to signature definitions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000026"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000026"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000026_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must automatically install updates to signature definitions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000027",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must perform real-time monitoring of files from external sources at network entry/exit points.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000027"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000027"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000027_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must perform real-time monitoring of files from external sources at network entry/exit points."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000028",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must drop packets or disconnect the connection when malicious code is detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000028"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000028"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000028_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must drop packets or disconnect the connection when malicious code is detected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000029",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must send an immediate alert to, at a minimum, the Security Control Auditor (SCA) when malicious code is detected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000029"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000029"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000029_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must send an immediate alert to, at a minimum, the Security Control Auditor (SCA) when malicious code is detected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000030",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must have only active Juniper Networks licenses.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000030_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must have only active Juniper Networks licenses."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-JUSX-IP-000031",
+      "title": "The Juniper Networks SRX Series Gateway IDPS must either forward the traffic from inbound connections to be more deeply inspected for malicious code and Layer 7 threats, or the Antivirus and Unified T",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-IP-000031"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-IP-000031"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a7f9573f-11fe-543b-a679-239b7d370618",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-JUSX-IP-000031_stmt",
+        "name": "statement",
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must either forward the traffic from inbound connections to be more deeply inspected for malicious code and Layer 7 threats, or the Antivirus and Unified Threat Management (UT"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_juniper_srx_sg_idps-stig_juniper_srx_sg_idps_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Juniper SRX Services Gateway IDPS Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.juniper_srx_sg_idps"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/juniper_srx_sg_idps/stig_juniper_srx_sg_idps_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_juniper_srx_sg_idps-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/juniper_srx_sg_idps/stig_juniper_srx_sg_idps_complete.rego (package stig.juniper_srx_sg_idps); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4232fd5e-73f5-5f82-8db9-cea740df8471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/juniper_srx_sg_idps/stig_juniper_srx_sg_idps_complete.rego (package stig.juniper_srx_sg_idps); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_idps-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/juniper_srx_sg_idps/stig_juniper_srx_sg_idps_complete.rego (package stig.juniper_srx_sg_idps); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_idps"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4232fd5e-73f5-5f82-8db9-cea740df8471",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_idps-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/juniper_srx_sg_idps/stig_juniper_srx_sg_idps_complete.rego (package stig.juniper_srx_sg_idps); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "a7f9573f-11fe-543b-a679-239b7d370618",
+     "title": "DISA STIG — Juniper SRX Services Gateway IDPS Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.juniper_srx_sg_idps.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/juniper_srx_sg_idps/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "4232fd5e-73f5-5f82-8db9-cea740df8471",
+     "title": "DISA STIG — Juniper SRX Services Gateway IDPS Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.juniper_srx_sg_idps"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/juniper_srx_sg_idps/stig_juniper_srx_sg_idps_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

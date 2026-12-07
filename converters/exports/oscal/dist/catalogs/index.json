@@ -1,8 +1,8 @@
 {
  "version": "2.5.0",
  "oscal-version": "1.2.3",
- "frameworks": 197,
- "controls": 25345,
+ "frameworks": 234,
+ "controls": 27645,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -1132,11 +1132,46 @@
    "uuid": "d1b3035e-a62a-50f7-9252-01cc18be0be9"
   },
   {
+   "framework": "stig_active_directory_domain",
+   "file": "catalogs/stig_active_directory_domain.json",
+   "controls": 38,
+   "modules": 2,
+   "uuid": "2e867dc6-290c-5ec4-8c7e-94ac01886011"
+  },
+  {
+   "framework": "stig_active_directory_forest",
+   "file": "catalogs/stig_active_directory_forest.json",
+   "controls": 9,
+   "modules": 2,
+   "uuid": "16159144-87d0-58d1-872a-438bdb1a7b32"
+  },
+  {
+   "framework": "stig_almalinux_9",
+   "file": "catalogs/stig_almalinux_9.json",
+   "controls": 411,
+   "modules": 10,
+   "uuid": "b8d5c219-6740-5334-8e49-86c58e8ddc87"
+  },
+  {
    "framework": "stig_amazon_linux_2023",
    "file": "catalogs/stig_amazon_linux_2023.json",
    "controls": 25,
    "modules": 2,
    "uuid": "b2c28d5f-e510-5caf-a623-4fac70cbcc19"
+  },
+  {
+   "framework": "stig_ansible_automation_controller_as",
+   "file": "catalogs/stig_ansible_automation_controller_as.json",
+   "controls": 18,
+   "modules": 2,
+   "uuid": "5f81dbf1-de8d-5265-ab9d-ce28e420e6e2"
+  },
+  {
+   "framework": "stig_ansible_automation_controller_ws",
+   "file": "catalogs/stig_ansible_automation_controller_ws.json",
+   "controls": 30,
+   "modules": 2,
+   "uuid": "cbf6114d-2a4b-55f1-bd6c-dc7a20132f4f"
   },
   {
    "framework": "stig_apache_2_4_unix",
@@ -1146,11 +1181,200 @@
    "uuid": "ce120424-74fe-5b2b-8899-a146155cfc70"
   },
   {
+   "framework": "stig_apache_tomcat_9",
+   "file": "catalogs/stig_apache_tomcat_9.json",
+   "controls": 81,
+   "modules": 2,
+   "uuid": "d5a32b27-2194-59c6-b848-65749f20ca17"
+  },
+  {
+   "framework": "stig_apple_macos_26",
+   "file": "catalogs/stig_apple_macos_26.json",
+   "controls": 162,
+   "modules": 2,
+   "uuid": "bb236b0a-0c2d-502a-8da7-f722922e2688"
+  },
+  {
+   "framework": "stig_cisco_asa_firewall",
+   "file": "catalogs/stig_cisco_asa_firewall.json",
+   "controls": 23,
+   "modules": 2,
+   "uuid": "b987a537-5e76-56ee-a35a-e4d08d19c63d"
+  },
+  {
+   "framework": "stig_cisco_asa_ips",
+   "file": "catalogs/stig_cisco_asa_ips.json",
+   "controls": 25,
+   "modules": 2,
+   "uuid": "e8dd7838-e688-5300-8d63-723ad91efecc"
+  },
+  {
+   "framework": "stig_cisco_asa_ndm",
+   "file": "catalogs/stig_cisco_asa_ndm.json",
+   "controls": 49,
+   "modules": 2,
+   "uuid": "5c452102-1719-5290-8391-5441f7435476"
+  },
+  {
+   "framework": "stig_cisco_asa_vpn",
+   "file": "catalogs/stig_cisco_asa_vpn.json",
+   "controls": 47,
+   "modules": 2,
+   "uuid": "94ba9349-4671-503d-a0e1-8e2402cc8fbb"
+  },
+  {
    "framework": "stig_cisco_ios_xe_router",
    "file": "catalogs/stig_cisco_ios_xe_router.json",
    "controls": 12,
    "modules": 2,
    "uuid": "607f96b9-2ead-5dfc-a76d-419f25db926c"
+  },
+  {
+   "framework": "stig_cisco_nx_os_switch_l2s",
+   "file": "catalogs/stig_cisco_nx_os_switch_l2s.json",
+   "controls": 24,
+   "modules": 2,
+   "uuid": "0615afb1-d2c3-5966-b150-1e30c7cd52ac"
+  },
+  {
+   "framework": "stig_cisco_nx_os_switch_ndm",
+   "file": "catalogs/stig_cisco_nx_os_switch_ndm.json",
+   "controls": 44,
+   "modules": 2,
+   "uuid": "50de0b9b-74a7-5158-9a3e-922ba2d3cd28"
+  },
+  {
+   "framework": "stig_cisco_nx_os_switch_rtr",
+   "file": "catalogs/stig_cisco_nx_os_switch_rtr.json",
+   "controls": 80,
+   "modules": 2,
+   "uuid": "7643d1fe-5a5d-5623-8377-46de816a48cf"
+  },
+  {
+   "framework": "stig_f5_big_ip_tmos_alg",
+   "file": "catalogs/stig_f5_big_ip_tmos_alg.json",
+   "controls": 39,
+   "modules": 2,
+   "uuid": "033a7cf2-915f-5910-b4e1-ecce598b0f81"
+  },
+  {
+   "framework": "stig_f5_big_ip_tmos_dns",
+   "file": "catalogs/stig_f5_big_ip_tmos_dns.json",
+   "controls": 14,
+   "modules": 2,
+   "uuid": "426e7a02-8925-5b53-ba70-0975159da634"
+  },
+  {
+   "framework": "stig_f5_big_ip_tmos_fw",
+   "file": "catalogs/stig_f5_big_ip_tmos_fw.json",
+   "controls": 16,
+   "modules": 2,
+   "uuid": "78993782-b13e-5f2b-a910-aea6a91bd61e"
+  },
+  {
+   "framework": "stig_f5_big_ip_tmos_ndm",
+   "file": "catalogs/stig_f5_big_ip_tmos_ndm.json",
+   "controls": 31,
+   "modules": 2,
+   "uuid": "91c04eae-e4ee-5c3c-b427-b1dba1eaeed9"
+  },
+  {
+   "framework": "stig_f5_big_ip_tmos_vpn",
+   "file": "catalogs/stig_f5_big_ip_tmos_vpn.json",
+   "controls": 14,
+   "modules": 2,
+   "uuid": "5a307ffc-fb8f-53ef-aa11-822fec1e5a7a"
+  },
+  {
+   "framework": "stig_google_chrome",
+   "file": "catalogs/stig_google_chrome.json",
+   "controls": 48,
+   "modules": 2,
+   "uuid": "f50000ec-2a89-59a0-a4b1-53879b4a2541"
+  },
+  {
+   "framework": "stig_iis_10_server",
+   "file": "catalogs/stig_iis_10_server.json",
+   "controls": 42,
+   "modules": 2,
+   "uuid": "5e8d16ab-0d6d-5671-b8ac-a5817bbd4599"
+  },
+  {
+   "framework": "stig_iis_10_site",
+   "file": "catalogs/stig_iis_10_site.json",
+   "controls": 46,
+   "modules": 2,
+   "uuid": "fbf8522d-0e5f-5753-b744-add3c8dad01b"
+  },
+  {
+   "framework": "stig_jboss_eap_6_3",
+   "file": "catalogs/stig_jboss_eap_6_3.json",
+   "controls": 69,
+   "modules": 2,
+   "uuid": "99d60753-6d19-56e1-aba5-45a4872f5255"
+  },
+  {
+   "framework": "stig_juniper_ex_switches_l2s",
+   "file": "catalogs/stig_juniper_ex_switches_l2s.json",
+   "controls": 26,
+   "modules": 2,
+   "uuid": "5a72dc86-c4a8-5ee3-812a-bd12f72861e5"
+  },
+  {
+   "framework": "stig_juniper_ex_switches_ndm",
+   "file": "catalogs/stig_juniper_ex_switches_ndm.json",
+   "controls": 57,
+   "modules": 2,
+   "uuid": "aae35726-c093-5370-ae4f-ce1420693e23"
+  },
+  {
+   "framework": "stig_juniper_ex_switches_rtr",
+   "file": "catalogs/stig_juniper_ex_switches_rtr.json",
+   "controls": 104,
+   "modules": 2,
+   "uuid": "67abf06b-10dd-5c96-92bd-ee83c57f8a49"
+  },
+  {
+   "framework": "stig_juniper_router_ndm",
+   "file": "catalogs/stig_juniper_router_ndm.json",
+   "controls": 51,
+   "modules": 2,
+   "uuid": "4b6e0ad7-09d8-53c5-b04e-719d53cc43a0"
+  },
+  {
+   "framework": "stig_juniper_router_rtr",
+   "file": "catalogs/stig_juniper_router_rtr.json",
+   "controls": 98,
+   "modules": 2,
+   "uuid": "f8d423ca-e550-5cab-94d6-ed58eb86d7af"
+  },
+  {
+   "framework": "stig_juniper_srx_sg_alg",
+   "file": "catalogs/stig_juniper_srx_sg_alg.json",
+   "controls": 26,
+   "modules": 2,
+   "uuid": "20016429-116b-59bb-82c1-5662ba47e9ad"
+  },
+  {
+   "framework": "stig_juniper_srx_sg_idps",
+   "file": "catalogs/stig_juniper_srx_sg_idps.json",
+   "controls": 30,
+   "modules": 2,
+   "uuid": "21be1e3b-638b-52ca-841e-c0bb54047a75"
+  },
+  {
+   "framework": "stig_juniper_srx_sg_ndm",
+   "file": "catalogs/stig_juniper_srx_sg_ndm.json",
+   "controls": 70,
+   "modules": 2,
+   "uuid": "cb3484ab-a463-575a-b2a9-9a0f8d0a4e3a"
+  },
+  {
+   "framework": "stig_juniper_srx_sg_vpn",
+   "file": "catalogs/stig_juniper_srx_sg_vpn.json",
+   "controls": 30,
+   "modules": 2,
+   "uuid": "f5821211-3791-589f-848e-23c0400bba15"
   },
   {
    "framework": "stig_kubernetes",
@@ -1160,11 +1384,39 @@
    "uuid": "038b4d49-ad86-5952-b226-863b0d05bea5"
   },
   {
+   "framework": "stig_mariadb_enterprise_10",
+   "file": "catalogs/stig_mariadb_enterprise_10.json",
+   "controls": 109,
+   "modules": 2,
+   "uuid": "24c9089f-e2c3-5266-8d72-f45677ebe335"
+  },
+  {
+   "framework": "stig_microsoft_edge",
+   "file": "catalogs/stig_microsoft_edge.json",
+   "controls": 63,
+   "modules": 2,
+   "uuid": "0185e680-b768-5d49-b8ba-a8b17ac2c1af"
+  },
+  {
+   "framework": "stig_mongodb_enterprise_7",
+   "file": "catalogs/stig_mongodb_enterprise_7.json",
+   "controls": 53,
+   "modules": 2,
+   "uuid": "6a20431f-e0d4-55d8-b01d-c04cc1bf9302"
+  },
+  {
    "framework": "stig_ms_sql_2016",
    "file": "catalogs/stig_ms_sql_2016.json",
    "controls": 15,
    "modules": 2,
    "uuid": "28c73548-d171-53da-bb97-29ba13929358"
+  },
+  {
+   "framework": "stig_office_365_proplus",
+   "file": "catalogs/stig_office_365_proplus.json",
+   "controls": 141,
+   "modules": 7,
+   "uuid": "cc8766a5-6126-5069-b550-58d71952c090"
   },
   {
    "framework": "stig_openshift_4",
@@ -1305,6 +1557,13 @@
    "controls": 96,
    "modules": 4,
    "uuid": "e6260b81-2985-57f2-aef9-cc9ff882c463"
+  },
+  {
+   "framework": "stig_windows_server_dns",
+   "file": "catalogs/stig_windows_server_dns.json",
+   "controls": 82,
+   "modules": 2,
+   "uuid": "9b1737f8-9244-55c9-985f-058aaf79a5cc"
   },
   {
    "framework": "supply_chain_baseline",

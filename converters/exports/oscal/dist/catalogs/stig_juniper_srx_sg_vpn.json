@@ -1,0 +1,1124 @@
+{
+ "catalog": {
+  "uuid": "f5821211-3791-589f-848e-23c0400bba15",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_juniper_srx_sg_vpn (DISA STIG — Juniper SRX Services Gateway VPN Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_juniper_srx_sg_vpn"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_juniper_srx_sg_vpn-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Juniper SRX Services Gateway VPN Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.juniper_srx_sg_vpn.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/juniper_srx_sg_vpn/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000001",
+      "title": "The Juniper SRX Services Gateway VPN must limit the number of concurrent sessions for user accounts to one (1) and administrative accounts to three (3), or set to an organization-defined number.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000001_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must limit the number of concurrent sessions for user accounts to one (1) and administrative accounts to three (3), or set to an organization-defined number."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000002",
+      "title": "The Juniper SRX Services Gateway VPN must renegotiate the IPsec security association after 8 hours or less.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000002_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must renegotiate the IPsec security association after 8 hours or less."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000003",
+      "title": "The Juniper SRX Services Gateway VPN must renegotiate the IKE security association after 24 hours or less.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000003_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must renegotiate the IKE security association after 24 hours or less."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000004",
+      "title": "The Juniper SRX Services Gateway VPN device also fulfills the role of IDPS in the architecture, the device must inspect the VPN traffic in compliance with DoD IDPS requirements.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000004"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000004"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000004_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN device also fulfills the role of IDPS in the architecture, the device must inspect the VPN traffic in compliance with DoD IDPS requirements."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000005",
+      "title": "The Juniper SRX Services Gateway VPN must use AES256 for the IPsec proposal to protect the confidentiality of remote access sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000005"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000005"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000005_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must use AES256 for the IPsec proposal to protect the confidentiality of remote access sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000006",
+      "title": "The Juniper SRX Services Gateway VPN must use AES256 encryption for the Internet Key Exchange (IKE) proposal to protect the confidentiality of remote access sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000006"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000006"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000006_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must use AES256 encryption for the Internet Key Exchange (IKE) proposal to protect the confidentiality of remote access sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000007",
+      "title": "The Juniper SRX Services Gateway VPN must be configured to use Diffie-Hellman (DH) group 15 or higher.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000007"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000007"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000007_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must be configured to use Diffie-Hellman (DH) group 15 or higher."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000008",
+      "title": "The Juniper SRX Services Gateway VPN must be configured to use IPsec with SHA256 or greater to negotiate hashing to protect the integrity of remote access sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000008"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000008"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000008_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must be configured to use IPsec with SHA256 or greater to negotiate hashing to protect the integrity of remote access sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000009",
+      "title": "The Juniper SRX Services Gateway VPN must ensure inbound and outbound traffic is configured with a security policy in compliance with information flow control policies.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000009"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000009"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000009_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must ensure inbound and outbound traffic is configured with a security policy in compliance with information flow control policies."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000010",
+      "title": "The Juniper SRX Services Gateway VPN must use Internet Key Exchange (IKE) for IPsec VPN Security Associations (SAs).",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000010_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must use Internet Key Exchange (IKE) for IPsec VPN Security Associations (SAs)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000011",
+      "title": "If IDPS inspection is performed separately from the Juniper SRX Services Gateway VPN device, the VPN must route sessions to an IDPS for inspection.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000011"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000011"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000011_stmt",
+        "name": "statement",
+        "prose": "If IDPS inspection is performed separately from the Juniper SRX Services Gateway VPN device, the VPN must route sessions to an IDPS for inspection."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000012",
+      "title": "The Juniper SRX Services Gateway VPN must not accept certificates that have been revoked when using PKI for authentication.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000012_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must not accept certificates that have been revoked when using PKI for authentication."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000013",
+      "title": "The Juniper SRX Services Gateway VPN must specify Perfect Forward Secrecy (PFS).",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000013"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000013"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000013_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must specify Perfect Forward Secrecy (PFS)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000014",
+      "title": "The Juniper SRX Services Gateway VPN must use Encapsulating Security Payload (ESP) in tunnel mode.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000014_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must use Encapsulating Security Payload (ESP) in tunnel mode."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000015",
+      "title": "The Juniper SRX Services Gateway must disable or remove unnecessary network services and functions that are not used as part of its role in the architecture.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000015_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway must disable or remove unnecessary network services and functions that are not used as part of its role in the architecture."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000016",
+      "title": "The Juniper SRX Services Gateway VPN must use IKEv2 for IPsec VPN security associations.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000016"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000016"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000016_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must use IKEv2 for IPsec VPN security associations."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000017",
+      "title": "The Juniper SRX Services Gateway VPN must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the PPSM CAL and vulnerability assessments.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000017_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the PPSM CAL and vulnerability assessments."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000018",
+      "title": "The Juniper SRX Services Gateway VPN must uniquely identify and authenticate organizational users (or processes acting on behalf of organizational users).",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000018"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000018"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000018_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must uniquely identify and authenticate organizational users (or processes acting on behalf of organizational users)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000019",
+      "title": "The Juniper SRX Services Gateway VPN must use multifactor authentication (e.g., DoD PKI) for network access to non-privileged accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000019"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000019"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000019_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must use multifactor authentication (e.g., DoD PKI) for network access to non-privileged accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000021",
+      "title": "The Juniper SRX Services Gateway VPN must uniquely identify and authenticate non-organizational users (or processes acting on behalf of non-organizational users).",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000021"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000021"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000021_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must uniquely identify and authenticate non-organizational users (or processes acting on behalf of non-organizational users)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000022",
+      "title": "The Juniper SRX Services Gateway VPN must terminate all network connections associated with a communications session at the end of the session.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000022"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000022"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000022_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must terminate all network connections associated with a communications session at the end of the session."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000023",
+      "title": "The Juniper SRX Services Gateway VPN Internet Key Exchange (IKE) must be configured to use an approved Commercial Solution for Classified (CSfC) when transporting classified traffic across an unclassi",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000023"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000023"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000023_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN Internet Key Exchange (IKE) must be configured to use an approved Commercial Solution for Classified (CSfC) when transporting classified traffic across an unclassified network."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000024",
+      "title": "The Juniper SRX Services Gateway VPN IKE must use NIST FIPS-validated cryptography to implement encryption services for unclassified VPN traffic.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000024"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000024"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000024_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN IKE must use NIST FIPS-validated cryptography to implement encryption services for unclassified VPN traffic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000025",
+      "title": "The Juniper SRX Services Gateway VPN must configure Internet Key Exchange (IKE) with SHA1 or greater to protect the authenticity of communications sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000025"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000025"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000025_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must configure Internet Key Exchange (IKE) with SHA1 or greater to protect the authenticity of communications sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000026",
+      "title": "The Juniper SRX Services Gateway VPN must only allow the use of DoD PKI established certificate authorities for verification of the establishment of protected sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000026"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000026"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000026_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must only allow the use of DoD PKI established certificate authorities for verification of the establishment of protected sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000027",
+      "title": "The Juniper SRX Services Gateway VPN must only allow incoming VPN communications from organization-defined authorized sources routed to organization-defined authorized destinations.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000027"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000027"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000027_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must only allow incoming VPN communications from organization-defined authorized sources routed to organization-defined authorized destinations."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000028",
+      "title": "The Juniper SRX Services Gateway VPN must disable split-tunneling for remote clients VPNs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000028"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000028"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000028_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must disable split-tunneling for remote clients VPNs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000031",
+      "title": "The Juniper SRX Services Gateway VPN must use anti-replay mechanisms for security associations.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUSX-VN-000031"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUSX-VN-000031"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-JUSX-VN-000031_stmt",
+        "name": "statement",
+        "prose": "The Juniper SRX Services Gateway VPN must use anti-replay mechanisms for security associations."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_juniper_srx_sg_vpn-stig_juniper_srx_sg_vpn_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Juniper SRX Services Gateway VPN Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.juniper_srx_sg_vpn"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/juniper_srx_sg_vpn/stig_juniper_srx_sg_vpn_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_juniper_srx_sg_vpn-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/juniper_srx_sg_vpn/stig_juniper_srx_sg_vpn_complete.rego (package stig.juniper_srx_sg_vpn); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8c564926-3f5b-577d-838d-ee8e10588f8c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/juniper_srx_sg_vpn/stig_juniper_srx_sg_vpn_complete.rego (package stig.juniper_srx_sg_vpn); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_srx_sg_vpn-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/juniper_srx_sg_vpn/stig_juniper_srx_sg_vpn_complete.rego (package stig.juniper_srx_sg_vpn); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_srx_sg_vpn"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8c564926-3f5b-577d-838d-ee8e10588f8c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_srx_sg_vpn-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/juniper_srx_sg_vpn/stig_juniper_srx_sg_vpn_complete.rego (package stig.juniper_srx_sg_vpn); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "7dfe465e-84e6-5328-9988-111f7ad98e89",
+     "title": "DISA STIG — Juniper SRX Services Gateway VPN Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.juniper_srx_sg_vpn.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/juniper_srx_sg_vpn/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "8c564926-3f5b-577d-838d-ee8e10588f8c",
+     "title": "DISA STIG — Juniper SRX Services Gateway VPN Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.juniper_srx_sg_vpn"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/juniper_srx_sg_vpn/stig_juniper_srx_sg_vpn_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

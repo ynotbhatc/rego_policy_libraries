@@ -1,0 +1,992 @@
+{
+ "catalog": {
+  "uuid": "5a72dc86-c4a8-5ee3-812a-bd12f72861e5",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_juniper_ex_switches_l2s (DISA STIG — Juniper EX Series Switches Layer 2 Switch Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_juniper_ex_switches_l2s"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_juniper_ex_switches_l2s-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Juniper EX Series Switches Layer 2 Switch Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.juniper_ex_switches_l2s.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/juniper_ex_switches_l2s/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000010",
+      "title": "The Juniper EX switch must be configured to disable non-essential capabilities.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000010_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to disable non-essential capabilities."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000020",
+      "title": "The Juniper EX switch must be configured to uniquely identify all network-connected endpoint devices before establishing any connection.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000020_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to uniquely identify all network-connected endpoint devices before establishing any connection."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000030",
+      "title": "The Juniper layer 2 switch must be configured to disable all dynamic VLAN registration protocols.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000030_stmt",
+        "name": "statement",
+        "prose": "The Juniper layer 2 switch must be configured to disable all dynamic VLAN registration protocols."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000040",
+      "title": "The Juniper EX switch must be configured to manage excess bandwidth to limit the effects of packet flooding types of denial-of-service (DoS) attacks.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000040_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to manage excess bandwidth to limit the effects of packet flooding types of denial-of-service (DoS) attacks."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000050",
+      "title": "The Juniper EX switch must be configured to permit authorized users to select a user session to capture.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000050_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to permit authorized users to select a user session to capture."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000060",
+      "title": "The Juniper EX switch must be configured to permit authorized users to remotely view, in real time, all content related to an established user session from a component separate from the layer 2 switch",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000060_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to permit authorized users to remotely view, in real time, all content related to an established user session from a component separate from the layer 2 switch."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000070",
+      "title": "The Juniper EX switch must be configured to authenticate all network-connected endpoint devices before establishing any connection.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000070_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to authenticate all network-connected endpoint devices before establishing any connection."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000080",
+      "title": "The Juniper EX switch must be configured to enable Root Protection on STP switch ports connecting to access layer switches.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000080_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enable Root Protection on STP switch ports connecting to access layer switches."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000090",
+      "title": "The Juniper EX switch must be configured to enable BPDU Protection on all user-facing or untrusted access switch ports.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000090_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enable BPDU Protection on all user-facing or untrusted access switch ports."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000100",
+      "title": "The Juniper EX switch must be configured to enable STP Loop Protection on all non-designated STP switch ports.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000100_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enable STP Loop Protection on all non-designated STP switch ports."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000120",
+      "title": "The Juniper EX switch must be configured to enable DHCP snooping for all user VLANs with active access interfaces to validate DHCP messages from untrusted sources.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000120_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enable DHCP snooping for all user VLANs with active access interfaces to validate DHCP messages from untrusted sources."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000130",
+      "title": "The Juniper EX switch must be configured to enable IP Source Guard on all user-facing or untrusted access VLANs with active access interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000130_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enable IP Source Guard on all user-facing or untrusted access VLANs with active access interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000140",
+      "title": "The Juniper EX switch must be configured to enable Dynamic Address Resolution Protocol (ARP) Inspection (DAI) on all user VLANs with active access interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000140_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enable Dynamic Address Resolution Protocol (ARP) Inspection (DAI) on all user VLANs with active access interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000150",
+      "title": "The Juniper EX switch must be configured to enable Storm Control on all host-facing access interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000150_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enable Storm Control on all host-facing access interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000160",
+      "title": "The Juniper EX switch must be configured to enable IGMP or MLD Snooping on all VLANs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000160"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000160"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000160_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enable IGMP or MLD Snooping on all VLANs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000170",
+      "title": "If STP is used, the Juniper EX switch must be configured to implement Rapid STP, or Multiple STP, where VLANs span multiple switches with redundant links.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000170_stmt",
+        "name": "statement",
+        "prose": "If STP is used, the Juniper EX switch must be configured to implement Rapid STP, or Multiple STP, where VLANs span multiple switches with redundant links."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000180",
+      "title": "The Juniper EX switch must be configured to verify two-way connectivity on all interswitch trunked interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000180"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000180"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000180_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to verify two-way connectivity on all interswitch trunked interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000190",
+      "title": "The Juniper EX switch must be configured to assign all explicitly disabled access interfaces to an unused VLAN.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000190"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000190"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000190_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to assign all explicitly disabled access interfaces to an unused VLAN."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000200",
+      "title": "The Juniper EX switch must not be configured with VLANs used for L2 control traffic assigned to any host-facing access interface.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000200_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must not be configured with VLANs used for L2 control traffic assigned to any host-facing access interface."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000210",
+      "title": "The Juniper EX switch must be configured to prune the default VLAN from all trunked interfaces that do not require it.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000210_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to prune the default VLAN from all trunked interfaces that do not require it."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000220",
+      "title": "The Juniper EX switch must not use the default VLAN for management traffic.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000220_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must not use the default VLAN for management traffic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000230",
+      "title": "The Juniper EX switch must be configured to set all enabled user-facing or untrusted ports as access interfaces.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000230"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000230"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000230_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to set all enabled user-facing or untrusted ports as access interfaces."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000240",
+      "title": "The Juniper EX switch must not have a native VLAN ID assigned, or have a unique native VLAN ID, for all 802.1q trunk links.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000240_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must not have a native VLAN ID assigned, or have a unique native VLAN ID, for all 802.1q trunk links."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000250",
+      "title": "The Juniper EX switch must not have any access interfaces assigned to a VLAN configured as native for any trunked interface.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-L2-000250"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-L2-000250"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7e55d0a6-767a-5fd7-89b8-2d309896c933",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-JUEX-L2-000250_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must not have any access interfaces assigned to a VLAN configured as native for any trunked interface."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_juniper_ex_switches_l2s-stig_juniper_ex_switches_l2s_complete",
+    "class": "rego-module",
+    "title": "V2R5 | Release: 5 Benchmark Date: 01 Jul 2026",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.juniper_ex_switches_l2s"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/juniper_ex_switches_l2s/stig_juniper_ex_switches_l2s_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_juniper_ex_switches_l2s-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/juniper_ex_switches_l2s/stig_juniper_ex_switches_l2s_complete.rego (package stig.juniper_ex_switches_l2s); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s"
+       }
+      ],
+      "links": [
+       {
+        "href": "#52019a85-5d07-5c9d-ac85-91cab8c47e09",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/juniper_ex_switches_l2s/stig_juniper_ex_switches_l2s_complete.rego (package stig.juniper_ex_switches_l2s); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_l2s-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/juniper_ex_switches_l2s/stig_juniper_ex_switches_l2s_complete.rego (package stig.juniper_ex_switches_l2s); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_l2s"
+       }
+      ],
+      "links": [
+       {
+        "href": "#52019a85-5d07-5c9d-ac85-91cab8c47e09",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_l2s-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/juniper_ex_switches_l2s/stig_juniper_ex_switches_l2s_complete.rego (package stig.juniper_ex_switches_l2s); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "7e55d0a6-767a-5fd7-89b8-2d309896c933",
+     "title": "DISA STIG — Juniper EX Series Switches Layer 2 Switch Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.juniper_ex_switches_l2s.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/juniper_ex_switches_l2s/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "52019a85-5d07-5c9d-ac85-91cab8c47e09",
+     "title": "V2R5 | Release: 5 Benchmark Date: 01 Jul 2026",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.juniper_ex_switches_l2s"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/juniper_ex_switches_l2s/stig_juniper_ex_switches_l2s_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

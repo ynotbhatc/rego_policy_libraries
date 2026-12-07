@@ -1,0 +1,725 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.ansible_automation_controller_as/schema.json",
+ "title": "Input facts for stig.ansible_automation_controller_as",
+ "description": "Facts the module in benchmarks/stig/ansible_automation_controller_as/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.ansible_automation_controller_as",
+ "x-entrypoint": "data.stig.ansible_automation_controller_as.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/ansible_automation_controller_as/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.ansible_automation_controller_as_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "controller_last_known_good_backup_stored": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "controller_org_identity_provider_complete": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "redhat_rpm_signing_keys_verified": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "rpm_verify_changes_authorized": {
+     "description": "Read in core.rego."
+    }
+   }
+  },
+  "collection_status": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "controller_users": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "ldap_server_uris": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    }
+   }
+  },
+  "controller": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "authenticators": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "enabled": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Enterprise LDAP"
+        ]
+       },
+       "type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ansible_base.authentication.authenticator_plugins.ldap"
+        ]
+       }
+      }
+     }
+    },
+    "http_redirect": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "location": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "https://controller.example.com/"
+       ]
+      },
+      "status": {
+       "description": "Read in core.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        301
+       ]
+      }
+     }
+    },
+    "ldap_server_uris": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "ldaps://ldap.example.com:636"
+      ]
+     },
+     "examples": [
+      [
+       "ldaps://ldap.example.com:636"
+      ]
+     ]
+    },
+    "ping": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "ha": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "settings": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "authentication": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "SESSIONS_PER_USER": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          5
+         ]
+        }
+       }
+      },
+      "logging": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "LOG_AGGREGATOR_ENABLED": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "LOG_AGGREGATOR_HOST": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "logs.example.com"
+         ]
+        },
+        "LOG_AGGREGATOR_LEVEL": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "DEBUG"
+         ]
+        },
+        "LOG_AGGREGATOR_PORT": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          514
+         ]
+        },
+        "LOG_AGGREGATOR_TCP_TIMEOUT": {
+         "description": "Read in core.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          5
+         ]
+        },
+        "LOG_AGGREGATOR_TYPE": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "other"
+         ]
+        },
+        "LOG_AGGREGATOR_VERIFY_CERT": {
+         "description": "Read in core.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
+      "ui": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "CUSTOM_LOGIN_INFO": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture"
+        }
+       }
+      }
+     }
+    },
+    "users": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "auth_source": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "local"
+        ]
+       },
+       "username": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "admin"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "host": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "chrony": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "activity_ok": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "sources": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "192.0.2.123"
+        ]
+       },
+       "examples": [
+        [
+         "192.0.2.123"
+        ]
+       ]
+      }
+     }
+    },
+    "dnf_automatic": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "apply_updates": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "yes"
+       ]
+      }
+     }
+    },
+    "files": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "/var/log/nginx": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "root"
+         ]
+        },
+        "mode": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0770"
+         ]
+        },
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "nginx"
+         ]
+        }
+       }
+      },
+      "/var/log/supervisor": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "root"
+         ]
+        },
+        "mode": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0770"
+         ]
+        },
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "root"
+         ]
+        }
+       }
+      },
+      "/var/log/tower": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "awx"
+         ]
+        },
+        "mode": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0750"
+         ]
+        },
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "awx"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "luks": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "awx_volume": {
+       "description": "Read in core.rego.",
+       "type": "object",
+       "properties": {
+        "cipher": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "aes-xts-plain64"
+         ]
+        },
+        "keysize": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          512
+         ]
+        },
+        "type": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "LUKS2"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "pki": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "org_intermediate_in_ca_trust": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "org_intermediate_present": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "tower_cert_chain_verified_dow": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "rpm_verify_nofiles": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
+    },
+    "services": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "chronyd.service": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "state": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "running"
+         ]
+        },
+        "status": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "enabled"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "sysctl": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "crypto.fips_enabled": {
+       "description": "Read in core.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        1
+       ]
+      }
+     }
+    },
+    "systemd_units": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "dnf-automatic.timer": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "ActiveState": {
+         "description": "Read in core.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "active"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "var_log": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "available_bytes": {
+       "description": "Read in core.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        10737418240
+       ]
+      }
+     }
+    }
+   }
+  },
+  "org_policy": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "log_aggregator_tcp_timeout": {
+     "description": "Read in core.rego."
+    },
+    "log_buffer_min_bytes": {
+     "description": "Read in core.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      5368709120
+     ]
+    },
+    "max_sessions_per_user": {
+     "description": "Read in core.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      5
+     ]
+    },
+    "ntp_servers": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "192.0.2.123"
+      ]
+     },
+     "examples": [
+      [
+       "192.0.2.123"
+      ]
+     ]
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_ansible_automation_controller_as_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.controller_last_known_good_backup_stored",
+  "attest.controller_org_identity_provider_complete",
+  "attest.redhat_rpm_signing_keys_verified",
+  "attest.rpm_verify_changes_authorized",
+  "collection_status",
+  "collection_status.controller_users",
+  "collection_status.ldap_server_uris",
+  "controller",
+  "controller.authenticators",
+  "controller.authenticators[].enabled",
+  "controller.authenticators[].name",
+  "controller.authenticators[].type",
+  "controller.http_redirect",
+  "controller.http_redirect.location",
+  "controller.http_redirect.status",
+  "controller.ldap_server_uris",
+  "controller.ping",
+  "controller.ping.ha",
+  "controller.settings",
+  "controller.settings.authentication",
+  "controller.settings.authentication.SESSIONS_PER_USER",
+  "controller.settings.logging",
+  "controller.settings.logging.LOG_AGGREGATOR_ENABLED",
+  "controller.settings.logging.LOG_AGGREGATOR_HOST",
+  "controller.settings.logging.LOG_AGGREGATOR_LEVEL",
+  "controller.settings.logging.LOG_AGGREGATOR_PORT",
+  "controller.settings.logging.LOG_AGGREGATOR_TCP_TIMEOUT",
+  "controller.settings.logging.LOG_AGGREGATOR_TYPE",
+  "controller.settings.logging.LOG_AGGREGATOR_VERIFY_CERT",
+  "controller.settings.ui",
+  "controller.settings.ui.CUSTOM_LOGIN_INFO",
+  "controller.users",
+  "controller.users[].auth_source",
+  "controller.users[].username",
+  "host",
+  "host.chrony",
+  "host.chrony.activity_ok",
+  "host.chrony.sources",
+  "host.dnf_automatic",
+  "host.dnf_automatic.apply_updates",
+  "host.files",
+  "host.files[\"/var/log/nginx\"]",
+  "host.files[\"/var/log/nginx\"].group",
+  "host.files[\"/var/log/nginx\"].mode",
+  "host.files[\"/var/log/nginx\"].owner",
+  "host.files[\"/var/log/supervisor\"]",
+  "host.files[\"/var/log/supervisor\"].group",
+  "host.files[\"/var/log/supervisor\"].mode",
+  "host.files[\"/var/log/supervisor\"].owner",
+  "host.files[\"/var/log/tower\"]",
+  "host.files[\"/var/log/tower\"].group",
+  "host.files[\"/var/log/tower\"].mode",
+  "host.files[\"/var/log/tower\"].owner",
+  "host.luks",
+  "host.luks.awx_volume",
+  "host.luks.awx_volume.cipher",
+  "host.luks.awx_volume.keysize",
+  "host.luks.awx_volume.type",
+  "host.pki",
+  "host.pki.org_intermediate_in_ca_trust",
+  "host.pki.org_intermediate_present",
+  "host.pki.tower_cert_chain_verified_dow",
+  "host.rpm_verify_nofiles",
+  "host.services",
+  "host.services[\"chronyd.service\"]",
+  "host.services[\"chronyd.service\"].state",
+  "host.services[\"chronyd.service\"].status",
+  "host.sysctl",
+  "host.sysctl[\"crypto.fips_enabled\"]",
+  "host.systemd_units",
+  "host.systemd_units[\"dnf-automatic.timer\"]",
+  "host.systemd_units[\"dnf-automatic.timer\"].ActiveState",
+  "host.var_log",
+  "host.var_log.available_bytes",
+  "org_policy",
+  "org_policy.log_aggregator_tcp_timeout",
+  "org_policy.log_buffer_min_bytes",
+  "org_policy.max_sessions_per_user",
+  "org_policy.ntp_servers",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

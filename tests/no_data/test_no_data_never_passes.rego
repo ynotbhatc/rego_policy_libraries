@@ -796,8 +796,33 @@ test_sox_main_fails_on_no_data if {
 	_fails(r)
 }
 
+test_stig_active_directory_domain_main_fails_on_no_data if {
+	r := data.stig.active_directory_domain.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_active_directory_forest_main_fails_on_no_data if {
+	r := data.stig.active_directory_forest.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_almalinux_9_main_fails_on_no_data if {
+	r := data.stig.almalinux_9.main.compliance_report with input as {}
+	_fails(r)
+}
+
 test_stig_amazon_linux_2023_main_fails_on_no_data if {
 	r := data.stig.amazon_linux_2023.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_ansible_automation_controller_as_main_fails_on_no_data if {
+	r := data.stig.ansible_automation_controller_as.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_ansible_automation_controller_ws_main_fails_on_no_data if {
+	r := data.stig.ansible_automation_controller_ws.main.compliance_report with input as {}
 	_fails(r)
 }
 
@@ -806,8 +831,143 @@ test_stig_apache_2_4_unix_main_fails_on_no_data if {
 	_fails(r)
 }
 
+test_stig_apache_tomcat_9_main_fails_on_no_data if {
+	r := data.stig.apache_tomcat_9.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_apple_macos_26_main_fails_on_no_data if {
+	r := data.stig.apple_macos_26.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_cisco_asa_firewall_main_fails_on_no_data if {
+	r := data.stig.cisco_asa_firewall.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_cisco_asa_ips_main_fails_on_no_data if {
+	r := data.stig.cisco_asa_ips.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_cisco_asa_ndm_main_fails_on_no_data if {
+	r := data.stig.cisco_asa_ndm.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_cisco_asa_vpn_main_fails_on_no_data if {
+	r := data.stig.cisco_asa_vpn.main.compliance_report with input as {}
+	_fails(r)
+}
+
 test_stig_cisco_ios_xe_router_main_fails_on_no_data if {
 	r := data.stig.cisco_ios_xe_router.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_cisco_nx_os_switch_l2s_main_fails_on_no_data if {
+	r := data.stig.cisco_nx_os_switch_l2s.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_cisco_nx_os_switch_ndm_main_fails_on_no_data if {
+	r := data.stig.cisco_nx_os_switch_ndm.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_cisco_nx_os_switch_rtr_main_fails_on_no_data if {
+	r := data.stig.cisco_nx_os_switch_rtr.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_f5_big_ip_tmos_alg_main_fails_on_no_data if {
+	r := data.stig.f5_big_ip_tmos_alg.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_f5_big_ip_tmos_dns_main_fails_on_no_data if {
+	r := data.stig.f5_big_ip_tmos_dns.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_f5_big_ip_tmos_fw_main_fails_on_no_data if {
+	r := data.stig.f5_big_ip_tmos_fw.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_f5_big_ip_tmos_ndm_main_fails_on_no_data if {
+	r := data.stig.f5_big_ip_tmos_ndm.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_f5_big_ip_tmos_vpn_main_fails_on_no_data if {
+	r := data.stig.f5_big_ip_tmos_vpn.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_google_chrome_main_fails_on_no_data if {
+	r := data.stig.google_chrome.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_iis_10_server_main_fails_on_no_data if {
+	r := data.stig.iis_10_server.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_iis_10_site_main_fails_on_no_data if {
+	r := data.stig.iis_10_site.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_jboss_eap_6_3_main_fails_on_no_data if {
+	r := data.stig.jboss_eap_6_3.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_ex_switches_l2s_main_fails_on_no_data if {
+	r := data.stig.juniper_ex_switches_l2s.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_ex_switches_ndm_main_fails_on_no_data if {
+	r := data.stig.juniper_ex_switches_ndm.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_ex_switches_rtr_main_fails_on_no_data if {
+	r := data.stig.juniper_ex_switches_rtr.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_router_ndm_main_fails_on_no_data if {
+	r := data.stig.juniper_router_ndm.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_router_rtr_main_fails_on_no_data if {
+	r := data.stig.juniper_router_rtr.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_srx_sg_alg_main_fails_on_no_data if {
+	r := data.stig.juniper_srx_sg_alg.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_srx_sg_idps_main_fails_on_no_data if {
+	r := data.stig.juniper_srx_sg_idps.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_srx_sg_ndm_main_fails_on_no_data if {
+	r := data.stig.juniper_srx_sg_ndm.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_srx_sg_vpn_main_fails_on_no_data if {
+	r := data.stig.juniper_srx_sg_vpn.main.compliance_report with input as {}
 	_fails(r)
 }
 
@@ -816,8 +976,28 @@ test_stig_kubernetes_main_fails_on_no_data if {
 	_fails(r)
 }
 
+test_stig_mariadb_enterprise_10_main_fails_on_no_data if {
+	r := data.stig.mariadb_enterprise_10.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_microsoft_edge_main_fails_on_no_data if {
+	r := data.stig.microsoft_edge.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_mongodb_enterprise_7_main_fails_on_no_data if {
+	r := data.stig.mongodb_enterprise_7.main.compliance_report with input as {}
+	_fails(r)
+}
+
 test_stig_ms_sql_2016_main_fails_on_no_data if {
 	r := data.stig.ms_sql_2016.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_office_365_proplus_main_fails_on_no_data if {
+	r := data.stig.office_365_proplus.main.compliance_report with input as {}
 	_fails(r)
 }
 
@@ -916,8 +1096,23 @@ test_stig_windows_server_2025_main_fails_on_no_data if {
 	_fails(r)
 }
 
+test_stig_windows_server_dns_main_fails_on_no_data if {
+	r := data.stig.windows_server_dns.main.compliance_report with input as {}
+	_fails(r)
+}
+
 test_stig_amazon_linux_2023_main_fails_on_no_data if {
 	r := data.stig_amazon_linux_2023.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_ansible_automation_controller_as_main_fails_on_no_data if {
+	r := data.stig_ansible_automation_controller_as.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_ansible_automation_controller_ws_main_fails_on_no_data if {
+	r := data.stig_ansible_automation_controller_ws.main.compliance_report with input as {}
 	_fails(r)
 }
 
@@ -926,8 +1121,98 @@ test_stig_apache_2_4_main_fails_on_no_data if {
 	_fails(r)
 }
 
+test_stig_apache_tomcat_9_main_fails_on_no_data if {
+	r := data.stig_apache_tomcat_9.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_apple_macos_26_main_fails_on_no_data if {
+	r := data.stig_apple_macos_26.main.compliance_report with input as {}
+	_fails(r)
+}
+
 test_stig_cisco_ios_xe_router_main_fails_on_no_data if {
 	r := data.stig_cisco_ios_xe_router.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_f5_big_ip_tmos_alg_main_fails_on_no_data if {
+	r := data.stig_f5_big_ip_tmos_alg.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_f5_big_ip_tmos_dns_main_fails_on_no_data if {
+	r := data.stig_f5_big_ip_tmos_dns.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_f5_big_ip_tmos_fw_main_fails_on_no_data if {
+	r := data.stig_f5_big_ip_tmos_fw.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_f5_big_ip_tmos_ndm_main_fails_on_no_data if {
+	r := data.stig_f5_big_ip_tmos_ndm.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_f5_big_ip_tmos_vpn_main_fails_on_no_data if {
+	r := data.stig_f5_big_ip_tmos_vpn.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_google_chrome_main_fails_on_no_data if {
+	r := data.stig_google_chrome.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_jboss_eap_6_3_main_fails_on_no_data if {
+	r := data.stig_jboss_eap_6_3.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_ex_switches_l2s_main_fails_on_no_data if {
+	r := data.stig_juniper_ex_switches_l2s.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_ex_switches_ndm_main_fails_on_no_data if {
+	r := data.stig_juniper_ex_switches_ndm.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_ex_switches_rtr_main_fails_on_no_data if {
+	r := data.stig_juniper_ex_switches_rtr.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_router_ndm_main_fails_on_no_data if {
+	r := data.stig_juniper_router_ndm.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_router_rtr_main_fails_on_no_data if {
+	r := data.stig_juniper_router_rtr.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_srx_sg_alg_main_fails_on_no_data if {
+	r := data.stig_juniper_srx_sg_alg.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_srx_sg_idps_main_fails_on_no_data if {
+	r := data.stig_juniper_srx_sg_idps.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_srx_sg_ndm_main_fails_on_no_data if {
+	r := data.stig_juniper_srx_sg_ndm.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_juniper_srx_sg_vpn_main_fails_on_no_data if {
+	r := data.stig_juniper_srx_sg_vpn.main.compliance_report with input as {}
 	_fails(r)
 }
 
@@ -936,8 +1221,18 @@ test_stig_kubernetes_main_fails_on_no_data if {
 	_fails(r)
 }
 
+test_stig_microsoft_edge_main_fails_on_no_data if {
+	r := data.stig_microsoft_edge.main.compliance_report with input as {}
+	_fails(r)
+}
+
 test_stig_ms_sql_2016_main_fails_on_no_data if {
 	r := data.stig_ms_sql_2016.main.compliance_report with input as {}
+	_fails(r)
+}
+
+test_stig_office_365_proplus_main_fails_on_no_data if {
+	r := data.stig_office_365_proplus.main.compliance_report with input as {}
 	_fails(r)
 }
 

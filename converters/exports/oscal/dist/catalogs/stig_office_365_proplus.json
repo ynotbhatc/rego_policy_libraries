@@ -1,0 +1,4992 @@
+{
+ "catalog": {
+  "uuid": "cc8766a5-6126-5069-b550-58d71952c090",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_office_365_proplus (DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — rules_co)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_office_365_proplus"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_office_365_proplus-rules_co",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — rules_co",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.office_365_proplus.rules_co"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/office_365_proplus/rules_co.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_office_365_proplus-O365-CO-000001",
+      "title": "The Macro Runtime Scan Scope must be enabled for all documents.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000001_stmt",
+        "name": "statement",
+        "prose": "The Macro Runtime Scan Scope must be enabled for all documents."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000002",
+      "title": "Document metadata for rights managed Office Open XML files must be protected.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000002_stmt",
+        "name": "statement",
+        "prose": "Document metadata for rights managed Office Open XML files must be protected."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000003",
+      "title": "The Office client must be prevented from polling the SharePoint Server for published links.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000003_stmt",
+        "name": "statement",
+        "prose": "The Office client must be prevented from polling the SharePoint Server for published links."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000004",
+      "title": "Custom user interface (UI) code must be blocked from loading in all Office applications.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000004"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000004"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000004_stmt",
+        "name": "statement",
+        "prose": "Custom user interface (UI) code must be blocked from loading in all Office applications."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000005",
+      "title": "ActiveX Controls must be initialized in Safe Mode.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000005"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000005"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000005_stmt",
+        "name": "statement",
+        "prose": "ActiveX Controls must be initialized in Safe Mode."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000006",
+      "title": "Macros in all Office applications that are opened programmatically by another application must be opened based upon macro security level.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000006"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000006"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000006_stmt",
+        "name": "statement",
+        "prose": "Macros in all Office applications that are opened programmatically by another application must be opened based upon macro security level."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000007",
+      "title": "Trust Bar notifications must be configured to display information in the Message Bar about the content that has been automatically blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000007"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000007"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000007_stmt",
+        "name": "statement",
+        "prose": "Trust Bar notifications must be configured to display information in the Message Bar about the content that has been automatically blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000008",
+      "title": "Office applications must be configured to specify encryption type in password-protected Office 97-2003 files.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000008"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000008"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000008_stmt",
+        "name": "statement",
+        "prose": "Office applications must be configured to specify encryption type in password-protected Office 97-2003 files."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000009",
+      "title": "Office applications must be configured to specify encryption type in password-protected Office Open XML files.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000009"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000009"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000009_stmt",
+        "name": "statement",
+        "prose": "Office applications must be configured to specify encryption type in password-protected Office Open XML files."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000010",
+      "title": "Users must be prevented from creating new trusted locations in the Trust Center.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000010_stmt",
+        "name": "statement",
+        "prose": "Users must be prevented from creating new trusted locations in the Trust Center."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000012",
+      "title": "Office applications must not load XML expansion packs with Smart Documents.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000012_stmt",
+        "name": "statement",
+        "prose": "Office applications must not load XML expansion packs with Smart Documents."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000013",
+      "title": "The load of controls in Forms3 must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000013"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000013"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000013_stmt",
+        "name": "statement",
+        "prose": "The load of controls in Forms3 must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000014",
+      "title": "Add-on Management must be enabled for all Office 365 ProPlus programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000014_stmt",
+        "name": "statement",
+        "prose": "Add-on Management must be enabled for all Office 365 ProPlus programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000015",
+      "title": "Consistent MIME handling must be enabled for all Office 365 ProPlus programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000015_stmt",
+        "name": "statement",
+        "prose": "Consistent MIME handling must be enabled for all Office 365 ProPlus programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000016",
+      "title": "User name and password must be disabled in all Office programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000016"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000016"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000016_stmt",
+        "name": "statement",
+        "prose": "User name and password must be disabled in all Office programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000017",
+      "title": "The Information Bar must be enabled in all Office programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000017_stmt",
+        "name": "statement",
+        "prose": "The Information Bar must be enabled in all Office programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000018",
+      "title": "The Local Machine Zone Lockdown Security must be enabled in all Office programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000018"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000018"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000018_stmt",
+        "name": "statement",
+        "prose": "The Local Machine Zone Lockdown Security must be enabled in all Office programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000019",
+      "title": "The MIME Sniffing safety feature must be enabled in all Office programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000019"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000019"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000019_stmt",
+        "name": "statement",
+        "prose": "The MIME Sniffing safety feature must be enabled in all Office programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000020",
+      "title": "Navigate URL must be enabled in all Office programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000020_stmt",
+        "name": "statement",
+        "prose": "Navigate URL must be enabled in all Office programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000021",
+      "title": "Object Caching Protection must be enabled in all Office programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000021"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000021"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000021_stmt",
+        "name": "statement",
+        "prose": "Object Caching Protection must be enabled in all Office programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000022",
+      "title": "Protection from zone elevation must be enabled in all Office programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000022"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000022"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000022_stmt",
+        "name": "statement",
+        "prose": "Protection from zone elevation must be enabled in all Office programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000023",
+      "title": "ActiveX installation restriction must be enabled in all Office programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000023"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000023"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000023_stmt",
+        "name": "statement",
+        "prose": "ActiveX installation restriction must be enabled in all Office programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000024",
+      "title": "File Download Restriction must be enabled in all Office programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000024"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000024"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000024_stmt",
+        "name": "statement",
+        "prose": "File Download Restriction must be enabled in all Office programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000025",
+      "title": "The Save from URL feature must be enabled in all Office programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000025"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000025"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000025_stmt",
+        "name": "statement",
+        "prose": "The Save from URL feature must be enabled in all Office programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000026",
+      "title": "Scripted Windows Security restrictions must be enabled in all Office programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000026"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000026"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000026_stmt",
+        "name": "statement",
+        "prose": "Scripted Windows Security restrictions must be enabled in all Office programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000027",
+      "title": "Flash player activation must be disabled in all Office programs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000027"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000027"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000027_stmt",
+        "name": "statement",
+        "prose": "Flash player activation must be disabled in all Office programs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-CO-000028",
+      "title": "Sending of diagnostic data to Microsoft must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-CO-000028"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-CO-000028"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_co"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bfd48be6-5f4c-5297-a733-13f65fdad448",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-CO-000028_stmt",
+        "name": "statement",
+        "prose": "Sending of diagnostic data to Microsoft must be disabled."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_office_365_proplus-rules_ex",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — rules_ex",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.office_365_proplus.rules_ex"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/office_365_proplus/rules_ex.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_office_365_proplus-O365-EX-000001",
+      "title": "Trusted Locations on the network must be disabled in Excel.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000001_stmt",
+        "name": "statement",
+        "prose": "Trusted Locations on the network must be disabled in Excel."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000002",
+      "title": "VBA Macros not digitally signed must be blocked in Excel.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000002_stmt",
+        "name": "statement",
+        "prose": "VBA Macros not digitally signed must be blocked in Excel."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000003",
+      "title": "Dynamic Data Exchange (DDE) server launch in Excel must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000003_stmt",
+        "name": "statement",
+        "prose": "Dynamic Data Exchange (DDE) server launch in Excel must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000004",
+      "title": "Dynamic Data Exchange (DDE) server lookup in Excel must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000004"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000004"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000004_stmt",
+        "name": "statement",
+        "prose": "Dynamic Data Exchange (DDE) server lookup in Excel must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000005",
+      "title": "Open/save of dBase III / IV format files must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000005"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000005"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000005_stmt",
+        "name": "statement",
+        "prose": "Open/save of dBase III / IV format files must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000006",
+      "title": "Open/save of Dif and Sylk format files must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000006"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000006"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000006_stmt",
+        "name": "statement",
+        "prose": "Open/save of Dif and Sylk format files must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000007",
+      "title": "Open/save of Excel 2 macrosheets and add-in files must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000007"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000007"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000007_stmt",
+        "name": "statement",
+        "prose": "Open/save of Excel 2 macrosheets and add-in files must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000008",
+      "title": "Open/save of Excel 2 worksheets must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000008"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000008"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000008_stmt",
+        "name": "statement",
+        "prose": "Open/save of Excel 2 worksheets must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000009",
+      "title": "Open/save of Excel 3 macrosheets and add-in files must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000009"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000009"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000009_stmt",
+        "name": "statement",
+        "prose": "Open/save of Excel 3 macrosheets and add-in files must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000010",
+      "title": "Open/save of Excel 3 worksheets must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000010_stmt",
+        "name": "statement",
+        "prose": "Open/save of Excel 3 worksheets must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000011",
+      "title": "Open/save of Excel 4 macrosheets and add-in files must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000011"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000011"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000011_stmt",
+        "name": "statement",
+        "prose": "Open/save of Excel 4 macrosheets and add-in files must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000012",
+      "title": "Open/save of Excel 4 workbooks must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000012_stmt",
+        "name": "statement",
+        "prose": "Open/save of Excel 4 workbooks must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000013",
+      "title": "Open/save of Excel 4 worksheets must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000013"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000013"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000013_stmt",
+        "name": "statement",
+        "prose": "Open/save of Excel 4 worksheets must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000014",
+      "title": "Open/save of Excel 95 workbooks must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000014_stmt",
+        "name": "statement",
+        "prose": "Open/save of Excel 95 workbooks must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000015",
+      "title": "Open/save of Excel 95-97 workbooks and templates must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000015_stmt",
+        "name": "statement",
+        "prose": "Open/save of Excel 95-97 workbooks and templates must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000016",
+      "title": "The default file block behavior must be set to not open blocked files in Excel.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000016"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000016"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000016_stmt",
+        "name": "statement",
+        "prose": "The default file block behavior must be set to not open blocked files in Excel."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000017",
+      "title": "Open/save of Web pages and Excel 2003 XML spreadsheets must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000017_stmt",
+        "name": "statement",
+        "prose": "Open/save of Web pages and Excel 2003 XML spreadsheets must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000018",
+      "title": "Extraction options must be blocked when opening corrupt Excel workbooks.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000018"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000018"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000018_stmt",
+        "name": "statement",
+        "prose": "Extraction options must be blocked when opening corrupt Excel workbooks."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000019",
+      "title": "Updating of links in Excel must be prompted and not automatic.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000019"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000019"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000019_stmt",
+        "name": "statement",
+        "prose": "Updating of links in Excel must be prompted and not automatic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000020",
+      "title": "Loading of pictures from Web pages not created in Excel must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000020_stmt",
+        "name": "statement",
+        "prose": "Loading of pictures from Web pages not created in Excel must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000021",
+      "title": "AutoRepublish in Excel must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000021"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000021"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000021_stmt",
+        "name": "statement",
+        "prose": "AutoRepublish in Excel must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000022",
+      "title": "AutoRepublish warning alert in Excel must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000022"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000022"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000022_stmt",
+        "name": "statement",
+        "prose": "AutoRepublish warning alert in Excel must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000023",
+      "title": "File extensions must be enabled to match file types in Excel.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000023"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000023"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000023_stmt",
+        "name": "statement",
+        "prose": "File extensions must be enabled to match file types in Excel."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000024",
+      "title": "Scan of encrypted macros in Excel Open XML workbooks must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000024"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000024"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000024_stmt",
+        "name": "statement",
+        "prose": "Scan of encrypted macros in Excel Open XML workbooks must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000025",
+      "title": "File validation in Excel must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000025"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000025"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000025_stmt",
+        "name": "statement",
+        "prose": "File validation in Excel must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000026",
+      "title": "WEBSERVICE Function Notification in Excel must be configured to disable all, with notifications.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000026"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000026"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000026_stmt",
+        "name": "statement",
+        "prose": "WEBSERVICE Function Notification in Excel must be configured to disable all, with notifications."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000027",
+      "title": "Macros must be blocked from running in Excel files from the Internet.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000027"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000027"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000027_stmt",
+        "name": "statement",
+        "prose": "Macros must be blocked from running in Excel files from the Internet."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000028",
+      "title": "Trust Bar notification must be enabled for unsigned application add-ins in Excel and blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000028"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000028"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000028_stmt",
+        "name": "statement",
+        "prose": "Trust Bar notification must be enabled for unsigned application add-ins in Excel and blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000029",
+      "title": "Untrusted Microsoft Query files must be blocked from opening in Excel.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000029"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000029"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000029_stmt",
+        "name": "statement",
+        "prose": "Untrusted Microsoft Query files must be blocked from opening in Excel."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000030",
+      "title": "Untrusted database files must be opened in Excel in Protected View mode.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000030_stmt",
+        "name": "statement",
+        "prose": "Untrusted database files must be opened in Excel in Protected View mode."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000031",
+      "title": "Files from Internet zone must be opened in Excel in Protected View mode.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000031"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000031"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000031_stmt",
+        "name": "statement",
+        "prose": "Files from Internet zone must be opened in Excel in Protected View mode."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000032",
+      "title": "Files from unsafe locations must be opened in Excel in Protected View mode.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000032"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000032"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000032_stmt",
+        "name": "statement",
+        "prose": "Files from unsafe locations must be opened in Excel in Protected View mode."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000033",
+      "title": "Files failing file validation must be opened in Excel in Protected view mode and disallow edits.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000033"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000033"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000033_stmt",
+        "name": "statement",
+        "prose": "Files failing file validation must be opened in Excel in Protected view mode and disallow edits."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-EX-000034",
+      "title": "File attachments from Outlook must be opened in Excel in Protected mode.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-EX-000034"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-EX-000034"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ex"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-EX-000034_stmt",
+        "name": "statement",
+        "prose": "File attachments from Outlook must be opened in Excel in Protected mode."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_office_365_proplus-rules_other",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — rules_other",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.office_365_proplus.rules_other"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/office_365_proplus/rules_other.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_office_365_proplus-O365-AC-000001",
+      "title": "Macros must be blocked from running in Access files from the Internet.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-AC-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-AC-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-AC-000001_stmt",
+        "name": "statement",
+        "prose": "Macros must be blocked from running in Access files from the Internet."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-AC-000002",
+      "title": "Trust Bar Notifications for unsigned application add-ins in Access must be disabled and blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-AC-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-AC-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-AC-000002_stmt",
+        "name": "statement",
+        "prose": "Trust Bar Notifications for unsigned application add-ins in Access must be disabled and blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-AC-000003",
+      "title": "VBA macros not digitally signed must be blocked in Access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-AC-000003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-AC-000003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-AC-000003_stmt",
+        "name": "statement",
+        "prose": "VBA macros not digitally signed must be blocked in Access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-LY-000001",
+      "title": "The SIP security mode in Lync must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-LY-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-LY-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-LY-000001_stmt",
+        "name": "statement",
+        "prose": "The SIP security mode in Lync must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-LY-000002",
+      "title": "The HTTP fallback for SIP connection in Lync must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-LY-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-LY-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-LY-000002_stmt",
+        "name": "statement",
+        "prose": "The HTTP fallback for SIP connection in Lync must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PR-000001",
+      "title": "Trusted Locations on the network must be disabled in Project.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PR-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PR-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PR-000001_stmt",
+        "name": "statement",
+        "prose": "Trusted Locations on the network must be disabled in Project."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PR-000002",
+      "title": "Project must automatically disable unsigned add-ins without informing users.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PR-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PR-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PR-000002_stmt",
+        "name": "statement",
+        "prose": "Project must automatically disable unsigned add-ins without informing users."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PR-000003",
+      "title": "VBA Macros not digitally signed must be blocked in Project.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PR-000003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PR-000003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PR-000003_stmt",
+        "name": "statement",
+        "prose": "VBA Macros not digitally signed must be blocked in Project."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PU-000001",
+      "title": "Publisher must be configured to prompt the user when another application programmatically opens a macro.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PU-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PU-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PU-000001_stmt",
+        "name": "statement",
+        "prose": "Publisher must be configured to prompt the user when another application programmatically opens a macro."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PU-000002",
+      "title": "Publisher must automatically disable unsigned add-ins without informing users.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PU-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PU-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PU-000002_stmt",
+        "name": "statement",
+        "prose": "Publisher must automatically disable unsigned add-ins without informing users."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PU-000003",
+      "title": "Publisher must disable all unsigned VBA macros.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PU-000003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PU-000003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PU-000003_stmt",
+        "name": "statement",
+        "prose": "Publisher must disable all unsigned VBA macros."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-VI-000001",
+      "title": "VBA Macros not digitally signed must be blocked in Visio.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-VI-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-VI-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-VI-000001_stmt",
+        "name": "statement",
+        "prose": "VBA Macros not digitally signed must be blocked in Visio."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-VI-000002",
+      "title": "Trusted Locations on the network must be disabled in Visio.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-VI-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-VI-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-VI-000002_stmt",
+        "name": "statement",
+        "prose": "Trusted Locations on the network must be disabled in Visio."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-VI-000003",
+      "title": "Visio must automatically disable unsigned add-ins without informing users.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-VI-000003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-VI-000003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-VI-000003_stmt",
+        "name": "statement",
+        "prose": "Visio must automatically disable unsigned add-ins without informing users."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-VI-000004",
+      "title": "Visio 2000-2002 Binary Drawings, Templates and Stencils must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-VI-000004"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-VI-000004"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-VI-000004_stmt",
+        "name": "statement",
+        "prose": "Visio 2000-2002 Binary Drawings, Templates and Stencils must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-VI-000005",
+      "title": "Visio 2003-2010 Binary Drawings, Templates and Stencils must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-VI-000005"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-VI-000005"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-VI-000005_stmt",
+        "name": "statement",
+        "prose": "Visio 2003-2010 Binary Drawings, Templates and Stencils must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-VI-000006",
+      "title": "Visio 5.0 or earlier Binary Drawings, Templates and Stencils must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-VI-000006"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-VI-000006"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-VI-000006_stmt",
+        "name": "statement",
+        "prose": "Visio 5.0 or earlier Binary Drawings, Templates and Stencils must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-VI-000007",
+      "title": "Macros must be blocked from running in Visio files from the Internet.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-VI-000007"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-VI-000007"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_other"
+       }
+      ],
+      "links": [
+       {
+        "href": "#1b0e58b7-8701-50ca-8d67-510754dd3d04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-VI-000007_stmt",
+        "name": "statement",
+        "prose": "Macros must be blocked from running in Visio files from the Internet."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_office_365_proplus-rules_ou",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — rules_ou",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.office_365_proplus.rules_ou"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/office_365_proplus/rules_ou.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_office_365_proplus-O365-OU-000001",
+      "title": "The Exchange client authentication with Exchange servers must be enabled to use Kerberos Password Authentication.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000001_stmt",
+        "name": "statement",
+        "prose": "The Exchange client authentication with Exchange servers must be enabled to use Kerberos Password Authentication."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000002",
+      "title": "Outlook must use remote procedure call (RPC) encryption to communicate with Microsoft Exchange servers.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000002_stmt",
+        "name": "statement",
+        "prose": "Outlook must use remote procedure call (RPC) encryption to communicate with Microsoft Exchange servers."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000003",
+      "title": "Scripts associated with public folders must be prevented from execution in Outlook.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000003_stmt",
+        "name": "statement",
+        "prose": "Scripts associated with public folders must be prevented from execution in Outlook."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000004",
+      "title": "Scripts associated with shared folders must be prevented from execution in Outlook.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000004"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000004"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000004_stmt",
+        "name": "statement",
+        "prose": "Scripts associated with shared folders must be prevented from execution in Outlook."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000005",
+      "title": "Files dragged from an Outlook e-mail to the file system must be created in ANSI format.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000005"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000005"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000005_stmt",
+        "name": "statement",
+        "prose": "Files dragged from an Outlook e-mail to the file system must be created in ANSI format."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000006",
+      "title": "The junk email protection level must be set to No Automatic Filtering.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000006"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000006"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000006_stmt",
+        "name": "statement",
+        "prose": "The junk email protection level must be set to No Automatic Filtering."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000007",
+      "title": "Active X One-Off forms must only be enabled to load with Outlook Controls.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000007"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000007"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000007_stmt",
+        "name": "statement",
+        "prose": "Active X One-Off forms must only be enabled to load with Outlook Controls."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000008",
+      "title": "Outlook must be configured to prevent users overriding attachment security settings.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000008"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000008"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000008_stmt",
+        "name": "statement",
+        "prose": "Outlook must be configured to prevent users overriding attachment security settings."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000009",
+      "title": "Internet must not be included in Safe Zone for picture download in Outlook.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000009"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000009"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000009_stmt",
+        "name": "statement",
+        "prose": "Internet must not be included in Safe Zone for picture download in Outlook."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000010",
+      "title": "The Publish to Global Address List (GAL) button must be disabled in Outlook.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000010_stmt",
+        "name": "statement",
+        "prose": "The Publish to Global Address List (GAL) button must be disabled in Outlook."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000011",
+      "title": "The minimum encryption key length in Outlook must be at least 168.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000011"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000011"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000011_stmt",
+        "name": "statement",
+        "prose": "The minimum encryption key length in Outlook must be at least 168."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000012",
+      "title": "The warning about invalid digital signatures must be enabled to warn Outlook users.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000012_stmt",
+        "name": "statement",
+        "prose": "The warning about invalid digital signatures must be enabled to warn Outlook users."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000013",
+      "title": "Outlook must be configured to allow retrieving of Certificate Revocation Lists (CRLs) always when online.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000013"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000013"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000013_stmt",
+        "name": "statement",
+        "prose": "Outlook must be configured to allow retrieving of Certificate Revocation Lists (CRLs) always when online."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000014",
+      "title": "The Outlook Security Mode must be enabled to always use the Outlook Security Group Policy.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000014_stmt",
+        "name": "statement",
+        "prose": "The Outlook Security Mode must be enabled to always use the Outlook Security Group Policy."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000015",
+      "title": "The ability to demote attachments from Level 2 to Level 1 must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000015_stmt",
+        "name": "statement",
+        "prose": "The ability to demote attachments from Level 2 to Level 1 must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000016",
+      "title": "The display of Level 1 attachments must be disabled in Outlook.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000016"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000016"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000016_stmt",
+        "name": "statement",
+        "prose": "The display of Level 1 attachments must be disabled in Outlook."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000017",
+      "title": "Level 1 file attachments must be blocked from being delivered.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000017_stmt",
+        "name": "statement",
+        "prose": "Level 1 file attachments must be blocked from being delivered."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000018",
+      "title": "Level 2 file attachments must be blocked from being delivered.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000018"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000018"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000018_stmt",
+        "name": "statement",
+        "prose": "Level 2 file attachments must be blocked from being delivered."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000019",
+      "title": "Outlook must be configured to not run scripts in forms in which the script and the layout are contained within the message.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000019"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000019"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000019_stmt",
+        "name": "statement",
+        "prose": "Outlook must be configured to not run scripts in forms in which the script and the layout are contained within the message."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000020",
+      "title": "When a custom action is executed that uses the Outlook object model, Outlook must automatically deny it.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000020_stmt",
+        "name": "statement",
+        "prose": "When a custom action is executed that uses the Outlook object model, Outlook must automatically deny it."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000021",
+      "title": "When an untrusted program attempts to programmatically access an Address Book using the Outlook object model, Outlook must automatically deny it.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000021"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000021"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000021_stmt",
+        "name": "statement",
+        "prose": "When an untrusted program attempts to programmatically access an Address Book using the Outlook object model, Outlook must automatically deny it."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000022",
+      "title": "When a user designs a custom form in Outlook and attempts to bind an Address Information field to a combination or formula custom field, Outlook must automatically deny it.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000022"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000022"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000022_stmt",
+        "name": "statement",
+        "prose": "When a user designs a custom form in Outlook and attempts to bind an Address Information field to a combination or formula custom field, Outlook must automatically deny it."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000023",
+      "title": "When an untrusted program attempts to use the Save As command to programmatically save an item, Outlook must automatically deny it.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000023"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000023"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000023_stmt",
+        "name": "statement",
+        "prose": "When an untrusted program attempts to use the Save As command to programmatically save an item, Outlook must automatically deny it."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000024",
+      "title": "When an untrusted program attempts to gain access to a recipient field, such as the, To: field, using the Outlook object model, Outlook must automatically deny it.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000024"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000024"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000024_stmt",
+        "name": "statement",
+        "prose": "When an untrusted program attempts to gain access to a recipient field, such as the, To: field, using the Outlook object model, Outlook must automatically deny it."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000025",
+      "title": "When an untrusted program attempts to programmatically send e-mail in Outlook using the Response method of a task or meeting request, Outlook must automatically deny it.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000025"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000025"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000025_stmt",
+        "name": "statement",
+        "prose": "When an untrusted program attempts to programmatically send e-mail in Outlook using the Response method of a task or meeting request, Outlook must automatically deny it."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000026",
+      "title": "When an untrusted program attempts to send e-mail programmatically using the Outlook object model, Outlook must automatically deny it.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000026"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000026"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000026_stmt",
+        "name": "statement",
+        "prose": "When an untrusted program attempts to send e-mail programmatically using the Outlook object model, Outlook must automatically deny it."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000027",
+      "title": "Outlook must be configured to not allow hyperlinks in suspected phishing messages.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000027"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000027"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000027_stmt",
+        "name": "statement",
+        "prose": "Outlook must be configured to not allow hyperlinks in suspected phishing messages."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-OU-000028",
+      "title": "The Security Level for macros in Outlook must be configured to Warn for signed and disable unsigned.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-OU-000028"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-OU-000028"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_ou"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b2b83b7-91ca-5175-9d24-7760f500b309",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-OU-000028_stmt",
+        "name": "statement",
+        "prose": "The Security Level for macros in Outlook must be configured to Warn for signed and disable unsigned."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_office_365_proplus-rules_pt",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — rules_pt",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.office_365_proplus.rules_pt"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/office_365_proplus/rules_pt.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_office_365_proplus-O365-PT-000001",
+      "title": "VBA Macros not digitally signed must be blocked in PowerPoint.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PT-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PT-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_pt"
+       }
+      ],
+      "links": [
+       {
+        "href": "#945bf326-3cfc-5dbe-aeb2-e9094584181b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PT-000001_stmt",
+        "name": "statement",
+        "prose": "VBA Macros not digitally signed must be blocked in PowerPoint."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PT-000002",
+      "title": "The ability to run programs from PowerPoint must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PT-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PT-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_pt"
+       }
+      ],
+      "links": [
+       {
+        "href": "#945bf326-3cfc-5dbe-aeb2-e9094584181b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PT-000002_stmt",
+        "name": "statement",
+        "prose": "The ability to run programs from PowerPoint must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PT-000003",
+      "title": "Open/Save of PowerPoint 97-2003 presentations, shows, templates, and add-in files must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PT-000003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PT-000003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_pt"
+       }
+      ],
+      "links": [
+       {
+        "href": "#945bf326-3cfc-5dbe-aeb2-e9094584181b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PT-000003_stmt",
+        "name": "statement",
+        "prose": "Open/Save of PowerPoint 97-2003 presentations, shows, templates, and add-in files must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PT-000004",
+      "title": "The default file block behavior must be set to not open blocked files in PowerPoint.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PT-000004"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PT-000004"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_pt"
+       }
+      ],
+      "links": [
+       {
+        "href": "#945bf326-3cfc-5dbe-aeb2-e9094584181b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PT-000004_stmt",
+        "name": "statement",
+        "prose": "The default file block behavior must be set to not open blocked files in PowerPoint."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PT-000005",
+      "title": "Encrypted macros in PowerPoint Open XML presentations must be scanned.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PT-000005"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PT-000005"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_pt"
+       }
+      ],
+      "links": [
+       {
+        "href": "#945bf326-3cfc-5dbe-aeb2-e9094584181b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PT-000005_stmt",
+        "name": "statement",
+        "prose": "Encrypted macros in PowerPoint Open XML presentations must be scanned."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PT-000006",
+      "title": "File validation in PowerPoint must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PT-000006"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PT-000006"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_pt"
+       }
+      ],
+      "links": [
+       {
+        "href": "#945bf326-3cfc-5dbe-aeb2-e9094584181b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PT-000006_stmt",
+        "name": "statement",
+        "prose": "File validation in PowerPoint must be enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PT-000007",
+      "title": "Macros from the Internet must be blocked from running in PowerPoint.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PT-000007"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PT-000007"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_pt"
+       }
+      ],
+      "links": [
+       {
+        "href": "#945bf326-3cfc-5dbe-aeb2-e9094584181b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PT-000007_stmt",
+        "name": "statement",
+        "prose": "Macros from the Internet must be blocked from running in PowerPoint."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PT-000008",
+      "title": "Unsigned add-ins in PowerPoint must be blocked with no Trust Bar Notification to the user.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PT-000008"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PT-000008"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_pt"
+       }
+      ],
+      "links": [
+       {
+        "href": "#945bf326-3cfc-5dbe-aeb2-e9094584181b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PT-000008_stmt",
+        "name": "statement",
+        "prose": "Unsigned add-ins in PowerPoint must be blocked with no Trust Bar Notification to the user."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PT-000009",
+      "title": "Files downloaded from the Internet must be opened in Protected view in PowerPoint.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PT-000009"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PT-000009"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_pt"
+       }
+      ],
+      "links": [
+       {
+        "href": "#945bf326-3cfc-5dbe-aeb2-e9094584181b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PT-000009_stmt",
+        "name": "statement",
+        "prose": "Files downloaded from the Internet must be opened in Protected view in PowerPoint."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PT-000010",
+      "title": "PowerPoint attachments opened from Outlook must be in Protected View.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PT-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PT-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_pt"
+       }
+      ],
+      "links": [
+       {
+        "href": "#945bf326-3cfc-5dbe-aeb2-e9094584181b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PT-000010_stmt",
+        "name": "statement",
+        "prose": "PowerPoint attachments opened from Outlook must be in Protected View."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PT-000011",
+      "title": "Files in unsafe locations must be opened in Protected view in PowerPoint.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PT-000011"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PT-000011"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_pt"
+       }
+      ],
+      "links": [
+       {
+        "href": "#945bf326-3cfc-5dbe-aeb2-e9094584181b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PT-000011_stmt",
+        "name": "statement",
+        "prose": "Files in unsafe locations must be opened in Protected view in PowerPoint."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PT-000012",
+      "title": "If file validation fails, files must be opened in Protected view in PowerPoint with ability to edit disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PT-000012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PT-000012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_pt"
+       }
+      ],
+      "links": [
+       {
+        "href": "#945bf326-3cfc-5dbe-aeb2-e9094584181b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PT-000012_stmt",
+        "name": "statement",
+        "prose": "If file validation fails, files must be opened in Protected view in PowerPoint with ability to edit disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-PT-000013",
+      "title": "The use of network locations must be ignored in PowerPoint.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-PT-000013"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-PT-000013"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_pt"
+       }
+      ],
+      "links": [
+       {
+        "href": "#945bf326-3cfc-5dbe-aeb2-e9094584181b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-PT-000013_stmt",
+        "name": "statement",
+        "prose": "The use of network locations must be ignored in PowerPoint."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_office_365_proplus-rules_wd",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — rules_wd",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.office_365_proplus.rules_wd"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/office_365_proplus/rules_wd.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_office_365_proplus-O365-WD-000001",
+      "title": "Word must automatically disable unsigned add-ins without informing users.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000001_stmt",
+        "name": "statement",
+        "prose": "Word must automatically disable unsigned add-ins without informing users."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000002",
+      "title": "In Word, encrypted macros must be scanned.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000002"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000002"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000002_stmt",
+        "name": "statement",
+        "prose": "In Word, encrypted macros must be scanned."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000003",
+      "title": "Files downloaded from the Internet must be opened in Protected view in Word.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000003_stmt",
+        "name": "statement",
+        "prose": "Files downloaded from the Internet must be opened in Protected view in Word."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000004",
+      "title": "Files located in unsafe locations must be opened in Protected view in Word.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000004"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000004"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000004_stmt",
+        "name": "statement",
+        "prose": "Files located in unsafe locations must be opened in Protected view in Word."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000005",
+      "title": "If file validation fails, files must be opened in Protected view in Word with ability to edit disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000005"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000005"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000005_stmt",
+        "name": "statement",
+        "prose": "If file validation fails, files must be opened in Protected view in Word with ability to edit disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000006",
+      "title": "Word attachments opened from Outlook must be in Protected View.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000006"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000006"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000006_stmt",
+        "name": "statement",
+        "prose": "Word attachments opened from Outlook must be in Protected View."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000007",
+      "title": "The default file block behavior must be set to not open blocked files in Word.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000007"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000007"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000007_stmt",
+        "name": "statement",
+        "prose": "The default file block behavior must be set to not open blocked files in Word."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000008",
+      "title": "Open/Save of Word 2 and earlier binary documents and templates must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000008"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000008"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000008_stmt",
+        "name": "statement",
+        "prose": "Open/Save of Word 2 and earlier binary documents and templates must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000009",
+      "title": "Open/Save of Word 2000 binary documents and templates must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000009"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000009"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000009_stmt",
+        "name": "statement",
+        "prose": "Open/Save of Word 2000 binary documents and templates must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000010",
+      "title": "Open/Save of Word 2003 binary documents and templates must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000010_stmt",
+        "name": "statement",
+        "prose": "Open/Save of Word 2003 binary documents and templates must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000011",
+      "title": "Open/Save of Word 2007 and later binary documents and templates must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000011"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000011"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000011_stmt",
+        "name": "statement",
+        "prose": "Open/Save of Word 2007 and later binary documents and templates must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000012",
+      "title": "Open/Save of Word 6.0 binary documents and templates must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000012_stmt",
+        "name": "statement",
+        "prose": "Open/Save of Word 6.0 binary documents and templates must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000013",
+      "title": "Open/Save of Word 95 binary documents and templates must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000013"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000013"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000013_stmt",
+        "name": "statement",
+        "prose": "Open/Save of Word 95 binary documents and templates must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000014",
+      "title": "Open/Save of Word 97 binary documents and templates must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000014_stmt",
+        "name": "statement",
+        "prose": "Open/Save of Word 97 binary documents and templates must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000015",
+      "title": "Open/Save of Word XP binary documents and templates must be blocked.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000015_stmt",
+        "name": "statement",
+        "prose": "Open/Save of Word XP binary documents and templates must be blocked."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000016",
+      "title": "In Word, macros must be blocked from running, even if Enable all macros is selected in the Macro Settings section of the Trust Center.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000016"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000016"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000016_stmt",
+        "name": "statement",
+        "prose": "In Word, macros must be blocked from running, even if Enable all macros is selected in the Macro Settings section of the Trust Center."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000017",
+      "title": "Trusted Locations on the network must be disabled in Word.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000017"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000017"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000017_stmt",
+        "name": "statement",
+        "prose": "Trusted Locations on the network must be disabled in Word."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000018",
+      "title": "VBA Macros not digitally signed must be blocked in Word.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000018"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000018"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000018_stmt",
+        "name": "statement",
+        "prose": "VBA Macros not digitally signed must be blocked in Word."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-O365-WD-000019",
+      "title": "File validation in Word must be enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "O365-WD-000019"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O365-WD-000019"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus.rules_wd"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c4f848a5-0d18-5aad-8539-714d393d0657",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-O365-WD-000019_stmt",
+        "name": "statement",
+        "prose": "File validation in Word must be enabled."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_office_365_proplus-stig_office_365_proplus_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.office_365_proplus"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/office_365_proplus/stig_office_365_proplus_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_office_365_proplus-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/office_365_proplus/stig_office_365_proplus_complete.rego (package stig.office_365_proplus); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus"
+       }
+      ],
+      "links": [
+       {
+        "href": "#761556f1-9afc-5f14-b612-c7e0388ce9f5",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/office_365_proplus/stig_office_365_proplus_complete.rego (package stig.office_365_proplus); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_office_365_proplus-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/office_365_proplus/stig_office_365_proplus_complete.rego (package stig.office_365_proplus); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.office_365_proplus"
+       }
+      ],
+      "links": [
+       {
+        "href": "#761556f1-9afc-5f14-b612-c7e0388ce9f5",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_office_365_proplus-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/office_365_proplus/stig_office_365_proplus_complete.rego (package stig.office_365_proplus); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "bfd48be6-5f4c-5297-a733-13f65fdad448",
+     "title": "DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — rules_co",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.office_365_proplus.rules_co"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/office_365_proplus/rules_co.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "e1be1f7c-c5da-527c-aed7-5e5761b3b904",
+     "title": "DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — rules_ex",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.office_365_proplus.rules_ex"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/office_365_proplus/rules_ex.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "1b0e58b7-8701-50ca-8d67-510754dd3d04",
+     "title": "DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — rules_other",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.office_365_proplus.rules_other"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/office_365_proplus/rules_other.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "9b2b83b7-91ca-5175-9d24-7760f500b309",
+     "title": "DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — rules_ou",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.office_365_proplus.rules_ou"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/office_365_proplus/rules_ou.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "945bf326-3cfc-5dbe-aeb2-e9094584181b",
+     "title": "DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — rules_pt",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.office_365_proplus.rules_pt"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/office_365_proplus/rules_pt.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "c4f848a5-0d18-5aad-8539-714d393d0657",
+     "title": "DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — rules_wd",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.office_365_proplus.rules_wd"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/office_365_proplus/rules_wd.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "761556f1-9afc-5f14-b612-c7e0388ce9f5",
+     "title": "DISA STIG — Microsoft Office 365 ProPlus Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.office_365_proplus"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/office_365_proplus/stig_office_365_proplus_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

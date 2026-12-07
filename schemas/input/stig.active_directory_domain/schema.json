@@ -1,0 +1,1302 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.active_directory_domain/schema.json",
+ "title": "Input facts for stig.active_directory_domain",
+ "description": "Facts the module in benchmarks/stig/active_directory_domain/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.active_directory_domain",
+ "x-entrypoint": "data.stig.active_directory_domain.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/active_directory_domain/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.active_directory_domain_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "ad": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "computers_without_laps": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
+    },
+    "designations": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "availability_categorization": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "moderate"
+       ]
+      },
+      "availability_exclusion": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "breakglass"
+        ]
+       },
+       "examples": [
+        [
+         "breakglass"
+        ]
+       ]
+      },
+      "dcs_span_enclaves": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "documented_members": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "Group Policy Creator Owners": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "da-admin"
+          ]
+         },
+         "examples": [
+          [
+           "da-admin"
+          ]
+         ]
+        },
+        "Incoming Forest Trust Builders": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+         },
+         "examples": [
+          []
+         ]
+        }
+       },
+       "additionalProperties": {
+        "description": "Read in core.rego."
+       },
+       "x-variable-key": "<g>"
+      },
+      "member_server_admin_groups": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Member Server Admins"
+        ]
+       },
+       "examples": [
+        [
+         "Member Server Admins"
+        ]
+       ]
+      },
+      "public_facing_servers_present": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "same_org_forest_domains": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      },
+      "service_accounts": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      },
+      "vpn_used_between_enclaves": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "workstation_admin_groups": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Workstation Admins"
+        ]
+       },
+       "examples": [
+        [
+         "Workstation Admins"
+        ]
+       ]
+      }
+     }
+    },
+    "domain": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "dns_root": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "example.com"
+       ]
+      },
+      "domain_mode": {
+       "description": "Read in core.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "Windows2016Domain"
+       ]
+      },
+      "expire_ntlm_secrets_on_smart_card": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "domain_controllers": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "is_read_only": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         false
+        ]
+       },
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "dc01"
+        ]
+       }
+      }
+     }
+    },
+    "forest_domains": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "example.com"
+      ]
+     },
+     "examples": [
+      [
+       "example.com"
+      ]
+     ]
+    },
+    "groups": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "Account Operators": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      },
+      "Administrators": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "account_not_delegated": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "domain": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "example.com"
+          ]
+         },
+         "name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "ea-admin"
+          ]
+         },
+         "object_class": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "user"
+          ]
+         },
+         "sam_account_name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "ea-admin"
+          ]
+         },
+         "sid": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "S-1-5-21-1-2-3-1101"
+          ]
+         }
+        }
+       }
+      },
+      "Backup Operators": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      },
+      "Domain Admins": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "account_not_delegated": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "domain": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "example.com"
+          ]
+         },
+         "name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "da-admin"
+          ]
+         },
+         "object_class": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "user"
+          ]
+         },
+         "sam_account_name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "da-admin"
+          ]
+         },
+         "sid": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "S-1-5-21-1-2-3-1102"
+          ]
+         }
+        }
+       }
+      },
+      "Enterprise Admins": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "account_not_delegated": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "domain": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "example.com"
+          ]
+         },
+         "name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "ea-admin"
+          ]
+         },
+         "object_class": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "user"
+          ]
+         },
+         "sam_account_name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "ea-admin"
+          ]
+         },
+         "sid": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "S-1-5-21-1-2-3-1101"
+          ]
+         }
+        }
+       }
+      },
+      "Group Policy Creator Owners": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "account_not_delegated": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "domain": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "example.com"
+          ]
+         },
+         "name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "da-admin"
+          ]
+         },
+         "object_class": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "user"
+          ]
+         },
+         "sam_account_name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "da-admin"
+          ]
+         },
+         "sid": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "S-1-5-21-1-2-3-1102"
+          ]
+         }
+        }
+       }
+      },
+      "Incoming Forest Trust Builders": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      },
+      "Member Server Admins": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "account_not_delegated": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "domain": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "example.com"
+          ]
+         },
+         "name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "srv-admin"
+          ]
+         },
+         "object_class": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "user"
+          ]
+         },
+         "sam_account_name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "srv-admin"
+          ]
+         },
+         "sid": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "S-1-5-21-1-2-3-1103"
+          ]
+         }
+        }
+       }
+      },
+      "Pre-Windows 2000 Compatible Access": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "domain": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "example.com"
+          ]
+         },
+         "name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "Authenticated Users"
+          ]
+         },
+         "object_class": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "foreignSecurityPrincipal"
+          ]
+         },
+         "sam_account_name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "Authenticated Users"
+          ]
+         },
+         "sid": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "S-1-5-11"
+          ]
+         }
+        }
+       }
+      },
+      "Print Operators": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      },
+      "Protected Users": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "account_not_delegated": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "domain": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "example.com"
+          ]
+         },
+         "name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "ea-admin"
+          ]
+         },
+         "object_class": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "user"
+          ]
+         },
+         "sam_account_name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "ea-admin"
+          ]
+         },
+         "sid": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "S-1-5-21-1-2-3-1101"
+          ]
+         }
+        }
+       }
+      },
+      "Schema Admins": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      },
+      "Server Operators": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      },
+      "Workstation Admins": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "account_not_delegated": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "domain": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "example.com"
+          ]
+         },
+         "name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "wks-admin"
+          ]
+         },
+         "object_class": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "user"
+          ]
+         },
+         "sam_account_name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "wks-admin"
+          ]
+         },
+         "sid": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "S-1-5-21-1-2-3-1104"
+          ]
+         }
+        }
+       }
+      }
+     },
+     "additionalProperties": {
+      "description": "Read in core.rego."
+     },
+     "x-variable-key": "<g>"
+    },
+    "host_is_domain_controller": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "site_links": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "A-B"
+        ]
+       },
+       "replication_available_daily": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "replication_frequency_minutes": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         180
+        ]
+       }
+      }
+     }
+    },
+    "sites": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Site-A"
+        ]
+       }
+      }
+     }
+    },
+    "trusts": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "direction": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "BiDirectional"
+        ]
+       },
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "partner.example.net"
+        ]
+       },
+       "selective_authentication": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "sid_filtering_enabled": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "sid_history_disabled": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "trust_type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Forest"
+        ]
+       }
+      }
+     }
+    },
+    "unconstrained_delegation_computers": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
+    }
+   }
+  },
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "ad_backed_up_per_availability": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "admin_account_usage_monitored": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "contingency_plan_includes_ad_hierarchy": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "cpcon_trust_procedures_evaluated": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "cross_enclave_directory_traffic_vpn": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "cross_enclave_vpn_traffic_ids_visible": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "dc_internet_access_blocked": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "delegated_authority_accounts_listed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "dsrm_passwords_changed_annually": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "ea_da_separate_smart_cards": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "local_account_remote_logon_monitored": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "local_admin_passwords_unique_other_process": {
+     "description": "Read in core.rego."
+    },
+    "non_dow_trusts_daa_approved": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "public_facing_servers_separate_admin_accounts": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "remote_desktop_logon_monitored": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "rodc_complies_with_directory_requirements": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "smartcard_nt_hash_rotated_60_days": {
+     "description": "Read in core.rego."
+    },
+    "trusts_documented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "trusts_need_to_know_documented": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "trusts_same_classification_or_cds": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "audit_policy": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "Kerberos Authentication Service": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "Success and Failure"
+     ]
+    },
+    "Kerberos Service Ticket Operations": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "Success and Failure"
+     ]
+    }
+   }
+  },
+  "collection_status": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "computers_without_laps": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "domain_controllers": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "sites": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "trusts": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    },
+    "unconstrained_delegation": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_active_directory_domain_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "ad",
+  "ad.computers_without_laps",
+  "ad.designations",
+  "ad.designations.availability_categorization",
+  "ad.designations.availability_exclusion",
+  "ad.designations.dcs_span_enclaves",
+  "ad.designations.documented_members",
+  "ad.designations.documented_members[\"Group Policy Creator Owners\"]",
+  "ad.designations.documented_members[\"Incoming Forest Trust Builders\"]",
+  "ad.designations.member_server_admin_groups",
+  "ad.designations.public_facing_servers_present",
+  "ad.designations.same_org_forest_domains",
+  "ad.designations.service_accounts",
+  "ad.designations.vpn_used_between_enclaves",
+  "ad.designations.workstation_admin_groups",
+  "ad.domain",
+  "ad.domain.dns_root",
+  "ad.domain.domain_mode",
+  "ad.domain.expire_ntlm_secrets_on_smart_card",
+  "ad.domain_controllers",
+  "ad.domain_controllers[].is_read_only",
+  "ad.domain_controllers[].name",
+  "ad.forest_domains",
+  "ad.groups",
+  "ad.groups.Administrators",
+  "ad.groups.Administrators[].account_not_delegated",
+  "ad.groups.Administrators[].domain",
+  "ad.groups.Administrators[].name",
+  "ad.groups.Administrators[].object_class",
+  "ad.groups.Administrators[].sam_account_name",
+  "ad.groups.Administrators[].sid",
+  "ad.groups[\"Account Operators\"]",
+  "ad.groups[\"Backup Operators\"]",
+  "ad.groups[\"Domain Admins\"]",
+  "ad.groups[\"Domain Admins\"][].account_not_delegated",
+  "ad.groups[\"Domain Admins\"][].domain",
+  "ad.groups[\"Domain Admins\"][].name",
+  "ad.groups[\"Domain Admins\"][].object_class",
+  "ad.groups[\"Domain Admins\"][].sam_account_name",
+  "ad.groups[\"Domain Admins\"][].sid",
+  "ad.groups[\"Enterprise Admins\"]",
+  "ad.groups[\"Enterprise Admins\"][].account_not_delegated",
+  "ad.groups[\"Enterprise Admins\"][].domain",
+  "ad.groups[\"Enterprise Admins\"][].name",
+  "ad.groups[\"Enterprise Admins\"][].object_class",
+  "ad.groups[\"Enterprise Admins\"][].sam_account_name",
+  "ad.groups[\"Enterprise Admins\"][].sid",
+  "ad.groups[\"Group Policy Creator Owners\"]",
+  "ad.groups[\"Group Policy Creator Owners\"][].account_not_delegated",
+  "ad.groups[\"Group Policy Creator Owners\"][].domain",
+  "ad.groups[\"Group Policy Creator Owners\"][].name",
+  "ad.groups[\"Group Policy Creator Owners\"][].object_class",
+  "ad.groups[\"Group Policy Creator Owners\"][].sam_account_name",
+  "ad.groups[\"Group Policy Creator Owners\"][].sid",
+  "ad.groups[\"Incoming Forest Trust Builders\"]",
+  "ad.groups[\"Member Server Admins\"]",
+  "ad.groups[\"Member Server Admins\"][].account_not_delegated",
+  "ad.groups[\"Member Server Admins\"][].domain",
+  "ad.groups[\"Member Server Admins\"][].name",
+  "ad.groups[\"Member Server Admins\"][].object_class",
+  "ad.groups[\"Member Server Admins\"][].sam_account_name",
+  "ad.groups[\"Member Server Admins\"][].sid",
+  "ad.groups[\"Pre-Windows 2000 Compatible Access\"]",
+  "ad.groups[\"Pre-Windows 2000 Compatible Access\"][].domain",
+  "ad.groups[\"Pre-Windows 2000 Compatible Access\"][].name",
+  "ad.groups[\"Pre-Windows 2000 Compatible Access\"][].object_class",
+  "ad.groups[\"Pre-Windows 2000 Compatible Access\"][].sam_account_name",
+  "ad.groups[\"Pre-Windows 2000 Compatible Access\"][].sid",
+  "ad.groups[\"Print Operators\"]",
+  "ad.groups[\"Protected Users\"]",
+  "ad.groups[\"Protected Users\"][].account_not_delegated",
+  "ad.groups[\"Protected Users\"][].domain",
+  "ad.groups[\"Protected Users\"][].name",
+  "ad.groups[\"Protected Users\"][].object_class",
+  "ad.groups[\"Protected Users\"][].sam_account_name",
+  "ad.groups[\"Protected Users\"][].sid",
+  "ad.groups[\"Schema Admins\"]",
+  "ad.groups[\"Server Operators\"]",
+  "ad.groups[\"Workstation Admins\"]",
+  "ad.groups[\"Workstation Admins\"][].account_not_delegated",
+  "ad.groups[\"Workstation Admins\"][].domain",
+  "ad.groups[\"Workstation Admins\"][].name",
+  "ad.groups[\"Workstation Admins\"][].object_class",
+  "ad.groups[\"Workstation Admins\"][].sam_account_name",
+  "ad.groups[\"Workstation Admins\"][].sid",
+  "ad.host_is_domain_controller",
+  "ad.site_links",
+  "ad.site_links[].name",
+  "ad.site_links[].replication_available_daily",
+  "ad.site_links[].replication_frequency_minutes",
+  "ad.sites",
+  "ad.sites[].name",
+  "ad.trusts",
+  "ad.trusts[].direction",
+  "ad.trusts[].name",
+  "ad.trusts[].selective_authentication",
+  "ad.trusts[].sid_filtering_enabled",
+  "ad.trusts[].sid_history_disabled",
+  "ad.trusts[].trust_type",
+  "ad.unconstrained_delegation_computers",
+  "attest",
+  "attest.ad_backed_up_per_availability",
+  "attest.admin_account_usage_monitored",
+  "attest.contingency_plan_includes_ad_hierarchy",
+  "attest.cpcon_trust_procedures_evaluated",
+  "attest.cross_enclave_directory_traffic_vpn",
+  "attest.cross_enclave_vpn_traffic_ids_visible",
+  "attest.dc_internet_access_blocked",
+  "attest.delegated_authority_accounts_listed",
+  "attest.dsrm_passwords_changed_annually",
+  "attest.ea_da_separate_smart_cards",
+  "attest.local_account_remote_logon_monitored",
+  "attest.local_admin_passwords_unique_other_process",
+  "attest.non_dow_trusts_daa_approved",
+  "attest.public_facing_servers_separate_admin_accounts",
+  "attest.remote_desktop_logon_monitored",
+  "attest.rodc_complies_with_directory_requirements",
+  "attest.smartcard_nt_hash_rotated_60_days",
+  "attest.trusts_documented",
+  "attest.trusts_need_to_know_documented",
+  "attest.trusts_same_classification_or_cds",
+  "audit_policy",
+  "audit_policy[\"Kerberos Authentication Service\"]",
+  "audit_policy[\"Kerberos Service Ticket Operations\"]",
+  "collection_status",
+  "collection_status.computers_without_laps",
+  "collection_status.domain_controllers",
+  "collection_status.sites",
+  "collection_status.trusts",
+  "collection_status.unconstrained_delegation",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

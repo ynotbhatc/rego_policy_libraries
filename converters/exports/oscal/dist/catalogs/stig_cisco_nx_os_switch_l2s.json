@@ -1,0 +1,926 @@
+{
+ "catalog": {
+  "uuid": "0615afb1-d2c3-5966-b150-1e30c7cd52ac",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_cisco_nx_os_switch_l2s (DISA STIG — Cisco NX OS Switch L2S Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_cisco_nx_os_switch_l2s"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_cisco_nx_os_switch_l2s-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Cisco NX OS Switch L2S Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.cisco_nx_os_switch_l2s.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/cisco_nx_os_switch_l2s/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000020",
+      "title": "The Cisco switch must uniquely identify all network-connected endpoint devices before establishing any connection.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000020_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must uniquely identify all network-connected endpoint devices before establishing any connection."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000030",
+      "title": "The Cisco switch must authenticate all VLAN Trunk Protocol (VTP) messages with a hash function using the most secured cryptographic algorithm available.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000030"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000030"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000030_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must authenticate all VLAN Trunk Protocol (VTP) messages with a hash function using the most secured cryptographic algorithm available."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000060",
+      "title": "The Cisco switch must be configured for authorized users to select a user session to capture.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000060_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured for authorized users to select a user session to capture."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000070",
+      "title": "The Cisco switch must be configured for authorized users to remotely view, in real time, all content related to an established user session from a component separate from The Cisco switch.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000070_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must be configured for authorized users to remotely view, in real time, all content related to an established user session from a component separate from The Cisco switch."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000080",
+      "title": "The Cisco switch must authenticate all endpoint devices before establishing any connection.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000080_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must authenticate all endpoint devices before establishing any connection."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000090",
+      "title": "The Cisco switch must have Root Guard enabled on all switch ports connecting to access layer switches and hosts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000090_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must have Root Guard enabled on all switch ports connecting to access layer switches and hosts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000100",
+      "title": "The Cisco switch must have BPDU Guard enabled on all user-facing or untrusted access switch ports.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000100_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must have BPDU Guard enabled on all user-facing or untrusted access switch ports."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000110",
+      "title": "The Cisco switch must have STP Loop Guard enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000110_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must have STP Loop Guard enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000120",
+      "title": "The Cisco switch must have Unknown Unicast Flood Blocking (UUFB) enabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000120_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must have Unknown Unicast Flood Blocking (UUFB) enabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000130",
+      "title": "The Cisco switch must have DHCP snooping for all user VLANs to validate DHCP messages from untrusted sources.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000130_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must have DHCP snooping for all user VLANs to validate DHCP messages from untrusted sources."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000140",
+      "title": "The Cisco switch must have IP Source Guard enabled on all user-facing or untrusted access switch ports.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000140_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must have IP Source Guard enabled on all user-facing or untrusted access switch ports."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000150",
+      "title": "The Cisco switch must have Dynamic Address Resolution Protocol (ARP) Inspection (DAI) enabled on all user VLANs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000150_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must have Dynamic Address Resolution Protocol (ARP) Inspection (DAI) enabled on all user VLANs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000160",
+      "title": "The Cisco switch must have Storm Control configured on all host-facing switchports.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000160"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000160"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000160_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must have Storm Control configured on all host-facing switchports."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000170",
+      "title": "The Cisco switch must have IGMP or MLD Snooping configured on all VLANs.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000170_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must have IGMP or MLD Snooping configured on all VLANs."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000190",
+      "title": "The Cisco switch must enable Unidirectional Link Detection (UDLD) to protect against one-way connections.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000190"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000190"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000190_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must enable Unidirectional Link Detection (UDLD) to protect against one-way connections."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000210",
+      "title": "The Cisco switch must have all disabled switch ports assigned to an unused VLAN.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000210_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must have all disabled switch ports assigned to an unused VLAN."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000220",
+      "title": "The Cisco switch must not have the default VLAN assigned to any host-facing switch ports.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000220_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must not have the default VLAN assigned to any host-facing switch ports."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000230",
+      "title": "The Cisco switch must have the default VLAN pruned from all trunk ports that do not require it.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000230"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000230"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000230_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must have the default VLAN pruned from all trunk ports that do not require it."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000240",
+      "title": "The Cisco switch must not use the default VLAN for management traffic.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000240_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must not use the default VLAN for management traffic."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000250",
+      "title": "The Cisco switch must have all user-facing or untrusted ports configured as access switch ports.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000250"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000250"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000250_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must have all user-facing or untrusted ports configured as access switch ports."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000260",
+      "title": "The Cisco switch must have the native VLAN assigned to an ID other than the default VLAN for all 802.1q trunk links.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000260"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000260"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000260_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must have the native VLAN assigned to an ID other than the default VLAN for all 802.1q trunk links."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000270",
+      "title": "The Cisco switch must not have any switchports assigned to the native VLAN.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CISC-L2-000270"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CISC-L2-000270"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#051e2b63-db2d-53dc-b991-828dbafbd049",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-CISC-L2-000270_stmt",
+        "name": "statement",
+        "prose": "The Cisco switch must not have any switchports assigned to the native VLAN."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_cisco_nx_os_switch_l2s-stig_cisco_nx_os_switch_l2s_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Cisco NX OS Switch L2S Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.cisco_nx_os_switch_l2s"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/cisco_nx_os_switch_l2s/stig_cisco_nx_os_switch_l2s_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_nx_os_switch_l2s/stig_cisco_nx_os_switch_l2s_complete.rego (package stig.cisco_nx_os_switch_l2s); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bca8f2f7-00c5-57c0-95f9-25f1bd831f51",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_nx_os_switch_l2s/stig_cisco_nx_os_switch_l2s_complete.rego (package stig.cisco_nx_os_switch_l2s); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_nx_os_switch_l2s-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_nx_os_switch_l2s/stig_cisco_nx_os_switch_l2s_complete.rego (package stig.cisco_nx_os_switch_l2s); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_nx_os_switch_l2s"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bca8f2f7-00c5-57c0-95f9-25f1bd831f51",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_nx_os_switch_l2s-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_nx_os_switch_l2s/stig_cisco_nx_os_switch_l2s_complete.rego (package stig.cisco_nx_os_switch_l2s); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "051e2b63-db2d-53dc-b991-828dbafbd049",
+     "title": "DISA STIG — Cisco NX OS Switch L2S Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.cisco_nx_os_switch_l2s.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/cisco_nx_os_switch_l2s/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "bca8f2f7-00c5-57c0-95f9-25f1bd831f51",
+     "title": "DISA STIG — Cisco NX OS Switch L2S Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.cisco_nx_os_switch_l2s"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/cisco_nx_os_switch_l2s/stig_cisco_nx_os_switch_l2s_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

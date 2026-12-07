@@ -1,0 +1,122 @@
+{
+  "controller": {
+    "settings": {
+      "authentication": {
+        "SESSIONS_PER_USER": 5
+      },
+      "ui": {
+        "CUSTOM_LOGIN_INFO": "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions: -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations. -At any time, the USG may inspect and seize data stored on this IS. -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose. -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy. -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details."
+      },
+      "logging": {
+        "LOG_AGGREGATOR_ENABLED": true,
+        "LOG_AGGREGATOR_LEVEL": "DEBUG",
+        "LOG_AGGREGATOR_HOST": "logs.example.com",
+        "LOG_AGGREGATOR_PORT": 514,
+        "LOG_AGGREGATOR_TCP_TIMEOUT": 5,
+        "LOG_AGGREGATOR_VERIFY_CERT": true,
+        "LOG_AGGREGATOR_TYPE": "other"
+      }
+    },
+    "http_redirect": {
+      "status": 301,
+      "location": "https://controller.example.com/"
+    },
+    "ping": {
+      "ha": true
+    },
+    "authenticators": [
+      {
+        "name": "Enterprise LDAP",
+        "type": "ansible_base.authentication.authenticator_plugins.ldap",
+        "enabled": true
+      }
+    ],
+    "users": [
+      {
+        "username": "admin",
+        "auth_source": "local"
+      },
+      {
+        "username": "jdoe",
+        "auth_source": "ldap"
+      }
+    ],
+    "ldap_server_uris": [
+      "ldaps://ldap.example.com:636"
+    ]
+  },
+  "org_policy": {
+    "max_sessions_per_user": 5,
+    "log_buffer_min_bytes": 5368709120,
+    "ntp_servers": [
+      "192.0.2.123"
+    ]
+  },
+  "host": {
+    "sysctl": {
+      "crypto.fips_enabled": 1
+    },
+    "luks": {
+      "awx_volume": {
+        "type": "LUKS2",
+        "cipher": "aes-xts-plain64",
+        "keysize": 512
+      }
+    },
+    "var_log": {
+      "available_bytes": 10737418240
+    },
+    "files": {
+      "/var/log/nginx": {
+        "mode": "0770",
+        "owner": "nginx",
+        "group": "root"
+      },
+      "/var/log/tower": {
+        "mode": "0750",
+        "owner": "awx",
+        "group": "awx"
+      },
+      "/var/log/supervisor": {
+        "mode": "0770",
+        "owner": "root",
+        "group": "root"
+      }
+    },
+    "rpm_verify_nofiles": [],
+    "chrony": {
+      "sources": [
+        "192.0.2.123"
+      ],
+      "activity_ok": true
+    },
+    "services": {
+      "chronyd.service": {
+        "state": "running",
+        "status": "enabled"
+      }
+    },
+    "pki": {
+      "org_intermediate_present": true,
+      "tower_cert_chain_verified_dow": true,
+      "org_intermediate_in_ca_trust": true
+    },
+    "systemd_units": {
+      "dnf-automatic.timer": {
+        "ActiveState": "active"
+      }
+    },
+    "dnf_automatic": {
+      "apply_updates": "yes"
+    }
+  },
+  "attest": {
+    "controller_last_known_good_backup_stored": true,
+    "controller_org_identity_provider_complete": true,
+    "redhat_rpm_signing_keys_verified": true
+  },
+  "collection_status": {
+    "controller_users": "ok",
+    "ldap_server_uris": "ok"
+  }
+}

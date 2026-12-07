@@ -1,0 +1,1883 @@
+{
+ "catalog": {
+  "uuid": "6a20431f-e0d4-55d8-b01d-c04cc1bf9302",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_mongodb_enterprise_7 (DISA STIG — MongoDB Enterprise Advanced 7.x Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_mongodb_enterprise_7"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_mongodb_enterprise_7-core",
+    "class": "rego-module",
+    "title": "DISA STIG — MongoDB Enterprise Advanced 7.x Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.mongodb_enterprise_7.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/mongodb_enterprise_7/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-000150",
+      "title": "MongoDB must limit the total number of concurrent connections to the database.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-000150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-000150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-000150_stmt",
+        "name": "statement",
+        "prose": "MongoDB must limit the total number of concurrent connections to the database."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-000200",
+      "title": "MongoDB must integrate with an organization-level authentication/access mechanism providing account management and automation for all users, groups, roles, and any other principals.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-000200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-000200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-000200_stmt",
+        "name": "statement",
+        "prose": "MongoDB must integrate with an organization-level authentication/access mechanism providing account management and automation for all users, groups, roles, and any other principals."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-000300",
+      "title": "MongoDB must enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-000300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-000300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-000300_stmt",
+        "name": "statement",
+        "prose": "MongoDB must enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-000400",
+      "title": "MongoDB must provide audit record generation for DOD-defined auditable events within all DBMS/database components.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-000400"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-000400"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-000400_stmt",
+        "name": "statement",
+        "prose": "MongoDB must provide audit record generation for DOD-defined auditable events within all DBMS/database components."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-002000",
+      "title": "The audit information produced by MongoDB must be protected from unauthorized access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-002000"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-002000"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-002000_stmt",
+        "name": "statement",
+        "prose": "The audit information produced by MongoDB must be protected from unauthorized access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-002300",
+      "title": "MongoDB must protect its audit features from unauthorized access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-002300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-002300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-002300_stmt",
+        "name": "statement",
+        "prose": "MongoDB must protect its audit features from unauthorized access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-002600",
+      "title": "MongoDB must limit privileges to change software modules, to include stored procedures, functions and triggers, and links to software external to MongoDB.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-002600"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-002600"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-002600_stmt",
+        "name": "statement",
+        "prose": "MongoDB must limit privileges to change software modules, to include stored procedures, functions and triggers, and links to software external to MongoDB."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-002700",
+      "title": "MongoDB software installation account must be restricted to authorized users.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-002700"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-002700"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-002700_stmt",
+        "name": "statement",
+        "prose": "MongoDB software installation account must be restricted to authorized users."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-002800",
+      "title": "Database software, including DBMS configuration files, must be stored in dedicated directories, or DASD pools, separate from the host OS and other applications.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-002800"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-002800"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-002800_stmt",
+        "name": "statement",
+        "prose": "Database software, including DBMS configuration files, must be stored in dedicated directories, or DASD pools, separate from the host OS and other applications."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-002900",
+      "title": "Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to MongoDB, etc.) must be owned by database/DBMS principals ",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-002900"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-002900"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-002900_stmt",
+        "name": "statement",
+        "prose": "Database objects (including but not limited to tables, indexes, storage, stored procedures, functions, triggers, links to software external to MongoDB, etc.) must be owned by database/DBMS principals authorized for owner"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-003000",
+      "title": "The role(s)/group(s) used to modify database structure (including but not limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to software extern",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-003000"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-003000"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-003000_stmt",
+        "name": "statement",
+        "prose": "The role(s)/group(s) used to modify database structure (including but not limited to tables, indexes, storage, etc.) and logic modules (stored procedures, functions, triggers, links to software external to MongoDB, etc.)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-003200",
+      "title": "Unused database components that are integrated in MongoDB and cannot be uninstalled must be disabled.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-003200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-003200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-003200_stmt",
+        "name": "statement",
+        "prose": "Unused database components that are integrated in MongoDB and cannot be uninstalled must be disabled."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-003350",
+      "title": "MongoDB must be configured to restrict the use of administrator access to authorized IP addresses.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-003350"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-003350"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-003350_stmt",
+        "name": "statement",
+        "prose": "MongoDB must be configured to restrict the use of administrator access to authorized IP addresses."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-003600",
+      "title": "MongoDB must uniquely identify and authenticate organizational users (or processes acting on behalf of organizational users).",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-003600"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-003600"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-003600_stmt",
+        "name": "statement",
+        "prose": "MongoDB must uniquely identify and authenticate organizational users (or processes acting on behalf of organizational users)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-003800",
+      "title": "If passwords are used for authentication, MongoDB must store only hashed, salted representations of passwords.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-003800"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-003800"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-003800_stmt",
+        "name": "statement",
+        "prose": "If passwords are used for authentication, MongoDB must store only hashed, salted representations of passwords."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-003900",
+      "title": "If passwords are used for authentication, MongoDB must transmit only encrypted representations of passwords.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-003900"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-003900"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-003900_stmt",
+        "name": "statement",
+        "prose": "If passwords are used for authentication, MongoDB must transmit only encrypted representations of passwords."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-004100",
+      "title": "MongoDB must enforce authorized access to all PKI private keys stored/used by MongoDB.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-004100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-004100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-004100_stmt",
+        "name": "statement",
+        "prose": "MongoDB must enforce authorized access to all PKI private keys stored/used by MongoDB."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-004200",
+      "title": "MongoDB must map the PKI-authenticated identity to an associated user account.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-004200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-004200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-004200_stmt",
+        "name": "statement",
+        "prose": "MongoDB must map the PKI-authenticated identity to an associated user account."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-004300",
+      "title": "MongoDB must obscure feedback of authentication information during the authentication process to protect the information from possible exploitation/use by unauthorized individuals.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-004300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-004300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-004300_stmt",
+        "name": "statement",
+        "prose": "MongoDB must obscure feedback of authentication information during the authentication process to protect the information from possible exploitation/use by unauthorized individuals."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-004400",
+      "title": "MongoDB must use NIST FIPS 140-2 or 140-3 validated cryptographic modules for cryptographic operations.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-004400"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-004400"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-004400_stmt",
+        "name": "statement",
+        "prose": "MongoDB must use NIST FIPS 140-2 or 140-3 validated cryptographic modules for cryptographic operations."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-004500",
+      "title": "MongoDB must uniquely identify and authenticate nonorganizational users (or processes acting on behalf of nonorganizational users).",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-004500"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-004500"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-004500_stmt",
+        "name": "statement",
+        "prose": "MongoDB must uniquely identify and authenticate nonorganizational users (or processes acting on behalf of nonorganizational users)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-004600",
+      "title": "MongoDB must separate user functionality (including user interface services) from database management functionality.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-004600"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-004600"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-004600_stmt",
+        "name": "statement",
+        "prose": "MongoDB must separate user functionality (including user interface services) from database management functionality."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-004900",
+      "title": "MongoDB must maintain the authenticity of communications sessions by guarding against man-in-the-middle attacks that guess at Session ID values.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-004900"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-004900"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-004900_stmt",
+        "name": "statement",
+        "prose": "MongoDB must maintain the authenticity of communications sessions by guarding against man-in-the-middle attacks that guess at Session ID values."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-005200",
+      "title": "MongoDB must protect the confidentiality and integrity of all information at rest.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-005200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-005200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-005200_stmt",
+        "name": "statement",
+        "prose": "MongoDB must protect the confidentiality and integrity of all information at rest."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-005400",
+      "title": "Database contents must be protected from unauthorized and unintended information transfer by enforcement of a data-transfer policy.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-005400"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-005400"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-005400_stmt",
+        "name": "statement",
+        "prose": "Database contents must be protected from unauthorized and unintended information transfer by enforcement of a data-transfer policy."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-005500",
+      "title": "MongoDB must prevent unauthorized and unintended information transfer via shared system resources.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-005500"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-005500"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-005500_stmt",
+        "name": "statement",
+        "prose": "MongoDB must prevent unauthorized and unintended information transfer via shared system resources."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-005700",
+      "title": "MongoDB must check the validity of all data inputs except those specifically identified by the organization.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-005700"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-005700"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-005700_stmt",
+        "name": "statement",
+        "prose": "MongoDB must check the validity of all data inputs except those specifically identified by the organization."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-005800",
+      "title": "MongoDB and associated applications must reserve the use of dynamic code execution for situations that require it.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-005800"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-005800"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-005800_stmt",
+        "name": "statement",
+        "prose": "MongoDB and associated applications must reserve the use of dynamic code execution for situations that require it."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-006000",
+      "title": "MongoDB must provide nonprivileged users with error messages that provide information necessary for corrective actions without revealing information that could be exploited by adversaries.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-006000"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-006000"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-006000_stmt",
+        "name": "statement",
+        "prose": "MongoDB must provide nonprivileged users with error messages that provide information necessary for corrective actions without revealing information that could be exploited by adversaries."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-006100",
+      "title": "MongoDB must reveal detailed error messages only to the information system security officer (ISSO), information system security manager (ISSM), system administrator (SA), and database administrator (D",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-006100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-006100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-006100_stmt",
+        "name": "statement",
+        "prose": "MongoDB must reveal detailed error messages only to the information system security officer (ISSO), information system security manager (ISSM), system administrator (SA), and database administrator (DBA)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-006200",
+      "title": "The DBMS must automatically terminate a user session after organization-defined conditions or trigger events requiring session disconnect.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-006200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-006200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-006200_stmt",
+        "name": "statement",
+        "prose": "The DBMS must automatically terminate a user session after organization-defined conditions or trigger events requiring session disconnect."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-006400",
+      "title": "MongoDB must associate organization-defined types of security labels having organization-defined security label values with information in storage.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-006400"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-006400"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-006400_stmt",
+        "name": "statement",
+        "prose": "MongoDB must associate organization-defined types of security labels having organization-defined security label values with information in storage."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-006700",
+      "title": "MongoDB must enforce discretionary access control (DAC) policies, as defined by the data owner, over defined subjects and objects.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-006700"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-006700"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-006700_stmt",
+        "name": "statement",
+        "prose": "MongoDB must enforce discretionary access control (DAC) policies, as defined by the data owner, over defined subjects and objects."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-006800",
+      "title": "MongoDB must prevent nonprivileged users from executing privileged functions, to include disabling, circumventing, or altering implemented security safeguards/countermeasures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-006800"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-006800"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-006800_stmt",
+        "name": "statement",
+        "prose": "MongoDB must prevent nonprivileged users from executing privileged functions, to include disabling, circumventing, or altering implemented security safeguards/countermeasures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-007200",
+      "title": "MongoDB must allocate audit record storage capacity in accordance with site audit record storage requirements.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-007200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-007200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-007200_stmt",
+        "name": "statement",
+        "prose": "MongoDB must allocate audit record storage capacity in accordance with site audit record storage requirements."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-007300",
+      "title": "MongoDB must provide a warning to appropriate support staff when allocated audit record storage volume reaches 75 percent of maximum audit record storage capacity.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-007300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-007300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-007300_stmt",
+        "name": "statement",
+        "prose": "MongoDB must provide a warning to appropriate support staff when allocated audit record storage volume reaches 75 percent of maximum audit record storage capacity."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-007400",
+      "title": "MongoDB must provide an immediate real-time alert to appropriate support staff of all audit log failures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-007400"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-007400"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-007400_stmt",
+        "name": "statement",
+        "prose": "MongoDB must provide an immediate real-time alert to appropriate support staff of all audit log failures."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-007700",
+      "title": "MongoDB must prohibit user installation of logic modules (stored procedures, functions, triggers, views, etc.) without explicit privileged status.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-007700"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-007700"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-007700_stmt",
+        "name": "statement",
+        "prose": "MongoDB must prohibit user installation of logic modules (stored procedures, functions, triggers, views, etc.) without explicit privileged status."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-007800",
+      "title": "MongoDB must enforce access restrictions associated with changes to the configuration of MongoDB or database(s).",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-007800"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-007800"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-007800_stmt",
+        "name": "statement",
+        "prose": "MongoDB must enforce access restrictions associated with changes to the configuration of MongoDB or database(s)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-008000",
+      "title": "The DBMS must disable network functions, ports, protocols, and services deemed by the organization to be nonsecure, in accord with the Ports, Protocols, and Services Management (PPSM) guidance.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-008000"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-008000"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-008000_stmt",
+        "name": "statement",
+        "prose": "The DBMS must disable network functions, ports, protocols, and services deemed by the organization to be nonsecure, in accord with the Ports, Protocols, and Services Management (PPSM) guidance."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-008300",
+      "title": "MongoDB must use NSA-approved cryptography to protect classified information in accordance with the data owner's requirements.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-008300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-008300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-008300_stmt",
+        "name": "statement",
+        "prose": "MongoDB must use NSA-approved cryptography to protect classified information in accordance with the data owner's requirements."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-008400",
+      "title": "MongoDB must only accept end entity certificates issued by DOD PKI or DOD-approved PKI Certification Authorities (CAs) for the establishment of all encrypted sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-008400"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-008400"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-008400_stmt",
+        "name": "statement",
+        "prose": "MongoDB must only accept end entity certificates issued by DOD PKI or DOD-approved PKI Certification Authorities (CAs) for the establishment of all encrypted sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-008500",
+      "title": "MongoDB must implement cryptographic mechanisms to prevent unauthorized modification of organization-defined information at rest (to include, at a minimum, PII and classified information) on organizat",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-008500"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-008500"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-008500_stmt",
+        "name": "statement",
+        "prose": "MongoDB must implement cryptographic mechanisms to prevent unauthorized modification of organization-defined information at rest (to include, at a minimum, PII and classified information) on organization-defined informat"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-008800",
+      "title": "MongoDB must maintain the confidentiality and integrity of information during preparation for transmission.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-008800"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-008800"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-008800_stmt",
+        "name": "statement",
+        "prose": "MongoDB must maintain the confidentiality and integrity of information during preparation for transmission."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-008900",
+      "title": "MongoDB must maintain the confidentiality and integrity of information during reception.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-008900"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-008900"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-008900_stmt",
+        "name": "statement",
+        "prose": "MongoDB must maintain the confidentiality and integrity of information during reception."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-009000",
+      "title": "When invalid inputs are received, MongoDB must behave in a predictable and documented manner that reflects organizational and system objectives.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-009000"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-009000"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-009000_stmt",
+        "name": "statement",
+        "prose": "When invalid inputs are received, MongoDB must behave in a predictable and documented manner that reflects organizational and system objectives."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-009100",
+      "title": "When updates are applied to MongoDB software, any software components that have been replaced or made unnecessary must be removed.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-009100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-009100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-009100_stmt",
+        "name": "statement",
+        "prose": "When updates are applied to MongoDB software, any software components that have been replaced or made unnecessary must be removed."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-009200",
+      "title": "Security-relevant software updates to MongoDB must be installed within the time period directed by an authoritative source (e.g., IAVM, CTOs, DTMs, and STIGs).",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-009200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-009200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-009200_stmt",
+        "name": "statement",
+        "prose": "Security-relevant software updates to MongoDB must be installed within the time period directed by an authoritative source (e.g., IAVM, CTOs, DTMs, and STIGs)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-009300",
+      "title": "MongoDB products must be a supported version.",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-009300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-009300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-009300_stmt",
+        "name": "statement",
+        "prose": "MongoDB products must be a supported version."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-012400",
+      "title": "MongoDB must off-load audit data to a separate log management facility; this must be continuous and in near real time for systems with a network connection to the storage facility and weekly or more o",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-012400"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-012400"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-012400_stmt",
+        "name": "statement",
+        "prose": "MongoDB must off-load audit data to a separate log management facility; this must be continuous and in near real time for systems with a network connection to the storage facility and weekly or more often for standalone "
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-MD7X-00-012500",
+      "title": "MongoDB must be configured in accordance with the security configuration settings based on DOD security configuration and implementation guidance, including STIGs, NSA configuration guides, CTOs, DTMs",
+      "props": [
+       {
+        "name": "label",
+        "value": "MD7X-00-012500"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "MD7X-00-012500"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ead521bb-7c39-564c-8e47-099090cfc799",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-MD7X-00-012500_stmt",
+        "name": "statement",
+        "prose": "MongoDB must be configured in accordance with the security configuration settings based on DOD security configuration and implementation guidance, including STIGs, NSA configuration guides, CTOs, DTMs, and IAVMs."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_mongodb_enterprise_7-stig_mongodb_enterprise_7_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — MongoDB Enterprise Advanced 7.x Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.mongodb_enterprise_7"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/mongodb_enterprise_7/stig_mongodb_enterprise_7_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_mongodb_enterprise_7-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/mongodb_enterprise_7/stig_mongodb_enterprise_7_complete.rego (package stig.mongodb_enterprise_7); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#dc532c07-82ca-5778-aaed-1a2712f46613",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/mongodb_enterprise_7/stig_mongodb_enterprise_7_complete.rego (package stig.mongodb_enterprise_7); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_mongodb_enterprise_7-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/mongodb_enterprise_7/stig_mongodb_enterprise_7_complete.rego (package stig.mongodb_enterprise_7); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.mongodb_enterprise_7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#dc532c07-82ca-5778-aaed-1a2712f46613",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_mongodb_enterprise_7-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/mongodb_enterprise_7/stig_mongodb_enterprise_7_complete.rego (package stig.mongodb_enterprise_7); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "ead521bb-7c39-564c-8e47-099090cfc799",
+     "title": "DISA STIG — MongoDB Enterprise Advanced 7.x Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.mongodb_enterprise_7.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/mongodb_enterprise_7/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "dc532c07-82ca-5778-aaed-1a2712f46613",
+     "title": "DISA STIG — MongoDB Enterprise Advanced 7.x Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.mongodb_enterprise_7"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/mongodb_enterprise_7/stig_mongodb_enterprise_7_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -6,8 +6,17 @@ it**. See `docs/CONTROL_CORRELATION_PATTERN.md` for the measured pattern this
 implements, and `docs/SPINE.md` for the summary: what is measured, where the library uses the spine and where
 it does not yet.
 
-- `stig_800_53/data.json` — `stig_id → [800-53 control]` for 23 STIG
-  platforms (4,610 rules) (loads at `data.crosswalk.stig_800_53`). Provenance in `.meta`.
+- `stig_800_53/data.json` — `stig_id → [800-53 control]` for 60 STIG
+  platforms (6,803 rules) (loads at `data.crosswalk.stig_800_53`). Provenance in `.meta`.
+  - `map` is keyed by rule id. DISA reuses rule ids within a product family (35 ids are in both the Cisco IOS XE
+    Router NDM and the NX-OS Switch NDM STIG, four with different CCIs), so `overrides[<benchmark>][<rule id>]`
+    holds a STIG's own controls where they differ from the map's. `crosswalk.correlation` reads `overrides` for a
+    report or finding that names its benchmark in a string field `benchmark` (the STIG's framework key, for
+    example `stig_cisco_nx_os_switch_ndm`), and the map otherwise. A test fails if a STIG with overrides does not
+    name itself in its report.
+  - `meta.benchmarks[<framework key>]` records, for each STIG joined with
+    `tools/stig_generators/gen_crosswalk.py --add`, its title and release, how many rules map, and the rule ids it
+    owns in `map`. STIGs joined before December 2026 are recorded in `meta.platforms`, keyed by rule-id prefix.
 - `correlation.rego` (`package crosswalk.correlation`) — given
   `input.findings` (any stig aggregator's finding list), emits
   `control_status[<800-53>] = "satisfied" | "gap"` (absent = not evaluated)
@@ -117,14 +126,14 @@ account-lockout rule `RHEL-09-411075` maps to `AC-7` (DISA). `AC-7` is the sourc
 | Open | gap | gap | gap |
 | Not_a_Finding | satisfied (AC-7 is all it maps to) | not_covered: AC-7 satisfied, 9 controls not evaluated | not_covered: AC-7 satisfied, 3 not evaluated |
 
-Measured reach (shipped maps, 2026-11-24; CMMC 2026-12-05; the spine's 4,610 STIG rules reach 65 base controls):
+Measured reach (shipped maps, 2026-12-06; the spine's 6,803 STIG rules reach 76 base controls):
 
 | Map | Framework ids | reached by at least one STIG rule | can read satisfied (every mapped id is a spine control) |
 |---|---|---|---|
-| `nist_csf_2_0` | 106 | 30 | 2 |
-| `nist_800_171_r3` | 97 | 42 | 26 |
-| `iso_27001_2022` | 121 | 38 | 11 |
-| `cmmc_l2_via_800_171_r3` | 104 (of 110 practices) | 55 | 26 |
+| `nist_csf_2_0` | 106 | 38 | 2 |
+| `nist_800_171_r3` | 97 | 46 | 27 |
+| `iso_27001_2022` | 121 | 50 | 13 |
+| `cmmc_l2_via_800_171_r3` | 104 (of 110 practices) | 58 | 27 |
 
 Reach is not compliance: it counts framework ids a rule can speak to, not ids that are met.
 

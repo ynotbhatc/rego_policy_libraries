@@ -1,0 +1,640 @@
+"""Shared machinery for the Juniper STIG generators (gen_juniper.py): Rego helpers emitted into every
+Juniper core module, Python builders for rule specs, fixture mutations and the named-list-aware merge.
+
+A spec is a dict (superset of gen_k8s.R):
+  alts        : list of alternative bodies (OR); each a list of Rego lines (AND)
+  ev          : evidence paths (tuples) that must be present, else "evidence missing"
+  green       : patch deep-merged into the shared green fixture (attest / declared / collection_status)
+  bads        : list of mutations that must make the rule Open (callable g -> g', or a dict union patch)
+  expect      : what the check requires (goes into the Open finding's detail)
+  kind        : machine | attestation | machine+attestation
+  na          : optional list of bodies giving Not_Applicable (only where DISA's text states it)
+  na_expect   : detail text for Not_Applicable
+  na_cases    : mutations that must give Not_Applicable
+  pass_cases  : further mutations that must still pass (alternatives DISA allows)
+"""
+import copy
+import json
+
+C = ("config",)
+FULL = ("collection_status", "config")
+
+
+def P(path):
+    """'system.login.retry-options' -> Rego array literal"""
+    return json.dumps(path.split(".") if isinstance(path, str) else list(path))
+
+
+def spec(alts, ev, expect, bads, kind="machine", green=None, **kw):
+    s = {"alts": alts, "ev": [tuple(e) for e in ev], "green": green or {}, "bads": bads,
+         "expect": expect, "kind": kind}
+    s.update(kw)
+    return s
+
+
+def M(alts, expect, bads, full=False, extra_ev=(), green=None, **kw):
+    """machine rule over input.config; full=True when it can pass on absence (needs the whole tree)"""
+    ev = [C] + ([FULL] if full else []) + list(extra_ev)
+    alts = [(["_full"] if full else []) + a for a in alts]
+    g = {"collection_status": {"config": "ok"}} if full else {}
+    if green:
+        jmerge(g, green)
+    return spec(alts, ev, expect, bads, green=g, **kw)
+
+
+def A(key, what):
+    return spec([[f"input.attest.{key} == true"]], [], f"input.attest.{key} must be true ({what})",
+                [{"attest": {key: False}}], kind="attestation", green={"attest": {key: True}})
+
+
+def MA(machine, key, what):
+    """machine part AND a named attestation"""
+    s = copy.deepcopy(machine)
+    s["alts"] = [a + [f"input.attest.{key} == true"] for a in s["alts"]]
+    jmerge(s["green"], {"attest": {key: True}})
+    s["bads"] = s["bads"] + [{"attest": {key: False}}]
+    s["expect"] = s["expect"] + f"; and input.attest.{key} must be true ({what})"
+    s["kind"] = "machine+attestation"
+    return s
+
+
+def OR(*specs, expect, kind=None):
+    """alternatives; every listed bad must defeat every alternative"""
+    s = copy.deepcopy(specs[0])
+    s["alts"] = [a for x in specs for a in x["alts"]]
+    for x in specs[1:]:                                 # evidence of the first alternative is required
+        jmerge(s["green"], x["green"])
+    s["expect"] = expect
+    if kind:
+        s["kind"] = kind
+    return s
+
+
+def AND(*specs, expect=None):
+    alts = [[]]
+    for s in specs:
+        alts = [a + b for a in alts for b in s["alts"]]
+    ev, bads, green = [], [], {}
+    for s in specs:
+        ev += [e for e in s["ev"] if e not in ev]
+        bads += s["bads"]
+        jmerge(green, s["green"])
+    kinds = {s["kind"] for s in specs}
+    kind = "machine+attestation" if len(kinds) > 1 or "machine+attestation" in kinds else kinds.pop()
+    return {"alts": alts, "ev": ev, "green": green, "bads": bads,
+            "expect": expect or "; ".join(s["expect"] for s in specs), "kind": kind}
+
+
+def NA_AAA(s, what="the AAA broker assigns authorization levels from centralized group membership"):
+    """Not_Applicable clause stated in the text: the device uses a AAA service (configured RADIUS/TACACS+ server, read
+    from the config) and the AAA broker assigns the authorization levels (declared)"""
+    s = copy.deepcopy(s)
+    s["na"] = [["_aaa_configured", "input.declared.aaa_broker_assigns_authorization == true"]]
+    s["na_expect"] = f"declared.aaa_broker_assigns_authorization is true ({what})"
+    s["na_cases"] = [{"declared": {"aaa_broker_assigns_authorization": True}}]
+    s["pass_cases"] = s.get("pass_cases", []) + [{"declared": {"aaa_broker_assigns_authorization": False}}]
+    return s
+
+
+def NA_FEATURE(s, feature, absent, cases, keep_alts=None, extra=(), decl_key=None):
+    """the library's reading (DISA's text states no N/A clause): the requirement governs <feature>, so a device
+    without it is Not_Applicable, never Not_a_Finding. absent: Rego lines true when the feature is absent
+    (they must not succeed on wrongly typed data); cases: mutations of the green fixture that remove the
+    feature (each must give Not_Applicable). keep_alts: the alternatives that still decide when the feature
+    is present (default: every alternative). extra: further evidence lines (declarations, correctly typed).
+    Needs _na_evidence (whole tree fetched, real Junos tree): partial or empty evidence stays Open."""
+    s = copy.deepcopy(s)
+    if keep_alts is not None:
+        s["alts"] = keep_alts
+    # kept apart from a Not_Applicable clause DISA states (na / na_expect / na_cases), which decides first
+    s["fna"] = [["_na_evidence"] + list(extra) + list(absent)]
+    s["fna_expect"] = f"{feature} not configured: requirement not applicable"
+    s["fna_cases"] = list(cases)
+    s["na_feature"] = feature
+    if decl_key:                                        # scope declared: a wrongly typed declaration stays Open
+        s["fna_decl"] = decl_key
+    return s
+
+
+# ── merging ───────────────────────────────────────────────────────────────────────────────────────
+def jmerge(a, b, where=""):
+    """merge b into a; Junos named lists (lists of objects with "name") merge entry by entry"""
+    for k, v in b.items():
+        if k in a and isinstance(a[k], dict) and isinstance(v, dict):
+            jmerge(a[k], v, f"{where}.{k}")
+        elif (k in a and isinstance(a[k], list) and isinstance(v, list)
+              and all(isinstance(x, dict) and "name" in x for x in a[k] + v)):
+            for x in v:
+                hit = [y for y in a[k] if y["name"] == x["name"]]
+                if hit:
+                    jmerge(hit[0], x, f"{where}.{k}[{x['name']}]")
+                else:
+                    a[k].append(copy.deepcopy(x))
+        elif k in a and a[k] != v:
+            raise SystemExit(f"green fixture conflict at {where}.{k}: {a[k]!r} vs {v!r}")
+        else:
+            a[k] = copy.deepcopy(v)
+    return a
+
+
+# ── mutations (applied to a deep copy of the green fixture) ──────────────────────────────────────
+def _walk(g, path, create=True):
+    """config.<path>; a step into a named list selects the entry whose name equals the next key(s) joined
+    with "." (so names like 192.0.2.10 work)"""
+    keys = path.split(".") if isinstance(path, str) else list(path)
+    d, i = g["config"], 0
+    while i < len(keys) - 1:
+        if isinstance(d, list):
+            for j in range(len(keys) - 1, i, -1):
+                nm = ".".join(keys[i:j])
+                hit = [e for e in d if str(e.get("name")) == nm]
+                if hit:
+                    d, i = hit[0], j
+                    break
+            else:
+                raise SystemExit(f"mutation path {path}: no entry named from {keys[i]}")
+            continue
+        k = keys[i]
+        if k not in d:
+            if not create:
+                return None, None
+            d[k] = {}
+        d, i = d[k], i + 1
+    return d, keys[-1]
+
+
+def S(path, val):
+    """set config.<path> = val; a path step through a named list selects the entry by name"""
+    def f(g):
+        d, k = _walk(g, path)
+        if isinstance(d, list):                          # last step names a list entry: replace it
+            idx = [n for n, e in enumerate(d) if str(e.get("name")) == k]
+            d[idx[0]] = copy.deepcopy(val)
+        else:
+            d[k] = copy.deepcopy(val)
+        return g
+    return f
+
+
+def D(path):
+    def f(g):
+        d, k = _walk(g, path, create=False)
+        if d is not None and k in d:
+            del d[k]
+        return g
+    return f
+
+
+def Fx(fn):
+    """arbitrary mutation of the config tree: fn(config) mutates in place"""
+    def f(g):
+        fn(g["config"])
+        return g
+    return f
+
+
+def seq(*fs):
+    def f(g):
+        for x in fs:
+            g = x(g)
+        return g
+    return f
+
+
+def entries(cfg, path):
+    d = cfg
+    for k in path.split("."):
+        d = d[k]
+    return d
+
+
+def inactive(path):
+    """mark the element at config.<path> inactive (Junos "@": {"inactive": true})"""
+    def f(g):
+        d, k = _walk(g, path)
+        if isinstance(d[k], dict):
+            d[k]["@"] = {"inactive": True}
+        else:
+            d["@" + k] = {"inactive": True}
+        return g
+    return f
+
+
+def apply_mut(green, m):
+    """returns (remove_paths, union_patch) turning green into the mutated input"""
+    if isinstance(m, dict):
+        return [], m
+    new = m(copy.deepcopy(green))
+    removes, patch = [], {}
+    _diff(green, new, [], removes, patch)
+    return removes, patch
+
+
+def _diff(a, b, path, removes, patch):
+    for k in a:
+        if k not in b:
+            removes.append("/".join(path + [k]))
+    for k, v in b.items():
+        if k not in a:
+            _put(patch, path + [k], v)
+        elif isinstance(a[k], dict) and isinstance(v, dict):
+            _diff(a[k], v, path + [k], removes, patch)
+        elif a[k] != v:
+            if isinstance(v, dict):                     # object.union would merge, so remove first
+                removes.append("/".join(path + [k]))
+            _put(patch, path + [k], v)
+
+
+def _put(d, path, v):
+    for k in path[:-1]:
+        d = d.setdefault(k, {})
+    d[path[-1]] = v
+
+
+def num_bads(path, lo, hi):
+    """standard numeric mutations: just past each bound, zero (a disabling value), text, absent"""
+    out = []
+    if hi is not None:
+        out.append(S(path, hi + 1))
+    if lo is not None and lo - 1 >= 0:
+        out.append(S(path, lo - 1))
+    if lo is None or lo > 0:
+        out.append(S(path, 0))
+    out += [S(path, "unlimited"), D(path)]
+    return out
+
+
+# ── Rego helpers emitted once per Juniper module ─────────────────────────────────────────────────
+HELPERS = r'''
+# ── shared helpers ─────────────────────────────────────────────────────────────────────────────
+# evidence present: the value exists at the path (an explicit null counts as not collected)
+_collected(path) if object.get(input, path, null) != null
+
+_cfg := input.config if is_object(input.config)
+
+# the collector fetched the whole configuration tree (needed wherever absence is what passes)
+# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+_full if {
+	input.collection_status.config == "ok"
+	is_object(_cfg.system)
+	count(object.keys(_cfg.system)) > 0
+}
+
+# evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
+# tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
+_na_evidence if _full
+
+# ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
+# _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
+# ("@": {"inactive": true} on a container, "@<leaf>": {"inactive": true} beside a leaf) is not
+# configured, so the value is undefined.
+_get(obj, path) := v if {
+	v := object.get(obj, path, null)
+	v != null
+	every i in numbers.range(0, count(path) - 1) {
+		not _inactive_step(obj, array.slice(path, 0, i), path[i])
+	}
+}
+
+_inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [concat("", ["@", key]), "inactive"]), false) == true
+
+_inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [key, "@", "inactive"]), false) == true
+
+_at(path) := _get(_cfg, path)
+
+# a Junos presence flag: [null] in display json (true / {} also accepted)
+_flagval(v) if v == [null]
+
+_flagval(v) if v == true
+
+_flagval(v) if is_object(v)
+
+_on(path) if _flagval(_at(path))
+
+_on_in(obj, path) if _flagval(_get(obj, path))
+
+_set(path) if _at(path)
+
+# active entries of a named list (Junos lists of objects with "name"); [] when the list is absent,
+# undefined when the value is not a list (wrong type fails closed)
+# (a comprehension over an undefined list would silently be [], so the list is bound first: a value that
+# is not a list, or a list holding a non-object, leaves the entries undefined)
+_entries_in(obj, path) := r if {
+	l := _raw_list(obj, path)
+	every e in l {
+		is_object(e)
+	}
+	r := [e | some e in l; not _entry_inactive(e)]
+}
+
+_entries(path) := _entries_in(_cfg, path)
+
+_raw_list(obj, path) := v if {
+	v := _get(obj, path)
+	is_array(v)
+}
+
+_raw_list(obj, path) := [] if not _get(obj, path)
+
+_entry_inactive(e) if object.get(e, ["@", "inactive"], false) == true
+
+# a leaf-list of strings (one string accepted as a list of one)
+_strs_in(obj, path) := v if {
+	v := _get(obj, path)
+	is_array(v)
+	count(v) > 0
+	every x in v {
+		is_string(x)
+	}
+}
+
+_strs_in(obj, path) := [v] if {
+	v := _get(obj, path)
+	is_string(v)
+	v != ""
+}
+
+_strs(path) := _strs_in(_cfg, path)
+
+_subset_of(path, allowed) if {
+	vs := _strs(path)
+	every x in vs {
+		x in allowed
+	}
+}
+
+# numbers: Junos JSON may give integers as numbers or decimal strings; anything else is undefined
+_num(v) := v if is_number(v)
+
+_num(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^[0-9]+$`, v)
+}
+
+_n(path) := _num(_at(path))
+
+_n_in(obj, path) := _num(_get(obj, path))
+
+_str(path) := v if {
+	v := _at(path)
+	is_string(v)
+}
+
+_str_in(obj, path) := v if {
+	v := _get(obj, path)
+	is_string(v)
+}
+
+_name(e) := sprintf("%v", [e.name])
+
+# ── syslog ─────────────────────────────────────────────────────────────────────────────────────
+_syslog_hosts := [h | some h in _entries(["system", "syslog", "host"]); not _name(h) in {"other-routing-engine", "scc-master"}]
+
+_syslog_files := _entries(["system", "syslog", "file"])
+
+_syslog_dests := array.concat(_syslog_hosts, _syslog_files)
+
+# destination d records facility fac at severity info or more verbose (facility "any" covers all)
+_logs(d, fac) if {
+	some c in _entries_in(d, ["contents"])
+	_name(c) in {fac, "any"}
+	_sev_info(c)
+}
+
+_sev_info(c) if {
+	some s in ["info", "any"]
+	_on_in(c, [s])
+}
+
+# destination d records the audit facilities (any, or authorization + change-log + interactive-commands)
+_audit_dest(d) if _logs_exact(d, "any")
+
+_audit_dest(d) if {
+	every f in ["authorization", "change-log", "interactive-commands"] {
+		_logs(d, f)
+	}
+}
+
+_logs_exact(d, fac) if {
+	some c in _entries_in(d, ["contents"])
+	_name(c) == fac
+	_sev_info(c)
+}
+
+_some_dest_logs(fac) if {
+	some d in _syslog_dests
+	_logs(d, fac)
+}
+
+_logging_enabled if _some_dest_logs("any")
+
+_audit_hosts := [h | some h in _syslog_hosts; _audit_dest(h)]
+
+# ── login ──────────────────────────────────────────────────────────────────────────────────────
+_builtin_classes := {"super-user", "operator", "read-only", "unauthorized"}
+
+_classes := _entries(["system", "login", "class"])
+
+_class_names := {_name(c) | some c in _classes}
+
+_users := _entries(["system", "login", "user"])
+
+# every account is assigned a login class (a configured class or a Junos predefined class)
+_users_have_class if {
+	is_object(_at(["system", "login"]))
+	every u in _users {
+		cl := _str_in(u, ["class"])
+		cl in (_class_names | _builtin_classes)
+	}
+}
+
+# every login class has an idle-timeout from 1 to <mx> minutes, and every account uses a configured class
+# (predefined classes carry no idle-timeout)
+_idle_timeout_le(mx) if {
+	count(_classes) > 0
+	every c in _classes {
+		t := _n_in(c, ["idle-timeout"])
+		t >= 1
+		t <= mx
+	}
+	every u in _users {
+		_str_in(u, ["class"]) in _class_names
+	}
+}
+
+_local_users := [u | some u in _users; _get(u, ["authentication"])]
+
+# the stored password hashes are not MD5-crypt ($1$) and no plain-text form is held
+_no_md5_hashes if {
+	every u in _users {
+		not _md5_or_plain(object.get(u, "authentication", {}))
+	}
+	not _md5_or_plain(object.get(_cfg, ["system", "root-authentication"], {}))
+}
+
+_md5_or_plain(a) if startswith(a["encrypted-password"], "$1$")
+
+_md5_or_plain(a) if a["plain-text-password-value"]
+
+_md5_or_plain(a) if a["plain-text-password"]
+
+# ── AAA ────────────────────────────────────────────────────────────────────────────────────────
+_aaa_kinds := {"radius": "radius-server", "tacplus": "tacplus-server"}
+
+_aaa_configured if {
+	some k in object.keys(_aaa_kinds)
+	count(_entries(["system", _aaa_kinds[k]])) > 0
+}
+
+# the authentication order puts an external server first and that server type is configured
+_aaa_first if {
+	order := _strs(["system", "authentication-order"])
+	k := order[0]
+	k in object.keys(_aaa_kinds)
+	count(_entries(["system", _aaa_kinds[k]])) > 0
+}
+
+# ── SSH / SNMP / NTP ───────────────────────────────────────────────────────────────────────────
+_ssh_v2_only if {
+	vs := _strs(["system", "services", "ssh", "protocol-version"])
+	every v in vs {
+		v == "v2"
+	}
+}
+
+_snmp_used if count(_entries(["snmp", "community"])) > 0
+
+_snmp_used if count(_entries(["snmp", "v3", "usm", "local-engine", "user"])) > 0
+
+_snmp_used if count(_entries(["snmp", "trap-group"])) > 0
+
+_snmp_used if _set(["snmp", "v3", "usm", "remote-engine"])
+
+# a community, trap-group or USM user list that is present but not a list of objects is wrongly typed: treat SNMP as
+# used, so the SNMPv3 check (which then cannot read the list) fails closed instead of passing on absence
+_snmp_used if {
+	some p in [["snmp", "community"], ["snmp", "trap-group"], ["snmp", "v3", "usm", "local-engine", "user"]]
+	_at(p)
+	not _entries(p)
+}
+
+_sha_auth := {"authentication-sha", "authentication-sha224", "authentication-sha256", "authentication-sha384", "authentication-sha512"}
+
+# no SNMPv1/v2c: no community, no trap-group (v1/v2c traps), and every v3 target-parameters uses the v3
+# message-processing model at security-level authentication or privacy
+_snmp_no_v1v2 if {
+	count(_entries(["snmp", "community"])) == 0
+	count(_entries(["snmp", "trap-group"])) == 0
+	every tp in _entries(["snmp", "v3", "target-parameters"]) {
+		_str_in(tp, ["parameters", "message-processing-model"]) == "v3"
+		_str_in(tp, ["parameters", "security-level"]) in {"authentication", "privacy"}
+	}
+}
+
+# SNMP, when used, is SNMPv3 only and every USM user authenticates with an HMAC-SHA family protocol
+_snmp_v3_sha if {
+	_snmp_no_v1v2
+	users := _entries(["snmp", "v3", "usm", "local-engine", "user"])
+	count(users) > 0
+	every u in users {
+		some k in _sha_auth
+		_get(u, [k])
+		not _get(u, ["authentication-md5"])
+		not _get(u, ["authentication-none"])
+	}
+}
+
+_snmp_ok_if_used if {
+	_full
+	not _snmp_used
+}
+
+_snmp_ok_if_used if _snmp_v3_sha
+
+_ntp_servers := _entries(["system", "ntp", "server"])
+
+_ntp_keys := _entries(["system", "ntp", "authentication-key"])
+
+_ntp_trusted := {sprintf("%v", [k]) | some k in object.get(_cfg, ["system", "ntp", "trusted-key"], [])}
+
+# every NTP server is authenticated with a trusted key of an allowed type
+_ntp_authenticated(types) if {
+	count(_ntp_servers) > 0
+	every s in _ntp_servers {
+		k := sprintf("%v", [_get(s, ["key"])])
+		k in _ntp_trusted
+		some key in _ntp_keys
+		_name(key) == k
+		_str_in(key, ["type"]) in types
+	}
+}
+
+# ── interfaces / filters ───────────────────────────────────────────────────────────────────────
+_ifaces := _entries(["interfaces", "interface"])
+
+_units(i) := _entries_in(i, ["unit"])
+
+# input filter names on a unit for a family (filter input X, or input-list [..])
+_in_filters(u, fam) := {f |
+	some f in _filter_refs(_get(u, ["family", fam, "filter"]))
+}
+
+_filter_refs(fl) := {x | some x in array.concat(_ref_one(fl), _strs_or_empty(fl, ["input-list"]))}
+
+_strs_or_empty(obj, path) := v if v := _strs_in(obj, path)
+else := []
+
+_ref_one(fl) := [v] if {
+	v := _get(fl, ["input", "filter-name"])
+	is_string(v)
+} else := [v] if {
+	v := _get(fl, ["input"])
+	is_string(v)
+} else := []
+
+_fw_filters(fam) := {_name(f) | some f in array.concat(_entries(["firewall", "family", fam, "filter"]), _fam_legacy(fam))}
+
+_fam_legacy("inet") := _entries(["firewall", "filter"])
+
+_fam_legacy(fam) := [] if fam != "inet"
+
+# security zones: every zone (and zone interface) host-inbound-traffic system-services list is well typed
+# (a wrongly typed zone list or service list is undefined here, so a rule that passes on a service's
+# absence fails closed instead)
+_zone_holders_typed(zs) if {
+	every z in zs {
+		ifs := _entries_in(z, ["interfaces"])
+		every h in array.concat([z], ifs) {
+			is_array(_entries_in(h, ["host-inbound-traffic", "system-services"]))
+		}
+	}
+}
+
+# holder h (a zone or zone interface) offers system service svc: by name, or through "all" without
+# "svc except"
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	not _get(s, ["except"])
+}
+
+_holder_offers(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == "all"
+	not _svc_excepted(h, svc)
+}
+
+_svc_excepted(h, svc) if {
+	some s in _entries_in(h, ["host-inbound-traffic", "system-services"])
+	_name(s) == svc
+	_get(s, ["except"])
+}
+
+# ── DoD Notice and Consent banner (system login message), compared on letters and digits only ──
+# (literal "\n" escapes become spaces first, so formatting, punctuation and case do not matter)
+_banner_norm(s) := regex.replace(lower(replace(s, "\\n", " ")), `[^a-z0-9]`, "")
+
+_dod_banner := _banner_norm("You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions: -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations. -At any time, the USG may inspect and seize data stored on this IS. -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose. -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy. -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.")
+
+_banner_ok(path) if _banner_norm(_str(path)) == _dod_banner
+'''

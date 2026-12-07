@@ -1,12 +1,12 @@
 {
  "generated_by": "scripts/gen_input_schemas.py",
- "entrypoints": 202,
- "with_schema": 202,
+ "entrypoints": 261,
+ "with_schema": 261,
  "by_derivation": {
-  "table": 5,
+  "table": 6,
   "manifest": 8,
-  "static-scan+fixture": 143,
-  "paths-only": 46
+  "static-scan+fixture": 199,
+  "paths-only": 48
  },
  "schemas": {
   "aca_155_260": {
@@ -1422,6 +1422,34 @@
     "frameworks/financial/sox/"
    ]
   },
+  "stig.active_directory_domain": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.active_directory_domain/schema.json",
+   "known_paths": 132,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/active_directory_domain/"
+   ]
+  },
+  "stig.active_directory_forest": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.active_directory_forest/schema.json",
+   "known_paths": 30,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/active_directory_forest/"
+   ]
+  },
+  "stig.almalinux_9": {
+   "derivation": "table",
+   "schema": "schemas/input/stig.almalinux_9/schema.json",
+   "known_paths": 609,
+   "required_paths": 350,
+   "source": [
+    "tools/stig_generators/almalinux9_rules.py",
+    "tools/stig_generators/gen_collector_contract.py"
+   ]
+  },
   "stig.amazon_linux_2023": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.amazon_linux_2023/schema.json",
@@ -1429,6 +1457,24 @@
    "required_paths": 0,
    "source": [
     "benchmarks/stig/amazon_linux_2023/"
+   ]
+  },
+  "stig.ansible_automation_controller_as": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.ansible_automation_controller_as/schema.json",
+   "known_paths": 82,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/ansible_automation_controller_as/"
+   ]
+  },
+  "stig.ansible_automation_controller_ws": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.ansible_automation_controller_ws/schema.json",
+   "known_paths": 162,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/ansible_automation_controller_ws/"
    ]
   },
   "stig.apache_2_4_unix": {
@@ -1440,6 +1486,60 @@
     "benchmarks/stig/apache_2_4_unix/"
    ]
   },
+  "stig.apache_tomcat_9": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.apache_tomcat_9/schema.json",
+   "known_paths": 235,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/apache_tomcat_9/"
+   ]
+  },
+  "stig.apple_macos_26": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.apple_macos_26/schema.json",
+   "known_paths": 298,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/apple_macos_26/"
+   ]
+  },
+  "stig.cisco_asa_firewall": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.cisco_asa_firewall/schema.json",
+   "known_paths": 34,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/cisco_asa_firewall/"
+   ]
+  },
+  "stig.cisco_asa_ips": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.cisco_asa_ips/schema.json",
+   "known_paths": 55,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/cisco_asa_ips/"
+   ]
+  },
+  "stig.cisco_asa_ndm": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.cisco_asa_ndm/schema.json",
+   "known_paths": 31,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/cisco_asa_ndm/"
+   ]
+  },
+  "stig.cisco_asa_vpn": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.cisco_asa_vpn/schema.json",
+   "known_paths": 31,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/cisco_asa_vpn/"
+   ]
+  },
   "stig.cisco_ios_xe_router": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.cisco_ios_xe_router/schema.json",
@@ -1447,6 +1547,195 @@
    "required_paths": 0,
    "source": [
     "benchmarks/stig/cisco_ios_xe_router/"
+   ]
+  },
+  "stig.cisco_nx_os_switch_l2s": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.cisco_nx_os_switch_l2s/schema.json",
+   "known_paths": 26,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/cisco_nx_os_switch_l2s/"
+   ]
+  },
+  "stig.cisco_nx_os_switch_ndm": {
+   "derivation": "paths-only",
+   "schema": "schemas/input/stig.cisco_nx_os_switch_ndm/schema.json",
+   "known_paths": 14,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/cisco_nx_os_switch_ndm/"
+   ]
+  },
+  "stig.cisco_nx_os_switch_rtr": {
+   "derivation": "paths-only",
+   "schema": "schemas/input/stig.cisco_nx_os_switch_rtr/schema.json",
+   "known_paths": 42,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/cisco_nx_os_switch_rtr/"
+   ]
+  },
+  "stig.f5_big_ip_tmos_alg": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.f5_big_ip_tmos_alg/schema.json",
+   "known_paths": 159,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/f5_big_ip_tmos_alg/"
+   ]
+  },
+  "stig.f5_big_ip_tmos_dns": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.f5_big_ip_tmos_dns/schema.json",
+   "known_paths": 59,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/f5_big_ip_tmos_dns/"
+   ]
+  },
+  "stig.f5_big_ip_tmos_fw": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.f5_big_ip_tmos_fw/schema.json",
+   "known_paths": 86,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/f5_big_ip_tmos_fw/"
+   ]
+  },
+  "stig.f5_big_ip_tmos_ndm": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.f5_big_ip_tmos_ndm/schema.json",
+   "known_paths": 103,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/f5_big_ip_tmos_ndm/"
+   ]
+  },
+  "stig.f5_big_ip_tmos_vpn": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.f5_big_ip_tmos_vpn/schema.json",
+   "known_paths": 26,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/f5_big_ip_tmos_vpn/"
+   ]
+  },
+  "stig.google_chrome": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.google_chrome/schema.json",
+   "known_paths": 73,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/google_chrome/"
+   ]
+  },
+  "stig.iis_10_server": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.iis_10_server/schema.json",
+   "known_paths": 129,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/iis_10_server/"
+   ]
+  },
+  "stig.iis_10_site": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.iis_10_site/schema.json",
+   "known_paths": 120,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/iis_10_site/"
+   ]
+  },
+  "stig.jboss_eap_6_3": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.jboss_eap_6_3/schema.json",
+   "known_paths": 127,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/jboss_eap_6_3/"
+   ]
+  },
+  "stig.juniper_ex_switches_l2s": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.juniper_ex_switches_l2s/schema.json",
+   "known_paths": 128,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_ex_switches_l2s/"
+   ]
+  },
+  "stig.juniper_ex_switches_ndm": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.juniper_ex_switches_ndm/schema.json",
+   "known_paths": 175,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_ex_switches_ndm/"
+   ]
+  },
+  "stig.juniper_ex_switches_rtr": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.juniper_ex_switches_rtr/schema.json",
+   "known_paths": 444,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_ex_switches_rtr/"
+   ]
+  },
+  "stig.juniper_router_ndm": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.juniper_router_ndm/schema.json",
+   "known_paths": 176,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_router_ndm/"
+   ]
+  },
+  "stig.juniper_router_rtr": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.juniper_router_rtr/schema.json",
+   "known_paths": 408,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_router_rtr/"
+   ]
+  },
+  "stig.juniper_srx_sg_alg": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.juniper_srx_sg_alg/schema.json",
+   "known_paths": 81,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_srx_sg_alg/"
+   ]
+  },
+  "stig.juniper_srx_sg_idps": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.juniper_srx_sg_idps/schema.json",
+   "known_paths": 131,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_srx_sg_idps/"
+   ]
+  },
+  "stig.juniper_srx_sg_ndm": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.juniper_srx_sg_ndm/schema.json",
+   "known_paths": 222,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_srx_sg_ndm/"
+   ]
+  },
+  "stig.juniper_srx_sg_vpn": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.juniper_srx_sg_vpn/schema.json",
+   "known_paths": 143,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_srx_sg_vpn/"
    ]
   },
   "stig.kubernetes": {
@@ -1458,6 +1747,33 @@
     "benchmarks/stig/kubernetes/"
    ]
   },
+  "stig.mariadb_enterprise_10": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.mariadb_enterprise_10/schema.json",
+   "known_paths": 164,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/mariadb_enterprise_10/"
+   ]
+  },
+  "stig.microsoft_edge": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.microsoft_edge/schema.json",
+   "known_paths": 84,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/microsoft_edge/"
+   ]
+  },
+  "stig.mongodb_enterprise_7": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.mongodb_enterprise_7/schema.json",
+   "known_paths": 126,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/mongodb_enterprise_7/"
+   ]
+  },
   "stig.ms_sql_2016": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.ms_sql_2016/schema.json",
@@ -1465,6 +1781,15 @@
    "required_paths": 0,
    "source": [
     "benchmarks/stig/ms_sql_2016/"
+   ]
+  },
+  "stig.office_365_proplus": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.office_365_proplus/schema.json",
+   "known_paths": 355,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/office_365_proplus/"
    ]
   },
   "stig.openshift_4": {
@@ -1642,6 +1967,15 @@
     "benchmarks/stig/windows_server_2025/"
    ]
   },
+  "stig.windows_server_dns": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig.windows_server_dns/schema.json",
+   "known_paths": 133,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/windows_server_dns/"
+   ]
+  },
   "stig_amazon_linux_2023": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_amazon_linux_2023/schema.json",
@@ -1649,6 +1983,24 @@
    "required_paths": 0,
    "source": [
     "benchmarks/stig/amazon_linux_2023/"
+   ]
+  },
+  "stig_ansible_automation_controller_as": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_ansible_automation_controller_as/schema.json",
+   "known_paths": 82,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/ansible_automation_controller_as/"
+   ]
+  },
+  "stig_ansible_automation_controller_ws": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_ansible_automation_controller_ws/schema.json",
+   "known_paths": 162,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/ansible_automation_controller_ws/"
    ]
   },
   "stig_apache_2_4": {
@@ -1660,6 +2012,24 @@
     "benchmarks/stig/apache_2_4_unix/"
    ]
   },
+  "stig_apache_tomcat_9": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_apache_tomcat_9/schema.json",
+   "known_paths": 235,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/apache_tomcat_9/"
+   ]
+  },
+  "stig_apple_macos_26": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_apple_macos_26/schema.json",
+   "known_paths": 298,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/apple_macos_26/"
+   ]
+  },
   "stig_cisco_ios_xe_router": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_cisco_ios_xe_router/schema.json",
@@ -1667,6 +2037,150 @@
    "required_paths": 0,
    "source": [
     "benchmarks/stig/cisco_ios_xe_router/"
+   ]
+  },
+  "stig_f5_big_ip_tmos_alg": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_f5_big_ip_tmos_alg/schema.json",
+   "known_paths": 159,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/f5_big_ip_tmos_alg/"
+   ]
+  },
+  "stig_f5_big_ip_tmos_dns": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_f5_big_ip_tmos_dns/schema.json",
+   "known_paths": 59,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/f5_big_ip_tmos_dns/"
+   ]
+  },
+  "stig_f5_big_ip_tmos_fw": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_f5_big_ip_tmos_fw/schema.json",
+   "known_paths": 86,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/f5_big_ip_tmos_fw/"
+   ]
+  },
+  "stig_f5_big_ip_tmos_ndm": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_f5_big_ip_tmos_ndm/schema.json",
+   "known_paths": 103,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/f5_big_ip_tmos_ndm/"
+   ]
+  },
+  "stig_f5_big_ip_tmos_vpn": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_f5_big_ip_tmos_vpn/schema.json",
+   "known_paths": 26,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/f5_big_ip_tmos_vpn/"
+   ]
+  },
+  "stig_google_chrome": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_google_chrome/schema.json",
+   "known_paths": 73,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/google_chrome/"
+   ]
+  },
+  "stig_jboss_eap_6_3": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_jboss_eap_6_3/schema.json",
+   "known_paths": 127,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/jboss_eap_6_3/"
+   ]
+  },
+  "stig_juniper_ex_switches_l2s": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_juniper_ex_switches_l2s/schema.json",
+   "known_paths": 128,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_ex_switches_l2s/"
+   ]
+  },
+  "stig_juniper_ex_switches_ndm": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_juniper_ex_switches_ndm/schema.json",
+   "known_paths": 175,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_ex_switches_ndm/"
+   ]
+  },
+  "stig_juniper_ex_switches_rtr": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_juniper_ex_switches_rtr/schema.json",
+   "known_paths": 444,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_ex_switches_rtr/"
+   ]
+  },
+  "stig_juniper_router_ndm": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_juniper_router_ndm/schema.json",
+   "known_paths": 176,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_router_ndm/"
+   ]
+  },
+  "stig_juniper_router_rtr": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_juniper_router_rtr/schema.json",
+   "known_paths": 408,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_router_rtr/"
+   ]
+  },
+  "stig_juniper_srx_sg_alg": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_juniper_srx_sg_alg/schema.json",
+   "known_paths": 81,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_srx_sg_alg/"
+   ]
+  },
+  "stig_juniper_srx_sg_idps": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_juniper_srx_sg_idps/schema.json",
+   "known_paths": 131,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_srx_sg_idps/"
+   ]
+  },
+  "stig_juniper_srx_sg_ndm": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_juniper_srx_sg_ndm/schema.json",
+   "known_paths": 222,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_srx_sg_ndm/"
+   ]
+  },
+  "stig_juniper_srx_sg_vpn": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_juniper_srx_sg_vpn/schema.json",
+   "known_paths": 143,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/juniper_srx_sg_vpn/"
    ]
   },
   "stig_kubernetes": {
@@ -1678,6 +2192,15 @@
     "benchmarks/stig/kubernetes/"
    ]
   },
+  "stig_microsoft_edge": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_microsoft_edge/schema.json",
+   "known_paths": 84,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/microsoft_edge/"
+   ]
+  },
   "stig_ms_sql_2016": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_ms_sql_2016/schema.json",
@@ -1685,6 +2208,15 @@
    "required_paths": 0,
    "source": [
     "benchmarks/stig/ms_sql_2016/"
+   ]
+  },
+  "stig_office_365_proplus": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_office_365_proplus/schema.json",
+   "known_paths": 355,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/office_365_proplus/"
    ]
   },
   "stig_openshift_4": {

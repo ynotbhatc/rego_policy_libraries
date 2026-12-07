@@ -1,0 +1,2015 @@
+{
+ "catalog": {
+  "uuid": "aae35726-c093-5370-ae4f-ce1420693e23",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_juniper_ex_switches_ndm (DISA STIG — Juniper EX Series Switches Network Device Management Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_juniper_ex_switches_ndm"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_juniper_ex_switches_ndm-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Juniper EX Series Switches Network Device Management Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.juniper_ex_switches_ndm.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/juniper_ex_switches_ndm/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000010",
+      "title": "The Juniper EX switch must be configured to limit the number of concurrent management sessions to 1 or an organization-defined value.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000010_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to limit the number of concurrent management sessions to 1 or an organization-defined value."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000020",
+      "title": "The Juniper EX switch must be configured to automatically audit account creation.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000020"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000020"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000020_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to automatically audit account creation."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000060",
+      "title": "The Juniper EX switch must be configured to assign appropriate user roles or access levels to authenticated users.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000060_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to assign appropriate user roles or access levels to authenticated users."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000070",
+      "title": "The Juniper EX switch must be configured to enforce approved authorizations for controlling the flow of management information within the network device based on information flow control policies.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000070_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enforce approved authorizations for controlling the flow of management information within the network device based on information flow control policies."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000080",
+      "title": "The Juniper EX switch must be configured to enforce the limit of three consecutive invalid logon attempts for any given user, after which time it must block any login attempt for that user for 15 minu",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000080_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enforce the limit of three consecutive invalid logon attempts for any given user, after which time it must block any login attempt for that user for 15 minutes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000090",
+      "title": "The Juniper EX switch must be configured to display the Standard Mandatory DOD Notice and Consent Banner before granting access to the device.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000090_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to display the Standard Mandatory DOD Notice and Consent Banner before granting access to the device."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000120",
+      "title": "The Juniper device must be configured to produce audit log records containing sufficient information to establish what type of event occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000120_stmt",
+        "name": "statement",
+        "prose": "The Juniper device must be configured to produce audit log records containing sufficient information to establish what type of event occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000130",
+      "title": "The Juniper EX switch must be configured to produce audit records containing information to establish when (date and time) the events occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000130"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000130"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000130_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to produce audit records containing information to establish when (date and time) the events occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000140",
+      "title": "The Juniper EX switch must be configured to produce audit records containing information to establish where the events occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000140_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to produce audit records containing information to establish where the events occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000150",
+      "title": "The Juniper EX switch must be configured to produce audit log records containing information to establish the source of events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000150_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to produce audit log records containing information to establish the source of events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000160",
+      "title": "The Juniper EX switch must be configured to produce audit records that contain information to establish the outcome of the event.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000160"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000160"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000160_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to produce audit records that contain information to establish the outcome of the event."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000170",
+      "title": "The Juniper EX switch must be configured to generate audit records containing information that establishes the identity of any individual or process associated with the event.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000170"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000170"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000170_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to generate audit records containing information that establishes the identity of any individual or process associated with the event."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000190",
+      "title": "The Juniper EX switch must be configured to protect audit information from unauthorized modification.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000190"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000190"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000190_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to protect audit information from unauthorized modification."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000200",
+      "title": "The Juniper EX switch must be configured to protect audit information from unauthorized deletion.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000200_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to protect audit information from unauthorized deletion."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000210",
+      "title": "The Juniper EX switch must be configured to protect audit tools from unauthorized access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000210_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to protect audit tools from unauthorized access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000220",
+      "title": "The Juniper EX switch must be configured to limit privileges to change the software resident within software libraries.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000220_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to limit privileges to change the software resident within software libraries."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000230",
+      "title": "The Juniper EX switch must be configured to prohibit the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000230"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000230"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000230_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to prohibit the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000240",
+      "title": "The Juniper EX switch must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000240_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000260",
+      "title": "The Juniper EX switch must be configured to implement replay-resistant authentication mechanisms for network access to privileged accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000260"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000260"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000260_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to implement replay-resistant authentication mechanisms for network access to privileged accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000270",
+      "title": "The Juniper EX switch must be configured to enforce a minimum 15-character password length.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000270"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000270"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000270_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enforce a minimum 15-character password length."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000280",
+      "title": "The Juniper EX switch must be configured to enforce password complexity by requiring that at least one uppercase character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000280"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000280"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000280_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enforce password complexity by requiring that at least one uppercase character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000290",
+      "title": "The Juniper EX switch must be configured to enforce password complexity by requiring that at least one lowercase character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000290"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000290"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000290_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enforce password complexity by requiring that at least one lowercase character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000300",
+      "title": "The Juniper EX switch must be configured to enforce password complexity by requiring that at least one numeric character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000300_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enforce password complexity by requiring that at least one numeric character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000310",
+      "title": "The Juniper EX switch must be configured to enforce password complexity by requiring that at least one punctuation (special) character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000310"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000310"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000310_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enforce password complexity by requiring that at least one punctuation (special) character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000320",
+      "title": "The Juniper EX switch must be configured to require that when a password is changed, the characters are changed in at least eight of the positions within the password.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000320"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000320"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000320_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to require that when a password is changed, the characters are changed in at least eight of the positions within the password."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000330",
+      "title": "The Juniper EX switch must be configured to only store cryptographic representations of passwords.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000330"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000330"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000330_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to only store cryptographic representations of passwords."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000340",
+      "title": "The Juniper EX switch must be configured to use FIPS 140-2/140-3-validated algorithms for authentication to a cryptographic module.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000340"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000340"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000340_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to use FIPS 140-2/140-3-validated algorithms for authentication to a cryptographic module."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000360",
+      "title": "The Juniper EX switch must be configured to end all network connections associated with a device management session at the end of the session, or the session must be terminated after five minutes of i",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000360"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000360"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000360_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to end all network connections associated with a device management session at the end of the session, or the session must be terminated after five minutes of inactivity except to "
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000370",
+      "title": "The Juniper device must be configured to only allow authorized administrators to view or change the device configuration, system files, and other files stored either in the device or on removable medi",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000370"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000370"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000370_stmt",
+        "name": "statement",
+        "prose": "The Juniper device must be configured to only allow authorized administrators to view or change the device configuration, system files, and other files stored either in the device or on removable media (such as a flash d"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000390",
+      "title": "The Juniper EX switch must be configured to enforce organization-defined role-based access control policies over defined subjects and objects.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000390"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000390"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000390_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enforce organization-defined role-based access control policies over defined subjects and objects."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000410",
+      "title": "The Juniper EX switch must be configured to allocate audit record storage capacity in accordance with organization-defined audit record storage requirements.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000410"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000410"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000410_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to allocate audit record storage capacity in accordance with organization-defined audit record storage requirements."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000420",
+      "title": "The Juniper EX switch must be configured to generate an immediate real-time alert of all audit failure events requiring real-time alerts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000420"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000420"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000420_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to generate an immediate real-time alert of all audit failure events requiring real-time alerts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000430",
+      "title": "The Juniper EX switch must be configured to synchronize internal information system clocks using redundant authoritative time sources.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000430"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000430"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000430_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to synchronize internal information system clocks using redundant authoritative time sources."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000440",
+      "title": "The Juniper EX switch must be configured to record time stamps for audit records that can be mapped to Coordinated Universal Time (UTC) or Greenwich Mean Time (GMT).",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000440"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000440"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000440_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to record time stamps for audit records that can be mapped to Coordinated Universal Time (UTC) or Greenwich Mean Time (GMT)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000450",
+      "title": "The Juniper EX switch must be configured to prohibit installation of software without explicit privileged status.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000450"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000450"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000450_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to prohibit installation of software without explicit privileged status."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000460",
+      "title": "The Juniper EX switch must be configured to enforce access restrictions associated with changes to device configuration.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000460"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000460"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000460_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enforce access restrictions associated with changes to device configuration."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000480",
+      "title": "The Juniper EX switch must be configured to authenticate SNMP messages using a FIPS-validated Keyed-Hash Message Authentication Code (HMAC).",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000480"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000480"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000480_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to authenticate SNMP messages using a FIPS-validated Keyed-Hash Message Authentication Code (HMAC)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000490",
+      "title": "The Juniper EX switch must use an an NTP service that is hosted by a trusted source or a DOD-compliant enterprise or local NTP server.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000490"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000490"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000490_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must use an an NTP service that is hosted by a trusted source or a DOD-compliant enterprise or local NTP server."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000510",
+      "title": "The Juniper EX switches must be configured to use FIPS-validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of nonlocal maintenance and diagnostic communications.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000510"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000510"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000510_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switches must be configured to use FIPS-validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of nonlocal maintenance and diagnostic communications."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000520",
+      "title": "The Juniper EX switch must be configured to implement cryptographic mechanisms using a FIPS 140-2/140-3 approved algorithm to protect the confidentiality of remote maintenance sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000520"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000520"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000520_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to implement cryptographic mechanisms using a FIPS 140-2/140-3 approved algorithm to protect the confidentiality of remote maintenance sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000530",
+      "title": "The Juniper EX switch must be configured to protect against known types of denial-of-service (DoS) attacks by employing organization-defined security safeguards.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000530"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000530"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000530_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to protect against known types of denial-of-service (DoS) attacks by employing organization-defined security safeguards."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000560",
+      "title": "The Juniper EX switch must be configured to generate audit records when successful/unsuccessful logon attempts occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000560"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000560"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000560_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to generate audit records when successful/unsuccessful logon attempts occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000570",
+      "title": "The Juniper EX switch must be configured to generate audit records for privileged activities or other system-level access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000570"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000570"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000570_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to generate audit records for privileged activities or other system-level access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000580",
+      "title": "The Juniper EX switch must be configured to generate audit records showing starting and ending time for administrator access to the system.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000580"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000580"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000580_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to generate audit records showing starting and ending time for administrator access to the system."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000590",
+      "title": "The Juniper EX switch must be configured to generate audit records when concurrent logons from different workstations occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000590"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000590"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000590_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to generate audit records when concurrent logons from different workstations occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000600",
+      "title": "The Juniper EX switch must be configured to off-load audit records onto a different system than the system being audited.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000600"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000600"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000600_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to off-load audit records onto a different system than the system being audited."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000620",
+      "title": "The Juniper EX switch must be configured to generate log records for a locally developed list of auditable events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000620"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000620"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000620_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to generate log records for a locally developed list of auditable events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000630",
+      "title": "The Juniper EX switch must be configured to enforce access restrictions associated with changes to the system components.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000630"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000630"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000630_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to enforce access restrictions associated with changes to the system components."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000640",
+      "title": "The Juniper EX switch must be configured to use an authentication server for the purpose of authenticating users prior to granting administrative access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000640"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000640"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000640_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to use an authentication server for the purpose of authenticating users prior to granting administrative access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000650",
+      "title": "The Juniper EX switch must be configured to conduct backups of system level information contained in the information system when changes occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000650"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000650"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000650_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to conduct backups of system level information contained in the information system when changes occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000660",
+      "title": "The Juniper EX switch must be configured to obtain its public key certificates from an appropriate certificate policy through an approved service provider.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000660"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000660"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000660_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to obtain its public key certificates from an appropriate certificate policy through an approved service provider."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000670",
+      "title": "The Juniper EX switch must be configured to send log data to at least two central log servers for the purpose of forwarding alerts to the administrators and the information system security officer (IS",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000670"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000670"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000670_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured to send log data to at least two central log servers for the purpose of forwarding alerts to the administrators and the information system security officer (ISSO)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000680",
+      "title": "The Juniper EX switch must be configured with an operating system release that is currently supported by the vendor.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000680"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000680"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000680_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must be configured with an operating system release that is currently supported by the vendor."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000910",
+      "title": "The Juniper EX switch must change credentials for account of last resort when administrators who know the credential leave the organization.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000910"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000910"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000910_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must change credentials for account of last resort when administrators who know the credential leave the organization."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000930",
+      "title": "The Juniper EX switch must prevent nonprivileged users from executing privileged functions to include disabling, circumventing, or altering implemented security safeguards/countermeasures.",
+      "props": [
+       {
+        "name": "label",
+        "value": "JUEX-NM-000930"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "JUEX-NM-000930"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000930_stmt",
+        "name": "statement",
+        "prose": "The Juniper EX switch must prevent nonprivileged users from executing privileged functions to include disabling, circumventing, or altering implemented security safeguards/countermeasures."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_juniper_ex_switches_ndm-stig_juniper_ex_switches_ndm_complete",
+    "class": "rego-module",
+    "title": "V2R5 | Release: 5 Benchmark Date: 01 Jul 2026",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.juniper_ex_switches_ndm"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/juniper_ex_switches_ndm/stig_juniper_ex_switches_ndm_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_juniper_ex_switches_ndm-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/juniper_ex_switches_ndm/stig_juniper_ex_switches_ndm_complete.rego (package stig.juniper_ex_switches_ndm); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm"
+       }
+      ],
+      "links": [
+       {
+        "href": "#98dd4051-d3ac-5af4-9832-5d647204d72f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/juniper_ex_switches_ndm/stig_juniper_ex_switches_ndm_complete.rego (package stig.juniper_ex_switches_ndm); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_juniper_ex_switches_ndm-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/juniper_ex_switches_ndm/stig_juniper_ex_switches_ndm_complete.rego (package stig.juniper_ex_switches_ndm); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.juniper_ex_switches_ndm"
+       }
+      ],
+      "links": [
+       {
+        "href": "#98dd4051-d3ac-5af4-9832-5d647204d72f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_juniper_ex_switches_ndm-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/juniper_ex_switches_ndm/stig_juniper_ex_switches_ndm_complete.rego (package stig.juniper_ex_switches_ndm); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "aa32dee8-4727-5263-8e7c-0d2ba8e4ba8a",
+     "title": "DISA STIG — Juniper EX Series Switches Network Device Management Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.juniper_ex_switches_ndm.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/juniper_ex_switches_ndm/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "98dd4051-d3ac-5af4-9832-5d647204d72f",
+     "title": "V2R5 | Release: 5 Benchmark Date: 01 Jul 2026",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.juniper_ex_switches_ndm"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/juniper_ex_switches_ndm/stig_juniper_ex_switches_ndm_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

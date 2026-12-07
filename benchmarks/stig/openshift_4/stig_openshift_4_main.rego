@@ -88,7 +88,19 @@ _passed := max([0, _total_controls - _failed]) if _facts_supplied
 
 default _percentage := 0
 
-_percentage := round((_passed * 100) / _total_controls) if _total_controls > 0
+# 100 only when every control passed: round() would report e.g. 392 of 393 controls (99.75 %) as 100
+# next to compliant == false, so a partial pass is at most 99.
+_percentage := 100 if {
+	is_number(_total_controls)
+	_total_controls > 0
+	_passed == _total_controls
+}
+
+_percentage := min([round((_passed * 100) / _total_controls), 99]) if {
+	is_number(_total_controls)
+	_total_controls > 0
+	_passed < _total_controls
+}
 
 default _compliant := false
 

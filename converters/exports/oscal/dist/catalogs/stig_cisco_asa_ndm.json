@@ -1,0 +1,1751 @@
+{
+ "catalog": {
+  "uuid": "5c452102-1719-5290-8391-5441f7435476",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_cisco_asa_ndm (DISA STIG — Cisco ASA NDM Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_cisco_asa_ndm"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_cisco_asa_ndm-core",
+    "class": "rego-module",
+    "title": "DISA STIG — Cisco ASA NDM Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.cisco_asa_ndm.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/cisco_asa_ndm/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000010",
+      "title": "The Cisco ASA must be configured to limit the number of concurrent management sessions to an organization-defined number.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000010_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to limit the number of concurrent management sessions to an organization-defined number."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000090",
+      "title": "The Cisco ASA must be configured to automatically audit account creation.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000090"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000090"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000090_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to automatically audit account creation."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000100",
+      "title": "The Cisco ASA must be configured to automatically audit account modification.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000100"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000100"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000100_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to automatically audit account modification."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000110",
+      "title": "The Cisco ASA must be configured to automatically audit account-disabling actions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000110"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000110"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000110_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to automatically audit account-disabling actions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000120",
+      "title": "The Cisco ASA must be configured to automatically audit account removal actions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000120"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000120"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000120_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to automatically audit account removal actions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000140",
+      "title": "The Cisco ASA must be configured to enforce approved authorizations for controlling the flow of management information within the Cisco ASA based on information flow control policies.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000140_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to enforce approved authorizations for controlling the flow of management information within the Cisco ASA based on information flow control policies."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000160",
+      "title": "The Cisco ASA must be configured to display the Standard Mandatory DoD Notice and Consent Banner before granting access to the device.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000160"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000160"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000160_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to display the Standard Mandatory DoD Notice and Consent Banner before granting access to the device."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000210",
+      "title": "The Cisco ASA must be configured to protect against an individual (or process acting on behalf of an individual) falsely denying having performed organization-defined actions to be covered by non-repu",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000210_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to protect against an individual (or process acting on behalf of an individual) falsely denying having performed organization-defined actions to be covered by non-repudiation."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000240",
+      "title": "The Cisco ASA must be configured to generate audit records when successful/unsuccessful attempts to access privileges occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000240_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate audit records when successful/unsuccessful attempts to access privileges occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000260",
+      "title": "The Cisco ASA must be configured to produce audit log records containing sufficient information to establish what type of event occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000260"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000260"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000260_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to produce audit log records containing sufficient information to establish what type of event occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000270",
+      "title": "The Cisco ASA must be configured to produce audit records containing information to establish when (date and time) the events occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000270"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000270"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000270_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to produce audit records containing information to establish when (date and time) the events occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000280",
+      "title": "The Cisco ASA must be configured to produce audit records containing information to establish where the events occurred.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000280"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000280"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000280_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to produce audit records containing information to establish where the events occurred."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000290",
+      "title": "The Cisco ASA must be configured to produce audit log records containing information to establish the source of events.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000290"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000290"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000290_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to produce audit log records containing information to establish the source of events."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000300",
+      "title": "The Cisco ASA must be configured to produce audit records that contain information to establish the outcome of the event.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000300"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000300"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000300_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to produce audit records that contain information to establish the outcome of the event."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000320",
+      "title": "The Cisco ASA must be configured to generate audit records containing the full-text recording of privileged commands.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000320"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000320"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000320_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate audit records containing the full-text recording of privileged commands."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000430",
+      "title": "The Cisco ASA must be configured to prohibit the use of all unnecessary and/or non-secure functions, ports, protocols, and/or services.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000430"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000430"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000430_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to prohibit the use of all unnecessary and/or non-secure functions, ports, protocols, and/or services."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000450",
+      "title": "The Cisco ASA must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000450"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000450"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000450_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000470",
+      "title": "The Cisco ASA must be configured to implement replay-resistant authentication mechanisms for network access to privileged accounts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000470"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000470"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000470_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to implement replay-resistant authentication mechanisms for network access to privileged accounts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000490",
+      "title": "The Cisco ASA must be configured to enforce a minimum 15-character password length.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000490"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000490"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000490_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to enforce a minimum 15-character password length."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000520",
+      "title": "The Cisco ASA must be configured to enforce password complexity by requiring that at least one uppercase character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000520"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000520"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000520_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to enforce password complexity by requiring that at least one uppercase character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000530",
+      "title": "The Cisco ASA must be configured to enforce password complexity by requiring that at least one lowercase character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000530"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000530"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000530_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to enforce password complexity by requiring that at least one lowercase character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000550",
+      "title": "The Cisco ASA must be configured to enforce password complexity by requiring that at least one numeric character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000550"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000550"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000550_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to enforce password complexity by requiring that at least one numeric character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000570",
+      "title": "The Cisco ASA must be configured to enforce password complexity by requiring that at least one special character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000570"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000570"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000570_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to enforce password complexity by requiring that at least one special character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000580",
+      "title": "The Cisco ASA must be configured to require that when a password is changed, the characters are changed in at least eight of the positions within the password.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000580"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000580"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000580_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to require that when a password is changed, the characters are changed in at least eight of the positions within the password."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000690",
+      "title": "The Cisco ASA must be configured to terminate all network connections associated with a device management session at the end of the session, or the session must be terminated after five minutes of ina",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000690"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000690"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000690_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to terminate all network connections associated with a device management session at the end of the session, or the session must be terminated after five minutes of inactivity except to fu"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000910",
+      "title": "The Cisco ASA must be configured to audit the execution of privileged functions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000910"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000910"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000910_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to audit the execution of privileged functions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000920",
+      "title": "The Cisco ASA must be configured to allocate audit record storage capacity in accordance with organization-defined audit record storage requirements.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000920"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000920"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000920_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to allocate audit record storage capacity in accordance with organization-defined audit record storage requirements."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000930",
+      "title": "The Cisco ASA must be configured to generate an immediate real-time alert of all audit failure events requiring real-time alerts.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000930"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000930"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000930_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate an immediate real-time alert of all audit failure events requiring real-time alerts."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000940",
+      "title": "The Cisco ASA must be configured to synchronize its clock with the primary and secondary time sources using redundant authoritative time sources.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000940"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000940"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000940_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to synchronize its clock with the primary and secondary time sources using redundant authoritative time sources."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-000970",
+      "title": "The Cisco ASA must be configured to record time stamps for audit records that meet a granularity of one second for a minimum degree of precision.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-000970"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-000970"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-000970_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to record time stamps for audit records that meet a granularity of one second for a minimum degree of precision."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001050",
+      "title": "The Cisco ASA must be configured to authenticate Simple Network Management Protocol (SNMP) messages using a FIPS-validated Keyed-Hash Message Authentication Code (HMAC).",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001050_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to authenticate Simple Network Management Protocol (SNMP) messages using a FIPS-validated Keyed-Hash Message Authentication Code (HMAC)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001070",
+      "title": "The Cisco ASA must be configured to encrypt Simple Network Management Protocol (SNMP) messages using a FIPS 140-2 approved algorithm.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001070"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001070"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001070_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to encrypt Simple Network Management Protocol (SNMP) messages using a FIPS 140-2 approved algorithm."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001080",
+      "title": "The Cisco ASA must be configured to authenticate Network Time Protocol (NTP) sources using authentication with FIPS-compliant algorithms.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001080"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001080"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001080_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to authenticate Network Time Protocol (NTP) sources using authentication with FIPS-compliant algorithms."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001140",
+      "title": "The Cisco ASA must be configured to use FIPS-validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of non-local maintenance and diagnostic communications.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001140"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001140"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001140_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to use FIPS-validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of non-local maintenance and diagnostic communications."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001150",
+      "title": "The Cisco ASA must be configured to implement cryptographic mechanisms using a FIPS 140-2 approved algorithm to protect the confidentiality of remote maintenance sessions.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001150"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001150"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001150_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to implement cryptographic mechanisms using a FIPS 140-2 approved algorithm to protect the confidentiality of remote maintenance sessions."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001180",
+      "title": "The Cisco ASA must be configured to protect against known types of denial-of-service (DoS) attacks by enabling the Threat Detection feature.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001180"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001180"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001180_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to protect against known types of denial-of-service (DoS) attacks by enabling the Threat Detection feature."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001200",
+      "title": "The Cisco ASA must be configured to generate audit records when successful/unsuccessful attempts to modify administrator privileges occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001200"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001200"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001200_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate audit records when successful/unsuccessful attempts to modify administrator privileges occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001210",
+      "title": "The Cisco ASA must be configured to generate audit records when successful/unsuccessful attempts to delete administrator privileges occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001210"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001210"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001210_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate audit records when successful/unsuccessful attempts to delete administrator privileges occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001220",
+      "title": "The Cisco ASA must be configured to generate audit records when successful/unsuccessful logon attempts occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001220"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001220"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001220_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate audit records when successful/unsuccessful logon attempts occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001230",
+      "title": "The Cisco ASA must be configured to generate audit records for privileged activities or other system-level access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001230"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001230"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001230_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate audit records for privileged activities or other system-level access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001240",
+      "title": "The Cisco ASA must be configured to generate audit records showing starting and ending time for administrator access to the system.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001240"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001240"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001240_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate audit records showing starting and ending time for administrator access to the system."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001250",
+      "title": "The Cisco ASA must be configured to generate audit records when concurrent logons from different workstations occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001250"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001250"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001250_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to generate audit records when concurrent logons from different workstations occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001310",
+      "title": "The Cisco ASA must be configured to use at least two authentication servers to authenticate users prior to granting administrative access.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001310"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001310"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001310_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to use at least two authentication servers to authenticate users prior to granting administrative access."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001350",
+      "title": "The Cisco ASA must be configured to conduct backups of system-level information contained in the information system when changes occur.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001350"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001350"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001350_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to conduct backups of system-level information contained in the information system when changes occur."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001370",
+      "title": "The Cisco ASA must be configured to obtain its public key certificates from an appropriate certificate policy through an approved service provider.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001370"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001370"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001370_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to obtain its public key certificates from an appropriate certificate policy through an approved service provider."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001410",
+      "title": "The Cisco ASA must be configured to send log data to at least two central log servers for the purpose of forwarding alerts to organization-defined personnel and/or the firewall administrator.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001410"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001410"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001410_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be configured to send log data to at least two central log servers for the purpose of forwarding alerts to organization-defined personnel and/or the firewall administrator."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-CASA-ND-001420",
+      "title": "The Cisco ASA must be running an operating system release that is currently supported by Cisco Systems.",
+      "props": [
+       {
+        "name": "label",
+        "value": "CASA-ND-001420"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CASA-ND-001420"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-CASA-ND-001420_stmt",
+        "name": "statement",
+        "prose": "The Cisco ASA must be running an operating system release that is currently supported by Cisco Systems."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_cisco_asa_ndm-stig_cisco_asa_ndm_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — Cisco ASA NDM Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.cisco_asa_ndm"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/cisco_asa_ndm/stig_cisco_asa_ndm_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_cisco_asa_ndm-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_ndm/stig_cisco_asa_ndm_complete.rego (package stig.cisco_asa_ndm); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm"
+       }
+      ],
+      "links": [
+       {
+        "href": "#addcb1f9-3eaa-5ef3-89de-a2bcc3fa086f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_ndm/stig_cisco_asa_ndm_complete.rego (package stig.cisco_asa_ndm); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_cisco_asa_ndm-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_ndm/stig_cisco_asa_ndm_complete.rego (package stig.cisco_asa_ndm); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.cisco_asa_ndm"
+       }
+      ],
+      "links": [
+       {
+        "href": "#addcb1f9-3eaa-5ef3-89de-a2bcc3fa086f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_cisco_asa_ndm-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/cisco_asa_ndm/stig_cisco_asa_ndm_complete.rego (package stig.cisco_asa_ndm); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "f82cef6e-0fa6-5b13-89d9-8dffb4962d67",
+     "title": "DISA STIG — Cisco ASA NDM Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.cisco_asa_ndm.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/cisco_asa_ndm/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "addcb1f9-3eaa-5ef3-89de-a2bcc3fa086f",
+     "title": "DISA STIG — Cisco ASA NDM Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.cisco_asa_ndm"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/cisco_asa_ndm/stig_cisco_asa_ndm_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

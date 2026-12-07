@@ -1,0 +1,281 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.active_directory_forest/schema.json",
+ "title": "Input facts for stig.active_directory_forest",
+ "description": "Facts the module in benchmarks/stig/active_directory_forest/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "x-framework-key": "stig.active_directory_forest",
+ "x-entrypoint": "data.stig.active_directory_forest.main.compliance_report",
+ "x-derivation": "static-scan+fixture",
+ "x-source": [
+  "benchmarks/stig/active_directory_forest/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.active_directory_forest_test.green_fixture",
+ "type": "object",
+ "properties": {
+  "ad_forest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "approved_time_sources": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "tick.example.mil"
+      ]
+     },
+     "examples": [
+      [
+       "tick.example.mil",
+       "tock.example.mil"
+      ]
+     ]
+    },
+    "directory_service": {
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "distinguishedName": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=example,DC=com"
+       ]
+      },
+      "dsHeuristics": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "0000000001"
+       ]
+      }
+     }
+    },
+    "host_is_root_pdc_emulator": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "schema_acl": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "access_type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Allow"
+        ]
+       },
+       "identity": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "NT AUTHORITY\\Authenticated Users"
+        ]
+       },
+       "object_type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Replicating Directory Changes"
+        ]
+       },
+       "rights": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "GenericRead"
+        ]
+       }
+      }
+     }
+    },
+    "schema_admins": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
+    }
+   }
+  },
+  "adcs": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "installed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "templates": {
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "enrollee_supplies_subject": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "manual_approval_required": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "WebServerManual"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "attest": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "adcs_managed_from_tier0_paw": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "alternate_time_sync_tool_dod_source": {
+     "description": "Read in core.rego."
+    },
+    "schema_change_in_progress": {
+     "description": "Read in core.rego."
+    },
+    "schema_changes_configuration_managed": {
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "collection_status": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "adcs_templates": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ok"
+     ]
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_active_directory_forest_complete.rego."
+    }
+   }
+  },
+  "w32time": {
+   "description": "Read in core.rego.",
+   "type": "object",
+   "properties": {
+    "ntp_server": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "tick.example.mil,0x9 tock.example.mil,0x9"
+     ]
+    },
+    "type": {
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "NTP"
+     ]
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "ad_forest",
+  "ad_forest.approved_time_sources",
+  "ad_forest.directory_service",
+  "ad_forest.directory_service.distinguishedName",
+  "ad_forest.directory_service.dsHeuristics",
+  "ad_forest.host_is_root_pdc_emulator",
+  "ad_forest.schema_acl",
+  "ad_forest.schema_acl[].access_type",
+  "ad_forest.schema_acl[].identity",
+  "ad_forest.schema_acl[].object_type",
+  "ad_forest.schema_acl[].rights",
+  "ad_forest.schema_admins",
+  "adcs",
+  "adcs.installed",
+  "adcs.templates",
+  "adcs.templates[].enrollee_supplies_subject",
+  "adcs.templates[].manual_approval_required",
+  "adcs.templates[].name",
+  "attest",
+  "attest.adcs_managed_from_tier0_paw",
+  "attest.alternate_time_sync_tool_dod_source",
+  "attest.schema_change_in_progress",
+  "attest.schema_changes_configuration_managed",
+  "collection_status",
+  "collection_status.adcs_templates",
+  "system_info",
+  "system_info.hostname",
+  "w32time",
+  "w32time.ntp_server",
+  "w32time.type"
+ ]
+}

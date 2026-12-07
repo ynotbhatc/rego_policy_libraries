@@ -1,0 +1,557 @@
+{
+  "tomcat": {
+    "server_xml": {
+      "tag": "Server",
+      "attrs": {
+        "port": "-1",
+        "shutdown": "SHUTDOWN"
+      },
+      "text": "",
+      "children": [
+        {
+          "tag": "Listener",
+          "attrs": {
+            "className": "org.apache.catalina.core.AprLifecycleListener",
+            "SSLEngine": "on",
+            "FIPSMode": "on"
+          },
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "Service",
+          "attrs": {
+            "name": "Catalina"
+          },
+          "text": "",
+          "children": [
+            {
+              "tag": "Connector",
+              "attrs": {
+                "port": "8443",
+                "protocol": "org.apache.coyote.http11.Http11NioProtocol",
+                "address": "192.0.2.20",
+                "SSLEnabled": "true",
+                "secure": "true",
+                "scheme": "https",
+                "clientAuth": "true",
+                "xpoweredBy": "false",
+                "allowTrace": "false"
+              },
+              "text": "",
+              "children": [
+                {
+                  "tag": "SSLHostConfig",
+                  "attrs": {
+                    "certificateVerification": "required"
+                  },
+                  "text": "",
+                  "children": [
+                    {
+                      "tag": "Certificate",
+                      "attrs": {
+                        "certificateKeystoreFile": "/opt/tomcat/conf/tomcat.jks"
+                      },
+                      "text": "",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "Engine",
+              "attrs": {
+                "name": "Catalina",
+                "defaultHost": "localhost"
+              },
+              "text": "",
+              "children": [
+                {
+                  "tag": "Valve",
+                  "attrs": {
+                    "className": "org.apache.catalina.valves.AccessLogValve",
+                    "directory": "logs",
+                    "prefix": "localhost_access_log",
+                    "suffix": ".txt",
+                    "pattern": "%h %l %t %u \"%r\" %s %b",
+                    "requestAttributesEnabled": "true"
+                  },
+                  "text": "",
+                  "children": []
+                },
+                {
+                  "tag": "Realm",
+                  "attrs": {
+                    "className": "org.apache.catalina.realm.LockOutRealm",
+                    "failureCount": "5",
+                    "lockOutTime": "600"
+                  },
+                  "text": "",
+                  "children": [
+                    {
+                      "tag": "Realm",
+                      "attrs": {
+                        "className": "org.apache.catalina.realm.JNDIRealm",
+                        "connectionURL": "ldaps://ldap.example.com:636"
+                      },
+                      "text": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "tag": "Host",
+                  "attrs": {
+                    "name": "localhost",
+                    "appBase": "webapps",
+                    "unpackWARs": "true",
+                    "autoDeploy": "false",
+                    "deployXML": "false"
+                  },
+                  "text": "",
+                  "children": [
+                    {
+                      "tag": "Valve",
+                      "attrs": {
+                        "className": "org.apache.catalina.valves.AccessLogValve",
+                        "directory": "logs",
+                        "prefix": "localhost_access_log",
+                        "suffix": ".txt",
+                        "pattern": "%h %l %t %u \"%r\" %s %b",
+                        "requestAttributesEnabled": "true"
+                      },
+                      "text": "",
+                      "children": []
+                    },
+                    {
+                      "tag": "Valve",
+                      "attrs": {
+                        "className": "org.apache.catalina.valves.RemoteIpValve",
+                        "requestAttributesEnabled": "true"
+                      },
+                      "text": "",
+                      "children": []
+                    },
+                    {
+                      "tag": "Valve",
+                      "attrs": {
+                        "className": "org.apache.catalina.valves.ErrorReportValve",
+                        "showServerInfo": "false",
+                        "showReport": "false"
+                      },
+                      "text": "",
+                      "children": []
+                    },
+                    {
+                      "tag": "Context",
+                      "attrs": {
+                        "path": "/app",
+                        "docBase": "app"
+                      },
+                      "text": "",
+                      "children": [
+                        {
+                          "tag": "Valve",
+                          "attrs": {
+                            "className": "org.apache.catalina.valves.AccessLogValve",
+                            "directory": "logs",
+                            "prefix": "localhost_access_log",
+                            "suffix": ".txt",
+                            "pattern": "%h %l %t %u \"%r\" %s %b",
+                            "requestAttributesEnabled": "true"
+                          },
+                          "text": "",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "web_xml": {
+      "tag": "web-app",
+      "attrs": {},
+      "text": "",
+      "children": [
+        {
+          "tag": "servlet",
+          "attrs": {},
+          "text": "",
+          "children": [
+            {
+              "tag": "servlet-name",
+              "attrs": {},
+              "text": "default",
+              "children": []
+            },
+            {
+              "tag": "servlet-class",
+              "attrs": {},
+              "text": "org.apache.catalina.servlets.DefaultServlet",
+              "children": []
+            },
+            {
+              "tag": "init-param",
+              "attrs": {},
+              "text": "",
+              "children": [
+                {
+                  "tag": "param-name",
+                  "attrs": {},
+                  "text": "debug",
+                  "children": []
+                },
+                {
+                  "tag": "param-value",
+                  "attrs": {},
+                  "text": "0",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "tag": "init-param",
+              "attrs": {},
+              "text": "",
+              "children": [
+                {
+                  "tag": "param-name",
+                  "attrs": {},
+                  "text": "listings",
+                  "children": []
+                },
+                {
+                  "tag": "param-value",
+                  "attrs": {},
+                  "text": "false",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "tag": "init-param",
+              "attrs": {},
+              "text": "",
+              "children": [
+                {
+                  "tag": "param-name",
+                  "attrs": {},
+                  "text": "readonly",
+                  "children": []
+                },
+                {
+                  "tag": "param-value",
+                  "attrs": {},
+                  "text": "true",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "filter",
+          "attrs": {},
+          "text": "",
+          "children": [
+            {
+              "tag": "filter-name",
+              "attrs": {},
+              "text": "httpHeaderSecurity",
+              "children": []
+            },
+            {
+              "tag": "filter-class",
+              "attrs": {},
+              "text": "org.apache.catalina.filters.HttpHeaderSecurityFilter",
+              "children": []
+            },
+            {
+              "tag": "init-param",
+              "attrs": {},
+              "text": "",
+              "children": [
+                {
+                  "tag": "param-name",
+                  "attrs": {},
+                  "text": "hstsEnabled",
+                  "children": []
+                },
+                {
+                  "tag": "param-value",
+                  "attrs": {},
+                  "text": "true",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "session-config",
+          "attrs": {},
+          "text": "",
+          "children": [
+            {
+              "tag": "session-timeout",
+              "attrs": {},
+              "text": "10",
+              "children": []
+            },
+            {
+              "tag": "cookie-config",
+              "attrs": {},
+              "text": "",
+              "children": [
+                {
+                  "tag": "http-only",
+                  "attrs": {},
+                  "text": "true",
+                  "children": []
+                },
+                {
+                  "tag": "secure",
+                  "attrs": {},
+                  "text": "true",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "context_xml": {
+      "tag": "Context",
+      "attrs": {},
+      "text": "",
+      "children": []
+    },
+    "app_context_xmls": {},
+    "app_web_xmls": {
+      "app": {
+        "tag": "web-app",
+        "attrs": {},
+        "text": "",
+        "children": []
+      }
+    },
+    "manager_context_xml": {
+      "tag": "Context",
+      "attrs": {
+        "antiResourceLocking": "false",
+        "privileged": "true"
+      },
+      "text": "",
+      "children": [
+        {
+          "tag": "Valve",
+          "attrs": {
+            "className": "org.apache.catalina.valves.RemoteAddrValve",
+            "allow": "127\\.\\d+\\.\\d+\\.\\d+|::1|0:0:0:0:0:0:0:1"
+          },
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "Manager",
+          "attrs": {
+            "maxActiveSessions": "10"
+          },
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    "manager_web_xml": {
+      "tag": "web-app",
+      "attrs": {},
+      "text": "",
+      "children": [
+        {
+          "tag": "session-config",
+          "attrs": {},
+          "text": "",
+          "children": [
+            {
+              "tag": "session-timeout",
+              "attrs": {},
+              "text": "10",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "login-config",
+          "attrs": {},
+          "text": "",
+          "children": [
+            {
+              "tag": "auth-method",
+              "attrs": {},
+              "text": "CLIENT-CERT",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "webapps": [
+      "manager",
+      "app"
+    ],
+    "catalina_home": "/opt/tomcat",
+    "catalina_base": "/opt/tomcat",
+    "catalina_properties": {
+      "package.access": "sun.,org.apache.catalina."
+    },
+    "unit_jvm_options": [
+      "-Dorg.apache.catalina.connector.RECYCLE_FACADES=true",
+      "-Dorg.apache.catalina.STRICT_SERVLET_COMPLIANCE=true",
+      "-Dorg.apache.catalina.connector.Response.ENFORCE_ENCODING_IN_GET_WRITER=true",
+      "-Dcom.sun.management.jmxremote",
+      "-Dcom.sun.management.jmxremote.authenticate=true",
+      "-Dcom.sun.management.jmxremote.ssl=true",
+      "-Dcom.sun.management.jmxremote.host=192.0.2.30",
+      "-Djavax.net.ssl.trustStore=/opt/tomcat/conf/truststore.jks"
+    ],
+    "process_args": [
+      "/usr/bin/java",
+      "-classpath",
+      "/opt/tomcat/bin/bootstrap.jar",
+      "org.apache.catalina.startup.Bootstrap",
+      "start"
+    ],
+    "service_user": "tomcat",
+    "keystore_default_password_accepted": false,
+    "dirs": {
+      "base_logs": {
+        "mode": "0750",
+        "owner": "tomcat",
+        "group": "tomcat"
+      },
+      "base_conf": {
+        "mode": "0750",
+        "owner": "root",
+        "group": "tomcat"
+      },
+      "home_bin": {
+        "mode": "0750"
+      },
+      "catalina_home": {
+        "owner": "root",
+        "group": "tomcat"
+      },
+      "base_temp": {
+        "owner": "tomcat",
+        "group": "tomcat",
+        "mode": "0750"
+      },
+      "base_work": {
+        "owner": "tomcat",
+        "group": "tomcat"
+      }
+    },
+    "file_lists": {
+      "base_logs_files": [
+        {
+          "path": "/opt/tomcat/logs/catalina.out",
+          "mode": "0640",
+          "owner": "tomcat",
+          "group": "tomcat"
+        }
+      ],
+      "base_conf_files": [
+        {
+          "path": "/opt/tomcat/conf/server.xml",
+          "mode": "0640",
+          "owner": "tomcat",
+          "group": "tomcat"
+        }
+      ],
+      "home_bin_jars": [
+        {
+          "path": "/opt/tomcat/bin/bootstrap.jar",
+          "mode": "0640",
+          "owner": "tomcat",
+          "group": "tomcat"
+        }
+      ]
+    },
+    "unit": {
+      "UMask": "0027"
+    },
+    "security_manager_enabled": false,
+    "root_webapp_default_content": false,
+    "truststore_issuers": [
+      "CN=DoD Root CA 3, OU=PKI, OU=DoD, O=U.S. Government, C=US"
+    ],
+    "keystore_file": {
+      "path": "/opt/tomcat/conf/tomcat.jks",
+      "mode": "0640",
+      "owner": "root",
+      "group": "tomcat"
+    },
+    "catalina_out_fips_error": false,
+    "manager_error_pages_sample_content": false,
+    "version": "9.0.98.0"
+  },
+  "collection_status": {
+    "webapps": "ok",
+    "file_lists": "ok",
+    "audit_rules": "ok"
+  },
+  "org_policy": {
+    "manager_max_active_sessions": 10,
+    "tomcat_behind_proxy": true,
+    "proxied_addresses": [
+      "192.0.2.20"
+    ],
+    "rmf_availability_high": false
+  },
+  "reference": {
+    "tomcat9_latest_patch": 98
+  },
+  "attest": {
+    "tomcat_connectors_and_ports_ssp_approved": true,
+    "tomcat_jmx_host_on_management_network": true,
+    "tomcat_manager_allow_list_management_only": true,
+    "tomcat_cluster_traffic_private_network": true,
+    "tomcat_management_roles_isso_approved": true,
+    "tomcat_hosted_apps_documented_in_ssp": true,
+    "tomcat_connectors_isso_approved_in_ssp": true,
+    "tomcat_connector_addresses_match_ssp": true,
+    "os_alerts_sa_isso_on_audit_processing_failure": true
+  },
+  "host": {
+    "getent_passwd": {
+      "root": [
+        "x",
+        "0",
+        "0",
+        "root",
+        "/root",
+        "/bin/bash"
+      ],
+      "tomcat": [
+        "x",
+        "1001",
+        "1001",
+        "Apache Tomcat",
+        "/opt/tomcat",
+        "/usr/sbin/nologin"
+      ]
+    },
+    "audit_rules": [
+      "-w /opt/tomcat/bin -p wa -k tomcat",
+      "-w /opt/tomcat/conf -p wa -k tomcat",
+      "-w /opt/tomcat/lib -p wa -k tomcat"
+    ]
+  }
+}

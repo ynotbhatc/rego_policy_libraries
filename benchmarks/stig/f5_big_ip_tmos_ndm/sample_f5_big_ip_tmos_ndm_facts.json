@@ -1,0 +1,136 @@
+{
+  "bigip": {
+    "sys": {
+      "httpd": {
+        "max_clients": 10,
+        "auth_pam_idle_timeout": 300,
+        "auth_pam_dashboard_timeout": "on",
+        "auth_pam_validate_ip": "on"
+      },
+      "daemon_log_settings": {
+        "tmm": {
+          "os_log_level": "informational",
+          "ssl_log_level": "informational"
+        },
+        "mcpd": {
+          "audit": "enabled",
+          "log_level": "notice"
+        }
+      },
+      "db": {
+        "log_ssl_level": "informational",
+        "liveinstall_checksig": "enable",
+        "password_difok": 8
+      },
+      "global_settings": {
+        "gui_security_banner": "enabled",
+        "gui_security_banner_text": "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions: -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations. -At any time, the USG may inspect and seize data stored on this IS. -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose. -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy. -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.",
+        "console_inactivity_timeout": 300
+      },
+      "syslog": {
+        "remote_servers": {
+          "/Common/syslog1": {
+            "host": "192.0.2.21",
+            "remote_port": 514
+          },
+          "/Common/syslog2": {
+            "host": "192.0.2.22",
+            "remote_port": 514
+          }
+        }
+      },
+      "ntp": {
+        "timezone": "UTC",
+        "include_servers": {
+          "192.0.2.41": {
+            "key": 1,
+            "trustedkey": 1
+          }
+        },
+        "keys_file_ids": [
+          1
+        ]
+      },
+      "version": "17.1.1.3",
+      "sshd": {
+        "inactivity_timeout": 300,
+        "banner": "enabled",
+        "banner_text": "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions: -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations. -At any time, the USG may inspect and seize data stored on this IS. -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose. -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy. -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details."
+      },
+      "ucs_archives": {
+        "weekly.ucs": {
+          "created_epoch": 1796256000
+        }
+      }
+    },
+    "auth": {
+      "users": {
+        "admin": {
+          "role": "admin"
+        }
+      },
+      "password_policy": {
+        "max_login_failures": 3,
+        "lockout_duration": 900,
+        "policy_enforcement": "enabled",
+        "minimum_length": 15,
+        "required_uppercase": 1,
+        "required_lowercase": 1,
+        "required_numeric": 1,
+        "required_special": 1
+      },
+      "source": {
+        "type": "radius"
+      },
+      "radius": {
+        "servers": {
+          "/Common/system_auth_name1": {
+            "host": "192.0.2.31"
+          },
+          "/Common/system_auth_name2": {
+            "host": "192.0.2.32"
+          }
+        }
+      }
+    },
+    "device_certificate": {
+      "issuer": "CN=Example Issuing CA 1,O=Example,C=US"
+    },
+    "ltm": {
+      "virtual_servers": {
+        "/Common/vs_https": {
+          "port": 443,
+          "ip_protocol": "tcp"
+        }
+      }
+    },
+    "cli": {
+      "global_settings": {
+        "idle_timeout": 5
+      }
+    }
+  },
+  "attest": {
+    "no_inactive_shared_accounts_active": true,
+    "remote_role_groups_assigned_appropriate_roles": true,
+    "audit_storage_capacity_managed_per_ssp": true,
+    "ntp_keys_installed_on_all_ntp_peers": true,
+    "config_backups_stored_on_separate_device": true
+  },
+  "site": {
+    "supported_tmos_versions": [
+      "17.1",
+      "17.5"
+    ],
+    "approved_ca_issuers": [
+      "CN=Example Issuing CA 1,O=Example,C=US"
+    ],
+    "ppsm_approved_ports": [
+      443
+    ]
+  },
+  "collection_status": {
+    "virtual_servers": "ok"
+  },
+  "collected_at_epoch": 1796428800
+}

@@ -1,0 +1,89 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.cisco_nx_os_switch_ndm/schema.json",
+ "title": "Input facts for stig.cisco_nx_os_switch_ndm",
+ "description": "Input paths referenced in the sources of benchmarks/stig/cisco_nx_os_switch_ndm/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "x-framework-key": "stig.cisco_nx_os_switch_ndm",
+ "x-entrypoint": "data.stig.cisco_nx_os_switch_ndm.main.compliance_report",
+ "x-derivation": "paths-only",
+ "x-source": [
+  "benchmarks/stig/cisco_nx_os_switch_ndm/"
+ ],
+ "x-generated-by": "scripts/gen_input_schemas.py",
+ "type": "object",
+ "properties": {
+  "attest": {
+   "description": "Read in core.rego.",
+   "properties": {
+    "copp_classification_and_rates_reviewed": {
+     "description": "Read in core.rego."
+    }
+   }
+  },
+  "config": {
+   "description": "Read in core.rego.",
+   "properties": {
+    "lines": {
+     "description": "Read in core.rego."
+    },
+    "sections": {
+     "description": "Read in core.rego."
+    }
+   }
+  },
+  "declared": {
+   "description": "Read in core.rego.",
+   "properties": {
+    "required_features": {
+     "description": "Read in core.rego."
+    },
+    "supported_releases": {
+     "description": "Read in core.rego."
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in core.rego."
+   },
+   "x-variable-key": "<name>"
+  },
+  "facts": {
+   "description": "Read in core.rego.",
+   "properties": {
+    "aaa_servers_online": {
+     "description": "Read in core.rego."
+    },
+    "ca_certificates": {
+     "description": "Read in core.rego."
+    },
+    "version": {
+     "description": "Read in core.rego."
+    }
+   }
+  },
+  "system_info": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "properties": {
+    "hostname": {
+     "description": "Read in stig_cisco_nx_os_switch_ndm_complete.rego."
+    }
+   }
+  }
+ },
+ "additionalProperties": true,
+ "x-known-paths": [
+  "attest",
+  "attest.copp_classification_and_rates_reviewed",
+  "config",
+  "config.lines",
+  "config.sections",
+  "declared",
+  "declared.required_features",
+  "declared.supported_releases",
+  "facts",
+  "facts.aaa_servers_online",
+  "facts.ca_certificates",
+  "facts.version",
+  "system_info",
+  "system_info.hostname"
+ ]
+}

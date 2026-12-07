@@ -1,0 +1,1157 @@
+{
+ "catalog": {
+  "uuid": "91c04eae-e4ee-5c3c-b427-b1dba1eaeed9",
+  "metadata": {
+   "title": "Rego Policy Libraries — stig_f5_big_ip_tmos_ndm (DISA STIG — F5 BIG-IP TMOS NDM Security Technical Implementation Guide)",
+   "last-modified": "2026-11-13T00:00:00Z",
+   "version": "2.5.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "stig_f5_big_ip_tmos_ndm"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "stig_f5_big_ip_tmos_ndm-core",
+    "class": "rego-module",
+    "title": "DISA STIG — F5 BIG-IP TMOS NDM Security Technical Implementation Guide",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.f5_big_ip_tmos_ndm.core"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/f5_big_ip_tmos_ndm/core.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300001",
+      "title": "The F5 BIG-IP appliance must be configured to limit the number of concurrent sessions to the Configuration Utility to 10 or an organization-defined number.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300001"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300001"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300001_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to limit the number of concurrent sessions to the Configuration Utility to 10 or an organization-defined number."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300003",
+      "title": "The F5 BIG-IP appliance must terminate shared/group account credentials when members leave the group.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300003"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300003"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300003_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must terminate shared/group account credentials when members leave the group."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300009",
+      "title": "The F5 BIG-IP appliance must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300009"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300009"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300009_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300010",
+      "title": "The F5 BIG-IP appliance must be configured to assign appropriate user roles or access levels to authenticated users.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300010"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300010"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300010_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to assign appropriate user roles or access levels to authenticated users."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300012",
+      "title": "The F5 BIG-IP appliance must be configured to audit the execution of privileged functions such as accounts additions and changes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300012"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300012"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300012_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to audit the execution of privileged functions such as accounts additions and changes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300013",
+      "title": "The F5 BIG-IP appliance must be configured to enforce the limit of three consecutive invalid logon attempts, after which time it must block any login attempt for at least 15 minutes.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300013"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300013"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300013_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to enforce the limit of three consecutive invalid logon attempts, after which time it must block any login attempt for at least 15 minutes."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300014",
+      "title": "The F5 BIG-IP appliance must be configured to display the Standard Mandatory DoW Notice and Consent Banner upon access to the TMOS User Interface.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300014_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to display the Standard Mandatory DoW Notice and Consent Banner upon access to the TMOS User Interface."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300033",
+      "title": "The F5 BIG-IP appliance must manage local audit storage capacity in accordance with organization-defined audit record storage requirements.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300033"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300033"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300033_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must manage local audit storage capacity in accordance with organization-defined audit record storage requirements."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300034",
+      "title": "The F5 BIG-IP appliance must generate audit records and send records to redundant central syslog servers that are separate from the appliance.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300034"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300034"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300034_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must generate audit records and send records to redundant central syslog servers that are separate from the appliance."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300037",
+      "title": "The F5 BIG-IP appliance must record time stamps for audit records that can be mapped to Coordinated Universal Time (UTC).",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300037"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300037"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300037_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must record time stamps for audit records that can be mapped to Coordinated Universal Time (UTC)."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300039",
+      "title": "The F5 BIG-IP appliance must be configured to prevent the installation of patches, service packs, or application components without verification the software component has been digitally signed using ",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300039"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300039"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300039_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to prevent the installation of patches, service packs, or application components without verification the software component has been digitally signed using a certificate that i"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300040",
+      "title": "The F5 BIG-IP appliance must be configured to use at least two authentication servers to authenticate administrative users.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300040"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300040"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300040_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to use at least two authentication servers to authenticate administrative users."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300041",
+      "title": "The F5 BIG-IP appliance must be running an operating system release that is currently supported by the vendor.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300041"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300041"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300041_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be running an operating system release that is currently supported by the vendor."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300044",
+      "title": "The F5 BIG-IP appliance must obtain its public key certificates from an appropriate certificate policy through an approved service provider.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300044"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300044"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300044_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must obtain its public key certificates from an appropriate certificate policy through an approved service provider."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300045",
+      "title": "The F5 BIG-IP appliance must be configured to prohibit the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300045"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300045"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300045_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to prohibit the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300046",
+      "title": "The F5 BIG-IP appliance must be configured to use multifactor authentication (MFA) for interactive logins.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300046"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300046"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300046_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to use multifactor authentication (MFA) for interactive logins."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300048",
+      "title": "The F5 BIG-IP appliance must authenticate Network Time Protocol (NTP) sources using authentication that is cryptographically based.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300048"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300048"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300048_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must authenticate Network Time Protocol (NTP) sources using authentication that is cryptographically based."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300049",
+      "title": "The F5 BIG-IP appliance must enforce a minimum 15-character password length.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300049"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300049"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300049_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must enforce a minimum 15-character password length."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300050",
+      "title": "The F5 BIG-IP appliance must enforce password complexity by requiring that at least one uppercase character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300050"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300050"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300050_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must enforce password complexity by requiring that at least one uppercase character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300051",
+      "title": "The F5 BIG-IP appliance must enforce password complexity by requiring that at least one lowercase character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300051"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300051"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300051_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must enforce password complexity by requiring that at least one lowercase character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300052",
+      "title": "The F5 BIG-IP appliance must enforce password complexity by requiring that at least one numeric character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300052"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300052"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300052_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must enforce password complexity by requiring that at least one numeric character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300053",
+      "title": "The F5 BIG-IP appliance must enforce password complexity by requiring that at least one special character be used.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300053"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300053"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300053_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must enforce password complexity by requiring that at least one special character be used."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300054",
+      "title": "The F5 BIG-IP appliance must require that when a password is changed, the characters are changed in at least eight of the positions within the password.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300054"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300054"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300054_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must require that when a password is changed, the characters are changed in at least eight of the positions within the password."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300055",
+      "title": "The F5 BIG-IP appliance must prohibit the use of cached authenticators after eight hours or less.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300055"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300055"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300055_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must prohibit the use of cached authenticators after eight hours or less."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300056",
+      "title": "The F5 BIG-IP appliance must be configured to use DoW approved OCSP responders or CRLs to validate certificates used for PKI-based authentication.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300056"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300056"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300056_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to use DoW approved OCSP responders or CRLs to validate certificates used for PKI-based authentication."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300057",
+      "title": "The F5 BIG-IP appliance must set the idle time before automatic logout to five minutes of inactivity except to fulfill documented and validated mission requirements.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300057"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300057"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300057_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must set the idle time before automatic logout to five minutes of inactivity except to fulfill documented and validated mission requirements."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300060",
+      "title": "The F5 BIG-IP appliance must conduct backups of the configuration at a weekly or organization-defined frequency and store on a separate device.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300060"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300060"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300060_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must conduct backups of the configuration at a weekly or organization-defined frequency and store on a separate device."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300098",
+      "title": "The F5 BIG-IP appliance must be configured to display the Standard Mandatory DoW Notice and Consent Banner when accessing via SSH.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300098"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300098"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300098_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to display the Standard Mandatory DoW Notice and Consent Banner when accessing via SSH."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300099",
+      "title": "The F5 BIG-IP appliance must be configured to restrict a consistent inbound IP for the entire management session.",
+      "props": [
+       {
+        "name": "label",
+        "value": "F5BI-DM-300099"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "F5BI-DM-300099"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm.core"
+       }
+      ],
+      "links": [
+       {
+        "href": "#de061545-1d1a-5e97-a4a8-64ae5beb3084",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-F5BI-DM-300099_stmt",
+        "name": "statement",
+        "prose": "The F5 BIG-IP appliance must be configured to restrict a consistent inbound IP for the entire management session."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   },
+   {
+    "id": "stig_f5_big_ip_tmos_ndm-stig_f5_big_ip_tmos_ndm_complete",
+    "class": "rego-module",
+    "title": "DISA STIG — F5 BIG-IP TMOS NDM Security Technical Implementation Guide — Master Aggregator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "stig.f5_big_ip_tmos_ndm"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/stig/f5_big_ip_tmos_ndm/stig_f5_big_ip_tmos_ndm_complete.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-metadata",
+      "title": "Implemented by a Rego rule in benchmarks/stig/f5_big_ip_tmos_ndm/stig_f5_big_ip_tmos_ndm_complete.rego (package stig.f5_big_ip_tmos_ndm); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "metadata"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "metadata"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm"
+       }
+      ],
+      "links": [
+       {
+        "href": "#05139aec-38d9-513d-b444-e7119748547d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-metadata_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/f5_big_ip_tmos_ndm/stig_f5_big_ip_tmos_ndm_complete.rego (package stig.f5_big_ip_tmos_ndm); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_f5_big_ip_tmos_ndm-summary",
+      "title": "Implemented by a Rego rule in benchmarks/stig/f5_big_ip_tmos_ndm/stig_f5_big_ip_tmos_ndm_complete.rego (package stig.f5_big_ip_tmos_ndm); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "summary"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "summary"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.f5_big_ip_tmos_ndm"
+       }
+      ],
+      "links": [
+       {
+        "href": "#05139aec-38d9-513d-b444-e7119748547d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_f5_big_ip_tmos_ndm-summary_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/stig/f5_big_ip_tmos_ndm/stig_f5_big_ip_tmos_ndm_complete.rego (package stig.f5_big_ip_tmos_ndm); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "de061545-1d1a-5e97-a4a8-64ae5beb3084",
+     "title": "DISA STIG — F5 BIG-IP TMOS NDM Security Technical Implementation Guide",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.f5_big_ip_tmos_ndm.core"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/f5_big_ip_tmos_ndm/core.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "05139aec-38d9-513d-b444-e7119748547d",
+     "title": "DISA STIG — F5 BIG-IP TMOS NDM Security Technical Implementation Guide — Master Aggregator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "stig.f5_big_ip_tmos_ndm"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/f5_big_ip_tmos_ndm/stig_f5_big_ip_tmos_ndm_complete.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
