@@ -1,4 +1,4 @@
-package crosswalk.editorial_sap_test
+package crosswalk.editorial_test
 
 import rego.v1
 

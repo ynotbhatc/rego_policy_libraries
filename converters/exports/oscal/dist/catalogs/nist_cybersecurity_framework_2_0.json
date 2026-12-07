@@ -4164,21 +4164,6 @@
         "id": "nist_cybersecurity_framework_2_0-NIST-CSF-2.0_obj.1",
         "name": "assessment-objective",
         "prose": "FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_53/data.json and the nist_csf_2_0 map in crosswalk/framework_maps/data.json) is not loaded, so no technical verdict could be taken; this is not a passing result"
-       },
-       {
-        "id": "nist_cybersecurity_framework_2_0-NIST-CSF-2.0_obj.2",
-        "name": "assessment-objective",
-        "prose": "FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result"
-       },
-       {
-        "id": "nist_cybersecurity_framework_2_0-NIST-CSF-2.0_obj.3",
-        "name": "assessment-objective",
-        "prose": "FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result"
-       },
-       {
-        "id": "nist_cybersecurity_framework_2_0-NIST-CSF-2.0_obj.4",
-        "name": "assessment-objective",
-        "prose": "FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open"
        }
       ],
       "class": "compliance"
@@ -4354,6 +4339,39 @@
         "id": "nist_cybersecurity_framework_2_0-nist.csf.main-3_stmt",
         "name": "statement",
         "prose": "NIST CSF 2.0 %v (%v %v): benchmark results show a gap on referenced NIST SP 800-53 control(s) %v: %d mapped STIG rule(s) Open (%v); the Subcategory fails regardless of its fact checks or attestation (an informative reference relates the control to the outcome; it is not an equivalence)"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "nist_cybersecurity_framework_2_0-nist.csf.main-4",
+      "title": "Implemented by a Rego rule in frameworks/federal/nist/cybersecurity_framework_2.0/nist_csf_main.rego (package nist.csf.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "nist.csf.main#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nist.csf.main#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nist.csf.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#01899b17-5a9a-5e0d-a9e0-bcb72281df75",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nist_cybersecurity_framework_2_0-nist.csf.main-4_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/nist/cybersecurity_framework_2.0/nist_csf_main.rego (package nist.csf.main); see the rule body."
        }
       ],
       "class": "compliance"

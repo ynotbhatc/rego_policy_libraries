@@ -5,7 +5,8 @@
 
 Join: stig_id -> CCI (XCCDF <ident>, carried in the catalog) -> 800-53 Rev 5 index (U_CCI_List.xml), control
 id normalised to family-number (enhancements fold into their base control, as the existing map does).
-Existing entries for other platforms are kept; entries for the given catalogs' prefixes are replaced.
+Existing entries for other platforms are kept; entries for the given catalogs' prefixes are replaced, except
+entries a benchmark joined with --add owns (meta.benchmarks[*].ids), which this mode never changes or removes.
 """
 import datetime, json, os, re, sys
 import xml.etree.ElementTree as ET
@@ -37,6 +38,35 @@ def cci_map(path):
     return out, (ver.text if ver is not None else "")
 
 
+def carriers(bench, k, exclude=None):
+    """The --add benchmarks, other than `exclude`, that carry rule id k under the map's own entry: they wrote no
+    entry and no override for it, so the map entry is the only thing that maps their rule."""
+    return sorted(fw for fw, b in bench.items() if fw != exclude and k in b.get("shared", []))
+
+
+def release(data, k, new, exclude=None):
+    """The map entry for k is about to be changed to `new`, or dropped (new is None), by a STIG that is not the
+    only one carrying it. The other carriers keep the controls they joined with:
+      dropped -> the first carrier becomes the owner and the entry stays. Returns True (keep the entry).
+      changed -> each carrier gets overrides[<carrier>][k] = the old controls. Returns False.
+    Without this, re-joining one STIG silently unmapped or re-mapped another STIG's rule."""
+    bench = data["meta"].setdefault("benchmarks", {})
+    heirs = carriers(bench, k, exclude)
+    if not heirs or new == data["map"][k]:
+        return False
+    if new is None:
+        heir = bench[heirs[0]]
+        heir["shared"].remove(k)
+        heir["ids"] = sorted(heir.get("ids", []) + [k])
+        return True
+    over = data.setdefault("overrides", {})
+    for fw in heirs:
+        over.setdefault(fw, {})[k] = data["map"][k]
+        bench[fw]["shared"].remove(k)
+        bench[fw]["overrides"] = len(over[fw])
+    return False
+
+
 def main(cci_path, keys):
     ccis, cci_ver = cci_map(cci_path)
     data = json.load(open(DATA))
@@ -52,13 +82,29 @@ def main(cci_path, keys):
             if ctls:
                 fresh[r["stig_id"]] = ctls
         n = len(fresh)
-        # replace this platform's entries in place (keeps the file's order, so a re-join diffs only real changes)
+        # replace this platform's entries in place (keeps the file's order, so a re-join diffs only real changes).
+        # A prefix is not a platform: DISA reuses one across the STIGs of a product family (CISC-ND, CISC-RT), so
+        # an entry with this catalog's prefix may belong to a benchmark joined with --add. Those are left alone,
+        # and an entry another benchmark shares is released to it before it is changed or dropped.
+        owner = {k: fw for fw, b in data["meta"].get("benchmarks", {}).items() for k in b.get("ids", [])}
+        clash = sorted(k for k in fresh if k in owner and data["map"].get(k) != fresh[k])
+        if clash:
+            raise SystemExit(
+                f"{key}: {len(clash)} rule id(s) are owned by a benchmark joined with --add and have other controls "
+                f"there ({', '.join(f'{k} [{owner[k]}]' for k in clash[:5])}{' ...' if len(clash) > 5 else ''}). "
+                f"Join this catalog with --add {key}=<framework key>, so its controls go to overrides.")
         merged = {}
-        for k, v in data["map"].items():
-            if k.rsplit("-", 1)[0] not in prefixes:
+        for k, v in list(data["map"].items()):
+            if k in owner:
+                merged[k] = v
+                fresh.pop(k, None)   # same controls (a clash stopped the run above): the owner's entry serves both
+            elif k.rsplit("-", 1)[0] not in prefixes:
                 merged[k] = v
             elif k in fresh:
+                release(data, k, fresh[k])
                 merged[k] = fresh.pop(k)
+            elif release(data, k, None):
+                merged[k] = v
         merged.update(fresh)
         data["map"] = merged
         print(f"{key}: {n} of {len(cat['rules'])} rules mapped ({prefix}), {cat['benchmark'][:50]} {cat['version']}")
@@ -82,11 +128,14 @@ def add(cci_path, pairs):
     DISA reuses rule ids across STIGs of one family (CISC-ND-000210 is in both the IOS XE Router NDM and the
     NX-OS Switch NDM STIG, with different CCIs; AD.0017 is in both Active Directory STIGs). `map` is keyed by rule
     id alone, so for each rule of each catalog:
-      id not in map                      -> added to map
-      id in map with the same controls   -> nothing to do
+      id not in map                      -> added to map, recorded in meta.benchmarks[<framework key>].ids
+      id in map with the same controls   -> recorded in meta.benchmarks[<framework key>].shared: this STIG relies
+                                            on an entry it does not own
       id in map with other controls      -> written to overrides[<framework key>][id]; map keeps its entry
     crosswalk.correlation reads overrides for a report that names its benchmark. Entries this STIG wrote on an
-    earlier run (recorded in meta.benchmarks[<framework key>].ids) and that it no longer carries are removed.
+    earlier run (its ids) and that it no longer carries are removed, and ones whose controls changed are
+    rewritten, unless another benchmark shares the entry: that benchmark then takes the entry over (removal) or
+    gets the old controls as an override (change). See release().
     """
     ccis, cci_ver = cci_map(cci_path)
     data = json.load(open(DATA))
@@ -98,23 +147,31 @@ def add(cci_path, pairs):
         fresh = {r["stig_id"]: sorted({c for cci in r["ccis"] for c in ccis.get(cci, [])}) for r in cat["rules"]}
         fresh = {k: v for k, v in fresh.items() if v}
         owned = set(bench.get(fw, {}).get("ids", []))
-        for k in owned - set(fresh):
-            data["map"].pop(k, None)
-        mine, ov = [], {}
+        for k in sorted(owned - set(fresh)):
+            if k in data["map"] and not release(data, k, None, exclude=fw):
+                data["map"].pop(k)
+        mine, shared, ov = [], [], {}
         for k, v in fresh.items():
-            if k not in data["map"] or k in owned:
+            if k not in data["map"]:
+                data["map"][k] = v
+                mine.append(k)
+            elif k in owned:
+                release(data, k, v, exclude=fw)
                 data["map"][k] = v
                 mine.append(k)
             elif data["map"][k] != v:
                 ov[k] = v
+            else:
+                shared.append(k)
         if ov:
             over[fw] = ov
         else:
             over.pop(fw, None)
         bench[fw] = {"title": f"{cat['benchmark']} {cat['version']} ({cat['release_date']})",
-                     "rules": len(cat["rules"]), "mapped": len(fresh), "overrides": len(ov), "ids": sorted(mine)}
+                     "rules": len(cat["rules"]), "mapped": len(fresh), "overrides": len(ov), "ids": sorted(mine),
+                     "shared": sorted(shared)}
         print(f"{fw}: {len(fresh)} of {len(cat['rules'])} rules mapped, {len(mine)} in map, "
-              f"{len(fresh) - len(mine) - len(ov)} shared with another STIG, {len(ov)} overrides")
+              f"{len(shared)} shared with another STIG, {len(ov)} overrides")
     data["meta"]["rule_count"] = len(data["map"])
     data["meta"]["cci_list"] = cci_ver
     data["meta"]["generated"] = datetime.date.today().isoformat()

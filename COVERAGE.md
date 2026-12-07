@@ -2,7 +2,7 @@
 
 > **Generated** — do not edit by hand. Refresh with `python3 scripts/coverage_report.py > COVERAGE.md`
 
-**1045 of 1233 policy files have tests (85%).** 1818 test files, 188 policies still uncovered.
+**1046 of 1233 policy files have tests (85%).** 1820 test files, 187 policies still uncovered.
 
 ## How far each framework has been validated
 
@@ -306,7 +306,6 @@ took so two people do not write the same test.
 | `frameworks/privacy` | 3 |
 | `frameworks/critical_infrastructure` | 2 |
 | `frameworks/management` | 2 |
-| `crosswalk/editorial.rego` | 1 |
 | `enforcement/ansible` | 1 |
 | `enforcement/dockerfile` | 1 |
 | `enforcement/kubernetes` | 1 |
@@ -904,12 +903,6 @@ took so two people do not write the same test.
 
 - `core.rego`
 - `stig_windows_server_dns_main.rego`
-
-</details>
-
-<details><summary><code>crosswalk</code> — 1 file(s)</summary>
-
-- `editorial.rego`
 
 </details>
 

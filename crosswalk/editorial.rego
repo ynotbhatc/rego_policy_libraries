@@ -10,7 +10,7 @@
 #     cited: 0
 #     density: overlay
 #     basis: role
-#     tested: false
+#     tested: true
 #     entrypoint: report
 #     guard: n/a
 #     as_of: v2.5.0

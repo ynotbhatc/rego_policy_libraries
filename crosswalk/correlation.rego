@@ -48,8 +48,8 @@ import rego.v1
 #     not_reviewed   — no mapped rule is Open, at least one is Not_Reviewed (an unresolved manual review)
 #     satisfied      — every mapped rule is Not_a_Finding or Not_Applicable, and at least one is Not_a_Finding
 #     not_applicable — every mapped rule is Not_Applicable
-#   A rule with any other status counts as Open. A control no supplied rule maps to is absent: not assessed,
-#   never a pass. A report whose facts_supplied is false contributes its rules as Open (the STIG mains already
+#   A rule with any other status, or with no status at all, counts as Open. A control no supplied rule maps to
+#   is absent: not assessed, never a pass. A report whose facts_supplied is false contributes its rules as Open (the STIG mains already
 #   report every rule Open then).
 #   summary        — counts + the satisfied / gap control lists for downstream framework rollups
 #   control_evidence[<800-53 control>] = {status, rules, open_rules, not_reviewed_rules}: the same verdict as
@@ -60,6 +60,15 @@ import rego.v1
 #   spine_loaded          — true when the stig_id -> 800-53 map is present in data (a consumer that cannot see
 #                           the map must not read "no verdict" as "no gap")
 #   reports_without_facts — how many supplied reports had facts_supplied == false
+#   unreadable_reports    — how many entries of input.reports gave no readable rule row (no rule_results array,
+#                           or no row in it with a string `rule`): a wrapped report, an empty one, another shape.
+#                           A report whose `benchmark` an editorial map names is read by crosswalk/editorial.rego
+#                           and is not counted here.
+#   unreadable_rows       — how many rule_results rows / findings carried no string rule id
+#   fail_closed           — the reasons, as text, why the supplied results cannot be read as a clean result:
+#                           no readable row, no mapped rule, reports without facts, unreadable reports or rows.
+#                           Every framework module that reads the spine reports each of them as a FAIL-CLOSED
+#                           finding, so the condition is written once, here.
 #
 # This package only carries verdicts through the DISA map. It does not score, weight or rank anything.
 
@@ -86,7 +95,9 @@ _norm(s) := s if s in _known
 else := "Open"
 
 # [rule, status, benchmark] rows from both input shapes; benchmark is "" when the report does not name one.
-_rows contains [f.stig_id, _norm(f.status), _bench(f)] if {
+# A row with no `status` key is read as null and so counts as Open: _norm(f.status) on a missing key would be
+# undefined and the row, with its rule, would vanish.
+_rows contains [f.stig_id, _norm(object.get(f, "status", null)), _bench(f)] if {
 	some f in input.findings
 	is_string(f.stig_id)
 }
@@ -99,7 +110,7 @@ _rows contains [r.rule, _status_in(rep, r), _bench(rep)] if {
 
 _status_in(rep, r) := "Open" if {
 	rep.facts_supplied == false
-} else := _norm(r.status)
+} else := _norm(object.get(r, "status", null))
 
 _statuses[ctrl] contains st if {
 	some row in _rows
@@ -162,6 +173,32 @@ spine_loaded if count(crosswalk) > 0
 
 reports_without_facts := count([rep | some rep in input.reports; rep.facts_supplied == false])
 
+# Reports and rows that gave nothing to read. A report that is another lane's (its `benchmark` is one an editorial
+# map names) is read by crosswalk/editorial.rego and is not this reader's to judge.
+_editorial_benchmarks := {b | some m in data.crosswalk.editorial_800_53.maps; b := m.benchmark}
+
+_other_lane(rep) if {
+	rep.benchmark in _editorial_benchmarks
+} else := false
+
+_readable_rows(rep) := [r | some r in rep.rule_results; is_string(r.rule)]
+
+unreadable_reports := count([1 |
+	some rep in input.reports
+	count(_readable_rows(rep)) == 0
+	_other_lane(rep) == false
+])
+
+_has_string(x, key) if {
+	is_string(x[key])
+} else := false
+
+_rows_without_id := [1 | some rep in input.reports; some r in rep.rule_results; _has_string(r, "rule") == false]
+
+_findings_without_id := [1 | some f in input.findings; _has_string(f, "stig_id") == false]
+
+unreadable_rows := count(_rows_without_id) + count(_findings_without_id)
+
 # Family rollup — 800-53 controls grouped by their two-letter family.
 _family(ctrl) := split(ctrl, "-")[0]
 
@@ -187,4 +224,53 @@ summary := {
 	"rules_unmapped": count(unmapped_rules),
 	"satisfied": sort([c | some c in satisfied_controls]),
 	"gaps": sort([c | some c in gap_controls]),
+}
+
+# Why supplied results cannot be taken as a clean result. Text without a framework prefix: each framework module
+# adds its own and reports every entry as a FAIL-CLOSED finding. (A module still has to say for itself that this
+# package or its data is not loaded: nothing here can be evaluated then.)
+fail_closed contains "benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result" if {
+	evidence_supplied
+	spine_loaded
+	summary.rules_supplied == 0
+}
+
+fail_closed contains msg if {
+	evidence_supplied
+	spine_loaded
+	n := summary.rules_supplied
+	is_number(n)
+	n > 0
+	count(control_evidence) == 0
+	msg := sprintf("none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result", [n])
+}
+
+fail_closed contains msg if {
+	evidence_supplied
+	spine_loaded
+	n := reports_without_facts
+	is_number(n)
+	n > 0
+	msg := sprintf("%d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open", [n])
+}
+
+fail_closed contains msg if {
+	evidence_supplied
+	spine_loaded
+	supplied := summary.rules_supplied
+	is_number(supplied)
+	supplied > 0
+	n := unreadable_reports
+	is_number(n)
+	n > 0
+	msg := sprintf("%d of the %d benchmark report(s) supplied gave no readable rule row (a report needs rule_results: [{\"rule\": <id>, \"status\": <status>}, ...]); whatever they hold was not counted, so this is not a passing result", [n, count(input.reports)])
+}
+
+fail_closed contains msg if {
+	evidence_supplied
+	spine_loaded
+	n := unreadable_rows
+	is_number(n)
+	n > 0
+	msg := sprintf("%d benchmark result row(s) carried no rule id and were not counted; this is not a passing result", [n])
 }

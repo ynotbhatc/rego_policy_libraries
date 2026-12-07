@@ -71,7 +71,7 @@
 #   source: nist
 #   domains: [us-federal, security-controls]
 #   coverage:
-#     checks: 119
+#     checks: 117
 #     cited: 110
 #     density: orchestrator
 #     basis: role
@@ -2371,6 +2371,8 @@ _bench_gap(id) if _bench[id].status == "gap"
 
 _bench_ids_with(st) := sort([id | some id, b in _bench; b.status == st])
 
+# Kept in this module, not in crosswalk/: a call to a function of a package that is not loaded does not compile,
+# and this module must still evaluate (and report FAIL-CLOSED) when the crosswalk is absent.
 _bench_rule_list(rules) := concat(", ", rules) if {
 	count(rules) <= 5
 } else := sprintf("%s and %d more, listed on the Subcategory's row", [concat(", ", array.slice(rules, 0, 5)), count(rules) - 5])
@@ -2388,29 +2390,14 @@ violations contains "NIST CSF 2.0: FAIL-CLOSED - benchmark results were supplied
 	not _spine_loaded
 }
 
-violations contains "NIST CSF 2.0: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result" if {
-	benchmark_supplied
-	_spine_loaded
-	spine.summary.rules_supplied == 0
-}
-
+# The reasons the supplied results cannot be read as a clean result are worked out once, in
+# crosswalk/correlation.rego (fail_closed): no readable row, no mapped rule, reports without facts,
+# unreadable reports, rows without a rule id.
 violations contains msg if {
 	benchmark_supplied
 	_spine_loaded
-	n := spine.summary.rules_supplied
-	is_number(n)
-	n > 0
-	count(spine.control_evidence) == 0
-	msg := sprintf("NIST CSF 2.0: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result", [n])
-}
-
-violations contains msg if {
-	benchmark_supplied
-	_spine_loaded
-	n := spine.reports_without_facts
-	is_number(n)
-	n > 0
-	msg := sprintf("NIST CSF 2.0: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open", [n])
+	some reason in spine.fail_closed
+	msg := concat("", ["NIST CSF 2.0: FAIL-CLOSED - ", reason])
 }
 
 _bench_not_evaluated := {"status": "not_evaluated", "controls": {}, "controls_not_evaluated": [], "rules": [], "open_rules": [], "not_reviewed_rules": []}

@@ -98,11 +98,6 @@ _coverage_for(fwmap) := {
 	])
 }
 
-_any_evaluated(ctrls) if {
-	some c in ctrls
-	_control_status[c]
-}
-
 # Per-control evidence for a framework that inherits from the spine: the helper a framework module reads to take
 # its technical verdict from benchmark results (data.crosswalk.framework_overlay.control_evidence[<key>][<id>]).
 #   status         gap | satisfied | not_covered, by the same rules as coverage above

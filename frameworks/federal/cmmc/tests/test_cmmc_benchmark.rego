@@ -263,3 +263,32 @@ test_a_report_without_facts_fails_closed if {
 	some v in r.violations
 	contains(v, "FAIL-CLOSED - 2 benchmark report(s) had no facts supplied")
 }
+
+# The Level 1 and Level 2 verdicts follow `compliant`: neither is true beside a FAIL-CLOSED finding. The domain
+# facts are a Level 2 pass, so without the finding both are true (first half) and with it both are false.
+test_the_level_verdicts_are_not_true_beside_a_fail_closed_finding if {
+	ok := _report(_with_results(level_2_facts), _sat, _sat)
+	ok.level_1_compliant == true
+	ok.level_2_compliant == true
+	r := cmmc.cmmc_compliance_report with input as _with_results(level_2_facts)
+		with data.crosswalk.correlation.spine_loaded as false
+	r.compliant == false
+	r.level_1_compliant == false
+	r.level_2_compliant == false
+	k := key.compliance_report with input as _with_results(level_2_facts)
+		with data.crosswalk.correlation.spine_loaded as false
+	k.compliant == false
+}
+
+test_the_level_verdicts_are_not_true_when_no_rule_row_could_be_read if {
+	r := cmmc.cmmc_compliance_report with input as object.union(level_2_facts, {"findings": "none"})
+		with data.crosswalk.framework_overlay.control_evidence as _overlay(_sat, _sat)
+		with data.crosswalk.framework_overlay.map_info as _info
+		with data.crosswalk.correlation.spine_loaded as true
+		with data.crosswalk.correlation.summary as {"rules_supplied": 0, "rules_unmapped": 0}
+		with data.crosswalk.correlation.control_evidence as {}
+		with data.crosswalk.correlation.unmapped_rules as set()
+		with data.crosswalk.correlation.reports_without_facts as 0
+	r.level_1_compliant == false
+	r.level_2_compliant == false
+}

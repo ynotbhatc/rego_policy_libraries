@@ -6,7 +6,7 @@
 #   source: dod
 #   domains: [us-federal, defense]
 #   coverage:
-#     checks: 58
+#     checks: 56
 #     cited: 17
 #     density: orchestrator
 #     basis: role
@@ -388,9 +388,13 @@ compliant if {
 
 # Level 1 and Level 2 verdicts on the same facts, independent of the level
 # assessed (a valid level is still required: see requirement_satisfied).
+# Like `compliant`, neither is true beside an input-contract finding: benchmark
+# results that could not be read (FAIL-CLOSED) or a finding that names no
+# practice mean the level was not shown to be met.
 default cmmc_level_1_compliant := false
 
 cmmc_level_1_compliant if {
+	count(input_contract_findings) == 0
 	every x in level_1_requirements {
 		_all_satisfied(x.nist)
 	}
@@ -401,6 +405,7 @@ default cmmc_level_2_compliant := false
 cmmc_level_2_compliant if {
 	is_number(assessed_level)
 	assessed_level >= 2
+	count(input_contract_findings) == 0
 	_all_satisfied(level_2_requirements)
 }
 
@@ -556,6 +561,8 @@ _bench_gap(r) if _bench[level_2_id(r)].status == "gap"
 
 _bench_ids_with(st) := sort([pid | some pid, b in _bench; b.status == st])
 
+# Kept in this module, not in crosswalk/: a call to a function of a package that is not loaded does not compile,
+# and this module must still evaluate (and report FAIL-CLOSED) when the crosswalk is absent.
 _bench_rule_list(rules) := concat(", ", rules) if {
 	count(rules) <= 5
 } else := sprintf("%s and %d more, listed on the practice", [concat(", ", array.slice(rules, 0, 5)), count(rules) - 5])
@@ -578,29 +585,14 @@ input_contract_findings contains "CMMC benchmark results: FAIL-CLOSED - benchmar
 	not _spine_loaded
 }
 
-input_contract_findings contains "CMMC benchmark results: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result" if {
-	benchmark_supplied
-	_spine_loaded
-	spine.summary.rules_supplied == 0
-}
-
+# The reasons the supplied results cannot be read as a clean result are worked out once, in
+# crosswalk/correlation.rego (fail_closed): no readable row, no mapped rule, reports without facts,
+# unreadable reports, rows without a rule id.
 input_contract_findings contains msg if {
 	benchmark_supplied
 	_spine_loaded
-	n := spine.summary.rules_supplied
-	is_number(n)
-	n > 0
-	count(spine.control_evidence) == 0
-	msg := sprintf("CMMC benchmark results: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result", [n])
-}
-
-input_contract_findings contains msg if {
-	benchmark_supplied
-	_spine_loaded
-	n := spine.reports_without_facts
-	is_number(n)
-	n > 0
-	msg := sprintf("CMMC benchmark results: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open", [n])
+	some reason in spine.fail_closed
+	msg := concat("", ["CMMC benchmark results: FAIL-CLOSED - ", reason])
 }
 
 _bench_row(pid) := _bench[pid] if {

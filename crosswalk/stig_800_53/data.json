@@ -2,7 +2,7 @@
 "meta": {
 "source": "DISA SRG-STIG Library Compilation, July 2026; CCI List 2025-01-23; Oracle platforms from the October 2026 compilation; Kubernetes V2R6 and RGS RKE2 V2R7 from DISA's standalone STIG zips (2026-10-21); RHEL 10 V1R3 and Ubuntu 24.04 V1R7 from the October 2026 compilation (2026-11-19); RHEL 8 V2R9 from DISA's standalone STIG zip (2026-11-21); Ubuntu 20.04 V2R4 (sunset release) from DISA's standalone STIG zip (2026-11-21)",
 "join": "stig_id -> CCI (from XCCDF <ident>) -> NIST SP 800-53 (from U_CCI_List.xml)",
-"generated": "2026-12-05",
+"generated": "2026-12-06",
 "rule_count": 6803,
 "note": "Regenerate with tools/stig_generators/parse_xccdf.py + gen_crosswalk.py (per platform) from the current SRG-STIG Library compilation.",
 "platforms": {
@@ -62,7 +62,8 @@
 "DS00.6120_AD",
 "DS00.6140_AD",
 "DS00.7100_AD"
-]
+],
+"shared": []
 },
 "stig_active_directory_forest": {
 "title": "Active Directory Forest Security Technical Implementation Guide V3R2 (02 Jul 2025)",
@@ -76,6 +77,9 @@
 "AD.3150_AD",
 "DS00.0100_AD",
 "DS00.3140_AD"
+],
+"shared": [
+"AD.0017"
 ]
 },
 "stig_apache_tomcat_9": {
@@ -163,7 +167,8 @@
 "TCAT-AS-001720",
 "TCAT-AS-001730",
 "TCAT-AS-001731"
-]
+],
+"shared": []
 },
 "stig_apple_macos_26": {
 "title": "Apple macOS 26 (Tahoe) Security Technical Implementation Guide V1R4 (30 Sep 2026)",
@@ -331,7 +336,8 @@
 "APPL-26-005170",
 "APPL-26-006000",
 "APPL-26-999999"
-]
+],
+"shared": []
 },
 "stig_cisco_asa_firewall": {
 "title": "Cisco ASA Firewall Security Technical Implementation Guide V2R1 (24 Jul 2024)",
@@ -360,7 +366,8 @@
 "CASA-FW-000280",
 "CASA-FW-000290",
 "CASA-FW-000300"
-]
+],
+"shared": []
 },
 "stig_cisco_asa_ips": {
 "title": "Cisco ASA IPS Security Technical Implementation Guide V2R1 (24 Jul 2024)",
@@ -391,7 +398,8 @@
 "CASA-IP-000530",
 "CASA-IP-000560",
 "CASA-IP-000570"
-]
+],
+"shared": []
 },
 "stig_cisco_asa_ndm": {
 "title": "Cisco ASA NDM Security Technical Implementation Guide V2R5 (01 Jul 2026)",
@@ -446,7 +454,8 @@
 "CASA-ND-001370",
 "CASA-ND-001410",
 "CASA-ND-001420"
-]
+],
+"shared": []
 },
 "stig_cisco_asa_vpn": {
 "title": "Cisco ASA VPN Security Technical Implementation Guide V2R2 (24 Oct 2024)",
@@ -495,7 +504,8 @@
 "CASA-VN-000720",
 "CASA-VN-000730",
 "CASA-VN-000760"
-]
+],
+"shared": []
 },
 "stig_cisco_nx_os_switch_l2s": {
 "title": "Cisco NX OS Switch L2S Security Technical Implementation Guide V3R4 (01 Jul 2026)",
@@ -525,7 +535,8 @@
 "CISC-L2-000250",
 "CISC-L2-000260",
 "CISC-L2-000270"
-]
+],
+"shared": []
 },
 "stig_cisco_nx_os_switch_ndm": {
 "title": "Cisco NX OS Switch NDM Security Technical Implementation Guide V3R6 (05 Jan 2026)",
@@ -540,6 +551,39 @@
 "CISC-ND-001240",
 "CISC-ND-001280",
 "CISC-ND-001310"
+],
+"shared": [
+"CISC-ND-000010",
+"CISC-ND-000090",
+"CISC-ND-000100",
+"CISC-ND-000110",
+"CISC-ND-000120",
+"CISC-ND-000140",
+"CISC-ND-000150",
+"CISC-ND-000160",
+"CISC-ND-000290",
+"CISC-ND-000330",
+"CISC-ND-000470",
+"CISC-ND-000490",
+"CISC-ND-000570",
+"CISC-ND-000580",
+"CISC-ND-000590",
+"CISC-ND-000600",
+"CISC-ND-000720",
+"CISC-ND-000880",
+"CISC-ND-000980",
+"CISC-ND-001000",
+"CISC-ND-001130",
+"CISC-ND-001140",
+"CISC-ND-001150",
+"CISC-ND-001210",
+"CISC-ND-001250",
+"CISC-ND-001260",
+"CISC-ND-001270",
+"CISC-ND-001370",
+"CISC-ND-001410",
+"CISC-ND-001440",
+"CISC-ND-001450"
 ]
 },
 "stig_cisco_nx_os_switch_rtr": {
@@ -626,7 +670,8 @@
 "CISC-RT-000930",
 "CISC-RT-000940",
 "CISC-RT-000950"
-]
+],
+"shared": []
 },
 "stig_almalinux_9": {
 "title": "Cloud Linux AlmaLinux OS 9 Security Technical Implementation Guide V1R8 (30 Sep 2026)",
@@ -1068,7 +1113,8 @@
 "ALMA-09-056780",
 "ALMA-09-056890",
 "ALMA-09-057110"
-]
+],
+"shared": []
 },
 "stig_f5_big_ip_tmos_alg": {
 "title": "F5 BIG-IP TMOS ALG Security Technical Implementation Guide V1R4 (30 Sep 2026)",
@@ -1111,7 +1157,8 @@
 "F5BI-AP-300162",
 "F5BI-AP-300163",
 "F5BI-AP-300164"
-]
+],
+"shared": []
 },
 "stig_f5_big_ip_tmos_dns": {
 "title": "F5 BIG-IP TMOS DNS Security Technical Implementation Guide V1R2 (30 Sep 2026)",
@@ -1131,7 +1178,8 @@
 "F5BI-DN-300030",
 "F5BI-DN-300036",
 "F5BI-DN-300039"
-]
+],
+"shared": []
 },
 "stig_f5_big_ip_tmos_fw": {
 "title": "F5 BIG-IP TMOS Firewall Security Technical Implementation Guide V1R2 (30 Sep 2026)",
@@ -1153,7 +1201,8 @@
 "F5BI-FW-300030",
 "F5BI-FW-300031",
 "F5BI-FW-300033"
-]
+],
+"shared": []
 },
 "stig_f5_big_ip_tmos_ndm": {
 "title": "F5 BIG-IP TMOS NDM Security Technical Implementation Guide V1R3 (30 Sep 2026)",
@@ -1182,7 +1231,8 @@
 "F5BI-DM-300060",
 "F5BI-DM-300098",
 "F5BI-DM-300099"
-]
+],
+"shared": []
 },
 "stig_f5_big_ip_tmos_vpn": {
 "title": "F5 BIG-IP TMOS VPN Security Technical Implementation Guide V1R2 (30 Sep 2026)",
@@ -1202,7 +1252,8 @@
 "F5BI-VN-300040",
 "F5BI-VN-300041",
 "F5BI-VN-300044"
-]
+],
+"shared": []
 },
 "stig_google_chrome": {
 "title": "Google Chrome Current Windows Security Technical Implementation Guide V2R11 (02 Jul 2025)",
@@ -1256,7 +1307,8 @@
 "DTBC-0078",
 "DTBC-0079",
 "DTBC-0080"
-]
+],
+"shared": []
 },
 "stig_jboss_eap_6_3": {
 "title": "JBoss Enterprise Application Platform 6.3 Security Technical Implementation Guide V2R6 (02 Apr 2025)",
@@ -1325,7 +1377,8 @@
 "JBOS-AS-000720",
 "JBOS-AS-000730",
 "JBOS-AS-000735"
-]
+],
+"shared": []
 },
 "stig_juniper_ex_switches_l2s": {
 "title": "Juniper EX Series Switches Layer 2 Switch Security Technical Implementation Guide V2R5 (01 Jul 2026)",
@@ -1357,7 +1410,8 @@
 "JUEX-L2-000230",
 "JUEX-L2-000240",
 "JUEX-L2-000250"
-]
+],
+"shared": []
 },
 "stig_juniper_ex_switches_ndm": {
 "title": "Juniper EX Series Switches Network Device Management Security Technical Implementation Guide V2R5 (01 Jul 2026)",
@@ -1420,7 +1474,8 @@
 "JUEX-NM-000680",
 "JUEX-NM-000910",
 "JUEX-NM-000930"
-]
+],
+"shared": []
 },
 "stig_juniper_ex_switches_rtr": {
 "title": "Juniper EX Series Switches Router Security Technical Implementation Guide V2R1 (24 Jul 2024)",
@@ -1530,7 +1585,8 @@
 "JUEX-RT-001000",
 "JUEX-RT-001010",
 "JUEX-RT-001020"
-]
+],
+"shared": []
 },
 "stig_juniper_router_ndm": {
 "title": "Juniper Router NDM Security Technical Implementation Guide V3R2 (30 Jan 2025)",
@@ -1587,7 +1643,8 @@
 "JUNI-ND-001440",
 "JUNI-ND-001460",
 "JUNI-ND-001470"
-]
+],
+"shared": []
 },
 "stig_juniper_router_rtr": {
 "title": "Juniper Router RTR Security Technical Implementation Guide V3R2 (30 Jan 2025)",
@@ -1691,7 +1748,8 @@
 "JUNI-RT-000920",
 "JUNI-RT-000930",
 "JUNI-RT-000940"
-]
+],
+"shared": []
 },
 "stig_juniper_srx_sg_alg": {
 "title": "Juniper SRX Services Gateway ALG Security Technical Implementation Guide V3R3 (30 Jan 2025)",
@@ -1723,7 +1781,8 @@
 "JUSX-AG-000146",
 "JUSX-AG-000147",
 "JUSX-AG-000150"
-]
+],
+"shared": []
 },
 "stig_juniper_srx_sg_idps": {
 "title": "Juniper SRX Services Gateway IDPS Security Technical Implementation Guide V2R1 (24 Jul 2024)",
@@ -1759,7 +1818,8 @@
 "JUSX-IP-000029",
 "JUSX-IP-000030",
 "JUSX-IP-000031"
-]
+],
+"shared": []
 },
 "stig_juniper_srx_sg_ndm": {
 "title": "Juniper SRX Services Gateway NDM Security Technical Implementation Guide V3R3 (30 Jan 2025)",
@@ -1835,7 +1895,8 @@
 "JUSX-DM-000165",
 "JUSX-DM-000166",
 "JUSX-DM-000167"
-]
+],
+"shared": []
 },
 "stig_juniper_srx_sg_vpn": {
 "title": "Juniper SRX Services Gateway VPN Security Technical Implementation Guide V3R2 (30 Jan 2025)",
@@ -1871,7 +1932,8 @@
 "JUSX-VN-000027",
 "JUSX-VN-000028",
 "JUSX-VN-000031"
-]
+],
+"shared": []
 },
 "stig_mariadb_enterprise_10": {
 "title": "MariaDB Enterprise 10.x Security Technical Implementation Guide V2R6 (30 Sep 2026)",
@@ -1986,7 +2048,8 @@
 "MADB-10-012000",
 "MADB-10-012400",
 "MADB-10-012600"
-]
+],
+"shared": []
 },
 "stig_mongodb_enterprise_7": {
 "title": "MongoDB Enterprise Advanced 7.x Security Technical Implementation Guide V1R2 (01 Jul 2026)",
@@ -2043,7 +2106,8 @@
 "MD7X-00-009300",
 "MD7X-00-012400",
 "MD7X-00-012500"
-]
+],
+"shared": []
 },
 "stig_microsoft_edge": {
 "title": "Microsoft Edge Security Technical Implementation Guide V2R5 (01 Apr 2026)",
@@ -2112,7 +2176,8 @@
 "EDGE-00-000068",
 "EDGE-00-000069",
 "EDGE-00-000070"
-]
+],
+"shared": []
 },
 "stig_iis_10_server": {
 "title": "Microsoft IIS 10.0 Server Security Technical Implementation Guide V3R8 (30 Sep 2026)",
@@ -2160,7 +2225,8 @@
 "IIST-SV-000205",
 "IIST-SV-000215",
 "IIST-SV-000220"
-]
+],
+"shared": []
 },
 "stig_iis_10_site": {
 "title": "Microsoft IIS 10.0 Site Security Technical Implementation Guide V2R17 (30 Sep 2026)",
@@ -2212,7 +2278,8 @@
 "IIST-SI-000264",
 "IIST-SI-000270",
 "IIST-SI-000275"
-]
+],
+"shared": []
 },
 "stig_office_365_proplus": {
 "title": "Microsoft Office 365 ProPlus Security Technical Implementation Guide V3R5 (01 Apr 2026)",
@@ -2359,7 +2426,8 @@
 "O365-WD-000017",
 "O365-WD-000018",
 "O365-WD-000019"
-]
+],
+"shared": []
 },
 "stig_windows_server_dns": {
 "title": "Microsoft Windows Server Domain Name System (DNS) Security Technical Implementation Guide V2R6 (30 Sep 2026)",
@@ -2447,7 +2515,8 @@
 "WDNS-22-000115",
 "WDNS-22-000119",
 "WDNS-22-000120"
-]
+],
+"shared": []
 },
 "stig_ansible_automation_controller_as": {
 "title": "Red Hat Ansible Automation Controller Application Server Security Technical Implementation Guide V2R4 (30 Sep 2026)",
@@ -2471,7 +2540,8 @@
 "APAS-AT-000093",
 "APAS-AT-000110",
 "APAS-AT-000122"
-]
+],
+"shared": []
 },
 "stig_ansible_automation_controller_ws": {
 "title": "Red Hat Ansible Automation Controller Web Server Security Technical Implementation Guide V2R4 (30 Sep 2026)",
@@ -2507,7 +2577,8 @@
 "APWS-AT-000920",
 "APWS-AT-000940",
 "APWS-AT-000950"
-]
+],
+"shared": []
 }
 }
 },
