@@ -8,6 +8,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — SAP ABAP Baseline on the 800-53 spine, in an editorial lane (2026-12-05)
+`crosswalk/editorial.rego` (`data.crosswalk.editorial.report`) reads the SAP Security Baseline Template report onto
+800-53 through `crosswalk/editorial_800_53/data.json`: 21 Baseline requirements to 23 base controls, assigned by the
+library because SAP publishes no 800-53 mapping. Results carry `"lane": "editorial"` and are never merged into the
+publisher lane; `crosswalk.correlation` and `crosswalk.framework_overlay` do not read the editorial data.
+
 ### Added — 37 DISA STIGs, generated from the October 2026 compilation (2026-12-05)
 Red Hat Ansible Automation Controller (Application Server and Web Server), AlmaLinux OS 9, Apple macOS 26, Active
 Directory Domain and Forest, Windows Server DNS, IIS 10.0 Server and Site, Apache Tomcat 9, JBoss EAP 6.3, MongoDB

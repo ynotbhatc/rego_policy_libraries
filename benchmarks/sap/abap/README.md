@@ -27,6 +27,13 @@ so this module is drafted from them and pinned to the commit it was read at.
 
 Those numbers are what `scripts/import_sap_baseline.py` prints; they are not estimates.
 
+## On the 800-53 spine
+
+`data.crosswalk.editorial.report` reads this module's `compliance_report` onto NIST SP 800-53 controls and the
+frameworks that inherit from them. The requirement to control assignment is the library's own (SAP publishes
+none), so the result is reported in the spine's editorial lane, apart from the DISA and NIST maps. See
+`crosswalk/README.md`.
+
 ## Files
 
 | File | Role |

@@ -125,6 +125,14 @@ Unreadable results, or results supplied when the spine is not loaded, produce a 
   from your own copy.
 - **PCI DSS is not on it.** No publisher issues an authoritative PCI DSS to 800-53 map.
 
+## The editorial lane
+
+A benchmark whose publisher issues no map to 800-53 can still be read on the spine, through a map the library
+writes and labels as its own. The SAP Security Baseline Template (ABAP) is the first: its 21 requirements are
+assigned to 23 base controls in `crosswalk/editorial_800_53/data.json`, and `crosswalk/editorial.rego` reports
+the result under `"lane": "editorial"`. The publisher lane does not read that data, so a figure in the
+"What is measured" section above never includes an editorial assignment. Details: `crosswalk/README.md`.
+
 ## Reach of the non-identity maps, and what is not yet wired
 
 Every framework map in `crosswalk/framework_maps/data.json` is now read by its framework module. Measured reach of

@@ -158,6 +158,33 @@ recorded on its row and never makes it pass.
   prints the chain (`NIST SP 800-171 Rev 2 3.1.8 -> Rev 3 03.01.08 (Significant Change; ...) -> source controls`).
   `benchmark_evidence.scope` says the 24 Level 3 practices are not covered.
 
+## The editorial lane: benchmarks with no publisher map
+
+Some benchmarks have no publisher map to 800-53. SAP issues none for the Security Baseline Template. Such a
+benchmark reaches the spine through a map the library wrote itself, and its results stay in a separate lane.
+
+| | Publisher lane | Editorial lane |
+|---|---|---|
+| Map written by | DISA (CCI list), NIST | this library |
+| Data | `stig_800_53/data.json`, `framework_maps/data.json` | `editorial_800_53/data.json` (`"status": "editorial"`) |
+| Reader | `correlation.rego`, `framework_overlay.rego` | `editorial.rego` |
+| Entry point | `data.crosswalk.correlation`, `data.crosswalk.framework_overlay` | `data.crosswalk.editorial.report` |
+
+Rules of the lane:
+
+- The publisher readers never load the editorial data. A SAP report in `input.reports` changes nothing in
+  `crosswalk.correlation` or `crosswalk.framework_overlay` (tested).
+- Every editorial result carries `"lane": "editorial"`, the map's basis and its sources.
+- The combination rule is the publisher lane's own: `editorial.rego` calls `crosswalk.correlation` with the
+  editorial map in place of the STIG map. One failing check is a gap; a check that could not be assessed keeps
+  its control from reading satisfied; a check outside the chosen profile makes no row.
+- `report.framework_coverage` reads the frameworks that inherit from 800-53 from the editorial control status.
+  The framework maps under it are publisher maps; the SAP to 800-53 step is editorial, and the report says so.
+
+Shipped today: `sap_abap_baseline`, 21 Baseline requirements to 23 base controls. The assignment is made per
+requirement, from its title and its checks, and is data: correct the table in `editorial_800_53/data.json`, not
+the rules. To report both lanes, evaluate both entry points on the same input and show them side by side.
+
 ## Framework modules read the spine
 
 A framework module can take a control's technical verdict from benchmark results instead of only from declared
