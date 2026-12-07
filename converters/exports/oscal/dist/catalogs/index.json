@@ -2,7 +2,7 @@
  "version": "2.6.0",
  "oscal-version": "1.2.3",
  "frameworks": 234,
- "controls": 27647,
+ "controls": 27662,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -581,8 +581,8 @@
   {
    "framework": "dora",
    "file": "catalogs/dora.json",
-   "controls": 396,
-   "modules": 4,
+   "controls": 400,
+   "modules": 5,
    "uuid": "b50ea5fc-b6dc-5a72-88e6-21bdd964ea1e"
   },
   {
@@ -1043,7 +1043,7 @@
   {
    "framework": "ny_dfs",
    "file": "catalogs/ny_dfs.json",
-   "controls": 39,
+   "controls": 40,
    "modules": 1,
    "uuid": "938300ae-dee2-5b50-b011-efcbd811e7ac"
   },
@@ -1078,15 +1078,15 @@
   {
    "framework": "pci_dss",
    "file": "catalogs/pci_dss.json",
-   "controls": 208,
+   "controls": 209,
    "modules": 14,
    "uuid": "d745c2fe-6674-52b9-8722-6619644dda1d"
   },
   {
    "framework": "pqc",
    "file": "catalogs/pqc.json",
-   "controls": 100,
-   "modules": 2,
+   "controls": 109,
+   "modules": 3,
    "uuid": "03b28ecd-9811-58dd-9491-e2bb41c6e71f"
   },
   {

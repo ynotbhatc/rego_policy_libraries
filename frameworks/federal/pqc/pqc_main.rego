@@ -52,6 +52,11 @@
 # crypto-agility practice view (cswp39_crypto_agility.rego, input
 # input.pqc.cswp39.*), as a separate section with its own compliant flag.
 #
+# The report also carries `regulation_evidence` (pqc_regulation_evidence.rego):
+# whether the inventory evidence here meets what PCI DSS v4.0.1 12.3.3, DORA
+# and 23 NYCRR Part 500 ask of a cryptographic inventory. Those frameworks'
+# own modules read the same input.pqc facts; see README.md in this directory.
+#
 # Fail-closed: every boolean fact must be affirmatively true, and the
 # crypto_inventory must be present, a non-empty array, and every row must
 # classify. Empty input yields the 7 base boolean violations plus "evidence
@@ -75,6 +80,13 @@
 #     hndl_data_identified         bool — long-confidentiality-lifetime data
 #                                  flagged for harvest-now-decrypt-later risk
 #     migration_plan_exists        bool — prioritized, milestoned plan
+#     reviewed_date                "YYYY-MM-DD" — the date the inventory was last
+#                                  reviewed. Not read by this module's own
+#                                  controls (refreshed_within_year is); read,
+#                                  with assessment_date, by the regulation
+#                                  evidence view and by the PCI DSS 12.3.3,
+#                                  DORA and 23 NYCRR Part 500 checks that take
+#                                  this inventory as evidence (README.md)
 #
 #   crypto_inventory             — REQUIRED, non-empty list of asset records
 #                                  (missing / non-array / empty are findings):
@@ -187,6 +199,7 @@ package pqc.main
 import rego.v1
 
 import data.pqc.cswp39
+import data.pqc.regulation_evidence
 
 default compliant := false
 
@@ -1483,4 +1496,8 @@ compliance_report := {
 	# reported and counted separately — not part of this report's
 	# violations, compliant or controls_evaluated.
 	"crypto_agility_cswp39": cswp39.compliance_report,
+	# The same inventory as evidence for PCI DSS 12.3.3, DORA and 23 NYCRR Part 500
+	# (pqc_regulation_evidence.rego): reported separately, as above — the verdicts
+	# are in those frameworks' own reports.
+	"regulation_evidence": regulation_evidence.compliance_report,
 }

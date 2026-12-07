@@ -8,6 +8,32 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — one cryptographic inventory reported against PCI DSS 12.3.3, DORA and 23 NYCRR Part 500
+**Stricter for `pci_dss.main`, `dora.main` and `ny_dfs.main`: each now needs the cryptographic inventory evidence
+under `input.pqc`, and fails closed without it.** The evidence is the PQC readiness module's input, so a deployment
+that already runs `pqc.main` sends the same document. Mapping, sources and limits:
+[`frameworks/federal/pqc/README.md`](frameworks/federal/pqc/README.md).
+- **Evidence.** `input.pqc.crypto_inventory` (a non-empty list, every row stating `asset`, `algorithm` and `usage`),
+  `input.pqc.inventory.reviewed_date` (new, `YYYY-MM-DD`) not more than 12 calendar months before
+  `input.pqc.assessment_date`, and `input.pqc.inventory.migration_plan_exists`. No policy reads the clock.
+- **PCI DSS v4.0.1 requirement 12.3.3 (`pci_dss.governance.requirement_12`).** New check
+  `cryptographic_suites_reviewed`, gating requirement 12: the three evidence facts plus
+  `input.pci.cryptography_review.industry_trends_monitored`. Requirement 12 has 21 gating checks (was 20);
+  `pci_dss.main` still reports 12 requirements. `scripts/gen_pci_dss_evidence_spec.py` gains two term tests
+  (`inventory`, `date_within_12m`) so the main report tells evidence missing from a present, failing fact.
+- **DORA (`dora.crypto_inventory`, new, aggregated by `dora.main`).** Three evidence checks: Regulation (EU)
+  2022/2554 Art.8(4) and 8(6); Art.9(4)(d) with Delegated Regulation (EU) 2024/1774 Art.6(1)-(3) and
+  Art.7(1)-(2); Delegated Regulation Art.6(4) with Regulation Art.7. `total_controls` on empty input 300 → 303.
+  The attested Level-1 checks and RTS rows are unchanged.
+- **23 NYCRR Part 500 (`ny_dfs.main`).** Two evidence checks, under 500.13(a) and 500.15(a). `total_controls`
+  45 → 47.
+- **PQC readiness (`pqc.main`).** The report gains `regulation_evidence` (`pqc.regulation_evidence`): the three
+  evidence facts and, for each of the six controls above, whether the evidence it reads is met. The module's own
+  controls, counts and verdict are unchanged (`total_controls` 14 on the general profile).
+  `tests/pqc_regulation_evidence/` runs all four modules on the same inputs and requires the same answer.
+- **CISA automated cryptography discovery and inventory strategy (August 2024).** A table in the PQC README of
+  what the module's input covers of the nine OMB M-23-02 inventory data items. Documentation only, no rule.
+
 ## [2.6.0] - 2026-12-07
 
 The compliance spine and 37 more DISA STIGs. Benchmark results now reach six frameworks through a shared set of NIST SP 800-53 controls (SP 800-53, FedRAMP, SP 800-171, CSF 2.0, ISO/IEC 27001, CMMC), the STIG side grows to 6,803 rules on 60 platforms, PQC Readiness reports migration progress, and the bad-input backlog is closed. Many entries below are marked stricter or breaking: read them before moving a pin from 2.5.0.

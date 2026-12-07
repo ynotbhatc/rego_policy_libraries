@@ -1185,6 +1185,44 @@
         "id": "ny_dfs-23-NYCRR-500.15-a_obj.1",
         "name": "assessment-objective",
         "prose": "Nonpublic information not encrypted at rest"
+       },
+       {
+        "id": "ny_dfs-23-NYCRR-500.15-a_obj.2",
+        "name": "assessment-objective",
+        "prose": "no evidence that the encryption in use is kept to industry standards (the algorithms are not inventoried, or no plan exists to replace those the standards retire) — %s"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-ny_dfs.main-5",
+      "title": "23 NYCRR 500.13(a), (a)(2): cryptographic assets are not in a documented inventory reviewed within the last 12 months — %s",
+      "props": [
+       {
+        "name": "label",
+        "value": "ny_dfs.main#5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "ny_dfs.main#5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-ny_dfs.main-5_stmt",
+        "name": "statement",
+        "prose": "23 NYCRR 500.13(a), (a)(2): cryptographic assets are not in a documented inventory reviewed within the last 12 months — %s"
        }
       ],
       "class": "compliance"

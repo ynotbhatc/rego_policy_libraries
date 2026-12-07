@@ -759,7 +759,7 @@
   "dora": {
    "derivation": "paths-only",
    "schema": "schemas/input/dora/schema.json",
-   "known_paths": 151,
+   "known_paths": 152,
    "required_paths": 0,
    "source": [
     "frameworks/financial/dora/"
@@ -1281,7 +1281,7 @@
   "ny_dfs": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/ny_dfs/schema.json",
-   "known_paths": 101,
+   "known_paths": 110,
    "required_paths": 0,
    "source": [
     "frameworks/financial/ny_dfs/"
@@ -1317,7 +1317,7 @@
   "pci_dss": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/pci_dss/schema.json",
-   "known_paths": 1527,
+   "known_paths": 1539,
    "required_paths": 0,
    "source": [
     "frameworks/financial/pci_dss/"
@@ -1326,7 +1326,7 @@
   "pqc": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/pqc/schema.json",
-   "known_paths": 34,
+   "known_paths": 38,
    "required_paths": 0,
    "source": [
     "frameworks/federal/pqc/"

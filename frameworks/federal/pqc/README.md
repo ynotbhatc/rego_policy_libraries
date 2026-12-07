@@ -1,0 +1,114 @@
+# PQC readiness: one cryptographic inventory, several regulations
+
+**Version:** v1.0
+**Date:** 2026-12-07
+**Authors:** Tim Coulter (Red Hat) with Claude (Anthropic)
+
+The PQC readiness module (`pqc.main`, [`pqc_main.rego`](pqc_main.rego)) assesses a cryptographic inventory: every
+algorithm in use, on which asset, for what purpose, and whether a migration is planned. Several financial-services
+regulations ask for the same three things: an inventory of the cryptography in use, kept current, with a plan to
+change it when it weakens. This page says which controls read the PQC module's input, what each one reads, and
+what the input covers of CISA's inventory data items.
+
+In an AAC deployment the inventory is scanned with Ansible. Fact gathering reads the TLS, SSH, certificate and
+crypto-policy configuration of each technology component, and the collector writes the rows of
+`input.pqc.crypto_inventory`. The program facts (plan, review date) come from program records.
+
+## The evidence
+
+Three facts, all under `input.pqc`. The input contract is in the header of [`pqc_main.rego`](pqc_main.rego).
+
+| Evidence fact | Input | Met when |
+|---|---|---|
+| Inventory listed | `crypto_inventory` | A non-empty list, and every row states `asset`, `algorithm` and `usage` |
+| Inventory reviewed within 12 months | `inventory.reviewed_date`, `assessment_date` | Both are `YYYY-MM-DD` dates, the review is on or before the assessment date and not more than 12 calendar months before it |
+| Migration plan attested | `inventory.migration_plan_exists` | The boolean `true` |
+
+Every fact fails closed. An absent, null, empty or wrongly typed value is not met, and the finding names it. No
+policy reads the clock: the assessment date is supplied, so the same evidence always gives the same result.
+
+`inventory.reviewed_date` is new with this page. The PQC module's own controls do not read it (they read
+`inventory.refreshed_within_year`); the regulation checks below do, because each of them sets or implies a review
+interval that has to be checked against a date.
+
+## Regulations that read the evidence
+
+Each framework module evaluates the evidence itself, in its own report. `pqc.main.compliance_report` also carries
+`regulation_evidence` ([`pqc_regulation_evidence.rego`](pqc_regulation_evidence.rego)), which lists the six
+controls and whether the PQC evidence each needs is met. That view is not a verdict: the verdict is in the
+framework's report. `tests/pqc_regulation_evidence/` runs all four modules on the same inputs and requires the same
+answer from each.
+
+| Regulation | Control | What the provision asks (paraphrase) | Evidence read | Where the verdict is |
+|---|---|---|---|---|
+| PCI DSS v4.0.1 | 12.3.3 | The cipher suites and protocols in use are documented and reviewed at least once every 12 months: a current inventory with purpose and place of use, active monitoring of industry trends on their continued viability, and a documented plan to respond to anticipated changes in cryptographic vulnerabilities | Inventory listed; reviewed within 12 months; migration plan attested; plus `input.pci.cryptography_review.industry_trends_monitored` | `pci_dss.main`, requirement 12, check `cryptographic_suites_reviewed` |
+| DORA, Regulation (EU) 2022/2554 | Art.8(4), Art.8(6) | Information assets and ICT assets are identified, and the inventories are updated periodically and on every major change | Inventory listed; reviewed within 12 months | `dora.main` (`dora.crypto_inventory`) |
+| DORA, Regulation (EU) 2022/2554 and Delegated Regulation (EU) 2024/1774 | Art.9(4)(d); RTS Art.6(1)-(3), Art.7(1)-(2) | Cryptographic keys are protected and data is encrypted according to the approved classification and risk assessment; a policy on encryption and cryptographic controls with criteria for selecting techniques; keys managed through their lifecycle | Inventory listed | `dora.main` (`dora.crypto_inventory`) |
+| DORA, Delegated Regulation (EU) 2024/1774 and Regulation (EU) 2022/2554 | RTS Art.6(4); Art.7 | Provisions for updating or changing the cryptographic technology on the basis of developments in cryptanalysis; ICT systems, protocols and tools kept updated | Inventory listed; migration plan attested | `dora.main` (`dora.crypto_inventory`) |
+| 23 NYCRR Part 500 | 500.13(a), (a)(2) | Written policies and procedures that produce and maintain a complete, accurate and documented asset inventory of the information systems, updated and validated at a set frequency | Inventory listed; reviewed within 12 months | `ny_dfs.main` |
+| 23 NYCRR Part 500 | 500.15(a) | A written policy requiring encryption that meets industry standards for nonpublic information in transit over external networks and at rest | Inventory listed; migration plan attested | `ny_dfs.main` |
+
+What these checks do and do not show:
+
+- They are evidence checks beside the attested checks each framework already has, and they do not replace them.
+  A listed and current inventory does not show that cardholder data or nonpublic information is encrypted. Those
+  facts stay where they were: `pci_dss` requirements 3 and 4, the `dora.main` Level-1 checks on Articles 8 and 9
+  and the `dora.rts_ict_risk` rows Art.6(1)-(5) and Art.7(1)-(5), and the `ny_dfs.main` 500.13 and 500.15 checks.
+- The 12-month interval is the requirement's own in PCI DSS 12.3.3. DORA Art.8(6) says "periodically" and
+  23 NYCRR 500.13(a)(2) leaves the frequency to the entity's written policy; for those two, 12 months is the outer
+  limit the modules accept.
+- The inventory is not the register of certificates and certificate-storing devices of Delegated Regulation
+  (EU) 2024/1774 Art.7(4). Rows with `protocol: "x509"` list certificate algorithms, not certificates.
+- 23 NYCRR 500.15(a) says "industry standards" and does not name post-quantum cryptography. The library reads a
+  migration plan as the evidence that encryption is kept to those standards while they change (NIST IR 8547
+  deprecates the quantum-vulnerable public-key algorithms after 2030). That reading is the library's.
+- Recital 9 of Delegated Regulation (EU) 2024/1774 names threats from quantum advancements among the reasons for
+  Article 6(4).
+- Scope is not narrowed. The DORA checks are evaluated for every entity, including those under the simplified
+  framework (Article 16 of the Regulation), and the 23 NYCRR 500.19 exemptions are not modelled.
+
+### Why these are not on the 800-53 spine
+
+[`docs/SPINE.md`](../../../docs/SPINE.md) describes how one technical check is reported against several frameworks:
+STIG rule results join NIST SP 800-53 controls, and frameworks join those controls through maps their publishers
+issue. That mechanism does not fit here. No publisher issues a PCI DSS, DORA or Part 500 map to SP 800-53, and
+this evidence is an inventory and two program facts, not STIG rule results. So the three modules read the evidence
+directly and name it in their findings. Where the PQC obligations land on 800-53 controls (SC-8, SC-12, SC-13,
+SC-28, IA-5) is stated in the header of `pqc_main.rego`.
+
+### Sources checked
+
+| Source | What was checked | Retrieved |
+|---|---|---|
+| PCI DSS v4.0.1, Requirements and Testing Procedures, June 2024 | Requirement 12.3.3: the three elements, the 12-month interval, required since 31 March 2025. Only the requirement number is cited; the text is not reproduced | 2026-12-07 |
+| Regulation (EU) 2022/2554, Publications Office, CELEX 32022R2554 | Art.7, Art.8(1), (4), (6), Art.9(4)(d), Art.13(7), Art.15(a) | 2026-12-07 |
+| Commission Delegated Regulation (EU) 2024/1774, Publications Office, CELEX 32024R1774 | Recital 9, Art.6(1)-(5), Art.7(1)-(5) | 2026-12-07 |
+| 23 NYCRR Part 500, second amendment, text adopted 2023-11-01 (Department of Financial Services) | 500.13(a), 500.15(a) and (b), and the effective date of 500.13(a) (2025-11-01) | 2026-12-07 |
+| CISA, Strategy for Migrating to Automated Post-Quantum Cryptography Discovery and Inventory Tools, 15 August 2024 | Scope, the nine inventory data items of OMB M-23-02 Section II and how each is collected | 2026-12-07 |
+
+## CISA automated cryptography discovery and inventory strategy
+
+CISA's strategy (15 August 2024) supports the assessment of federal civilian agencies' progress towards
+post-quantum cryptography with automated cryptography discovery and inventory (ACDI) tools. It takes the nine
+inventory data items of OMB M-23-02 Section II and says which can be collected automatically (items 4, 5 and 6)
+and which are collected by hand (items 1, 2, 3, 7, 8 and 9). The strategy applies to federal civilian executive
+branch systems; it is a reference for what an inventory should hold, not a requirement on a financial entity.
+There is no rule for it in this library. The table states what the PQC module's input covers of each item.
+
+| M-23-02 item (as the strategy lists it) | Collection, per the strategy | PQC module input | Covered |
+|---|---|---|---|
+| 1. FISMA system identifier | Manual | `crypto_inventory[].system` (a system identifier; not specifically a FISMA id) | Partly |
+| 2. FIPS 199 system categorization (Low, Moderate, High) | Manual | `crypto_inventory[].criticality` (`low`, `moderate`, `high`, `hva`) | Yes |
+| 3. High Value Asset identifier | Manual | `criticality: "hva"` marks the row; no HVA identifier field | Partly |
+| 4. Algorithm | ACDI tools | `crypto_inventory[].algorithm`, classified by the module | Yes |
+| 4. Service provided (key creation and exchange, encrypted connections, digital signatures) | ACDI tools | `crypto_inventory[].usage` (`key_establishment`, `signature`, `symmetric`, `hashing`) and `protocol` | Yes |
+| 4. Length of the associated keys | ACDI tools | Carried in the algorithm token (`RSA-2048`, `ECDSA-P256`); a public-key row with no size is counted in `inventory_assets_public_key_size_not_collected` | Yes |
+| 5. Software package: commercial, government or other, and the vendor or developer | ACDI tools or CDM | `crypto_inventory[].library` (library or vendor); no commercial / government / other category | Partly |
+| 6. Operating system and version | ACDI tools or CDM | Not read by the module. Ansible fact gathering collects it (`ansible_distribution`, `ansible_distribution_version`) and it can be stored beside the inventory | No |
+| 7. Hosting: on premises, commercial cloud, government cloud or hybrid, and the provider | Manual | Not read by the module | No |
+| 8. Lifecycle of the data: type, and how long it needs protection | Manual | `crypto_inventory[].data_lifetime_years` and `inventory.hndl_data_identified`; no records-category field | Partly |
+| 9. Additional notes | Manual | Not read by the module | No |
+
+The strategy also notes that automated tools may not find algorithms embedded in software packages or custom
+applications, and that those may have to be tracked by hand from vendor information. The module takes such rows
+the same way as any other: a row is a row, whatever produced it.

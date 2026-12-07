@@ -202,6 +202,9 @@
     }
    }
   },
+  "pqc": {
+   "description": "Read in dora_crypto_inventory.rego."
+  },
   "resilience_testing": {
    "description": "Read in dora_main.rego, dora_rts_tlpt.rego.",
    "properties": {
@@ -624,6 +627,7 @@
   "information_sharing",
   "information_sharing.arrangements",
   "information_sharing.arrangements.in_place",
+  "pqc",
   "resilience_testing",
   "resilience_testing.basic_testing",
   "resilience_testing.basic_testing.annual",

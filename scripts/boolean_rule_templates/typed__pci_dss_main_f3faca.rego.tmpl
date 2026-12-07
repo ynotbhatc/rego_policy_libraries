@@ -1,0 +1,28 @@
+# Variant typed__pci_dss_main_f3faca: first registered from frameworks/financial/pci_dss/pci_dss_main.rego (root rule _typed).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.typed__pci_dss_main_f3faca
+
+import rego.v1
+
+_typed(test, v) if {
+	test in {"true", "false"}
+	is_boolean(v)
+}
+
+_typed(test, v) if {
+	test in {"ge", "le", "within"}
+	is_number(v)
+}
+
+_typed("str_ge", v) if is_string(v)
+
+_typed("inventory", v) if is_array(v)
+
+_typed("date_within_12m", v) if _is_date(v)
+
+_is_date(v) if {
+	is_string(v)
+	regex.match(`^[0-9]{4}-[0-9]{2}-[0-9]{2}$`, v)
+	time.parse_ns("2006-01-02", v) > 0
+}

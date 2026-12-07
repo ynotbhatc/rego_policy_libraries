@@ -353322,7 +353322,7 @@
      {
       "uuid": "f0d29e59-08f7-5a45-b1a9-8d8853c71bdb",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.6.0/converters/exports/oscal/dist/catalogs/dora.json",
-      "description": "Controls of dora evaluated by the Rego Policy Libraries (396 controls, 4 Rego modules).",
+      "description": "Controls of dora evaluated by the Rego Policy Libraries (400 controls, 5 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -353331,6 +353331,81 @@
        }
       ],
       "implemented-requirements": [
+       {
+        "uuid": "5961ce68-2544-554d-8ec9-957e087f0765",
+        "control-id": "dora-dora.crypto_inventory-1",
+        "description": "Evaluated by Rego package dora.crypto_inventory (frameworks/financial/dora/dora_crypto_inventory.rego): DORA cryptographic inventory evidence — Regulation (EU) 2022/2554 Art.8(4), Art.8(6): cryptographic assets are not in an inventory updated within the last 12 months — %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "dora.crypto_inventory#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "dora.crypto_inventory"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/dora/dora_crypto_inventory.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "539b0a03-e9b1-5ec4-ad4e-8e62ef49d664",
+        "control-id": "dora-dora.crypto_inventory-2",
+        "description": "Evaluated by Rego package dora.crypto_inventory (frameworks/financial/dora/dora_crypto_inventory.rego): DORA cryptographic inventory evidence — Regulation (EU) 2022/2554 Art.9(4)(d); Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2): the cryptographic techniques and keys in use are not identified per asset and use — %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "dora.crypto_inventory#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "dora.crypto_inventory"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/dora/dora_crypto_inventory.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6864f283-5e6e-51a8-8624-826a4d9444e1",
+        "control-id": "dora-dora.crypto_inventory-3",
+        "description": "Evaluated by Rego package dora.crypto_inventory (frameworks/financial/dora/dora_crypto_inventory.rego): DORA cryptographic inventory evidence — Delegated Regulation (EU) 2024/1774 Art.6(4); Regulation (EU) 2022/2554 Art.7: no plan to update or change the cryptographic technology in use as cryptanalysis develops — %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "dora.crypto_inventory#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "dora.crypto_inventory"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/dora/dora_crypto_inventory.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
        {
         "uuid": "6a45f887-d38c-559a-b58c-679a2b4d2483",
         "control-id": "dora-DORA-Art.5",
@@ -353834,7 +353909,7 @@
        {
         "uuid": "f7cdf93b-47cc-576b-a943-64926576750a",
         "control-id": "dora-dora.main-5",
-        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): ict risk management",
+        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): Implemented by a Rego rule in frameworks/financial/dora/dora_main.rego (package dora.main); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -353859,7 +353934,7 @@
        {
         "uuid": "df0548af-9f28-59bc-a7bc-b8ffd83b6499",
         "control-id": "dora-dora.main-6",
-        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): incident reporting",
+        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): ict risk management",
         "props": [
          {
           "name": "label",
@@ -353884,7 +353959,7 @@
        {
         "uuid": "bb61a45e-278c-55ab-9745-0b0298578070",
         "control-id": "dora-dora.main-7",
-        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): information sharing",
+        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): incident reporting",
         "props": [
          {
           "name": "label",
@@ -353909,7 +353984,7 @@
        {
         "uuid": "4c48772f-d2fe-5a7a-b2a9-a322f1e1e93b",
         "control-id": "dora-dora.main-8",
-        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): resilience testing",
+        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): information sharing",
         "props": [
          {
           "name": "label",
@@ -353934,11 +354009,36 @@
        {
         "uuid": "2782f652-f3c2-5b4b-a19c-6c7d855b7816",
         "control-id": "dora-dora.main-9",
-        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): third party risk",
+        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): resilience testing",
         "props": [
          {
           "name": "label",
           "value": "dora.main#9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "dora.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/dora/dora_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "43f18b0d-48c3-5f84-947c-8e3cc3464a66",
+        "control-id": "dora-dora.main-10",
+        "description": "Evaluated by Rego package dora.main (frameworks/financial/dora/dora_main.rego): third party risk",
+        "props": [
+         {
+          "name": "label",
+          "value": "dora.main#10"
          },
          {
           "name": "rego-package",
@@ -525996,7 +526096,7 @@
      {
       "uuid": "8a13edce-a0c2-5477-9ca1-7bc655146c23",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.6.0/converters/exports/oscal/dist/catalogs/ny_dfs.json",
-      "description": "Controls of ny_dfs evaluated by the Rego Policy Libraries (39 controls, 1 Rego modules).",
+      "description": "Controls of ny_dfs evaluated by the Rego Policy Libraries (40 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -526813,6 +526913,31 @@
          {
           "name": "label",
           "value": "23 NYCRR 500.15(a)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "028906ad-31e9-52eb-a91b-520690a58659",
+        "control-id": "ny_dfs-ny_dfs.main-5",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): 23 NYCRR 500.13(a), (a)(2): cryptographic assets are not in a documented inventory reviewed within the last 12 months — %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "ny_dfs.main#5"
          },
          {
           "name": "rego-package",
@@ -536816,7 +536941,7 @@
      {
       "uuid": "9449890a-ce21-563d-8053-34a126697bcd",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.6.0/converters/exports/oscal/dist/catalogs/pci_dss.json",
-      "description": "Controls of pci_dss evaluated by the Rego Policy Libraries (208 controls, 14 Rego modules).",
+      "description": "Controls of pci_dss evaluated by the Rego Policy Libraries (209 controls, 14 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -538678,7 +538803,7 @@
        {
         "uuid": "1fe48544-b93e-5bf9-8b5a-06a69701ab71",
         "control-id": "pci_dss-pci_dss.governance.requirement_12-5",
-        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): risk management",
+        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): cryptographic suites reviewed",
         "props": [
          {
           "name": "label",
@@ -538703,7 +538828,7 @@
        {
         "uuid": "895dc7da-4440-553e-975c-4923c94875cf",
         "control-id": "pci_dss-pci_dss.governance.requirement_12-6",
-        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): targeted risk analysis",
+        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): risk management",
         "props": [
          {
           "name": "label",
@@ -538728,7 +538853,7 @@
        {
         "uuid": "a5c4c7de-abee-511b-b60c-f40bbf083d31",
         "control-id": "pci_dss-pci_dss.governance.requirement_12-7",
-        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): technology review",
+        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): targeted risk analysis",
         "props": [
          {
           "name": "label",
@@ -538753,7 +538878,7 @@
        {
         "uuid": "c3cb875b-6179-503d-b315-0ac75448b572",
         "control-id": "pci_dss-pci_dss.governance.requirement_12-8",
-        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): third party acknowledgment",
+        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): technology review",
         "props": [
          {
           "name": "label",
@@ -538778,7 +538903,7 @@
        {
         "uuid": "02a4e167-5832-5c49-a153-b448cf107062",
         "control-id": "pci_dss-pci_dss.governance.requirement_12-9",
-        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): third party risk",
+        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): third party acknowledgment",
         "props": [
          {
           "name": "label",
@@ -538803,11 +538928,36 @@
        {
         "uuid": "bb203d73-d8ca-5541-a06f-001c5b265ad3",
         "control-id": "pci_dss-pci_dss.governance.requirement_12-10",
-        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): tpsp accountability",
+        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): third party risk",
         "props": [
          {
           "name": "label",
           "value": "pci_dss.governance.requirement_12#10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pci_dss.governance.requirement_12"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/pci_dss/governance/requirement_12.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a299e0b0-facf-5c33-897a-bbb83349870d",
+        "control-id": "pci_dss-pci_dss.governance.requirement_12-11",
+        "description": "Evaluated by Rego package pci_dss.governance.requirement_12 (frameworks/financial/pci_dss/governance/requirement_12.rego): tpsp accountability",
+        "props": [
+         {
+          "name": "label",
+          "value": "pci_dss.governance.requirement_12#11"
          },
          {
           "name": "rego-package",
@@ -542030,7 +542180,7 @@
      {
       "uuid": "92e514af-d224-5e7b-b16b-970f4c83171b",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.6.0/converters/exports/oscal/dist/catalogs/pqc.json",
-      "description": "Controls of pqc evaluated by the Rego Policy Libraries (100 controls, 2 Rego modules).",
+      "description": "Controls of pqc evaluated by the Rego Policy Libraries (109 controls, 3 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -544532,6 +544682,231 @@
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
           "value": "frameworks/federal/pqc/pqc_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "432c16c5-83ff-558f-adab-e71eba0663fc",
+        "control-id": "pqc-pqc.regulation_evidence-1",
+        "description": "Evaluated by Rego package pqc.regulation_evidence (frameworks/federal/pqc/pqc_regulation_evidence.rego): inventory listed",
+        "props": [
+         {
+          "name": "label",
+          "value": "pqc.regulation_evidence#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pqc.regulation_evidence"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/pqc/pqc_regulation_evidence.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f41460e0-3625-598f-bfd8-37da3036d272",
+        "control-id": "pqc-pqc.regulation_evidence-2",
+        "description": "Evaluated by Rego package pqc.regulation_evidence (frameworks/federal/pqc/pqc_regulation_evidence.rego): inventory reviewed within 12 months",
+        "props": [
+         {
+          "name": "label",
+          "value": "pqc.regulation_evidence#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pqc.regulation_evidence"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/pqc/pqc_regulation_evidence.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "024d3e9e-cc54-51f9-b752-c3e912116122",
+        "control-id": "pqc-pqc.regulation_evidence-3",
+        "description": "Evaluated by Rego package pqc.regulation_evidence (frameworks/federal/pqc/pqc_regulation_evidence.rego): migration plan attested",
+        "props": [
+         {
+          "name": "label",
+          "value": "pqc.regulation_evidence#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pqc.regulation_evidence"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/pqc/pqc_regulation_evidence.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b8474c4b-422d-5b2f-82ca-f60a956ef18d",
+        "control-id": "pqc-12.3.3",
+        "description": "Evaluated by Rego package pqc.regulation_evidence (frameworks/federal/pqc/pqc_regulation_evidence.rego): Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "12.3.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pqc.regulation_evidence"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/pqc/pqc_regulation_evidence.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0f7b3cb8-df30-55f3-b3c2-ebe09384d5ba",
+        "control-id": "pqc-Art.8-4-Art.8-6",
+        "description": "Evaluated by Rego package pqc.regulation_evidence (frameworks/federal/pqc/pqc_regulation_evidence.rego): Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "Art.8(4), Art.8(6)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pqc.regulation_evidence"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/pqc/pqc_regulation_evidence.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "88450000-0842-5534-8a9b-3195ab539f55",
+        "control-id": "pqc-Art.9-4-d-RTS-Art.6-1-3-Art.7-1-2",
+        "description": "Evaluated by Rego package pqc.regulation_evidence (frameworks/federal/pqc/pqc_regulation_evidence.rego): Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "Art.9(4)(d); RTS Art.6(1)-(3), Art.7(1)-(2)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pqc.regulation_evidence"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/pqc/pqc_regulation_evidence.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2f9af491-e44f-5f0d-bf03-d8afcc5ed3ec",
+        "control-id": "pqc-RTS-Art.6-4-Art.7",
+        "description": "Evaluated by Rego package pqc.regulation_evidence (frameworks/federal/pqc/pqc_regulation_evidence.rego): Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "RTS Art.6(4); Art.7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pqc.regulation_evidence"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/pqc/pqc_regulation_evidence.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b73d2f81-39ed-553f-b178-5b8350ec9801",
+        "control-id": "pqc-500.13-a",
+        "description": "Evaluated by Rego package pqc.regulation_evidence (frameworks/federal/pqc/pqc_regulation_evidence.rego): Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "500.13(a)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pqc.regulation_evidence"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/pqc/pqc_regulation_evidence.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "10bf0f38-db5e-573c-a0ff-802b629931a4",
+        "control-id": "pqc-500.15-a",
+        "description": "Evaluated by Rego package pqc.regulation_evidence (frameworks/federal/pqc/pqc_regulation_evidence.rego): Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "500.15(a)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "pqc.regulation_evidence"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/pqc/pqc_regulation_evidence.rego"
          },
          {
           "name": "implementation-status",
