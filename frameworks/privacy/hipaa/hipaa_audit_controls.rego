@@ -222,7 +222,7 @@ _typed_sections := {
 
 # list -> the yes/no facts and the numeric facts this module reads from each entry
 _typed_items := {
-	"phi_systems": {"bool": {"audit_logging_enabled"}, "num": {}},
+	"phi_systems": {"bool": {"audit_logging_enabled"}, "num": set()},
 }
 
 evidence_invalid contains msg if {

@@ -318,15 +318,15 @@ _std := "164.312(e)"
 
 # section -> the yes/no facts and the numeric facts this module reads from it
 _typed_sections := {
-	"network": {"bool": {"phi_network_segmented", "remote_phi_access_enabled", "message_authentication_enabled", "transmission_integrity_controls_implemented"}, "num": {}},
+	"network": {"bool": {"phi_network_segmented", "remote_phi_access_enabled", "message_authentication_enabled", "transmission_integrity_controls_implemented"}, "num": set()},
 	"tls": {"bool": {"certificate_expiry_monitoring", "mutual_tls_for_phi_apis"}, "num": {"certificate_expiry_days"}},
-	"vpn": {"bool": {"required_for_remote_phi_access", "split_tunneling_enabled"}, "num": {}},
-	"email": {"bool": {"phi_sent_via_email", "encrypted_email_required", "dlp_enabled"}, "num": {}},
+	"vpn": {"bool": {"required_for_remote_phi_access", "split_tunneling_enabled"}, "num": set()},
+	"email": {"bool": {"phi_sent_via_email", "encrypted_email_required", "dlp_enabled"}, "num": set()},
 }
 
 # list -> the yes/no facts and the numeric facts this module reads from each entry
 _typed_items := {
-	"phi_systems": {"bool": {"transmission_encrypted", "request_signing_enabled"}, "num": {}},
+	"phi_systems": {"bool": {"transmission_encrypted", "request_signing_enabled"}, "num": set()},
 }
 
 evidence_invalid contains msg if {

@@ -254,15 +254,15 @@ _std := "164.312(d)"
 
 # section -> the yes/no facts and the numeric facts this module reads from it
 _typed_sections := {
-	"mfa": {"bool": {"enabled_for_phi_access", "required_for_remote_access", "required_for_privileged_accounts", "stronger_method_also_available"}, "num": {}},
+	"mfa": {"bool": {"enabled_for_phi_access", "required_for_remote_access", "required_for_privileged_accounts", "stronger_method_also_available"}, "num": set()},
 	"password_policy": {"bool": {"complexity_required", "lockout_enabled"}, "num": {"minimum_length", "max_age_days", "history_count", "lockout_threshold"}},
-	"authentication": {"bool": {"ephi_access_requires_authentication", "re_authentication_for_sensitive_ops", "concurrent_sessions_unlimited"}, "num": {}},
+	"authentication": {"bool": {"ephi_access_requires_authentication", "re_authentication_for_sensitive_ops", "concurrent_sessions_unlimited"}, "num": set()},
 }
 
 # list -> the yes/no facts and the numeric facts this module reads from each entry
 _typed_items := {
-	"users": {"bool": {"using_default_password", "password_never_expires", "phi_access", "is_service_account", "certificate_based_auth"}, "num": {}},
-	"privileged_accounts": {"bool": {"mfa_enrolled"}, "num": {}},
+	"users": {"bool": {"using_default_password", "password_never_expires", "phi_access", "is_service_account", "certificate_based_auth"}, "num": set()},
+	"privileged_accounts": {"bool": {"mfa_enrolled"}, "num": set()},
 }
 
 evidence_invalid contains msg if {
