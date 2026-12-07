@@ -1,7 +1,7 @@
 {
  "generated-from": {
-  "library-version": "2.5.0",
-  "last-modified": "2026-11-13T00:00:00Z",
+  "library-version": "2.6.0",
+  "last-modified": "2026-12-07T00:00:00Z",
   "nist-catalog-commit": "f0de6d8d8c059d374f15e0ae07508d82e370fc1d",
   "generator": "converters/exports/oscal/build_baseline_coverage.py"
  },

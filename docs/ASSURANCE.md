@@ -1,0 +1,86 @@
+# Assurance: how this library is checked
+
+**Version:** v1.0
+**Date:** 2026-12-07
+**Authors:** Tim Coulter (Red Hat) with Claude (Anthropic)
+
+This page is for someone deciding whether to rely on the library. It lists the gates every change passes, the
+reviews the library has been through with what each found, and what has not been verified. Every figure is dated
+and can be reproduced from the repository with the command beside it.
+
+The library is maintained by a small team and written with AI assistance. It has no foundation behind it. What it
+offers in place of a name is evidence that can be checked.
+
+## What runs on every change
+
+A pull request merges only when the required check **Check and Test Rego Policies** is green. It runs on the
+oldest supported OPA (1.10.0) and the newest pinned one (1.23.0). A weekly job runs the newest OPA release.
+
+| Gate | What it proves | Reproduce |
+|---|---|---|
+| Unit tests | 61,328 tests pass (main at `926775b1`, 2026-12-07, OPA 1.23.0) | `opa test . --ignore .github --ignore converters` |
+| Strict compile on two OPA versions | Every module compiles, including on its own with no other package loaded | `make lint`, `make check-per-file-load` |
+| Bad-input harness | About 70,000 generated cases: a fact that is missing, null, wrongly typed or a string where a boolean is expected never produces a pass | `make check-bad-input` |
+| Empty input | Every framework entrypoint reports `compliant: false` with a `FAIL-CLOSED` reason when given no facts | `make check-no-data` |
+| Numeric guards | A number is type-checked before it is compared, so a string cannot satisfy a threshold | `python3 scripts/check_numeric_guards.py --check` |
+| Boolean rule | A yes/no fact passes only as boolean `true` | `make check-boolean-rule` |
+| Regal | The Rego linter runs with the CI configuration in `.regal/ci.yaml` | `regal lint --config-file .regal/ci.yaml ...` |
+| Counts | The figures on the README are recounted from the tree and the build fails if they differ | `python3 scripts/count_controls.py --check-readme` |
+| Generated files | OSCAL catalogs, crosswalk exports, schemas and coverage stamps match the policy source | `make check-generated` |
+| Published bundle | The OPA bundle is built and its tests run against the built bundle | `make check-bundle` |
+| No copied benchmark text | CIS recommendation text is not reproduced | `make check-cis-verbatim` |
+
+Each framework key has a generated JSON Schema for the facts it reads (261 under [`schemas/input/`](../schemas/input/)),
+so a caller can validate its input before evaluation.
+
+## Reviews and what they found
+
+Reviews are run by parties that did not write the code under review. Findings are reproduced before they are
+fixed, each fix carries a regression test, and the same defect is then searched for in the rest of the library.
+
+| Date | Reviewer | Scope | Result | Fix |
+|---|---|---|---|---|
+| 2026-11-13 | Line-by-line read by reviewers that did not write the modules | 691 modules, about 206,000 lines | 186 findings, 172 reproduced and fixed; generators corrected at the source | [#292](https://github.com/ynotbhatc/rego_policy_libraries/pull/292) |
+| 2026-11-13 | Second engine | 21 gating policies, 6,296 adversarial inputs, OPA against another Rego engine | Engine differences recorded; other engines are not supported | [ENGINE_COMPATIBILITY.md](ENGINE_COMPATIBILITY.md) |
+| 2026-11-17 | External audit (Grok, read-only) | Whole library | 20 findings: one fail-open, accuracy in NIST 800-53, FedRAMP, PCI DSS, HIPAA, CMMC, ISO 27001, SOC 2 | [#298](https://github.com/ynotbhatc/rego_policy_libraries/pull/298) |
+| 2026-11-22 | External review (Gemini) and comparison with ComplianceAsCode | Library and its first consumer | Seven recommendations; STIG RHEL 9 completed (445 rules), input schemas, benchmark results joined to NIST 800-53 and FedRAMP | [#349](https://github.com/ynotbhatc/rego_policy_libraries/pull/349), [#351](https://github.com/ynotbhatc/rego_policy_libraries/pull/351), [#355](https://github.com/ynotbhatc/rego_policy_libraries/pull/355), [#357](https://github.com/ynotbhatc/rego_policy_libraries/pull/357) |
+| 2026-11-23 | Independent weekly audit | Whole library | Counts, missing-evidence gates, citations, NERC CIP versions | [#359](https://github.com/ynotbhatc/rego_policy_libraries/pull/359) |
+| 2026-11-24 | Independent weekly audit | Whole library | A class of fail-open: string booleans and missing facts could pass. Closed across the library | [#361](https://github.com/ynotbhatc/rego_policy_libraries/pull/361), [#360](https://github.com/ynotbhatc/rego_policy_libraries/pull/360) |
+| 2026-11-30 | Independent weekly audit | Whole library | CSA CCM control ids and IEC 62443-3-2 numbering wrong | [#376](https://github.com/ynotbhatc/rego_policy_libraries/pull/376) |
+| 2026-12-04 | Threshold review against source documents | Numeric thresholds across the library | About 73 findings, concentrated in older modules and regulatory frameworks | Open; see below |
+| 2026-12-05 | Independent re-read against DISA check text | 37 new STIGs: every high-severity rule and a seeded sample of the rest | About 74 defects, fixed at the generators before release | [#391](https://github.com/ynotbhatc/rego_policy_libraries/pull/391) |
+| 2026-12-06 | Multi-agent code review (Claude Code ultrareview) | The 800-53 spine: crosswalk, generators and the six modules that read it | 8 findings, all fixed | [#395](https://github.com/ynotbhatc/rego_policy_libraries/pull/395) |
+
+The full account of each fix is in [CHANGELOG.md](../CHANGELOG.md), which marks every change that makes a result
+stricter.
+
+## What is not verified
+
+- **Thresholds in older modules.** The review of 2026-12-04 found about 73 values or conditions that differ from
+  their source, most in modules written without the publisher's file in hand (CIS Debian 11, Ubuntu 20.04,
+  MySQL 8, Oracle Database 19c, vCenter, Microsoft 365 v7) and in some regulatory frameworks. They are not yet
+  fixed. The current CIS Linux and Windows benchmarks and the STIGs for RHEL 9, RHEL 10 and Oracle Linux matched
+  their sources on every threshold checked.
+- **Runs against live systems.** The tests in this repository evaluate fixtures. Evaluation of facts gathered from
+  a live system happens in a consumer; the first is
+  [Ansible Automated Compliance](https://github.com/Ansible-Automated-Compliance/aac), which gathers the facts with
+  Ansible. Live runs recorded so far include CIS RHEL 9, the STIG RHEL 9 FIPS rule with FIPS mode off and on
+  (2026-11-20), and PQC Readiness on RHEL 10 (2026-12-03). The 37 STIGs added in December 2026 have not been run
+  against a live device; each module header names the Ansible module or command that returns its facts.
+- **Mappings the library assigned.** Where a publisher issues no mapping to NIST 800-53, the library's own
+  mapping is kept in a separate editorial lane and labelled as such ([SPINE.md](SPINE.md)).
+- **No third-party certification.** No accredited body has certified the library. It is not a substitute for an
+  assessor; it produces evidence for one.
+
+## How to check it yourself
+
+```bash
+git clone https://github.com/ynotbhatc/rego_policy_libraries && cd rego_policy_libraries
+opa test . --ignore .github --ignore converters      # the full suite
+opa test benchmarks/cis/rhel_9 -v --coverage         # one benchmark, with coverage
+make check-bad-input                                 # the fail-closed harness
+```
+
+Then evaluate the module you plan to use against facts from one of your own systems, and compare a sample of
+results with the benchmark text. A wrong result is a bug we want to hear about; a pass that should have failed is
+a security report ([SECURITY.md](../SECURITY.md)).

@@ -1,10 +1,10 @@
 {
  "profile": {
-  "uuid": "cffa1353-3de9-5cd0-a613-30e940fd6ab1",
+  "uuid": "5c762422-c4ba-56f8-9b82-ffd4e9ccdc42",
   "metadata": {
    "title": "Rego Policy Libraries — FedRAMP Rev 5 LI-SaaS (imported baseline)",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -234,7 +234,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "9ff8d09d-47a3-5851-97fe-1c51e2882fea",
+     "uuid": "530d5a1b-366e-5f43-ac0d-12a6693dd108",
      "title": "FedRAMP Rev 5 Tailored Low Impact Software as a Service (LI-SaaS) Baseline",
      "props": [
       {
@@ -256,7 +256,7 @@
      ]
     },
     {
-     "uuid": "ce18568c-5acf-5609-9b46-cd0b6c8fca6a",
+     "uuid": "ec03ef5c-f6cd-5085-af15-4004d5309411",
      "title": "NIST SP 800-53 Rev 5 catalog",
      "props": [
       {

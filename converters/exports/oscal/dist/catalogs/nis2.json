@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "c85179bf-0497-527b-9937-cd9a96eabaac",
+  "uuid": "7ca2b3ce-c5c3-5809-ba6d-ede5e7b28be0",
   "metadata": {
    "title": "Rego Policy Libraries — nis2 (EU Network and Information Security Directive 2 (NIS2) — Directive (EU) 2022/2555)",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -128,7 +128,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -166,7 +166,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -199,7 +199,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -232,7 +232,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -265,7 +265,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -313,7 +313,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -356,7 +356,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -399,7 +399,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -437,7 +437,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -475,7 +475,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -518,7 +518,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -566,7 +566,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -619,7 +619,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -657,7 +657,7 @@
       ],
       "links": [
        {
-        "href": "#4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+        "href": "#f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
         "rel": "implementation"
        }
       ],
@@ -676,7 +676,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "4a28d86f-0c34-5084-8577-b60cf4b5f9ca",
+     "uuid": "f5bedde3-cdf3-52fb-a07b-0e1ae1b5c34f",
      "title": "EU Network and Information Security Directive 2 (NIS2) — Directive (EU) 2022/2555",
      "props": [
       {
@@ -687,7 +687,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/frameworks/compliance/nis2/nis2_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/compliance/nis2/nis2_main.rego",
        "media-type": "text/plain"
       }
      ]

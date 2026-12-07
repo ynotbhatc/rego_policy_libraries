@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "7e738ee0-10bb-5be5-aed7-d9539819e265",
+  "uuid": "67fad27e-4fb2-5559-9f52-0e4452070fd2",
   "metadata": {
    "title": "Rego Policy Libraries — swift_csp (SWIFT Customer Security Programme (CSP))",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -123,7 +123,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -161,7 +161,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -204,7 +204,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -242,7 +242,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -280,7 +280,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -318,7 +318,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -356,7 +356,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -389,7 +389,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -427,7 +427,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -465,7 +465,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -508,7 +508,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -546,7 +546,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -579,7 +579,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -617,7 +617,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -655,7 +655,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -688,7 +688,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -726,7 +726,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -764,7 +764,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -802,7 +802,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -850,7 +850,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -893,7 +893,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -926,7 +926,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -964,7 +964,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -1002,7 +1002,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -1040,7 +1040,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -1078,7 +1078,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -1131,7 +1131,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -1164,7 +1164,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -1212,7 +1212,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -1250,7 +1250,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -1283,7 +1283,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -1316,7 +1316,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -1349,7 +1349,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -1382,7 +1382,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -1415,7 +1415,7 @@
       ],
       "links": [
        {
-        "href": "#785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+        "href": "#f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
         "rel": "implementation"
        }
       ],
@@ -1434,7 +1434,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "785a8ae4-55ee-59fd-9e18-62d1c272f1b8",
+     "uuid": "f87a0e65-5d9f-53d7-a8c6-ac1d2317d9d7",
      "title": "SWIFT Customer Security Programme (CSP)",
      "props": [
       {
@@ -1445,7 +1445,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/frameworks/financial/swift_csp/swift_csp_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/financial/swift_csp/swift_csp_main.rego",
        "media-type": "text/plain"
       }
      ]

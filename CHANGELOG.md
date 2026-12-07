@@ -8,6 +8,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-07
+
+The compliance spine and 37 more DISA STIGs. Benchmark results now reach six frameworks through a shared set of NIST SP 800-53 controls (SP 800-53, FedRAMP, SP 800-171, CSF 2.0, ISO/IEC 27001, CMMC), the STIG side grows to 6,803 rules on 60 platforms, PQC Readiness reports migration progress, and the bad-input backlog is closed. Many entries below are marked stricter or breaking: read them before moving a pin from 2.5.0.
+
+### Added — `SECURITY.md` and `docs/ASSURANCE.md` (2026-12-07)
+How to report a policy that fails open or is weaker than its source, and one page listing the gates every change
+passes, the reviews the library has been through with what each found, and what is not yet verified. `docs/COMMUNITY.md`
+points at the active Kubewarden policy repository (the one listed before is archived) and adds the OPA Gatekeeper
+library and the AutoGov policy library. `.github/CODEOWNERS` names the maintainer.
+
 ### Fixed — the spine fails closed on results it cannot read; CMMC level verdicts; crosswalk generator (2026-12-06)
 Eight findings of an independent review of the spine (`crosswalk/`, its generators and the modules that read it).
 **Stricter: results that were silently left out are now findings.**

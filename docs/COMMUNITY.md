@@ -9,7 +9,9 @@ Pointers to other great policy-as-code work in the community — **full credit t
 | Repository | Owner / Author | What it covers |
 |---|---|---|
 | [redhat-cop/rego-policies](https://github.com/redhat-cop/rego-policies) | Red Hat Community of Practice | Kubernetes/OpenShift + general config-compliance policies for OPA, Gatekeeper, and Conftest |
-| [kubewarden/rego-policies-library](https://github.com/kubewarden/rego-policies-library) | Kubewarden project (SUSE) | Kubernetes security & compliance admission policies (Gatekeeper/Kubewarden-compatible, compiled to Wasm) |
+| [kubewarden/policies](https://github.com/kubewarden/policies) | Kubewarden project (CNCF) | Kubernetes admission policies, Rego and WebAssembly, versioned and published to Artifact Hub; it replaced the archived `kubewarden/rego-policies-library` |
+| [open-policy-agent/gatekeeper-library](https://github.com/open-policy-agent/gatekeeper-library) | OPA Gatekeeper community (CNCF) | Kubernetes validation and mutation policies as ConstraintTemplates, each with example objects that pass and fail |
+| [liatrio/autogov-policy-library](https://github.com/liatrio/autogov-policy-library) | Liatrio | Software supply-chain gates over GitHub Artifact Attestations: SLSA provenance, SBOM, vulnerability thresholds, verification summaries |
 | [conforma/policy](https://github.com/conforma/policy) | Conforma / Konflux-CI (Enterprise Contract) | Software supply-chain verification — image attestations, build provenance, pipeline-definition validation |
 | [raedrizk/ansible-policy-as-code](https://github.com/raedrizk/ansible-policy-as-code) | Raed Rizk ([@raedrizk](https://github.com/raedrizk)) | AAP governance / pipeline enforcement — job-template naming, EE security, fork limits, time-based access, SCM branch enforcement, superuser restrictions |
 

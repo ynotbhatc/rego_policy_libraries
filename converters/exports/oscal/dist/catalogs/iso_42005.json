@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "69904dde-a810-5114-be18-3b4fb2dcdfc5",
+  "uuid": "105e1347-ef3c-55d3-9b34-a4472eb1d9f4",
   "metadata": {
    "title": "Rego Policy Libraries — iso_42005 (ISO/IEC 42005:2025 — AI system impact assessment (first edition, published 2025-05-28))",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -547,7 +547,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -580,7 +580,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -613,7 +613,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -646,7 +646,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -679,7 +679,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -712,7 +712,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -745,7 +745,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -778,7 +778,7 @@
       ],
       "links": [
        {
-        "href": "#d48b9903-e515-59df-82dd-7fe921d7a6b4",
+        "href": "#1830e996-60b2-5b84-a65f-5a791c39ddf6",
         "rel": "implementation"
        }
       ],
@@ -797,7 +797,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "d48b9903-e515-59df-82dd-7fe921d7a6b4",
+     "uuid": "1830e996-60b2-5b84-a65f-5a791c39ddf6",
      "title": "ISO/IEC 42005:2025 — AI system impact assessment (first edition, published 2025-05-28)",
      "props": [
       {
@@ -808,7 +808,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/governance/iso_42005/iso_42005_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/governance/iso_42005/iso_42005_main.rego",
        "media-type": "text/plain"
       }
      ]

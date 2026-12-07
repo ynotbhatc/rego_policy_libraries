@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "b987a537-5e76-56ee-a35a-e4d08d19c63d",
+  "uuid": "6f06b7ec-4811-5fd8-a26e-70f7c310a514",
   "metadata": {
    "title": "Rego Policy Libraries — stig_cisco_asa_firewall (DISA STIG — Cisco ASA Firewall Security Technical Implementation Guide)",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -547,7 +547,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -580,7 +580,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -613,7 +613,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -646,7 +646,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -679,7 +679,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -712,7 +712,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -745,7 +745,7 @@
       ],
       "links": [
        {
-        "href": "#d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+        "href": "#bad80b02-91ba-5071-a98a-374bfc264fbd",
         "rel": "implementation"
        }
       ],
@@ -802,7 +802,7 @@
       ],
       "links": [
        {
-        "href": "#ab9a3a54-e263-57d8-98d8-2f40209c4c68",
+        "href": "#68d1e8b2-eb59-5b31-8d2c-ce98ee8c3e76",
         "rel": "implementation"
        }
       ],
@@ -835,7 +835,7 @@
       ],
       "links": [
        {
-        "href": "#ab9a3a54-e263-57d8-98d8-2f40209c4c68",
+        "href": "#68d1e8b2-eb59-5b31-8d2c-ce98ee8c3e76",
         "rel": "implementation"
        }
       ],
@@ -854,7 +854,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "d82cf0f2-2452-5aba-9ea3-da6f3b05880c",
+     "uuid": "bad80b02-91ba-5071-a98a-374bfc264fbd",
      "title": "DISA STIG — Cisco ASA Firewall Security Technical Implementation Guide",
      "props": [
       {
@@ -865,13 +865,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/cisco_asa_firewall/core.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/cisco_asa_firewall/core.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "ab9a3a54-e263-57d8-98d8-2f40209c4c68",
+     "uuid": "68d1e8b2-eb59-5b31-8d2c-ce98ee8c3e76",
      "title": "DISA STIG — Cisco ASA Firewall Security Technical Implementation Guide — Master Aggregator",
      "props": [
       {
@@ -882,7 +882,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/cisco_asa_firewall/stig_cisco_asa_firewall_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/cisco_asa_firewall/stig_cisco_asa_firewall_complete.rego",
        "media-type": "text/plain"
       }
      ]

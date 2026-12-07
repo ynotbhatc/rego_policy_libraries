@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "6c0efef1-3048-5a2e-90a0-80812b481f14",
+  "uuid": "73ed4732-3cea-5ee5-af63-4403c2890f4e",
   "metadata": {
    "title": "Rego Policy Libraries — enforcement_git (enforcement_git)",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -80,7 +80,7 @@
       ],
       "links": [
        {
-        "href": "#847c107b-9382-57fa-9275-e40d27e4d7d9",
+        "href": "#3aaba971-f5d8-51c2-9a59-1b82fad7a547",
         "rel": "implementation"
        }
       ],
@@ -98,7 +98,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "847c107b-9382-57fa-9275-e40d27e4d7d9",
+     "uuid": "3aaba971-f5d8-51c2-9a59-1b82fad7a547",
      "title": "OPA endpoint (when loaded):",
      "props": [
       {
@@ -109,7 +109,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/enforcement/git/playbook_documentation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/enforcement/git/playbook_documentation.rego",
        "media-type": "text/plain"
       }
      ]

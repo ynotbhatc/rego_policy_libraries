@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "a4bf4df6-4142-5629-9ec7-09b88b42ce43",
+  "uuid": "2bea9510-343e-5368-9138-14f6f55ef657",
   "metadata": {
    "title": "Rego Policy Libraries — fedramp (FedRAMP Rev 5 — authorization, ConMon and selected baseline checks (not a full baseline assessment))",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -171,7 +171,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -239,7 +239,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -297,7 +297,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -350,7 +350,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -393,7 +393,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -431,7 +431,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -509,7 +509,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -552,7 +552,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -585,7 +585,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -618,7 +618,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -651,7 +651,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -684,7 +684,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -717,7 +717,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -750,7 +750,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -783,7 +783,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -816,7 +816,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -849,7 +849,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -882,7 +882,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -915,7 +915,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -948,7 +948,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -981,7 +981,7 @@
       ],
       "links": [
        {
-        "href": "#e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+        "href": "#07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
         "rel": "implementation"
        }
       ],
@@ -1000,7 +1000,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "e9bbeccd-14e6-521f-b926-61d7e8eecd19",
+     "uuid": "07c71bf1-70f2-5a5e-be9f-393d6ef81d5d",
      "title": "FedRAMP Rev 5 — authorization, ConMon and selected baseline checks (not a full baseline assessment)",
      "props": [
       {
@@ -1011,7 +1011,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/frameworks/federal/fedramp/fedramp_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/federal/fedramp/fedramp_main.rego",
        "media-type": "text/plain"
       }
      ]

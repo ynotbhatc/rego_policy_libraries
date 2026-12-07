@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "c04c3d67-fd1c-5666-8c49-c6eb91c2d1bf",
+  "uuid": "080a646d-7b9f-56c1-993b-4bd4e1f99859",
   "metadata": {
    "title": "Rego Policy Libraries — enforcement_terraform (Sentinel-equivalent policy for Terraform plans)",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#9d5f9cff-351e-51b5-9340-918fb0a9a4fc",
+        "href": "#9acc2f20-20ab-5bd1-91b6-f617af9343ad",
         "rel": "implementation"
        }
       ],
@@ -138,7 +138,7 @@
       ],
       "links": [
        {
-        "href": "#9d5f9cff-351e-51b5-9340-918fb0a9a4fc",
+        "href": "#9acc2f20-20ab-5bd1-91b6-f617af9343ad",
         "rel": "implementation"
        }
       ],
@@ -171,7 +171,7 @@
       ],
       "links": [
        {
-        "href": "#9d5f9cff-351e-51b5-9340-918fb0a9a4fc",
+        "href": "#9acc2f20-20ab-5bd1-91b6-f617af9343ad",
         "rel": "implementation"
        }
       ],
@@ -209,7 +209,7 @@
       ],
       "links": [
        {
-        "href": "#9d5f9cff-351e-51b5-9340-918fb0a9a4fc",
+        "href": "#9acc2f20-20ab-5bd1-91b6-f617af9343ad",
         "rel": "implementation"
        }
       ],
@@ -266,7 +266,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -299,7 +299,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -332,7 +332,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -365,7 +365,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -398,7 +398,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -431,7 +431,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -464,7 +464,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -497,7 +497,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -530,7 +530,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -563,7 +563,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -596,7 +596,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -629,7 +629,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -662,7 +662,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -695,7 +695,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -728,7 +728,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -761,7 +761,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -794,7 +794,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -827,7 +827,7 @@
       ],
       "links": [
        {
-        "href": "#3a8199e1-c9fb-5563-bace-77a45a308a4c",
+        "href": "#11709cd0-03e0-57d9-8d74-1eaae5a878c7",
         "rel": "implementation"
        }
       ],
@@ -846,7 +846,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "9d5f9cff-351e-51b5-9340-918fb0a9a4fc",
+     "uuid": "9acc2f20-20ab-5bd1-91b6-f617af9343ad",
      "title": "Sentinel-equivalent policy for Terraform plans",
      "props": [
       {
@@ -857,13 +857,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/enforcement/terraform/sentinel_terraform.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/enforcement/terraform/sentinel_terraform.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "3a8199e1-c9fb-5563-bace-77a45a308a4c",
+     "uuid": "11709cd0-03e0-57d9-8d74-1eaae5a878c7",
      "title": "Terraform plan enforcement — pre-apply gate against a Terraform plan",
      "props": [
       {
@@ -874,7 +874,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/enforcement/terraform/terraform_plan_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/enforcement/terraform/terraform_plan_validation.rego",
        "media-type": "text/plain"
       }
      ]

@@ -40,22 +40,27 @@ each named in `violations`. Drop `-i examples/rhel9/facts.json` and every contro
   (a list of strings, each starting with the control id). Most frameworks add `passed_controls`,
   `compliance_percentage` and per-section results.
 - Missing evidence fails: a control whose facts were not collected reports "evidence missing"; it never passes by default.
-- Size at release 2.5.0: 33,508 control-level checks in 1,233 policy files, mapped to 234 framework catalogs.
+- Size at release 2.6.0: 33,508 control-level checks in 1,233 policy files, mapped to 234 framework catalogs.
 - Release bundle (OCI, built with OPA 1.10.0): `ghcr.io/ynotbhatc/rego_policy_libraries:<version>`, for example
   `oras pull ghcr.io/ynotbhatc/rego_policy_libraries:latest`, then `opa run --server --bundle bundle.tar.gz`.
 
 ## Standards
 
-One page per standard directory that holds at least 4 policy files: 83 pages covering 922 of the
-1,233 policy files. The other 161 files sit in smaller directories and in `crosswalk/`; the
+One page per standard directory that holds at least 4 policy files: 106 pages covering 1,029 of the
+1,233 policy files. The other 204 files sit in smaller directories and in `crosswalk/`; the
 [homepage catalog](https://ynotbhatc.github.io/rego_policy_libraries/) lists every directory, and its sections add up to 1,233.
 
 - [AI Governance](https://ynotbhatc.github.io/rego_policy_libraries/standard/governance-ai.html): 5 policy files
 - [AMI / NIST IR 7628](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-critical-infrastructure-ami.html): 12 policy files
 - [Aap](https://ynotbhatc.github.io/rego_policy_libraries/standard/enforcement-aap.html): 5 policy files
 - [Abap](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-sap-abap.html): 7 policy files
+- [Almalinux 9](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-almalinux-9.html): 11 policy files
 - [Amazon Linux 2023](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-amazon-linux-2023.html): 4 policy files
+- [Ansible Automation Controller As](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-ansible-automation-controller-as.html): 4 policy files
+- [Ansible Automation Controller Ws](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-ansible-automation-controller-ws.html): 4 policy files
 - [Apache 2 4 Unix](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-apache-2-4-unix.html): 4 policy files
+- [Apache Tomcat 9](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-apache-tomcat-9.html): 4 policy files
+- [Apple Macos 26](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-apple-macos-26.html): 4 policy files
 - [As9100D](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-management-as9100d.html): 8 policy files
 - [Bsi C5](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-regional-bsi-c5.html): 18 policy files
 - [CCPA / CPRA](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-privacy-ccpa.html): 8 policy files
@@ -86,23 +91,41 @@ One page per standard directory that holds at least 4 policy files: 83 pages cov
 - [EU AI Act](https://ynotbhatc.github.io/rego_policy_libraries/standard/governance-eu-ai-act.html): 6 policy files
 - [EU Cyber Resilience Act](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-compliance-cra.html): 18 policy files
 - [Essential Eight](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-regional-essential-eight.html): 9 policy files
+- [F5 Big Ip Tmos Alg](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-f5-big-ip-tmos-alg.html): 4 policy files
+- [F5 Big Ip Tmos Dns](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-f5-big-ip-tmos-dns.html): 4 policy files
+- [F5 Big Ip Tmos Fw](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-f5-big-ip-tmos-fw.html): 4 policy files
+- [F5 Big Ip Tmos Ndm](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-f5-big-ip-tmos-ndm.html): 4 policy files
+- [F5 Big Ip Tmos Vpn](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-f5-big-ip-tmos-vpn.html): 4 policy files
 - [FISMA](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-federal-fisma.html): 4 policy files
 - [FedRAMP](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-federal-fedramp.html): 2 policy files
 - [GDPR](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-privacy-gdpr.html): 5 policy files
 - [GEISA](https://ynotbhatc.github.io/rego_policy_libraries/standard/governance-geisa.html): 6 policy files
+- [Google Chrome](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-google-chrome.html): 5 policy files
 - [HIPAA](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-privacy-hipaa.html): 11 policy files
 - [IEC 62443](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-critical-infrastructure-iec-62443.html): 13 policy files
 - [ISO 27001](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-management-iso27001.html): 7 policy files
 - [Irs 1075](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-federal-irs-1075.html): 9 policy files
 - [Iso27701](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-privacy-iso27701.html): 6 policy files
+- [Jboss Eap 6 3](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-jboss-eap-6-3.html): 4 policy files
+- [Juniper Ex Switches L2S](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-juniper-ex-switches-l2s.html): 4 policy files
+- [Juniper Ex Switches Ndm](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-juniper-ex-switches-ndm.html): 4 policy files
+- [Juniper Ex Switches Rtr](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-juniper-ex-switches-rtr.html): 4 policy files
+- [Juniper Router Ndm](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-juniper-router-ndm.html): 4 policy files
+- [Juniper Router Rtr](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-juniper-router-rtr.html): 4 policy files
+- [Juniper Srx Sg Alg](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-juniper-srx-sg-alg.html): 4 policy files
+- [Juniper Srx Sg Idps](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-juniper-srx-sg-idps.html): 4 policy files
+- [Juniper Srx Sg Ndm](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-juniper-srx-sg-ndm.html): 4 policy files
+- [Juniper Srx Sg Vpn](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-juniper-srx-sg-vpn.html): 4 policy files
 - [Kubernetes](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-kubernetes.html): 4 policy files
 - [M365](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-scuba-m365.html): 9 policy files
 - [Mcp Server](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-mcp-server.html): 11 policy files
+- [Microsoft Edge](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-microsoft-edge.html): 5 policy files
 - [Ms Sql 2016](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-ms-sql-2016.html): 4 policy files
 - [NCSC CAF](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-compliance-ncsc-caf.html): 8 policy files
 - [NERC-CIP](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-critical-infrastructure-nerc-cip.html): 17 policy files
 - [NIST](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-federal-nist.html): 58 policy files
 - [Nist Ssdf](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-federal-nist-ssdf.html): 5 policy files
+- [Office 365 Proplus](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-office-365-proplus.html): 10 policy files
 - [Openshift 4](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-openshift-4.html): 4 policy files
 - [Oracle Linux 8](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-oracle-linux-8.html): 11 policy files
 - [Oracle Linux 9](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-oracle-linux-9.html): 11 policy files

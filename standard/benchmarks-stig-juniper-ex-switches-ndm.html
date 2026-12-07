@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juniper Ex Switches Ndm Rego Policies for Open Policy Agent (OPA)</title>
+<meta name="description" content="4 open-source Rego policies encoding benchmarks/stig/juniper_ex_switches_ndm policies. Apache 2.0, Rego v1, ready to load into OPA or Enterprise OPA.">
+<link rel="canonical" href="https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-juniper-ex-switches-ndm.html">
+<meta property="og:title" content="Juniper Ex Switches Ndm Rego Policies for Open Policy Agent (OPA)">
+<meta property="og:description" content="4 open-source Rego policies encoding benchmarks/stig/juniper_ex_switches_ndm policies. Apache 2.0, Rego v1, ready to load into OPA or Enterprise OPA.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-stig-juniper-ex-switches-ndm.html">
+<meta property="og:site_name" content="Rego Policy Libraries">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Juniper Ex Switches Ndm Rego Policies for Open Policy Agent (OPA)">
+<meta name="twitter:description" content="4 open-source Rego policies encoding benchmarks/stig/juniper_ex_switches_ndm policies. Apache 2.0, Rego v1, ready to load into OPA or Enterprise OPA.">
+<style>:root { --ink:#1b202b; --muted:#5c6573; --line:#d0d7de; --page:#ffffff; --card:#f6f8fa; --accent:#1f6feb; --accent2:#0f8f83; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; color:var(--ink); background:var(--page); margin:0; line-height:1.5; }
+    .wrap { max-width:1040px; margin:0 auto; padding:0 20px 64px; }
+    header { background:linear-gradient(160deg,#0d1117,#1f2a44); color:#fff; padding:44px 20px 36px; }
+    header .wrap { padding-bottom:0; }
+    h1 { font-size:2.1em; margin:0 0 8px; letter-spacing:-.02em; }
+    .tag { color:#c9d4e6; font-size:1.05em; max-width:70ch; margin:0 0 18px; }
+    .stats { display:flex; gap:26px; flex-wrap:wrap; margin-top:10px; }
+    .stat b { display:block; font-size:1.7em; line-height:1; }
+    .stat span { color:#9db0cc; font-size:.85em; text-transform:uppercase; letter-spacing:.05em; }
+    .cta { margin-top:22px; display:flex; gap:10px; flex-wrap:wrap; }
+    .cta a { background:#fff; color:#12213b; text-decoration:none; font-weight:600; padding:9px 16px; border-radius:7px; font-size:.92em; }
+    .cta a.ghost { background:transparent; color:#fff; border:1px solid #46587a; }
+    pre { background:#0b0f17; color:#d7e0ee; border-radius:8px; padding:16px; overflow-x:auto; font-size:.86em; margin:22px 0 0; }
+    .search { position:sticky; top:0; background:var(--page); padding:18px 0 10px; border-bottom:1px solid var(--line); z-index:5; }
+    .search input { width:100%; padding:12px 14px; font-size:1em; border:1.5px solid var(--line); border-radius:9px; }
+    .cat { margin-top:30px; }
+    .cat-head h2 { font-size:1.28em; margin:0 0 2px; }
+    .cat-total { background:var(--accent); color:#fff; font-size:.6em; vertical-align:middle; border-radius:20px; padding:3px 9px; margin-left:6px; }
+    .cat-head p { color:var(--muted); margin:0 0 12px; font-size:.92em; }
+    .mods { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px; }
+    .mod { display:flex; justify-content:space-between; align-items:center; gap:10px; text-decoration:none; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 13px; transition:border-color .12s,transform .12s; }
+    .mod:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .mod-name { font-weight:600; font-size:.93em; flex:1; }
+    .mod-count { background:#fff; border:1px solid var(--line); color:var(--muted); border-radius:20px; padding:1px 9px; font-size:.8em; font-variant-numeric:tabular-nums; }
+    .empty { color:var(--muted); padding:30px 0; display:none; }
+    .lbl { display:inline-block; font-size:.7rem; font-weight:600; letter-spacing:.03em; text-transform:uppercase; border-radius:20px; padding:1px 8px; vertical-align:middle; border:1px solid; white-space:nowrap; }
+    .lbl-validated { color:#0b6b46; background:#dcf5e8; border-color:#7fd1a8; }
+    .lbl-partial { color:#7a4d00; background:#fff1d1; border-color:#e8bf6a; }
+    .lbl-experimental { color:var(--muted); background:transparent; border-color:var(--line); }
+    .lbl-mixed { color:#3d4f9c; background:#e8ecfb; border-color:#a7b4ea; }
+    a.lbl-link { text-decoration:none; }
+    .mod .lbl { font-size:.6rem; padding:0 6px; }
+    .legend a { color:var(--accent); }
+    .legend { color:var(--muted); font-size:.9em; margin:14px 0 0; }
+    table { border-collapse:collapse; width:100%; font-size:.9em; }
+    th, td { text-align:left; vertical-align:top; border-bottom:1px solid var(--line); padding:6px 8px; }
+    footer { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; color:var(--muted); font-size:.9em; }
+    footer a { color:var(--accent); text-decoration:none; }
+    @media (prefers-color-scheme:dark) {
+      :root { --ink:#e6edf3; --muted:#9198a1; --line:#30363d; --page:#0d1117; --card:#161b22; }
+      .mod-count { background:#0d1117; }
+      .lbl-validated { color:#7ee2b0; background:#0f2e21; border-color:#1f6f4a; }
+      .lbl-partial { color:#f2c66d; background:#33270b; border-color:#7a5a1a; }
+      .lbl-mixed { color:#aab8f5; background:#1a2142; border-color:#3d4f9c; }
+      .cta a { background:#e6edf3; }
+    }</style>
+</head>
+<body>
+<h1>Juniper Ex Switches Ndm — Rego Policies for OPA <a class="lbl-link" href="https://ynotbhatc.github.io/rego_policy_libraries/coverage-labels.html"><span class="lbl lbl-experimental" title="Generated or new; unit-tested at most, not yet run on real evidence. Treat its results as unverified.">experimental</span></a></h1>
+<p>4 open-source Rego policies encoding benchmarks/stig/juniper_ex_switches_ndm policies. Apache 2.0, Rego v1, ready to load into OPA or Enterprise OPA.</p>
+
+<h2>What this is</h2>
+<p><strong>4 Rego policy files</strong> encoding benchmarks/stig/juniper_ex_switches_ndm policies, part of the
+<a href="https://ynotbhatc.github.io/rego_policy_libraries/">Rego Policy Libraries</a> — a standalone, dependency-free
+collection of Open Policy Agent policies for published security and compliance
+standards. No orchestrator, no agent, no vendor runtime.</p>
+
+<h2>How far it has been validated</h2>
+<p><a class="lbl-link" href="https://ynotbhatc.github.io/rego_policy_libraries/coverage-labels.html"><span class="lbl lbl-experimental" title="Generated or new; unit-tested at most, not yet run on real evidence. Treat its results as unverified.">experimental</span></a> Each framework key below carries a coverage label:
+<a href="https://ynotbhatc.github.io/rego_policy_libraries/coverage-labels.html">what the labels mean</a>.</p>
+<table>
+<tr><th>Framework key</th><th>Label</th><th>Evidence</th></tr>
+<tr><td><a href="https://github.com/ynotbhatc/rego_policy_libraries/tree/main/benchmarks/stig/juniper_ex_switches_ndm"><code>stig.juniper_ex_switches_ndm</code></a></td><td><span class="lbl lbl-experimental" title="Generated or new; unit-tested at most, not yet run on real evidence. Treat its results as unverified.">experimental</span></td><td>&mdash;</td></tr>
+<tr><td><a href="https://github.com/ynotbhatc/rego_policy_libraries/tree/main/benchmarks/stig/juniper_ex_switches_ndm"><code>stig_juniper_ex_switches_ndm</code></a></td><td><span class="lbl lbl-experimental" title="Generated or new; unit-tested at most, not yet run on real evidence. Treat its results as unverified.">experimental</span></td><td>&mdash;</td></tr>
+</table>
+
+<h2>Load and query it</h2>
+<pre><code>git clone https://github.com/ynotbhatc/rego_policy_libraries.git
+opa eval -d rego_policy_libraries/benchmarks/stig/juniper_ex_switches_ndm -f pretty 'data'</code></pre>
+<p>Or load into a running OPA:</p>
+<pre><code>for f in rego_policy_libraries/benchmarks/stig/juniper_ex_switches_ndm/*.rego; do
+  curl -X PUT --data-binary @"$f" "$OPA/v1/policies/$(basename $f .rego)"
+done</code></pre>
+
+<h2>Two ways to use these policies</h2>
+<p><strong>Gating a change of state</strong> — evaluate a proposed action before it
+proceeds, and refuse it if it violates the standard. <strong>Measuring state</strong> —
+evaluate collected facts about an environment against the standard to produce
+compliance evidence. The same policy content serves both; only the integration
+differs.</p>
+
+<h2>Policy modules</h2>
+<ul>
+<li><a href="https://github.com/ynotbhatc/rego_policy_libraries/blob/main/benchmarks/stig/juniper_ex_switches_ndm/core.rego"><code>core.rego</code></a> <span style="opacity:.7">stig.juniper_ex_switches_ndm.core</span></li>
+<li><a href="https://github.com/ynotbhatc/rego_policy_libraries/blob/main/benchmarks/stig/juniper_ex_switches_ndm/stig_juniper_ex_switches_ndm_complete.rego"><code>stig_juniper_ex_switches_ndm_complete.rego</code></a> <span style="opacity:.7">stig.juniper_ex_switches_ndm</span></li>
+<li><a href="https://github.com/ynotbhatc/rego_policy_libraries/blob/main/benchmarks/stig/juniper_ex_switches_ndm/stig_juniper_ex_switches_ndm_key_main.rego"><code>stig_juniper_ex_switches_ndm_key_main.rego</code></a> <span style="opacity:.7">stig_juniper_ex_switches_ndm.main</span></li>
+<li><a href="https://github.com/ynotbhatc/rego_policy_libraries/blob/main/benchmarks/stig/juniper_ex_switches_ndm/stig_juniper_ex_switches_ndm_main.rego"><code>stig_juniper_ex_switches_ndm_main.rego</code></a> <span style="opacity:.7">stig.juniper_ex_switches_ndm.main</span></li>
+</ul>
+
+<h2>Contributing</h2>
+<p>Test coverage is published in
+<a href="https://github.com/ynotbhatc/rego_policy_libraries/blob/main/COVERAGE.md">COVERAGE.md</a>, and uncovered policies are the best
+first contribution — each is small, self-contained, and either passes
+<code>opa test</code> or does not. See
+<a href="https://github.com/ynotbhatc/rego_policy_libraries/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+
+<h2>Links</h2>
+<ul>
+<li><a href="https://github.com/ynotbhatc/rego_policy_libraries">Repository</a> (Apache 2.0)</li>
+<li><a href="https://ynotbhatc.github.io/rego_policy_libraries/">All standards</a></li>
+<li><a href="https://www.openpolicyagent.org/">Open Policy Agent</a></li>
+</ul>
+
+</body>
+</html>

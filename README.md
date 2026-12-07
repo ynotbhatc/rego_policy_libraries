@@ -142,6 +142,7 @@ Every framework, its path and what it covers: [docs/FRAMEWORKS.md](docs/FRAMEWOR
 | Gating CI, Terraform, containers or Ansible | [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) and [`enforcement/`](enforcement/) |
 | Writing or fixing a policy | [CONTRIBUTING.md](CONTRIBUTING.md), [CLAUDE.md](CLAUDE.md) for the house rules, `make test` |
 | Reporting one assessment against several standards | [docs/SPINE.md](docs/SPINE.md): the shared 800-53 control spine, what it reaches and what it does not |
+| Deciding whether to rely on it | [docs/ASSURANCE.md](docs/ASSURANCE.md): the gates every change passes, the reviews so far and what each found, and what is not yet verified |
 | Preparing an audit or an authorisation package | [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md) for scope, the OSCAL exports below for evidence |
 | Using it from another engine or format | [`converters/`](converters/) |
 | Adopting a written policy (access control, incident response and more) | [`policy_documents/`](policy_documents/README.md): reference policies whose statements trace to NIST SP 800-53 controls, and through them to the checks above |
@@ -164,6 +165,10 @@ The library is standalone and has no opinion about who calls it. Its first consu
 ## Contributing
 
 Put new `.rego` files on the right taxonomy path, start them with `import rego.v1`, expose `compliance_report` from a `.main` package that fails closed on empty input, add tests, and open a PR. [CONTRIBUTING.md](CONTRIBUTING.md) has the walk-through, including the rule that no benchmark text is copied verbatim.
+
+## Security
+
+A policy that passes when it should not is a security issue. How to report one: [SECURITY.md](SECURITY.md).
 
 ## License
 
