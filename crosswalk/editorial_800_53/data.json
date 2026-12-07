@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "status": "editorial",
+    "note": "Maps in this file are this library's own reading. No publisher issued them. They are read only by crosswalk/editorial.rego, never by crosswalk/correlation.rego or crosswalk/framework_overlay.rego, so a result that rests on them is always reported in the editorial lane and never mixed into the publisher lane (DISA CCI, NIST).",
+    "as_of": "2026-12-05"
+  },
+  "maps": {
+    "sap_abap_baseline": {
+      "name": "SAP Security Baseline Template v2.6 (ABAP) requirement to NIST SP 800-53 Rev. 5 base control",
+      "status": "editorial",
+      "benchmark": "SAP Security Baseline Template v2.6.0 (ABAP)",
+      "basis": "Assigned by the library from each requirement's title and the checks under it (benchmarks/sap/abap/sap_abap_baseline_registry.rego), against the control statements of NIST SP 800-53 Rev. 5. SAP publishes no 800-53 mapping for the Baseline.",
+      "sources": [
+        "SAP-samples/frun-csa-policies-best-practices, BaselinePolicies/SOS/v2.6/ABAP_ALL (Apache-2.0)",
+        "NIST SP 800-53 Rev. 5, https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      ],
+      "by_requirement": {
+        "AUDIT-A": ["AU-2", "AU-3", "AU-12"],
+        "AUTHASSIGN-A": ["AC-2", "AC-6"],
+        "CHANGE-A": ["CM-5"],
+        "CRITAU-A": ["AC-5", "AC-6"],
+        "DISCL-A": ["SI-11"],
+        "FILE-A": ["AC-3", "SI-10"],
+        "MSGSRV-A": ["AC-3", "SC-7"],
+        "NETCF-A": ["CM-7", "SC-7"],
+        "NETENC-A": ["SC-8", "SC-13"],
+        "OBSCNT-A": ["CM-7"],
+        "PWDPOL-A": ["IA-5"],
+        "RFCGW-A": ["AC-3", "SC-7"],
+        "SCRIPT-A": ["CM-7", "SC-18"],
+        "SECSTO-A": ["SC-12", "SC-28"],
+        "SECUPD-A": ["SI-2"],
+        "SSO-A": ["IA-2", "SC-23"],
+        "STDUSR-A": ["AC-2", "IA-5"],
+        "TRUST-A": ["AC-3", "CA-9"],
+        "USRCHAR-A": ["IA-4"],
+        "USRCTR-A": ["AC-3"],
+        "USRTYP-A": ["AC-2"]
+      }
+    }
+  }
+}
