@@ -126,7 +126,7 @@
 #   source: iso
 #   domains: [isms]
 #   coverage:
-#     checks: 117
+#     checks: 115
 #     cited: 100
 #     density: sized
 #     basis: size
@@ -1392,6 +1392,8 @@ _bench_gap(id) if _bench[id].status == "gap"
 
 _bench_ids_with(st) := _in_order({id | some id, b in _bench; b.status == st})
 
+# Kept in this module, not in crosswalk/: a call to a function of a package that is not loaded does not compile,
+# and this module must still evaluate (and report FAIL-CLOSED) when the crosswalk is absent.
 _bench_rule_list(rules) := concat(", ", rules) if {
 	count(rules) <= 5
 } else := sprintf("%s and %d more, listed on the control's row", [concat(", ", array.slice(rules, 0, 5)), count(rules) - 5])
@@ -1408,29 +1410,14 @@ violations contains "ISO/IEC 27001:2022: FAIL-CLOSED - benchmark results were su
 	not _spine_loaded
 }
 
-violations contains "ISO/IEC 27001:2022: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result" if {
-	benchmark_supplied
-	_spine_loaded
-	spine.summary.rules_supplied == 0
-}
-
+# The reasons the supplied results cannot be read as a clean result are worked out once, in
+# crosswalk/correlation.rego (fail_closed): no readable row, no mapped rule, reports without facts,
+# unreadable reports, rows without a rule id.
 violations contains msg if {
 	benchmark_supplied
 	_spine_loaded
-	n := spine.summary.rules_supplied
-	is_number(n)
-	n > 0
-	count(spine.control_evidence) == 0
-	msg := sprintf("ISO/IEC 27001:2022: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result", [n])
-}
-
-violations contains msg if {
-	benchmark_supplied
-	_spine_loaded
-	n := spine.reports_without_facts
-	is_number(n)
-	n > 0
-	msg := sprintf("ISO/IEC 27001:2022: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open", [n])
+	some reason in spine.fail_closed
+	msg := concat("", ["ISO/IEC 27001:2022: FAIL-CLOSED - ", reason])
 }
 
 # Any of the findings above: makes iso27001_assessment non-compliant too.

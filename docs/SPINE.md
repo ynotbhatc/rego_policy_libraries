@@ -106,7 +106,9 @@ The same four statements hold in every module that reads the spine.
 3. A control no supplied rule maps to stays **not evaluated** and is shown as such.
 4. With no benchmark results in the input, the framework's report is what it was before.
 
-Unreadable results, or results supplied when the spine is not loaded, produce a `FAIL-CLOSED` finding.
+Unreadable results, or results supplied when the spine is not loaded, produce a `FAIL-CLOSED` finding. So does
+any part of the results that cannot be read: a report with no readable rule row beside readable ones, or a row with
+no rule id. A row with no status counts as Open.
 
 ## What the spine does not do
 

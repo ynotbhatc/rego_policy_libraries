@@ -8,6 +8,36 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed — the spine fails closed on results it cannot read; CMMC level verdicts; crosswalk generator (2026-12-06)
+Eight findings of an independent review of the spine (`crosswalk/`, its generators and the modules that read it).
+**Stricter: results that were silently left out are now findings.**
+- **A result row with no `status` was dropped.** `crosswalk.correlation` now reads a missing status as Open, as it
+  already did an unknown or null one. Before, the rule vanished, and a control whose other rules passed read
+  `satisfied`.
+- **A report that could not be read was ignored when another report could.** An entry of `input.reports` with no
+  readable rule row (wrapped one level too deep, empty, another shape) and a row with no rule id are now counted
+  (`correlation.unreadable_reports`, `unreadable_rows`) and raise a `FAIL-CLOSED` finding in every framework
+  module. A report whose `benchmark` an editorial map names is the editorial lane's and is not counted.
+- **One set of fail-closed conditions.** The four conditions were copied into six modules (SP 800-53, FedRAMP,
+  SP 800-171, CSF 2.0, ISO/IEC 27001, CMMC) and had begun to differ. They are now `correlation.fail_closed`, read
+  by all six; message texts are unchanged. Each module still states for itself that the crosswalk is not loaded,
+  and keeps its own rule-list helper: a module must compile and report `FAIL-CLOSED` when `crosswalk/` is absent,
+  and a call to a function of an unloaded package does not compile.
+- **CMMC `level_1_compliant` and `level_2_compliant`** were true beside a `FAIL-CLOSED` finding (`compliant` was
+  not). Both now require that there is no input-contract finding.
+- **`tools/stig_generators/gen_crosswalk.py`.** Re-joining a catalog in the default mode replaced every map entry
+  of its prefix, including entries another STIG owns (the NX-OS STIGs share `CISC-ND` and `CISC-RT` with IOS XE).
+  In `--add` mode an id two STIGs share under the same controls had only the first as owner, so re-joining the
+  first could unmap or re-map the second. Each benchmark now records the entries it shares
+  (`meta.benchmarks[*].shared`); a shared entry is handed over or kept as an override when its owner drops or
+  changes it; the default mode leaves owned entries alone and refuses a conflicting join. The shipped map and
+  overrides are unchanged; `shared` is recorded for the two benchmarks that have such ids (NX-OS Switch NDM 31,
+  Active Directory Forest 1).
+- Removed the unused `_any_evaluated` from `crosswalk/framework_overlay.rego`. The SAP editorial tests are in
+  package `crosswalk.editorial_test`, so `crosswalk/editorial.rego` is stamped as tested.
+Tests: `crosswalk/tests/test_correlation_fail_closed.rego`, `tests/crosswalk_fail_closed` (the six modules on the
+shipped crosswalk), `frameworks/federal/cmmc/tests/test_cmmc_benchmark.rego`, `scripts/tests/test_gen_crosswalk.py`.
+
 ### Added — SAP ABAP Baseline on the 800-53 spine, in an editorial lane (2026-12-05)
 `crosswalk/editorial.rego` (`data.crosswalk.editorial.report`) reads the SAP Security Baseline Template report onto
 800-53 through `crosswalk/editorial_800_53/data.json`: 21 Baseline requirements to 23 base controls, assigned by the

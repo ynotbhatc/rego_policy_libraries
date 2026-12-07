@@ -5753,7 +5753,7 @@
      },
      {
       "id": "cmmc-cmmc-36",
-      "title": "CMMC benchmark results: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_main.rego (package cmmc); see the rule body.",
       "props": [
        {
         "name": "label",
@@ -5779,14 +5779,14 @@
        {
         "id": "cmmc-cmmc-36_stmt",
         "name": "statement",
-        "prose": "CMMC benchmark results: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result"
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_main.rego (package cmmc); see the rule body."
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cmmc-cmmc-37",
-      "title": "CMMC benchmark results: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result",
+      "title": "composition",
       "props": [
        {
         "name": "label",
@@ -5812,14 +5812,14 @@
        {
         "id": "cmmc-cmmc-37_stmt",
         "name": "statement",
-        "prose": "CMMC benchmark results: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result"
+        "prose": "composition"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cmmc-cmmc-38",
-      "title": "CMMC benchmark results: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open",
+      "title": "reports without facts",
       "props": [
        {
         "name": "label",
@@ -5845,14 +5845,14 @@
        {
         "id": "cmmc-cmmc-38_stmt",
         "name": "statement",
-        "prose": "CMMC benchmark results: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open"
+        "prose": "reports without facts"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "cmmc-cmmc-39",
-      "title": "composition",
+      "title": "unmapped rules",
       "props": [
        {
         "name": "label",
@@ -5877,72 +5877,6 @@
       "parts": [
        {
         "id": "cmmc-cmmc-39_stmt",
-        "name": "statement",
-        "prose": "composition"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cmmc-cmmc-40",
-      "title": "reports without facts",
-      "props": [
-       {
-        "name": "label",
-        "value": "cmmc#40"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "cmmc#40"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cmmc"
-       }
-      ],
-      "links": [
-       {
-        "href": "#a7c1c7e9-28f8-5e43-8de1-20b2cbe63f4d",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cmmc-cmmc-40_stmt",
-        "name": "statement",
-        "prose": "reports without facts"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cmmc-cmmc-41",
-      "title": "unmapped rules",
-      "props": [
-       {
-        "name": "label",
-        "value": "cmmc#41"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "cmmc#41"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cmmc"
-       }
-      ],
-      "links": [
-       {
-        "href": "#a7c1c7e9-28f8-5e43-8de1-20b2cbe63f4d",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cmmc-cmmc-41_stmt",
         "name": "statement",
         "prose": "unmapped rules"
        }

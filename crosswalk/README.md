@@ -210,6 +210,8 @@ What a module reads:
 | `correlation.evidence_supplied` | whether the input carries `reports` or `findings` at all |
 | `correlation.spine_loaded` | whether the map is present in `data` |
 | `correlation.unmapped_rules`, `correlation.reports_without_facts` | what could not be used |
+| `correlation.unreadable_reports`, `correlation.unreadable_rows` | reports that gave no readable rule row, and rows with no rule id |
+| `correlation.fail_closed` | every reason the supplied results cannot be read as a clean result, as text; each framework module reports them as `FAIL-CLOSED` findings |
 
 The combination rule, as NIST SP 800-53 implements it:
 
@@ -219,10 +221,19 @@ The combination rule, as NIST SP 800-53 implements it:
 3. A control no supplied rule maps to stays **not evaluated** and is shown as such.
 4. With no benchmark results in the input, the framework's report is what it was before.
 
-Fail closed: a report with `facts_supplied: false` counts every rule in it as Open; a rule id the map does not
-know speaks to no control; benchmark results that cannot be read, or that arrive when this package or its data is
-not loaded, are a `FAIL-CLOSED` finding in the framework's report. Verdicts are carried through the maps as they
-are. Nothing here scores, weights or ranks.
+Fail closed: a report with `facts_supplied: false` counts every rule in it as Open; a row with an unknown
+status, or with no status at all, counts as Open; a rule id the map does not know speaks to no control. Benchmark
+results that cannot be read, or that arrive when this package or its data is not loaded, are a `FAIL-CLOSED`
+finding in the framework's report. That holds for a part of the results too: one report with no readable rule row
+beside others that are readable (a report wrapped one level too deep, an empty one), or one row with no rule id,
+is a `FAIL-CLOSED` finding, because whatever it held was not counted. A report whose `benchmark` an editorial map
+names belongs to the editorial lane and is not counted as unreadable here.
+
+The conditions are written once, in `correlation.fail_closed`, and the six framework modules that read the spine
+(SP 800-53, FedRAMP, SP 800-171, CSF 2.0, ISO/IEC 27001, CMMC) report each entry under their own prefix. Only "the
+crosswalk is not loaded" is stated by each module itself, since nothing in this package can be evaluated then
+(`tests/crosswalk_fail_closed` runs all six). Verdicts are carried through the maps as they are. Nothing here
+scores, weights or ranks.
 
 Loading: a framework module refers to `data.crosswalk.correlation` by reference only, so it still loads and
 evaluates without this directory. To use benchmark results, load `correlation.rego` into the same OPA as the

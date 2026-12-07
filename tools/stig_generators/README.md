@@ -60,6 +60,11 @@ content — tooling that regenerates it from DISA's own XCCDF data.
   each module's METADATA block and names the library / verification date in `LIBRARY` / `VERIFIED`.
 - `gen_crosswalk.py <U_CCI_List.xml> <key> …` — stig_id → CCI → 800-53 Rev 5
   join for the given catalogs, merged into `crosswalk/stig_800_53/data.json`.
+  `--add <U_CCI_List.xml> <key>=<framework key> …` is the mode for a STIG whose rule ids another STIG also uses.
+  Each such benchmark records the map entries it wrote (`meta.benchmarks[*].ids`) and the ones it relies on without
+  owning (`shared`). Neither mode removes or rewrites an entry another benchmark still needs: the entry is handed
+  to that benchmark, or its old controls are kept for it under `overrides`. The default mode refuses to run when a
+  catalog's id is owned by an `--add` benchmark with other controls (`scripts/tests/test_gen_crosswalk.py`).
 
 ## gen_rhel9.py (added 2026-11-18)
 

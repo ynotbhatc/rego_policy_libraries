@@ -305704,7 +305704,7 @@
      {
       "uuid": "4b0c95e9-4adf-56ed-ab5d-908853124d10",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/cmmc.json",
-      "description": "Controls of cmmc evaluated by the Rego Policy Libraries (216 controls, 15 Rego modules).",
+      "description": "Controls of cmmc evaluated by the Rego Policy Libraries (214 controls, 15 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -309566,7 +309566,7 @@
        {
         "uuid": "849afba4-015c-5026-8829-14edb73138f9",
         "control-id": "cmmc-cmmc-36",
-        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): CMMC benchmark results: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result",
+        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_main.rego (package cmmc); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -309591,7 +309591,7 @@
        {
         "uuid": "70b41fb7-6a36-5d35-b5c9-f3d54f1e5e08",
         "control-id": "cmmc-cmmc-37",
-        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): CMMC benchmark results: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result",
+        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): composition",
         "props": [
          {
           "name": "label",
@@ -309616,7 +309616,7 @@
        {
         "uuid": "4b663f06-49a3-5f91-884b-1d4fc1ce04e5",
         "control-id": "cmmc-cmmc-38",
-        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): CMMC benchmark results: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open",
+        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): reports without facts",
         "props": [
          {
           "name": "label",
@@ -309641,61 +309641,11 @@
        {
         "uuid": "232f667f-ddbb-5120-b6ec-f41cfd3b5a95",
         "control-id": "cmmc-cmmc-39",
-        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): composition",
-        "props": [
-         {
-          "name": "label",
-          "value": "cmmc#39"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cmmc"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/federal/cmmc/cmmc_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "abd83f1f-6c16-543b-8c39-fdfdbf0a5592",
-        "control-id": "cmmc-cmmc-40",
-        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): reports without facts",
-        "props": [
-         {
-          "name": "label",
-          "value": "cmmc#40"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cmmc"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/federal/cmmc/cmmc_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "e7b658f4-1699-558b-b9a9-d20229cb9967",
-        "control-id": "cmmc-cmmc-41",
         "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): unmapped rules",
         "props": [
          {
           "name": "label",
-          "value": "cmmc#41"
+          "value": "cmmc#39"
          },
          {
           "name": "rego-package",
@@ -416173,7 +416123,7 @@
      {
       "uuid": "be8de80c-eda9-52ae-bf9a-771918010347",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/iso27001.json",
-      "description": "Controls of iso27001 evaluated by the Rego Policy Libraries (228 controls, 6 Rego modules).",
+      "description": "Controls of iso27001 evaluated by the Rego Policy Libraries (226 controls, 6 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -420460,7 +420410,7 @@
        {
         "uuid": "87f0ae1d-c317-57d5-afe2-de22337e730d",
         "control-id": "iso27001-iso27001-8",
-        "description": "Evaluated by Rego package iso27001 (frameworks/management/iso27001/iso27001_policy.rego): ISO/IEC 27001:2022: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result",
+        "description": "Evaluated by Rego package iso27001 (frameworks/management/iso27001/iso27001_policy.rego): Implemented by a Rego rule in frameworks/management/iso27001/iso27001_policy.rego (package iso27001); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -420485,7 +420435,7 @@
        {
         "uuid": "062149bc-fc96-5e12-a1fb-da214bb05663",
         "control-id": "iso27001-iso27001-9",
-        "description": "Evaluated by Rego package iso27001 (frameworks/management/iso27001/iso27001_policy.rego): ISO/IEC 27001:2022: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result",
+        "description": "Evaluated by Rego package iso27001 (frameworks/management/iso27001/iso27001_policy.rego): ISO/IEC 27001:2022 Annex A: FAIL-CLOSED - attestations 'input.iso27001.annex_a' were not supplied (or are not an object); this module cannot be evaluated and is reported non-compliant",
         "props": [
          {
           "name": "label",
@@ -420510,61 +420460,11 @@
        {
         "uuid": "a0c18abd-488a-5331-9bb4-1d130e72a49d",
         "control-id": "iso27001-iso27001-10",
-        "description": "Evaluated by Rego package iso27001 (frameworks/management/iso27001/iso27001_policy.rego): ISO/IEC 27001:2022: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open",
-        "props": [
-         {
-          "name": "label",
-          "value": "iso27001#10"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27001"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/management/iso27001/iso27001_policy.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "9a75ee38-27c0-5dc4-8e6c-b1cf819d5089",
-        "control-id": "iso27001-iso27001-11",
-        "description": "Evaluated by Rego package iso27001 (frameworks/management/iso27001/iso27001_policy.rego): ISO/IEC 27001:2022 Annex A: FAIL-CLOSED - attestations 'input.iso27001.annex_a' were not supplied (or are not an object); this module cannot be evaluated and is reported non-compliant",
-        "props": [
-         {
-          "name": "label",
-          "value": "iso27001#11"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iso27001"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/management/iso27001/iso27001_policy.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "85fc6dc7-c60b-512c-9941-34a0143b011a",
-        "control-id": "iso27001-iso27001-12",
         "description": "Evaluated by Rego package iso27001 (frameworks/management/iso27001/iso27001_policy.rego): ISO/IEC 27001:2022 %v %v (%v): not attested — input.iso27001.annex_a[\"%v\"] must be true%v",
         "props": [
          {
           "name": "label",
-          "value": "iso27001#12"
+          "value": "iso27001#10"
          },
          {
           "name": "rego-package",
@@ -420608,13 +420508,13 @@
         ]
        },
        {
-        "uuid": "dcacab38-127a-5fff-a3b8-56a600d8d0f6",
-        "control-id": "iso27001-iso27001-13",
+        "uuid": "9a75ee38-27c0-5dc4-8e6c-b1cf819d5089",
+        "control-id": "iso27001-iso27001-11",
         "description": "Evaluated by Rego package iso27001 (frameworks/management/iso27001/iso27001_policy.rego): ISO/IEC 27001:2022 %v %v: fact check failed — data.iso27001.%v.%v%v",
         "props": [
          {
           "name": "label",
-          "value": "iso27001#13"
+          "value": "iso27001#11"
          },
          {
           "name": "rego-package",
@@ -420633,13 +420533,13 @@
         ]
        },
        {
-        "uuid": "00fe5b84-954b-59a7-b571-2e2cd0e45d12",
-        "control-id": "iso27001-iso27001-14",
+        "uuid": "85fc6dc7-c60b-512c-9941-34a0143b011a",
+        "control-id": "iso27001-iso27001-12",
         "description": "Evaluated by Rego package iso27001 (frameworks/management/iso27001/iso27001_policy.rego): ISO/IEC 27001 Input Contract (advisory, not scored): input.%v is not a %v (got %v) — the fact feeds only checks listed in unmapped_fact_rules",
         "props": [
          {
           "name": "label",
-          "value": "iso27001#14"
+          "value": "iso27001#12"
          },
          {
           "name": "rego-package",
@@ -420658,13 +420558,13 @@
         ]
        },
        {
-        "uuid": "8c0a7990-3c70-5c3f-a78b-704ec7c4deeb",
-        "control-id": "iso27001-iso27001-15",
+        "uuid": "dcacab38-127a-5fff-a3b8-56a600d8d0f6",
+        "control-id": "iso27001-iso27001-13",
         "description": "Evaluated by Rego package iso27001 (frameworks/management/iso27001/iso27001_policy.rego): ISO/IEC 27001 Input Contract (advisory, not scored): input.%v is not an object (got %v) — the facts under it feed only checks listed in unmapped_fact_rules",
         "props": [
          {
           "name": "label",
-          "value": "iso27001#15"
+          "value": "iso27001#13"
          },
          {
           "name": "rego-package",
@@ -465850,7 +465750,7 @@
      {
       "uuid": "a1b266cc-edd4-5f3f-8806-a1e2026b4207",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/nist_cybersecurity_framework_2_0.json",
-      "description": "Controls of nist_cybersecurity_framework_2_0 evaluated by the Rego Policy Libraries (151 controls, 7 Rego modules).",
+      "description": "Controls of nist_cybersecurity_framework_2_0 evaluated by the Rego Policy Libraries (152 controls, 7 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -469017,6 +468917,31 @@
          {
           "name": "label",
           "value": "nist.csf.main#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist.csf.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/cybersecurity_framework_2.0/nist_csf_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2e2ef0c9-d1ec-517c-9f8d-3dae87cdbaf8",
+        "control-id": "nist_cybersecurity_framework_2_0-nist.csf.main-4",
+        "description": "Evaluated by Rego package nist.csf.main (frameworks/federal/nist/cybersecurity_framework_2.0/nist_csf_main.rego): Implemented by a Rego rule in frameworks/federal/nist/cybersecurity_framework_2.0/nist_csf_main.rego (package nist.csf.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "nist.csf.main#4"
          },
          {
           "name": "rego-package",
@@ -475506,7 +475431,7 @@
      {
       "uuid": "d25d78b6-b56a-5649-9be9-7b8823707fab",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.5.0/converters/exports/oscal/dist/catalogs/nist_sp_800_171.json",
-      "description": "Controls of nist_sp_800_171 evaluated by the Rego Policy Libraries (271 controls, 15 Rego modules).",
+      "description": "Controls of nist_sp_800_171 evaluated by the Rego Policy Libraries (272 controls, 15 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -480643,11 +480568,36 @@
        {
         "uuid": "2d8f7a9d-df73-5c3d-a20e-c4487aab1a82",
         "control-id": "nist_sp_800_171-nist_800_171.main-2",
-        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): NIST SP 800-171 %v %v (%v): not attested — input.nist_sp_800_171.requirements[\"%v\"] must be true%v",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): Implemented by a Rego rule in frameworks/federal/nist/sp_800_171/nist_800_171_main.rego (package nist_800_171.main); see the rule body.",
         "props": [
          {
           "name": "label",
           "value": "nist_800_171.main#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0b5db746-dc7d-566d-8e05-77f575212d49",
+        "control-id": "nist_sp_800_171-nist_800_171.main-3",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): NIST SP 800-171 %v %v (%v): not attested — input.nist_sp_800_171.requirements[\"%v\"] must be true%v",
+        "props": [
+         {
+          "name": "label",
+          "value": "nist_800_171.main#3"
          },
          {
           "name": "rego-package",
@@ -480691,13 +480641,13 @@
         ]
        },
        {
-        "uuid": "0b5db746-dc7d-566d-8e05-77f575212d49",
-        "control-id": "nist_sp_800_171-nist_800_171.main-3",
+        "uuid": "11921045-d486-5012-bd74-ddee446a2773",
+        "control-id": "nist_sp_800_171-nist_800_171.main-4",
         "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): NIST SP 800-171 %v %v: fact check failed — Rev 2 %v %v (data.nist.sp800_171.%v)",
         "props": [
          {
           "name": "label",
-          "value": "nist_800_171.main#3"
+          "value": "nist_800_171.main#4"
          },
          {
           "name": "rego-package",
