@@ -575,7 +575,7 @@ violation contains msg if {
 	some field, expected in ATP_O365_REQUIRED
 	is_boolean(_object("atp_policy_for_o365")[field])
 	_object("atp_policy_for_o365")[field] != expected
-	msg := sprintf("CIS 2.1.5: %s (%s is %v)", [ATP_O365_SUBJECTS[field], field, _object("atp_policy_for_o365")[field]])
+	msg := sprintf("CIS 2.1.5: Safe Attachments for SharePoint, OneDrive and Teams -- %s (%s is %v)", [ATP_O365_SUBJECTS[field], field, _object("atp_policy_for_o365")[field]])
 }
 
 # CIS 2.1.6 -- outbound spam policies copy suspicious mail to, and notify,

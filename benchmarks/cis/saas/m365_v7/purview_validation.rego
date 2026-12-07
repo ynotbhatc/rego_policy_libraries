@@ -139,7 +139,7 @@ _has_location(p) if {
 	count(_location(p, field)) > 0
 }
 
-# CIS 3.2.1: enforcing, with at least one of the four locations defined
+# CIS 3.2.1: a DLP policy that is enforcing, with at least one of the four locations defined
 _protects_a_location(p) if {
 	enforcing(p)
 	_has_location(p)

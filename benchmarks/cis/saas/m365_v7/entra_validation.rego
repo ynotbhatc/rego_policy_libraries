@@ -739,7 +739,7 @@ violation contains msg if {
 	msg := "CIS 5.2.2.14: no trusted named location with an IP range is defined, so location cannot be used as a signal in Conditional Access"
 }
 
-# CIS 5.2.2.15 -- a policy that blocks all users on all resources from at least
+# CIS 5.2.2.15 -- geographic access controls: a policy that blocks all users on all resources from at least
 # one named location that is not trusted, leaving the trusted locations out
 # (AllTrusted, or a trusted location by id). A country named location that no
 # policy blocks controls nothing.

@@ -290,7 +290,7 @@
        {
         "id": "cis_saas-CIS-2.1.5_obj.1",
         "name": "assessment-objective",
-        "prose": "%s (%s is %v)"
+        "prose": "Safe Attachments for SharePoint, OneDrive and Teams -- %s (%s is %v)"
        }
       ],
       "class": "security"
