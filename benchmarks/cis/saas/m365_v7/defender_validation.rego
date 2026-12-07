@@ -756,7 +756,7 @@ _malware_rule_readable(p) if not _lists_comprehensively(p)
 
 _malware_rule_readable(p) if _is_default_malware_policy(p)
 
-_malware_rule_readable(p) if {
+_malware_rule_readable(_) if {
 	every r in _list("malware_filter_rules") {
 		is_string(r.MalwareFilterPolicy)
 		is_string(r.State)
