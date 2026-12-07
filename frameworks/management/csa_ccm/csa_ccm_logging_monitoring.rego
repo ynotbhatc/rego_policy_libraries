@@ -51,7 +51,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("LOG-07: Audit logging not enabled across cloud management planes and application layers", ["audit_logging", "audit_logging_enabled"])
+	msg := _finding("LOG-08: Audit logging not enabled across cloud management planes and application layers", ["audit_logging", "audit_logging_enabled"])
 }
 
 violations contains msg if {
@@ -167,7 +167,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("LOG-07: Cloud network traffic monitoring not active — network-level visibility required alongside host-level logging", ["monitoring_coverage", "network_monitoring_active"])
+	msg := _finding("LOG-03: Cloud network traffic monitoring not active — network-level visibility required alongside host-level logging", ["monitoring_coverage", "network_monitoring_active"])
 }
 
 violations contains msg if {

@@ -68,11 +68,17 @@ def render_test(eps, allow):
            "_fails(r) if r.compliant == false", "",
            "_fails(r) if count(r.violations) > 0", "",
            "_fails(r) if r.failed_controls > 0", ""]
+    seen = {}
     for e in eps:
         pkg = e.rsplit("/", 1)[0].replace("/", ".")
         if pkg in allow:
             continue
-        name = "test_" + pkg.replace(".", "_") + "_fails_on_no_data"
+        # "." becomes "__": two packages that differ only by "." and "_" (nist.csf.main, nist_csf.main) must not
+        # share a test name, because rules of one name are OR-ed and the passing one would hide the other
+        name = "test_" + pkg.replace(".", "__") + "_fails_on_no_data"
+        if name in seen:
+            raise SystemExit(f"two entrypoints give the test name {name}: {pkg} and {seen[name]}")
+        seen[name] = pkg
         ref = "data." + e.replace("/", ".")
         out += [f"{name} if {{", f"\tr := {ref} with input as {{}}", "\t_fails(r)", "}", ""]
     return "\n".join(out).rstrip() + "\n"

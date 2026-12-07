@@ -68,14 +68,15 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Art.19(3) — Ensure storage/transport doesn't jeopardise compliance
+# Storage/transport — library practice. Article 19 has no storage or transport sentence; Art.19(3) is the duty
+# not to place a non-conforming product on the market and to inform of a significant cybersecurity risk.
 violation contains msg if {
 	note := _unmet(_root, ["importer", "handling", "storage_transport_preserves_compliance"])
-	text := "CRA Art.19(3): Storage/transport conditions may jeopardise the product's compliance with essential requirements"
+	text := "CRA Art.19 (practice, not a CRA clause): Storage/transport conditions may jeopardise the product's compliance with essential requirements"
 	msg := concat("", [text, note])
 }
 
-# Art.19(3) — Inform manufacturer + market surveillance of cybersecurity risk
+# Art.19(3) — Inform the manufacturer and the market surveillance authorities of a significant cybersecurity risk
 violation contains msg if {
 	input.importer.risk_awareness.product_presents_cyber_risk == true
 	note := _unmet(_root, ["importer", "risk_awareness", "manufacturer_informed"])
@@ -90,7 +91,7 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Art.19(7) — Cooperate with authorities, provide info/documentation
+# Art.19(6) — keep a copy of the declaration for at least 10 years; Art.19(7) — provide information and cooperate
 violation contains msg if {
 	note := _unmet(_root, ["importer", "cooperation", "documentation_available_10_years"])
 	text := "CRA Art.19(6): Importer does not retain a copy of the Declaration of Conformity for 10 years"

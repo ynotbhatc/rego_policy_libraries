@@ -7,7 +7,7 @@
 #   domains: [financial, us-state]
 #   coverage:
 #     checks: 46
-#     cited: 33
+#     cited: 35
 #     expected: 45
 #     found: 46
 #     scope: directory
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package ny_dfs.main
 
 import rego.v1
@@ -24,11 +24,14 @@ import rego.v1
 # New York Department of Financial Services — 23 NYCRR Part 500
 # Cybersecurity Requirements for Financial Services Companies
 # Version 2 (November 2023) — significant updates from original 2017 rule.
+# Every citation in a finding is the paragraph of the text as amended by the
+# Second Amendment (effective 2023-11-01), not the 2017 lettering.
 # The second amendment's phased effective dates ran through 2025-11-01;
 # the FINAL tranche is now fully enforceable (DFS examines against it):
-#   500.12   MFA for ANY individual accessing ANY information system
-#            (exceptions only via documented CISO-approved compensating
-#            controls)
+#   500.12(a) MFA for ANY individual accessing ANY information system
+#            (500.12(b): the CISO may approve in writing reasonably
+#            equivalent or more secure compensating controls, reviewed
+#            at least annually)
 #   500.13(a) complete asset inventory tracking owner, location,
 #            classification, support expiration and recovery-time
 #            objectives
@@ -39,19 +42,37 @@ import rego.v1
 # Key sections:
 #   500.2   Cybersecurity Program
 #   500.3   Cybersecurity Policy
-#   500.4   Chief Information Security Officer (CISO)
-#   500.5   Penetration Testing and Vulnerability Assessments
+#   500.4   Cybersecurity Governance (CISO, senior governing body)
+#   500.5   Vulnerability Management
 #   500.6   Audit Trail
 #   500.7   Access Privileges and Management
 #   500.9   Risk Assessment
 #   500.10  Cybersecurity Personnel and Intelligence
 #   500.11  Third-Party Service Provider Security Policy
 #   500.12  Multi-Factor Authentication
-#   500.13  Data Retention Limitations
-#   500.14  Training and Monitoring
-#   500.15  Encryption of Non-Public Information
-#   500.16  Incident Response and Business Continuity Plan
+#   500.13  Asset Management and Data Retention Requirements
+#   500.14  Monitoring and Training
+#   500.15  Encryption of Nonpublic Information
+#   500.16  Incident Response and Business Continuity Management
 #   500.17  Notices to Superintendent
+#
+# Input contract: every fact is a yes/no fact at the path shown in its rule and only the boolean true
+# passes; a missing, null or non-boolean fact is a finding (fail closed).
+# Record retention, 500.6(b) — the fact names state the period the text requires:
+#   audit_trail.retention.minimum_5_years_financial        records under 500.6(a)(1), material financial
+#                                                          transactions, kept not fewer than five years
+#   audit_trail.retention.minimum_3_years_cybersecurity_events  records under 500.6(a)(2), audit trails for
+#                                                          cybersecurity events, kept not fewer than three years
+# BREAKING (2026-12): these replace minimum_3_years_financial and minimum_5_years_security, whose names
+# stated the two periods the wrong way round. The old names are no longer read: a collector that still
+# sends them gets both retention findings as "evidence missing".
+# Two more facts were renamed for the same reason, a name that stated a cadence the text does not:
+#   testing.vulnerability_assessment.at_risk_assessment_frequency   was ...semi_annual; 500.5(a)(2) sets no
+#                                                          fixed interval
+#   personnel.training.cybersecurity.updates_and_training_provided  was ...cybersecurity.annual; 500.10(a)(2)
+#                                                          has no annual interval
+# Not modelled: the 500.19 exemptions and the class A company test (500.1). Every check applies to every
+# entity, including the 500.14(b)(1) check that the text requires of class A companies only.
 #
 # OPA endpoint: POST http://<host>:8182/v1/data/ny_dfs/main/compliance_report
 
@@ -65,7 +86,7 @@ compliant if {
 
 violations contains msg if {
 	note := _unmet(_root, ["cybersecurity_program", "exists"])
-	text := "23 NYCRR 500.2: Cybersecurity program not established to protect information systems and nonpublic information"
+	text := "23 NYCRR 500.2(a): Cybersecurity program not established to protect information systems and nonpublic information"
 	msg := concat("", [text, note])
 }
 
@@ -85,13 +106,13 @@ violations contains msg if {
 
 violations contains msg if {
 	note := _unmet(_root, ["cybersecurity_policy", "board_approved"])
-	text := "23 NYCRR 500.3: Cybersecurity policy not approved by senior officer or board"
+	text := "23 NYCRR 500.3: Cybersecurity policy not approved by a senior officer or the senior governing body"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["cybersecurity_policy", "annual_review"])
-	text := "23 NYCRR 500.3: Cybersecurity policy not reviewed at least annually"
+	text := "23 NYCRR 500.3: Cybersecurity policy not reviewed and approved at least annually"
 	msg := concat("", [text, note])
 }
 
@@ -105,17 +126,17 @@ violations contains msg if {
 
 violations contains msg if {
 	note := _unmet(_root, ["ciso", "annual_report", "to_board"])
-	text := "23 NYCRR 500.4(b): CISO has not provided annual report to board on cybersecurity program"
+	text := "23 NYCRR 500.4(b): CISO has not reported in writing at least annually to the senior governing body on the cybersecurity program"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["ciso", "annual_report", "includes_material_issues"])
-	text := "23 NYCRR 500.4(b): CISO annual report does not address material cybersecurity issues"
+	text := "23 NYCRR 500.4(b)(3), (b)(5): CISO annual report does not address material cybersecurity risks and material cybersecurity events"
 	msg := concat("", [text, note])
 }
 
-# ── 500.5 — Penetration Testing & Vulnerability Assessments ──────────────────
+# ── 500.5 — Vulnerability Management ─────────────────────────────────────────
 
 violations contains msg if {
 	note := _unmet(_root, ["testing", "penetration_test", "annual"])
@@ -124,14 +145,14 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	note := _unmet(_root, ["testing", "vulnerability_assessment", "semi_annual"])
-	text := "23 NYCRR 500.5(a)(2): Bi-annual automated vulnerability scans not conducted"
+	note := _unmet(_root, ["testing", "vulnerability_assessment", "at_risk_assessment_frequency"])
+	text := "23 NYCRR 500.5(a)(2): Automated scans of information systems, with manual review of systems the scans do not cover, not conducted at the frequency determined by the risk assessment and promptly after material system changes"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["testing", "findings", "remediation_tracked"])
-	text := "23 NYCRR 500.5: Penetration test and vulnerability assessment findings not tracked to remediation"
+	text := "23 NYCRR 500.5(c): Vulnerabilities found by penetration tests and scans not tracked to timely remediation, prioritized by risk"
 	msg := concat("", [text, note])
 }
 
@@ -139,19 +160,19 @@ violations contains msg if {
 
 violations contains msg if {
 	note := _unmet(_root, ["audit_trail", "systems", "tamper_resistant"])
-	text := "23 NYCRR 500.6(a): Audit trail systems not designed to protect against tampering and alteration"
+	text := "23 NYCRR 500.6(a): Audit trail systems not securely maintained — not protected against tampering and alteration"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
-	note := _unmet(_root, ["audit_trail", "retention", "minimum_3_years_financial"])
-	text := "23 NYCRR 500.6(b): Financial records audit trail not retained for minimum 3 years"
+	note := _unmet(_root, ["audit_trail", "retention", "minimum_5_years_financial"])
+	text := "23 NYCRR 500.6(b): Records of material financial transactions (500.6(a)(1)) not retained for not fewer than 5 years"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
-	note := _unmet(_root, ["audit_trail", "retention", "minimum_5_years_security"])
-	text := "23 NYCRR 500.6(b): Cybersecurity event audit trail not retained for minimum 5 years"
+	note := _unmet(_root, ["audit_trail", "retention", "minimum_3_years_cybersecurity_events"])
+	text := "23 NYCRR 500.6(b): Cybersecurity event audit trail records (500.6(a)(2)) not retained for not fewer than 3 years"
 	msg := concat("", [text, note])
 }
 
@@ -159,25 +180,25 @@ violations contains msg if {
 
 violations contains msg if {
 	note := _unmet(_root, ["access_control", "least_privilege", "enforced"])
-	text := "23 NYCRR 500.7: Least privilege not enforced — access limited to what is necessary for job function"
+	text := "23 NYCRR 500.7(a)(1): Least privilege not enforced — user access privileges not limited to those necessary to perform the user's job"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["access_control", "privileged_accounts", "regular_review"])
-	text := "23 NYCRR 500.7(b): Privileged account access not reviewed at least annually"
+	text := "23 NYCRR 500.7(a)(4): User access privileges, privileged accounts included, not reviewed at least annually with unneeded accounts and access removed or disabled"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["access_control", "terminated_users", "prompt_revocation"])
-	text := "23 NYCRR 500.7(c): Access not promptly revoked for terminated employees"
+	text := "23 NYCRR 500.7(a)(6): Access not promptly terminated following departures"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["access_control", "password_policy", "strong"])
-	text := "23 NYCRR 500.7(d): Strong password policy not enforced for system access"
+	text := "23 NYCRR 500.7(b): Written password policy that meets industry standards not implemented"
 	msg := concat("", [text, note])
 }
 
@@ -185,19 +206,19 @@ violations contains msg if {
 
 violations contains msg if {
 	note := _unmet(_root, ["risk_assessment", "conducted"])
-	text := "23 NYCRR 500.9: Cybersecurity risk assessment not conducted"
+	text := "23 NYCRR 500.9(a): Cybersecurity risk assessment not conducted"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["risk_assessment", "periodic_review"])
-	text := "23 NYCRR 500.9(a): Risk assessment not reviewed and updated periodically"
+	text := "23 NYCRR 500.9(a): Risk assessment not reviewed and updated at least annually and on a material change to cyber risk"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["risk_assessment", "covers_nonpublic_information"])
-	text := "23 NYCRR 500.9(a)(2): Risk assessment does not address risks to nonpublic information"
+	text := "23 NYCRR 500.9(a): Risk assessment does not address risks to nonpublic information collected or stored"
 	msg := concat("", [text, note])
 }
 
@@ -205,13 +226,13 @@ violations contains msg if {
 
 violations contains msg if {
 	note := _unmet(_root, ["personnel", "qualified_staff", "available"])
-	text := "23 NYCRR 500.10(a): Qualified cybersecurity personnel not employed or engaged"
+	text := "23 NYCRR 500.10(a)(1): Qualified cybersecurity personnel not employed or engaged"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
-	note := _unmet(_root, ["personnel", "training", "cybersecurity", "annual"])
-	text := "23 NYCRR 500.10(b): Annual cybersecurity training not provided to all relevant personnel"
+	note := _unmet(_root, ["personnel", "training", "cybersecurity", "updates_and_training_provided"])
+	text := "23 NYCRR 500.10(a)(2): Cybersecurity personnel not provided with cybersecurity updates and training sufficient to address relevant cybersecurity risks"
 	msg := concat("", [text, note])
 }
 
@@ -219,25 +240,25 @@ violations contains msg if {
 
 violations contains msg if {
 	note := _unmet(_root, ["third_party", "policy", "documented"])
-	text := "23 NYCRR 500.11: Written third-party service provider security policy not implemented"
+	text := "23 NYCRR 500.11(a): Written third-party service provider security policy not implemented"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["third_party", "contracts", "security_controls_required"])
-	text := "23 NYCRR 500.11(a)(1): Third-party contracts do not require implementation of security controls"
+	text := "23 NYCRR 500.11(a)(2), (b): Third-party contracts do not require the minimum cybersecurity practices the covered entity sets"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["third_party", "contracts", "prompt_notification_required"])
-	text := "23 NYCRR 500.11(a)(2): Third-party contracts do not require prompt notification of cybersecurity events"
+	text := "23 NYCRR 500.11(b)(3): Third-party contracts do not require notice to the covered entity of cybersecurity events"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["third_party", "assessment", "periodic_due_diligence"])
-	text := "23 NYCRR 500.11(a)(3): Periodic due diligence of third-party service providers not conducted"
+	text := "23 NYCRR 500.11(a)(4): Periodic assessment of third-party service providers not conducted"
 	msg := concat("", [text, note])
 }
 
@@ -245,31 +266,32 @@ violations contains msg if {
 
 violations contains msg if {
 	note := _unmet(_root, ["mfa", "remote_access", "enforced"])
-	text := "23 NYCRR 500.12: MFA not implemented for remote access to information systems"
+	text := "23 NYCRR 500.12(a)(1): MFA not implemented for remote access to information systems"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["mfa", "third_party_access", "enforced"])
-	text := "23 NYCRR 500.12: MFA not implemented for third-party access to internal networks"
+	text := "23 NYCRR 500.12(a): MFA not implemented for third-party access to internal networks"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["mfa", "privileged_accounts", "enforced"])
-	text := "23 NYCRR 500.12: MFA not implemented for privileged account access"
+	text := "23 NYCRR 500.12(a)(3): MFA not implemented for privileged account access"
 	msg := concat("", [text, note])
 }
 
 # Final-tranche obligation (enforceable since 2025-11-01): MFA for ANY
 # individual accessing ANY information system — the narrow remote/
 # third-party/privileged scoping above is no longer sufficient on its
-# own. Exceptions only via documented, CISO-approved compensating
-# controls (500.12(c)).
+# own (500.12(a)(1)-(3) is the whole duty only for an entity with a
+# 500.19(a) limited exemption). Exceptions only via compensating
+# controls the CISO approved in writing (500.12(b)).
 violations contains msg if {
 	not input.mfa.all_individuals_all_systems.enforced == true
 	not input.mfa.ciso_approved_compensating_controls.documented == true
-	msg := "23 NYCRR 500.12 (second amendment, enforceable 2025-11-01): MFA not enforced for all individuals accessing any information system, and no CISO-approved compensating controls are documented"
+	msg := "23 NYCRR 500.12(a) (second amendment, enforceable 2025-11-01): MFA not enforced for all individuals accessing any information system, and no CISO-approved compensating controls (500.12(b)) are documented"
 }
 
 # ── 500.13 — Asset Inventory and Data Retention ──────────────────────────────
@@ -285,19 +307,19 @@ violations contains msg if {
 violations contains msg if {
 	input.asset_inventory.maintained == true
 	note := _unmet(_root, ["asset_inventory", "tracks_required_fields"])
-	text := "23 NYCRR 500.13(a): asset inventory does not track the required fields — owner, location, classification/sensitivity, support expiration date, recovery time objectives"
+	text := "23 NYCRR 500.13(a)(1): asset inventory does not track the required fields — owner, location, classification/sensitivity, support expiration date, recovery time objectives"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["data_retention", "policy", "documented"])
-	text := "23 NYCRR 500.13: Data retention and disposal policy not documented"
+	text := "23 NYCRR 500.13(b): Data retention and disposal policy not documented"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["data_retention", "nonpublic_info", "disposed_when_no_longer_needed"])
-	text := "23 NYCRR 500.13: Nonpublic information not securely disposed when no longer needed"
+	text := "23 NYCRR 500.13(b): Nonpublic information not securely disposed when no longer needed"
 	msg := concat("", [text, note])
 }
 
@@ -305,19 +327,21 @@ violations contains msg if {
 
 violations contains msg if {
 	note := _unmet(_root, ["training", "security_awareness", "annual"])
-	text := "23 NYCRR 500.14(a): Annual cybersecurity awareness training not provided to all personnel"
+	text := "23 NYCRR 500.14(a)(3): Annual cybersecurity awareness training that includes social engineering not provided to all personnel"
 	msg := concat("", [text, note])
 }
 
+# 500.14(b)(1) binds class A companies only (unless the CISO approved compensating controls in writing).
+# The module has no class A fact, so this check is applied to every entity.
 violations contains msg if {
 	note := _unmet(_root, ["monitoring", "anomalous_activity", "systems_in_place"])
-	text := "23 NYCRR 500.14(b): Monitoring systems not in place to detect anomalous activity"
+	text := "23 NYCRR 500.14(b)(1): Endpoint detection and response solution not in place to monitor anomalous activity (required of class A companies)"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["monitoring", "user_activity", "privileged_users_monitored"])
-	text := "23 NYCRR 500.14(b): Authorized user activity not monitored to detect unauthorized access"
+	text := "23 NYCRR 500.14(a)(1): Authorized user activity not monitored to detect unauthorized access"
 	msg := concat("", [text, note])
 }
 
@@ -325,13 +349,13 @@ violations contains msg if {
 
 violations contains msg if {
 	note := _unmet(_root, ["encryption", "nonpublic_info", "in_transit"])
-	text := "23 NYCRR 500.15: Nonpublic information not encrypted in transit over external networks"
+	text := "23 NYCRR 500.15(a): Nonpublic information not encrypted in transit over external networks"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["encryption", "nonpublic_info", "at_rest"])
-	text := "23 NYCRR 500.15: Nonpublic information not encrypted at rest"
+	text := "23 NYCRR 500.15(a): Nonpublic information not encrypted at rest"
 	msg := concat("", [text, note])
 }
 
@@ -339,25 +363,25 @@ violations contains msg if {
 
 violations contains msg if {
 	note := _unmet(_root, ["incident_response", "plan", "documented"])
-	text := "23 NYCRR 500.16: Written incident response plan not established and maintained"
+	text := "23 NYCRR 500.16(a)(1): Written incident response plan not established and maintained"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["incident_response", "plan", "tested_annually"])
-	text := "23 NYCRR 500.16: Incident response plan not tested at least annually"
+	text := "23 NYCRR 500.16(d)(1): Incident response plan not tested at least annually"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["incident_response", "plan", "roles_defined"])
-	text := "23 NYCRR 500.16(b)(1): Roles and responsibilities not defined in incident response plan"
+	text := "23 NYCRR 500.16(a)(1)(iii): Roles and responsibilities not defined in incident response plan"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["business_continuity", "plan", "documented"])
-	text := "23 NYCRR 500.16: Business continuity plan not established for material cybersecurity events"
+	text := "23 NYCRR 500.16(a)(2): Business continuity and disaster recovery plan not established for cybersecurity-related disruptions"
 	msg := concat("", [text, note])
 }
 
@@ -365,13 +389,13 @@ violations contains msg if {
 
 violations contains msg if {
 	note := _unmet(_root, ["superintendent_notice", "process", "within_72_hours"])
-	text := "23 NYCRR 500.17(a): Process not established to notify DFS Superintendent within 72 hours of material cybersecurity event"
+	text := "23 NYCRR 500.17(a)(1): Process not established to notify DFS Superintendent within 72 hours of determining that a cybersecurity incident has occurred"
 	msg := concat("", [text, note])
 }
 
 violations contains msg if {
 	note := _unmet(_root, ["superintendent_notice", "annual_certification", "filed"])
-	text := "23 NYCRR 500.17(b): Annual certification of compliance not filed with DFS Superintendent"
+	text := "23 NYCRR 500.17(b)(1): Annual certification of material compliance, or acknowledgment of noncompliance, not filed with DFS Superintendent by April 15"
 	msg := concat("", [text, note])
 }
 

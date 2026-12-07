@@ -66,16 +66,16 @@
     ],
     "controls": [
      {
-      "id": "ny_dfs-23-NYCRR-500.2",
+      "id": "ny_dfs-23-NYCRR-500.2-a",
       "title": "Cybersecurity program not established to protect information systems and nonpublic information",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.2"
+        "value": "23 NYCRR 500.2(a)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.2"
+        "value": "23 NYCRR 500.2(a)"
        },
        {
         "name": "rego-package",
@@ -91,7 +91,7 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.2_stmt",
+        "id": "ny_dfs-23-NYCRR-500.2-a_stmt",
         "name": "statement",
         "prose": "Cybersecurity program not established to protect information systems and nonpublic information"
        }
@@ -164,12 +164,12 @@
        {
         "id": "ny_dfs-23-NYCRR-500.3_obj.1",
         "name": "assessment-objective",
-        "prose": "Cybersecurity policy not approved by senior officer or board"
+        "prose": "Cybersecurity policy not approved by a senior officer or the senior governing body"
        },
        {
         "id": "ny_dfs-23-NYCRR-500.3_obj.2",
         "name": "assessment-objective",
-        "prose": "Cybersecurity policy not reviewed at least annually"
+        "prose": "Cybersecurity policy not reviewed and approved at least annually"
        }
       ],
       "class": "compliance"
@@ -209,7 +209,7 @@
      },
      {
       "id": "ny_dfs-23-NYCRR-500.4-b",
-      "title": "CISO has not provided annual report to board on cybersecurity program",
+      "title": "CISO has not reported in writing at least annually to the senior governing body on the cybersecurity program",
       "props": [
        {
         "name": "label",
@@ -235,12 +235,40 @@
        {
         "id": "ny_dfs-23-NYCRR-500.4-b_stmt",
         "name": "statement",
-        "prose": "CISO has not provided annual report to board on cybersecurity program"
+        "prose": "CISO has not reported in writing at least annually to the senior governing body on the cybersecurity program"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-ny_dfs.main-1",
+      "title": "23 NYCRR 500.4(b)(3), (b)(5): CISO annual report does not address material cybersecurity risks and material cybersecurity events",
+      "props": [
+       {
+        "name": "label",
+        "value": "ny_dfs.main#1"
        },
        {
-        "id": "ny_dfs-23-NYCRR-500.4-b_obj.1",
-        "name": "assessment-objective",
-        "prose": "CISO annual report does not address material cybersecurity issues"
+        "name": "alt-identifier",
+        "value": "ny_dfs.main#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-ny_dfs.main-1_stmt",
+        "name": "statement",
+        "prose": "23 NYCRR 500.4(b)(3), (b)(5): CISO annual report does not address material cybersecurity risks and material cybersecurity events"
        }
       ],
       "class": "compliance"
@@ -280,7 +308,7 @@
      },
      {
       "id": "ny_dfs-23-NYCRR-500.5-a-2",
-      "title": "Bi-annual automated vulnerability scans not conducted",
+      "title": "Automated scans of information systems, with manual review of systems the scans do not cover, not conducted at the frequency determined by the risk assessment and promptly after material system change",
       "props": [
        {
         "name": "label",
@@ -306,22 +334,22 @@
        {
         "id": "ny_dfs-23-NYCRR-500.5-a-2_stmt",
         "name": "statement",
-        "prose": "Bi-annual automated vulnerability scans not conducted"
+        "prose": "Automated scans of information systems, with manual review of systems the scans do not cover, not conducted at the frequency determined by the risk assessment and promptly after material system changes"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.5",
-      "title": "Penetration test and vulnerability assessment findings not tracked to remediation",
+      "id": "ny_dfs-23-NYCRR-500.5-c",
+      "title": "Vulnerabilities found by penetration tests and scans not tracked to timely remediation, prioritized by risk",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.5"
+        "value": "23 NYCRR 500.5(c)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.5"
+        "value": "23 NYCRR 500.5(c)"
        },
        {
         "name": "rego-package",
@@ -337,16 +365,16 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.5_stmt",
+        "id": "ny_dfs-23-NYCRR-500.5-c_stmt",
         "name": "statement",
-        "prose": "Penetration test and vulnerability assessment findings not tracked to remediation"
+        "prose": "Vulnerabilities found by penetration tests and scans not tracked to timely remediation, prioritized by risk"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "ny_dfs-23-NYCRR-500.6-a",
-      "title": "Audit trail systems not designed to protect against tampering and alteration",
+      "title": "Audit trail systems not securely maintained — not protected against tampering and alteration",
       "props": [
        {
         "name": "label",
@@ -372,14 +400,14 @@
        {
         "id": "ny_dfs-23-NYCRR-500.6-a_stmt",
         "name": "statement",
-        "prose": "Audit trail systems not designed to protect against tampering and alteration"
+        "prose": "Audit trail systems not securely maintained — not protected against tampering and alteration"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "ny_dfs-23-NYCRR-500.6-b",
-      "title": "Financial records audit trail not retained for minimum 3 years",
+      "title": "Records of material financial transactions (500.6(a)(1)) not retained for not fewer than 5 years",
       "props": [
        {
         "name": "label",
@@ -405,27 +433,27 @@
        {
         "id": "ny_dfs-23-NYCRR-500.6-b_stmt",
         "name": "statement",
-        "prose": "Financial records audit trail not retained for minimum 3 years"
+        "prose": "Records of material financial transactions (500.6(a)(1)) not retained for not fewer than 5 years"
        },
        {
         "id": "ny_dfs-23-NYCRR-500.6-b_obj.1",
         "name": "assessment-objective",
-        "prose": "Cybersecurity event audit trail not retained for minimum 5 years"
+        "prose": "Cybersecurity event audit trail records (500.6(a)(2)) not retained for not fewer than 3 years"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.7",
-      "title": "Least privilege not enforced — access limited to what is necessary for job function",
+      "id": "ny_dfs-23-NYCRR-500.7-a-1",
+      "title": "Least privilege not enforced — user access privileges not limited to those necessary to perform the user's job",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.7"
+        "value": "23 NYCRR 500.7(a)(1)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.7"
+        "value": "23 NYCRR 500.7(a)(1)"
        },
        {
         "name": "rego-package",
@@ -441,16 +469,82 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.7_stmt",
+        "id": "ny_dfs-23-NYCRR-500.7-a-1_stmt",
         "name": "statement",
-        "prose": "Least privilege not enforced — access limited to what is necessary for job function"
+        "prose": "Least privilege not enforced — user access privileges not limited to those necessary to perform the user's job"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.7-a-4",
+      "title": "User access privileges, privileged accounts included, not reviewed at least annually with unneeded accounts and access removed or disabled",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.7(a)(4)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.7(a)(4)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.7-a-4_stmt",
+        "name": "statement",
+        "prose": "User access privileges, privileged accounts included, not reviewed at least annually with unneeded accounts and access removed or disabled"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.7-a-6",
+      "title": "Access not promptly terminated following departures",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.7(a)(6)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.7(a)(6)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.7-a-6_stmt",
+        "name": "statement",
+        "prose": "Access not promptly terminated following departures"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "ny_dfs-23-NYCRR-500.7-b",
-      "title": "Privileged account access not reviewed at least annually",
+      "title": "Written password policy that meets industry standards not implemented",
       "props": [
        {
         "name": "label",
@@ -476,113 +570,14 @@
        {
         "id": "ny_dfs-23-NYCRR-500.7-b_stmt",
         "name": "statement",
-        "prose": "Privileged account access not reviewed at least annually"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "ny_dfs-23-NYCRR-500.7-c",
-      "title": "Access not promptly revoked for terminated employees",
-      "props": [
-       {
-        "name": "label",
-        "value": "23 NYCRR 500.7(c)"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "23 NYCRR 500.7(c)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "ny_dfs.main"
-       }
-      ],
-      "links": [
-       {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "ny_dfs-23-NYCRR-500.7-c_stmt",
-        "name": "statement",
-        "prose": "Access not promptly revoked for terminated employees"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "ny_dfs-23-NYCRR-500.7-d",
-      "title": "Strong password policy not enforced for system access",
-      "props": [
-       {
-        "name": "label",
-        "value": "23 NYCRR 500.7(d)"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "23 NYCRR 500.7(d)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "ny_dfs.main"
-       }
-      ],
-      "links": [
-       {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "ny_dfs-23-NYCRR-500.7-d_stmt",
-        "name": "statement",
-        "prose": "Strong password policy not enforced for system access"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "ny_dfs-23-NYCRR-500.9",
-      "title": "Cybersecurity risk assessment not conducted",
-      "props": [
-       {
-        "name": "label",
-        "value": "23 NYCRR 500.9"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "23 NYCRR 500.9"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "ny_dfs.main"
-       }
-      ],
-      "links": [
-       {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "ny_dfs-23-NYCRR-500.9_stmt",
-        "name": "statement",
-        "prose": "Cybersecurity risk assessment not conducted"
+        "prose": "Written password policy that meets industry standards not implemented"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "ny_dfs-23-NYCRR-500.9-a",
-      "title": "Risk assessment not reviewed and updated periodically",
+      "title": "Cybersecurity risk assessment not conducted",
       "props": [
        {
         "name": "label",
@@ -608,55 +603,32 @@
        {
         "id": "ny_dfs-23-NYCRR-500.9-a_stmt",
         "name": "statement",
-        "prose": "Risk assessment not reviewed and updated periodically"
+        "prose": "Cybersecurity risk assessment not conducted"
+       },
+       {
+        "id": "ny_dfs-23-NYCRR-500.9-a_obj.1",
+        "name": "assessment-objective",
+        "prose": "Risk assessment not reviewed and updated at least annually and on a material change to cyber risk"
+       },
+       {
+        "id": "ny_dfs-23-NYCRR-500.9-a_obj.2",
+        "name": "assessment-objective",
+        "prose": "Risk assessment does not address risks to nonpublic information collected or stored"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.9-a-2",
-      "title": "Risk assessment does not address risks to nonpublic information",
-      "props": [
-       {
-        "name": "label",
-        "value": "23 NYCRR 500.9(a)(2)"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "23 NYCRR 500.9(a)(2)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "ny_dfs.main"
-       }
-      ],
-      "links": [
-       {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "ny_dfs-23-NYCRR-500.9-a-2_stmt",
-        "name": "statement",
-        "prose": "Risk assessment does not address risks to nonpublic information"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "ny_dfs-23-NYCRR-500.10-a",
+      "id": "ny_dfs-23-NYCRR-500.10-a-1",
       "title": "Qualified cybersecurity personnel not employed or engaged",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.10(a)"
+        "value": "23 NYCRR 500.10(a)(1)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.10(a)"
+        "value": "23 NYCRR 500.10(a)(1)"
        },
        {
         "name": "rego-package",
@@ -672,7 +644,7 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.10-a_stmt",
+        "id": "ny_dfs-23-NYCRR-500.10-a-1_stmt",
         "name": "statement",
         "prose": "Qualified cybersecurity personnel not employed or engaged"
        }
@@ -680,16 +652,16 @@
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.10-b",
-      "title": "Annual cybersecurity training not provided to all relevant personnel",
+      "id": "ny_dfs-23-NYCRR-500.10-a-2",
+      "title": "Cybersecurity personnel not provided with cybersecurity updates and training sufficient to address relevant cybersecurity risks",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.10(b)"
+        "value": "23 NYCRR 500.10(a)(2)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.10(b)"
+        "value": "23 NYCRR 500.10(a)(2)"
        },
        {
         "name": "rego-package",
@@ -705,24 +677,24 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.10-b_stmt",
+        "id": "ny_dfs-23-NYCRR-500.10-a-2_stmt",
         "name": "statement",
-        "prose": "Annual cybersecurity training not provided to all relevant personnel"
+        "prose": "Cybersecurity personnel not provided with cybersecurity updates and training sufficient to address relevant cybersecurity risks"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.11",
+      "id": "ny_dfs-23-NYCRR-500.11-a",
       "title": "Written third-party service provider security policy not implemented",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.11"
+        "value": "23 NYCRR 500.11(a)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.11"
+        "value": "23 NYCRR 500.11(a)"
        },
        {
         "name": "rego-package",
@@ -738,7 +710,7 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.11_stmt",
+        "id": "ny_dfs-23-NYCRR-500.11-a_stmt",
         "name": "statement",
         "prose": "Written third-party service provider security policy not implemented"
        }
@@ -746,183 +718,8 @@
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.11-a-1",
-      "title": "Third-party contracts do not require implementation of security controls",
-      "props": [
-       {
-        "name": "label",
-        "value": "23 NYCRR 500.11(a)(1)"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "23 NYCRR 500.11(a)(1)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "ny_dfs.main"
-       }
-      ],
-      "links": [
-       {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "ny_dfs-23-NYCRR-500.11-a-1_stmt",
-        "name": "statement",
-        "prose": "Third-party contracts do not require implementation of security controls"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "ny_dfs-23-NYCRR-500.11-a-2",
-      "title": "Third-party contracts do not require prompt notification of cybersecurity events",
-      "props": [
-       {
-        "name": "label",
-        "value": "23 NYCRR 500.11(a)(2)"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "23 NYCRR 500.11(a)(2)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "ny_dfs.main"
-       }
-      ],
-      "links": [
-       {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "ny_dfs-23-NYCRR-500.11-a-2_stmt",
-        "name": "statement",
-        "prose": "Third-party contracts do not require prompt notification of cybersecurity events"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "ny_dfs-23-NYCRR-500.11-a-3",
-      "title": "Periodic due diligence of third-party service providers not conducted",
-      "props": [
-       {
-        "name": "label",
-        "value": "23 NYCRR 500.11(a)(3)"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "23 NYCRR 500.11(a)(3)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "ny_dfs.main"
-       }
-      ],
-      "links": [
-       {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "ny_dfs-23-NYCRR-500.11-a-3_stmt",
-        "name": "statement",
-        "prose": "Periodic due diligence of third-party service providers not conducted"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "ny_dfs-23-NYCRR-500.12",
-      "title": "MFA not implemented for remote access to information systems",
-      "props": [
-       {
-        "name": "label",
-        "value": "23 NYCRR 500.12"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "23 NYCRR 500.12"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "ny_dfs.main"
-       }
-      ],
-      "links": [
-       {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "ny_dfs-23-NYCRR-500.12_stmt",
-        "name": "statement",
-        "prose": "MFA not implemented for remote access to information systems"
-       },
-       {
-        "id": "ny_dfs-23-NYCRR-500.12_obj.1",
-        "name": "assessment-objective",
-        "prose": "MFA not implemented for third-party access to internal networks"
-       },
-       {
-        "id": "ny_dfs-23-NYCRR-500.12_obj.2",
-        "name": "assessment-objective",
-        "prose": "MFA not implemented for privileged account access"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "ny_dfs-ny_dfs.main-1",
-      "title": "23 NYCRR 500.12 (second amendment, enforceable 2025-11-01): MFA not enforced for all individuals accessing any information system, and no CISO-approved compensating controls are documented",
-      "props": [
-       {
-        "name": "label",
-        "value": "ny_dfs.main#1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "ny_dfs.main#1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "ny_dfs.main"
-       }
-      ],
-      "links": [
-       {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "ny_dfs-ny_dfs.main-1_stmt",
-        "name": "statement",
-        "prose": "23 NYCRR 500.12 (second amendment, enforceable 2025-11-01): MFA not enforced for all individuals accessing any information system, and no CISO-approved compensating controls are documented"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "ny_dfs-ny_dfs.main-2",
-      "title": "23 NYCRR 500.13(a) (second amendment, enforceable 2025-11-01): complete asset inventory of information systems not maintained",
+      "title": "23 NYCRR 500.11(a)(2), (b): Third-party contracts do not require the minimum cybersecurity practices the covered entity sets",
       "props": [
        {
         "name": "label",
@@ -948,22 +745,22 @@
        {
         "id": "ny_dfs-ny_dfs.main-2_stmt",
         "name": "statement",
-        "prose": "23 NYCRR 500.13(a) (second amendment, enforceable 2025-11-01): complete asset inventory of information systems not maintained"
+        "prose": "23 NYCRR 500.11(a)(2), (b): Third-party contracts do not require the minimum cybersecurity practices the covered entity sets"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.13-a",
-      "title": "asset inventory does not track the required fields — owner, location, classification/sensitivity, support expiration date, recovery time objectives",
+      "id": "ny_dfs-23-NYCRR-500.11-b-3",
+      "title": "Third-party contracts do not require notice to the covered entity of cybersecurity events",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.13(a)"
+        "value": "23 NYCRR 500.11(b)(3)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.13(a)"
+        "value": "23 NYCRR 500.11(b)(3)"
        },
        {
         "name": "rego-package",
@@ -979,7 +776,238 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.13-a_stmt",
+        "id": "ny_dfs-23-NYCRR-500.11-b-3_stmt",
+        "name": "statement",
+        "prose": "Third-party contracts do not require notice to the covered entity of cybersecurity events"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.11-a-4",
+      "title": "Periodic assessment of third-party service providers not conducted",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.11(a)(4)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.11(a)(4)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.11-a-4_stmt",
+        "name": "statement",
+        "prose": "Periodic assessment of third-party service providers not conducted"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.12-a-1",
+      "title": "MFA not implemented for remote access to information systems",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.12(a)(1)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.12(a)(1)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.12-a-1_stmt",
+        "name": "statement",
+        "prose": "MFA not implemented for remote access to information systems"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.12-a",
+      "title": "MFA not implemented for third-party access to internal networks",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.12(a)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.12(a)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.12-a_stmt",
+        "name": "statement",
+        "prose": "MFA not implemented for third-party access to internal networks"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.12-a-3",
+      "title": "MFA not implemented for privileged account access",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.12(a)(3)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.12(a)(3)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.12-a-3_stmt",
+        "name": "statement",
+        "prose": "MFA not implemented for privileged account access"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-ny_dfs.main-3",
+      "title": "23 NYCRR 500.12(a) (second amendment, enforceable 2025-11-01): MFA not enforced for all individuals accessing any information system, and no CISO-approved compensating controls (500.12(b)) are documen",
+      "props": [
+       {
+        "name": "label",
+        "value": "ny_dfs.main#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "ny_dfs.main#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-ny_dfs.main-3_stmt",
+        "name": "statement",
+        "prose": "23 NYCRR 500.12(a) (second amendment, enforceable 2025-11-01): MFA not enforced for all individuals accessing any information system, and no CISO-approved compensating controls (500.12(b)) are documented"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-ny_dfs.main-4",
+      "title": "23 NYCRR 500.13(a) (second amendment, enforceable 2025-11-01): complete asset inventory of information systems not maintained",
+      "props": [
+       {
+        "name": "label",
+        "value": "ny_dfs.main#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "ny_dfs.main#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-ny_dfs.main-4_stmt",
+        "name": "statement",
+        "prose": "23 NYCRR 500.13(a) (second amendment, enforceable 2025-11-01): complete asset inventory of information systems not maintained"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.13-a-1",
+      "title": "asset inventory does not track the required fields — owner, location, classification/sensitivity, support expiration date, recovery time objectives",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.13(a)(1)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.13(a)(1)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.13-a-1_stmt",
         "name": "statement",
         "prose": "asset inventory does not track the required fields — owner, location, classification/sensitivity, support expiration date, recovery time objectives"
        }
@@ -987,16 +1015,16 @@
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.13",
+      "id": "ny_dfs-23-NYCRR-500.13-b",
       "title": "Data retention and disposal policy not documented",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.13"
+        "value": "23 NYCRR 500.13(b)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.13"
+        "value": "23 NYCRR 500.13(b)"
        },
        {
         "name": "rego-package",
@@ -1012,12 +1040,12 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.13_stmt",
+        "id": "ny_dfs-23-NYCRR-500.13-b_stmt",
         "name": "statement",
         "prose": "Data retention and disposal policy not documented"
        },
        {
-        "id": "ny_dfs-23-NYCRR-500.13_obj.1",
+        "id": "ny_dfs-23-NYCRR-500.13-b_obj.1",
         "name": "assessment-objective",
         "prose": "Nonpublic information not securely disposed when no longer needed"
        }
@@ -1025,16 +1053,16 @@
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.14-a",
-      "title": "Annual cybersecurity awareness training not provided to all personnel",
+      "id": "ny_dfs-23-NYCRR-500.14-a-3",
+      "title": "Annual cybersecurity awareness training that includes social engineering not provided to all personnel",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.14(a)"
+        "value": "23 NYCRR 500.14(a)(3)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.14(a)"
+        "value": "23 NYCRR 500.14(a)(3)"
        },
        {
         "name": "rego-package",
@@ -1050,24 +1078,24 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.14-a_stmt",
+        "id": "ny_dfs-23-NYCRR-500.14-a-3_stmt",
         "name": "statement",
-        "prose": "Annual cybersecurity awareness training not provided to all personnel"
+        "prose": "Annual cybersecurity awareness training that includes social engineering not provided to all personnel"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.14-b",
-      "title": "Monitoring systems not in place to detect anomalous activity",
+      "id": "ny_dfs-23-NYCRR-500.14-b-1",
+      "title": "Endpoint detection and response solution not in place to monitor anomalous activity (required of class A companies)",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.14(b)"
+        "value": "23 NYCRR 500.14(b)(1)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.14(b)"
+        "value": "23 NYCRR 500.14(b)(1)"
        },
        {
         "name": "rego-package",
@@ -1083,29 +1111,57 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.14-b_stmt",
+        "id": "ny_dfs-23-NYCRR-500.14-b-1_stmt",
         "name": "statement",
-        "prose": "Monitoring systems not in place to detect anomalous activity"
+        "prose": "Endpoint detection and response solution not in place to monitor anomalous activity (required of class A companies)"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.14-a-1",
+      "title": "Authorized user activity not monitored to detect unauthorized access",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.14(a)(1)"
        },
        {
-        "id": "ny_dfs-23-NYCRR-500.14-b_obj.1",
-        "name": "assessment-objective",
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.14(a)(1)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.14-a-1_stmt",
+        "name": "statement",
         "prose": "Authorized user activity not monitored to detect unauthorized access"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.15",
+      "id": "ny_dfs-23-NYCRR-500.15-a",
       "title": "Nonpublic information not encrypted in transit over external networks",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.15"
+        "value": "23 NYCRR 500.15(a)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.15"
+        "value": "23 NYCRR 500.15(a)"
        },
        {
         "name": "rego-package",
@@ -1121,12 +1177,12 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.15_stmt",
+        "id": "ny_dfs-23-NYCRR-500.15-a_stmt",
         "name": "statement",
         "prose": "Nonpublic information not encrypted in transit over external networks"
        },
        {
-        "id": "ny_dfs-23-NYCRR-500.15_obj.1",
+        "id": "ny_dfs-23-NYCRR-500.15-a_obj.1",
         "name": "assessment-objective",
         "prose": "Nonpublic information not encrypted at rest"
        }
@@ -1134,16 +1190,16 @@
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.16",
+      "id": "ny_dfs-23-NYCRR-500.16-a-1",
       "title": "Written incident response plan not established and maintained",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.16"
+        "value": "23 NYCRR 500.16(a)(1)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.16"
+        "value": "23 NYCRR 500.16(a)(1)"
        },
        {
         "name": "rego-package",
@@ -1159,34 +1215,24 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.16_stmt",
+        "id": "ny_dfs-23-NYCRR-500.16-a-1_stmt",
         "name": "statement",
         "prose": "Written incident response plan not established and maintained"
-       },
-       {
-        "id": "ny_dfs-23-NYCRR-500.16_obj.1",
-        "name": "assessment-objective",
-        "prose": "Incident response plan not tested at least annually"
-       },
-       {
-        "id": "ny_dfs-23-NYCRR-500.16_obj.2",
-        "name": "assessment-objective",
-        "prose": "Business continuity plan not established for material cybersecurity events"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.16-b-1",
-      "title": "Roles and responsibilities not defined in incident response plan",
+      "id": "ny_dfs-23-NYCRR-500.16-d-1",
+      "title": "Incident response plan not tested at least annually",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.16(b)(1)"
+        "value": "23 NYCRR 500.16(d)(1)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.16(b)(1)"
+        "value": "23 NYCRR 500.16(d)(1)"
        },
        {
         "name": "rego-package",
@@ -1202,7 +1248,40 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.16-b-1_stmt",
+        "id": "ny_dfs-23-NYCRR-500.16-d-1_stmt",
+        "name": "statement",
+        "prose": "Incident response plan not tested at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.16-a-1-iii",
+      "title": "Roles and responsibilities not defined in incident response plan",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.16(a)(1)(iii)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.16(a)(1)(iii)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.16-a-1-iii_stmt",
         "name": "statement",
         "prose": "Roles and responsibilities not defined in incident response plan"
        }
@@ -1210,16 +1289,16 @@
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.17-a",
-      "title": "Process not established to notify DFS Superintendent within 72 hours of material cybersecurity event",
+      "id": "ny_dfs-23-NYCRR-500.16-a-2",
+      "title": "Business continuity and disaster recovery plan not established for cybersecurity-related disruptions",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.17(a)"
+        "value": "23 NYCRR 500.16(a)(2)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.17(a)"
+        "value": "23 NYCRR 500.16(a)(2)"
        },
        {
         "name": "rego-package",
@@ -1235,24 +1314,24 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.17-a_stmt",
+        "id": "ny_dfs-23-NYCRR-500.16-a-2_stmt",
         "name": "statement",
-        "prose": "Process not established to notify DFS Superintendent within 72 hours of material cybersecurity event"
+        "prose": "Business continuity and disaster recovery plan not established for cybersecurity-related disruptions"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "ny_dfs-23-NYCRR-500.17-b",
-      "title": "Annual certification of compliance not filed with DFS Superintendent",
+      "id": "ny_dfs-23-NYCRR-500.17-a-1",
+      "title": "Process not established to notify DFS Superintendent within 72 hours of determining that a cybersecurity incident has occurred",
       "props": [
        {
         "name": "label",
-        "value": "23 NYCRR 500.17(b)"
+        "value": "23 NYCRR 500.17(a)(1)"
        },
        {
         "name": "alt-identifier",
-        "value": "23 NYCRR 500.17(b)"
+        "value": "23 NYCRR 500.17(a)(1)"
        },
        {
         "name": "rego-package",
@@ -1268,9 +1347,42 @@
       ],
       "parts": [
        {
-        "id": "ny_dfs-23-NYCRR-500.17-b_stmt",
+        "id": "ny_dfs-23-NYCRR-500.17-a-1_stmt",
         "name": "statement",
-        "prose": "Annual certification of compliance not filed with DFS Superintendent"
+        "prose": "Process not established to notify DFS Superintendent within 72 hours of determining that a cybersecurity incident has occurred"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "ny_dfs-23-NYCRR-500.17-b-1",
+      "title": "Annual certification of material compliance, or acknowledgment of noncompliance, not filed with DFS Superintendent by April 15",
+      "props": [
+       {
+        "name": "label",
+        "value": "23 NYCRR 500.17(b)(1)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "23 NYCRR 500.17(b)(1)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ny_dfs.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ny_dfs-23-NYCRR-500.17-b-1_stmt",
+        "name": "statement",
+        "prose": "Annual certification of material compliance, or acknowledgment of noncompliance, not filed with DFS Superintendent by April 15"
        }
       ],
       "class": "compliance"

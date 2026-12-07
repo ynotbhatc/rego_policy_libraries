@@ -122,29 +122,29 @@ violation contains msg if {
 	msg := "CRA Annex I Part I (2)(f) (via ISO 27001 A.10.1.2): Expired key destruction not secure — superseded signing keys may still produce valid-looking signatures, breaking tamper detection"
 }
 
-# Anti-rollback (Annex I.6(b)) — old signed firmware should not be installable.
+# Anti-rollback (Annex I Part I (2)(f), integrity of programs and configuration) — old signed firmware should not be installable.
 violation contains msg if {
 	note := _unmet(_root, ["cryptography", "signing", "anti_rollback_enforced"])
-	text := "CRA Annex I.6(b): Anti-rollback enforcement not in place — older signed firmware can be re-installed, defeating tamper detection"
+	text := "CRA Annex I Part I (2)(f): Anti-rollback enforcement not in place — older signed firmware can be re-installed, defeating tamper detection"
 	msg := concat("", [text, note])
 }
 
-# Hardware-backed key storage (Annex I.4 + I.6 interaction)
+# Hardware-backed key storage (Annex I Part I (2)(f), interaction with (2)(d))
 violation contains msg if {
 	input.cryptography.signing.in_use == true
 	note := _unmet(_root, ["cryptography", "signing", "hardware_backed_key_storage"])
-	text := "CRA Annex I.6 (interaction with I.4): Signing keys not held in hardware-backed storage — chain of trust depends on a key the host OS can read"
+	text := "CRA Annex I Part I (2)(f) (interaction with (2)(d)): Signing keys not held in hardware-backed storage — chain of trust depends on a key the host OS can read"
 	msg := concat("", [text, note])
 }
 
-# ── CRA Annex I.4 — authentication state-of-the-art ─────────────────────
+# ── CRA Annex I Part I (2)(d) — appropriate control mechanisms for authentication ──
 
 # FIPS validation (FIPS 140-2 Level 2+) is the closest commonly-recognised
-# objective standard. Annex I.4 says "state-of-the-art" without naming a
-# specific standard, but absence of FIPS validation is rarely defensible.
+# objective standard. Annex I Part I (2)(d) asks for "appropriate control mechanisms" without naming a
+# standard (the words "state of the art" are in point (2)(e)); absence of FIPS validation is rarely defensible.
 violation contains msg if {
 	note := _unmet(_root, ["cryptography", "fips_validated"])
-	text := "CRA Annex I.4 (auth interaction): Cryptographic modules used for authentication are not FIPS 140-2/3 validated — state-of-the-art claim is not defensible"
+	text := "CRA Annex I Part I (2)(d) (auth interaction): Cryptographic modules used for authentication are not FIPS 140-2/3 validated — the claim of appropriate control mechanisms is not defensible"
 	msg := concat("", [text, note])
 }
 

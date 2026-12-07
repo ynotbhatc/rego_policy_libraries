@@ -75,7 +75,7 @@ violation contains msg if {
 
 violation contains msg if {
 	_not_true(["detect", "continuous_monitoring", "network_monitored"])
-	finding := "CSF DE.CM-01: Network not monitored to detect potential cybersecurity events"
+	finding := "CSF DE.CM-01: Networks and network services not monitored to find potentially adverse events"
 	msg := _finding(finding, ["detect", "continuous_monitoring", "network_monitored"])
 }
 

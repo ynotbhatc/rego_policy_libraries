@@ -12,6 +12,67 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 The compliance spine and 37 more DISA STIGs. Benchmark results now reach six frameworks through a shared set of NIST SP 800-53 controls (SP 800-53, FedRAMP, SP 800-171, CSF 2.0, ISO/IEC 27001, CMMC), the STIG side grows to 6,803 rules on 60 platforms, PQC Readiness reports migration progress, and the bad-input backlog is closed. Many entries below are marked stricter or breaking: read them before moving a pin from 2.5.0.
 
+### Fixed — weekly audit of 2026-12-07: 23 NYCRR 500, Cyber Resilience Act, CSA CCM, the public site, test timeouts
+**Breaking for collectors of `ny_dfs.main`; finding ids change in `ny_dfs.main`, `cra.*` and `csa_ccm.*`.**
+- **23 NYCRR Part 500 (`ny_dfs.main`).** The module claimed the second amendment (November 2023) and cited the
+  paragraphs of the 2017 text. 39 of its 46 findings are re-keyed to the amended paragraphs: the annual review of
+  access is 500.7(a)(4), prompt termination 500.7(a)(6), the password policy 500.7(b) (there is no 500.7(d)),
+  awareness training 500.14(a)(3), monitoring of authorized users 500.14(a)(1), endpoint detection 500.14(b)(1),
+  training of cybersecurity personnel 500.10(a)(2), and so on through 500.2 to 500.17. **The two retention periods
+  of 500.6(b) were reversed**: records of financial transactions are kept not fewer than five years and audit trails
+  of cybersecurity events not fewer than three. 500.5(a)(2) no longer says "bi-annual": the text sets the frequency
+  by the risk assessment and after material system changes. Four facts are renamed because their names stated the
+  wrong period or an interval the text does not have; the old names are no longer read and report evidence missing:
+  `audit_trail.retention.minimum_3_years_financial` → `minimum_5_years_financial`,
+  `audit_trail.retention.minimum_5_years_security` → `minimum_3_years_cybersecurity_events`,
+  `testing.vulnerability_assessment.semi_annual` → `at_risk_assessment_frequency`,
+  `personnel.training.cybersecurity.annual` → `updates_and_training_provided`.
+  Source: the amended section text, and for 500.5(a)(2), 500.6, 500.7 and 500.14 the Department of Financial
+  Services' own copy of the second amendment. Not modelled, and now stated in the header:
+  the 500.19 exemptions and the class A company test. `tests/test_ny_dfs_citations.rego` locks 39 facts to their
+  paragraph and sentence.
+- **Cyber Resilience Act (`cra.*`).** All 169 distinct citations were read against the Official Journal text
+  (OJ L, 2024/2847). 14 findings carried a wrong provision: substantial modification is Art. 3(30), not 3(40);
+  the end-of-support check moves from Art. 13(14) to Art. 13(19) and no longer claims a 12-month advance notice,
+  which the regulation does not contain; the distributor's duty to inform is Art. 20(3); "Annex I.6(b)" is
+  Annex I Part I (2)(f) and "Annex I.4" is (2)(d); "Annex VII.6(b)" is Art. 32(3) and (4). Checks on something
+  the regulation does not ask for keep failing but no longer cite an article: they are labelled
+  `(practice, not a CRA clause)` (storage and transport conditions for importers and distributors, a PSIRT role,
+  an annual review of modification criteria, four authorised-representative checks, the support period in the
+  declaration of conformity). No fact is renamed and no check is removed.
+  **Three of those are now advisory (owner decision 2026-12-07)**, because they failed a product for something
+  the regulation permits or does not ask for: a non-EU manufacturer without an authorised representative
+  (Art. 18(1) says "may"), conformity assessment delegated to the representative, and the support period stated
+  in the declaration of conformity. They are reported in a new `advisories` list (`advisory_count`,
+  `advisories_evaluated`) of `cra.authorised_representative`, `cra.declaration_of_conformity` and `cra.main`, and
+  take no part in `compliant`, `violations` or the control counts: `cra.main` `total_controls` is 242 (was 245).
+  A caller that showed these three as violations will no longer see them there.
+  `tests/test_cra_citation_lock.rego` locks 70 citations to their fact.
+- **CSA CCM v4.0 (`csa_ccm.*`).** Seven checks move to the control whose title they match: directory
+  synchronisation IAM-03 → IAM-07, separate administrative accounts IAM-09 → IAM-10, audit logging enabled
+  LOG-07 → LOG-08, network traffic monitoring LOG-07 → LOG-03, the review of cryptography when standards change
+  and the migration plan CEK-09 → CEK-06, the search for deprecated algorithms CEK-09 → CEK-04. IAM-09 and CEK-09
+  are no longer assessed; CEK-04 and CEK-06 now are (127 of 197 controls, as before). Single sign-on (under
+  IAM-14) and continuous control monitoring (under A&A-04) have no control of their own in v4.0 and stay where
+  they are; the module header now says so. The titles are still from public pages, not CSA's workbook.
+- **NIST CSF 2.0.** Three findings used the CSF 1.1 sentence: DE.CM-01, ID.AM-01 (hardware only) and RC.RP-01
+  now use the 2.0 wording of the catalog beside them.
+- **ISO/IEC 27701:2025 A.3.23** carried its 2019 title; it is "Secure authentication to systems processing PII".
+- **The public site was two releases behind** (1,083 policies, 31,188 checks). The pages are rebuilt, and
+  `scripts/count_controls.py --check-readme` now also fails when `index.html`, `largest-policy-library.html` or a
+  `compare/` page states a figure that is not the tree's.
+- **Duplicate test names.** Two test rules of one name in one package are OR-ed and counted once. One pair was in
+  the CIS M365 v7 tests (a weak body beside a strict one). 33 more were generated: the no-data test named
+  `nist.csf.main` and `nist_csf.main` alike, so 33 entrypoints had no test of their own. The generator now
+  separates the names (261 tests, all pass), and `scripts/check_duplicate_test_names.py` runs in
+  `make check-coverage`.
+- **AlmaLinux 9 STIG tests on OPA 1.10.0.** Four sweep tests met the 30 s per-test limit and failed main twice.
+  The sweeps run in 12 slices instead of 4.
+- **XCCDF id export** regenerated; it was stale.
+Not changed, and why: SWIFT CSCF 6.1 and 7.2 wording (the v2026 document was not available to check); the CI
+workflow (hiding a failed converter check behind `tee`, no diff check after the site build, the weekly job's
+concurrency group) is a protected path.
+
 ### Added — `SECURITY.md` and `docs/ASSURANCE.md` (2026-12-07)
 How to report a policy that fails open or is weaker than its source, and one page listing the gates every change
 passes, the reviews the library has been through with what each found, and what is not yet verified. `docs/COMMUNITY.md`

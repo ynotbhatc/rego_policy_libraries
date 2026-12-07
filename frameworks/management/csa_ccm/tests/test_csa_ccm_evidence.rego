@@ -948,7 +948,7 @@ _domains := {
 	},
 	"cryptography": {
 		"checks": 34,
-		"controls": 8,
+		"controls": 9,
 		"conditional": 1,
 	},
 	"data_security": {
@@ -973,7 +973,7 @@ _domains := {
 	},
 	"identity_access": {
 		"checks": 48,
-		"controls": 14,
+		"controls": 13,
 		"conditional": 1,
 	},
 	"incident_management": {

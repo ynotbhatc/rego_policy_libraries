@@ -57,7 +57,7 @@ default compliant := false
 
 violation contains msg if {
 	_not_true(["identify", "asset_management", "physical_devices_inventoried"])
-	finding := "CSF ID.AM-01: Physical devices and systems not inventoried"
+	finding := "CSF ID.AM-01: Inventory of hardware managed by the organization not maintained"
 	msg := _finding(finding, ["identify", "asset_management", "physical_devices_inventoried"])
 }
 

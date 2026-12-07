@@ -1,5 +1,5 @@
 # METADATA
-# title: "EU Cyber Resilience Act (CRA) — Article 22 (definition: Art. 3(40))"
+# title: "EU Cyber Resilience Act (CRA) — Article 22 (definition: Art. 3(30))"
 # custom:
 #   class: compliance
 #   framework: cra
@@ -18,13 +18,17 @@ package cra.substantial_modification
 
 import rego.v1
 
-# EU Cyber Resilience Act (CRA) — Article 22 (definition: Art. 3(40))
+# EU Cyber Resilience Act (CRA) — Article 22 (definition: Art. 3(30))
 # Substantial modifications.
 #
-# When a product undergoes a "substantial modification" — changes the
-# intended use, affects compliance with essential requirements, or alters
-# the risk profile — the modifier becomes legally responsible as a
-# manufacturer and must re-perform conformity assessment.
+# A "substantial modification" (Art. 3(30)) is a change to the product after
+# it is placed on the market that affects its compliance with the essential
+# cybersecurity requirements of Annex I Part I, or that changes the intended
+# purpose for which it was assessed. Whoever carries one out is considered
+# a manufacturer (Art. 21 for importers and distributors, Art. 22 for any
+# other person) and is subject to Articles 13 and 14, conformity assessment
+# included, for the affected part or for the whole product (Art. 22(2)).
+# Art. 3(40) is the definition of 'vulnerability', not of this term.
 #
 # Key implications: cybersecurity-relevant feature changes, new connectivity
 # capability, change of supported platforms, additions to the SBOM, or
@@ -32,16 +36,17 @@ import rego.v1
 
 default compliant := false
 
-# Art.22(1) — Identify modifications that constitute "substantial"
+# Art.3(30) / Art.22 readiness — identify the changes that are "substantial". The regulation defines the term
+# and attaches the obligations; it does not prescribe the process, so these two are readiness checks.
 violation contains msg if {
 	note := _unmet(_root, ["substantial_modification", "assessment_process", "documented"])
-	text := "CRA Art.22(1): No documented process to assess whether a planned change constitutes a substantial modification"
+	text := "CRA Art.3(30) / Art.22 readiness: No documented process to assess whether a planned change constitutes a substantial modification"
 	msg := concat("", [text, note])
 }
 
 violation contains msg if {
 	note := _unmet(_root, ["substantial_modification", "assessment_process", "criteria_published"])
-	text := "CRA Art.22(1): Substantial-modification assessment criteria not published / documented"
+	text := "CRA Art.3(30) / Art.22 readiness: Substantial-modification assessment criteria not published / documented"
 	msg := concat("", [text, note])
 }
 
@@ -125,10 +130,10 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Process maturity — review cadence
+# Process maturity — review cadence. No article of the regulation sets a review interval.
 violation contains msg if {
 	note := _unmet(_root, ["substantial_modification", "assessment_process", "reviewed_annually"])
-	text := "CRA Art.22: Substantial-modification assessment criteria not reviewed at least annually"
+	text := "CRA Art.22 readiness (practice, not a CRA clause): Substantial-modification assessment criteria not reviewed at least annually"
 	msg := concat("", [text, note])
 }
 
@@ -155,7 +160,7 @@ violation contains msg if {
 compliant if count(violation) == 0
 
 compliance_report := {
-	"family": "Article 22 (definition: Art. 3(40))",
+	"family": "Article 22 (definition: Art. 3(30))",
 	"name": "Substantial modifications",
 	"controls_evaluated": 13,
 	"violations": violation,

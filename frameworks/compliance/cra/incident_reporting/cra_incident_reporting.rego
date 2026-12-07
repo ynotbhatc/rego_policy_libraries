@@ -40,7 +40,7 @@ import rego.v1
 #   (b) incident notification within 72h of becoming aware
 #   (c) final report within 1 month after the (b) notification
 #
-# Art. 14(8): inform impacted users without undue delay, including
+# Art. 14(8): inform impacted users in a timely manner, including
 # corrective measures / mitigations — where appropriate in a
 # structured, machine-readable format (e.g. CSAF).
 #
@@ -156,7 +156,7 @@ violation contains "CRA Art.14(4)(c): evidence missing — days_since_incident_n
 violation contains msg if {
 	input.incident_reporting.users_impacted == true
 	note := _unmet(_root, ["incident_reporting", "affected_users_notified"])
-	text := "CRA Art.14(8): impacted users not informed without undue delay about the incident/vulnerability"
+	text := "CRA Art.14(8): impacted users not informed in a timely manner about the incident/vulnerability"
 	msg := concat("", [text, note])
 }
 

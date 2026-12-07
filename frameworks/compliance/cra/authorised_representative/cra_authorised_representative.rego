@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 15
-#     cited: 9
+#     checks: 13
+#     cited: 7
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cra.authorised_representative
 
 import rego.v1
@@ -21,10 +21,13 @@ import rego.v1
 # EU Cyber Resilience Act (CRA) — Article 18
 # Authorised representative obligations.
 #
-# Non-EU manufacturers placing products on the EU market must appoint an
-# authorised representative established in the Union. The mandate must be
-# in writing. The authorised representative performs specific tasks on
-# behalf of the manufacturer (Art.18(3)).
+# A manufacturer may, by a written mandate, appoint an authorised
+# representative (Art.18(1)); the regulation does not oblige a manufacturer
+# outside the Union to appoint one, so that check is library practice.
+# Art.18(2) keeps Art.13(1) to (11), Art.13(12) first subparagraph and
+# Art.13(14) out of the mandate. Art.18(3) lists the least the mandate must
+# allow, points (a) to (c). Article 18 has three paragraphs: there is no
+# Art.18(3)(d) and no Art.18(5).
 
 default compliant := false
 
@@ -47,15 +50,17 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Art.18(1) — Non-EU manufacturer must appoint an EU rep
-violation contains msg if {
+# Library practice — a non-EU manufacturer appoints an EU representative. Art.18(1) says "may".
+# ADVISORY (owner decision 2026-12-07, after the audit of that date): the regulation does not require this, so
+# the check is reported in `advisories` and does not affect `compliant`, `violations` or the control counts.
+advisory contains msg if {
 	input.authorised_representative.manufacturer_outside_eu == true
 	note := _unmet(_root, ["authorised_representative", "appointed"])
-	text := "CRA Art.18(1): Non-EU manufacturer has not appointed an authorised representative established in the Union"
+	text := "CRA Art.18 (practice, not a CRA clause): Non-EU manufacturer has not appointed an authorised representative established in the Union"
 	msg := concat("", [text, note])
 }
 
-# Art.18(2) — Mandate must enable the rep to perform the tasks in 18(3)
+# Art.18(3) — Mandate must enable the rep to perform the tasks in 18(3)
 violation contains msg if {
 	input.authorised_representative.appointed == true
 	note := _unmet(_root, ["authorised_representative", "mandate_enables_required_tasks"])
@@ -101,12 +106,13 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Art.18(3)(d) — Terminate mandate if manufacturer acts contrary to CRA
+# Library practice — act on a manufacturer breach. Art.18(3) ends at point (c); the regulation has no duty on
+# the representative to inform authorities of a breach or to end the mandate.
 violation contains msg if {
 	input.authorised_representative.appointed == true
 	input.authorised_representative.manufacturer_breaching_cra == true
 	note := _unmet(_root, ["authorised_representative", "tasks", "notified_competent_authority"])
-	text := "CRA Art.18(3)(d): Authorised representative aware of manufacturer breach of CRA but has not informed competent authorities"
+	text := "CRA Art.18 (practice, not a CRA clause): Authorised representative aware of manufacturer breach of CRA but has not informed competent authorities"
 	msg := concat("", [text, note])
 }
 
@@ -114,53 +120,71 @@ violation contains msg if {
 	input.authorised_representative.appointed == true
 	input.authorised_representative.manufacturer_breaching_cra == true
 	note := _unmet(_root, ["authorised_representative", "tasks", "mandate_termination_considered"])
-	text := "CRA Art.18(3)(d): Authorised representative aware of manufacturer's persistent breach but has not considered mandate termination"
+	text := "CRA Art.18 (practice, not a CRA clause): Authorised representative aware of manufacturer's persistent breach but has not considered mandate termination"
 	msg := concat("", [text, note])
 }
 
-# Art.18(2) — Cannot delegate manufacturer's core obligations (essential reqs, conformity assessment)
+# Art.18(2) — Art.13(1) to (11), Art.13(12) first subparagraph (drawing up the technical documentation) and
+# Art.13(14) shall not form part of the mandate. Compliance with the essential requirements is Art.13(1).
+# Carrying out the conformity assessment is Art.13(12), second subparagraph, which Art.18(2) does not list:
+# keeping it with the manufacturer is library practice.
 violation contains msg if {
 	input.authorised_representative.appointed == true
 	input.authorised_representative.tasks.essential_requirements_delegated == true
 	msg := "CRA Art.18(2): Manufacturer's obligation to ensure essential requirements compliance has been delegated to the authorised representative — this delegation is not permitted"
 }
 
-violation contains msg if {
+# ADVISORY (owner decision 2026-12-07, after the audit of that date): the regulation does not require this, so
+# the check is reported in `advisories` and does not affect `compliant`, `violations` or the control counts.
+advisory contains msg if {
 	input.authorised_representative.appointed == true
 	input.authorised_representative.tasks.conformity_assessment_delegated == true
-	msg := "CRA Art.18(2): Manufacturer's obligation to perform conformity assessment has been delegated to the authorised representative — this delegation is not permitted"
+	msg := "CRA Art.18 (practice, not a CRA clause): Manufacturer's obligation to perform conformity assessment has been delegated to the authorised representative"
 }
 
-# Art.18(5) — Contact details of the rep included in user information
+# Library practice — contact details of the rep in the user information. Article 18 has no paragraph 5, and
+# Annex II(1) asks for the manufacturer's details only (Annex V(2) names the representative in the declaration).
 violation contains msg if {
 	input.authorised_representative.appointed == true
 	note := _unmet(_root, ["authorised_representative", "contact_in_user_info"])
-	text := "CRA Art.18(5): Authorised representative contact details not included in product user information / accompanying documentation"
+	text := "CRA Art.18 (practice, not a CRA clause): Authorised representative contact details not included in product user information / accompanying documentation"
 	msg := concat("", [text, note])
 }
 
 # ── Facts that switch an obligation on or off ───────────────────────────
 # Each must be stated as true or false wherever its own condition holds. A missing, null or
 # non-boolean value is an evidence problem and is reported; it is never read as "does not apply".
-_conditions contains ["CRA Art.18(3)(d)", ["authorised_representative", "manufacturer_breaching_cra"]] if input.authorised_representative.appointed == true
+_conditions contains ["CRA Art.18 (practice, not a CRA clause)", ["authorised_representative", "manufacturer_breaching_cra"]] if input.authorised_representative.appointed == true
 
 _conditions contains ["CRA Art.18(2)", ["authorised_representative", "tasks", "essential_requirements_delegated"]] if input.authorised_representative.appointed == true
 
-_conditions contains ["CRA Art.18(2)", ["authorised_representative", "tasks", "conformity_assessment_delegated"]] if input.authorised_representative.appointed == true
+# the fact that switches the advisory check on delegated conformity assessment; an unreadable value is itself advisory
+_advisory_conditions contains ["CRA Art.18 (practice, not a CRA clause)", ["authorised_representative", "tasks", "conformity_assessment_delegated"]] if input.authorised_representative.appointed == true
 
 violation contains msg if {
 	some [cite, path] in _conditions
 	msg := sprintf("%s: applicability not determined — %s", [cite, _problem(_root, path)])
 }
 
+advisory contains msg if {
+	some [cite, path] in _advisory_conditions
+	msg := sprintf("%s: applicability not determined — %s", [cite, _problem(_root, path)])
+}
+
 compliant if count(violation) == 0
 
+# controls_evaluated counts the checks that decide `compliant`. The two advisory checks (a non-EU manufacturer
+# without a representative, conformity assessment delegated to the representative) are counted in
+# advisories_evaluated and reported in `advisories`; they were among the 13 controls before 2026-12-07.
 compliance_report := {
 	"family": "Article 18",
 	"name": "Authorised representative obligations",
-	"controls_evaluated": 13,
+	"controls_evaluated": 11,
 	"violations": violation,
 	"violation_count": count(violation),
+	"advisories_evaluated": 2,
+	"advisories": advisory,
+	"advisory_count": count(advisory),
 	"compliant": compliant,
 }
 

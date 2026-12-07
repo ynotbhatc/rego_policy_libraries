@@ -7,13 +7,13 @@
 #   domains: [eu, product-security]
 #   coverage:
 #     checks: 15
-#     cited: 12
+#     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cra.manufacturer_obligations
 
 import rego.v1
@@ -111,17 +111,20 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Article 13(14) — End-of-support notification
+# Article 13(19), second subparagraph — End-of-support notification. Where technically feasible, the product
+# displays a notification that it has reached the end of its support period. The regulation sets no advance
+# notice period (no "12 months before"); Art.13(14) is conformity of series production, not end of support.
 violation contains msg if {
 	note := _unmet(_root, ["manufacturer", "eol", "end_of_support_notification_planned"])
-	text := "CRA Art.13(14): Plan to notify users at least 12 months before end-of-support not in place"
+	text := "CRA Art.13(19): No provision to notify users that the product has reached the end of its support period (required where technically feasible)"
 	msg := concat("", [text, note])
 }
 
-# Process maturity — internal cybersecurity governance for product teams
+# Process maturity — internal cybersecurity governance for product teams. Article 13 names no such role
+# (the nearest duty is the single point of contact for users, Art.13(17)).
 violation contains msg if {
 	note := _unmet(_root, ["manufacturer", "governance", "product_security_role_assigned"])
-	text := "CRA Art.13 (general): No designated product security role (PSIRT lead or equivalent) within the manufacturer"
+	text := "CRA Art.13 (practice, not a CRA clause): No designated product security role (PSIRT lead or equivalent) within the manufacturer"
 	msg := concat("", [text, note])
 }
 
