@@ -660,7 +660,7 @@
   "cmmc": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cmmc/schema.json",
-   "known_paths": 297,
+   "known_paths": 299,
    "required_paths": 0,
    "source": [
     "frameworks/federal/cmmc/"

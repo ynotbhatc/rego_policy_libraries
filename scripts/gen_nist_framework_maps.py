@@ -8,12 +8,18 @@ Maps written (each `<framework id> -> [NIST SP 800-53 Rev 5 ids]`, ids as the li
   iso_27001_2022    ISO/IEC 27001:2022 clause / Annex A control -> 800-53 Rev 5, from NIST's own mapping (OLIR
                     informative reference 155, xlsx). The file maps 800-53 -> ISO; it is inverted here. It carries
                     ISO identifiers only, no ISO text.
+  cmmc_l2_via_800_171_r3
+                    CMMC Level 2 practice (AC.L2-3.1.1: the SP 800-171 Rev 2 number) -> 800-53 Rev 5, COMPOSED from two
+                    NIST statements: the Rev 2 -> Rev 3 change analysis (xlsx) names the Rev 3 requirement(s) each Rev 2
+                    requirement is carried into, and nist_800_171_r3 gives their source controls. The per-practice chain
+                    (r2, r3, NIST's label) is in the entry's `chain`; the six Rev 2 requirements NIST withdrew with no
+                    successor are in `not_joined` with the reason. Withdrawal texts are checked against the CPRT export.
 
 and `catalog_800_53` (top level of data.json): every control and enhancement id of the NIST SP 800-53 Rev 5.2.0
 OSCAL catalog, active and withdrawn, so a mapped id can be checked against the catalog. Every mapped id must be an
 active catalog id or the build stops.
 
-All four sources are works of NIST (US government, not subject to copyright in the United States). Each is fetched
+All five sources are works of NIST (US government, not subject to copyright in the United States). Each is fetched
 from a pinned URL and verified against a pinned sha256; a source that no longer matches stops the build, so a change
 upstream is reviewed, never taken silently. Downloads are cached outside the repository (default
 ~/.cache/rego_policy_libraries/framework_maps, or --cache DIR).
@@ -78,12 +84,23 @@ SOURCES = {
         "published": "2023-11-13",  # OLIR catalog posted date
         "catalog_page": "https://csrc.nist.gov/projects/olir/informative-reference-catalog/details?referenceId=155",
     },
+    "sp800_171_r2_to_r3": {
+        "url": "https://csrc.nist.gov/files/pubs/sp/800/171/r3/final/docs/sp800-171r2-to-r3-analysis.xlsx",
+        "sha256": "ad0908f52945e316dec05a4032cbcaa75958eab2534d2627b3a89f696fb30b84",
+        "file": "sp800-171r2-to-r3-analysis.xlsx",
+        "title": "Analysis of Changes Between NIST SP 800-171 Rev. 2 and Rev. 3 (xlsx supplement to SP 800-171 Rev 3, sheet 'Change Analysis 800-171 R2-R3')",
+        "published": "2024-05",  # supplement to SP 800-171 Rev 3 (May 2024); the file's docProps modified date is 2024-05-14
+        "verified": "2026-12-05",
+        "catalog_page": "https://csrc.nist.gov/pubs/sp/800/171/r3/final",
+    },
 }
 CIS_PAGE = "https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-mapping-to-nist-sp-800-53-rev-5"
 CIS_LICENCE = ("Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0), as stated on "
                "the workbook's 'License for Use' sheet: redistribution for non-commercial purposes only, and modified "
                "material may not be distributed")
-GENERATED_KEYS = ("nist_csf_2_0", "nist_800_171_r3", "iso_27001_2022")
+GENERATED_KEYS = ("nist_csf_2_0", "nist_800_171_r3", "iso_27001_2022", "cmmc_l2_via_800_171_r3")
+# the pinned source each generated map cites in meta.source_url / source_sha256
+SOURCE_OF = {"cmmc_l2_via_800_171_r3": "sp800_171_r2_to_r3"}
 FAMILIES = "AC|AT|AU|CA|CM|CP|IA|IR|MA|MP|PE|PL|PM|PS|PT|RA|SA|SC|SI|SR"
 ID_PADDED = re.compile(rf"^({FAMILIES})-(\d+)(?:\((\d+)\))?$")
 
@@ -204,10 +221,10 @@ def parse_catalog(b):
 
 
 def meta_block(key, counts, extra=None):
-    src = SOURCES[key]
+    src = SOURCES[SOURCE_OF.get(key, key)]
     m = {"publisher": "National Institute of Standards and Technology (NIST)", "source_title": src["title"],
          "source_url": src["url"], "source_sha256": src["sha256"], "publication_date": src["published"],
-         "verified": VERIFIED, "licence": NIST_LICENCE}
+         "verified": src.get("verified", VERIFIED), "licence": NIST_LICENCE}
     if src.get("catalog_page"):
         m["catalog_page"] = src["catalog_page"]
     m.update(extra or {})
@@ -378,6 +395,165 @@ def build_iso(b, catalog):
         catalog)
 
 
+# ---- CMMC Level 2 through SP 800-171 Rev 2 -> Rev 3 -> 800-53 (a composed map: two NIST statements, chained)
+CMMC_KEY = "cmmc_l2_via_800_171_r3"
+# CMMC domain abbreviation of each SP 800-171 Rev 2 family (32 CFR 170.14(b)) and the family's requirement count
+R2_FAMILIES = {1: ("AC", 22), 2: ("AT", 3), 3: ("AU", 9), 4: ("CM", 9), 5: ("IA", 11), 6: ("IR", 3), 7: ("MA", 6),
+               8: ("MP", 9), 9: ("PS", 2), 10: ("PE", 6), 11: ("RA", 3), 12: ("CA", 4), 13: ("SC", 16), 14: ("SI", 7)}
+R2_IDS = [f"3.{f}.{n}" for f, (_, k) in R2_FAMILIES.items() for n in range(1, k + 1)]
+CHANGE_COLS = {"J": "No Significant Change", "K": "Significant Change", "L": "Minor Change", "M": "New ODP",
+               "N": "New Requirement", "O": "Withdrawn Requirement"}
+NO_SUCCESSOR = {"Recategorized as NCO.", "Consistency with SP 800-53.", "Technology-specific."}
+# Where the workbook's withdrawal text differs from the final Rev 3 CPRT export's withdraw_reason (both NIST, both
+# pinned). The workbook is the hop this map takes; the CPRT statement is carried on the practice's chain. Any other
+# difference stops the build.
+R3_REASON_DIFFERS = {
+    "03.01.13": ("Incorporated into 03.01.12.", "Addressed by 03.13.08."),
+    "03.08.06": ("Addressed by 03.13.08.", "Incorporated into 03.13.08."),
+}
+# Defects in the workbook, checked and handled as stated; a row that does not match exactly stops the build.
+CMMC_SOURCE_NOTES = [
+    "The row for Rev 3 03.12.04 (withdrawn, 'Incorporated into 03.15.02.') is labelled Rev 2 '3.11.4' / R2-03-11-04. Rev 2 has "
+    "no 3.11.4; the row's Rev 2 text is the text of 3.12.4 (system security plan), which has its own row carried to "
+    "03.15.02. The row is not read as a Rev 2 requirement.",
+    "Rev 2 3.13.2 is marked both 'Minor Change' and 'Withdrawn Requirement'; the Rev 3 text is 'Recategorized as NCO.' "
+    "(as in the CPRT export), so it is read as withdrawn with no successor.",
+    "The withdrawal text of 03.02.03 reads 'Incorporated into 03.02 01.'; it is read as 03.02.01, as the CPRT export has it.",
+    "Column P ('Summary of Change(s)') is not read: it is free text and in places disagrees with the Rev 3 column (it "
+    "lists 03.05.09 as incorporated into 03.05.07, where the Rev 3 column gives 'Consistency with SP 800-53.').",
+]
+_R3_ID = re.compile(r"03\.\d\d[. ]\d\d")
+
+
+def _r3_reason(raw, where):
+    """(NIST's text, verb, successor ids) from a withdrawal text: 'Incorporated into X and Y.' / 'Addressed by ...'."""
+    s = re.sub(r"^Withdrawn\s+", "", " ".join(raw.split()))
+    if s in NO_SUCCESSOR:
+        return s, None, []
+    m = re.fullmatch(r"(Incorporated into|Addressed by) (.+)\.", s)
+    if not m or re.sub(r"03\.\d\d[. ]\d\d|,|and|\s", "", m[2]):
+        raise Stop(f"{CMMC_KEY} {where}: unexpected withdrawal text {raw!r}")
+    return s, m[1].lower(), [i.replace(" ", ".") for i in _R3_ID.findall(m[2])]
+
+
+def build_cmmc(b, cprt, r3_entry, catalog):
+    key, src = CMMC_KEY, SOURCES["sp800_171_r2_to_r3"]
+    rows = xlsx_sheets(b).get("Change Analysis 800-171 R2-R3")
+    if not rows or rows[0].get("C") != "SP 800-171 R2 Identifier" or rows[0].get("G") != "SP 800-171 R3 Identifier" \
+            or [rows[0].get(c, "").strip() for c in CHANGE_COLS] != list(CHANGE_COLS.values()):
+        raise Stop(f"{key}: unexpected header on sheet 'Change Analysis 800-171 R2-R3'")
+    el = json.loads(cprt)["response"]["elements"]
+    cprt_reason = {e["element_identifier"][3:]: " ".join((e.get("text") or "").split())
+                   for e in el["elements"] if e["element_type"] == "withdraw_reason"}
+    r3map = r3_entry["map"]
+    by_r2, notes_seen = {}, set()
+    for i, r in enumerate(rows[1:], 2):
+        r2, r3 = r.get("C", "").strip(), r.get("G", "").strip()
+        flags = [c for c in CHANGE_COLS if r.get(c, "").strip()]
+        if not r2:
+            if "N" not in flags or "O" in flags:
+                raise Stop(f"{key} row {i}: a row without a Rev 2 id must be a new Rev 3 requirement")
+            continue
+        if "N" in flags:
+            raise Stop(f"{key} row {i}: Rev 2 {r2} marked as a new requirement")
+        withdrawn = "O" in flags
+        if withdrawn:
+            label, verb, succ = _r3_reason(r.get("I", ""), f"row {i}")
+            if label == "Incorporated into 03.02 01.":
+                notes_seen.add(2)
+            if r3 not in cprt_reason:
+                raise Stop(f"{key} row {i}: {r3} is not withdrawn in the CPRT export")
+            if r3 in R3_REASON_DIFFERS:
+                if (label, cprt_reason[r3]) != R3_REASON_DIFFERS[r3]:
+                    raise Stop(f"{key} row {i}: {r3} withdrawal texts are no longer the known difference")
+            elif _r3_reason(cprt_reason[r3], f"CPRT {r3}")[1:] != (verb, succ):
+                raise Stop(f"{key} row {i}: {r3} withdrawal {label!r} differs from the CPRT export ({cprt_reason[r3]!r})")
+        if r2 == "3.11.4":  # the mislabelled 03.12.04 row (CMMC_SOURCE_NOTES[0])
+            if r3 != "03.12.04" or not withdrawn or succ != ["03.15.02"]:
+                raise Stop(f"{key} row {i}: the 3.11.4 row is not the one this generator knows")
+            notes_seen.add(0)
+            continue
+        if r2 not in R2_IDS or r2 in by_r2:
+            raise Stop(f"{key} row {i}: {r2!r} is not a Rev 2 requirement, or appears twice")
+        changes = [c for c in flags if c in "JKL"]
+        if withdrawn:
+            if changes and (r2, changes) != ("3.13.2", ["L"]):
+                raise Stop(f"{key} row {i}: Rev 2 {r2} marked both changed and withdrawn")
+            if changes:
+                notes_seen.add(1)
+            if r3 != "03." + ".".join(f"{int(p):02d}" for p in r2.split(".")[1:]):
+                raise Stop(f"{key} row {i}: withdrawn Rev 2 {r2} sits in the slot of {r3}")
+            by_r2[r2] = {"withdrawn_as": r3, "label": label, "verb": verb, "succ": succ,
+                         "cprt": cprt_reason[r3] if r3 in R3_REASON_DIFFERS else None}
+        else:
+            if len(changes) != 1 or r3 not in r3map:
+                raise Stop(f"{key} row {i}: Rev 2 {r2} needs exactly one change type and a current Rev 3 requirement")
+            by_r2[r2] = {"label": CHANGE_COLS[changes[0]], "succ": [r3], "odp": "M" in flags}
+    if sorted(by_r2, key=dotted_key) != R2_IDS or notes_seen != {0, 1, 2}:
+        raise Stop(f"{key}: the sheet does not give each of the 110 Rev 2 requirements exactly once, as expected")
+    fmap, chain, not_joined, kinds = {}, {}, {}, {}
+    for r2 in R2_IDS:
+        e = by_r2[r2]
+        f = int(r2.split(".")[1])
+        pid = f"{R2_FAMILIES[f][0]}.L2-{r2}"
+        missing = [s for s in e["succ"] if s not in r3map]
+        if missing:
+            raise Stop(f"{key}: {r2} names Rev 3 {missing}, which is not a current requirement")
+        if "withdrawn_as" in e:
+            kind = e["verb"] or "withdrawn, no successor"
+            rel = f"Withdrawn in Rev 3 ({e['withdrawn_as']}): {e['label']}"
+        else:
+            kind = "carried, renumbered" if e["succ"][0] != "03." + ".".join(f"{int(p):02d}" for p in r2.split(".")[1:]) \
+                else "carried"
+            rel = e["label"] + ("; new organization-defined parameter(s)" if e["odp"] else "")
+        kinds[kind] = kinds.get(kind, 0) + 1
+        link = {"r2": r2, "r3": e["succ"], "relationship": rel}
+        if e.get("cprt"):
+            link["final_rev3_cprt_withdraw_reason"] = e["cprt"]
+        if not e["succ"]:
+            not_joined[pid] = dict(link, reason=(f"NIST withdrew SP 800-171 Rev 2 {r2} in Rev 3 ({e['label']}) and names "
+                                                 "no Rev 3 requirement that carries it, so there is no Rev 3 requirement "
+                                                 "and no source control to join; benchmark results never reach this practice"))
+            continue
+        fmap[pid] = [c for s in e["succ"] for c in r3map[s]]
+        chain[pid] = link
+    expected = {"carried": 77, "carried, renumbered": 1, "incorporated into": 21, "addressed by": 5,
+                "withdrawn, no successor": 6}
+    if kinds != expected:
+        raise Stop(f"{key}: relationship counts {kinds} are not {expected}; review the source before updating them")
+    entry = finish(
+        key, f"CMMC Level 2 practice -> NIST SP 800-53 Rev 5, composed through SP 800-171 Rev 2 -> Rev 3 -> source "
+             f"controls ({len(fmap)} of 110 practices joined)",
+        f"Composed from two NIST statements: (1) {src['title']}: {src['url']} (sha256 {src['sha256']}); (2) the "
+        f"nist_800_171_r3 map in this file (NIST's CPRT export of SP 800-171 Rev 3, source controls)",
+        "CMMC Level 2 practice (DD.L2-3.F.N, the SP 800-171 Rev 2 requirement number) -> the source controls of the Rev 3 "
+        "requirement(s) NIST's change analysis carries it into. Level 1 practices read it through their Rev 2 "
+        "requirements; the 24 Level 3 (SP 800-172) practices are not covered. " + SPINE_NOTE,
+        fmap, {"practices": 110, "practices_joined": len(fmap), "practices_not_joined": len(not_joined),
+               "relationships": dict(sorted(kinds.items())),
+               "rev3_requirements_used": len({s for c in chain.values() for s in c["r3"]})},
+        {"composition": ("two hops, each a NIST statement: (1) NIST's Rev 2 -> Rev 3 change analysis gives the Rev 3 "
+                         "requirement(s) each Rev 2 requirement is carried into (unchanged, changed, or withdrawn and "
+                         "'incorporated into' / 'addressed by' named requirements); (2) the nist_800_171_r3 map gives "
+                         "each Rev 3 requirement's source controls. A practice takes the union of the source controls "
+                         "of every Rev 3 requirement NIST names for it. Neither NIST document states this composition"),
+         "relationship": ("NIST's change label per practice is on maps.cmmc_l2_via_800_171_r3.chain; a Rev 3 "
+                          "requirement and its source controls are broader than the Rev 2 requirement (and an "
+                          "'addressed by' set of several requirements is broader still), so the controls relate to "
+                          "the practice; they are not its equivalent"),
+         "second_hop": {"map": "nist_800_171_r3", "map_sha256": r3_entry["meta"]["map_sha256"],
+                        "source_url": SOURCES["nist_800_171_r3"]["url"],
+                        "source_sha256": SOURCES["nist_800_171_r3"]["sha256"]},
+         "not_covered": "CMMC Level 3 (24 SP 800-172 requirements): no map; Level 1 reads the Level 2 entries",
+         "source_notes": CMMC_SOURCE_NOTES,
+         "rev3_reason_differs_from_cprt": {k: {"workbook": v[0], "cprt": v[1]} for k, v in R3_REASON_DIFFERS.items()}},
+        catalog)
+    entry["chain"] = chain
+    entry["not_joined"] = not_joined
+    entry["meta"]["chain_sha256"] = map_sha({"chain": chain, "not_joined": not_joined})
+    return entry
+
+
 # ---- CIS Controls v8.1 (user-supplied workbook; never written to the shipped file)
 def build_cis(path, catalog):
     key = "cis_controls_v8"
@@ -456,6 +632,7 @@ def build_doc(doc, blobs, cis_file=None):
     new = {"nist_csf_2_0": build_csf(blobs["nist_csf_2_0"], catalog),
            "nist_800_171_r3": build_171(blobs["nist_800_171_r3"], catalog),
            "iso_27001_2022": build_iso(blobs["iso_27001_2022"], catalog)}
+    new[CMMC_KEY] = build_cmmc(blobs["sp800_171_r2_to_r3"], blobs["nist_800_171_r3"], new["nist_800_171_r3"], catalog)
     new.update(PENDING)
     if cis_file:
         new["cis_controls_v8"] = build_cis(cis_file, catalog)
@@ -485,7 +662,10 @@ def hand_edit_check(doc):
             problems.append(f"{k}: not the generated entry")
         elif m.get("map_sha256") != map_sha(e["map"]):
             problems.append(f"{k}: the map does not match its recorded map_sha256 (edited by hand?)")
-        elif m.get("source_sha256") != SOURCES[k]["sha256"] or m.get("source_url") != SOURCES[k]["url"]:
+        elif "chain" in e and m.get("chain_sha256") != map_sha({"chain": e["chain"], "not_joined": e.get("not_joined")}):
+            problems.append(f"{k}: the chain does not match its recorded chain_sha256 (edited by hand?)")
+        elif m.get("source_sha256") != SOURCES[SOURCE_OF.get(k, k)]["sha256"] \
+                or m.get("source_url") != SOURCES[SOURCE_OF.get(k, k)]["url"]:
             problems.append(f"{k}: the recorded source is not the one pinned in {GENERATOR}")
     for k, e in PENDING.items():
         if doc["maps"].get(k) != e:

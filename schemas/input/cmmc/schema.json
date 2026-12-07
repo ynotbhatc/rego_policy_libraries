@@ -579,6 +579,9 @@
     }
    }
   },
+  "findings": {
+   "description": "Read in cmmc_main.rego."
+  },
   "identity": {
    "description": "Read in cmmc_identification_authentication.rego.",
    "type": "object",
@@ -1723,6 +1726,9 @@
     }
    }
   },
+  "reports": {
+   "description": "Read in cmmc_main.rego."
+  },
   "risk": {
    "description": "Read in cmmc_risk_assessment.rego.",
    "type": "object",
@@ -2491,6 +2497,7 @@
   "cui_systems[].cui_posting_controls",
   "cui_systems[].name",
   "cui_systems[].publicly_accessible",
+  "findings",
   "identity",
   "identity.authentication_required",
   "identity.automated_account_management",
@@ -2634,6 +2641,7 @@
   "physical.visitor_escort_required",
   "physical.visitor_log_maintained",
   "physical.vpn_required_for_remote_cui_access",
+  "reports",
   "risk",
   "risk.critical_vuln_remediation_days",
   "risk.high_vuln_remediation_days",
