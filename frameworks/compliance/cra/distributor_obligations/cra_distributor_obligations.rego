@@ -7,13 +7,13 @@
 #   domains: [eu, product-security]
 #   coverage:
 #     checks: 17
-#     cited: 7
+#     cited: 6
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cra.distributor_obligations
 
 import rego.v1
@@ -68,18 +68,19 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Art.20(3) — Inform manufacturer + importer
+# Art.20(3) — Inform the manufacturer (and the market surveillance authorities) without undue delay where the
+# product poses a significant cybersecurity risk. Art.20(2) is the verification before making available.
 violation contains msg if {
 	input.distributor.non_conformity_suspected == true
 	note := _unmet(_root, ["distributor", "action", "manufacturer_informed"])
-	text := "CRA Art.20(2): Distributor has not informed the manufacturer of suspected non-conformity"
+	text := "CRA Art.20(3): Distributor has not informed the manufacturer of suspected non-conformity"
 	msg := concat("", [text, note])
 }
 
-# Art.20(3) — Storage / transport must not jeopardise compliance
+# Storage / transport — library practice. Article 20 has no storage or transport sentence.
 violation contains msg if {
 	note := _unmet(_root, ["distributor", "handling", "storage_preserves_compliance"])
-	text := "CRA Art.20(3): Storage or transport conditions risk jeopardising product compliance with essential requirements"
+	text := "CRA Art.20 (practice, not a CRA clause): Storage or transport conditions risk jeopardising product compliance with essential requirements"
 	msg := concat("", [text, note])
 }
 

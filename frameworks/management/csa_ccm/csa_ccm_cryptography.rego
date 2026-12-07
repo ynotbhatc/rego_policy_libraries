@@ -172,22 +172,22 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("CEK-09: Process not defined for reviewing cryptographic controls when industry standards change", ["crypto_review", "standards_review_process"])
+	msg := _finding("CEK-06: Process not defined for reviewing cryptographic controls when industry standards change", ["crypto_review", "standards_review_process"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-09: Deprecated or weak cryptographic implementations not proactively identified across the environment", ["crypto_review", "deprecated_crypto_identified"])
+	msg := _finding("CEK-04: Deprecated or weak cryptographic implementations not proactively identified across the environment", ["crypto_review", "deprecated_crypto_identified"])
 }
 
 violations contains msg if {
-	msg := _finding("CEK-09: Migration plan not defined for transitioning away from deprecated cryptographic algorithms", ["crypto_review", "migration_plan_when_deprecated"])
+	msg := _finding("CEK-06: Migration plan not defined for transitioning away from deprecated cryptographic algorithms", ["crypto_review", "migration_plan_when_deprecated"])
 }
 
 compliant if count(violations) == 0
 
 # The control ids this module carries checks for. A control can have several checks, so the report counts
 # both: violations lists one finding per failed check, failed_controls counts the controls they belong to.
-_control_ids := ["CEK-01", "CEK-03", "CEK-09", "CEK-10", "CEK-12", "CEK-13", "CEK-14", "CEK-21"]
+_control_ids := ["CEK-01", "CEK-03", "CEK-04", "CEK-06", "CEK-10", "CEK-12", "CEK-13", "CEK-14", "CEK-21"]
 
 failed_control_ids := sort({id |
 	some msg in violations

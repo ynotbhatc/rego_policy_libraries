@@ -7,13 +7,13 @@
 #   domains: [eu, product-security]
 #   coverage:
 #     checks: 15
-#     cited: 7
+#     cited: 6
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cra.supply_chain_evidence
 
 import data.supply_chain.slsa
@@ -22,7 +22,7 @@ import rego.v1
 # CRA — Supply-chain evidence integration.
 #
 # Re-uses findings from the SLSA supply-chain governance module
-# (data.supply_chain.slsa) and re-frames them as CRA Annex I/II + Art.13
+# (data.supply_chain.slsa) and re-frames them as CRA Annex I, Annex VII + Art.13
 # violations. This avoids redefining SBOM / signing / provenance rules
 # in CRA-native form; instead it consumes the SLSA evidence the
 # organisation is already producing and emits CRA-language findings
@@ -60,7 +60,7 @@ violation contains msg if {
 
 violation contains msg if {
 	slsa_finding("SBOM components missing license")
-	msg := "CRA Annex I Part II (1) (via SLSA): SBOM components missing license declarations — required for traceability of third-party components per Art.13(6)"
+	msg := "CRA Annex I Part II (1) (via SLSA): SBOM components missing license declarations — the component record that third-party due diligence (Art.13(5)) relies on is incomplete"
 }
 
 violation contains msg if {
@@ -82,7 +82,7 @@ violation contains msg if {
 
 violation contains msg if {
 	slsa_finding("Signing: Signing identity not from an approved OIDC provider")
-	msg := "CRA Annex I.6(b) (via SLSA): Signing identity not from an approved OIDC provider — tamper detection chain of trust is weakened"
+	msg := "CRA Annex I Part I (2)(f) (via SLSA): Signing identity not from an approved OIDC provider — tamper detection chain of trust is weakened"
 }
 
 # ── Third-party component due diligence (CRA Art.13(5), 13(6)) ─────────────────
@@ -90,7 +90,7 @@ violation contains msg if {
 violation contains msg if {
 	slsa_finding("Dependencies:")
 	slsa_finding("known CVE")
-	msg := "CRA Art.13(6) (via SLSA): Third-party component has a known CVE — manufacturer's vulnerability monitoring obligation triggered"
+	msg := "CRA Art.13(6) (via SLSA): Third-party component has a known CVE — the duty to report it to the component's maintainer and to remediate it applies"
 }
 
 violation contains msg if {

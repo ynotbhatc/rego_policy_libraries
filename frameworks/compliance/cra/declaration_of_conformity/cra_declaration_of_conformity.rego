@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 21
-#     cited: 10
+#     checks: 20
+#     cited: 9
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cra.declaration_of_conformity
 
 import rego.v1
@@ -126,14 +126,18 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Annex V (9) — Additional information
-violation contains msg if {
+# Annex V (8) — Additional information. Annex V has eight points and none asks for the support period (the
+# end date is user information, Annex II(7), and Art.13(19)); stating it here is library practice.
+# ADVISORY (owner decision 2026-12-07, after the audit of that date): the regulation does not require this, so
+# the check is reported in `advisories` and does not affect `compliant`, `violations` or the control counts.
+advisory contains msg if {
 	note := _unmet(_root, ["declaration_of_conformity", "additional_info", "support_period_stated"])
-	text := "CRA Annex V.9: Declaration of Conformity does not state the declared support period"
+	text := "CRA Annex V(8) (practice, not a CRA clause): Declaration of Conformity does not state the declared support period under 'Additional information'"
 	msg := concat("", [text, note])
 }
 
-# Annex V (8) — Signature
+# Annex V (8) — the signature block that closes the model declaration (signed for and on behalf of, place and
+# date of issue, name, function, signature)
 violation contains msg if {
 	note := _unmet(_root, ["declaration_of_conformity", "signature", "signed_for_manufacturer"])
 	text := "CRA Annex V(8): Declaration of Conformity has not been signed for and on behalf of the manufacturer"
@@ -158,7 +162,7 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Languages — Annex V preamble (translated into Member State languages where product is sold)
+# Art.28(2) — Languages required by the Member State where the product is placed or made available on the market
 violation contains msg if {
 	note := _unmet(_root, ["declaration_of_conformity", "languages", "translated_for_member_states"])
 	text := "CRA Art.28(2): Declaration not made available in the languages required by the Member State where the product is placed on the market or made available"
@@ -179,12 +183,18 @@ violation contains msg if {
 
 compliant if count(violation) == 0
 
+# controls_evaluated counts the checks that decide `compliant`. The advisory check (support period stated in the
+# declaration) is counted in advisories_evaluated and reported in `advisories`; it was among the 20 controls
+# before 2026-12-07.
 compliance_report := {
 	"family": "Annex V",
 	"name": "Content of EU Declaration of Conformity",
-	"controls_evaluated": 20,
+	"controls_evaluated": 19,
 	"violations": violation,
 	"violation_count": count(violation),
+	"advisories_evaluated": 1,
+	"advisories": advisory,
+	"advisory_count": count(advisory),
 	"compliant": compliant,
 }
 

@@ -54,7 +54,9 @@ _ids := {
 		"application_security.appsec_policy.developer_acknowledgement",
 		"application_security.appsec_policy.cloud_app_scope_included",
 	],
-	"AIS-02": ["application_security.sdlc.security_requirements_defined"],
+	"AIS-02": [
+		"application_security.sdlc.security_requirements_defined",
+	],
 	"AIS-04": [
 		"application_security.sdlc.lifecycle_implemented",
 		"application_security.sdlc.threat_modeling_performed",
@@ -83,7 +85,9 @@ _ids := {
 		"application_security.sdlc.security_gates_in_cicd",
 		"supply_chain.software_supply_chain.build_pipeline_integrity",
 	],
-	"AIS-07": ["application_security.testing.findings_remediated"],
+	"AIS-07": [
+		"application_security.testing.findings_remediated",
+	],
 	"BCR-01": [
 		"business_continuity.bcm_policy.policy_established",
 		"business_continuity.bcm_policy.executive_approved",
@@ -144,7 +148,9 @@ _ids := {
 		"business_continuity.drp_testing.failover_tested",
 		"business_continuity.drp_testing.test_results_documented",
 	],
-	"BCR-11": ["business_continuity.dependencies.single_points_of_failure_addressed"],
+	"BCR-11": [
+		"business_continuity.dependencies.single_points_of_failure_addressed",
+	],
 	"CCC-01": [
 		"change_control.change_policy.policy_established",
 		"change_control.change_policy.cloud_changes_in_scope",
@@ -215,9 +221,11 @@ _ids := {
 		"cryptography.encryption_in_transit.weak_ciphers_disabled",
 		"cryptography.encryption_in_transit.certificate_validity_enforced",
 	],
-	"CEK-09": [
-		"cryptography.crypto_review.standards_review_process",
+	"CEK-04": [
 		"cryptography.crypto_review.deprecated_crypto_identified",
+	],
+	"CEK-06": [
+		"cryptography.crypto_review.standards_review_process",
 		"cryptography.crypto_review.migration_plan_when_deprecated",
 	],
 	"CEK-10": [
@@ -232,7 +240,9 @@ _ids := {
 		"cryptography.key_rotation.emergency_rotation_procedure",
 		"cryptography.key_rotation.rotation_logged",
 	],
-	"CEK-13": ["cryptography.key_destruction.revocation_timely"],
+	"CEK-13": [
+		"cryptography.key_destruction.revocation_timely",
+	],
 	"CEK-14": [
 		"cryptography.key_destruction.destruction_procedure_defined",
 		"cryptography.key_destruction.destroyed_keys_irrecoverable",
@@ -269,13 +279,19 @@ _ids := {
 		"data_security.data_flows.data_flow_diagrams_maintained",
 		"data_security.data_flows.unauthorized_flows_detected",
 	],
-	"DSP-06": ["data_security.data_inventory.data_owners_assigned"],
-	"DSP-09": ["data_security.privacy.privacy_impact_assessments_conducted"],
+	"DSP-06": [
+		"data_security.data_inventory.data_owners_assigned",
+	],
+	"DSP-09": [
+		"data_security.privacy.privacy_impact_assessments_conducted",
+	],
 	"DSP-10": [
 		"data_security.cross_border.transfer_restrictions_assessed",
 		"data_security.cross_border.transfer_mechanisms_documented",
 	],
-	"DSP-11": ["data_security.privacy.data_subject_rights_honored"],
+	"DSP-11": [
+		"data_security.privacy.data_subject_rights_honored",
+	],
 	"DSP-12": [
 		"data_security.privacy.privacy_notice_provided",
 		"data_security.privacy.consent_mechanism_implemented",
@@ -295,7 +311,9 @@ _ids := {
 		"data_security.access_to_data.least_privilege_enforced",
 		"data_security.access_to_data.privileged_data_access_logged",
 	],
-	"DSP-19": ["data_security.cross_border.cloud_region_data_residency_enforced"],
+	"DSP-19": [
+		"data_security.cross_border.cloud_region_data_residency_enforced",
+	],
 	"GRC-01": [
 		"governance.executive_approval.policies_executive_approved",
 		"governance.executive_approval.cloud_strategy_approved",
@@ -309,7 +327,9 @@ _ids := {
 		"governance.risk_management.risk_review_cadence",
 		"governance.risk_management.risk_aligned_to_business_objectives",
 	],
-	"GRC-03": ["governance.security_framework.reviewed_annually"],
+	"GRC-03": [
+		"governance.security_framework.reviewed_annually",
+	],
 	"GRC-05": [
 		"governance.security_framework.framework_established",
 		"governance.security_framework.cloud_governance_included",
@@ -344,7 +364,9 @@ _ids := {
 		"human_resources.acceptable_use.policy_reviewed_annually",
 		"human_resources.acceptable_use.violations_enforced",
 	],
-	"HRS-05": ["human_resources.termination.asset_return_verified"],
+	"HRS-05": [
+		"human_resources.termination.asset_return_verified",
+	],
 	"HRS-06": [
 		"human_resources.termination.termination_procedure_defined",
 		"human_resources.termination.access_revoked_timely",
@@ -392,7 +414,6 @@ _ids := {
 	],
 	"IAM-03": [
 		"identity_access.service_accounts.service_accounts_inventoried",
-		"identity_access.federated_identity.directory_sync_operational",
 	],
 	"IAM-05": [
 		"identity_access.iam_policy.least_privilege_principle_adopted",
@@ -408,13 +429,13 @@ _ids := {
 		"identity_access.identity_lifecycle.deprovisioning_process_defined",
 		"identity_access.access_reviews.inappropriate_access_revoked",
 		"identity_access.federated_identity.terminated_users_deprovisioned_automatically",
+		"identity_access.federated_identity.directory_sync_operational",
 	],
 	"IAM-08": [
 		"identity_access.access_reviews.reviews_conducted",
 		"identity_access.access_reviews.privileged_access_reviewed_frequently",
 		"identity_access.access_reviews.review_results_documented",
 	],
-	"IAM-09": ["identity_access.privileged_identity.admin_accounts_separate_from_user_accounts"],
 	"IAM-10": [
 		"identity_access.privileged_access.pam_solution_deployed",
 		"identity_access.privileged_access.privileged_accounts_inventoried",
@@ -425,8 +446,11 @@ _ids := {
 		"identity_access.jit_access.access_requests_approved",
 		"identity_access.jit_access.jit_access_time_limited",
 		"identity_access.privileged_identity.privileged_identity_governance_defined",
+		"identity_access.privileged_identity.admin_accounts_separate_from_user_accounts",
 	],
-	"IAM-13": ["identity_access.identity_lifecycle.unique_identities_enforced"],
+	"IAM-13": [
+		"identity_access.identity_lifecycle.unique_identities_enforced",
+	],
 	"IAM-14": [
 		"identity_access.mfa.mfa_enforced",
 		"identity_access.mfa.mfa_on_privileged_accounts",
@@ -440,7 +464,9 @@ _ids := {
 		"identity_access.account_lockout.lockout_threshold_appropriate",
 		"identity_access.federated_identity.federation_implemented",
 	],
-	"IAM-15": ["identity_access.service_accounts.service_account_credentials_rotated"],
+	"IAM-15": [
+		"identity_access.service_accounts.service_account_credentials_rotated",
+	],
 	"IAM-16": [
 		"identity_access.rbac.rbac_implemented",
 		"identity_access.rbac.roles_defined_per_job_function",
@@ -457,7 +483,9 @@ _ids := {
 		"interoperability.data_format_standards.vendor_lock_in_assessed",
 		"interoperability.data_format_standards.format_standards_documented",
 	],
-	"IPY-02": ["interoperability.api_standards.apis_documented"],
+	"IPY-02": [
+		"interoperability.api_standards.apis_documented",
+	],
 	"IPY-03": [
 		"interoperability.api_standards.standard_protocols_used",
 		"interoperability.api_standards.api_versioning_managed",
@@ -538,8 +566,11 @@ _ids := {
 		"logging_monitoring.data_access_logging.bulk_data_access_alerted",
 		"logging_monitoring.metrics_dashboards.security_dashboards_operational",
 		"logging_monitoring.metrics_dashboards.kpi_metrics_tracked",
+		"logging_monitoring.monitoring_coverage.network_monitoring_active",
 	],
-	"LOG-04": ["logging_monitoring.log_integrity.log_access_controlled"],
+	"LOG-04": [
+		"logging_monitoring.log_integrity.log_access_controlled",
+	],
 	"LOG-05": [
 		"logging_monitoring.real_time_alerting.alerts_reviewed_and_actioned",
 		"logging_monitoring.anomaly_detection.anomaly_detection_implemented",
@@ -552,17 +583,16 @@ _ids := {
 		"logging_monitoring.ntp.time_drift_monitored",
 	],
 	"LOG-07": [
-		"logging_monitoring.audit_logging.audit_logging_enabled",
 		"logging_monitoring.audit_logging.cloud_api_logging_enabled",
 		"logging_monitoring.audit_logging.log_coverage_verified",
 		"logging_monitoring.monitoring_coverage.all_environments_monitored",
-		"logging_monitoring.monitoring_coverage.network_monitoring_active",
 		"logging_monitoring.monitoring_coverage.application_logging_enabled",
 		"logging_monitoring.data_access_logging.sensitive_data_access_logged",
 	],
 	"LOG-08": [
 		"logging_monitoring.privileged_access_logging.privileged_actions_logged",
 		"logging_monitoring.privileged_access_logging.privileged_session_content_captured",
+		"logging_monitoring.audit_logging.audit_logging_enabled",
 	],
 	"LOG-09": [
 		"logging_monitoring.privileged_access_logging.privileged_log_tampering_prevented",
@@ -624,7 +654,9 @@ _ids := {
 		"supply_chain.supplier_policy.cloud_suppliers_in_scope",
 		"supply_chain.supplier_policy.policy_reviewed_annually",
 	],
-	"STA-05": ["supply_chain.transparency.csp_shared_responsibility_understood"],
+	"STA-05": [
+		"supply_chain.transparency.csp_shared_responsibility_understood",
+	],
 	"STA-07": [
 		"supply_chain.subprocessor_inventory.inventory_maintained",
 		"supply_chain.subprocessor_inventory.data_sharing_documented",
@@ -734,7 +766,9 @@ _ids := {
 		"endpoint_management.application_control.application_allowlisting_implemented",
 		"endpoint_management.application_control.unauthorized_apps_blocked",
 	],
-	"UEM-04": ["endpoint_management.mdm_deployment.device_inventory_maintained"],
+	"UEM-04": [
+		"endpoint_management.mdm_deployment.device_inventory_maintained",
+	],
 	"UEM-05": [
 		"endpoint_management.mdm_deployment.mdm_uem_solution_deployed",
 		"endpoint_management.mdm_deployment.all_managed_devices_enrolled",

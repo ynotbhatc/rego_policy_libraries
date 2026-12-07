@@ -166,7 +166,7 @@
      },
      {
       "id": "nist_cybersecurity_framework_2_0-CSF-DE.CM-01",
-      "title": "Network not monitored to detect potential cybersecurity events",
+      "title": "Networks and network services not monitored to find potentially adverse events",
       "props": [
        {
         "name": "label",
@@ -192,7 +192,7 @@
        {
         "id": "nist_cybersecurity_framework_2_0-CSF-DE.CM-01_stmt",
         "name": "statement",
-        "prose": "Network not monitored to detect potential cybersecurity events"
+        "prose": "Networks and network services not monitored to find potentially adverse events"
        }
       ],
       "class": "compliance"
@@ -346,7 +346,7 @@
     "controls": [
      {
       "id": "nist_cybersecurity_framework_2_0-CSF-ID.AM-01",
-      "title": "Physical devices and systems not inventoried",
+      "title": "Inventory of hardware managed by the organization not maintained",
       "props": [
        {
         "name": "label",
@@ -372,7 +372,7 @@
        {
         "id": "nist_cybersecurity_framework_2_0-CSF-ID.AM-01_stmt",
         "name": "statement",
-        "prose": "Physical devices and systems not inventoried"
+        "prose": "Inventory of hardware managed by the organization not maintained"
        }
       ],
       "class": "compliance"
@@ -5053,7 +5053,7 @@
     "controls": [
      {
       "id": "nist_cybersecurity_framework_2_0-CSF-RC.RP-01",
-      "title": "Recovery plan not executed during or after a cybersecurity incident",
+      "title": "Recovery portion of the incident response plan not executed once initiated from the incident response process",
       "props": [
        {
         "name": "label",
@@ -5079,7 +5079,7 @@
        {
         "id": "nist_cybersecurity_framework_2_0-CSF-RC.RP-01_stmt",
         "name": "statement",
-        "prose": "Recovery plan not executed during or after a cybersecurity incident"
+        "prose": "Recovery portion of the incident response plan not executed once initiated from the incident response process"
        }
       ],
       "class": "compliance"

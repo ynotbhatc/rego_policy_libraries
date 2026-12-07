@@ -11,1307 +11,1307 @@ _fails(r) if count(r.violations) > 0
 
 _fails(r) if r.failed_controls > 0
 
-test_aca_155_260_main_fails_on_no_data if {
+test_aca_155_260__main_fails_on_no_data if {
 	r := data.aca_155_260.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_ai_governance_main_fails_on_no_data if {
+test_ai_governance__main_fails_on_no_data if {
 	r := data.ai_governance.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_ami_device_main_fails_on_no_data if {
+test_ami_device__main_fails_on_no_data if {
 	r := data.ami_device.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_ami_headend_main_fails_on_no_data if {
+test_ami_headend__main_fails_on_no_data if {
 	r := data.ami_headend.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_ami_nist_ir7628_main_fails_on_no_data if {
+test_ami_nist_ir7628__main_fails_on_no_data if {
 	r := data.ami_nist_ir7628.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_apra_cps234_main_fails_on_no_data if {
+test_apra_cps234__main_fails_on_no_data if {
 	r := data.apra_cps234.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_as9100d_main_fails_on_no_data if {
+test_as9100d__main_fails_on_no_data if {
 	r := data.as9100d.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_bnm_rmit_main_fails_on_no_data if {
+test_bnm_rmit__main_fails_on_no_data if {
 	r := data.bnm_rmit.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_bsi_c5_main_fails_on_no_data if {
+test_bsi_c5__main_fails_on_no_data if {
 	r := data.bsi_c5.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_c2m2_main_fails_on_no_data if {
+test_c2m2__main_fails_on_no_data if {
 	r := data.c2m2.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_ccpa_main_fails_on_no_data if {
+test_ccpa__main_fails_on_no_data if {
 	r := data.ccpa.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cert_in_main_fails_on_no_data if {
+test_cert_in__main_fails_on_no_data if {
 	r := data.cert_in.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cert_rmm_main_fails_on_no_data if {
+test_cert_rmm__main_fails_on_no_data if {
 	r := data.cert_rmm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cfr_part_11_main_fails_on_no_data if {
+test_cfr_part_11__main_fails_on_no_data if {
 	r := data.cfr_part_11.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_intune_defender_antivirus_main_fails_on_no_data if {
+test_cis__intune_defender_antivirus__main_fails_on_no_data if {
 	r := data.cis.intune_defender_antivirus.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_mobile_ios_main_fails_on_no_data if {
+test_cis__mobile__ios__main_fails_on_no_data if {
 	r := data.cis.mobile.ios.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_rhel_10_main_fails_on_no_data if {
+test_cis__rhel_10__main_fails_on_no_data if {
 	r := data.cis.rhel_10.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_sql_server_2022_main_fails_on_no_data if {
+test_cis__sql_server_2022__main_fails_on_no_data if {
 	r := data.cis.sql_server_2022.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_sql_server_2025_main_fails_on_no_data if {
+test_cis__sql_server_2025__main_fails_on_no_data if {
 	r := data.cis.sql_server_2025.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_aks_main_fails_on_no_data if {
+test_cis_aks__main_fails_on_no_data if {
 	r := data.cis_aks.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_aks_automatic_main_fails_on_no_data if {
+test_cis_aks_automatic__main_fails_on_no_data if {
 	r := data.cis_aks_automatic.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_amazon_linux_2023_main_fails_on_no_data if {
+test_cis_amazon_linux_2023__main_fails_on_no_data if {
 	r := data.cis_amazon_linux_2023.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_aws_main_fails_on_no_data if {
+test_cis_aws__main_fails_on_no_data if {
 	r := data.cis_aws.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_azure_main_fails_on_no_data if {
+test_cis_azure__main_fails_on_no_data if {
 	r := data.cis_azure.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_cisco_ios_xe_17_main_fails_on_no_data if {
+test_cis_cisco_ios_xe_17__main_fails_on_no_data if {
 	r := data.cis_cisco_ios_xe_17.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_controls_v8_main_fails_on_no_data if {
+test_cis_controls_v8__main_fails_on_no_data if {
 	r := data.cis_controls_v8.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_debian_11_main_fails_on_no_data if {
+test_cis_debian_11__main_fails_on_no_data if {
 	r := data.cis_debian_11.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_debian_12_main_fails_on_no_data if {
+test_cis_debian_12__main_fails_on_no_data if {
 	r := data.cis_debian_12.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_debian_13_main_fails_on_no_data if {
+test_cis_debian_13__main_fails_on_no_data if {
 	r := data.cis_debian_13.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_docker_main_fails_on_no_data if {
+test_cis_docker__main_fails_on_no_data if {
 	r := data.cis_docker.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_eks_main_fails_on_no_data if {
+test_cis_eks__main_fails_on_no_data if {
 	r := data.cis_eks.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_gcp_main_fails_on_no_data if {
+test_cis_gcp__main_fails_on_no_data if {
 	r := data.cis_gcp.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_gke_main_fails_on_no_data if {
+test_cis_gke__main_fails_on_no_data if {
 	r := data.cis_gke.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_kubernetes_main_fails_on_no_data if {
+test_cis_kubernetes__main_fails_on_no_data if {
 	r := data.cis_kubernetes.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_m365_v7_main_fails_on_no_data if {
+test_cis_m365_v7__main_fails_on_no_data if {
 	r := data.cis_m365_v7.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_mcp_server_main_fails_on_no_data if {
+test_cis_mcp_server__main_fails_on_no_data if {
 	r := data.cis_mcp_server.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_oci_main_fails_on_no_data if {
+test_cis_oci__main_fails_on_no_data if {
 	r := data.cis_oci.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_openshift_main_fails_on_no_data if {
+test_cis_openshift__main_fails_on_no_data if {
 	r := data.cis_openshift.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_opnsense_main_fails_on_no_data if {
+test_cis_opnsense__main_fails_on_no_data if {
 	r := data.cis_opnsense.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_palo_alto_panos_main_fails_on_no_data if {
+test_cis_palo_alto_panos__main_fails_on_no_data if {
 	r := data.cis_palo_alto_panos.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_pfsense_main_fails_on_no_data if {
+test_cis_pfsense__main_fails_on_no_data if {
 	r := data.cis_pfsense.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_postgresql_main_fails_on_no_data if {
+test_cis_postgresql__main_fails_on_no_data if {
 	r := data.cis_postgresql.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_postgresql_16_main_fails_on_no_data if {
+test_cis_postgresql_16__main_fails_on_no_data if {
 	r := data.cis_postgresql_16.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_postgresql_18_main_fails_on_no_data if {
+test_cis_postgresql_18__main_fails_on_no_data if {
 	r := data.cis_postgresql_18.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_rhel10_main_fails_on_no_data if {
+test_cis_rhel10__main_fails_on_no_data if {
 	r := data.cis_rhel10.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_rhel8_main_fails_on_no_data if {
+test_cis_rhel8__main_fails_on_no_data if {
 	r := data.cis_rhel8.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_rhel9_main_fails_on_no_data if {
+test_cis_rhel9__main_fails_on_no_data if {
 	r := data.cis_rhel9.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_rocky_linux_8_main_fails_on_no_data if {
+test_cis_rocky_linux_8__main_fails_on_no_data if {
 	r := data.cis_rocky_linux_8.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_rocky_linux_9_main_fails_on_no_data if {
+test_cis_rocky_linux_9__main_fails_on_no_data if {
 	r := data.cis_rocky_linux_9.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_suse16_main_fails_on_no_data if {
+test_cis_suse16__main_fails_on_no_data if {
 	r := data.cis_suse16.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_ubuntu_2004_main_fails_on_no_data if {
+test_cis_ubuntu_2004__main_fails_on_no_data if {
 	r := data.cis_ubuntu_2004.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_ubuntu_20_04_main_fails_on_no_data if {
+test_cis_ubuntu_20_04__main_fails_on_no_data if {
 	r := data.cis_ubuntu_20_04.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_ubuntu_2204_main_fails_on_no_data if {
+test_cis_ubuntu_2204__main_fails_on_no_data if {
 	r := data.cis_ubuntu_2204.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_ubuntu_22_04_main_fails_on_no_data if {
+test_cis_ubuntu_22_04__main_fails_on_no_data if {
 	r := data.cis_ubuntu_22_04.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_ubuntu_2404_main_fails_on_no_data if {
+test_cis_ubuntu_2404__main_fails_on_no_data if {
 	r := data.cis_ubuntu_2404.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_ubuntu_24_04_main_fails_on_no_data if {
+test_cis_ubuntu_24_04__main_fails_on_no_data if {
 	r := data.cis_ubuntu_24_04.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_ubuntu_26_04_main_fails_on_no_data if {
+test_cis_ubuntu_26_04__main_fails_on_no_data if {
 	r := data.cis_ubuntu_26_04.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_vmware_esxi_main_fails_on_no_data if {
+test_cis_vmware_esxi__main_fails_on_no_data if {
 	r := data.cis_vmware_esxi.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_vmware_esxi_9_main_fails_on_no_data if {
+test_cis_vmware_esxi_9__main_fails_on_no_data if {
 	r := data.cis_vmware_esxi_9.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_vyos_main_fails_on_no_data if {
+test_cis_vyos__main_fails_on_no_data if {
 	r := data.cis_vyos.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_windows_10_main_fails_on_no_data if {
+test_cis_windows_10__main_fails_on_no_data if {
 	r := data.cis_windows_10.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_windows_11_main_fails_on_no_data if {
+test_cis_windows_11__main_fails_on_no_data if {
 	r := data.cis_windows_11.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_windows_2019_main_fails_on_no_data if {
+test_cis_windows_2019__main_fails_on_no_data if {
 	r := data.cis_windows_2019.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_windows_2022_main_fails_on_no_data if {
+test_cis_windows_2022__main_fails_on_no_data if {
 	r := data.cis_windows_2022.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_windows_server_2016_main_fails_on_no_data if {
+test_cis_windows_server_2016__main_fails_on_no_data if {
 	r := data.cis_windows_server_2016.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_windows_server_2019_main_fails_on_no_data if {
+test_cis_windows_server_2019__main_fails_on_no_data if {
 	r := data.cis_windows_server_2019.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_windows_server_2022_main_fails_on_no_data if {
+test_cis_windows_server_2022__main_fails_on_no_data if {
 	r := data.cis_windows_server_2022.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cis_windows_server_2025_main_fails_on_no_data if {
+test_cis_windows_server_2025__main_fails_on_no_data if {
 	r := data.cis_windows_server_2025.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cisa_cpg_main_fails_on_no_data if {
+test_cisa_cpg__main_fails_on_no_data if {
 	r := data.cisa_cpg.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cisa_ssdaf_main_fails_on_no_data if {
+test_cisa_ssdaf__main_fails_on_no_data if {
 	r := data.cisa_ssdaf.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cisa_tic3_main_fails_on_no_data if {
+test_cisa_tic3__main_fails_on_no_data if {
 	r := data.cisa_tic3.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cjis_main_fails_on_no_data if {
+test_cjis__main_fails_on_no_data if {
 	r := data.cjis.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cmmc_main_fails_on_no_data if {
+test_cmmc__main_fails_on_no_data if {
 	r := data.cmmc.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cms_mars_e_main_fails_on_no_data if {
+test_cms_mars_e__main_fails_on_no_data if {
 	r := data.cms_mars_e.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cobit_main_fails_on_no_data if {
+test_cobit__main_fails_on_no_data if {
 	r := data.cobit.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_coppa_main_fails_on_no_data if {
+test_coppa__main_fails_on_no_data if {
 	r := data.coppa.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cra_main_fails_on_no_data if {
+test_cra__main_fails_on_no_data if {
 	r := data.cra.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_crypto_miner_detection_main_fails_on_no_data if {
+test_crypto_miner_detection__main_fails_on_no_data if {
 	r := data.crypto_miner_detection.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_csa_ccm_main_fails_on_no_data if {
+test_csa_ccm__main_fails_on_no_data if {
 	r := data.csa_ccm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_cyber_essentials_main_fails_on_no_data if {
+test_cyber_essentials__main_fails_on_no_data if {
 	r := data.cyber_essentials.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_dcc_main_fails_on_no_data if {
+test_dcc__main_fails_on_no_data if {
 	r := data.dcc.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_dfars_7012_main_fails_on_no_data if {
+test_dfars_7012__main_fails_on_no_data if {
 	r := data.dfars_7012.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_digital_sovereignty_main_fails_on_no_data if {
+test_digital_sovereignty__main_fails_on_no_data if {
 	r := data.digital_sovereignty.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_dora_main_fails_on_no_data if {
+test_dora__main_fails_on_no_data if {
 	r := data.dora.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_dpdp_main_fails_on_no_data if {
+test_dpdp__main_fails_on_no_data if {
 	r := data.dpdp.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_ens_main_fails_on_no_data if {
+test_ens__main_fails_on_no_data if {
 	r := data.ens.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_eo_14028_main_fails_on_no_data if {
+test_eo_14028__main_fails_on_no_data if {
 	r := data.eo_14028.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_essential_eight_main_fails_on_no_data if {
+test_essential_eight__main_fails_on_no_data if {
 	r := data.essential_eight.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_estate_continuity_main_fails_on_no_data if {
+test_estate_continuity__main_fails_on_no_data if {
 	r := data.estate_continuity.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_eu_ai_act_main_fails_on_no_data if {
+test_eu_ai_act__main_fails_on_no_data if {
 	r := data.eu_ai_act.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_far_cyber_main_fails_on_no_data if {
+test_far_cyber__main_fails_on_no_data if {
 	r := data.far_cyber.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_fedramp_main_fails_on_no_data if {
+test_fedramp__main_fails_on_no_data if {
 	r := data.fedramp.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_fedramp_20x_main_fails_on_no_data if {
+test_fedramp_20x__main_fails_on_no_data if {
 	r := data.fedramp_20x.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_ferpa_main_fails_on_no_data if {
+test_ferpa__main_fails_on_no_data if {
 	r := data.ferpa.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_fisma_main_fails_on_no_data if {
+test_fisma__main_fails_on_no_data if {
 	r := data.fisma.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_ftc_red_flags_main_fails_on_no_data if {
+test_ftc_red_flags__main_fails_on_no_data if {
 	r := data.ftc_red_flags.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_gdpr_main_fails_on_no_data if {
+test_gdpr__main_fails_on_no_data if {
 	r := data.gdpr.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_glba_main_fails_on_no_data if {
+test_glba__main_fails_on_no_data if {
 	r := data.glba.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_govramp_main_fails_on_no_data if {
+test_govramp__main_fails_on_no_data if {
 	r := data.govramp.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_hipaa_main_fails_on_no_data if {
+test_hipaa__main_fails_on_no_data if {
 	r := data.hipaa.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_hitrust_main_fails_on_no_data if {
+test_hitrust__main_fails_on_no_data if {
 	r := data.hitrust.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_hkma_trm_main_fails_on_no_data if {
+test_hkma_trm__main_fails_on_no_data if {
 	r := data.hkma_trm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_iec_62443_main_fails_on_no_data if {
+test_iec_62443__main_fails_on_no_data if {
 	r := data.iec_62443.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_irs_1075_main_fails_on_no_data if {
+test_irs_1075__main_fails_on_no_data if {
 	r := data.irs_1075.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_iso27001_main_fails_on_no_data if {
+test_iso27001__main_fails_on_no_data if {
 	r := data.iso27001.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_iso27701_main_fails_on_no_data if {
+test_iso27701__main_fails_on_no_data if {
 	r := data.iso27701.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_iso_27017_main_fails_on_no_data if {
+test_iso_27017__main_fails_on_no_data if {
 	r := data.iso_27017.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_iso_27018_main_fails_on_no_data if {
+test_iso_27018__main_fails_on_no_data if {
 	r := data.iso_27018.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_iso_27018_2025_main_fails_on_no_data if {
+test_iso_27018_2025__main_fails_on_no_data if {
 	r := data.iso_27018_2025.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_iso_42001_main_fails_on_no_data if {
+test_iso_42001__main_fails_on_no_data if {
 	r := data.iso_42001.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_iso_42005_main_fails_on_no_data if {
+test_iso_42005__main_fails_on_no_data if {
 	r := data.iso_42005.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_itar_main_fails_on_no_data if {
+test_itar__main_fails_on_no_data if {
 	r := data.itar.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_k8s_pss_main_fails_on_no_data if {
+test_k8s_pss__main_fails_on_no_data if {
 	r := data.k8s_pss.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_kubernetes_admission_fails_on_no_data if {
+test_kubernetes__admission_fails_on_no_data if {
 	r := data.kubernetes.admission.compliance_report with input as {}
 	_fails(r)
 }
 
-test_maritime_33cfr101f_main_fails_on_no_data if {
+test_maritime_33cfr101f__main_fails_on_no_data if {
 	r := data.maritime_33cfr101f.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_mas_trm_main_fails_on_no_data if {
+test_mas_trm__main_fails_on_no_data if {
 	r := data.mas_trm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_meti_csm_main_fails_on_no_data if {
+test_meti_csm__main_fails_on_no_data if {
 	r := data.meti_csm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_ncsc_caf_main_fails_on_no_data if {
+test_ncsc_caf__main_fails_on_no_data if {
 	r := data.ncsc_caf.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nerc_cip_main_fails_on_no_data if {
+test_nerc_cip__main_fails_on_no_data if {
 	r := data.nerc_cip.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nis2_main_fails_on_no_data if {
+test_nis2__main_fails_on_no_data if {
 	r := data.nis2.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nispom_main_fails_on_no_data if {
+test_nispom__main_fails_on_no_data if {
 	r := data.nispom.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_ai_600_1_main_fails_on_no_data if {
+test_nist__ai_600_1__main_fails_on_no_data if {
 	r := data.nist.ai_600_1.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_ai_rmf_main_fails_on_no_data if {
+test_nist__ai_rmf__main_fails_on_no_data if {
 	r := data.nist.ai_rmf.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_csf_main_fails_on_no_data if {
+test_nist__csf__main_fails_on_no_data if {
 	r := data.nist.csf.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_rmf_main_fails_on_no_data if {
+test_nist__rmf__main_fails_on_no_data if {
 	r := data.nist.rmf.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_sp800_160v2_main_fails_on_no_data if {
+test_nist__sp800_160v2__main_fails_on_no_data if {
 	r := data.nist.sp800_160v2.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_sp800_171_r2_main_fails_on_no_data if {
+test_nist__sp800_171_r2__main_fails_on_no_data if {
 	r := data.nist.sp800_171_r2.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_sp800_171a_main_fails_on_no_data if {
+test_nist__sp800_171a__main_fails_on_no_data if {
 	r := data.nist.sp800_171a.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_sp800_171a_r2_main_fails_on_no_data if {
+test_nist__sp800_171a_r2__main_fails_on_no_data if {
 	r := data.nist.sp800_171a_r2.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_sp800_172_main_fails_on_no_data if {
+test_nist__sp800_172__main_fails_on_no_data if {
 	r := data.nist.sp800_172.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_sp800_39_main_fails_on_no_data if {
+test_nist__sp800_39__main_fails_on_no_data if {
 	r := data.nist.sp800_39.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_sp800_53_main_fails_on_no_data if {
+test_nist__sp800_53__main_fails_on_no_data if {
 	r := data.nist.sp800_53.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_800_171_main_fails_on_no_data if {
+test_nist_800_171__main_fails_on_no_data if {
 	r := data.nist_800_171.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_800_53_main_fails_on_no_data if {
+test_nist_800_53__main_fails_on_no_data if {
 	r := data.nist_800_53.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_800_82_main_fails_on_no_data if {
+test_nist_800_82__main_fails_on_no_data if {
 	r := data.nist_800_82.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_ai_rmf_main_fails_on_no_data if {
+test_nist_ai_rmf__main_fails_on_no_data if {
 	r := data.nist_ai_rmf.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_csf_main_fails_on_no_data if {
+test_nist_csf__main_fails_on_no_data if {
 	r := data.nist_csf.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_privacy_framework_main_fails_on_no_data if {
+test_nist_privacy_framework__main_fails_on_no_data if {
 	r := data.nist_privacy_framework.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nist_ssdf_main_fails_on_no_data if {
+test_nist_ssdf__main_fails_on_no_data if {
 	r := data.nist_ssdf.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nrc_73_54_main_fails_on_no_data if {
+test_nrc_73_54__main_fails_on_no_data if {
 	r := data.nrc_73_54.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_nsa_cisa_k8s_main_fails_on_no_data if {
+test_nsa_cisa_k8s__main_fails_on_no_data if {
 	r := data.nsa_cisa_k8s.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_ny_dfs_main_fails_on_no_data if {
+test_ny_dfs__main_fails_on_no_data if {
 	r := data.ny_dfs.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_owasp_asvs_main_fails_on_no_data if {
+test_owasp_asvs__main_fails_on_no_data if {
 	r := data.owasp_asvs.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_owasp_llm_main_fails_on_no_data if {
+test_owasp_llm__main_fails_on_no_data if {
 	r := data.owasp_llm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_owasp_top10_main_fails_on_no_data if {
+test_owasp_top10__main_fails_on_no_data if {
 	r := data.owasp_top10.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_pci_dss_main_fails_on_no_data if {
+test_pci_dss__main_fails_on_no_data if {
 	r := data.pci_dss.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_pqc_main_fails_on_no_data if {
+test_pqc__main_fails_on_no_data if {
 	r := data.pqc.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_provider_change_main_fails_on_no_data if {
+test_provider_change__main_fails_on_no_data if {
 	r := data.provider_change.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_sap_abap_baseline_main_fails_on_no_data if {
+test_sap_abap_baseline__main_fails_on_no_data if {
 	r := data.sap_abap_baseline.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_scuba_m365_main_fails_on_no_data if {
+test_scuba_m365__main_fails_on_no_data if {
 	r := data.scuba_m365.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_sec_cyber_main_fails_on_no_data if {
+test_sec_cyber__main_fails_on_no_data if {
 	r := data.sec_cyber.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_sentinel_ansible_main_fails_on_no_data if {
+test_sentinel_ansible__main_fails_on_no_data if {
 	r := data.sentinel_ansible.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_sentinel_dockerfile_main_fails_on_no_data if {
+test_sentinel_dockerfile__main_fails_on_no_data if {
 	r := data.sentinel_dockerfile.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_sentinel_kubernetes_main_fails_on_no_data if {
+test_sentinel_kubernetes__main_fails_on_no_data if {
 	r := data.sentinel_kubernetes.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_sentinel_terraform_main_fails_on_no_data if {
+test_sentinel_terraform__main_fails_on_no_data if {
 	r := data.sentinel_terraform.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_soc2_main_fails_on_no_data if {
+test_soc2__main_fails_on_no_data if {
 	r := data.soc2.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_sox_main_fails_on_no_data if {
+test_sox__main_fails_on_no_data if {
 	r := data.sox.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_active_directory_domain_main_fails_on_no_data if {
+test_stig__active_directory_domain__main_fails_on_no_data if {
 	r := data.stig.active_directory_domain.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_active_directory_forest_main_fails_on_no_data if {
+test_stig__active_directory_forest__main_fails_on_no_data if {
 	r := data.stig.active_directory_forest.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_almalinux_9_main_fails_on_no_data if {
+test_stig__almalinux_9__main_fails_on_no_data if {
 	r := data.stig.almalinux_9.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_amazon_linux_2023_main_fails_on_no_data if {
+test_stig__amazon_linux_2023__main_fails_on_no_data if {
 	r := data.stig.amazon_linux_2023.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_ansible_automation_controller_as_main_fails_on_no_data if {
+test_stig__ansible_automation_controller_as__main_fails_on_no_data if {
 	r := data.stig.ansible_automation_controller_as.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_ansible_automation_controller_ws_main_fails_on_no_data if {
+test_stig__ansible_automation_controller_ws__main_fails_on_no_data if {
 	r := data.stig.ansible_automation_controller_ws.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_apache_2_4_unix_main_fails_on_no_data if {
+test_stig__apache_2_4_unix__main_fails_on_no_data if {
 	r := data.stig.apache_2_4_unix.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_apache_tomcat_9_main_fails_on_no_data if {
+test_stig__apache_tomcat_9__main_fails_on_no_data if {
 	r := data.stig.apache_tomcat_9.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_apple_macos_26_main_fails_on_no_data if {
+test_stig__apple_macos_26__main_fails_on_no_data if {
 	r := data.stig.apple_macos_26.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_cisco_asa_firewall_main_fails_on_no_data if {
+test_stig__cisco_asa_firewall__main_fails_on_no_data if {
 	r := data.stig.cisco_asa_firewall.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_cisco_asa_ips_main_fails_on_no_data if {
+test_stig__cisco_asa_ips__main_fails_on_no_data if {
 	r := data.stig.cisco_asa_ips.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_cisco_asa_ndm_main_fails_on_no_data if {
+test_stig__cisco_asa_ndm__main_fails_on_no_data if {
 	r := data.stig.cisco_asa_ndm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_cisco_asa_vpn_main_fails_on_no_data if {
+test_stig__cisco_asa_vpn__main_fails_on_no_data if {
 	r := data.stig.cisco_asa_vpn.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_cisco_ios_xe_router_main_fails_on_no_data if {
+test_stig__cisco_ios_xe_router__main_fails_on_no_data if {
 	r := data.stig.cisco_ios_xe_router.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_cisco_nx_os_switch_l2s_main_fails_on_no_data if {
+test_stig__cisco_nx_os_switch_l2s__main_fails_on_no_data if {
 	r := data.stig.cisco_nx_os_switch_l2s.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_cisco_nx_os_switch_ndm_main_fails_on_no_data if {
+test_stig__cisco_nx_os_switch_ndm__main_fails_on_no_data if {
 	r := data.stig.cisco_nx_os_switch_ndm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_cisco_nx_os_switch_rtr_main_fails_on_no_data if {
+test_stig__cisco_nx_os_switch_rtr__main_fails_on_no_data if {
 	r := data.stig.cisco_nx_os_switch_rtr.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_f5_big_ip_tmos_alg_main_fails_on_no_data if {
+test_stig__f5_big_ip_tmos_alg__main_fails_on_no_data if {
 	r := data.stig.f5_big_ip_tmos_alg.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_f5_big_ip_tmos_dns_main_fails_on_no_data if {
+test_stig__f5_big_ip_tmos_dns__main_fails_on_no_data if {
 	r := data.stig.f5_big_ip_tmos_dns.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_f5_big_ip_tmos_fw_main_fails_on_no_data if {
+test_stig__f5_big_ip_tmos_fw__main_fails_on_no_data if {
 	r := data.stig.f5_big_ip_tmos_fw.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_f5_big_ip_tmos_ndm_main_fails_on_no_data if {
+test_stig__f5_big_ip_tmos_ndm__main_fails_on_no_data if {
 	r := data.stig.f5_big_ip_tmos_ndm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_f5_big_ip_tmos_vpn_main_fails_on_no_data if {
+test_stig__f5_big_ip_tmos_vpn__main_fails_on_no_data if {
 	r := data.stig.f5_big_ip_tmos_vpn.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_google_chrome_main_fails_on_no_data if {
+test_stig__google_chrome__main_fails_on_no_data if {
 	r := data.stig.google_chrome.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_iis_10_server_main_fails_on_no_data if {
+test_stig__iis_10_server__main_fails_on_no_data if {
 	r := data.stig.iis_10_server.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_iis_10_site_main_fails_on_no_data if {
+test_stig__iis_10_site__main_fails_on_no_data if {
 	r := data.stig.iis_10_site.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_jboss_eap_6_3_main_fails_on_no_data if {
+test_stig__jboss_eap_6_3__main_fails_on_no_data if {
 	r := data.stig.jboss_eap_6_3.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_ex_switches_l2s_main_fails_on_no_data if {
+test_stig__juniper_ex_switches_l2s__main_fails_on_no_data if {
 	r := data.stig.juniper_ex_switches_l2s.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_ex_switches_ndm_main_fails_on_no_data if {
+test_stig__juniper_ex_switches_ndm__main_fails_on_no_data if {
 	r := data.stig.juniper_ex_switches_ndm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_ex_switches_rtr_main_fails_on_no_data if {
+test_stig__juniper_ex_switches_rtr__main_fails_on_no_data if {
 	r := data.stig.juniper_ex_switches_rtr.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_router_ndm_main_fails_on_no_data if {
+test_stig__juniper_router_ndm__main_fails_on_no_data if {
 	r := data.stig.juniper_router_ndm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_router_rtr_main_fails_on_no_data if {
+test_stig__juniper_router_rtr__main_fails_on_no_data if {
 	r := data.stig.juniper_router_rtr.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_srx_sg_alg_main_fails_on_no_data if {
+test_stig__juniper_srx_sg_alg__main_fails_on_no_data if {
 	r := data.stig.juniper_srx_sg_alg.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_srx_sg_idps_main_fails_on_no_data if {
+test_stig__juniper_srx_sg_idps__main_fails_on_no_data if {
 	r := data.stig.juniper_srx_sg_idps.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_srx_sg_ndm_main_fails_on_no_data if {
+test_stig__juniper_srx_sg_ndm__main_fails_on_no_data if {
 	r := data.stig.juniper_srx_sg_ndm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_srx_sg_vpn_main_fails_on_no_data if {
+test_stig__juniper_srx_sg_vpn__main_fails_on_no_data if {
 	r := data.stig.juniper_srx_sg_vpn.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_kubernetes_main_fails_on_no_data if {
+test_stig__kubernetes__main_fails_on_no_data if {
 	r := data.stig.kubernetes.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_mariadb_enterprise_10_main_fails_on_no_data if {
+test_stig__mariadb_enterprise_10__main_fails_on_no_data if {
 	r := data.stig.mariadb_enterprise_10.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_microsoft_edge_main_fails_on_no_data if {
+test_stig__microsoft_edge__main_fails_on_no_data if {
 	r := data.stig.microsoft_edge.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_mongodb_enterprise_7_main_fails_on_no_data if {
+test_stig__mongodb_enterprise_7__main_fails_on_no_data if {
 	r := data.stig.mongodb_enterprise_7.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_ms_sql_2016_main_fails_on_no_data if {
+test_stig__ms_sql_2016__main_fails_on_no_data if {
 	r := data.stig.ms_sql_2016.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_office_365_proplus_main_fails_on_no_data if {
+test_stig__office_365_proplus__main_fails_on_no_data if {
 	r := data.stig.office_365_proplus.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_openshift_4_main_fails_on_no_data if {
+test_stig__openshift_4__main_fails_on_no_data if {
 	r := data.stig.openshift_4.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_oracle_database_19c_main_fails_on_no_data if {
+test_stig__oracle_database_19c__main_fails_on_no_data if {
 	r := data.stig.oracle_database_19c.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_oracle_linux_8_main_fails_on_no_data if {
+test_stig__oracle_linux_8__main_fails_on_no_data if {
 	r := data.stig.oracle_linux_8.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_oracle_linux_9_main_fails_on_no_data if {
+test_stig__oracle_linux_9__main_fails_on_no_data if {
 	r := data.stig.oracle_linux_9.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_oracle_mysql_8_main_fails_on_no_data if {
+test_stig__oracle_mysql_8__main_fails_on_no_data if {
 	r := data.stig.oracle_mysql_8.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_postgresql_16_main_fails_on_no_data if {
+test_stig__postgresql_16__main_fails_on_no_data if {
 	r := data.stig.postgresql_16.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_rhel_10_main_fails_on_no_data if {
+test_stig__rhel_10__main_fails_on_no_data if {
 	r := data.stig.rhel_10.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_rhel_8_main_fails_on_no_data if {
+test_stig__rhel_8__main_fails_on_no_data if {
 	r := data.stig.rhel_8.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_rhel_9_main_fails_on_no_data if {
+test_stig__rhel_9__main_fails_on_no_data if {
 	r := data.stig.rhel_9.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_rke2_main_fails_on_no_data if {
+test_stig__rke2__main_fails_on_no_data if {
 	r := data.stig.rke2.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_sles_15_main_fails_on_no_data if {
+test_stig__sles_15__main_fails_on_no_data if {
 	r := data.stig.sles_15.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_ubuntu_22_04_main_fails_on_no_data if {
+test_stig__ubuntu_22_04__main_fails_on_no_data if {
 	r := data.stig.ubuntu_22_04.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_ubuntu_24_04_main_fails_on_no_data if {
+test_stig__ubuntu_24_04__main_fails_on_no_data if {
 	r := data.stig.ubuntu_24_04.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_vmware_vsphere_8_main_fails_on_no_data if {
+test_stig__vmware_vsphere_8__main_fails_on_no_data if {
 	r := data.stig.vmware_vsphere_8.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_windows_11_main_fails_on_no_data if {
+test_stig__windows_11__main_fails_on_no_data if {
 	r := data.stig.windows_11.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_windows_server_2016_main_fails_on_no_data if {
+test_stig__windows_server_2016__main_fails_on_no_data if {
 	r := data.stig.windows_server_2016.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_windows_server_2019_main_fails_on_no_data if {
+test_stig__windows_server_2019__main_fails_on_no_data if {
 	r := data.stig.windows_server_2019.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_windows_server_2022_main_fails_on_no_data if {
+test_stig__windows_server_2022__main_fails_on_no_data if {
 	r := data.stig.windows_server_2022.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_windows_server_2025_main_fails_on_no_data if {
+test_stig__windows_server_2025__main_fails_on_no_data if {
 	r := data.stig.windows_server_2025.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_windows_server_dns_main_fails_on_no_data if {
+test_stig__windows_server_dns__main_fails_on_no_data if {
 	r := data.stig.windows_server_dns.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_amazon_linux_2023_main_fails_on_no_data if {
+test_stig_amazon_linux_2023__main_fails_on_no_data if {
 	r := data.stig_amazon_linux_2023.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_ansible_automation_controller_as_main_fails_on_no_data if {
+test_stig_ansible_automation_controller_as__main_fails_on_no_data if {
 	r := data.stig_ansible_automation_controller_as.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_ansible_automation_controller_ws_main_fails_on_no_data if {
+test_stig_ansible_automation_controller_ws__main_fails_on_no_data if {
 	r := data.stig_ansible_automation_controller_ws.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_apache_2_4_main_fails_on_no_data if {
+test_stig_apache_2_4__main_fails_on_no_data if {
 	r := data.stig_apache_2_4.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_apache_tomcat_9_main_fails_on_no_data if {
+test_stig_apache_tomcat_9__main_fails_on_no_data if {
 	r := data.stig_apache_tomcat_9.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_apple_macos_26_main_fails_on_no_data if {
+test_stig_apple_macos_26__main_fails_on_no_data if {
 	r := data.stig_apple_macos_26.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_cisco_ios_xe_router_main_fails_on_no_data if {
+test_stig_cisco_ios_xe_router__main_fails_on_no_data if {
 	r := data.stig_cisco_ios_xe_router.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_f5_big_ip_tmos_alg_main_fails_on_no_data if {
+test_stig_f5_big_ip_tmos_alg__main_fails_on_no_data if {
 	r := data.stig_f5_big_ip_tmos_alg.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_f5_big_ip_tmos_dns_main_fails_on_no_data if {
+test_stig_f5_big_ip_tmos_dns__main_fails_on_no_data if {
 	r := data.stig_f5_big_ip_tmos_dns.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_f5_big_ip_tmos_fw_main_fails_on_no_data if {
+test_stig_f5_big_ip_tmos_fw__main_fails_on_no_data if {
 	r := data.stig_f5_big_ip_tmos_fw.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_f5_big_ip_tmos_ndm_main_fails_on_no_data if {
+test_stig_f5_big_ip_tmos_ndm__main_fails_on_no_data if {
 	r := data.stig_f5_big_ip_tmos_ndm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_f5_big_ip_tmos_vpn_main_fails_on_no_data if {
+test_stig_f5_big_ip_tmos_vpn__main_fails_on_no_data if {
 	r := data.stig_f5_big_ip_tmos_vpn.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_google_chrome_main_fails_on_no_data if {
+test_stig_google_chrome__main_fails_on_no_data if {
 	r := data.stig_google_chrome.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_jboss_eap_6_3_main_fails_on_no_data if {
+test_stig_jboss_eap_6_3__main_fails_on_no_data if {
 	r := data.stig_jboss_eap_6_3.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_ex_switches_l2s_main_fails_on_no_data if {
+test_stig_juniper_ex_switches_l2s__main_fails_on_no_data if {
 	r := data.stig_juniper_ex_switches_l2s.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_ex_switches_ndm_main_fails_on_no_data if {
+test_stig_juniper_ex_switches_ndm__main_fails_on_no_data if {
 	r := data.stig_juniper_ex_switches_ndm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_ex_switches_rtr_main_fails_on_no_data if {
+test_stig_juniper_ex_switches_rtr__main_fails_on_no_data if {
 	r := data.stig_juniper_ex_switches_rtr.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_router_ndm_main_fails_on_no_data if {
+test_stig_juniper_router_ndm__main_fails_on_no_data if {
 	r := data.stig_juniper_router_ndm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_router_rtr_main_fails_on_no_data if {
+test_stig_juniper_router_rtr__main_fails_on_no_data if {
 	r := data.stig_juniper_router_rtr.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_srx_sg_alg_main_fails_on_no_data if {
+test_stig_juniper_srx_sg_alg__main_fails_on_no_data if {
 	r := data.stig_juniper_srx_sg_alg.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_srx_sg_idps_main_fails_on_no_data if {
+test_stig_juniper_srx_sg_idps__main_fails_on_no_data if {
 	r := data.stig_juniper_srx_sg_idps.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_srx_sg_ndm_main_fails_on_no_data if {
+test_stig_juniper_srx_sg_ndm__main_fails_on_no_data if {
 	r := data.stig_juniper_srx_sg_ndm.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_juniper_srx_sg_vpn_main_fails_on_no_data if {
+test_stig_juniper_srx_sg_vpn__main_fails_on_no_data if {
 	r := data.stig_juniper_srx_sg_vpn.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_kubernetes_main_fails_on_no_data if {
+test_stig_kubernetes__main_fails_on_no_data if {
 	r := data.stig_kubernetes.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_microsoft_edge_main_fails_on_no_data if {
+test_stig_microsoft_edge__main_fails_on_no_data if {
 	r := data.stig_microsoft_edge.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_ms_sql_2016_main_fails_on_no_data if {
+test_stig_ms_sql_2016__main_fails_on_no_data if {
 	r := data.stig_ms_sql_2016.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_office_365_proplus_main_fails_on_no_data if {
+test_stig_office_365_proplus__main_fails_on_no_data if {
 	r := data.stig_office_365_proplus.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_openshift_4_main_fails_on_no_data if {
+test_stig_openshift_4__main_fails_on_no_data if {
 	r := data.stig_openshift_4.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_postgresql_16_main_fails_on_no_data if {
+test_stig_postgresql_16__main_fails_on_no_data if {
 	r := data.stig_postgresql_16.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_rhel8_main_fails_on_no_data if {
+test_stig_rhel8__main_fails_on_no_data if {
 	r := data.stig_rhel8.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_rhel9_main_fails_on_no_data if {
+test_stig_rhel9__main_fails_on_no_data if {
 	r := data.stig_rhel9.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_sles_15_main_fails_on_no_data if {
+test_stig_sles_15__main_fails_on_no_data if {
 	r := data.stig_sles_15.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_ubuntu_2204_main_fails_on_no_data if {
+test_stig_ubuntu_2204__main_fails_on_no_data if {
 	r := data.stig_ubuntu_2204.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_vsphere_8_esxi_main_fails_on_no_data if {
+test_stig_vsphere_8_esxi__main_fails_on_no_data if {
 	r := data.stig_vsphere_8_esxi.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_windows_11_main_fails_on_no_data if {
+test_stig_windows_11__main_fails_on_no_data if {
 	r := data.stig_windows_11.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_windows_server_2022_main_fails_on_no_data if {
+test_stig_windows_server_2022__main_fails_on_no_data if {
 	r := data.stig_windows_server_2022.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_stig_windows_server_2025_main_fails_on_no_data if {
+test_stig_windows_server_2025__main_fails_on_no_data if {
 	r := data.stig_windows_server_2025.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_swift_csp_main_fails_on_no_data if {
+test_swift_csp__main_fails_on_no_data if {
 	r := data.swift_csp.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_tisax_main_fails_on_no_data if {
+test_tisax__main_fails_on_no_data if {
 	r := data.tisax.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_tsa_pipeline_main_fails_on_no_data if {
+test_tsa_pipeline__main_fails_on_no_data if {
 	r := data.tsa_pipeline.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_txramp_main_fails_on_no_data if {
+test_txramp__main_fails_on_no_data if {
 	r := data.txramp.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_uk_dpa_2018_main_fails_on_no_data if {
+test_uk_dpa_2018__main_fails_on_no_data if {
 	r := data.uk_dpa_2018.main.compliance_report with input as {}
 	_fails(r)
 }
 
-test_zero_trust_main_fails_on_no_data if {
+test_zero_trust__main_fails_on_no_data if {
 	r := data.zero_trust.main.compliance_report with input as {}
 	_fails(r)
 }

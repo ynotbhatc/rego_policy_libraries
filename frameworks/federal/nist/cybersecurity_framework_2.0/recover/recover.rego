@@ -57,7 +57,7 @@ default compliant := false
 
 violation contains msg if {
 	_not_true(["recover", "recovery_planning", "recovery_plan_executed"])
-	finding := "CSF RC.RP-01: Recovery plan not executed during or after a cybersecurity incident"
+	finding := "CSF RC.RP-01: Recovery portion of the incident response plan not executed once initiated from the incident response process"
 	msg := _finding(finding, ["recover", "recovery_planning", "recovery_plan_executed"])
 }
 

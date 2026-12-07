@@ -204,7 +204,7 @@ controls := {
 	"A.3.20": {"group": "table_a3", "ref": "Annex A A.3.20", "title": "Storage media holding PII controlled, disposed of and moved under control"},
 	"A.3.21": {"group": "table_a3", "ref": "Annex A A.3.21", "title": "Equipment holding PII wiped before disposal or reuse"},
 	"A.3.22": {"group": "table_a3", "ref": "Annex A A.3.22", "title": "Mobile device rules cover PII"},
-	"A.3.23": {"group": "table_a3", "ref": "Annex A A.3.23", "title": "Secure log-on to systems processing PII"},
+	"A.3.23": {"group": "table_a3", "ref": "Annex A A.3.23", "title": "Secure authentication to systems processing PII"},
 	"A.3.24": {"group": "table_a3", "ref": "Annex A A.3.24", "title": "Backups holding PII protected and restorable"},
 	"A.3.25": {"group": "table_a3", "ref": "Annex A A.3.25", "title": "Processing of PII logged and the logs that hold PII protected"},
 	"A.3.26": {"group": "table_a3", "ref": "Annex A A.3.26", "title": "Cryptography protects PII"},

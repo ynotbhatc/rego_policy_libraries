@@ -220,7 +220,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("IAM-03: Directory synchronization not operational — cloud identity must reflect current enterprise directory state", ["federated_identity", "directory_sync_operational"])
+	msg := _finding("IAM-07: Directory synchronization not operational — cloud identity must reflect current enterprise directory state", ["federated_identity", "directory_sync_operational"])
 }
 
 violations contains msg if {
@@ -232,7 +232,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("IAM-09: Administrative accounts not separate from standard user accounts — separate identities required for privileged tasks", ["privileged_identity", "admin_accounts_separate_from_user_accounts"])
+	msg := _finding("IAM-10: Administrative accounts not separate from standard user accounts — separate identities required for privileged tasks", ["privileged_identity", "admin_accounts_separate_from_user_accounts"])
 }
 
 violations contains msg if {
@@ -243,7 +243,7 @@ compliant if count(violations) == 0
 
 # The control ids this module carries checks for. A control can have several checks, so the report counts
 # both: violations lists one finding per failed check, failed_controls counts the controls they belong to.
-_control_ids := ["IAM-01", "IAM-02", "IAM-03", "IAM-05", "IAM-06", "IAM-07", "IAM-08", "IAM-09", "IAM-10", "IAM-13", "IAM-14", "IAM-15", "IAM-16", "IVS-06"]
+_control_ids := ["IAM-01", "IAM-02", "IAM-03", "IAM-05", "IAM-06", "IAM-07", "IAM-08", "IAM-10", "IAM-13", "IAM-14", "IAM-15", "IAM-16", "IVS-06"]
 
 failed_control_ids := sort({id |
 	some msg in violations

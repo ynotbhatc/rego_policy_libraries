@@ -9,7 +9,7 @@ test_compliance_report_defined_on_empty_input if {
 	r := main.compliance_report with input as {}
 	r.framework == "EU Cyber Resilience Act (CRA)"
 	r.regulation == "Regulation (EU) 2024/2847"
-	r.total_controls == 245
+	r.total_controls == 242
 	is_number(r.violation_count)
 }
 
@@ -201,13 +201,23 @@ test_distributor_modification_assumes_manufacturer_role if {
 	count(hits) > 0
 }
 
-test_non_eu_manufacturer_must_appoint_authorised_rep if {
+# Art.18(1) says a manufacturer "may" appoint a representative; the finding is library practice and says so.
+test_non_eu_manufacturer_without_authorised_rep_is_a_practice_finding if {
 	inp := {"authorised_representative": {
 		"manufacturer_outside_eu": true,
 		"appointed": false,
 	}}
-	hits := [v | some v in main.violations with input as inp; contains(v, "Art.18(1)")]
+
+	# advisory since 2026-12-07: reported, and not among the violations
+	hits := [v |
+		some v in main.compliance_report.advisories with input as inp
+		startswith(v, "CRA Art.18 (practice, not a CRA clause): Non-EU manufacturer has not appointed")
+	]
 	count(hits) > 0
+	not_v := [v | some v in main.violations with input as inp; contains(v, "Non-EU manufacturer has not appointed")]
+	count(not_v) == 0
+	wrong := [v | some v in main.violations with input as inp; contains(v, "Art.18(1): Non-EU")]
+	count(wrong) == 0
 }
 
 test_auth_rep_cannot_assume_conformity_assessment if {
@@ -215,7 +225,13 @@ test_auth_rep_cannot_assume_conformity_assessment if {
 		"appointed": true,
 		"tasks": {"conformity_assessment_delegated": true},
 	}}
-	hits := [v | some v in main.violations with input as inp; contains(v, "Art.18(2)")]
+
+	# Library practice: Art.18(2) keeps Art.13(12) first subparagraph (the technical documentation) out of the
+	# mandate, not the conformity assessment of the second subparagraph.
+	hits := [v |
+		some v in main.compliance_report.advisories with input as inp
+		startswith(v, "CRA Art.18 (practice, not a CRA clause): Manufacturer's obligation to perform conformity assessment")
+	]
 	count(hits) > 0
 }
 
@@ -590,7 +606,7 @@ test_sbom_missing_maps_to_annex_i_part_ii_1 if {
 	count(hits) > 0
 }
 
-test_unsigned_artifact_maps_to_annex_i_6a if {
+test_unsigned_artifact_maps_to_annex_i_part_i_2f if {
 	# SLSA fires "Artifact is not signed" on empty input → CRA bridge re-frames as Annex I Part I (2)(f)
 	inp := {}
 	hits := [v |
@@ -600,7 +616,7 @@ test_unsigned_artifact_maps_to_annex_i_6a if {
 	count(hits) > 0
 }
 
-test_sbom_change_without_refresh_violates_art_11_via_slsa if {
+test_sbom_change_without_refresh_violates_art_22_via_slsa if {
 	inp := {"substantial_modification": {"changes": {"sbom_changed": true}}}
 	hits := [v |
 		some v in main.violations with input as inp
@@ -617,7 +633,7 @@ test_crypto_evidence_module_appears if {
 	r.module_summary.crypto_evidence.upstream == "data.iso27001.cryptography"
 }
 
-test_missing_crypto_policy_maps_to_annex_i_5 if {
+test_missing_crypto_policy_maps_to_annex_i_part_i_2e if {
 	inp := {}
 	hits := [v |
 		some v in main.violations with input as inp
@@ -626,7 +642,7 @@ test_missing_crypto_policy_maps_to_annex_i_5 if {
 	count(hits) > 0
 }
 
-test_weak_cipher_in_use_fires_annex_i_5b if {
+test_weak_cipher_in_use_fires_annex_i_part_i_2e if {
 	inp := {"cryptography": {"ciphers_in_use": ["AES-256-GCM", "DES"]}}
 	hits := [v |
 		some v in main.violations with input as inp
@@ -636,7 +652,7 @@ test_weak_cipher_in_use_fires_annex_i_5b if {
 	count(hits) > 0
 }
 
-test_deprecated_protocol_fires_annex_i_5b if {
+test_deprecated_protocol_fires_annex_i_part_i_2e if {
 	inp := {"cryptography": {"protocols_in_use": ["TLS1.0", "TLS1.3"]}}
 	hits := [v |
 		some v in main.violations with input as inp
@@ -646,24 +662,24 @@ test_deprecated_protocol_fires_annex_i_5b if {
 	count(hits) > 0
 }
 
-test_no_anti_rollback_fires_annex_i_6b if {
+test_no_anti_rollback_fires_annex_i_part_i_2f if {
 	inp := {"cryptography": {"signing": {"anti_rollback_enforced": false}}}
 	hits := [v |
 		some v in main.violations with input as inp
-		contains(v, "Annex I.6(b)")
+		contains(v, "CRA Annex I Part I (2)(f): Anti-rollback")
 		contains(v, "Anti-rollback")
 	]
 	count(hits) > 0
 }
 
-test_signing_without_hardware_backed_storage_fires_i_6_i_4 if {
+test_signing_without_hardware_backed_storage_fires_part_i_2f_2d if {
 	inp := {"cryptography": {"signing": {
 		"in_use": true,
 		"hardware_backed_key_storage": false,
 	}}}
 	hits := [v |
 		some v in main.violations with input as inp
-		contains(v, "Annex I.6 (interaction with I.4)")
+		contains(v, "CRA Annex I Part I (2)(f) (interaction with (2)(d)): Signing keys")
 	]
 	count(hits) > 0
 }

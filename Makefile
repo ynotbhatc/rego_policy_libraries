@@ -136,6 +136,7 @@ check-bundle:
 check-coverage:
 	@$(MAKE) --no-print-directory check-bundle
 	@$(MAKE) --no-print-directory check-no-library-tests
+	@python3 scripts/check_duplicate_test_names.py
 	@OPA=$(OPA) python3 scripts/coverage_stamp.py --check
 	@python3 scripts/check_numeric_guards.py --check
 	@OPA=$(OPA) python3 scripts/check_undefined_negation.py --check

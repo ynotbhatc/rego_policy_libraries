@@ -27,12 +27,19 @@ import rego.v1
 # subject it tests; tests/test_csa_ccm_control_ids.rego locks every id to the fact it reads.
 #
 # Assessed: 127 of the 197 controls have at least one check (549 checks in 16 domain modules). The other 70 are NOT
-# assessed and are reported as controls_not_checked, never as passed: A&A 01; AIS 03; BCR 05; CCC 05; CEK 02, 04, 05, 06, 07, 08, 11, 15, 16, 17, 18, 19, 20; DCS 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15; DSP 07, 08, 13, 14, 15, 18; GRC 04, 08; HRS 03, 04, 07, 08, 12, 13; IAM 04, 11, 12; IVS 01, 05, 07, 08; LOG 10, 11, 12, 13; SEF 02; STA 02, 03, 04, 06, 10, 11, 12; TVM 02; UEM 03, 10, 11, 12.
+# assessed and are reported as controls_not_checked, never as passed: A&A 01; AIS 03; BCR 05; CCC 05; CEK 02, 05, 07, 08, 09, 11, 15, 16, 17, 18, 19, 20; DCS 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15; DSP 07, 08, 13, 14, 15, 18; GRC 04, 08; HRS 03, 04, 07, 08, 12, 13; IAM 04, 09, 11, 12; IVS 01, 05, 07, 08; LOG 10, 11, 12, 13; SEF 02; STA 02, 03, 04, 06, 10, 11, 12; TVM 02; UEM 03, 10, 11, 12.
 # The datacenter security domain (DCS, 15 controls) has no module at all.
 #
 # A check whose subject has no control of its own in v4.0 stays under the nearest control and is listed in the
 # CHANGELOG as a decision (API security has no control before v4.1, certificate management, key storage, insider
-# threat, e-discovery, removable media, NAC, SBOM and zero trust have none in any version read). The
+# threat, e-discovery, removable media, NAC, SBOM and zero trust have none in any version read). Two more such
+# subjects were named by the audit of 2026-12-07: single sign-on and its session timeout stay under IAM-14 (strong
+# authentication), and the continuous control-monitoring checks stay under A&A-04 (requirements compliance); neither
+# control's own subject is tested by those checks. The same audit moved seven checks to the control whose title
+# they match: directory synchronisation to IAM-07, separate administrative accounts to IAM-10, audit logging
+# enabled to LOG-08, network traffic monitoring to LOG-03, the review of cryptography when standards change and
+# the migration plan to CEK-06, and the search for deprecated algorithms to CEK-04. IAM-09 (segregation of
+# privileged access roles) and CEK-09 (encryption and key management audit) are no longer assessed. The
 # version stays v4.0; a move to v4.1 (207 controls, renumbered infrastructure domain I&S) is the owner's decision.
 #
 # UNVERIFIED: the control titles were taken from CSA's own "Implementing CCM" pages (IAM, LOG, TVM, GRC, IVS, IPY,

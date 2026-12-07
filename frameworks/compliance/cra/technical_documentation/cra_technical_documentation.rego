@@ -100,7 +100,7 @@ violation contains msg if {
 violation contains msg if {
 	note := _unmet(_root, ["technical_documentation", "testing", "third_party_assessment"])
 	input.technical_documentation.product.classification in {"important_class_2", "critical"}
-	text := "CRA Annex VII.6(b): Third-party conformity assessment not documented (required for Important Class II / Critical products)"
+	text := "CRA Art.32(3) / Art.32(4): Third-party conformity assessment not documented (required for Important Class II / Critical products)"
 	msg := concat("", [text, note])
 }
 

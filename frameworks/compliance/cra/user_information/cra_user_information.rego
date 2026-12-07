@@ -105,10 +105,11 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Annex II (9) — Where to find SBOM
+# Annex II (9) — Where to find the SBOM. The point applies if the manufacturer decides to make the SBOM
+# available to the user.
 violation contains msg if {
 	note := _unmet(_root, ["user_information", "sbom_access", "disclosed_to_user"])
-	text := "CRA Annex II(9): User information does not disclose where the SBOM can be obtained"
+	text := "CRA Annex II(9): User information does not disclose where the SBOM can be obtained (applies where the manufacturer decides to make the SBOM available to users)"
 	msg := concat("", [text, note])
 }
 

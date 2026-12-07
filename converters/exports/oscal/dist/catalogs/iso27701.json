@@ -2113,7 +2113,7 @@
      },
      {
       "id": "iso27701-A.3.23",
-      "title": "Secure log-on to systems processing PII",
+      "title": "Secure authentication to systems processing PII",
       "props": [
        {
         "name": "label",
@@ -2139,7 +2139,7 @@
        {
         "id": "iso27701-A.3.23_stmt",
         "name": "statement",
-        "prose": "Secure log-on to systems processing PII"
+        "prose": "Secure authentication to systems processing PII"
        }
       ],
       "class": "compliance"

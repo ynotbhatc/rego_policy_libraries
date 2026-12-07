@@ -8,15 +8,15 @@
 #   coverage:
 #     checks: 0
 #     cited: 0
-#     expected: 245
-#     found: 281
+#     expected: 242
+#     found: 278
 #     scope: directory
 #     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cra.main
 
 import rego.v1
@@ -140,19 +140,25 @@ violations := all_violations
 #   Art.31/Annex VII  technical_documentation   15
 #   Art.32/Annex VIII conformity_assessment     11
 #   Article 13        manufacturer_obligations  14
-#   Article 18        authorised_representative 13
+#   Article 18        authorised_representative 11  (+2 advisory)
 #   Article 19        importer_obligations      14
 #   Article 20        distributor_obligations   15
 #   Article 24        oss_steward               13
 #   Annex II          user_information          20
-#   Annex V           declaration_of_conformity 20
+#   Annex V           declaration_of_conformity 19  (+1 advisory)
 #   Article 22        substantial_modification  13
 #   (non-CRA adjunct) online_marketplace        13
 #   Art.3(22)/recitals foss_exclusion            7
 #   evidence bridge   supply_chain_evidence     14  (re-frames data.supply_chain.slsa findings)
 #   evidence bridge   crypto_evidence           13  (re-frames data.iso27001.cryptography findings)
-# Total: 245 control checks across 17 modules (sum of per-module counts).
-total_controls := 245
+# Total: 242 control checks across 17 modules (sum of per-module counts).
+# Three checks on things the regulation permits or does not ask for are ADVISORY (owner decision 2026-12-07):
+# a non-EU manufacturer without an authorised representative, conformity assessment delegated to the
+# representative, and the support period stated in the declaration of conformity. They are reported in
+# `advisories` and take no part in `compliant`, `violations`, `total_controls` or `failed_controls`.
+total_controls := 242
+
+advisories := sort(array.concat([m | some m in ar.advisory], [m | some m in doc.advisory]))
 
 compliant if count(violations) == 0
 
@@ -170,6 +176,8 @@ compliance_report := {
 	"violations": violations,
 	"violation_count": count(violations),
 	"failed_controls": min([total_controls, count(violations)]),
+	"advisories": advisories,
+	"advisory_count": count(advisories),
 	"module_summary": {
 		"essential_requirements": {"violations": count(er_v), "compliant": count(er_v) == 0},
 		"vulnerability_handling": {"violations": count(vh_v), "compliant": count(vh_v) == 0},

@@ -2,7 +2,7 @@
  "version": "2.6.0",
  "oscal-version": "1.2.3",
  "frameworks": 234,
- "controls": 27643,
+ "controls": 27647,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -1043,7 +1043,7 @@
   {
    "framework": "ny_dfs",
    "file": "catalogs/ny_dfs.json",
-   "controls": 35,
+   "controls": 39,
    "modules": 1,
    "uuid": "938300ae-dee2-5b50-b011-efcbd811e7ac"
   },

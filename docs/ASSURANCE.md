@@ -50,6 +50,7 @@ fixed, each fix carries a regression test, and the same defect is then searched 
 | 2026-12-04 | Threshold review against source documents | Numeric thresholds across the library | About 73 findings, concentrated in older modules and regulatory frameworks | Open; see below |
 | 2026-12-05 | Independent re-read against DISA check text | 37 new STIGs: every high-severity rule and a seeded sample of the rest | About 74 defects, fixed at the generators before release | [#391](https://github.com/ynotbhatc/rego_policy_libraries/pull/391) |
 | 2026-12-06 | Multi-agent code review (Claude Code ultrareview) | The 800-53 spine: crosswalk, generators and the six modules that read it | 8 findings, all fixed | [#395](https://github.com/ynotbhatc/rego_policy_libraries/pull/395) |
+| 2026-12-07 | Independent weekly audit | Whole library; six frameworks sampled for the first time | 23 NYCRR 500 cited pre-amendment paragraphs with the two retention periods reversed; Cyber Resilience Act citations; the public site two releases behind; seven CSA CCM checks under the wrong control; test timeouts on the oldest OPA | This release |
 
 The full account of each fix is in [CHANGELOG.md](../CHANGELOG.md), which marks every change that makes a result
 stricter.

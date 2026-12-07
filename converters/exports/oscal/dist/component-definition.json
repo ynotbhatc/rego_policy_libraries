@@ -321159,13 +321159,38 @@
         ]
        },
        {
-        "uuid": "8efa8f4a-afa2-5be1-bb76-b5517809a5ec",
-        "control-id": "cra-CRA-Art.18-3-d",
-        "description": "Evaluated by Rego package cra.authorised_representative (frameworks/compliance/cra/authorised_representative/cra_authorised_representative.rego): Authorised representative aware of manufacturer breach of CRA but has not informed competent authorities",
+        "uuid": "6008c15f-3949-5ef4-b355-62f122ccdaf0",
+        "control-id": "cra-cra.authorised_representative-1",
+        "description": "Evaluated by Rego package cra.authorised_representative (frameworks/compliance/cra/authorised_representative/cra_authorised_representative.rego): CRA Art.18 (practice, not a CRA clause): Authorised representative aware of manufacturer breach of CRA but has not informed competent authorities",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.18(3)(d)"
+          "value": "cra.authorised_representative#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.authorised_representative"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/authorised_representative/cra_authorised_representative.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "98d1a96e-4f9b-5ced-b7a8-754e328cf332",
+        "control-id": "cra-cra.authorised_representative-2",
+        "description": "Evaluated by Rego package cra.authorised_representative (frameworks/compliance/cra/authorised_representative/cra_authorised_representative.rego): CRA Art.18 (practice, not a CRA clause): Authorised representative aware of manufacturer's persistent breach but has not considered mandate termination",
+        "props": [
+         {
+          "name": "label",
+          "value": "cra.authorised_representative#2"
          },
          {
           "name": "rego-package",
@@ -321209,13 +321234,13 @@
         ]
        },
        {
-        "uuid": "83c716a9-9dcd-5661-b906-e95280d246cb",
-        "control-id": "cra-CRA-Art.18-5",
-        "description": "Evaluated by Rego package cra.authorised_representative (frameworks/compliance/cra/authorised_representative/cra_authorised_representative.rego): Authorised representative contact details not included in product user information / accompanying documentation",
+        "uuid": "aca975fa-ed61-5f24-9800-0aa378bff43e",
+        "control-id": "cra-cra.authorised_representative-3",
+        "description": "Evaluated by Rego package cra.authorised_representative (frameworks/compliance/cra/authorised_representative/cra_authorised_representative.rego): CRA Art.18 (practice, not a CRA clause): Authorised representative contact details not included in product user information / accompanying documentation",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.18(5)"
+          "value": "cra.authorised_representative#3"
          },
          {
           "name": "rego-package",
@@ -321234,13 +321259,13 @@
         ]
        },
        {
-        "uuid": "6008c15f-3949-5ef4-b355-62f122ccdaf0",
-        "control-id": "cra-cra.authorised_representative-1",
+        "uuid": "b5332a12-7f34-5264-8900-fc11f67f22a9",
+        "control-id": "cra-cra.authorised_representative-4",
         "description": "Evaluated by Rego package cra.authorised_representative (frameworks/compliance/cra/authorised_representative/cra_authorised_representative.rego): %s: applicability not determined — %s",
         "props": [
          {
           "name": "label",
-          "value": "cra.authorised_representative#1"
+          "value": "cra.authorised_representative#4"
          },
          {
           "name": "rego-package",
@@ -321709,13 +321734,13 @@
         ]
        },
        {
-        "uuid": "f2d50115-b575-5775-9f2f-5b3de05cfadd",
-        "control-id": "cra-CRA-Annex-I.6-b",
+        "uuid": "3fef90e4-fef0-57a2-911a-a8ab7a2fac96",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-f",
         "description": "Evaluated by Rego package cra.crypto_evidence (frameworks/compliance/cra/crypto_evidence/cra_crypto_evidence.rego): Anti-rollback enforcement not in place — older signed firmware can be re-installed, defeating tamper detection",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.6(b)"
+          "value": "CRA Annex I Part I (2)(f)"
          },
          {
           "name": "rego-package",
@@ -321734,13 +321759,13 @@
         ]
        },
        {
-        "uuid": "a352e80f-15d4-5fb4-9584-04d652e01412",
-        "control-id": "cra-CRA-Annex-I.6-interaction-with-I.4",
+        "uuid": "19b6e7f0-a053-55f0-8e14-7d6fa3536c9c",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-f-interaction-with-2-d",
         "description": "Evaluated by Rego package cra.crypto_evidence (frameworks/compliance/cra/crypto_evidence/cra_crypto_evidence.rego): Signing keys not held in hardware-backed storage — chain of trust depends on a key the host OS can read",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.6 (interaction with I.4)"
+          "value": "CRA Annex I Part I (2)(f) (interaction with (2)(d))"
          },
          {
           "name": "rego-package",
@@ -321759,13 +321784,13 @@
         ]
        },
        {
-        "uuid": "339d7188-bc76-5775-8891-85d53591f957",
-        "control-id": "cra-CRA-Annex-I.4-auth-interaction",
-        "description": "Evaluated by Rego package cra.crypto_evidence (frameworks/compliance/cra/crypto_evidence/cra_crypto_evidence.rego): Cryptographic modules used for authentication are not FIPS 140-2/3 validated — state-of-the-art claim is not defensible",
+        "uuid": "8c73c790-cd73-5e0c-9ca6-25b88e3552d7",
+        "control-id": "cra-CRA-Annex-I-Part-I-2-d-auth-interaction",
+        "description": "Evaluated by Rego package cra.crypto_evidence (frameworks/compliance/cra/crypto_evidence/cra_crypto_evidence.rego): Cryptographic modules used for authentication are not FIPS 140-2/3 validated — the claim of appropriate control mechanisms is not defensible",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex I.4 (auth interaction)"
+          "value": "CRA Annex I Part I (2)(d) (auth interaction)"
          },
          {
           "name": "rego-package",
@@ -321984,31 +322009,6 @@
         ]
        },
        {
-        "uuid": "6b20ae2e-2b1c-5075-9cfb-20eb22c4a4fc",
-        "control-id": "cra-CRA-Annex-V.9",
-        "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): Declaration of Conformity does not state the declared support period",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex V.9"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.declaration_of_conformity"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "eae2aae9-68e1-516d-b600-36cc936cc3ab",
         "control-id": "cra-CRA-Annex-V-8",
         "description": "Evaluated by Rego package cra.declaration_of_conformity (frameworks/compliance/cra/declaration_of_conformity/cra_declaration_of_conformity.rego): Declaration of Conformity has not been signed for and on behalf of the manufacturer",
@@ -322159,13 +322159,13 @@
         ]
        },
        {
-        "uuid": "59e7c3b8-2116-5fe9-a1ff-faf2c67fe243",
-        "control-id": "cra-CRA-Art.20-2",
-        "description": "Evaluated by Rego package cra.distributor_obligations (frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego): Distributor has not informed the manufacturer of suspected non-conformity",
+        "uuid": "e41655e3-7ea7-59ec-8961-c79b08fe7851",
+        "control-id": "cra-cra.distributor_obligations-1",
+        "description": "Evaluated by Rego package cra.distributor_obligations (frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego): CRA Art.20 (practice, not a CRA clause): Storage or transport conditions risk jeopardising product compliance with essential requirements",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.20(2)"
+          "value": "cra.distributor_obligations#1"
          },
          {
           "name": "rego-package",
@@ -322259,13 +322259,13 @@
         ]
        },
        {
-        "uuid": "e41655e3-7ea7-59ec-8961-c79b08fe7851",
-        "control-id": "cra-cra.distributor_obligations-1",
+        "uuid": "8fa3ae95-2338-598e-a9a4-e8aaf767e558",
+        "control-id": "cra-cra.distributor_obligations-2",
         "description": "Evaluated by Rego package cra.distributor_obligations (frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego): %s: applicability not determined — %s",
         "props": [
          {
           "name": "label",
-          "value": "cra.distributor_obligations#1"
+          "value": "cra.distributor_obligations#2"
          },
          {
           "name": "rego-package",
@@ -322284,13 +322284,13 @@
         ]
        },
        {
-        "uuid": "8fa3ae95-2338-598e-a9a4-e8aaf767e558",
-        "control-id": "cra-cra.distributor_obligations-2",
+        "uuid": "7101795d-8823-53b0-8b99-328fb9fee733",
+        "control-id": "cra-cra.distributor_obligations-3",
         "description": "Evaluated by Rego package cra.distributor_obligations (frameworks/compliance/cra/distributor_obligations/cra_distributor_obligations.rego): %s: applicability not determined — evidence missing: %s not collected as text",
         "props": [
          {
           "name": "label",
-          "value": "cra.distributor_obligations#2"
+          "value": "cra.distributor_obligations#3"
          },
          {
           "name": "rego-package",
@@ -322441,31 +322441,6 @@
          {
           "name": "label",
           "value": "CRA Annex I Part I (2)(d)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.essential_requirements"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "3fef90e4-fef0-57a2-911a-a8ab7a2fac96",
-        "control-id": "cra-CRA-Annex-I-Part-I-2-f",
-        "description": "Evaluated by Rego package cra.essential_requirements (frameworks/compliance/cra/essential_requirements/cra_essential_requirements.rego): Product does not protect integrity of stored/transmitted code and configuration (no code signing)",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex I Part I (2)(f)"
          },
          {
           "name": "rego-package",
@@ -322884,9 +322859,34 @@
         ]
        },
        {
+        "uuid": "7d1a8f7e-4e94-5e0f-98d3-45f8eef763c8",
+        "control-id": "cra-cra.importer_obligations-1",
+        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): CRA Art.19 (practice, not a CRA clause): Storage/transport conditions may jeopardise the product's compliance with essential requirements",
+        "props": [
+         {
+          "name": "label",
+          "value": "cra.importer_obligations#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.importer_obligations"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "56ed1066-d792-530a-afd4-8520f59f370e",
         "control-id": "cra-CRA-Art.19-3",
-        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Storage/transport conditions may jeopardise the product's compliance with essential requirements",
+        "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): Importer has not informed the manufacturer about a known cybersecurity risk in the product",
         "props": [
          {
           "name": "label",
@@ -322984,13 +322984,13 @@
         ]
        },
        {
-        "uuid": "7d1a8f7e-4e94-5e0f-98d3-45f8eef763c8",
-        "control-id": "cra-cra.importer_obligations-1",
+        "uuid": "0cd39b9a-ef84-56e2-9a45-728d8cc375a4",
+        "control-id": "cra-cra.importer_obligations-2",
         "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): %s: applicability not determined — %s",
         "props": [
          {
           "name": "label",
-          "value": "cra.importer_obligations#1"
+          "value": "cra.importer_obligations#2"
          },
          {
           "name": "rego-package",
@@ -323009,13 +323009,13 @@
         ]
        },
        {
-        "uuid": "0cd39b9a-ef84-56e2-9a45-728d8cc375a4",
-        "control-id": "cra-cra.importer_obligations-2",
+        "uuid": "c6abc81d-0f49-5a41-ae87-cbe368bd57ca",
+        "control-id": "cra-cra.importer_obligations-3",
         "description": "Evaluated by Rego package cra.importer_obligations (frameworks/compliance/cra/importer_obligations/cra_importer_obligations.rego): %s: applicability not determined — evidence missing: %s not collected as text",
         "props": [
          {
           "name": "label",
-          "value": "cra.importer_obligations#2"
+          "value": "cra.importer_obligations#3"
          },
          {
           "name": "rego-package",
@@ -323186,7 +323186,7 @@
        {
         "uuid": "521c5cee-6a97-55f3-9a3f-37432e3ee119",
         "control-id": "cra-CRA-Art.14-8",
-        "description": "Evaluated by Rego package cra.incident_reporting (frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego): impacted users not informed without undue delay about the incident/vulnerability",
+        "description": "Evaluated by Rego package cra.incident_reporting (frameworks/compliance/cra/incident_reporting/cra_incident_reporting.rego): impacted users not informed in a timely manner about the incident/vulnerability",
         "props": [
          {
           "name": "label",
@@ -323584,13 +323584,13 @@
         ]
        },
        {
-        "uuid": "44622df4-f4f3-5493-96e9-fa07b2dced8f",
-        "control-id": "cra-CRA-Art.13-14",
-        "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): Plan to notify users at least 12 months before end-of-support not in place",
+        "uuid": "bc366f88-86f0-5d5b-879b-addc23d51fa9",
+        "control-id": "cra-CRA-Art.13-19",
+        "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): No provision to notify users that the product has reached the end of its support period (required where technically feasible)",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.13(14)"
+          "value": "CRA Art.13(19)"
          },
          {
           "name": "rego-package",
@@ -323609,13 +323609,13 @@
         ]
        },
        {
-        "uuid": "2aa89920-4524-5350-825d-94df573821a5",
-        "control-id": "cra-CRA-Art.13-general",
-        "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): No designated product security role (PSIRT lead or equivalent) within the manufacturer",
+        "uuid": "86047552-7a2a-5e0c-83e7-96bffe651916",
+        "control-id": "cra-cra.manufacturer_obligations-1",
+        "description": "Evaluated by Rego package cra.manufacturer_obligations (frameworks/compliance/cra/manufacturer_obligations/cra_manufacturer_obligations.rego): CRA Art.13 (practice, not a CRA clause): No designated product security role (PSIRT lead or equivalent) within the manufacturer",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.13 (general)"
+          "value": "cra.manufacturer_obligations#1"
          },
          {
           "name": "rego-package",
@@ -324309,13 +324309,13 @@
         ]
        },
        {
-        "uuid": "ec0c6b2c-5b71-5a85-a755-dbdf86a221fd",
-        "control-id": "cra-CRA-Art.22-1",
+        "uuid": "8c40ba46-1e8f-519d-a2cb-bfeb1e245673",
+        "control-id": "cra-CRA-Art.3-30-Art.22-readiness",
         "description": "Evaluated by Rego package cra.substantial_modification (frameworks/compliance/cra/substantial_modification/cra_substantial_modification.rego): No documented process to assess whether a planned change constitutes a substantial modification",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.22(1)"
+          "value": "CRA Art.3(30) / Art.22 readiness"
          },
          {
           "name": "rego-package",
@@ -324341,6 +324341,31 @@
          {
           "name": "label",
           "value": "CRA Art.22(2)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.substantial_modification"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/substantial_modification/cra_substantial_modification.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ec0c6b2c-5b71-5a85-a755-dbdf86a221fd",
+        "control-id": "cra-CRA-Art.22-1",
+        "description": "Evaluated by Rego package cra.substantial_modification (frameworks/compliance/cra/substantial_modification/cra_substantial_modification.rego): Modifier of a substantially-modified product has not assumed manufacturer obligations under Article 13",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Art.22(1)"
          },
          {
           "name": "rego-package",
@@ -324534,13 +324559,13 @@
         ]
        },
        {
-        "uuid": "c26f9568-ced1-50c4-b95d-1e15f489d601",
-        "control-id": "cra-CRA-Art.22",
-        "description": "Evaluated by Rego package cra.substantial_modification (frameworks/compliance/cra/substantial_modification/cra_substantial_modification.rego): Substantial-modification assessment criteria not reviewed at least annually",
+        "uuid": "7ab17b32-17b7-5908-a732-ad8be396c63e",
+        "control-id": "cra-cra.substantial_modification-1",
+        "description": "Evaluated by Rego package cra.substantial_modification (frameworks/compliance/cra/substantial_modification/cra_substantial_modification.rego): CRA Art.22 readiness (practice, not a CRA clause): Substantial-modification assessment criteria not reviewed at least annually",
         "props": [
          {
           "name": "label",
-          "value": "CRA Art.22"
+          "value": "cra.substantial_modification#1"
          },
          {
           "name": "rego-package",
@@ -324559,13 +324584,13 @@
         ]
        },
        {
-        "uuid": "7ab17b32-17b7-5908-a732-ad8be396c63e",
-        "control-id": "cra-cra.substantial_modification-1",
+        "uuid": "1e595bd2-f24b-58b0-b08c-8e9dd5b6e437",
+        "control-id": "cra-cra.substantial_modification-2",
         "description": "Evaluated by Rego package cra.substantial_modification (frameworks/compliance/cra/substantial_modification/cra_substantial_modification.rego): %s: applicability not determined — %s",
         "props": [
          {
           "name": "label",
-          "value": "cra.substantial_modification#1"
+          "value": "cra.substantial_modification#2"
          },
          {
           "name": "rego-package",
@@ -324634,34 +324659,9 @@
         ]
        },
        {
-        "uuid": "7f1cad2d-cb34-5ff0-9b23-7333d7eb3e91",
-        "control-id": "cra-CRA-Annex-I.6-b-via-SLSA",
-        "description": "Evaluated by Rego package cra.supply_chain_evidence (frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego): Signing identity not from an approved OIDC provider — tamper detection chain of trust is weakened",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex I.6(b) (via SLSA)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.supply_chain_evidence"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "909995bd-c077-56e1-b2e8-4bfd9598bb11",
         "control-id": "cra-CRA-Art.13-6-via-SLSA",
-        "description": "Evaluated by Rego package cra.supply_chain_evidence (frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego): Third-party component has a known CVE — manufacturer's vulnerability monitoring obligation triggered",
+        "description": "Evaluated by Rego package cra.supply_chain_evidence (frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego): Third-party component has a known CVE — the duty to report it to the component's maintainer and to remediate it applies",
         "props": [
          {
           "name": "label",
@@ -324984,13 +324984,13 @@
         ]
        },
        {
-        "uuid": "ded6c4a8-bd3e-5a30-8fad-c438a13e0057",
-        "control-id": "cra-CRA-Annex-VII.6-b",
+        "uuid": "76b23f0d-cd3c-589f-bc6b-c9d411aaf9f5",
+        "control-id": "cra-CRA-Art.32-3-Art.32-4",
         "description": "Evaluated by Rego package cra.technical_documentation (frameworks/compliance/cra/technical_documentation/cra_technical_documentation.rego): Third-party conformity assessment not documented (required for Important Class II / Critical products)",
         "props": [
          {
           "name": "label",
-          "value": "CRA Annex VII.6(b)"
+          "value": "CRA Art.32(3) / Art.32(4)"
          },
          {
           "name": "rego-package",
@@ -325211,7 +325211,7 @@
        {
         "uuid": "77aaf7a8-413f-5aa1-aaac-eda15de516fd",
         "control-id": "cra-CRA-Annex-II-9",
-        "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): User information does not disclose where the SBOM can be obtained",
+        "description": "Evaluated by Rego package cra.user_information (frameworks/compliance/cra/user_information/cra_user_information.rego): User information does not disclose where the SBOM can be obtained (applies where the manufacturer decides to make the SBOM available to users)",
         "props": [
          {
           "name": "label",
@@ -423349,7 +423349,7 @@
        {
         "uuid": "19bf22af-c436-5852-89d3-5ca7f5cba5ca",
         "control-id": "iso27701-A.3.23",
-        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Secure log-on to systems processing PII",
+        "description": "Evaluated by Rego package iso27701.main (frameworks/privacy/iso27701/iso27701_main.rego): Secure authentication to systems processing PII",
         "props": [
          {
           "name": "label",
@@ -465837,7 +465837,7 @@
        {
         "uuid": "ac84dc30-2e37-5cdb-9222-a1fb1afe697d",
         "control-id": "nist_cybersecurity_framework_2_0-CSF-DE.CM-01",
-        "description": "Evaluated by Rego package nist.csf.detect (frameworks/federal/nist/cybersecurity_framework_2.0/detect/detect.rego): Network not monitored to detect potential cybersecurity events",
+        "description": "Evaluated by Rego package nist.csf.detect (frameworks/federal/nist/cybersecurity_framework_2.0/detect/detect.rego): Networks and network services not monitored to find potentially adverse events",
         "props": [
          {
           "name": "label",
@@ -465937,7 +465937,7 @@
        {
         "uuid": "b25dc8d9-65f5-5ec8-9cd5-a5e9ca29f1cb",
         "control-id": "nist_cybersecurity_framework_2_0-CSF-ID.AM-01",
-        "description": "Evaluated by Rego package nist.csf.identify (frameworks/federal/nist/cybersecurity_framework_2.0/identify/identify.rego): Physical devices and systems not inventoried",
+        "description": "Evaluated by Rego package nist.csf.identify (frameworks/federal/nist/cybersecurity_framework_2.0/identify/identify.rego): Inventory of hardware managed by the organization not maintained",
         "props": [
          {
           "name": "label",
@@ -469437,7 +469437,7 @@
        {
         "uuid": "2dd64039-19b0-5cc9-8448-53603947be5b",
         "control-id": "nist_cybersecurity_framework_2_0-CSF-RC.RP-01",
-        "description": "Evaluated by Rego package nist.csf.recover (frameworks/federal/nist/cybersecurity_framework_2.0/recover/recover.rego): Recovery plan not executed during or after a cybersecurity incident",
+        "description": "Evaluated by Rego package nist.csf.recover (frameworks/federal/nist/cybersecurity_framework_2.0/recover/recover.rego): Recovery portion of the incident response plan not executed once initiated from the incident response process",
         "props": [
          {
           "name": "label",
@@ -525996,7 +525996,7 @@
      {
       "uuid": "8a13edce-a0c2-5477-9ca1-7bc655146c23",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.6.0/converters/exports/oscal/dist/catalogs/ny_dfs.json",
-      "description": "Controls of ny_dfs evaluated by the Rego Policy Libraries (35 controls, 1 Rego modules).",
+      "description": "Controls of ny_dfs evaluated by the Rego Policy Libraries (39 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -526006,13 +526006,13 @@
       ],
       "implemented-requirements": [
        {
-        "uuid": "fe058b9e-803b-5abb-a629-3bd9d0ca47c9",
-        "control-id": "ny_dfs-23-NYCRR-500.2",
+        "uuid": "5f9bf1a1-b88d-50d7-8cfc-cb6c778554a1",
+        "control-id": "ny_dfs-23-NYCRR-500.2-a",
         "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Cybersecurity program not established to protect information systems and nonpublic information",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.2"
+          "value": "23 NYCRR 500.2(a)"
          },
          {
           "name": "rego-package",
@@ -526108,11 +526108,36 @@
        {
         "uuid": "89aa5987-04e1-576f-8b42-be906c0cae73",
         "control-id": "ny_dfs-23-NYCRR-500.4-b",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): CISO has not provided annual report to board on cybersecurity program",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): CISO has not reported in writing at least annually to the senior governing body on the cybersecurity program",
         "props": [
          {
           "name": "label",
           "value": "23 NYCRR 500.4(b)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0c616cb0-42da-54a6-8cde-74c540722615",
+        "control-id": "ny_dfs-ny_dfs.main-1",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): 23 NYCRR 500.4(b)(3), (b)(5): CISO annual report does not address material cybersecurity risks and material cybersecurity events",
+        "props": [
+         {
+          "name": "label",
+          "value": "ny_dfs.main#1"
          },
          {
           "name": "rego-package",
@@ -526158,7 +526183,7 @@
        {
         "uuid": "001b8d5c-337f-58d5-ac10-086484ad4ab5",
         "control-id": "ny_dfs-23-NYCRR-500.5-a-2",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Bi-annual automated vulnerability scans not conducted",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Automated scans of information systems, with manual review of systems the scans do not cover, not conducted at the frequency determined by the risk assessment and promptly after material system changes",
         "props": [
          {
           "name": "label",
@@ -526181,13 +526206,13 @@
         ]
        },
        {
-        "uuid": "843ac444-a85b-5515-96a1-989692ceee39",
-        "control-id": "ny_dfs-23-NYCRR-500.5",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Penetration test and vulnerability assessment findings not tracked to remediation",
+        "uuid": "29df875c-b995-5581-a91d-1f4245715f17",
+        "control-id": "ny_dfs-23-NYCRR-500.5-c",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Vulnerabilities found by penetration tests and scans not tracked to timely remediation, prioritized by risk",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.5"
+          "value": "23 NYCRR 500.5(c)"
          },
          {
           "name": "rego-package",
@@ -526208,7 +526233,7 @@
        {
         "uuid": "cc05c31e-0978-5e04-b4d7-5522c64b4db3",
         "control-id": "ny_dfs-23-NYCRR-500.6-a",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Audit trail systems not designed to protect against tampering and alteration",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Audit trail systems not securely maintained — not protected against tampering and alteration",
         "props": [
          {
           "name": "label",
@@ -526233,7 +526258,7 @@
        {
         "uuid": "55cb1817-4913-5cae-981c-4d9d3a79493d",
         "control-id": "ny_dfs-23-NYCRR-500.6-b",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Financial records audit trail not retained for minimum 3 years",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Records of material financial transactions (500.6(a)(1)) not retained for not fewer than 5 years",
         "props": [
          {
           "name": "label",
@@ -526256,13 +526281,63 @@
         ]
        },
        {
-        "uuid": "de0300f8-d04c-5a5d-b886-6ceaa9efef23",
-        "control-id": "ny_dfs-23-NYCRR-500.7",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Least privilege not enforced — access limited to what is necessary for job function",
+        "uuid": "702968a0-f3dd-5f34-b1a1-8b7debdae96e",
+        "control-id": "ny_dfs-23-NYCRR-500.7-a-1",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Least privilege not enforced — user access privileges not limited to those necessary to perform the user's job",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.7"
+          "value": "23 NYCRR 500.7(a)(1)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "058566c0-908f-535c-880c-2c6305dfc377",
+        "control-id": "ny_dfs-23-NYCRR-500.7-a-4",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): User access privileges, privileged accounts included, not reviewed at least annually with unneeded accounts and access removed or disabled",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.7(a)(4)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f13e6e1f-c664-59ca-bbf8-be8c01b148ed",
+        "control-id": "ny_dfs-23-NYCRR-500.7-a-6",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Access not promptly terminated following departures",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.7(a)(6)"
          },
          {
           "name": "rego-package",
@@ -526283,7 +526358,7 @@
        {
         "uuid": "10380383-ef58-58c9-a924-2bbefd68c944",
         "control-id": "ny_dfs-23-NYCRR-500.7-b",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Privileged account access not reviewed at least annually",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Written password policy that meets industry standards not implemented",
         "props": [
          {
           "name": "label",
@@ -526306,84 +526381,9 @@
         ]
        },
        {
-        "uuid": "7839463f-7db2-5c9f-b2b5-08f3a676b23e",
-        "control-id": "ny_dfs-23-NYCRR-500.7-c",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Access not promptly revoked for terminated employees",
-        "props": [
-         {
-          "name": "label",
-          "value": "23 NYCRR 500.7(c)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "ny_dfs.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "1fdac5c3-bac2-57c2-b586-500921c61bd8",
-        "control-id": "ny_dfs-23-NYCRR-500.7-d",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Strong password policy not enforced for system access",
-        "props": [
-         {
-          "name": "label",
-          "value": "23 NYCRR 500.7(d)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "ny_dfs.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "014b9842-03b1-5c06-8f03-b01253e7d833",
-        "control-id": "ny_dfs-23-NYCRR-500.9",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Cybersecurity risk assessment not conducted",
-        "props": [
-         {
-          "name": "label",
-          "value": "23 NYCRR 500.9"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "ny_dfs.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "da18ca51-10e5-5f0f-9d18-c26ec8be2a90",
         "control-id": "ny_dfs-23-NYCRR-500.9-a",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Risk assessment not reviewed and updated periodically",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Cybersecurity risk assessment not conducted",
         "props": [
          {
           "name": "label",
@@ -526406,38 +526406,13 @@
         ]
        },
        {
-        "uuid": "f90face3-9b22-5316-aba2-381ecb2bb016",
-        "control-id": "ny_dfs-23-NYCRR-500.9-a-2",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Risk assessment does not address risks to nonpublic information",
-        "props": [
-         {
-          "name": "label",
-          "value": "23 NYCRR 500.9(a)(2)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "ny_dfs.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "00de9bb8-1f30-56fa-8bb6-935abcae1854",
-        "control-id": "ny_dfs-23-NYCRR-500.10-a",
+        "uuid": "5072f5a6-ef4b-5efe-af8e-68320ddc3110",
+        "control-id": "ny_dfs-23-NYCRR-500.10-a-1",
         "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Qualified cybersecurity personnel not employed or engaged",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.10(a)"
+          "value": "23 NYCRR 500.10(a)(1)"
          },
          {
           "name": "rego-package",
@@ -526456,13 +526431,13 @@
         ]
        },
        {
-        "uuid": "ba544280-7b38-59d2-bc0c-831d9ce01753",
-        "control-id": "ny_dfs-23-NYCRR-500.10-b",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Annual cybersecurity training not provided to all relevant personnel",
+        "uuid": "fa27bf98-fb92-590b-9908-3a9da3f56cbf",
+        "control-id": "ny_dfs-23-NYCRR-500.10-a-2",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Cybersecurity personnel not provided with cybersecurity updates and training sufficient to address relevant cybersecurity risks",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.10(b)"
+          "value": "23 NYCRR 500.10(a)(2)"
          },
          {
           "name": "rego-package",
@@ -526481,138 +526456,13 @@
         ]
        },
        {
-        "uuid": "0a5df624-074b-5316-bfd7-541b8b14476b",
-        "control-id": "ny_dfs-23-NYCRR-500.11",
+        "uuid": "21c4b775-23a5-5fff-839b-63fd2bab5f8e",
+        "control-id": "ny_dfs-23-NYCRR-500.11-a",
         "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Written third-party service provider security policy not implemented",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.11"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "ny_dfs.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "b1c349ff-8fe0-55da-adbb-60bc21c024be",
-        "control-id": "ny_dfs-23-NYCRR-500.11-a-1",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Third-party contracts do not require implementation of security controls",
-        "props": [
-         {
-          "name": "label",
-          "value": "23 NYCRR 500.11(a)(1)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "ny_dfs.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "c3483d36-83d4-5ef4-ad60-78ee22575dc5",
-        "control-id": "ny_dfs-23-NYCRR-500.11-a-2",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Third-party contracts do not require prompt notification of cybersecurity events",
-        "props": [
-         {
-          "name": "label",
-          "value": "23 NYCRR 500.11(a)(2)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "ny_dfs.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "17d0ca05-31de-57a8-bc66-1930db8c73f7",
-        "control-id": "ny_dfs-23-NYCRR-500.11-a-3",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Periodic due diligence of third-party service providers not conducted",
-        "props": [
-         {
-          "name": "label",
-          "value": "23 NYCRR 500.11(a)(3)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "ny_dfs.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "057a54ff-f444-56bb-a118-1df9a5a68ffc",
-        "control-id": "ny_dfs-23-NYCRR-500.12",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): MFA not implemented for remote access to information systems",
-        "props": [
-         {
-          "name": "label",
-          "value": "23 NYCRR 500.12"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "ny_dfs.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "0c616cb0-42da-54a6-8cde-74c540722615",
-        "control-id": "ny_dfs-ny_dfs.main-1",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): 23 NYCRR 500.12 (second amendment, enforceable 2025-11-01): MFA not enforced for all individuals accessing any information system, and no CISO-approved compensating controls are documented",
-        "props": [
-         {
-          "name": "label",
-          "value": "ny_dfs.main#1"
+          "value": "23 NYCRR 500.11(a)"
          },
          {
           "name": "rego-package",
@@ -526633,7 +526483,7 @@
        {
         "uuid": "058d4ba1-cf0d-5e25-b239-8a1186aa9e1e",
         "control-id": "ny_dfs-ny_dfs.main-2",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): 23 NYCRR 500.13(a) (second amendment, enforceable 2025-11-01): complete asset inventory of information systems not maintained",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): 23 NYCRR 500.11(a)(2), (b): Third-party contracts do not require the minimum cybersecurity practices the covered entity sets",
         "props": [
          {
           "name": "label",
@@ -526656,13 +526506,188 @@
         ]
        },
        {
-        "uuid": "328df24a-2a86-5751-9470-946b6e9dd62a",
-        "control-id": "ny_dfs-23-NYCRR-500.13-a",
+        "uuid": "ea7d17b4-324d-5a40-877b-6ca70acbc61a",
+        "control-id": "ny_dfs-23-NYCRR-500.11-b-3",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Third-party contracts do not require notice to the covered entity of cybersecurity events",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.11(b)(3)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b5ea498c-5a4f-5a21-81cd-b467b6e77f4b",
+        "control-id": "ny_dfs-23-NYCRR-500.11-a-4",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Periodic assessment of third-party service providers not conducted",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.11(a)(4)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "475be493-76d9-57c2-8347-f02abd1d9b8e",
+        "control-id": "ny_dfs-23-NYCRR-500.12-a-1",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): MFA not implemented for remote access to information systems",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.12(a)(1)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c6e19eec-eab4-53aa-bc77-e8c47c17be56",
+        "control-id": "ny_dfs-23-NYCRR-500.12-a",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): MFA not implemented for third-party access to internal networks",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.12(a)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4f4e2f8f-100f-57cb-bbd4-2cd4ad2bd48c",
+        "control-id": "ny_dfs-23-NYCRR-500.12-a-3",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): MFA not implemented for privileged account access",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.12(a)(3)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "cc517dd2-55b7-5316-baf4-bbf202d63488",
+        "control-id": "ny_dfs-ny_dfs.main-3",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): 23 NYCRR 500.12(a) (second amendment, enforceable 2025-11-01): MFA not enforced for all individuals accessing any information system, and no CISO-approved compensating controls (500.12(b)) are documented",
+        "props": [
+         {
+          "name": "label",
+          "value": "ny_dfs.main#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0bf37a9b-79d3-5f17-ac78-bd0bebb57611",
+        "control-id": "ny_dfs-ny_dfs.main-4",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): 23 NYCRR 500.13(a) (second amendment, enforceable 2025-11-01): complete asset inventory of information systems not maintained",
+        "props": [
+         {
+          "name": "label",
+          "value": "ny_dfs.main#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8151f9f0-6d0e-5a12-91bf-34c9f5cab99d",
+        "control-id": "ny_dfs-23-NYCRR-500.13-a-1",
         "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): asset inventory does not track the required fields — owner, location, classification/sensitivity, support expiration date, recovery time objectives",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.13(a)"
+          "value": "23 NYCRR 500.13(a)(1)"
          },
          {
           "name": "rego-package",
@@ -526681,13 +526706,13 @@
         ]
        },
        {
-        "uuid": "dc213a20-2bc2-5baf-a458-3f1d56f59c67",
-        "control-id": "ny_dfs-23-NYCRR-500.13",
+        "uuid": "4a7f1cee-b381-5af1-83b6-e8e9ea3cd462",
+        "control-id": "ny_dfs-23-NYCRR-500.13-b",
         "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Data retention and disposal policy not documented",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.13"
+          "value": "23 NYCRR 500.13(b)"
          },
          {
           "name": "rego-package",
@@ -526706,13 +526731,13 @@
         ]
        },
        {
-        "uuid": "56b4ce31-ab34-5ed2-8a8b-4865a8fb2b2e",
-        "control-id": "ny_dfs-23-NYCRR-500.14-a",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Annual cybersecurity awareness training not provided to all personnel",
+        "uuid": "bf2410b4-8045-55cf-b11c-234f89ddb240",
+        "control-id": "ny_dfs-23-NYCRR-500.14-a-3",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Annual cybersecurity awareness training that includes social engineering not provided to all personnel",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.14(a)"
+          "value": "23 NYCRR 500.14(a)(3)"
          },
          {
           "name": "rego-package",
@@ -526731,13 +526756,13 @@
         ]
        },
        {
-        "uuid": "5e7c8f8e-e32e-55bd-be1b-107b68da7cdc",
-        "control-id": "ny_dfs-23-NYCRR-500.14-b",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Monitoring systems not in place to detect anomalous activity",
+        "uuid": "da0bb138-07c3-5571-b1e2-3ca5b02b6633",
+        "control-id": "ny_dfs-23-NYCRR-500.14-b-1",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Endpoint detection and response solution not in place to monitor anomalous activity (required of class A companies)",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.14(b)"
+          "value": "23 NYCRR 500.14(b)(1)"
          },
          {
           "name": "rego-package",
@@ -526756,13 +526781,38 @@
         ]
        },
        {
-        "uuid": "2b64eccd-0a8d-5c92-b68b-b563813382fc",
-        "control-id": "ny_dfs-23-NYCRR-500.15",
+        "uuid": "e374eea9-89d7-5334-a6a3-eedfd1d52673",
+        "control-id": "ny_dfs-23-NYCRR-500.14-a-1",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Authorized user activity not monitored to detect unauthorized access",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.14(a)(1)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9f2f1701-a450-5947-9648-63eb7431b5b1",
+        "control-id": "ny_dfs-23-NYCRR-500.15-a",
         "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Nonpublic information not encrypted in transit over external networks",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.15"
+          "value": "23 NYCRR 500.15(a)"
          },
          {
           "name": "rego-package",
@@ -526781,13 +526831,13 @@
         ]
        },
        {
-        "uuid": "70b9fa7d-7ae9-5da4-87b1-97c0570617aa",
-        "control-id": "ny_dfs-23-NYCRR-500.16",
+        "uuid": "61346711-86c2-5811-a4ed-7f6b4d8d1afe",
+        "control-id": "ny_dfs-23-NYCRR-500.16-a-1",
         "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Written incident response plan not established and maintained",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.16"
+          "value": "23 NYCRR 500.16(a)(1)"
          },
          {
           "name": "rego-package",
@@ -526806,13 +526856,38 @@
         ]
        },
        {
-        "uuid": "2563e1f4-89e0-5ecb-904c-cfeaa442b776",
-        "control-id": "ny_dfs-23-NYCRR-500.16-b-1",
+        "uuid": "c2905652-3395-5ff6-a73f-cbd974bd0087",
+        "control-id": "ny_dfs-23-NYCRR-500.16-d-1",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Incident response plan not tested at least annually",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.16(d)(1)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9169dd3a-db97-5939-ae04-ebdf2eb00e9d",
+        "control-id": "ny_dfs-23-NYCRR-500.16-a-1-iii",
         "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Roles and responsibilities not defined in incident response plan",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.16(b)(1)"
+          "value": "23 NYCRR 500.16(a)(1)(iii)"
          },
          {
           "name": "rego-package",
@@ -526831,13 +526906,13 @@
         ]
        },
        {
-        "uuid": "dfc3c561-44b1-57b7-a517-463d14ddd587",
-        "control-id": "ny_dfs-23-NYCRR-500.17-a",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Process not established to notify DFS Superintendent within 72 hours of material cybersecurity event",
+        "uuid": "b9e032dd-c03e-51b7-aa35-e4f55f6d811b",
+        "control-id": "ny_dfs-23-NYCRR-500.16-a-2",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Business continuity and disaster recovery plan not established for cybersecurity-related disruptions",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.17(a)"
+          "value": "23 NYCRR 500.16(a)(2)"
          },
          {
           "name": "rego-package",
@@ -526856,13 +526931,38 @@
         ]
        },
        {
-        "uuid": "efa86654-f752-51cd-be60-3188b3765604",
-        "control-id": "ny_dfs-23-NYCRR-500.17-b",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Annual certification of compliance not filed with DFS Superintendent",
+        "uuid": "220d9ff6-a63f-5f35-84ae-460e9bb73e07",
+        "control-id": "ny_dfs-23-NYCRR-500.17-a-1",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Process not established to notify DFS Superintendent within 72 hours of determining that a cybersecurity incident has occurred",
         "props": [
          {
           "name": "label",
-          "value": "23 NYCRR 500.17(b)"
+          "value": "23 NYCRR 500.17(a)(1)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "ny_dfs.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "022c8970-d6db-5875-b73d-db2e1a6bafeb",
+        "control-id": "ny_dfs-23-NYCRR-500.17-b-1",
+        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): Annual certification of material compliance, or acknowledgment of noncompliance, not filed with DFS Superintendent by April 15",
+        "props": [
+         {
+          "name": "label",
+          "value": "23 NYCRR 500.17(b)(1)"
          },
          {
           "name": "rego-package",

@@ -10,7 +10,7 @@
   "frameworks/financial/ny_dfs/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.ny_dfs.evidence_rule_test.all_pass_input",
+ "x-fixture": "data.ny_dfs.citations_test.fx",
  "type": "object",
  "properties": {
   "access_control": {
@@ -108,7 +108,7 @@
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
-      "minimum_3_years_financial": {
+      "minimum_3_years_cybersecurity_events": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -116,7 +116,7 @@
         true
        ]
       },
-      "minimum_5_years_security": {
+      "minimum_5_years_financial": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -494,7 +494,7 @@
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
-        "annual": {
+        "updates_and_training_provided": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
          "type": "boolean",
          "x-type-source": "fixture",
@@ -608,7 +608,7 @@
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
-      "semi_annual": {
+      "at_risk_assessment_frequency": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -714,8 +714,8 @@
   "asset_inventory.tracks_required_fields",
   "audit_trail",
   "audit_trail.retention",
-  "audit_trail.retention.minimum_3_years_financial",
-  "audit_trail.retention.minimum_5_years_security",
+  "audit_trail.retention.minimum_3_years_cybersecurity_events",
+  "audit_trail.retention.minimum_5_years_financial",
   "audit_trail.systems",
   "audit_trail.systems.tamper_resistant",
   "business_continuity",
@@ -772,7 +772,7 @@
   "personnel.qualified_staff.available",
   "personnel.training",
   "personnel.training.cybersecurity",
-  "personnel.training.cybersecurity.annual",
+  "personnel.training.cybersecurity.updates_and_training_provided",
   "risk_assessment",
   "risk_assessment.conducted",
   "risk_assessment.covers_nonpublic_information",
@@ -788,7 +788,7 @@
   "testing.penetration_test",
   "testing.penetration_test.annual",
   "testing.vulnerability_assessment",
-  "testing.vulnerability_assessment.semi_annual",
+  "testing.vulnerability_assessment.at_risk_assessment_frequency",
   "third_party",
   "third_party.assessment",
   "third_party.assessment.periodic_due_diligence",

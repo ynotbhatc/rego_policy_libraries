@@ -1093,10 +1093,17 @@ test_all_pass_fixture_passes_every_module if {
 	}
 }
 
+# Bad evidence never goes unreported. For the three advisory checks (owner decision 2026-12-07) it is reported as
+# an advisory and the module stays compliant; for every other fact the module is not compliant.
+_no_advisory(name, inp) if not data.cra[name].advisory with input as inp
+
+_no_advisory(name, inp) if count(data.cra[name].advisory) == 0 with input as inp
+
 _passing_mutations := [sprintf("%s: %s", [name, bad.case]) |
 	some name, fx in fixtures
 	some bad in _bad_inputs(fx)
 	data.cra[name].compliant with input as bad.input with data.iso27001.cryptography as _iso_ok
+	_no_advisory(name, bad.input)
 ]
 
 test_no_mutated_fixture_passes if {

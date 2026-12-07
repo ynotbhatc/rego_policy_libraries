@@ -127,11 +127,6 @@
         "id": "cra-CRA-Art.18-1_stmt",
         "name": "statement",
         "prose": "Written mandate from the manufacturer to the authorised representative not in place"
-       },
-       {
-        "id": "cra-CRA-Art.18-1_obj.1",
-        "name": "assessment-objective",
-        "prose": "Non-EU manufacturer has not appointed an authorised representative established in the Union"
        }
       ],
       "class": "compliance"
@@ -279,16 +274,16 @@
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.18-3-d",
-      "title": "Authorised representative aware of manufacturer breach of CRA but has not informed competent authorities",
+      "id": "cra-cra.authorised_representative-1",
+      "title": "CRA Art.18 (practice, not a CRA clause): Authorised representative aware of manufacturer breach of CRA but has not informed competent authorities",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.18(3)(d)"
+        "value": "cra.authorised_representative#1"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.18(3)(d)"
+        "value": "cra.authorised_representative#1"
        },
        {
         "name": "rego-package",
@@ -304,14 +299,42 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.18-3-d_stmt",
+        "id": "cra-cra.authorised_representative-1_stmt",
         "name": "statement",
-        "prose": "Authorised representative aware of manufacturer breach of CRA but has not informed competent authorities"
+        "prose": "CRA Art.18 (practice, not a CRA clause): Authorised representative aware of manufacturer breach of CRA but has not informed competent authorities"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-cra.authorised_representative-2",
+      "title": "CRA Art.18 (practice, not a CRA clause): Authorised representative aware of manufacturer's persistent breach but has not considered mandate termination",
+      "props": [
+       {
+        "name": "label",
+        "value": "cra.authorised_representative#2"
        },
        {
-        "id": "cra-CRA-Art.18-3-d_obj.1",
-        "name": "assessment-objective",
-        "prose": "Authorised representative aware of manufacturer's persistent breach but has not considered mandate termination"
+        "name": "alt-identifier",
+        "value": "cra.authorised_representative#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.authorised_representative"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9d382118-3d5b-5e91-863a-ce8943beed58",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-cra.authorised_representative-2_stmt",
+        "name": "statement",
+        "prose": "CRA Art.18 (practice, not a CRA clause): Authorised representative aware of manufacturer's persistent breach but has not considered mandate termination"
        }
       ],
       "class": "compliance"
@@ -345,26 +368,21 @@
         "id": "cra-CRA-Art.18-2_stmt",
         "name": "statement",
         "prose": "Manufacturer's obligation to ensure essential requirements compliance has been delegated to the authorised representative — this delegation is not permitted"
-       },
-       {
-        "id": "cra-CRA-Art.18-2_obj.1",
-        "name": "assessment-objective",
-        "prose": "Manufacturer's obligation to perform conformity assessment has been delegated to the authorised representative — this delegation is not permitted"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.18-5",
-      "title": "Authorised representative contact details not included in product user information / accompanying documentation",
+      "id": "cra-cra.authorised_representative-3",
+      "title": "CRA Art.18 (practice, not a CRA clause): Authorised representative contact details not included in product user information / accompanying documentation",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.18(5)"
+        "value": "cra.authorised_representative#3"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.18(5)"
+        "value": "cra.authorised_representative#3"
        },
        {
         "name": "rego-package",
@@ -380,24 +398,24 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.18-5_stmt",
+        "id": "cra-cra.authorised_representative-3_stmt",
         "name": "statement",
-        "prose": "Authorised representative contact details not included in product user information / accompanying documentation"
+        "prose": "CRA Art.18 (practice, not a CRA clause): Authorised representative contact details not included in product user information / accompanying documentation"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cra-cra.authorised_representative-1",
+      "id": "cra-cra.authorised_representative-4",
       "title": "%s: applicability not determined — %s",
       "props": [
        {
         "name": "label",
-        "value": "cra.authorised_representative#1"
+        "value": "cra.authorised_representative#4"
        },
        {
         "name": "alt-identifier",
-        "value": "cra.authorised_representative#1"
+        "value": "cra.authorised_representative#4"
        },
        {
         "name": "rego-package",
@@ -413,7 +431,7 @@
       ],
       "parts": [
        {
-        "id": "cra-cra.authorised_representative-1_stmt",
+        "id": "cra-cra.authorised_representative-4_stmt",
         "name": "statement",
         "prose": "%s: applicability not determined — %s"
        }
@@ -1116,16 +1134,16 @@
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Annex-I.6-b",
+      "id": "cra-CRA-Annex-I-Part-I-2-f",
       "title": "Anti-rollback enforcement not in place — older signed firmware can be re-installed, defeating tamper detection",
       "props": [
        {
         "name": "label",
-        "value": "CRA Annex I.6(b)"
+        "value": "CRA Annex I Part I (2)(f)"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Annex I.6(b)"
+        "value": "CRA Annex I Part I (2)(f)"
        },
        {
         "name": "rego-package",
@@ -1137,28 +1155,42 @@
        {
         "href": "#209e06a3-8151-5994-bcdc-45c5dcd08fa2",
         "rel": "implementation"
+       },
+       {
+        "href": "#882fa732-832a-5d1a-814d-0be2ae940e93",
+        "rel": "implementation"
        }
       ],
       "parts": [
        {
-        "id": "cra-CRA-Annex-I.6-b_stmt",
+        "id": "cra-CRA-Annex-I-Part-I-2-f_stmt",
         "name": "statement",
         "prose": "Anti-rollback enforcement not in place — older signed firmware can be re-installed, defeating tamper detection"
+       },
+       {
+        "id": "cra-CRA-Annex-I-Part-I-2-f_obj.1",
+        "name": "assessment-objective",
+        "prose": "Product does not protect integrity of stored/transmitted code and configuration (no code signing)"
+       },
+       {
+        "id": "cra-CRA-Annex-I-Part-I-2-f_obj.2",
+        "name": "assessment-objective",
+        "prose": "Tamper detection / anti-rollback mechanisms not implemented"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Annex-I.6-interaction-with-I.4",
+      "id": "cra-CRA-Annex-I-Part-I-2-f-interaction-with-2-d",
       "title": "Signing keys not held in hardware-backed storage — chain of trust depends on a key the host OS can read",
       "props": [
        {
         "name": "label",
-        "value": "CRA Annex I.6 (interaction with I.4)"
+        "value": "CRA Annex I Part I (2)(f) (interaction with (2)(d))"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Annex I.6 (interaction with I.4)"
+        "value": "CRA Annex I Part I (2)(f) (interaction with (2)(d))"
        },
        {
         "name": "rego-package",
@@ -1174,7 +1206,7 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Annex-I.6-interaction-with-I.4_stmt",
+        "id": "cra-CRA-Annex-I-Part-I-2-f-interaction-with-2-d_stmt",
         "name": "statement",
         "prose": "Signing keys not held in hardware-backed storage — chain of trust depends on a key the host OS can read"
        }
@@ -1182,16 +1214,16 @@
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Annex-I.4-auth-interaction",
-      "title": "Cryptographic modules used for authentication are not FIPS 140-2/3 validated — state-of-the-art claim is not defensible",
+      "id": "cra-CRA-Annex-I-Part-I-2-d-auth-interaction",
+      "title": "Cryptographic modules used for authentication are not FIPS 140-2/3 validated — the claim of appropriate control mechanisms is not defensible",
       "props": [
        {
         "name": "label",
-        "value": "CRA Annex I.4 (auth interaction)"
+        "value": "CRA Annex I Part I (2)(d) (auth interaction)"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Annex I.4 (auth interaction)"
+        "value": "CRA Annex I Part I (2)(d) (auth interaction)"
        },
        {
         "name": "rego-package",
@@ -1207,9 +1239,9 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Annex-I.4-auth-interaction_stmt",
+        "id": "cra-CRA-Annex-I-Part-I-2-d-auth-interaction_stmt",
         "name": "statement",
-        "prose": "Cryptographic modules used for authentication are not FIPS 140-2/3 validated — state-of-the-art claim is not defensible"
+        "prose": "Cryptographic modules used for authentication are not FIPS 140-2/3 validated — the claim of appropriate control mechanisms is not defensible"
        }
       ],
       "class": "compliance"
@@ -1528,39 +1560,6 @@
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Annex-V.9",
-      "title": "Declaration of Conformity does not state the declared support period",
-      "props": [
-       {
-        "name": "label",
-        "value": "CRA Annex V.9"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "CRA Annex V.9"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cra.declaration_of_conformity"
-       }
-      ],
-      "links": [
-       {
-        "href": "#79ab848d-677a-5192-bcdf-e4f1c82af613",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cra-CRA-Annex-V.9_stmt",
-        "name": "statement",
-        "prose": "Declaration of Conformity does not state the declared support period"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "cra-CRA-Annex-V-8",
       "title": "Declaration of Conformity has not been signed for and on behalf of the manufacturer",
       "props": [
@@ -1821,22 +1820,22 @@
        {
         "id": "cra-CRA-Art.20-3_obj.1",
         "name": "assessment-objective",
-        "prose": "Storage or transport conditions risk jeopardising product compliance with essential requirements"
+        "prose": "Distributor has not informed the manufacturer of suspected non-conformity"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.20-2",
-      "title": "Distributor has not informed the manufacturer of suspected non-conformity",
+      "id": "cra-cra.distributor_obligations-1",
+      "title": "CRA Art.20 (practice, not a CRA clause): Storage or transport conditions risk jeopardising product compliance with essential requirements",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.20(2)"
+        "value": "cra.distributor_obligations#1"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.20(2)"
+        "value": "cra.distributor_obligations#1"
        },
        {
         "name": "rego-package",
@@ -1852,9 +1851,9 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.20-2_stmt",
+        "id": "cra-cra.distributor_obligations-1_stmt",
         "name": "statement",
-        "prose": "Distributor has not informed the manufacturer of suspected non-conformity"
+        "prose": "CRA Art.20 (practice, not a CRA clause): Storage or transport conditions risk jeopardising product compliance with essential requirements"
        }
       ],
       "class": "compliance"
@@ -1988,41 +1987,8 @@
       "class": "compliance"
      },
      {
-      "id": "cra-cra.distributor_obligations-1",
-      "title": "%s: applicability not determined — %s",
-      "props": [
-       {
-        "name": "label",
-        "value": "cra.distributor_obligations#1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "cra.distributor_obligations#1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cra.distributor_obligations"
-       }
-      ],
-      "links": [
-       {
-        "href": "#0fe99d0f-c576-5943-8fc2-b4534fde418b",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cra-cra.distributor_obligations-1_stmt",
-        "name": "statement",
-        "prose": "%s: applicability not determined — %s"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "cra-cra.distributor_obligations-2",
-      "title": "%s: applicability not determined — evidence missing: %s not collected as text",
+      "title": "%s: applicability not determined — %s",
       "props": [
        {
         "name": "label",
@@ -2047,6 +2013,39 @@
       "parts": [
        {
         "id": "cra-cra.distributor_obligations-2_stmt",
+        "name": "statement",
+        "prose": "%s: applicability not determined — %s"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-cra.distributor_obligations-3",
+      "title": "%s: applicability not determined — evidence missing: %s not collected as text",
+      "props": [
+       {
+        "name": "label",
+        "value": "cra.distributor_obligations#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cra.distributor_obligations#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.distributor_obligations"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0fe99d0f-c576-5943-8fc2-b4534fde418b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-cra.distributor_obligations-3_stmt",
         "name": "statement",
         "prose": "%s: applicability not determined — evidence missing: %s not collected as text"
        }
@@ -2290,44 +2289,6 @@
         "id": "cra-CRA-Annex-I-Part-I-2-d_obj.1",
         "name": "assessment-objective",
         "prose": "Identity and access management controls not implemented"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cra-CRA-Annex-I-Part-I-2-f",
-      "title": "Product does not protect integrity of stored/transmitted code and configuration (no code signing)",
-      "props": [
-       {
-        "name": "label",
-        "value": "CRA Annex I Part I (2)(f)"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "CRA Annex I Part I (2)(f)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cra.essential_requirements"
-       }
-      ],
-      "links": [
-       {
-        "href": "#882fa732-832a-5d1a-814d-0be2ae940e93",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cra-CRA-Annex-I-Part-I-2-f_stmt",
-        "name": "statement",
-        "prose": "Product does not protect integrity of stored/transmitted code and configuration (no code signing)"
-       },
-       {
-        "id": "cra-CRA-Annex-I-Part-I-2-f_obj.1",
-        "name": "assessment-objective",
-        "prose": "Tamper detection / anti-rollback mechanisms not implemented"
        }
       ],
       "class": "compliance"
@@ -2949,8 +2910,41 @@
       "class": "compliance"
      },
      {
+      "id": "cra-cra.importer_obligations-1",
+      "title": "CRA Art.19 (practice, not a CRA clause): Storage/transport conditions may jeopardise the product's compliance with essential requirements",
+      "props": [
+       {
+        "name": "label",
+        "value": "cra.importer_obligations#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cra.importer_obligations#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.importer_obligations"
+       }
+      ],
+      "links": [
+       {
+        "href": "#527aa8c2-6a64-5297-99b2-d47f93a9485e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-cra.importer_obligations-1_stmt",
+        "name": "statement",
+        "prose": "CRA Art.19 (practice, not a CRA clause): Storage/transport conditions may jeopardise the product's compliance with essential requirements"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
       "id": "cra-CRA-Art.19-3",
-      "title": "Storage/transport conditions may jeopardise the product's compliance with essential requirements",
+      "title": "Importer has not informed the manufacturer about a known cybersecurity risk in the product",
       "props": [
        {
         "name": "label",
@@ -2976,15 +2970,10 @@
        {
         "id": "cra-CRA-Art.19-3_stmt",
         "name": "statement",
-        "prose": "Storage/transport conditions may jeopardise the product's compliance with essential requirements"
-       },
-       {
-        "id": "cra-CRA-Art.19-3_obj.1",
-        "name": "assessment-objective",
         "prose": "Importer has not informed the manufacturer about a known cybersecurity risk in the product"
        },
        {
-        "id": "cra-CRA-Art.19-3_obj.2",
+        "id": "cra-CRA-Art.19-3_obj.1",
         "name": "assessment-objective",
         "prose": "Importer has not informed market surveillance authorities of a significant cybersecurity risk"
        }
@@ -3096,41 +3085,8 @@
       "class": "compliance"
      },
      {
-      "id": "cra-cra.importer_obligations-1",
-      "title": "%s: applicability not determined — %s",
-      "props": [
-       {
-        "name": "label",
-        "value": "cra.importer_obligations#1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "cra.importer_obligations#1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cra.importer_obligations"
-       }
-      ],
-      "links": [
-       {
-        "href": "#527aa8c2-6a64-5297-99b2-d47f93a9485e",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cra-cra.importer_obligations-1_stmt",
-        "name": "statement",
-        "prose": "%s: applicability not determined — %s"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "cra-cra.importer_obligations-2",
-      "title": "%s: applicability not determined — evidence missing: %s not collected as text",
+      "title": "%s: applicability not determined — %s",
       "props": [
        {
         "name": "label",
@@ -3155,6 +3111,39 @@
       "parts": [
        {
         "id": "cra-cra.importer_obligations-2_stmt",
+        "name": "statement",
+        "prose": "%s: applicability not determined — %s"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-cra.importer_obligations-3",
+      "title": "%s: applicability not determined — evidence missing: %s not collected as text",
+      "props": [
+       {
+        "name": "label",
+        "value": "cra.importer_obligations#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cra.importer_obligations#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.importer_obligations"
+       }
+      ],
+      "links": [
+       {
+        "href": "#527aa8c2-6a64-5297-99b2-d47f93a9485e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-cra.importer_obligations-3_stmt",
         "name": "statement",
         "prose": "%s: applicability not determined — evidence missing: %s not collected as text"
        }
@@ -3420,7 +3409,7 @@
      },
      {
       "id": "cra-CRA-Art.14-8",
-      "title": "impacted users not informed without undue delay about the incident/vulnerability",
+      "title": "impacted users not informed in a timely manner about the incident/vulnerability",
       "props": [
        {
         "name": "label",
@@ -3446,7 +3435,7 @@
        {
         "id": "cra-CRA-Art.14-8_stmt",
         "name": "statement",
-        "prose": "impacted users not informed without undue delay about the incident/vulnerability"
+        "prose": "impacted users not informed in a timely manner about the incident/vulnerability"
        },
        {
         "id": "cra-CRA-Art.14-8_obj.1",
@@ -4048,16 +4037,16 @@
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.13-14",
-      "title": "Plan to notify users at least 12 months before end-of-support not in place",
+      "id": "cra-CRA-Art.13-19",
+      "title": "No provision to notify users that the product has reached the end of its support period (required where technically feasible)",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.13(14)"
+        "value": "CRA Art.13(19)"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.13(14)"
+        "value": "CRA Art.13(19)"
        },
        {
         "name": "rego-package",
@@ -4073,24 +4062,24 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.13-14_stmt",
+        "id": "cra-CRA-Art.13-19_stmt",
         "name": "statement",
-        "prose": "Plan to notify users at least 12 months before end-of-support not in place"
+        "prose": "No provision to notify users that the product has reached the end of its support period (required where technically feasible)"
        }
       ],
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.13-general",
-      "title": "No designated product security role (PSIRT lead or equivalent) within the manufacturer",
+      "id": "cra-cra.manufacturer_obligations-1",
+      "title": "CRA Art.13 (practice, not a CRA clause): No designated product security role (PSIRT lead or equivalent) within the manufacturer",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.13 (general)"
+        "value": "cra.manufacturer_obligations#1"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.13 (general)"
+        "value": "cra.manufacturer_obligations#1"
        },
        {
         "name": "rego-package",
@@ -4106,9 +4095,9 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.13-general_stmt",
+        "id": "cra-cra.manufacturer_obligations-1_stmt",
         "name": "statement",
-        "prose": "No designated product security role (PSIRT lead or equivalent) within the manufacturer"
+        "prose": "CRA Art.13 (practice, not a CRA clause): No designated product security role (PSIRT lead or equivalent) within the manufacturer"
        }
       ],
       "class": "compliance"
@@ -5087,7 +5076,7 @@
    {
     "id": "cra-cra_substantial_modification",
     "class": "rego-module",
-    "title": "EU Cyber Resilience Act (CRA) — Article 22 (definition: Art. 3(40))",
+    "title": "EU Cyber Resilience Act (CRA) — Article 22 (definition: Art. 3(30))",
     "props": [
      {
       "name": "rego-package",
@@ -5107,16 +5096,16 @@
     ],
     "controls": [
      {
-      "id": "cra-CRA-Art.22-1",
+      "id": "cra-CRA-Art.3-30-Art.22-readiness",
       "title": "No documented process to assess whether a planned change constitutes a substantial modification",
       "props": [
        {
         "name": "label",
-        "value": "CRA Art.22(1)"
+        "value": "CRA Art.3(30) / Art.22 readiness"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Art.22(1)"
+        "value": "CRA Art.3(30) / Art.22 readiness"
        },
        {
         "name": "rego-package",
@@ -5132,19 +5121,14 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Art.22-1_stmt",
+        "id": "cra-CRA-Art.3-30-Art.22-readiness_stmt",
         "name": "statement",
         "prose": "No documented process to assess whether a planned change constitutes a substantial modification"
        },
        {
-        "id": "cra-CRA-Art.22-1_obj.1",
+        "id": "cra-CRA-Art.3-30-Art.22-readiness_obj.1",
         "name": "assessment-objective",
         "prose": "Substantial-modification assessment criteria not published / documented"
-       },
-       {
-        "id": "cra-CRA-Art.22-1_obj.2",
-        "name": "assessment-objective",
-        "prose": "Modifier of a substantially-modified product has not assumed manufacturer obligations under Article 13"
        }
       ],
       "class": "compliance"
@@ -5183,6 +5167,39 @@
         "id": "cra-CRA-Art.22-2_obj.1",
         "name": "assessment-objective",
         "prose": "Re-performed conformity assessment scope does not cover the modified aspects of the product"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-CRA-Art.22-1",
+      "title": "Modifier of a substantially-modified product has not assumed manufacturer obligations under Article 13",
+      "props": [
+       {
+        "name": "label",
+        "value": "CRA Art.22(1)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CRA Art.22(1)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.substantial_modification"
+       }
+      ],
+      "links": [
+       {
+        "href": "#690fe0cd-3896-5cc7-934f-047068f8d5e0",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-CRA-Art.22-1_stmt",
+        "name": "statement",
+        "prose": "Modifier of a substantially-modified product has not assumed manufacturer obligations under Article 13"
        }
       ],
       "class": "compliance"
@@ -5419,41 +5436,8 @@
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Art.22",
-      "title": "Substantial-modification assessment criteria not reviewed at least annually",
-      "props": [
-       {
-        "name": "label",
-        "value": "CRA Art.22"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "CRA Art.22"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cra.substantial_modification"
-       }
-      ],
-      "links": [
-       {
-        "href": "#690fe0cd-3896-5cc7-934f-047068f8d5e0",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cra-CRA-Art.22_stmt",
-        "name": "statement",
-        "prose": "Substantial-modification assessment criteria not reviewed at least annually"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "cra-cra.substantial_modification-1",
-      "title": "%s: applicability not determined — %s",
+      "title": "CRA Art.22 readiness (practice, not a CRA clause): Substantial-modification assessment criteria not reviewed at least annually",
       "props": [
        {
         "name": "label",
@@ -5478,6 +5462,39 @@
       "parts": [
        {
         "id": "cra-cra.substantial_modification-1_stmt",
+        "name": "statement",
+        "prose": "CRA Art.22 readiness (practice, not a CRA clause): Substantial-modification assessment criteria not reviewed at least annually"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cra-cra.substantial_modification-2",
+      "title": "%s: applicability not determined — %s",
+      "props": [
+       {
+        "name": "label",
+        "value": "cra.substantial_modification#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cra.substantial_modification#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.substantial_modification"
+       }
+      ],
+      "links": [
+       {
+        "href": "#690fe0cd-3896-5cc7-934f-047068f8d5e0",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-cra.substantial_modification-2_stmt",
         "name": "statement",
         "prose": "%s: applicability not determined — %s"
        }
@@ -5551,7 +5568,7 @@
        {
         "id": "cra-CRA-Annex-I-Part-II-1-via-SLSA_obj.3",
         "name": "assessment-objective",
-        "prose": "SBOM components missing license declarations — required for traceability of third-party components per Art.13(6)"
+        "prose": "SBOM components missing license declarations — the component record that third-party due diligence (Art.13(5)) relies on is incomplete"
        },
        {
         "id": "cra-CRA-Annex-I-Part-II-1-via-SLSA_obj.4",
@@ -5595,38 +5612,10 @@
         "id": "cra-CRA-Annex-I-Part-I-2-f-via-SLSA_obj.1",
         "name": "assessment-objective",
         "prose": "Artifact signature verification failed — distributed artifact integrity is broken"
-       }
-      ],
-      "class": "compliance"
-     },
-     {
-      "id": "cra-CRA-Annex-I.6-b-via-SLSA",
-      "title": "Signing identity not from an approved OIDC provider — tamper detection chain of trust is weakened",
-      "props": [
-       {
-        "name": "label",
-        "value": "CRA Annex I.6(b) (via SLSA)"
        },
        {
-        "name": "alt-identifier",
-        "value": "CRA Annex I.6(b) (via SLSA)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cra.supply_chain_evidence"
-       }
-      ],
-      "links": [
-       {
-        "href": "#8e97271f-acf0-525f-8eee-d9cfa9a0e076",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cra-CRA-Annex-I.6-b-via-SLSA_stmt",
-        "name": "statement",
+        "id": "cra-CRA-Annex-I-Part-I-2-f-via-SLSA_obj.2",
+        "name": "assessment-objective",
         "prose": "Signing identity not from an approved OIDC provider — tamper detection chain of trust is weakened"
        }
       ],
@@ -5634,7 +5623,7 @@
      },
      {
       "id": "cra-CRA-Art.13-6-via-SLSA",
-      "title": "Third-party component has a known CVE — manufacturer's vulnerability monitoring obligation triggered",
+      "title": "Third-party component has a known CVE — the duty to report it to the component's maintainer and to remediate it applies",
       "props": [
        {
         "name": "label",
@@ -5660,7 +5649,7 @@
        {
         "id": "cra-CRA-Art.13-6-via-SLSA_stmt",
         "name": "statement",
-        "prose": "Third-party component has a known CVE — manufacturer's vulnerability monitoring obligation triggered"
+        "prose": "Third-party component has a known CVE — the duty to report it to the component's maintainer and to remediate it applies"
        }
       ],
       "class": "compliance"
@@ -6111,16 +6100,16 @@
       "class": "compliance"
      },
      {
-      "id": "cra-CRA-Annex-VII.6-b",
+      "id": "cra-CRA-Art.32-3-Art.32-4",
       "title": "Third-party conformity assessment not documented (required for Important Class II / Critical products)",
       "props": [
        {
         "name": "label",
-        "value": "CRA Annex VII.6(b)"
+        "value": "CRA Art.32(3) / Art.32(4)"
        },
        {
         "name": "alt-identifier",
-        "value": "CRA Annex VII.6(b)"
+        "value": "CRA Art.32(3) / Art.32(4)"
        },
        {
         "name": "rego-package",
@@ -6136,7 +6125,7 @@
       ],
       "parts": [
        {
-        "id": "cra-CRA-Annex-VII.6-b_stmt",
+        "id": "cra-CRA-Art.32-3-Art.32-4_stmt",
         "name": "statement",
         "prose": "Third-party conformity assessment not documented (required for Important Class II / Critical products)"
        }
@@ -6468,7 +6457,7 @@
      },
      {
       "id": "cra-CRA-Annex-II-9",
-      "title": "User information does not disclose where the SBOM can be obtained",
+      "title": "User information does not disclose where the SBOM can be obtained (applies where the manufacturer decides to make the SBOM available to users)",
       "props": [
        {
         "name": "label",
@@ -6494,7 +6483,7 @@
        {
         "id": "cra-CRA-Annex-II-9_stmt",
         "name": "statement",
-        "prose": "User information does not disclose where the SBOM can be obtained"
+        "prose": "User information does not disclose where the SBOM can be obtained (applies where the manufacturer decides to make the SBOM available to users)"
        }
       ],
       "class": "compliance"
@@ -7165,7 +7154,7 @@
     },
     {
      "uuid": "690fe0cd-3896-5cc7-934f-047068f8d5e0",
-     "title": "EU Cyber Resilience Act (CRA) — Article 22 (definition: Art. 3(40))",
+     "title": "EU Cyber Resilience Act (CRA) — Article 22 (definition: Art. 3(30))",
      "props": [
       {
        "name": "rego-package",

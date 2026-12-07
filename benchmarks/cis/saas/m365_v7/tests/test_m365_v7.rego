@@ -483,7 +483,7 @@ test_unavailable_fact_raises_the_blocked_control if {
 	contains(v, "not a pass")
 }
 
-test_admin_center_absent_facts_is_not_a_pass if {
+test_admin_center_absent_facts_reports_a_violation if {
 	r := ac.compliance_report with input as {}
 	r.compliant == false
 	count(r.violations) > 0

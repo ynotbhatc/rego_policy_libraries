@@ -26,8 +26,8 @@ all_pass_input := {
 	},
 	"audit_trail": {
 		"retention": {
-			"minimum_3_years_financial": true,
-			"minimum_5_years_security": true,
+			"minimum_3_years_cybersecurity_events": true,
+			"minimum_5_years_financial": true,
 		},
 		"systems": {
 			"tamper_resistant": true,
@@ -105,7 +105,7 @@ all_pass_input := {
 		},
 		"training": {
 			"cybersecurity": {
-				"annual": true,
+				"updates_and_training_provided": true,
 			},
 		},
 	},
@@ -130,7 +130,7 @@ all_pass_input := {
 			"annual": true,
 		},
 		"vulnerability_assessment": {
-			"semi_annual": true,
+			"at_risk_assessment_frequency": true,
 		},
 	},
 	"third_party": {

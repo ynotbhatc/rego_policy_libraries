@@ -91,6 +91,24 @@ if "--check-readme" in sys.argv:
             if int(q.replace(",", "")) != total:
                 problems.append(f"{page}: quotes {q} control-level checks; make count says {total:,}")
 
+    # the generated site (scripts/build_site.py): the pages are committed and GitHub Pages serves the committed
+    # files, so a page left unbuilt advertises an old count. Every figure a page states is the current one.
+    try:
+        site = subprocess.run(["git", "-C", str(root), "ls-files", "--", "index.html", "largest-policy-library.html", "compare/*.html"],
+                              capture_output=True, text=True, check=True).stdout.split()
+    except Exception:
+        site = []
+    for page in site:
+        html = (root / page).read_text(errors="ignore")
+        for q in sorted(set(re.findall(r"([0-9][0-9,]{3,}) (?:control-level checks|Executable Compliance Checks)", html))):
+            if int(q.replace(",", "")) != total:
+                problems.append(f"{page}: states {q} checks; make count says {total:,}. Run: python3 scripts/build_site.py")
+        for q in sorted(set(re.findall(r"([0-9][0-9,]{2,}) (?:policy files|OPA Compliance Policies)", html))):
+            if int(q.replace(",", "")) != len(rels):
+                problems.append(f"{page}: states {q} policy files; the tree has {len(rels):,}. Run: python3 scripts/build_site.py")
+    if site and not any(re.search(r"Browse [0-9,]+ OPA Compliance Policies", (root / p).read_text(errors="ignore")) for p in site if p == "index.html"):
+        problems.append("index.html no longer states its policy count in the title ('Browse N OPA Compliance Policies')")
+
     def under(*prefixes):
         return sum(1 for r in rels if any(r == pfx or r.startswith(pfx + "/") for pfx in prefixes))
     rows = {

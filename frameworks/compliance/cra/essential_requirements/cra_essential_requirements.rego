@@ -40,7 +40,7 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Annex I Part I (2) — Secure default configuration
+# Annex I Part I (2)(b) — Secure default configuration
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "default_config", "secure_out_of_box"])
 	text := "CRA Annex I Part I (2)(b): Product not delivered with a secure-by-default configuration"
@@ -53,7 +53,7 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Annex I Part I (3) — Vulnerability protection
+# Annex I Part I (2)(c) and Part II (2) — Security updates
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "vulnerability_protection", "security_updates_distinct"])
 	text := "CRA Annex I Part II (2): Security updates not delivered separately from feature updates"
@@ -66,7 +66,7 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Annex I Part I (4) — Protection from unauthorized access
+# Annex I Part I (2)(d) — Protection from unauthorized access
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "access_protection", "authentication_state_of_the_art"])
 	text := "CRA Annex I Part I (2)(d): Authentication mechanisms not state-of-the-art (e.g., MFA, hardware-backed keys for sensitive functions)"
@@ -79,7 +79,7 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Annex I Part I (5) — Confidentiality protection
+# Annex I Part I (2)(e) — Confidentiality protection
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "confidentiality", "data_at_rest_encrypted"])
 	text := "CRA Annex I Part I (2)(e): Stored/personal data not protected by encryption or comparable mechanisms"
@@ -92,7 +92,7 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Annex I Part I (6) — Integrity protection
+# Annex I Part I (2)(f) — Integrity protection
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "integrity", "code_signing_enforced"])
 	text := "CRA Annex I Part I (2)(f): Product does not protect integrity of stored/transmitted code and configuration (no code signing)"
@@ -105,14 +105,14 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Annex I Part I (7) — Data minimization
+# Annex I Part I (2)(g) — Data minimization
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "data_minimization", "only_necessary_data_processed"])
 	text := "CRA Annex I Part I (2)(g): Product processes data beyond what is necessary for its intended use"
 	msg := concat("", [text, note])
 }
 
-# Annex I Part I (8) — Availability protection
+# Annex I Part I (2)(h) — Availability protection
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "availability", "dos_protection"])
 	text := "CRA Annex I Part I (2)(h): Product not protected against denial-of-service attacks affecting essential functions"
@@ -125,21 +125,21 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Annex I Part I (9) — Limit attack surfaces
+# Annex I Part I (2)(j) — Limit attack surfaces
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "attack_surface", "external_interfaces_minimized"])
 	text := "CRA Annex I Part I (2)(j): External interfaces and attack surfaces not minimized"
 	msg := concat("", [text, note])
 }
 
-# Annex I Part I (10) — Mitigate exploitation impact
+# Annex I Part I (2)(k) — Mitigate exploitation impact
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "exploitation_mitigation", "techniques_implemented"])
 	text := "CRA Annex I Part I (2)(k): Exploitation mitigation techniques (sandboxing, ASLR, control-flow integrity) not implemented"
 	msg := concat("", [text, note])
 }
 
-# Annex I Part I (11) — Security-relevant data logging
+# Annex I Part I (2)(l) — Security-relevant data logging
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "logging", "security_events_recorded"])
 	text := "CRA Annex I Part I (2)(l): Security-relevant events not recorded/monitored"
@@ -152,7 +152,7 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Annex I Part I (12) — Secure data deletion
+# Annex I Part I (2)(m) — Secure data deletion
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "data_deletion", "secure_erase_available"])
 	text := "CRA Annex I Part I (2)(m): Secure data deletion mechanism (factory reset / cryptographic erase) not provided"
