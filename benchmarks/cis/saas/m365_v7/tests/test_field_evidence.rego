@@ -62,11 +62,14 @@ DEFENDER_CASES := [
 	{"pkg": "defender", "id": "2.1.1", "expect": "evidence_missing", "patch": {"defender": {"safe_links_policies": [{"Name": "Default"}]}}},
 	# D3: FileTypes is the property; FileTypeFilter only as a fallback
 	{"pkg": "defender", "id": "2.1.11", "expect": "fail", "patch": _mf({"FileTypes": ["exe"]})},
-	{"pkg": "defender", "id": "2.1.11", "expect": "pass", "patch": _mf({"FileTypes": _types(120)})},
-	{"pkg": "defender", "id": "2.1.11", "expect": "pass", "patch": _mf({"FileTypeFilter": _types(120)})},
+	# Changed 2026-12-07: 120 file types used to pass (the module's own threshold was 100); the
+	# benchmark counts a policy as comprehensive only with MORE than 120
+	{"pkg": "defender", "id": "2.1.11", "expect": "fail", "patch": _mf({"FileTypes": _types(120)})},
+	{"pkg": "defender", "id": "2.1.11", "expect": "pass", "patch": _mf({"FileTypes": _types(121)})},
+	{"pkg": "defender", "id": "2.1.11", "expect": "pass", "patch": _mf({"FileTypeFilter": _types(121)})},
 	{"pkg": "defender", "id": "2.1.11", "expect": "evidence_missing", "patch": _mf({"FileTypeFilter": null})},
 	{"pkg": "defender", "id": "2.1.11", "expect": "evidence_missing", "patch": _mf({})},
-	{"pkg": "defender", "id": "2.1.11", "expect": "fail", "patch": _mf({"FileTypes": _types(120), "EnableFileFilter": false})},
+	{"pkg": "defender", "id": "2.1.11", "expect": "fail", "patch": _mf({"FileTypes": _types(121), "EnableFileFilter": false})},
 	# 2.1.12 / 2.1.14: an absent list is not an empty one
 	{"pkg": "defender", "id": "2.1.12", "expect": "fail", "patch": {"defender": {"connection_filter_policies": [{"Name": "Default", "EnableSafeList": false, "IPAllowList": ["192.0.2.1"]}]}}},
 	{"pkg": "defender", "id": "2.1.12", "expect": "evidence_missing", "patch": {"defender": {"connection_filter_policies": [{"Name": "Default", "EnableSafeList": false}]}}},
@@ -92,7 +95,9 @@ DEFENDER_CASES := [
 	{"pkg": "defender", "id": "2.1.9", "expect": "fail", "patch": {"defender": {"dkim_signing_configs": [{"Domain": "contoso.example", "Enabled": false, "Status": "Valid"}]}}},
 	{"pkg": "defender", "id": "2.1.9", "expect": "fail", "patch": {"defender": {"dkim_signing_configs": [{"Domain": "contoso.example", "Enabled": true, "Status": "CnameMissing"}]}}},
 	{"pkg": "defender", "id": "2.1.9", "expect": "fail", "patch": {"defender": {"dkim_signing_configs": [{"Domain": "other.example", "Enabled": true, "Status": "Valid"}]}}},
-	{"pkg": "defender", "id": "2.1.9", "expect": "pass", "patch": {"defender": {"dkim_signing_configs": [{"Name": "CONTOSO.example", "Enabled": true}]}}},
+	# Changed 2026-12-07: a configuration without Status used to pass; the benchmark requires Status Valid
+	{"pkg": "defender", "id": "2.1.9", "expect": "evidence_missing", "patch": {"defender": {"dkim_signing_configs": [{"Name": "CONTOSO.example", "Enabled": true}]}}},
+	{"pkg": "defender", "id": "2.1.9", "expect": "pass", "patch": {"defender": {"dkim_signing_configs": [{"Name": "CONTOSO.example", "Enabled": true, "Status": "Valid"}]}}},
 	{"pkg": "defender", "id": "2.1.9", "expect": "evidence_missing", "remove": ["defender/dkim_signing_configs"]},
 	{"pkg": "defender", "id": "2.1.9", "expect": "evidence_missing", "patch": {"defender": {"unavailable": {"dkim_signing_configs": "Get-DkimSigningConfig denied"}}}},
 	{"pkg": "defender", "id": "2.1.9", "expect": "evidence_missing", "patch": {"defender": {"dkim_signing_configs": [{"Domain": "contoso.example", "Enabled": "yes"}]}}},
@@ -196,7 +201,10 @@ OTHER_CASES := [
 	{"pkg": "entra", "id": "5.2.2.11", "expect": "fail", "patch": {"entra": {"conditional_access_policies": [{"state": "enabled", "session_controls": {"signInFrequency": {"frequencyInterval": "everyTime", "isEnabled": false}}}]}}},
 	{"pkg": "entra", "id": "5.2.2.11", "expect": "fail", "patch": {"entra": {"conditional_access_policies": [{"state": "enabled", "session_controls": {"signInFrequency": {"frequencyInterval": "everyTime", "isEnabled": "true"}}}]}}},
 	{"pkg": "entra", "id": "5.2.2.11", "expect": "fail", "patch": {"entra": {"conditional_access_policies": [{"state": "enabled", "session_controls": {"signInFrequency": {"frequencyInterval": "everyTime"}}}]}}},
-	{"pkg": "entra", "id": "5.2.2.11", "expect": "pass", "patch": {"entra": {"conditional_access_policies": [{"state": "enabled", "session_controls": {"signInFrequency": {"frequencyInterval": "everyTime", "isEnabled": true}}}]}}},
+	# Changed 2026-12-07: a bare sign-in frequency used to pass; the policy must be for all users, on
+	# Microsoft Intune Enrollment, with multifactor authentication
+	{"pkg": "entra", "id": "5.2.2.11", "expect": "fail", "patch": {"entra": {"conditional_access_policies": [{"state": "enabled", "session_controls": {"signInFrequency": {"frequencyInterval": "everyTime", "isEnabled": true}}}]}}},
+	{"pkg": "entra", "id": "5.2.2.11", "expect": "pass", "patch": {"entra": {"conditional_access_policies": [{"state": "enabled", "conditions": {"users": {"includeUsers": ["All"]}, "applications": {"includeApplications": ["d4ebce55-015a-49b5-a083-c84d1797ae8c"]}}, "grant_controls": {"builtInControls": ["mfa"]}, "session_controls": {"signInFrequency": {"frequencyInterval": "everyTime", "isEnabled": true}}}]}}},
 	# 6.1.2 is sampled: the sample size and limit are part of its evidence
 	{"pkg": "exchange", "id": "6.1.2", "expect": "evidence_missing", "patch": {"exchange": {"mailbox_audit": {"sampled": "1"}}}},
 	{"pkg": "exchange", "id": "6.1.2", "expect": "evidence_missing", "patch": {"exchange": {"mailbox_audit": {"sample_limit": "100"}}}},
@@ -205,14 +213,19 @@ OTHER_CASES := [
 	{"pkg": "entra", "id": "5.2.3.3", "expect": "evidence_missing", "patch": {"entra": {"password_protection": {"on_premises_check_enabled": "maybe"}}}},
 	{"pkg": "entra", "id": "5.2.3.6", "expect": "evidence_missing", "remove": ["entra/system_preferred_mfa_state"]},
 	# D9: transferMethods is one comma-separated string in Graph
-	{"pkg": "entra", "id": "5.2.2.12", "expect": "pass", "patch": {"entra": {"conditional_access_policies": [{"state": "enabled", "conditions": {"authenticationFlows": {"transferMethods": "deviceCodeFlow,authenticationTransfer"}}, "grant_controls": {"builtInControls": ["block"]}}]}}},
-	{"pkg": "entra", "id": "5.2.2.17", "expect": "pass", "patch": {"entra": {"conditional_access_policies": [{"state": "enabled", "conditions": {"authenticationFlows": {"transferMethods": "deviceCodeFlow,authenticationTransfer"}}, "grant_controls": {"builtInControls": ["block"]}}]}}},
+	# (the policies name all users and all resources since 2026-12-07; without them the block does not count)
+	{"pkg": "entra", "id": "5.2.2.12", "expect": "pass", "patch": {"entra": {"conditional_access_policies": [{"state": "enabled", "conditions": {"users": {"includeUsers": ["All"]}, "applications": {"includeApplications": ["All"]}, "authenticationFlows": {"transferMethods": "deviceCodeFlow,authenticationTransfer"}}, "grant_controls": {"builtInControls": ["block"]}}]}}},
+	{"pkg": "entra", "id": "5.2.2.17", "expect": "pass", "patch": {"entra": {"conditional_access_policies": [{"state": "enabled", "conditions": {"users": {"includeUsers": ["All"]}, "applications": {"includeApplications": ["All"]}, "authenticationFlows": {"transferMethods": "deviceCodeFlow,authenticationTransfer"}}, "grant_controls": {"builtInControls": ["block"]}}]}}},
+	{"pkg": "entra", "id": "5.2.2.12", "expect": "fail", "patch": {"entra": {"conditional_access_policies": [{"state": "enabled", "conditions": {"authenticationFlows": {"transferMethods": "deviceCodeFlow,authenticationTransfer"}}, "grant_controls": {"builtInControls": ["block"]}}]}}},
 	{"pkg": "entra", "id": "5.2.2.17", "expect": "fail", "patch": {"entra": {"conditional_access_policies": [{"state": "enabled", "conditions": {"authenticationFlows": {"transferMethods": "deviceCodeFlow"}}, "grant_controls": {"builtInControls": ["block"]}}]}}},
 	{"pkg": "entra", "id": "5.2.2.1", "expect": "evidence_missing", "patch": {"entra": {"conditional_access_policies": {"state": "enabled"}}}},
 	# purview: an absent Mode no longer counts as enforcing
 	{"pkg": "purview", "id": "3.2.1", "expect": "evidence_missing", "patch": {"purview_ps": {"dlp_policies": [{"Enabled": true, "Name": "dlp", "TeamsLocation": ["All"], "Workload": "Exchange"}]}}},
 	{"pkg": "purview", "id": "3.2.1", "expect": "fail", "patch": {"purview_ps": {"dlp_policies": [{"Enabled": true, "Mode": "TestWithNotifications", "Name": "dlp", "TeamsLocation": ["All"], "Workload": "Exchange"}]}}},
-	{"pkg": "purview", "id": "3.2.3", "expect": "pass", "patch": {"purview_ps": {"dlp_policies": [{"Enabled": true, "Mode": "Enable", "Name": "dlp", "TeamsLocation": null, "Workload": ["Exchange", "CopilotExperiences"]}]}}},
+	# Changed 2026-12-07: a Workload naming Copilot used to pass; the benchmark reads EnforcementPlanes
+	# and requires the inclusions to cover all accounts
+	{"pkg": "purview", "id": "3.2.3", "expect": "evidence_missing", "patch": {"purview_ps": {"dlp_policies": [{"Enabled": true, "Mode": "Enable", "Name": "dlp", "TeamsLocation": null, "Workload": ["Exchange", "CopilotExperiences"]}]}}},
+	{"pkg": "purview", "id": "3.2.3", "expect": "pass", "patch": {"purview_ps": {"dlp_policies": [{"Enabled": true, "Mode": "Enable", "Name": "dlp", "EnforcementPlanes": "CopilotExperiences", "LocationInclusions": [{"Name": "All"}]}]}}},
 	{"pkg": "purview", "id": "3.2.2", "expect": "fail", "patch": {"purview_ps": {"dlp_policies": [{"Enabled": true, "Mode": "Enable", "Name": "dlp", "TeamsLocation": null, "Workload": "Exchange"}]}}},
 	# fabric, sharepoint, intune
 	{"pkg": "fabric", "id": "9.1.6", "expect": "evidence_missing", "patch": {"fabric": {"settings": {"EimInformationProtectionEdit": {"enabled": null}}}}},
@@ -220,7 +233,11 @@ OTHER_CASES := [
 	{"pkg": "fabric", "id": "9.1.4", "expect": "fail", "patch": {"fabric": {"settings": {"PublishToWeb": {"enabled": true}}}}},
 	{"pkg": "sharepoint", "id": "7.2.6", "expect": "evidence_missing", "patch": {"sharepoint": {"tenant": {"SharingCapability": 2}}}},
 	{"pkg": "sharepoint", "id": "7.2.6", "expect": "evidence_missing", "patch": {"sharepoint": {"unavailable": {"SharingCapability": "denied"}}}},
-	{"pkg": "sharepoint", "id": "7.2.6", "expect": "fail", "patch": {"sharepoint": {"tenant": {"SharingCapability": "ExternalUserAndGuestSharing"}}}},
+	# Changed 2026-12-07: the most permissive SharingCapability used to fail 7.2.6. That value is the
+	# subject of 7.2.3; 7.2.6 is the allow list of domains, which the fixture has
+	{"pkg": "sharepoint", "id": "7.2.6", "expect": "pass", "patch": {"sharepoint": {"tenant": {"SharingCapability": "ExternalUserAndGuestSharing"}}}},
+	{"pkg": "sharepoint", "id": "7.2.3", "expect": "fail", "patch": {"sharepoint": {"tenant": {"SharingCapability": "ExternalUserAndGuestSharing"}}}},
+	{"pkg": "sharepoint", "id": "7.2.6", "expect": "fail", "patch": {"sharepoint": {"tenant": {"SharingDomainRestrictionMode": "None"}}}},
 	{"pkg": "intune", "id": "4.2", "expect": "evidence_missing", "patch": {"intune": {"enrollment_platform_restrictions": [{"display_name": "default", "platforms": ["windows"]}]}}},
 ]
 

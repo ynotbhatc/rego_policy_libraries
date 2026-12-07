@@ -112,12 +112,19 @@ test_graph_only_mode_exchange_controls_are_not_a_silent_pass if {
 
 # ── CIS 2.1.8 / 2.1.9 / 2.1.10 -- SPF, DKIM, DMARC ────────────────────
 
+# the flags say whether a record exists; a domain that has one also carries its text
 domains(spf, dkim, dmarc) := {"exchange": {"verified_domains": [{
 	"id": "example.com",
 	"spf_present": spf,
+	"spf_record": _record(spf, "v=spf1 include:spf.protection.outlook.com -all"),
 	"dkim_present": dkim,
 	"dmarc_present": dmarc,
+	"dmarc_record": _record(dmarc, "v=DMARC1; p=reject; rua=mailto:rua@example.com; ruf=mailto:ruf@example.com"),
 }]}}
+
+_record(true, text) := text
+
+_record(false, _) := ""
 
 test_2_1_8_missing_spf if {
 	r := defender.compliance_report with input as domains(false, true, true)
@@ -155,8 +162,10 @@ test_2_1_domain_dns_unavailable_is_not_a_false_violation if {
 }
 
 test_2_1_initial_domain_excluded_from_dns_controls if {
-	# C3: the Microsoft-managed initial domain (…onmicrosoft.com) cannot publish
-	# custom DNS, so it must raise no SPF/DKIM/DMARC violation even with no records.
+	# C3: the Microsoft-managed initial domain (…onmicrosoft.com) is left out of
+	# the SPF and DKIM controls. Changed 2026-12-07: this test also expected no
+	# DMARC violation, but the v7.0.0 audit of 2.1.10 includes the initial domain,
+	# so a missing DMARC record on it is a finding.
 	r := defender.compliance_report with input as {"exchange": {"verified_domains": [{
 		"id": "acme.onmicrosoft.com", "is_initial": true,
 		"spf_present": false, "dkim_present": false, "dmarc_present": false,
@@ -164,8 +173,9 @@ test_2_1_initial_domain_excluded_from_dns_controls if {
 	every v in r.violations {
 		not _cites(v, "2.1.8")
 		not _cites(v, "2.1.9")
-		not _cites(v, "2.1.10")
 	}
+	some v in r.violations
+	_cites(v, "2.1.10")
 }
 
 test_mail_authentication_controls_satisfied if {
@@ -208,7 +218,9 @@ test_3_1_1_audit_log_available_satisfies_its_control if {
 	# Section 3 now spans 5 controls across two fact sources, so an
 	# audit-log-only fixture cannot make the section compliant. Assert on
 	# the control it actually establishes.
-	r := purview.compliance_report with input as {"purview": {"audit_log_accessible": true}}
+	# Changed 2026-12-07: the probe alone used to satisfy 3.1.1; the benchmark's
+	# own value (UnifiedAuditLogIngestionEnabled) is required now.
+	r := purview.compliance_report with input as {"purview": {"audit_log_accessible": true, "unified_audit_log_ingestion_enabled": true}}
 	every v in r.violations { not _cites(v, "3.1.1") }
 }
 
@@ -225,21 +237,24 @@ ca_tenant(policies, pim) := {"entra": {
 mfa_all_users := {
 	"id": "p1",
 	"state": "enabled",
-	"conditions": {"users": {"includeUsers": ["All"], "includeRoles": []}, "clientAppTypes": ["all"]},
+	"conditions": {"users": {"includeUsers": ["All"], "includeRoles": []}, "applications": {"includeApplications": ["All"]}, "clientAppTypes": ["all"]},
 	"grant_controls": {"builtInControls": ["mfa"]},
 }
 
+# Changed 2026-12-07: these three fixtures named one made-up role and no target
+# resources. The benchmark's audit requires the listed administrator roles and
+# all resources, so the fixtures now state both.
 mfa_admins := {
 	"id": "p2",
 	"state": "enabled",
-	"conditions": {"users": {"includeUsers": [], "includeRoles": ["62e90394-role"]}, "clientAppTypes": ["all"]},
+	"conditions": {"users": {"includeUsers": [], "includeRoles": sort(entra.ADMIN_ROLE_TEMPLATE_IDS)}, "applications": {"includeApplications": ["All"]}, "clientAppTypes": ["all"]},
 	"grant_controls": {"builtInControls": ["mfa"]},
 }
 
 block_legacy := {
 	"id": "p3",
 	"state": "enabled",
-	"conditions": {"users": {"includeUsers": ["All"], "includeRoles": []}, "clientAppTypes": ["exchangeActiveSync", "other"]},
+	"conditions": {"users": {"includeUsers": ["All"], "includeRoles": []}, "applications": {"includeApplications": ["All"]}, "clientAppTypes": ["exchangeActiveSync", "other"]},
 	"grant_controls": {"builtInControls": ["block"]},
 }
 
@@ -373,7 +388,9 @@ test_sharepoint_hardened_passes if {
 		"DefaultSharingLinkType": "Internal",
 		"SharingDomainRestrictionMode": "AllowList",
 		"ExternalUserExpirationRequired": true,
+		"ExternalUserExpireInDays": 30,
 		"EmailAttestationRequired": true,
+		"EmailAttestationReAuthDays": 15,
 		"DefaultLinkPermission": "View",
 		"DisallowInfectedFileDownload": true,
 	})
@@ -1231,7 +1248,7 @@ test_9_1_4_publish_to_web_open_to_whole_org if {
 # security groups is what the benchmark accepts. Treating that as a
 # violation would flood a correctly-configured tenant with false findings.
 test_enabled_but_scoped_to_a_security_group_is_accepted if {
-	r := fabric.compliance_report with input as fab({"PublishToWeb": {"enabled": true, "enabled_security_groups": [{"name": "BI-Publishers"}]}})
+	r := fabric.compliance_report with input as fab({"PublishToWeb": {"enabled": true, "create_p2w": false, "enabled_security_groups": [{"name": "BI-Publishers"}]}})
 	every v in r.violations { not _cites(v, "9.1.4") }
 }
 
@@ -1296,35 +1313,18 @@ ca_full(policies, locations) := {"entra": {
 	"named_locations": locations,
 }}
 
-hardened_ca := {
-	"id": "p-all",
-	"state": "enabled",
-	"conditions": {
-		"users": {"includeUsers": ["All"], "includeRoles": ["ga"]},
-		"clientAppTypes": ["exchangeActiveSync", "other"],
-		"signInRiskLevels": ["high", "medium"],
-		"userRiskLevels": ["high"],
-		"applications": {"includeUserActions": ["urn:user:registersecurityinfo"]},
-		"authenticationFlows": {"transferMethods": ["deviceCodeFlow", "authenticationTransfer"]},
-	},
-	"grant_controls": {
-		"builtInControls": ["mfa", "block", "compliantDevice"],
-		"authenticationStrength": {"displayName": "Phishing-resistant MFA"},
-	},
-	"session_controls": {
-		"signInFrequency": {"isEnabled": true, "frequencyInterval": "everyTime"},
-		"persistentBrowser": {"mode": "never"},
-		"secureSignInSession": {"isEnabled": true},
-	},
-}
+# Changed 2026-12-07: this used to be ONE policy carrying every condition and
+# control at once (mfa, block and compliantDevice together, a strength known
+# only by its name, a sign-in frequency with no persistent-browser switch).
+# No such policy meets the v7.0.0 criteria, which constrain each control's
+# policy separately, so the hardened tenant is now the set of policies of the
+# compliant fixture.
+hardened_cas := data.cis_m365_v7.control_results_test.fixture_compliant.entra.conditional_access_policies
 
-trusted_locations := [
-	{"id": "l1", "display_name": "HQ", "is_trusted": true, "countries_and_regions": []},
-	{"id": "l2", "display_name": "Permitted countries", "is_trusted": false, "countries_and_regions": ["GB", "US"]},
-]
+trusted_locations := data.cis_m365_v7.control_results_test.fixture_compliant.entra.named_locations
 
 test_5_2_2_cluster_silent_on_a_hardened_tenant if {
-	r := entra.compliance_report with input as ca_full([hardened_ca], trusted_locations)
+	r := entra.compliance_report with input as ca_full(hardened_cas, trusted_locations)
 	every v in r.violations {
 		every c in [
 			"5.2.2.4", "5.2.2.5", "5.2.2.6", "5.2.2.7", "5.2.2.8",
@@ -1351,15 +1351,15 @@ test_5_2_2_cluster_fires_on_an_empty_tenant if {
 # A policy that exists but is disabled enforces nothing. This is the
 # single most likely way a tenant looks compliant while being wide open.
 test_disabled_policy_satisfies_no_conditional_access_control if {
-	disabled := object.union(hardened_ca, {"state": "disabled"})
-	r := entra.compliance_report with input as ca_full([disabled], trusted_locations)
+	disabled := [object.union(p, {"state": "disabled"}) | some p in hardened_cas]
+	r := entra.compliance_report with input as ca_full(disabled, trusted_locations)
 	some v in r.violations
 	_cites(v, "5.2.2.4")
 }
 
 test_report_only_policy_satisfies_nothing if {
-	ro := object.union(hardened_ca, {"state": "enabledForReportingButNotEnforced"})
-	r := entra.compliance_report with input as ca_full([ro], trusted_locations)
+	ro := [object.union(p, {"state": "enabledForReportingButNotEnforced"}) | some p in hardened_cas]
+	r := entra.compliance_report with input as ca_full(ro, trusted_locations)
 	some v in r.violations
 	_cites(v, "5.2.2.16")
 }
@@ -1398,7 +1398,11 @@ test_5_1_5_3_disabled_restriction_does_not_satisfy_the_control if {
 }
 
 test_5_1_5_3_enabled_restriction_satisfies_the_control if {
-	r := entra.compliance_report with input as entra_input({"app_management": {"password_credentials": [{"restrictionType": "passwordAddition", "state": "enabled"}]}})
+	# Changed 2026-12-07: one enabled application restriction used to satisfy the
+	# control; the policy must be enabled and the service principal list must
+	# carry the restriction too.
+	rule := {"restrictionType": "passwordAddition", "state": "enabled"}
+	r := entra.compliance_report with input as entra_input({"app_management": {"is_enabled": true, "password_credentials": [rule], "service_principal_restrictions": {"password_credentials": [rule]}}})
 	every v in r.violations { not _cites(v, "5.1.5.3") }
 }
 
@@ -1428,24 +1432,25 @@ test_missing_laps_endpoint_blocks_its_control_rather_than_failing_it if {
 
 # ── Authenticator hardening and smart lockout ─────────────────────────
 
-test_5_2_3_1_number_matching_disabled if {
-	r := entra.compliance_report with input as entra_input({"authenticator": {
-		"state": "enabled",
-		"number_matching_state": "disabled",
-		"show_app_information_state": "enabled",
-		"show_geographic_location_state": "enabled",
-	}})
-	some v in r.violations
-	_cites(v, "5.2.3.1")
+hardened_authenticator := {
+	"state": "enabled",
+	"include_target_ids": ["all_users"],
+	"show_app_information_state": "enabled",
+	"show_app_information_include_target_id": "all_users",
+	"show_geographic_location_state": "enabled",
+	"show_geographic_location_include_target_id": "all_users",
+}
+
+# Changed 2026-12-07 (was test_5_2_3_1_number_matching_disabled, which expected a
+# failure): number matching is enforced by the service for every tenant and is
+# not in the v7.0.0 audit of 5.2.3.1, so its state does not decide the control.
+test_5_2_3_1_number_matching_state_is_not_read if {
+	r := entra.compliance_report with input as entra_input({"authenticator": object.union(hardened_authenticator, {"number_matching_state": "disabled"})})
+	every v in r.violations { not _cites(v, "5.2.3.1") }
 }
 
 test_5_2_3_1_fully_hardened_authenticator_passes if {
-	r := entra.compliance_report with input as entra_input({"authenticator": {
-		"state": "enabled",
-		"number_matching_state": "enabled",
-		"show_app_information_state": "enabled",
-		"show_geographic_location_state": "enabled",
-	}})
+	r := entra.compliance_report with input as entra_input({"authenticator": hardened_authenticator})
 	every v in r.violations { not _cites(v, "5.2.3.1") }
 }
 

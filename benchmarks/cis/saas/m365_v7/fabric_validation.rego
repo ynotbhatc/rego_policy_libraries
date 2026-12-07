@@ -19,7 +19,13 @@
 #   input.fabric.settings[<settingName>] - {enabled,
 #                                           can_specify_security_groups,
 #                                           enabled_security_groups[], ...}
+#   input.fabric.settings.PublishToWeb.create_p2w - bool (or "true"/"false"): the
+#                                           createP2w entry of the setting's properties
+#                                           list, read by 9.1.4 since 2026-12-07
 #   input.fabric.unavailable             - {key: reason}
+#
+# 9.1.5 (R and Python visuals) is the one permissive setting the benchmark wants
+# off outright: scoping it to a security group does not meet it.
 
 # METADATA
 # title: "CIS Microsoft 365 Foundations Benchmark v7.0.0"
@@ -29,14 +35,14 @@
 #   source: cis
 #   domains: [saas, m365]
 #   coverage:
-#     checks: 14
-#     cited: 12
+#     checks: 15
+#     cited: 13
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cis_m365_v7.fabric
 
 import rego.v1
@@ -87,7 +93,6 @@ SETTING_CONTROLS := {
 	"ExternalSharingV2": "9.1.2",
 	"ElevatedGuestsTenant": "9.1.3",
 	"PublishToWeb": "9.1.4",
-	"RScriptVisual": "9.1.5",
 	"ShareLinkToEntireOrg": "9.1.7",
 	"EnableDatasetInPlaceSharing": "9.1.8",
 	"ServicePrincipalAccessPermissionAPIs": "9.1.10",
@@ -100,7 +105,6 @@ SETTING_SUBJECTS := {
 	"ExternalSharingV2": "external user invitations are not restricted",
 	"ElevatedGuestsTenant": "guest access to content is not restricted",
 	"PublishToWeb": "'Publish to web' is not restricted, so reports can be exposed publicly",
-	"RScriptVisual": "interact with and share R and Python visuals is not disabled",
 	"ShareLinkToEntireOrg": "shareable links are not restricted -- links can be issued to the entire organization",
 	"EnableDatasetInPlaceSharing": "enabling of external data sharing is not restricted",
 	"ServicePrincipalAccessPermissionAPIs": "access to APIs by service principals is not restricted",
@@ -116,6 +120,34 @@ violation contains msg if {
 	is_array(_groups(settings[name]))
 	not restricted(name)
 	msg := sprintf("CIS %s: %s (Fabric tenant setting '%s' is enabled for the whole organization)", [control, SETTING_SUBJECTS[name], name])
+}
+
+# ── CIS 9.1.4 -- Publish to web, when on for a group, must not allow new
+# embed codes (createP2w false: only existing codes work) ─────────────
+_flag(v) := v if is_boolean(v)
+
+_flag(v) := lower(v) == "true" if {
+	is_string(v)
+	lower(v) in {"true", "false"}
+}
+
+_publish_scoped if {
+	available("PublishToWeb")
+	settings.PublishToWeb.enabled == true
+	count(_groups(settings.PublishToWeb)) > 0
+}
+
+violation contains msg if {
+	_publish_scoped
+	_flag(settings.PublishToWeb.create_p2w) == true
+	msg := "CIS 9.1.4: 'Publish to web' is limited to security groups but still allows new embed codes (createP2w is true), so reports can be newly exposed publicly"
+}
+
+# ── CIS 9.1.5 -- R and Python visuals must be DISABLED ────────────────
+violation contains msg if {
+	available("RScriptVisual")
+	settings.RScriptVisual.enabled == true
+	msg := "CIS 9.1.5: interact with and share R and Python visuals is not disabled (Fabric tenant setting 'RScriptVisual' is enabled)"
 }
 
 # ── CIS 9.1.6 -- sensitivity labels must be ENABLED, not restricted ───
@@ -136,6 +168,7 @@ violation contains msg if {
 
 # every setting this module reads, with its control
 ALL_SETTING_CONTROLS := object.union(SETTING_CONTROLS, {
+	"RScriptVisual": "9.1.5",
 	"EimInformationProtectionEdit": "9.1.6",
 	"BlockResourceKeyAuthentication": "9.1.9",
 	"tenant_settings": "9.1.1",
@@ -175,8 +208,12 @@ compliance_report := {
 CONTROL_EVIDENCE := {id: paths |
 	some name, id in ALL_SETTING_CONTROLS
 	name != "tenant_settings"
-	paths := _setting_paths(name)
+	paths := array.concat(_setting_paths(name), _extra_paths(name))
 }
+
+_extra_paths(name) := ["fabric.settings.PublishToWeb.create_p2w"] if name == "PublishToWeb"
+
+_extra_paths(name) := [] if name != "PublishToWeb"
 
 # the ten settings judged by restricted() also read the security-group scope
 _setting_paths(name) := [concat(".", ["fabric", "settings", name, "enabled"]), concat(".", ["fabric", "settings", name, "enabled_security_groups"])] if SETTING_CONTROLS[name]
@@ -189,6 +226,17 @@ decidable contains id if {
 	available(name)
 	is_boolean(settings[name].enabled)
 	_scope_readable(name)
+	_embed_codes_readable(name)
+}
+
+# Publish to web scoped to a group: whether new embed codes are allowed must be known
+_embed_codes_readable(name) if name != "PublishToWeb"
+
+_embed_codes_readable("PublishToWeb") if not _publish_scoped
+
+_embed_codes_readable("PublishToWeb") if {
+	_publish_scoped
+	is_boolean(_flag(settings.PublishToWeb.create_p2w))
 }
 
 _scope_readable(name) if not SETTING_CONTROLS[name]

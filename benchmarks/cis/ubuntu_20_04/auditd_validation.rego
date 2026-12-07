@@ -6,17 +6,24 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 26
+#     checks: 30
 #     cited: 14
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.6.0
 package cis_ubuntu_20_04.auditd
 
 # CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 4.1: Configure System Accounting (auditd)
+#
+# Input contract (value bounds confirmed against the publisher's benchmark text, 2026-12). No new fields.
+#   auditd.config           text of auditd.conf; active lines only, last occurrence of a key wins:
+#                           max_log_file a whole number, max_log_file_action keep_logs,
+#                           space_left_action email|exec|single|halt, admin_space_left_action single|halt
+#   bootloader.grub_config  kernel command line text; active lines only: audit=1 and
+#                           audit_backlog_limit=<number, 8192 or more> as whole words
 
 import rego.v1
 
@@ -116,47 +123,115 @@ service_violations contains msg if {
 	msg := "CIS 4.1.1.2: auditd service not running"
 }
 
+# --- auditd.conf: only active (non-comment) lines count, the key is matched whole, the last occurrence wins ---
+conf_lines := [t |
+	some l in split(input.auditd.config, "\n")
+	t := trim_space(l)
+	t != ""
+	not startswith(t, "#")
+] if {
+	is_string(input.auditd.config)
+}
+
+# last value assigned to key in auditd.conf, lower-cased (undefined when unset)
+conf_value(key) := v if {
+	vals := [lower(m[1]) |
+		some l in conf_lines
+		m := regex.find_all_string_submatch_n(sprintf(`(?i)^%s\s*=\s*(\S+)`, [key]), l, 1)[0]
+	]
+	count(vals) > 0
+	v := vals[count(vals) - 1]
+}
+
+conf_in(key, allowed) if conf_value(key) in allowed
+
+# --- kernel command line: active lines only; a parameter is a whole word (quotes around the list are allowed) ---
+grub_lines := [t |
+	some l in split(input.bootloader.grub_config, "\n")
+	t := trim_space(l)
+	t != ""
+	not startswith(t, "#")
+] if {
+	is_string(input.bootloader.grub_config)
+}
+
+grub_audit_on if {
+	some l in grub_lines
+	regex.match(`(^|[\s"'])audit=1($|[\s"'])`, l)
+}
+
+# every audit_backlog_limit value on the command line, as numbers
+grub_backlog_values := [to_number(m[2]) |
+	some l in grub_lines
+	some m in regex.find_all_string_submatch_n(`(^|[\s"'])audit_backlog_limit=([0-9]+)($|[\s"'])`, l, -1)
+]
+
 # CIS 4.1.1.3: checked condition — auditing for processes prior to auditd
 config_violations contains msg if {
-	not contains(input.bootloader.grub_config, "audit=1")
+	not grub_audit_on
 	msg := "CIS 4.1.1.3: audit=1 not set in bootloader configuration"
 }
 
-# CIS 4.1.1.4: audit_backlog_limit must be sufficient
+# CIS 4.1.1.4: audit_backlog_limit must be set to a number; 8192 or more is the size the benchmark recommends
 config_violations contains msg if {
-	not contains(object.get(input_doc, ["bootloader", "grub_config"], ""), "audit_backlog_limit")
+	count(object.get({"v": grub_backlog_values}, "v", [])) == 0
 	msg := "CIS 4.1.1.4: audit_backlog_limit not configured (should be 8192 or higher)"
+}
+
+config_violations contains msg if {
+	some n in grub_backlog_values
+	is_number(n)
+	n < 8192
+	msg := sprintf("CIS 4.1.1.4: audit_backlog_limit is %d, should be 8192 or higher", [n])
 }
 
 # CIS 4.1.2.1: audit log storage size must be explicitly configured
 config_violations contains msg if {
-	not contains(input.auditd.config, "max_log_file")
+	is_string(object.get(input_doc, ["auditd", "config"], null))
+	not conf_value("max_log_file")
 	msg := "CIS 4.1.2.1: max_log_file not configured in auditd.conf"
+}
+
+# the size is a whole number of megabytes: text, a negative number or an empty value is not a size
+config_violations contains msg if {
+	v := conf_value("max_log_file")
+	not regex.match(`^[0-9]+$`, v)
+	msg := sprintf("CIS 4.1.2.1: max_log_file is %s, should be a whole number of megabytes", [v])
 }
 
 # CIS 4.1.2.2: audit logs must be not automatically deleted
 config_violations contains msg if {
-	contains(input.auditd.config, "max_log_file_action = delete")
+	conf_value("max_log_file_action") == "delete"
 	msg := "CIS 4.1.2.2: max_log_file_action set to delete (logs will be deleted)"
 }
 
 config_violations contains msg if {
-	contains(input.auditd.config, "max_log_file_action = ignore")
+	conf_value("max_log_file_action") == "ignore"
 	msg := "CIS 4.1.2.2: max_log_file_action set to ignore (no action on full logs)"
+}
+
+# only keep_logs passes: rotate (the auditd default when the key is unset), suspend, syslog and the rest all
+# stop or overwrite the record
+config_violations contains msg if {
+	v := conf_value("max_log_file_action")
+	not v in {"keep_logs", "delete", "ignore"}
+	msg := sprintf("CIS 4.1.2.2: max_log_file_action is %s, should be keep_logs", [v])
+}
+
+config_violations contains msg if {
+	is_string(object.get(input_doc, ["auditd", "config"], null))
+	not conf_value("max_log_file_action")
+	msg := "CIS 4.1.2.2: max_log_file_action not configured in auditd.conf (the default rotates logs away), should be keep_logs"
 }
 
 # CIS 4.1.2.3: system must be turned off when audit logs are full
 config_violations contains msg if {
-	not contains(object.get(input_doc, ["auditd", "config"], ""), "space_left_action = email")
-	not contains(object.get(input_doc, ["auditd", "config"], ""), "space_left_action = exec")
-	not contains(object.get(input_doc, ["auditd", "config"], ""), "space_left_action = single")
-	not contains(object.get(input_doc, ["auditd", "config"], ""), "space_left_action = halt")
+	not conf_in("space_left_action", {"email", "exec", "single", "halt"})
 	msg := "CIS 4.1.2.3: space_left_action not appropriate (should be email, exec, single, or halt)"
 }
 
 config_violations contains msg if {
-	not contains(object.get(input_doc, ["auditd", "config"], ""), "admin_space_left_action = single")
-	not contains(object.get(input_doc, ["auditd", "config"], ""), "admin_space_left_action = halt")
+	not conf_in("admin_space_left_action", {"single", "halt"})
 	msg := "CIS 4.1.2.3: admin_space_left_action not appropriate (should be single or halt)"
 }
 

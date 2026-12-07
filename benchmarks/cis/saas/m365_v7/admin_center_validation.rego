@@ -29,9 +29,18 @@
 #                                              password_validity_period_in_days}
 #   input.admin_center.activity_based_timeout_policies[] - {id, display_name,
 #                                              definition[] (JSON strings), is_organization_default}
-#   input.admin_center.user_owned_apps_and_services - {is_office_store_enabled, ...}
+#   input.admin_center.user_owned_apps_and_services - {is_office_store_enabled,
+#                                              is_app_and_services_trial_enabled}
+#                                              (Graph beta admin/appsAndServices settings:
+#                                              isOfficeStoreEnabled, isAppAndServicesTrialEnabled)
 #   input.admin_center.forms                - {is_internal_phishing_protection_enabled}
-#   input.admin_center.third_party_storage_service_principals[]
+#   input.admin_center.third_party_storage_service_principals[] - {display_name, account_enabled}:
+#                                              the service principal with appId
+#                                              c1f33bc0-bdb4-4248-ba9b-096807ddb43e. An EMPTY list
+#                                              means it does not exist, which fails 1.3.7.
+#   input.exchange.organization_config.BookingsEnabled, and
+#   input.exchange.owa_mailbox_policies[]   - {Name, IsDefault, BookingsMailboxCreationEnabled}
+#                                              (Get-OwaMailboxPolicy), read by 1.3.9
 #   input.admin_center.unavailable          - {fact_key: reason} -- see below
 #
 # FAIL-CLOSED CONTRACT: the collector records every endpoint it could not
@@ -47,14 +56,14 @@
 #   source: cis
 #   domains: [saas, m365]
 #   coverage:
-#     checks: 18
+#     checks: 20
 #     cited: 13
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cis_m365_v7.admin_center
 
 import rego.v1
@@ -172,9 +181,9 @@ MAX_IDLE_SESSION_SECONDS := (MAX_IDLE_SESSION_HOURS * 60) * 60
 
 _timeout_policies := _list("activity_based_timeout", "activity_based_timeout_policies")
 
-# seconds of the "default" application's idle timeout in one policy; undefined
-# when the definition cannot be read
-_idle_seconds(p) := secs if {
+# seconds of the "default" application's idle timeout in one policy, one value
+# per entry that states it; empty when the definition cannot be read
+_idle_seconds(p) := {secs |
 	is_array(p.definition)
 	some raw in p.definition
 	is_string(raw)
@@ -204,14 +213,21 @@ _days(s) := to_number(s) if s != ""
 # a policy whose activity flag and definition can both be read
 _timeout_readable(p) if {
 	is_boolean(p.is_organization_default)
-	is_number(_idle_seconds(p))
+	count(_idle_seconds(p)) > 0
 }
 
 _timeout_readable(p) if p.is_organization_default == false
 
+# every stated timeout is above zero (a zero timeout is not a timeout) and
+# within the limit
 _timeout_compliant(p) if {
 	p.is_organization_default == true
-	_idle_seconds(p) <= MAX_IDLE_SESSION_SECONDS
+	count(_idle_seconds(p)) > 0
+	every secs in _idle_seconds(p) {
+		is_number(secs)
+		secs > 0
+		secs <= MAX_IDLE_SESSION_SECONDS
+	}
 }
 
 violation contains msg if {
@@ -259,10 +275,16 @@ _some_app_restricted_policy if {
 	_app_restricted_browser_policy(p)
 }
 
-# CIS 1.3.4 -- user owned apps and services restricted.
+# CIS 1.3.4 -- user owned apps and services restricted: neither the Office
+# Store nor trials started on the organisation's behalf.
 violation contains msg if {
 	_object("apps_and_services", "user_owned_apps_and_services").is_office_store_enabled == true
 	msg := "CIS 1.3.4: 'User owned apps and services' is not restricted -- users can acquire Office Store add-ins that read mailbox and document content"
+}
+
+violation contains msg if {
+	_object("apps_and_services", "user_owned_apps_and_services").is_app_and_services_trial_enabled == true
+	msg := "CIS 1.3.4: 'User owned apps and services' is not restricted -- users can start trials on behalf of the organization"
 }
 
 # CIS 1.3.5 -- internal phishing protection for Forms.
@@ -271,7 +293,14 @@ violation contains msg if {
 	msg := "CIS 1.3.5: internal phishing protection for Forms is not enabled -- Forms is a common internal credential-harvesting vector"
 }
 
-# CIS 1.3.7 -- third-party storage services restricted.
+# CIS 1.3.7 -- third-party storage services restricted. The setting is off only
+# when the service principal of the feature exists and is disabled: with no
+# service principal the feature is at its default, which is on.
+violation contains msg if {
+	count(_list("service_principals", "third_party_storage_service_principals")) == 0
+	msg := "CIS 1.3.7: third-party storage services are not restricted in Microsoft 365 on the web -- the service principal that carries the setting does not exist, so the default (allowed) applies"
+}
+
 violation contains msg if {
 	some s in _list("service_principals", "third_party_storage_service_principals")
 	s.account_enabled == true
@@ -302,12 +331,29 @@ violation contains msg if {
 	msg := "CIS 1.3.6: the customer lockbox feature is not enabled, so Microsoft support can access tenant content without explicit per-request approval"
 }
 
-# CIS 1.3.9 -- shared bookings pages restricted.
+# CIS 1.3.9 -- shared bookings pages restricted: Bookings is off for the
+# organisation, or the default OWA mailbox policy does not let users create
+# Bookings mailboxes (BookingsMailboxCreationEnabled False). The default policy
+# is the one flagged IsDefault or named OwaMailboxPolicy-Default.
+DEFAULT_OWA_POLICY := "OwaMailboxPolicy-Default"
+
+_owa_policies := _exchange("owa_mailbox_policies") if is_array(_exchange("owa_mailbox_policies"))
+
+_is_default_owa(p) if p.IsDefault == true
+
+_is_default_owa(p) if p.Name == DEFAULT_OWA_POLICY
+
+_is_default_owa(p) if p.Identity == DEFAULT_OWA_POLICY
+
+_default_owa_policies := [p | some p in _owa_policies; _is_default_owa(p)]
+
+_bookings_on if _exchange("organization_config").BookingsEnabled == true
+
 violation contains msg if {
-	org := _exchange("organization_config")
-	org.BookingsEnabled == true
-	org.BookingsAuthEnabled == false
-	msg := "CIS 1.3.9: shared bookings pages are not restricted to select users -- Bookings is enabled without requiring authentication, so pages are reachable anonymously"
+	_bookings_on
+	some p in _default_owa_policies
+	p.BookingsMailboxCreationEnabled == true
+	msg := sprintf("CIS 1.3.9: shared bookings pages are not restricted to select users -- Bookings is enabled and the default OWA mailbox policy '%s' lets every user create a Bookings mailbox", [object.get(p, "Name", "(unnamed)")])
 }
 
 _sharing_policies := _exchange("sharing_policies") if is_array(_exchange("sharing_policies"))
@@ -379,11 +425,11 @@ CONTROL_EVIDENCE := {
 	"1.3.1": ["admin_center.domains[].is_verified", "admin_center.domains[].password_validity_period_in_days"],
 	"1.3.2": ["admin_center.activity_based_timeout_policies[].definition", "admin_center.activity_based_timeout_policies[].is_organization_default", "entra.conditional_access_policies"],
 	"1.3.3": ["exchange.sharing_policies[].Enabled"],
-	"1.3.4": ["admin_center.user_owned_apps_and_services.is_office_store_enabled"],
+	"1.3.4": ["admin_center.user_owned_apps_and_services.is_app_and_services_trial_enabled", "admin_center.user_owned_apps_and_services.is_office_store_enabled"],
 	"1.3.5": ["admin_center.forms.is_internal_phishing_protection_enabled"],
 	"1.3.6": ["exchange.organization_config.CustomerLockBoxEnabled"],
 	"1.3.7": ["admin_center.third_party_storage_service_principals[].account_enabled"],
-	"1.3.9": ["exchange.organization_config.BookingsAuthEnabled", "exchange.organization_config.BookingsEnabled"],
+	"1.3.9": ["exchange.organization_config.BookingsEnabled", "exchange.owa_mailbox_policies[].BookingsMailboxCreationEnabled", "exchange.owa_mailbox_policies[].IsDefault"],
 }
 
 decidable contains "1.1.1" if {
@@ -437,7 +483,11 @@ _timeout_step_decidable if {
 	}
 }
 
-decidable contains "1.3.4" if is_boolean(_object("apps_and_services", "user_owned_apps_and_services").is_office_store_enabled)
+decidable contains "1.3.4" if {
+	settings := _object("apps_and_services", "user_owned_apps_and_services")
+	is_boolean(settings.is_office_store_enabled)
+	is_boolean(settings.is_app_and_services_trial_enabled)
+}
 
 decidable contains "1.3.5" if is_boolean(_object("forms", "forms").is_internal_phishing_protection_enabled)
 
@@ -451,10 +501,13 @@ decidable contains "1.3.6" if is_boolean(_exchange("organization_config").Custom
 
 decidable contains "1.3.9" if _exchange("organization_config").BookingsEnabled == false
 
+# Bookings on: the default OWA policy must be identifiable and carry the property
 decidable contains "1.3.9" if {
-	org := _exchange("organization_config")
-	org.BookingsEnabled == true
-	is_boolean(org.BookingsAuthEnabled)
+	_bookings_on
+	count(_default_owa_policies) > 0
+	every p in _default_owa_policies {
+		is_boolean(p.BookingsMailboxCreationEnabled)
+	}
 }
 
 decidable contains "1.3.3" if {
@@ -499,6 +552,7 @@ EXCHANGE_FACT_CONTROLS := {
 	"organization_config": ["1.3.6", "1.3.9"],
 	"sharing_policies": ["1.3.3"],
 	"shared_mailboxes": ["1.2.2"],
+	"owa_mailbox_policies": ["1.3.9"],
 }
 
 _controls_reading(prefix) := _natural_sort({id |

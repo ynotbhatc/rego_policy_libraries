@@ -1,0 +1,26 @@
+# Variant dmarc_readable__defender_validation: first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego (root rule _dmarc_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.dmarc_readable__defender_validation
+
+import rego.v1
+
+_dmarc_readable(d) if d.dns_unavailable
+
+_dmarc_readable(d) if {
+	_dns_known(d)
+	d.dmarc_present == false
+}
+
+_dmarc_readable(d) if {
+	_dns_known(d)
+	not d.dmarc_present == false
+	is_string(d.dmarc_record)
+	_org_record_readable(object.get(d, "dmarc_org_record", null))
+}
+
+_dns_known(d) if not d.dns_unavailable
+
+_org_record_readable(v) if v == null
+
+_org_record_readable(v) if is_string(v)

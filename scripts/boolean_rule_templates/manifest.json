@@ -60,6 +60,12 @@
     "variant": "row_problem__cis_mysql_8"
    }
   ],
+  "benchmarks/cis/oracle/cis_oracle_19c.rego": [
+   {
+    "root": "_oracle_row_problem",
+    "variant": "oracle_row_problem__cis_oracle_19c"
+   }
+  ],
   "benchmarks/cis/rhel_8/cis_rhel8_complete.rego": [
    {
     "root": "_profile_problem",
@@ -125,7 +131,7 @@
    },
    {
     "root": "_timeout_readable",
-    "variant": "timeout_readable__admin_center_validation"
+    "variant": "timeout_readable__admin_center_validation_b169fd"
    }
   ],
   "benchmarks/cis/saas/m365_v7/defender_validation.rego": [
@@ -134,14 +140,50 @@
     "variant": "alert_readable__defender_validation"
    },
    {
-    "root": "_domains_readable",
-    "variant": "domains_readable__defender_validation"
+    "root": "_application_readable",
+    "variant": "application_readable__defender_validation"
+   },
+   {
+    "root": "_dmarc_readable",
+    "variant": "dmarc_readable__defender_validation"
+   },
+   {
+    "root": "_domain_flag_readable",
+    "variant": "domain_flag_readable__defender_validation"
+   },
+   {
+    "root": "_malware_policies_readable",
+    "variant": "malware_policies_readable__defender_validation"
+   },
+   {
+    "root": "_notification_address_readable",
+    "variant": "notification_address_readable__defender_validation"
+   },
+   {
+    "root": "_notification_readable",
+    "variant": "notification_readable__defender_validation"
+   },
+   {
+    "root": "_spf_readable",
+    "variant": "spf_readable__defender_validation"
    }
   ],
   "benchmarks/cis/saas/m365_v7/entra_validation.rego": [
    {
     "root": "_setting_readable",
     "variant": "setting_readable__entra_validation"
+   }
+  ],
+  "benchmarks/cis/saas/m365_v7/fabric_validation.rego": [
+   {
+    "root": "_embed_codes_readable",
+    "variant": "embed_codes_readable__fabric_validation"
+   }
+  ],
+  "benchmarks/cis/saas/m365_v7/intune_validation.rego": [
+   {
+    "root": "_platform_readable",
+    "variant": "platform_readable__intune_validation"
    }
   ],
   "benchmarks/cis/saas/m365_v7/purview_validation.rego": [
@@ -151,7 +193,7 @@
    },
    {
     "root": "_labels_readable",
-    "variant": "labels_readable__purview_validation"
+    "variant": "labels_readable__purview_validation_47ed83"
    }
   ],
   "benchmarks/cis/saas/m365_v7/sharepoint_validation.rego": [
@@ -1897,6 +1939,11 @@
    "root": "_alert_readable",
    "template": "alert_readable__defender_validation.rego.tmpl"
   },
+  "application_readable__defender_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego",
+   "root": "_application_readable",
+   "template": "application_readable__defender_validation.rego.tmpl"
+  },
   "arch_problem__swift_csp_main": {
    "description": "first registered from frameworks/financial/swift_csp/swift_csp_main.rego",
    "root": "_arch_problem",
@@ -2092,10 +2139,25 @@
    "root": "_dlp_readable",
    "template": "dlp_readable__purview_validation.rego.tmpl"
   },
+  "dmarc_readable__defender_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego",
+   "root": "_dmarc_readable",
+   "template": "dmarc_readable__defender_validation.rego.tmpl"
+  },
+  "domain_flag_readable__defender_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego",
+   "root": "_domain_flag_readable",
+   "template": "domain_flag_readable__defender_validation.rego.tmpl"
+  },
   "domains_readable__defender_validation": {
    "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego | _domain_flag_readable tests d.dns_unavailable for truthiness on purpose: the field is a reason string (defender_validation.rego prints it in the finding), not a yes/no fact. Left as is by decision 2026-11-27.",
    "root": "_domains_readable",
    "template": "domains_readable__defender_validation.rego.tmpl"
+  },
+  "embed_codes_readable__fabric_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/fabric_validation.rego",
+   "root": "_embed_codes_readable",
+   "template": "embed_codes_readable__fabric_validation.rego.tmpl"
   },
   "entity_type_problem__glba_main": {
    "description": "first registered from frameworks/financial/glba/glba_main.rego",
@@ -2157,6 +2219,16 @@
    "root": "_labels_readable",
    "template": "labels_readable__purview_validation.rego.tmpl"
   },
+  "labels_readable__purview_validation_47ed83": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/purview_validation.rego",
+   "root": "_labels_readable",
+   "template": "labels_readable__purview_validation_47ed83.rego.tmpl"
+  },
+  "malware_policies_readable__defender_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego",
+   "root": "_malware_policies_readable",
+   "template": "malware_policies_readable__defender_validation.rego.tmpl"
+  },
   "mistyped__ps_protect_software": {
    "description": "first registered from frameworks/federal/nist_ssdf/ps_protect_software.rego",
    "root": "_mistyped",
@@ -2167,10 +2239,30 @@
    "root": "_none_boolean",
    "template": "none_boolean__sc_controls.rego.tmpl"
   },
+  "notification_address_readable__defender_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego",
+   "root": "_notification_address_readable",
+   "template": "notification_address_readable__defender_validation.rego.tmpl"
+  },
+  "notification_readable__defender_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego",
+   "root": "_notification_readable",
+   "template": "notification_readable__defender_validation.rego.tmpl"
+  },
+  "oracle_row_problem__cis_oracle_19c": {
+   "description": "first registered from benchmarks/cis/oracle/cis_oracle_19c.rego",
+   "root": "_oracle_row_problem",
+   "template": "oracle_row_problem__cis_oracle_19c.rego.tmpl"
+  },
   "pim_problem__identity_validation": {
    "description": "first registered from benchmarks/cis/saas/m365/identity_validation.rego",
    "root": "_pim_problem",
    "template": "pim_problem__identity_validation.rego.tmpl"
+  },
+  "platform_readable__intune_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/intune_validation.rego",
+   "root": "_platform_readable",
+   "template": "platform_readable__intune_validation.rego.tmpl"
   },
   "problem__financial_application_controls": {
    "description": "first registered from frameworks/financial/sox/application_controls/financial_application_controls.rego",
@@ -2222,6 +2314,11 @@
    "root": "_sign_in_readable",
    "template": "sign_in_readable__admin_center_validation.rego.tmpl"
   },
+  "spf_readable__defender_validation": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego",
+   "root": "_spf_readable",
+   "template": "spf_readable__defender_validation.rego.tmpl"
+  },
   "tamper_status_problem__ami_device_compliance": {
    "description": "first registered from frameworks/critical_infrastructure/ami/device_compliance/ami_device_compliance.rego",
    "root": "_tamper_status_problem",
@@ -2236,6 +2333,11 @@
    "description": "first registered from benchmarks/cis/saas/m365_v7/admin_center_validation.rego",
    "root": "_timeout_readable",
    "template": "timeout_readable__admin_center_validation.rego.tmpl"
+  },
+  "timeout_readable__admin_center_validation_b169fd": {
+   "description": "first registered from benchmarks/cis/saas/m365_v7/admin_center_validation.rego",
+   "root": "_timeout_readable",
+   "template": "timeout_readable__admin_center_validation_b169fd.rego.tmpl"
   },
   "type_problem__lib": {
    "description": "first registered from benchmarks/cis/windows_10_modular/lib.rego",

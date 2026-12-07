@@ -9,7 +9,7 @@ good_pam := {
 	"common_password_raw": "password [success=1 default=ignore] pam_unix.so obscure sha512\n",
 	"default_umask": "027",
 	"faillock_configured": true, "faillock_deny": 5, "faillock_unlock_time": 900,
-	"remember_configured": true, "remember_count": 5,
+	"remember_configured": true, "remember_count": 24,
 	"pass_min_days": 1, "pass_max_days": 365, "pass_warn_age": 7, "inactive_days": 30,
 	"tmout_configured": true, "tmout_value": 600,
 	"users_with_future_password_change": [], "system_accounts_with_login_shell": [],

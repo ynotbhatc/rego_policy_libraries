@@ -1,0 +1,17 @@
+# Variant platform_readable__intune_validation: first registered from benchmarks/cis/saas/m365_v7/intune_validation.rego (root rule _platform_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.platform_readable__intune_validation
+
+import rego.v1
+
+_platform_readable(settings) if _platform_closed(settings)
+
+_platform_readable(settings) if {
+	settings.personal_device_enrollment_blocked == false
+	is_boolean(object.get(settings, "platform_blocked", false))
+}
+
+_platform_closed(settings) if settings.personal_device_enrollment_blocked == true
+
+_platform_closed(settings) if settings.platform_blocked == true

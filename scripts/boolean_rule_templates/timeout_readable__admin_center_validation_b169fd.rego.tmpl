@@ -1,0 +1,13 @@
+# Variant timeout_readable__admin_center_validation_b169fd: first registered from benchmarks/cis/saas/m365_v7/admin_center_validation.rego (root rule _timeout_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _idle_seconds
+package boolean_rule_templates.timeout_readable__admin_center_validation_b169fd
+
+import rego.v1
+
+_timeout_readable(p) if {
+	is_boolean(p.is_organization_default)
+	count(_idle_seconds(p)) > 0
+}
+
+_timeout_readable(p) if p.is_organization_default == false

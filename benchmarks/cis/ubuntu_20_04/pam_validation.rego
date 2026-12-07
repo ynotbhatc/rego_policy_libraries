@@ -6,17 +6,30 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 39
+#     checks: 45
 #     cited: 13
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cis_ubuntu_20_04.pam
 
 # CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 5.4-5.5: PAM and Password Policies
+#
+# Input contract (value bounds confirmed against the publisher's benchmark text, 2026-12). No new fields.
+#   pam.faillock_deny         number, 1 to 5 (0 and negative values switch the lockout off and fail)
+#   pam.faillock_unlock_time  number, 0 (never) or 900 and above; negative fails
+#   pam.remember_count        number, 24 or more
+#   pam.pass_min_days         number, 1 or more
+#   pam.pass_max_days         number, 1 to 365 (-1 and 0 fail)
+#   pam.pass_warn_age         number, 7 or more
+#   pam.inactive_days         number, 0 to 45 (-1 fails)
+#   pam.tmout_value           number, 1 to 900 (0 switches the timeout off and fails)
+#   pam.pwquality_conf_raw    text of pwquality.conf: minlen 14 or more; minclass 2 or more or a negative
+#                             dcredit/ucredit/lcredit/ocredit; no credit above 0
+# A string where a number is expected, null, or a missing fact is a finding.
 
 import rego.v1
 
@@ -98,11 +111,50 @@ pwquality_violations contains msg if {
 }
 
 # CIS 5.4.1.2: checked condition — password complexity (minclass or dcredit/ucredit/lcredit/ocredit)
+# Complexity is required when minclass asks for two or more character classes (0 and 1 ask for nothing: every
+# password has one class) or when a credit is negative (a negative credit is a required count of that class).
+credit_names := ["dcredit", "ucredit", "lcredit", "ocredit"]
+
+# whole-number value of a pwquality setting; undefined when unset or not a whole number
+pwq_int(name) := to_number(v) if {
+	v := pwq_value(name)
+	regex.match(`^-?\d+$`, v)
+}
+
+complexity_required if {
+	n := pwq_int("minclass")
+	is_number(n)
+	n >= 2
+}
+
+complexity_required if {
+	some name in credit_names
+	n := pwq_int(name)
+	is_number(n)
+	n < 0
+}
+
 pwquality_violations contains msg if {
 	pwq_lines
-	not pwq_value("minclass")
-	not pwq_value("dcredit")
-	msg := "CIS 5.4.1.2: Password complexity not configured (minclass or dcredit not set)"
+	not complexity_required
+	msg := "CIS 5.4.1.2: Password complexity not configured (minclass below 2 and no negative dcredit/ucredit/lcredit/ocredit)"
+}
+
+# a credit above 0 shortens the required length instead of requiring the class
+pwquality_violations contains msg if {
+	some name in credit_names
+	n := pwq_int(name)
+	is_number(n)
+	n > 0
+	msg := sprintf("CIS 5.4.1.2: pwquality %s is %d, a length credit; should be 0 or negative", [name, n])
+}
+
+# a complexity setting whose value is not a whole number is not an answer
+pwquality_violations contains msg if {
+	some name in array.concat(credit_names, ["minclass"])
+	v := pwq_value(name)
+	not regex.match(`^-?\d+$`, v)
+	msg := sprintf("CIS 5.4.1.2: pwquality %s is not a whole number (%s)", [name, v])
 }
 
 # CIS 5.4.2: checked condition — lockout for failed password attempts
@@ -116,6 +168,14 @@ faillock_violations contains msg if {
 	is_number(input.pam.faillock_deny)
 	input.pam.faillock_deny > 5
 	msg := sprintf("CIS 5.4.2: Account lockout threshold is %d attempts, should be 5 or less", [input.pam.faillock_deny])
+}
+
+# deny = 0 (or a negative number) never locks the account: the lockout is off
+faillock_violations contains msg if {
+	input.pam.faillock_configured == true
+	is_number(input.pam.faillock_deny)
+	input.pam.faillock_deny < 1
+	msg := sprintf("CIS 5.4.2: Account lockout threshold is %v, which disables the lockout; should be 1 to 5", [input.pam.faillock_deny])
 }
 
 faillock_violations contains msg if {
@@ -134,11 +194,18 @@ faillock_violations contains msg if {
 
 faillock_violations contains msg if {
 	input.pam.faillock_configured == true
+	is_number(input.pam.faillock_unlock_time)
+	input.pam.faillock_unlock_time < 0
+	msg := sprintf("CIS 5.4.2: Account unlock time is %v, which is not a valid time; should be 900 or more (or 0 for never)", [input.pam.faillock_unlock_time])
+}
+
+faillock_violations contains msg if {
+	input.pam.faillock_configured == true
 	not is_number(object.get(input_doc, ["pam", "faillock_unlock_time"], 0))
 	msg := "CIS 5.4.2: evidence missing — pam.faillock_unlock_time is not a number"
 }
 
-# CIS 5.4.3: password reuse must be limited to named principals
+# CIS 5.4.3: password history must remember 24 or more passwords (0 and negative values switch it off)
 faillock_violations contains msg if {
 	input.pam.remember_configured == false
 	msg := "CIS 5.4.3: Password history (remember) not configured in PAM"
@@ -147,8 +214,8 @@ faillock_violations contains msg if {
 faillock_violations contains msg if {
 	input.pam.remember_configured == true
 	is_number(input.pam.remember_count)
-	input.pam.remember_count < 5
-	msg := sprintf("CIS 5.4.3: Password history remembers only %d passwords, should be 5 or more", [input.pam.remember_count])
+	input.pam.remember_count < 24
+	msg := sprintf("CIS 5.4.3: Password history remembers only %d passwords, should be 24 or more", [input.pam.remember_count])
 }
 
 faillock_violations contains msg if {
@@ -182,11 +249,18 @@ password_aging_violations contains msg if {
 	msg := "CIS 5.5.1: evidence missing — pam.pass_min_days is not a number"
 }
 
-# CIS 5.5.2: password expiration must be 365 days or less
+# CIS 5.5.2: password expiration must be 1 to 365 days
 password_aging_violations contains msg if {
 	is_number(input.pam.pass_max_days)
 	input.pam.pass_max_days > 365
 	msg := sprintf("CIS 5.5.2: PASS_MAX_DAYS is %d, should be 365 or less", [input.pam.pass_max_days])
+}
+
+# -1 switches password expiry off and 0 is not a usable maximum age
+password_aging_violations contains msg if {
+	is_number(input.pam.pass_max_days)
+	input.pam.pass_max_days < 1
+	msg := sprintf("CIS 5.5.2: PASS_MAX_DAYS is %v, which disables password expiry; should be 1 to 365", [input.pam.pass_max_days])
 }
 
 password_aging_violations contains msg if {
@@ -206,11 +280,11 @@ password_aging_violations contains msg if {
 	msg := "CIS 5.5.3: evidence missing — pam.pass_warn_age is not a number"
 }
 
-# CIS 5.5.4: inactive password lock must be 30 days or less
+# CIS 5.5.4: inactive password lock must be 0 to 45 days (-1 switches it off)
 account_violations contains msg if {
 	is_number(input.pam.inactive_days)
-	input.pam.inactive_days > 30
-	msg := sprintf("CIS 5.5.4: INACTIVE is %d days, should be 30 or less", [input.pam.inactive_days])
+	input.pam.inactive_days > 45
+	msg := sprintf("CIS 5.5.4: INACTIVE is %d days, should be 45 or less", [input.pam.inactive_days])
 }
 
 account_violations contains msg if {
@@ -247,6 +321,14 @@ account_violations contains msg if {
 	is_number(input.pam.tmout_value)
 	input.pam.tmout_value > 900
 	msg := sprintf("CIS 5.5.x: TMOUT is %d seconds, should be 900 or less", [input.pam.tmout_value])
+}
+
+# TMOUT=0 switches the shell timeout off
+account_violations contains msg if {
+	input.pam.tmout_configured == true
+	is_number(input.pam.tmout_value)
+	input.pam.tmout_value < 1
+	msg := sprintf("CIS 5.5.x: TMOUT is %v, which disables the session timeout; should be 1 to 900", [input.pam.tmout_value])
 }
 
 account_violations contains msg if {

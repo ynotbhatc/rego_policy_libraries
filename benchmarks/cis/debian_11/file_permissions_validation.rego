@@ -55,14 +55,14 @@ critical_file_violations contains msg if {
 	some file in input.critical_files.analysis
 	file.file == "/etc/shadow"
 	file.mode_compliant == false
-	msg := sprintf("CIS 6.1.6: /etc/shadow has insecure permissions (mode: %s, expected: 0000/0400/0600)", [object.get(file, "actual_mode", "not collected")])
+	msg := sprintf("CIS 6.1.6: /etc/shadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)", [object.get(file, "actual_mode", "not collected")])
 }
 
 critical_file_violations contains msg if {
 	some file in input.critical_files.analysis
 	file.file == "/etc/gshadow"
 	file.mode_compliant == false
-	msg := sprintf("CIS 6.1.8: /etc/gshadow has insecure permissions (mode: %s, expected: 0000/0400/0600)", [object.get(file, "actual_mode", "not collected")])
+	msg := sprintf("CIS 6.1.8: /etc/gshadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)", [object.get(file, "actual_mode", "not collected")])
 }
 
 critical_file_violations contains msg if {

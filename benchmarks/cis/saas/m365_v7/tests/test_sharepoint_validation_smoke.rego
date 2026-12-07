@@ -25,9 +25,13 @@ test_sharepoint_validation_fail_closed_on_empty_input if {
 _has(v, id) := count({m | some m in v; startswith(m, id)}) > 0
 
 test_existing_guests_only_is_not_flagged if {
-	v := data.cis_m365_v7.sharepoint.violation with input as {"sharepoint": {"collected": true, "tenant": {"SharingCapability": "ExistingExternalUserSharingOnly", "OneDriveSharingCapability": "ExistingExternalUserSharingOnly"}}}
+	# Changed 2026-12-07: this expected no 7.2.6 and no 7.2.4 finding. Existing
+	# guests only meets 7.2.3; 7.2.4 requires OneDrive sharing to be Disabled, and
+	# 7.2.6 requires an allow list of domains unless sharing is off.
+	v := data.cis_m365_v7.sharepoint.violation with input as {"sharepoint": {"collected": true, "tenant": {"SharingCapability": "ExistingExternalUserSharingOnly", "OneDriveSharingCapability": "ExistingExternalUserSharingOnly", "SharingDomainRestrictionMode": "AllowList", "SharingAllowedDomainList": "partner.example"}}}
+	not _has(v, "CIS 7.2.3:")
 	not _has(v, "CIS 7.2.6:")
-	not _has(v, "CIS 7.2.4:")
+	_has(v, "CIS 7.2.4: OneDrive content sharing is")
 }
 
 test_anyone_sharing_still_flagged if {

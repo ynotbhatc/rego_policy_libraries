@@ -12,7 +12,13 @@
 #
 # Input contract (aac.m365.m365_intune_facts):
 #   input.intune.secure_by_default                  - bool
-#   input.intune.enrollment_platform_restrictions[] - {display_name, platforms{}}
+#   input.intune.enrollment_platform_restrictions[] - {display_name, id, priority, is_default,
+#                                                      platforms{}}
+#     platforms.<platform> - {personal_device_enrollment_blocked, platform_blocked}
+#     (Graph beta deviceManagement/deviceEnrollmentConfigurations: id, priority, and per
+#     <platform>Restriction personalDeviceEnrollmentBlocked / platformBlocked). id, priority,
+#     is_default and platform_blocked are read since 2026-12-07: 4.2 is decided on the
+#     DEFAULT restriction, which must cover all five platforms.
 #   input.intune.unavailable                        - {fact_key: reason}
 
 # METADATA
@@ -67,10 +73,48 @@ violation contains msg if {
 	msg := "CIS 4.1: devices not targeted by a compliance policy are marked compliant rather than 'not compliant' -- an unmanaged device satisfies device-compliance Conditional Access by default"
 }
 
-# ── CIS 4.2 -- personal device enrollment blocked ────────────────────
+# ── CIS 4.2 -- personal device enrollment blocked by default ─────────
+# The benchmark audits the default platform restriction (the one whose id
+# contains DefaultPlatformRestrictions at priority 0; a collector may flag it
+# is_default instead). In it, each of the five platforms must block personally
+# owned devices, or block the platform altogether. A platform missing from the
+# default restriction is not evidence that it is blocked. Other restrictions
+# listed are checked too, for the platforms they carry: a restriction assigned
+# to a group still governs its members.
+REQUIRED_PLATFORMS := {"windows", "ios", "androidforwork", "macos", "android"}
+
 _restrictions := input.intune.enrollment_platform_restrictions if {
 	available("enrollment_configurations")
 	is_array(input.intune.enrollment_platform_restrictions)
+}
+
+_is_default(r) if r.is_default == true
+
+_is_default(r) if {
+	is_string(r.id)
+	contains(r.id, "DefaultPlatformRestrictions")
+	r.priority == 0
+}
+
+_default_restrictions := [r | some r in _restrictions; _is_default(r)]
+
+# "iosRestriction", "iOS" and "ios" all name the same platform
+_platform_key(name) := trim_suffix(lower(name), "restriction")
+
+_platform_names(r) := {_platform_key(name) |
+	is_object(r.platforms)
+	some name, _ in r.platforms
+}
+
+_platform_closed(settings) if settings.personal_device_enrollment_blocked == true
+
+_platform_closed(settings) if settings.platform_blocked == true
+
+_platform_readable(settings) if _platform_closed(settings)
+
+_platform_readable(settings) if {
+	settings.personal_device_enrollment_blocked == false
+	is_boolean(object.get(settings, "platform_blocked", false))
 }
 
 violation contains msg if {
@@ -82,7 +126,8 @@ violation contains msg if {
 	some r in _restrictions
 	is_object(r.platforms)
 	some platform, settings in r.platforms
-	settings.personal_device_enrollment_blocked == false
+	_platform_readable(settings)
+	not _platform_closed(settings)
 	msg := sprintf("CIS 4.2: enrollment restriction '%s' permits personally owned %s devices; personal device enrollment should be blocked by default", [object.get(r, "display_name", "(unnamed)"), platform])
 }
 
@@ -116,7 +161,7 @@ compliance_report := {
 # together.
 CONTROL_EVIDENCE := {
 	"4.1": ["intune.secure_by_default"],
-	"4.2": ["intune.enrollment_platform_restrictions[].platforms.*.personal_device_enrollment_blocked"],
+	"4.2": ["intune.enrollment_platform_restrictions[].id", "intune.enrollment_platform_restrictions[].platforms.*.personal_device_enrollment_blocked", "intune.enrollment_platform_restrictions[].platforms.*.platform_blocked", "intune.enrollment_platform_restrictions[].priority"],
 }
 
 decidable contains "4.1" if {
@@ -124,11 +169,17 @@ decidable contains "4.1" if {
 	is_boolean(input.intune.secure_by_default)
 }
 
+# the default restriction must be identifiable and carry all five platforms, and
+# every platform listed anywhere must be readable
 decidable contains "4.2" if {
+	count(_default_restrictions) > 0
+	every r in _default_restrictions {
+		count(REQUIRED_PLATFORMS - _platform_names(r)) == 0
+	}
 	every r in _restrictions {
 		is_object(r.platforms)
 		every _, settings in r.platforms {
-			is_boolean(settings.personal_device_enrollment_blocked)
+			_platform_readable(settings)
 		}
 	}
 }

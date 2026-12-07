@@ -4269,7 +4269,6 @@ saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.1.2.1,CIS 5.1.
 saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.2.2.1,CIS 5.2.2.1,cis_saas-CIS-5.2.2.1,xccdf_org.cisecurity.benchmarks_rule_5.2.2.1_,,benchmarks/cis/saas/m365_v7/entra_validation.rego
 saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.2.2.2,CIS 5.2.2.2,cis_saas-CIS-5.2.2.2,xccdf_org.cisecurity.benchmarks_rule_5.2.2.2_,,benchmarks/cis/saas/m365_v7/entra_validation.rego
 saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.2.2.3,CIS 5.2.2.3,cis_saas-CIS-5.2.2.3,xccdf_org.cisecurity.benchmarks_rule_5.2.2.3_,,benchmarks/cis/saas/m365_v7/entra_validation.rego
-saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.3.1,CIS 5.3.1,cis_saas-CIS-5.3.1,xccdf_org.cisecurity.benchmarks_rule_5.3.1_,,benchmarks/cis/saas/m365_v7/entra_validation.rego
 saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.2.2.4,CIS 5.2.2.4,cis_saas-CIS-5.2.2.4,xccdf_org.cisecurity.benchmarks_rule_5.2.2.4_,,benchmarks/cis/saas/m365_v7/entra_validation.rego
 saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.2.2.5,CIS 5.2.2.5,cis_saas-CIS-5.2.2.5,xccdf_org.cisecurity.benchmarks_rule_5.2.2.5_,,benchmarks/cis/saas/m365_v7/entra_validation.rego
 saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.2.2.6,CIS 5.2.2.6,cis_saas-CIS-5.2.2.6,xccdf_org.cisecurity.benchmarks_rule_5.2.2.6_,,benchmarks/cis/saas/m365_v7/entra_validation.rego
@@ -4293,6 +4292,7 @@ saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.1.5.3,CIS 5.1.
 saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.1.5.4,CIS 5.1.5.4,cis_saas-CIS-5.1.5.4,xccdf_org.cisecurity.benchmarks_rule_5.1.5.4_,,benchmarks/cis/saas/m365_v7/entra_validation.rego
 saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.1.5.5,CIS 5.1.5.5,cis_saas-CIS-5.1.5.5,xccdf_org.cisecurity.benchmarks_rule_5.1.5.5_,,benchmarks/cis/saas/m365_v7/entra_validation.rego
 saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.1.5.6,CIS 5.1.5.6,cis_saas-CIS-5.1.5.6,xccdf_org.cisecurity.benchmarks_rule_5.1.5.6_,,benchmarks/cis/saas/m365_v7/entra_validation.rego
+saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.3.1,CIS 5.3.1,cis_saas-CIS-5.3.1,xccdf_org.cisecurity.benchmarks_rule_5.3.1_,,benchmarks/cis/saas/m365_v7/entra_validation.rego
 saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.3.2,CIS 5.3.2,cis_saas-CIS-5.3.2,xccdf_org.cisecurity.benchmarks_rule_5.3.2_,,benchmarks/cis/saas/m365_v7/entra_validation.rego
 saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.3.3,CIS 5.3.3,cis_saas-CIS-5.3.3,xccdf_org.cisecurity.benchmarks_rule_5.3.3_,,benchmarks/cis/saas/m365_v7/entra_validation.rego
 saas,cis_m365_v7.entra,CIS Microsoft 365 Foundations Benchmark,,5.2.3.1,CIS 5.2.3.1,cis_saas-CIS-5.2.3.1,xccdf_org.cisecurity.benchmarks_rule_5.2.3.1_,,benchmarks/cis/saas/m365_v7/entra_validation.rego
@@ -4316,13 +4316,13 @@ saas,cis_m365_v7.exchange,CIS Microsoft 365 Foundations Benchmark,,6.2.3,CIS 6.2
 saas,cis_m365_v7.exchange,CIS Microsoft 365 Foundations Benchmark,,6.3.1,CIS 6.3.1,cis_saas-CIS-6.3.1,xccdf_org.cisecurity.benchmarks_rule_6.3.1_,,benchmarks/cis/saas/m365_v7/exchange_validation.rego
 saas,cis_m365_v7.exchange,CIS Microsoft 365 Foundations Benchmark,,6.5.3,CIS 6.5.3,cis_saas-CIS-6.5.3,xccdf_org.cisecurity.benchmarks_rule_6.5.3_,,benchmarks/cis/saas/m365_v7/exchange_validation.rego
 saas,cis_m365_v7.exchange,CIS Microsoft 365 Foundations Benchmark,,6.3.2,CIS 6.3.2,cis_saas-CIS-6.3.2,xccdf_org.cisecurity.benchmarks_rule_6.3.2_,,benchmarks/cis/saas/m365_v7/exchange_validation.rego
+saas,cis_m365_v7.fabric,CIS Microsoft 365 Foundations Benchmark,,9.1.4,CIS 9.1.4,cis_saas-CIS-9.1.4,xccdf_org.cisecurity.benchmarks_rule_9.1.4_,,benchmarks/cis/saas/m365_v7/fabric_validation.rego
+saas,cis_m365_v7.fabric,CIS Microsoft 365 Foundations Benchmark,,9.1.5,CIS 9.1.5,cis_saas-CIS-9.1.5,xccdf_org.cisecurity.benchmarks_rule_9.1.5_,,benchmarks/cis/saas/m365_v7/fabric_validation.rego
 saas,cis_m365_v7.fabric,CIS Microsoft 365 Foundations Benchmark,,9.1.6,CIS 9.1.6,cis_saas-CIS-9.1.6,xccdf_org.cisecurity.benchmarks_rule_9.1.6_,,benchmarks/cis/saas/m365_v7/fabric_validation.rego
 saas,cis_m365_v7.fabric,CIS Microsoft 365 Foundations Benchmark,,9.1.9,CIS 9.1.9,cis_saas-CIS-9.1.9,xccdf_org.cisecurity.benchmarks_rule_9.1.9_,,benchmarks/cis/saas/m365_v7/fabric_validation.rego
 saas,cis_m365_v7.fabric,CIS Microsoft 365 Foundations Benchmark,,9.1.1,CIS 9.1.1,cis_saas-CIS-9.1.1,xccdf_org.cisecurity.benchmarks_rule_9.1.1_,,benchmarks/cis/saas/m365_v7/fabric_validation.rego
 saas,cis_m365_v7.fabric,CIS Microsoft 365 Foundations Benchmark,,9.1.2,CIS 9.1.2,cis_saas-CIS-9.1.2,xccdf_org.cisecurity.benchmarks_rule_9.1.2_,,benchmarks/cis/saas/m365_v7/fabric_validation.rego
 saas,cis_m365_v7.fabric,CIS Microsoft 365 Foundations Benchmark,,9.1.3,CIS 9.1.3,cis_saas-CIS-9.1.3,xccdf_org.cisecurity.benchmarks_rule_9.1.3_,,benchmarks/cis/saas/m365_v7/fabric_validation.rego
-saas,cis_m365_v7.fabric,CIS Microsoft 365 Foundations Benchmark,,9.1.4,CIS 9.1.4,cis_saas-CIS-9.1.4,xccdf_org.cisecurity.benchmarks_rule_9.1.4_,,benchmarks/cis/saas/m365_v7/fabric_validation.rego
-saas,cis_m365_v7.fabric,CIS Microsoft 365 Foundations Benchmark,,9.1.5,CIS 9.1.5,cis_saas-CIS-9.1.5,xccdf_org.cisecurity.benchmarks_rule_9.1.5_,,benchmarks/cis/saas/m365_v7/fabric_validation.rego
 saas,cis_m365_v7.fabric,CIS Microsoft 365 Foundations Benchmark,,9.1.7,CIS 9.1.7,cis_saas-CIS-9.1.7,xccdf_org.cisecurity.benchmarks_rule_9.1.7_,,benchmarks/cis/saas/m365_v7/fabric_validation.rego
 saas,cis_m365_v7.fabric,CIS Microsoft 365 Foundations Benchmark,,9.1.8,CIS 9.1.8,cis_saas-CIS-9.1.8,xccdf_org.cisecurity.benchmarks_rule_9.1.8_,,benchmarks/cis/saas/m365_v7/fabric_validation.rego
 saas,cis_m365_v7.fabric,CIS Microsoft 365 Foundations Benchmark,,9.1.10,CIS 9.1.10,cis_saas-CIS-9.1.10,xccdf_org.cisecurity.benchmarks_rule_9.1.10_,,benchmarks/cis/saas/m365_v7/fabric_validation.rego
@@ -4338,9 +4338,9 @@ saas,cis_m365_v7.purview,CIS Microsoft 365 Foundations Benchmark,,3.3.1,CIS 3.3.
 saas,cis_m365_v7.sharepoint,CIS Microsoft 365 Foundations Benchmark,,7.2.1,CIS 7.2.1,cis_saas-CIS-7.2.1,xccdf_org.cisecurity.benchmarks_rule_7.2.1_,,benchmarks/cis/saas/m365_v7/sharepoint_validation.rego
 saas,cis_m365_v7.sharepoint,CIS Microsoft 365 Foundations Benchmark,,7.2.2,CIS 7.2.2,cis_saas-CIS-7.2.2,xccdf_org.cisecurity.benchmarks_rule_7.2.2_,,benchmarks/cis/saas/m365_v7/sharepoint_validation.rego
 saas,cis_m365_v7.sharepoint,CIS Microsoft 365 Foundations Benchmark,,7.2.3,CIS 7.2.3,cis_saas-CIS-7.2.3,xccdf_org.cisecurity.benchmarks_rule_7.2.3_,,benchmarks/cis/saas/m365_v7/sharepoint_validation.rego
-saas,cis_m365_v7.sharepoint,CIS Microsoft 365 Foundations Benchmark,,7.2.6,CIS 7.2.6,cis_saas-CIS-7.2.6,xccdf_org.cisecurity.benchmarks_rule_7.2.6_,,benchmarks/cis/saas/m365_v7/sharepoint_validation.rego
 saas,cis_m365_v7.sharepoint,CIS Microsoft 365 Foundations Benchmark,,7.2.4,CIS 7.2.4,cis_saas-CIS-7.2.4,xccdf_org.cisecurity.benchmarks_rule_7.2.4_,,benchmarks/cis/saas/m365_v7/sharepoint_validation.rego
 saas,cis_m365_v7.sharepoint,CIS Microsoft 365 Foundations Benchmark,,7.2.5,CIS 7.2.5,cis_saas-CIS-7.2.5,xccdf_org.cisecurity.benchmarks_rule_7.2.5_,,benchmarks/cis/saas/m365_v7/sharepoint_validation.rego
+saas,cis_m365_v7.sharepoint,CIS Microsoft 365 Foundations Benchmark,,7.2.6,CIS 7.2.6,cis_saas-CIS-7.2.6,xccdf_org.cisecurity.benchmarks_rule_7.2.6_,,benchmarks/cis/saas/m365_v7/sharepoint_validation.rego
 saas,cis_m365_v7.sharepoint,CIS Microsoft 365 Foundations Benchmark,,7.2.7,CIS 7.2.7,cis_saas-CIS-7.2.7,xccdf_org.cisecurity.benchmarks_rule_7.2.7_,,benchmarks/cis/saas/m365_v7/sharepoint_validation.rego
 saas,cis_m365_v7.sharepoint,CIS Microsoft 365 Foundations Benchmark,,7.2.8,CIS 7.2.8,cis_saas-CIS-7.2.8,xccdf_org.cisecurity.benchmarks_rule_7.2.8_,,benchmarks/cis/saas/m365_v7/sharepoint_validation.rego
 saas,cis_m365_v7.sharepoint,CIS Microsoft 365 Foundations Benchmark,,7.2.9,CIS 7.2.9,cis_saas-CIS-7.2.9,xccdf_org.cisecurity.benchmarks_rule_7.2.9_,,benchmarks/cis/saas/m365_v7/sharepoint_validation.rego

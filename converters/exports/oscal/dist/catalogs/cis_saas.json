@@ -102,7 +102,7 @@
        {
         "id": "cis_saas-CIS-2.1.1_obj.1",
         "name": "assessment-objective",
-        "prose": "Safe Links policy '%s' does not enable Safe Links for Office applications, so links in documents are not rewritten or checked at click time"
+        "prose": "no Safe Links policy has every required protection on (email, Teams and Office applications, click tracking, no click-through, real-time URL scanning, internal senders, delivery after scanning, URL rewriting)"
        }
       ],
       "class": "security"
@@ -145,6 +145,11 @@
         "id": "cis_saas-CIS-2.1.2_obj.1",
         "name": "assessment-objective",
         "prose": "malware filter policy '%s' has the common attachment types filter disabled, so executable attachment types are not blocked by type"
+       },
+       {
+        "id": "cis_saas-CIS-2.1.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "the default malware filter policy '%s' no longer blocks %d of the default file types (%s)"
        }
       ],
       "class": "security"
@@ -187,6 +192,11 @@
         "id": "cis_saas-CIS-2.1.3_obj.1",
         "name": "assessment-objective",
         "prose": "malware filter policy '%s' does not send notifications for internal users sending malware, so a compromised internal mailbox goes unnoticed"
+       },
+       {
+        "id": "cis_saas-CIS-2.1.3_obj.2",
+        "name": "assessment-objective",
+        "prose": "malware filter policy '%s' has notifications for internal users sending malware on but names no administrator address to notify"
        }
       ],
       "class": "security"
@@ -234,6 +244,11 @@
         "id": "cis_saas-CIS-2.1.4_obj.2",
         "name": "assessment-objective",
         "prose": "Safe Attachments policy '%s' exists but is not enabled"
+       },
+       {
+        "id": "cis_saas-CIS-2.1.4_obj.3",
+        "name": "assessment-objective",
+        "prose": "Safe Attachments policy '%s' has %s '%s' rather than '%s'"
        }
       ],
       "class": "security"
@@ -275,7 +290,7 @@
        {
         "id": "cis_saas-CIS-2.1.5_obj.1",
         "name": "assessment-objective",
-        "prose": "Safe Attachments for SharePoint, OneDrive and Microsoft Teams is not enabled, so files stored there are not detonated"
+        "prose": "%s (%s is %v)"
        }
       ],
       "class": "security"
@@ -317,12 +332,7 @@
        {
         "id": "cis_saas-CIS-2.1.7_obj.1",
         "name": "assessment-objective",
-        "prose": "no anti-phishing policy has been created, so impersonation and spoof protection are at their defaults"
-       },
-       {
-        "id": "cis_saas-CIS-2.1.7_obj.2",
-        "name": "assessment-objective",
-        "prose": "anti-phishing policy '%s' has been created but is not enabled"
+        "prose": "no anti-phishing policy is on, in force and configured as required (phishing threshold %d or higher, user and domain impersonation protection with protected users named, mailbox and spoof intelligence, impersonation actions set to Quarantine, safety tips, DMARC policy honoured)"
        }
       ],
       "class": "security"
@@ -365,6 +375,16 @@
         "id": "cis_saas-CIS-2.1.8_obj.1",
         "name": "assessment-objective",
         "prose": "no SPF record published for domain '%s' -- receivers cannot distinguish legitimate senders from spoofed mail"
+       },
+       {
+        "id": "cis_saas-CIS-2.1.8_obj.2",
+        "name": "assessment-objective",
+        "prose": "no SPF record published for domain '%s' -- receivers cannot distinguish legitimate senders from spoofed mail"
+       },
+       {
+        "id": "cis_saas-CIS-2.1.8_obj.3",
+        "name": "assessment-objective",
+        "prose": "the SPF record of domain '%s' does not start v=spf1 and end with %s ('%s'), so it does not fail unauthorised senders"
        }
       ],
       "class": "security"
@@ -1307,6 +1327,21 @@
         "id": "cis_saas-CIS-5.3.1_obj.1",
         "name": "assessment-objective",
         "prose": "Privileged Identity Management is not in use; privileged role assignments are standing rather than activated on demand"
+       },
+       {
+        "id": "cis_saas-CIS-5.3.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "%s '%v' holds privileged role '%s' as a standing assignment (%s) rather than an activation"
+       },
+       {
+        "id": "cis_saas-CIS-5.3.1_obj.3",
+        "name": "assessment-objective",
+        "prose": "%d user accounts hold the Global Administrator role as a standing assignment; at most %d (the break-glass accounts) may"
+       },
+       {
+        "id": "cis_saas-CIS-5.3.1_obj.4",
+        "name": "assessment-objective",
+        "prose": "service principal '%v' holds privileged role '%s' without an end date"
        }
       ],
       "class": "security"
@@ -2038,6 +2073,11 @@
        {
         "id": "cis_saas-CIS-3.1.1_obj.2",
         "name": "assessment-objective",
+        "prose": "audit log search is not enabled (UnifiedAuditLogIngestionEnabled is False), so tenant activity is not recorded for investigation"
+       },
+       {
+        "id": "cis_saas-CIS-3.1.1_obj.3",
+        "name": "assessment-objective",
         "prose": "unified audit log search returned no records -- audit logging is not enabled, so tenant activity is not retained for investigation"
        }
       ],
@@ -2113,7 +2153,7 @@
        {
         "id": "cis_saas-CIS-3.2.1_obj.1",
         "name": "assessment-objective",
-        "prose": "no DLP policy is enabled and enforcing -- a policy in Test mode reports matches but does not prevent the data loss it detects"
+        "prose": "no DLP policy is in Mode Enable with an Exchange, SharePoint, OneDrive or Teams location -- a policy in a test mode reports matches but does not prevent the data loss it detects"
        }
       ],
       "class": "security"
@@ -2695,6 +2735,16 @@
         "id": "cis_saas-CIS-6.1.2_obj.4",
         "name": "assessment-objective",
         "prose": "mailbox audit actions are not configured for '%s' -- auditing is off for that mailbox"
+       },
+       {
+        "id": "cis_saas-CIS-6.1.2_obj.5",
+        "name": "assessment-objective",
+        "prose": "mailbox audit actions are not configured for '%s' -- AuditEnabled is False"
+       },
+       {
+        "id": "cis_saas-CIS-6.1.2_obj.6",
+        "name": "assessment-objective",
+        "prose": "mailbox '%s' does not record every required %s action -- missing %s"
        }
       ],
       "class": "security"
@@ -3610,6 +3660,11 @@
         "id": "cis_saas-CIS-1.3.4_stmt",
         "name": "statement",
         "prose": "'User owned apps and services' is not restricted -- users can acquire Office Store add-ins that read mailbox and document content"
+       },
+       {
+        "id": "cis_saas-CIS-1.3.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "'User owned apps and services' is not restricted -- users can start trials on behalf of the organization"
        }
       ],
       "class": "security"
@@ -3649,7 +3704,7 @@
      },
      {
       "id": "cis_saas-CIS-1.3.7",
-      "title": "third-party storage service '%s' is enabled in Microsoft 365 on the web -- corporate documents can be saved outside the tenant",
+      "title": "third-party storage services are not restricted in Microsoft 365 on the web -- the service principal that carries the setting does not exist, so the default (allowed) applies",
       "props": [
        {
         "name": "label",
@@ -3675,6 +3730,11 @@
        {
         "id": "cis_saas-CIS-1.3.7_stmt",
         "name": "statement",
+        "prose": "third-party storage services are not restricted in Microsoft 365 on the web -- the service principal that carries the setting does not exist, so the default (allowed) applies"
+       },
+       {
+        "id": "cis_saas-CIS-1.3.7_obj.1",
+        "name": "assessment-objective",
         "prose": "third-party storage service '%s' is enabled in Microsoft 365 on the web -- corporate documents can be saved outside the tenant"
        }
       ],
@@ -3715,7 +3775,7 @@
      },
      {
       "id": "cis_saas-CIS-1.3.9",
-      "title": "shared bookings pages are not restricted to select users -- Bookings is enabled without requiring authentication, so pages are reachable anonymously",
+      "title": "shared bookings pages are not restricted to select users -- Bookings is enabled and the default OWA mailbox policy '%s' lets every user create a Bookings mailbox",
       "props": [
        {
         "name": "label",
@@ -3741,7 +3801,7 @@
        {
         "id": "cis_saas-CIS-1.3.9_stmt",
         "name": "statement",
-        "prose": "shared bookings pages are not restricted to select users -- Bookings is enabled without requiring authentication, so pages are reachable anonymously"
+        "prose": "shared bookings pages are not restricted to select users -- Bookings is enabled and the default OWA mailbox policy '%s' lets every user create a Bookings mailbox"
        }
       ],
       "class": "security"
@@ -4701,6 +4761,16 @@
         "id": "cis_saas-CIS-2.1.10_stmt",
         "name": "statement",
         "prose": "no DMARC record published for domain '%s' -- SPF and DKIM failures have no enforcement disposition"
+       },
+       {
+        "id": "cis_saas-CIS-2.1.10_obj.1",
+        "name": "assessment-objective",
+        "prose": "no valid DMARC record (v=DMARC1 with a p= policy) is published for domain '%s' or inherited from its organizational domain"
+       },
+       {
+        "id": "cis_saas-CIS-2.1.10_obj.2",
+        "name": "assessment-objective",
+        "prose": "the DMARC record in force for domain '%s' does not enforce -- policy '%s'; quarantine or reject for all mail (pct 100) with rua and ruf reporting addresses is expected ('%s')"
        }
       ],
       "class": "security"
@@ -4739,8 +4809,41 @@
       "class": "security"
      },
      {
+      "id": "cis_saas-cis_m365_v7.defender-2",
+      "title": "CIS %s: evidence missing -- the %s record of domain '%s' could not be evaluated: %v (this is not a pass)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_m365_v7.defender#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_m365_v7.defender#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_m365_v7.defender"
+       }
+      ],
+      "links": [
+       {
+        "href": "#469d9e89-ccb5-5f51-bdd0-510464007403",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_saas-cis_m365_v7.defender-2_stmt",
+        "name": "statement",
+        "prose": "CIS %s: evidence missing -- the %s record of domain '%s' could not be evaluated: %v (this is not a pass)"
+       }
+      ],
+      "class": "security"
+     },
+     {
       "id": "cis_saas-CIS-2.1.6",
-      "title": "Exchange Online spam policy '%s' is not set to notify administrators when outbound spam is detected",
+      "title": "Exchange Online spam policy '%s' is not set to notify administrators of outbound spam -- %s is False",
       "props": [
        {
         "name": "label",
@@ -4766,14 +4869,19 @@
        {
         "id": "cis_saas-CIS-2.1.6_stmt",
         "name": "statement",
-        "prose": "Exchange Online spam policy '%s' is not set to notify administrators when outbound spam is detected"
+        "prose": "Exchange Online spam policy '%s' is not set to notify administrators of outbound spam -- %s is False"
+       },
+       {
+        "id": "cis_saas-CIS-2.1.6_obj.1",
+        "name": "assessment-objective",
+        "prose": "Exchange Online spam policy '%s' has %s on but %s names nobody"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-2.1.11",
-      "title": "malware filter policy '%s' filters %d file types; comprehensive attachment filtering expects at least %d",
+      "title": "no malware filter policy that is in force has the attachment filter on with more than %d file types listed, so comprehensive attachment filtering is not applied",
       "props": [
        {
         "name": "label",
@@ -4799,12 +4907,7 @@
        {
         "id": "cis_saas-CIS-2.1.11_stmt",
         "name": "statement",
-        "prose": "malware filter policy '%s' filters %d file types; comprehensive attachment filtering expects at least %d"
-       },
-       {
-        "id": "cis_saas-CIS-2.1.11_obj.1",
-        "name": "assessment-objective",
-        "prose": "malware filter policy '%s' lists file types but its attachment filtering is off, so the list does not block anything"
+        "prose": "no malware filter policy that is in force has the attachment filter on with more than %d file types listed, so comprehensive attachment filtering is not applied"
        }
       ],
       "class": "security"
@@ -5066,16 +5169,16 @@
       "class": "security"
      },
      {
-      "id": "cis_saas-cis_m365_v7.defender-2",
+      "id": "cis_saas-cis_m365_v7.defender-3",
       "title": "Implemented by a Rego rule in benchmarks/cis/saas/m365_v7/defender_validation.rego (package cis_m365_v7.defender); see the rule body.",
       "props": [
        {
         "name": "label",
-        "value": "cis_m365_v7.defender#2"
+        "value": "cis_m365_v7.defender#3"
        },
        {
         "name": "alt-identifier",
-        "value": "cis_m365_v7.defender#2"
+        "value": "cis_m365_v7.defender#3"
        },
        {
         "name": "rego-package",
@@ -5091,7 +5194,7 @@
       ],
       "parts": [
        {
-        "id": "cis_saas-cis_m365_v7.defender-2_stmt",
+        "id": "cis_saas-cis_m365_v7.defender-3_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in benchmarks/cis/saas/m365_v7/defender_validation.rego (package cis_m365_v7.defender); see the rule body."
        }
@@ -5289,7 +5392,7 @@
      },
      {
       "id": "cis_saas-CIS-5.1.6.2",
-      "title": "guest user access is not restricted -- guest role is '%s' rather than the most restrictive role, so guests can enumerate directory objects",
+      "title": "guest user access is not restricted -- guest role is '%s' rather than the limited or the most restrictive role, so guests can enumerate directory objects",
       "props": [
        {
         "name": "label",
@@ -5315,7 +5418,7 @@
        {
         "id": "cis_saas-CIS-5.1.6.2_stmt",
         "name": "statement",
-        "prose": "guest user access is not restricted -- guest role is '%s' rather than the most restrictive role, so guests can enumerate directory objects"
+        "prose": "guest user access is not restricted -- guest role is '%s' rather than the limited or the most restrictive role, so guests can enumerate directory objects"
        }
       ],
       "class": "security"
@@ -5415,13 +5518,18 @@
         "id": "cis_saas-CIS-5.2.3.6_stmt",
         "name": "statement",
         "prose": "system-preferred multifactor authentication is not enabled, so users are not steered to their strongest registered method"
+       },
+       {
+        "id": "cis_saas-CIS-5.2.3.6_obj.1",
+        "name": "assessment-objective",
+        "prose": "system-preferred multifactor authentication is enabled but does not include all users"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.3.7",
-      "title": "the email OTP authentication method is enabled; a mailbox compromise then satisfies the second factor",
+      "title": "the email OTP authentication method is '%s', not disabled; a mailbox compromise then satisfies the second factor",
       "props": [
        {
         "name": "label",
@@ -5447,7 +5555,7 @@
        {
         "id": "cis_saas-CIS-5.2.3.7_stmt",
         "name": "statement",
-        "prose": "the email OTP authentication method is enabled; a mailbox compromise then satisfies the second factor"
+        "prose": "the email OTP authentication method is '%s', not disabled; a mailbox compromise then satisfies the second factor"
        }
       ],
       "class": "security"
@@ -5547,6 +5655,11 @@
         "id": "cis_saas-CIS-5.2.3.2_stmt",
         "name": "statement",
         "prose": "no custom banned passwords list is configured; the global list does not cover organization-specific terms"
+       },
+       {
+        "id": "cis_saas-CIS-5.2.3.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "the custom banned passwords list is not enforced (EnableBannedPasswordCheck is False)"
        }
       ],
       "class": "security"
@@ -5580,6 +5693,11 @@
         "id": "cis_saas-CIS-5.2.3.3_stmt",
         "name": "statement",
         "prose": "password protection is not enabled for on-prem Active Directory, so weak passwords set on-premises are never evaluated"
+       },
+       {
+        "id": "cis_saas-CIS-5.2.3.3_obj.1",
+        "name": "assessment-objective",
+        "prose": "password protection for on-prem Active Directory is in mode '%s', not Enforce, so a banned password is logged and accepted"
        }
       ],
       "class": "security"
@@ -5652,7 +5770,7 @@
      },
      {
       "id": "cis_saas-CIS-5.2.2.1",
-      "title": "no enabled Conditional Access policy requires multifactor authentication for administrative roles",
+      "title": "no enabled Conditional Access policy requires multifactor authentication (or an authentication strength) for the administrator roles on all resources",
       "props": [
        {
         "name": "label",
@@ -5678,14 +5796,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.1_stmt",
         "name": "statement",
-        "prose": "no enabled Conditional Access policy requires multifactor authentication for administrative roles"
+        "prose": "no enabled Conditional Access policy requires multifactor authentication (or an authentication strength) for the administrator roles on all resources"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.2",
-      "title": "no enabled Conditional Access policy requires multifactor authentication for all users",
+      "title": "no enabled Conditional Access policy requires multifactor authentication (or an authentication strength) for all users on all resources",
       "props": [
        {
         "name": "label",
@@ -5711,14 +5829,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.2_stmt",
         "name": "statement",
-        "prose": "no enabled Conditional Access policy requires multifactor authentication for all users"
+        "prose": "no enabled Conditional Access policy requires multifactor authentication (or an authentication strength) for all users on all resources"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.3",
-      "title": "no enabled Conditional Access policy blocks legacy authentication; legacy protocols bypass multifactor authentication",
+      "title": "no enabled Conditional Access policy blocks legacy authentication (Exchange ActiveSync and other clients) for all users on all resources; legacy protocols bypass multifactor authentication",
       "props": [
        {
         "name": "label",
@@ -5744,14 +5862,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.3_stmt",
         "name": "statement",
-        "prose": "no enabled Conditional Access policy blocks legacy authentication; legacy protocols bypass multifactor authentication"
+        "prose": "no enabled Conditional Access policy blocks legacy authentication (Exchange ActiveSync and other clients) for all users on all resources; legacy protocols bypass multifactor authentication"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.4",
-      "title": "no enabled Conditional Access policy sets a sign-in frequency with browser sessions made non-persistent, so a stolen session cookie stays valid indefinitely",
+      "title": "no enabled Conditional Access policy gives the administrator roles a sign-in frequency of %d hours or less on all resources with browser sessions never persistent, so a stolen administrator session st",
       "props": [
        {
         "name": "label",
@@ -5777,14 +5895,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.4_stmt",
         "name": "statement",
-        "prose": "no enabled Conditional Access policy sets a sign-in frequency with browser sessions made non-persistent, so a stolen session cookie stays valid indefinitely"
+        "prose": "no enabled Conditional Access policy gives the administrator roles a sign-in frequency of %d hours or less on all resources with browser sessions never persistent, so a stolen administrator session stays valid"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.5",
-      "title": "phishing-resistant MFA strength is not required for administrators; a policy requiring generic MFA still admits phishable factors",
+      "title": "no enabled Conditional Access policy requires, for the administrator roles on all resources, an authentication strength limited to phishing-resistant methods (Windows Hello for Business, FIDO2, multif",
       "props": [
        {
         "name": "label",
@@ -5810,14 +5928,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.5_stmt",
         "name": "statement",
-        "prose": "phishing-resistant MFA strength is not required for administrators; a policy requiring generic MFA still admits phishable factors"
+        "prose": "no enabled Conditional Access policy requires, for the administrator roles on all resources, an authentication strength limited to phishing-resistant methods (Windows Hello for Business, FIDO2, multifactor certificate)"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.6",
-      "title": "no enabled Identity Protection user risk policy exists, so a user flagged as compromised is not challenged or blocked",
+      "title": "no enabled Conditional Access policy answers high user risk for all users on all resources with a password change, multifactor authentication and a sign-in frequency of every time",
       "props": [
        {
         "name": "label",
@@ -5843,14 +5961,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.6_stmt",
         "name": "statement",
-        "prose": "no enabled Identity Protection user risk policy exists, so a user flagged as compromised is not challenged or blocked"
+        "prose": "no enabled Conditional Access policy answers high user risk for all users on all resources with a password change, multifactor authentication and a sign-in frequency of every time"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.7",
-      "title": "no enabled Identity Protection sign-in risk policy exists, so a risky sign-in is not challenged",
+      "title": "no enabled Conditional Access policy answers medium and high sign-in risk for all users on all resources with multifactor authentication at every sign-in (or a block)",
       "props": [
        {
         "name": "label",
@@ -5876,14 +5994,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.7_stmt",
         "name": "statement",
-        "prose": "no enabled Identity Protection sign-in risk policy exists, so a risky sign-in is not challenged"
+        "prose": "no enabled Conditional Access policy answers medium and high sign-in risk for all users on all resources with multifactor authentication at every sign-in (or a block)"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.8",
-      "title": "sign-in risk is not blocked for both medium and high risk levels",
+      "title": "no enabled Conditional Access policy blocks both medium and high sign-in risk for all users on all resources without resource exclusions",
       "props": [
        {
         "name": "label",
@@ -5909,14 +6027,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.8_stmt",
         "name": "statement",
-        "prose": "sign-in risk is not blocked for both medium and high risk levels"
+        "prose": "no enabled Conditional Access policy blocks both medium and high sign-in risk for all users on all resources without resource exclusions"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.9",
-      "title": "no enabled Conditional Access policy requires a managed device for authentication",
+      "title": "no enabled Conditional Access policy requires a managed device (compliant, or hybrid joined as the only alternative) for all users on all resources",
       "props": [
        {
         "name": "label",
@@ -5942,14 +6060,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.9_stmt",
         "name": "statement",
-        "prose": "no enabled Conditional Access policy requires a managed device for authentication"
+        "prose": "no enabled Conditional Access policy requires a managed device (compliant, or hybrid joined as the only alternative) for all users on all resources"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.10",
-      "title": "no enabled Conditional Access policy requires a managed device to register security information, so an attacker can enrol their own MFA method",
+      "title": "no enabled Conditional Access policy requires a managed device for all users to register security information, so an attacker can enrol their own MFA method",
       "props": [
        {
         "name": "label",
@@ -5975,14 +6093,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.10_stmt",
         "name": "statement",
-        "prose": "no enabled Conditional Access policy requires a managed device to register security information, so an attacker can enrol their own MFA method"
+        "prose": "no enabled Conditional Access policy requires a managed device for all users to register security information, so an attacker can enrol their own MFA method"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.11",
-      "title": "sign-in frequency for Intune enrollment is not set to every time",
+      "title": "no enabled Conditional Access policy for all users on Microsoft Intune Enrollment requires multifactor authentication with a sign-in frequency of every time",
       "props": [
        {
         "name": "label",
@@ -6008,14 +6126,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.11_stmt",
         "name": "statement",
-        "prose": "sign-in frequency for Intune enrollment is not set to every time"
+        "prose": "no enabled Conditional Access policy for all users on Microsoft Intune Enrollment requires multifactor authentication with a sign-in frequency of every time"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.12",
-      "title": "the device code sign-in flow is not blocked; it is a common phishing vector because the victim authenticates on their own device",
+      "title": "the device code sign-in flow is not blocked for all users on all resources; it is a common phishing vector because the victim authenticates on their own device",
       "props": [
        {
         "name": "label",
@@ -6041,14 +6159,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.12_stmt",
         "name": "statement",
-        "prose": "the device code sign-in flow is not blocked; it is a common phishing vector because the victim authenticates on their own device"
+        "prose": "the device code sign-in flow is not blocked for all users on all resources; it is a common phishing vector because the victim authenticates on their own device"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.13",
-      "title": "periodic reauthentication is not required for all users -- no enabled policy sets a sign-in frequency",
+      "title": "no enabled Conditional Access policy requires periodic reauthentication of all users on all resources within 7 days",
       "props": [
        {
         "name": "label",
@@ -6074,14 +6192,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.13_stmt",
         "name": "statement",
-        "prose": "periodic reauthentication is not required for all users -- no enabled policy sets a sign-in frequency"
+        "prose": "no enabled Conditional Access policy requires periodic reauthentication of all users on all resources within 7 days"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.14",
-      "title": "no trusted named locations are defined, so location cannot be used as a signal in Conditional Access",
+      "title": "no trusted named location with an IP range is defined, so location cannot be used as a signal in Conditional Access",
       "props": [
        {
         "name": "label",
@@ -6107,14 +6225,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.14_stmt",
         "name": "statement",
-        "prose": "no trusted named locations are defined, so location cannot be used as a signal in Conditional Access"
+        "prose": "no trusted named location with an IP range is defined, so location cannot be used as a signal in Conditional Access"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.15",
-      "title": "no exclusionary geographic access controls are utilized -- no country or region named location is defined",
+      "title": "no enabled Conditional Access policy blocks all users on all resources from a named location that is not trusted while leaving the trusted locations out",
       "props": [
        {
         "name": "label",
@@ -6140,14 +6258,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.15_stmt",
         "name": "statement",
-        "prose": "no exclusionary geographic access controls are utilized -- no country or region named location is defined"
+        "prose": "no enabled Conditional Access policy blocks all users on all resources from a named location that is not trusted while leaving the trusted locations out"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.16",
-      "title": "token protection is not enforced for session tokens, so a stolen refresh token can be replayed from another device",
+      "title": "no enabled Conditional Access policy enforces token protection for Exchange Online, SharePoint Online and Teams on Windows mobile and desktop clients, so a stolen refresh token can be replayed from an",
       "props": [
        {
         "name": "label",
@@ -6173,14 +6291,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.16_stmt",
         "name": "statement",
-        "prose": "token protection is not enforced for session tokens, so a stolen refresh token can be replayed from another device"
+        "prose": "no enabled Conditional Access policy enforces token protection for Exchange Online, SharePoint Online and Teams on Windows mobile and desktop clients, so a stolen refresh token can be replayed from another device"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.2.17",
-      "title": "authentication transfer is not blocked, so a session can be handed from a desktop to an attacker-controlled device",
+      "title": "authentication transfer is not blocked for all users on all resources, so a session can be handed from a desktop to an attacker-controlled device",
       "props": [
        {
         "name": "label",
@@ -6206,14 +6324,14 @@
        {
         "id": "cis_saas-CIS-5.2.2.17_stmt",
         "name": "statement",
-        "prose": "authentication transfer is not blocked, so a session can be handed from a desktop to an attacker-controlled device"
+        "prose": "authentication transfer is not blocked for all users on all resources, so a session can be handed from a desktop to an attacker-controlled device"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.1.4.1",
-      "title": "the ability to join devices to Entra is not restricted -- every user may join a device, so an attacker with credentials can register one",
+      "title": "the ability to join devices to Entra is not restricted -- it is '%s' rather than selected users or none, so an attacker with credentials can register a device",
       "props": [
        {
         "name": "label",
@@ -6239,7 +6357,7 @@
        {
         "id": "cis_saas-CIS-5.1.4.1_stmt",
         "name": "statement",
-        "prose": "the ability to join devices to Entra is not restricted -- every user may join a device, so an attacker with credentials can register one"
+        "prose": "the ability to join devices to Entra is not restricted -- it is '%s' rather than selected users or none, so an attacker with credentials can register a device"
        }
       ],
       "class": "security"
@@ -6312,7 +6430,7 @@
      },
      {
       "id": "cis_saas-CIS-5.1.4.4",
-      "title": "local administrator assignment is not limited during Entra join -- the registering user becomes a local admin on the device",
+      "title": "local administrator assignment is not limited during Entra join -- the registering user setting is '%s' rather than selected users or none",
       "props": [
        {
         "name": "label",
@@ -6338,7 +6456,7 @@
        {
         "id": "cis_saas-CIS-5.1.4.4_stmt",
         "name": "statement",
-        "prose": "local administrator assignment is not limited during Entra join -- the registering user becomes a local admin on the device"
+        "prose": "local administrator assignment is not limited during Entra join -- the registering user setting is '%s' rather than selected users or none"
        }
       ],
       "class": "security"
@@ -6377,8 +6495,41 @@
       "class": "security"
      },
      {
+      "id": "cis_saas-cis_m365_v7.entra-1",
+      "title": "CIS %s: the default app management policy is not enabled, so none of its application credential restrictions is applied",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_m365_v7.entra#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_m365_v7.entra#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_m365_v7.entra"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ccd779d6-de50-5a7a-b97e-075c2b4a29b5",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_saas-cis_m365_v7.entra-1_stmt",
+        "name": "statement",
+        "prose": "CIS %s: the default app management policy is not enabled, so none of its application credential restrictions is applied"
+       }
+      ],
+      "class": "security"
+     },
+     {
       "id": "cis_saas-CIS-5.1.5.3",
-      "title": "password addition is not blocked for applications, so a secret can be added to an existing app registration",
+      "title": "password addition is not blocked for %s -- no enabled passwordAddition restriction applies, so a secret can be added",
       "props": [
        {
         "name": "label",
@@ -6404,14 +6555,14 @@
        {
         "id": "cis_saas-CIS-5.1.5.3_stmt",
         "name": "statement",
-        "prose": "password addition is not blocked for applications, so a secret can be added to an existing app registration"
+        "prose": "password addition is not blocked for %s -- no enabled passwordAddition restriction applies, so a secret can be added"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.1.5.4",
-      "title": "no password lifetime restriction is enforced for applications, so an application password can exceed 180 days",
+      "title": "no enabled passwordLifetime restriction limits password lifetime for %s to %d days or less",
       "props": [
        {
         "name": "label",
@@ -6437,14 +6588,14 @@
        {
         "id": "cis_saas-CIS-5.1.5.4_stmt",
         "name": "statement",
-        "prose": "no password lifetime restriction is enforced for applications, so an application password can exceed 180 days"
+        "prose": "no enabled passwordLifetime restriction limits password lifetime for %s to %d days or less"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.1.5.5",
-      "title": "new application passwords are not required to be system-generated, so a weak secret can be supplied by hand",
+      "title": "new passwords for %s are not required to be system-generated -- no enabled customPasswordAddition restriction applies, so a weak secret can be supplied by hand",
       "props": [
        {
         "name": "label",
@@ -6470,14 +6621,14 @@
        {
         "id": "cis_saas-CIS-5.1.5.5_stmt",
         "name": "statement",
-        "prose": "new application passwords are not required to be system-generated, so a weak secret can be supplied by hand"
+        "prose": "new passwords for %s are not required to be system-generated -- no enabled customPasswordAddition restriction applies, so a weak secret can be supplied by hand"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.1.5.6",
-      "title": "no maximum certificate lifetime is enforced for applications, so an application certificate can exceed 180 days",
+      "title": "no enabled asymmetricKeyLifetime restriction limits certificate lifetime for %s to %d days or less",
       "props": [
        {
         "name": "label",
@@ -6503,14 +6654,14 @@
        {
         "id": "cis_saas-CIS-5.1.5.6_stmt",
         "name": "statement",
-        "prose": "no maximum certificate lifetime is enforced for applications, so an application certificate can exceed 180 days"
+        "prose": "no enabled asymmetricKeyLifetime restriction limits certificate lifetime for %s to %d days or less"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.3.2",
-      "title": "no access review is configured for guest users, so external access is never re-attested",
+      "title": "no access review of guest users is configured as required (monthly or weekly, never ending, reviewers assigned, notifications and reminders on, reason required, %d days or less, results applied automa",
       "props": [
        {
         "name": "label",
@@ -6536,14 +6687,14 @@
        {
         "id": "cis_saas-CIS-5.3.2_stmt",
         "name": "statement",
-        "prose": "no access review is configured for guest users, so external access is never re-attested"
+        "prose": "no access review of guest users is configured as required (monthly or weekly, never ending, reviewers assigned, notifications and reminders on, reason required, %d days or less, results applied automatically, access removed when reviewers do not respond)"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.3.3",
-      "title": "no access review is configured for privileged roles, so standing administrative access is never re-attested",
+      "title": "no access review of the %s role is configured as required (eligible and active assignments, started, monthly or weekly, never ending, reviewers assigned, notifications and reminders on, reason require",
       "props": [
        {
         "name": "label",
@@ -6569,14 +6720,14 @@
        {
         "id": "cis_saas-CIS-5.3.3_stmt",
         "name": "statement",
-        "prose": "no access review is configured for privileged roles, so standing administrative access is never re-attested"
+        "prose": "no access review of the %s role is configured as required (eligible and active assignments, started, monthly or weekly, never ending, reviewers assigned, notifications and reminders on, reason required, %d days or less, results applied automatically, no change when reviewers do not respond)"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.3.1",
-      "title": "Microsoft Authenticator is not configured to protect against MFA fatigue -- '%s' is not enabled, so a push can be approved without seeing what is being approved",
+      "title": "Microsoft Authenticator is '%s', not enabled, so its protections against MFA fatigue apply to nobody",
       "props": [
        {
         "name": "label",
@@ -6602,14 +6753,29 @@
        {
         "id": "cis_saas-CIS-5.2.3.1_stmt",
         "name": "statement",
-        "prose": "Microsoft Authenticator is not configured to protect against MFA fatigue -- '%s' is not enabled, so a push can be approved without seeing what is being approved"
+        "prose": "Microsoft Authenticator is '%s', not enabled, so its protections against MFA fatigue apply to nobody"
+       },
+       {
+        "id": "cis_saas-CIS-5.2.3.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "Microsoft Authenticator is enabled but not for all users"
+       },
+       {
+        "id": "cis_saas-CIS-5.2.3.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "Microsoft Authenticator is not configured to protect against MFA fatigue -- '%s' is '%s', not enabled, so a push can be approved without seeing what is being approved"
+       },
+       {
+        "id": "cis_saas-CIS-5.2.3.1_obj.3",
+        "name": "assessment-objective",
+        "prose": "Microsoft Authenticator '%s' is enabled for '%s', not for all users"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-5.2.3.10",
-      "title": "Microsoft Authenticator on companion applications is not disabled, which widens the surface on which an approval can be granted",
+      "title": "Microsoft Authenticator on companion applications is '%s', not disabled, which widens the surface on which an approval can be granted",
       "props": [
        {
         "name": "label",
@@ -6635,7 +6801,7 @@
        {
         "id": "cis_saas-CIS-5.2.3.10_stmt",
         "name": "statement",
-        "prose": "Microsoft Authenticator on companion applications is not disabled, which widens the surface on which an approval can be granted"
+        "prose": "Microsoft Authenticator on companion applications is '%s', not disabled, which widens the surface on which an approval can be granted"
        }
       ],
       "class": "security"
@@ -6669,6 +6835,11 @@
         "id": "cis_saas-CIS-5.2.3.8_stmt",
         "name": "statement",
         "prose": "the account lockout threshold is %v; the benchmark expects '10' or less"
+       },
+       {
+        "id": "cis_saas-CIS-5.2.3.8_obj.1",
+        "name": "assessment-objective",
+        "prose": "the account lockout threshold is %v, which never locks an account; the benchmark expects a value from 1 to 10"
        }
       ],
       "class": "security"
@@ -6854,41 +7025,8 @@
       "class": "security"
      },
      {
-      "id": "cis_saas-cis_m365_v7.entra-1",
-      "title": "CIS %s: activating the %s role does not require approval, so an eligible principal can elevate unilaterally",
-      "props": [
-       {
-        "name": "label",
-        "value": "cis_m365_v7.entra#1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "cis_m365_v7.entra#1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_m365_v7.entra"
-       }
-      ],
-      "links": [
-       {
-        "href": "#ccd779d6-de50-5a7a-b97e-075c2b4a29b5",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_saas-cis_m365_v7.entra-1_stmt",
-        "name": "statement",
-        "prose": "CIS %s: activating the %s role does not require approval, so an eligible principal can elevate unilaterally"
-       }
-      ],
-      "class": "security"
-     },
-     {
       "id": "cis_saas-cis_m365_v7.entra-2",
-      "title": "CIS %s: activating the %s role requires approval but no approvers are assigned, so the requirement gates nothing",
+      "title": "CIS %s: activating the %s role does not require approval, so an eligible principal can elevate unilaterally",
       "props": [
        {
         "name": "label",
@@ -6914,14 +7052,14 @@
        {
         "id": "cis_saas-cis_m365_v7.entra-2_stmt",
         "name": "statement",
-        "prose": "CIS %s: activating the %s role requires approval but no approvers are assigned, so the requirement gates nothing"
+        "prose": "CIS %s: activating the %s role does not require approval, so an eligible principal can elevate unilaterally"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-cis_m365_v7.entra-3",
-      "title": "Implemented by a Rego rule in benchmarks/cis/saas/m365_v7/entra_validation.rego (package cis_m365_v7.entra); see the rule body.",
+      "title": "CIS %s: activating the %s role requires approval but no approvers are assigned, so the requirement gates nothing",
       "props": [
        {
         "name": "label",
@@ -6946,6 +7084,39 @@
       "parts": [
        {
         "id": "cis_saas-cis_m365_v7.entra-3_stmt",
+        "name": "statement",
+        "prose": "CIS %s: activating the %s role requires approval but no approvers are assigned, so the requirement gates nothing"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_saas-cis_m365_v7.entra-4",
+      "title": "Implemented by a Rego rule in benchmarks/cis/saas/m365_v7/entra_validation.rego (package cis_m365_v7.entra); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_m365_v7.entra#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_m365_v7.entra#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_m365_v7.entra"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ccd779d6-de50-5a7a-b97e-075c2b4a29b5",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_saas-cis_m365_v7.entra-4_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in benchmarks/cis/saas/m365_v7/entra_validation.rego (package cis_m365_v7.entra); see the rule body."
        }
@@ -7077,7 +7248,7 @@
      },
      {
       "id": "cis_saas-CIS-6.5.2",
-      "title": "MailTips are not enabled for end users, removing the warning shown before mail is sent to external recipients",
+      "title": "MailTips are not fully enabled for end users -- %s is False",
       "props": [
        {
         "name": "label",
@@ -7103,7 +7274,7 @@
        {
         "id": "cis_saas-CIS-6.5.2_stmt",
         "name": "statement",
-        "prose": "MailTips are not enabled for end users, removing the warning shown before mail is sent to external recipients"
+        "prose": "MailTips are not fully enabled for end users -- %s is False"
        }
       ],
       "class": "security"
@@ -7595,39 +7766,6 @@
       "class": "security"
      },
      {
-      "id": "cis_saas-RScriptVisual",
-      "title": "9.1.5",
-      "props": [
-       {
-        "name": "label",
-        "value": "RScriptVisual"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "RScriptVisual"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_m365_v7.fabric"
-       }
-      ],
-      "links": [
-       {
-        "href": "#0e72d903-2d3a-5dac-a831-13996907cc81",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_saas-RScriptVisual_stmt",
-        "name": "statement",
-        "prose": "9.1.5"
-       }
-      ],
-      "class": "security"
-     },
-     {
       "id": "cis_saas-ServicePrincipalAccessGlobalAPIs",
       "title": "9.1.12",
       "props": [
@@ -7755,6 +7893,72 @@
         "id": "cis_saas-cis_m365_v7.fabric-1_stmt",
         "name": "statement",
         "prose": "CIS %s: %s (Fabric tenant setting '%s' is enabled for the whole organization)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_saas-CIS-9.1.4",
+      "title": "'Publish to web' is limited to security groups but still allows new embed codes (createP2w is true), so reports can be newly exposed publicly",
+      "props": [
+       {
+        "name": "label",
+        "value": "CIS 9.1.4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CIS 9.1.4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_m365_v7.fabric"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0e72d903-2d3a-5dac-a831-13996907cc81",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_saas-CIS-9.1.4_stmt",
+        "name": "statement",
+        "prose": "'Publish to web' is limited to security groups but still allows new embed codes (createP2w is true), so reports can be newly exposed publicly"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_saas-CIS-9.1.5",
+      "title": "interact with and share R and Python visuals is not disabled (Fabric tenant setting 'RScriptVisual' is enabled)",
+      "props": [
+       {
+        "name": "label",
+        "value": "CIS 9.1.5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CIS 9.1.5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_m365_v7.fabric"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0e72d903-2d3a-5dac-a831-13996907cc81",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_saas-CIS-9.1.5_stmt",
+        "name": "statement",
+        "prose": "interact with and share R and Python visuals is not disabled (Fabric tenant setting 'RScriptVisual' is enabled)"
        }
       ],
       "class": "security"
@@ -7953,72 +8157,6 @@
         "id": "cis_saas-CIS-9.1.3_stmt",
         "name": "statement",
         "prose": "checks ElevatedGuestsTenant (table-driven rule; id from the module's CONTROL_INDEX)"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_saas-CIS-9.1.4",
-      "title": "checks PublishToWeb (table-driven rule; id from the module's CONTROL_INDEX)",
-      "props": [
-       {
-        "name": "label",
-        "value": "CIS 9.1.4"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "CIS 9.1.4"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_m365_v7.fabric"
-       }
-      ],
-      "links": [
-       {
-        "href": "#0e72d903-2d3a-5dac-a831-13996907cc81",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_saas-CIS-9.1.4_stmt",
-        "name": "statement",
-        "prose": "checks PublishToWeb (table-driven rule; id from the module's CONTROL_INDEX)"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_saas-CIS-9.1.5",
-      "title": "checks RScriptVisual (table-driven rule; id from the module's CONTROL_INDEX)",
-      "props": [
-       {
-        "name": "label",
-        "value": "CIS 9.1.5"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "CIS 9.1.5"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_m365_v7.fabric"
-       }
-      ],
-      "links": [
-       {
-        "href": "#0e72d903-2d3a-5dac-a831-13996907cc81",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_saas-CIS-9.1.5_stmt",
-        "name": "statement",
-        "prose": "checks RScriptVisual (table-driven rule; id from the module's CONTROL_INDEX)"
        }
       ],
       "class": "security"
@@ -8342,7 +8480,7 @@
     "controls": [
      {
       "id": "cis_saas-CIS-3.2.2",
-      "title": "no enabled DLP policy covers Microsoft Teams, so sensitive content shared in chats and channels is not inspected",
+      "title": "no DLP policy in Mode Enable covers all Microsoft Teams accounts, so sensitive content shared in chats and channels is not inspected",
       "props": [
        {
         "name": "label",
@@ -8368,14 +8506,14 @@
        {
         "id": "cis_saas-CIS-3.2.2_stmt",
         "name": "statement",
-        "prose": "no enabled DLP policy covers Microsoft Teams, so sensitive content shared in chats and channels is not inspected"
+        "prose": "no DLP policy in Mode Enable covers all Microsoft Teams accounts, so sensitive content shared in chats and channels is not inspected"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-3.2.3",
-      "title": "no DLP policy is published for Copilot users, so content Copilot can surface is not covered by data loss prevention",
+      "title": "no DLP policy in Mode Enable covers Copilot interactions for all accounts, so content Copilot can surface is not covered by data loss prevention",
       "props": [
        {
         "name": "label",
@@ -8401,7 +8539,7 @@
        {
         "id": "cis_saas-CIS-3.2.3_stmt",
         "name": "statement",
-        "prose": "no DLP policy is published for Copilot users, so content Copilot can surface is not covered by data loss prevention"
+        "prose": "no DLP policy in Mode Enable covers Copilot interactions for all accounts, so content Copilot can surface is not covered by data loss prevention"
        }
       ],
       "class": "security"
@@ -8465,7 +8603,7 @@
     "controls": [
      {
       "id": "cis_saas-CIS-7.2.3",
-      "title": "external content sharing is set to the most permissive value (ExternalUserAndGuestSharing), which allows anonymous links",
+      "title": "external content sharing is '%s'; the benchmark expects new and existing guests or a less permissive level",
       "props": [
        {
         "name": "label",
@@ -8491,47 +8629,14 @@
        {
         "id": "cis_saas-CIS-7.2.3_stmt",
         "name": "statement",
-        "prose": "external content sharing is set to the most permissive value (ExternalUserAndGuestSharing), which allows anonymous links"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_saas-CIS-7.2.6",
-      "title": "SharePoint external sharing is '%s'; restrict it to New and existing guests or Only people in your organization",
-      "props": [
-       {
-        "name": "label",
-        "value": "CIS 7.2.6"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "CIS 7.2.6"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_m365_v7.sharepoint"
-       }
-      ],
-      "links": [
-       {
-        "href": "#0c7f8660-388a-5bf5-963c-b0cfed43709d",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_saas-CIS-7.2.6_stmt",
-        "name": "statement",
-        "prose": "SharePoint external sharing is '%s'; restrict it to New and existing guests or Only people in your organization"
+        "prose": "external content sharing is '%s'; the benchmark expects new and existing guests or a less permissive level"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-7.2.4",
-      "title": "OneDrive content sharing is '%s' and is not restricted; OneDrive inherits the tenant default unless set separately",
+      "title": "OneDrive content sharing is '%s' rather than Disabled (only people in the organization)",
       "props": [
        {
         "name": "label",
@@ -8557,7 +8662,7 @@
        {
         "id": "cis_saas-CIS-7.2.4_stmt",
         "name": "statement",
-        "prose": "OneDrive content sharing is '%s' and is not restricted; OneDrive inherits the tenant default unless set separately"
+        "prose": "OneDrive content sharing is '%s' rather than Disabled (only people in the organization)"
        }
       ],
       "class": "security"
@@ -8596,8 +8701,46 @@
       "class": "security"
      },
      {
+      "id": "cis_saas-CIS-7.2.6",
+      "title": "SharePoint external sharing is not limited to allowed domains -- SharingDomainRestrictionMode is '%s' rather than AllowList",
+      "props": [
+       {
+        "name": "label",
+        "value": "CIS 7.2.6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CIS 7.2.6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_m365_v7.sharepoint"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0c7f8660-388a-5bf5-963c-b0cfed43709d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_saas-CIS-7.2.6_stmt",
+        "name": "statement",
+        "prose": "SharePoint external sharing is not limited to allowed domains -- SharingDomainRestrictionMode is '%s' rather than AllowList"
+       },
+       {
+        "id": "cis_saas-CIS-7.2.6_obj.1",
+        "name": "assessment-objective",
+        "prose": "SharePoint external sharing is set to an allow list of domains but the list is empty"
+       }
+      ],
+      "class": "security"
+     },
+     {
       "id": "cis_saas-CIS-7.2.7",
-      "title": "link sharing in SharePoint and OneDrive defaults to anonymous access, so newly created links are world-readable",
+      "title": "the default sharing link type in SharePoint and OneDrive is '%s' rather than Direct (specific people) or Internal (the organization)",
       "props": [
        {
         "name": "label",
@@ -8623,14 +8766,14 @@
        {
         "id": "cis_saas-CIS-7.2.7_stmt",
         "name": "statement",
-        "prose": "link sharing in SharePoint and OneDrive defaults to anonymous access, so newly created links are world-readable"
+        "prose": "the default sharing link type in SharePoint and OneDrive is '%s' rather than Direct (specific people) or Internal (the organization)"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-7.2.8",
-      "title": "external sharing is not restricted by security group or domain; any user may share with any external party",
+      "title": "external sharing is not restricted by security group -- no group is named in WhoCanShareAuthenticatedGuestAllowList, so any user may share externally",
       "props": [
        {
         "name": "label",
@@ -8656,7 +8799,7 @@
        {
         "id": "cis_saas-CIS-7.2.8_stmt",
         "name": "statement",
-        "prose": "external sharing is not restricted by security group or domain; any user may share with any external party"
+        "prose": "external sharing is not restricted by security group -- no group is named in WhoCanShareAuthenticatedGuestAllowList, so any user may share externally"
        }
       ],
       "class": "security"
@@ -8690,6 +8833,11 @@
         "id": "cis_saas-CIS-7.2.9_stmt",
         "name": "statement",
         "prose": "guest access to a site or OneDrive does not expire automatically, so external access persists indefinitely after a project ends"
+       },
+       {
+        "id": "cis_saas-CIS-7.2.9_obj.1",
+        "name": "assessment-objective",
+        "prose": "guest access to a site or OneDrive expires after %v days; the benchmark expects %d days"
        }
       ],
       "class": "security"
@@ -8723,13 +8871,18 @@
         "id": "cis_saas-CIS-7.2.10_stmt",
         "name": "statement",
         "prose": "reauthentication with a verification code is not restricted, so an external recipient's link stays valid without re-proving control of the mailbox"
+       },
+       {
+        "id": "cis_saas-CIS-7.2.10_obj.1",
+        "name": "assessment-objective",
+        "prose": "people who use a verification code reauthenticate after %v days; the benchmark expects %d days or less"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_saas-CIS-7.2.11",
-      "title": "the SharePoint default sharing link permission is set to Edit; a default of View limits accidental modification by recipients",
+      "title": "the SharePoint default sharing link permission is '%s' rather than View; a default of View limits accidental modification by recipients",
       "props": [
        {
         "name": "label",
@@ -8755,7 +8908,7 @@
        {
         "id": "cis_saas-CIS-7.2.11_stmt",
         "name": "statement",
-        "prose": "the SharePoint default sharing link permission is set to Edit; a default of View limits accidental modification by recipients"
+        "prose": "the SharePoint default sharing link permission is '%s' rather than View; a default of View limits accidental modification by recipients"
        }
       ],
       "class": "security"
@@ -9083,7 +9236,7 @@
      },
      {
       "id": "cis_saas-CIS-8.5.3",
-      "title": "meeting policy '%s' admits '%s' automatically; only people in the org should bypass the lobby",
+      "title": "meeting policy '%s' admits '%s' automatically; only invited people, people in the org (guests excluded) or organizers should bypass the lobby",
       "props": [
        {
         "name": "label",
@@ -9109,7 +9262,7 @@
        {
         "id": "cis_saas-CIS-8.5.3_stmt",
         "name": "statement",
-        "prose": "meeting policy '%s' admits '%s' automatically; only people in the org should bypass the lobby"
+        "prose": "meeting policy '%s' admits '%s' automatically; only invited people, people in the org (guests excluded) or organizers should bypass the lobby"
        }
       ],
       "class": "security"
@@ -9149,7 +9302,7 @@
      },
      {
       "id": "cis_saas-CIS-8.5.5",
-      "title": "meeting policy '%s' allows meeting chat for anonymous users",
+      "title": "meeting policy '%s' has meeting chat '%s', which does not keep anonymous users out of the chat",
       "props": [
        {
         "name": "label",
@@ -9175,7 +9328,7 @@
        {
         "id": "cis_saas-CIS-8.5.5_stmt",
         "name": "statement",
-        "prose": "meeting policy '%s' allows meeting chat for anonymous users"
+        "prose": "meeting policy '%s' has meeting chat '%s', which does not keep anonymous users out of the chat"
        }
       ],
       "class": "security"
@@ -9341,6 +9494,16 @@
         "id": "cis_saas-CIS-8.6.1_stmt",
         "name": "statement",
         "prose": "messaging policy '%s' does not let users report security concerns in Teams, removing the reporting path for suspicious messages"
+       },
+       {
+        "id": "cis_saas-CIS-8.6.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "the report submission policy has %s %v where %v is expected, so messages users report are not sent to the organization's reporting mailbox"
+       },
+       {
+        "id": "cis_saas-CIS-8.6.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "the report submission policy names no address in %s, so reported messages have no reporting mailbox to go to"
        }
       ],
       "class": "security"

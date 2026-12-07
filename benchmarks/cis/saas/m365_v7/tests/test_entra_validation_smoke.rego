@@ -24,7 +24,8 @@ test_entra_validation_fail_closed_on_empty_input if {
 # Semantic review 2026-11-13 regressions.
 _has(v, id) := count({m | some m in v; startswith(m, id)}) > 0
 
-_ca(p) := {"entra": {"collected": true, "conditional_access_policies": [p]}}
+# every policy below is for all users and all resources, as the benchmark's audit requires
+_ca(p) := {"entra": {"collected": true, "conditional_access_policies": [object.union(p, {"conditions": object.union(p.conditions, {"users": {"includeUsers": ["All"]}, "applications": {"includeApplications": ["All"]}})})]}}
 
 test_legacy_auth_only_eas_blocked_still_violates if {
 	v := data.cis_m365_v7.entra.violation with input as _ca({"state": "enabled", "conditions": {"clientAppTypes": ["exchangeActiveSync"]}, "grant_controls": {"builtInControls": ["block"]}})
