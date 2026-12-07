@@ -38,11 +38,12 @@ it does not yet.
 | `nist_csf_2_0` | 106 Subcategories | 736 | NIST OLIR informative reference 186, CSF 2.0 → SP 800-53 Rev 5.2.0 (posted 2025-11-17) | authoritative |
 | `nist_800_171_r3` | 97 requirements | 157 | NIST CPRT export of SP 800-171 Rev 3: each requirement's source controls (published May 2024) | authoritative |
 | `iso_27001_2022` | 91 Annex A controls + 30 clauses | 643 | NIST OLIR informative reference 155, SP 800-53 Rev 5 → ISO/IEC 27001:2022, inverted (posted 2023-11-13) | authoritative |
+| `cmmc_l2_via_800_171_r3` | 104 of 110 CMMC Level 2 practices | 205 | **composed** from two NIST files: the SP 800-171 Rev 2 → Rev 3 change analysis (May 2024), then `nist_800_171_r3` | authoritative (each hop); the composition is the library's |
 | `cis_controls_v8` | 0 shipped | 0 | CIS Controls v8.1 → SP 800-53 Rev 5 workbook, CC BY-NC-ND 4.0 | **pending**: not redistributable here; build it locally (below) |
 | `pci_dss_v4` | 0 | 0 | none whose licence allows it | **pending** |
 
-The three NIST-published maps are written by `scripts/gen_nist_framework_maps.py`: download, verify against a
-pinned sha256, parse, write. Nothing in them is typed by hand or recalled. Each map's `meta` records the source
+The three NIST-published maps and the composed CMMC map are written by `scripts/gen_nist_framework_maps.py`:
+download, verify against a pinned sha256, parse, write. Nothing in them is typed by hand or recalled. Each map's `meta` records the source
 URL, its sha256, the publication date, the publisher and licence (works of NIST, a US government agency), the
 relationship NIST states, the counts, and a `map_sha256` over the map itself. `make check-generated` runs the
 script with `--check`: offline it fails when a map no longer matches its `map_sha256` (a hand edit) or the pins;
@@ -60,6 +61,23 @@ What the generator does with the sources, so the numbers can be checked against 
   "SP 800-53 Rev 5.2.0" references in NIST's CSF 2.0 Reference Tool export (2026-11-24). Both hashes are in `meta`.
 - **SP 800-171 Rev 3.** The 97 current requirements (`03.01.01` … `03.17.03`); the 33 withdrawn ones are not in
   the map. The export references SP 800-53 Rev 5.1.1; every id is also active in the 5.2.0 catalog.
+- **CMMC Level 2 (`cmmc_l2_via_800_171_r3`), composed.** CMMC Level 2 practices are the 110 SP 800-171 **Rev 2**
+  requirements (`AC.L2-3.1.1` = Rev 2 3.1.1). NIST's change analysis
+  (`sp800-171r2-to-r3-analysis.xlsx`, sheet "Change Analysis 800-171 R2-R3") marks each Rev 2 requirement No
+  Significant Change, Significant Change, Minor Change or Withdrawn (with New ODP where parameters were added), and
+  for a withdrawn one gives NIST's reason. The practice takes the source controls of the Rev 3 requirement(s) it is
+  carried into: 77 carried under the same number, 1 renumbered (3.12.4 → 03.15.02), 21 "Incorporated into" one or
+  two requirements, 5 "Addressed by" one to seven (a union: `SC.L2-3.13.3` reads the source controls of 03.01.01 …
+  03.01.07). Six are withdrawn with no successor (3.5.6, 3.5.8, 3.5.9 "Consistency with SP 800-53"; 3.7.1, 3.13.2
+  "Recategorized as NCO"; 3.13.14 "Technology-specific"): they are in `not_joined` with the reason and never get a
+  verdict. The entry's `chain` keeps, per practice, the Rev 2 id, the Rev 3 id(s) and NIST's label, and
+  `meta.chain_sha256` covers it. The withdrawal texts are checked against the CPRT export's: they differ for 03.01.13
+  (workbook "Incorporated into 03.01.12.", CPRT "Addressed by 03.13.08."; the map follows the workbook, the hop the
+  library chose, and carries the CPRT text on the chain as `final_rev3_cprt_withdraw_reason`) and 03.08.06 (same
+  target, verb differs). Three defects of the workbook (a row for 03.12.04 labelled "3.11.4", 3.13.2 marked both
+  Minor Change and Withdrawn, a "03.02 01" typo) are handled as `meta.source_notes` states; its free-text summary
+  column is not read. Any other difference stops the build. Level 1 reads the map through its Rev 2 requirements; the
+  24 Level 3 (SP 800-172) practices have no map.
 - **ISO/IEC 27001:2022.** NIST's table runs 800-53 control → ISO element; the map is that table inverted. Keys are
   written as NIST writes them: `A.5.1` … `A.8.33` for Annex A, `4.1` … `10.2` for clauses. NIST maps no 800-53
   control to `A.7.6` or `A.8.34`, so 91 of the 93 Annex A controls have an entry. The file carries ISO
@@ -108,17 +126,18 @@ account-lockout rule `RHEL-09-411075` maps to `AC-7` (DISA). `AC-7` is the sourc
 | Open | gap | gap | gap |
 | Not_a_Finding | satisfied (AC-7 is all it maps to) | not_covered: AC-7 satisfied, 9 controls not evaluated | not_covered: AC-7 satisfied, 3 not evaluated |
 
-Measured reach (shipped maps, 2026-12-05; the spine's 6,803 STIG rules reach 76 base controls):
+Measured reach (shipped maps, 2026-12-06; the spine's 6,803 STIG rules reach 76 base controls):
 
 | Map | Framework ids | reached by at least one STIG rule | can read satisfied (every mapped id is a spine control) |
 |---|---|---|---|
 | `nist_csf_2_0` | 106 | 38 | 2 |
 | `nist_800_171_r3` | 97 | 46 | 27 |
 | `iso_27001_2022` | 121 | 50 | 13 |
+| `cmmc_l2_via_800_171_r3` | 104 (of 110 practices) | 58 | 27 |
 
 Reach is not compliance: it counts framework ids a rule can speak to, not ids that are met.
 
-**Wired and not wired.** All three NIST-published maps are read by their framework modules, with the same
+**Wired and not wired.** All three NIST-published maps and the composed CMMC map are read by their framework modules, with the same
 combination rule: a benchmark gap on any mapped control fails the framework control, and a satisfied verdict is
 recorded on its row and never makes it pass.
 
@@ -133,6 +152,11 @@ recorded on its row and never makes it pass.
   not the module's `iso27002` view key `5.1` (which is `A.5.1`) and are never joined to it. `A.7.6` and `A.8.34`
   have no entry, so no benchmark result reaches them. NIST's caution is printed in
   `benchmark_evidence.mapping_caution`, and a gap also makes `iso27001_assessment` non-compliant.
+- CMMC (`cmmc`, key `cmmc`) reads `cmmc_l2_via_800_171_r3` per Level 2 practice (`tests/crosswalk_cmmc`, which
+  audits every entry against its two hops and checks that the map and `not_joined` together are exactly the 110
+  practices). A gap also fails every Level 1 practice that carries the same Rev 2 requirement. Each gap finding
+  prints the chain (`NIST SP 800-171 Rev 2 3.1.8 -> Rev 3 03.01.08 (Significant Change; ...) -> source controls`).
+  `benchmark_evidence.scope` says the 24 Level 3 practices are not covered.
 
 ## The editorial lane: benchmarks with no publisher map
 

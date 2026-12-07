@@ -6,7 +6,7 @@
 #   source: dod
 #   domains: [us-federal, defense]
 #   coverage:
-#     checks: 50
+#     checks: 58
 #     cited: 17
 #     density: orchestrator
 #     basis: role
@@ -16,6 +16,8 @@
 #     as_of: v2.5.0
 package cmmc
 
+import data.crosswalk.correlation as spine
+import data.crosswalk.framework_overlay as overlay
 import rego.v1
 
 # =============================================================================
@@ -52,6 +54,13 @@ import rego.v1
 # Fail-closed: a missing or invalid input.cmmc_level, Level 3, or a domain
 # finding that names no requirement is an input-contract finding and the report
 # is non-compliant; with no valid level every practice is reported failed.
+#
+# Benchmark results (optional): input.reports / input.findings in the shapes
+# data.crosswalk.correlation reads. A Level 2 practice reaches NIST SP 800-53
+# through the composed map cmmc_l2_via_800_171_r3 (NIST's Rev 2 -> Rev 3 change
+# analysis, then NIST's Rev 3 source controls); see "Benchmark results" below.
+# A gap fails the practice (and every Level 1 practice that carries the same
+# requirement); a satisfied verdict is recorded and never makes a practice pass.
 # =============================================================================
 
 # ---------------------------------------------------------------------------
@@ -246,6 +255,7 @@ requirement_satisfied(r) if {
 	level_valid
 	_domain_reports_compliant(r)
 	count(_requirement_findings(r)) == 0
+	not _bench_gap(r)
 }
 
 _all_satisfied(rs) if {
@@ -270,7 +280,10 @@ practice_scope := _level_1_scope if assessed_level == 1
 
 else := _level_2_scope
 
-practice_status[x.id] := {"nist_sp_800_171_r2": x.nist, "satisfied": _satisfied_bool(x.nist)} if {
+practice_status[x.id] := object.union(
+	{"nist_sp_800_171_r2": x.nist, "satisfied": _satisfied_bool(x.nist)},
+	_bench_part(x.nist),
+) if {
 	some x in practice_scope
 }
 
@@ -307,6 +320,7 @@ practice_findings contains msg if {
 	some r in x.nist
 	not requirement_satisfied(r)
 	count(_requirement_findings(r)) == 0
+	not _bench_gap(r)
 	msg := sprintf("CMMC %s: evidence missing or requirement not met - NIST SP 800-171 R2 %s is not shown satisfied by the collected facts", [x.id, r])
 }
 
@@ -411,7 +425,9 @@ compliance_score := round((practices_passing / practices_evaluated) * 100)
 # Full report
 # ---------------------------------------------------------------------------
 
-cmmc_compliance_report := {
+cmmc_compliance_report := object.union(_report, _bench_report_part)
+
+_report := {
 	"standard": "CMMC Program (32 CFR Part 170)",
 	"regulation": "32 CFR Part 170 / DFARS 252.204-7021",
 	"level_1_source": "FAR 52.204-21(b)(1)",
@@ -450,4 +466,213 @@ cmmc_compliance_report := {
 		"3.13_system_communications": sc_report,
 		"3.14_system_information_integrity": si_report,
 	},
+}
+
+# ---------------------------------------------------------------------------
+# Benchmark results through the 800-53 spine (docs/SPINE.md, crosswalk/README.md)
+# ---------------------------------------------------------------------------
+# input.reports / input.findings in the shapes data.crosswalk.correlation reads. The join is a composed map,
+# cmmc_l2_via_800_171_r3 in crosswalk/framework_maps/data.json, generated from two NIST statements: NIST's
+# SP 800-171 Rev 2 -> Rev 3 change analysis names the Rev 3 requirement(s) each Rev 2 requirement (= Level 2
+# practice) is carried into, and the nist_800_171_r3 map gives their source controls. The chain (Rev 2 id,
+# Rev 3 id(s), NIST's change label) is printed with every verdict. The rule NIST SP 800-171 applies:
+#   1. a gap on any mapped control fails the practice, whatever its domain facts say; a Level 1 practice
+#      fails with every Level 2 requirement it carries (b.1.ix = 3.10.3 + 3.10.4 + 3.10.5);
+#   2. a satisfied verdict is recorded on the practice and changes nothing else;
+#   3. a practice no supplied rule reaches is not evaluated by benchmark and is shown as such; the six
+#      practices NIST withdrew in Rev 3 with no successor are never joined and show the reason;
+#   4. with no benchmark results in the input, the report is what it was.
+# The 24 Level 3 (SP 800-172) practices are not in the map. The crosswalk is referred to by reference only:
+# this package evaluates without it, and benchmark results supplied when it is absent are FAIL-CLOSED.
+
+default benchmark_supplied := false
+
+benchmark_supplied if _ = input.reports
+
+benchmark_supplied if _ = input.findings
+
+_bench_map_key := "cmmc_l2_via_800_171_r3"
+
+_bench_map := overlay.control_evidence[_bench_map_key]
+
+default _bench_info := {}
+
+_bench_info := overlay.map_info[_bench_map_key]
+
+default _bench_chain := {}
+
+_bench_chain := _bench_info.chain
+
+default _bench_not_joined := {}
+
+_bench_not_joined := _bench_info.not_joined
+
+default _spine_loaded := false
+
+_spine_loaded if {
+	spine.spine_loaded == true
+	is_number(spine.summary.rules_supplied)
+	count(_bench_map) > 0
+}
+
+# Keyed by the Level 2 practice id (AC.L2-3.1.8), whatever level is assessed.
+_bench[pid] := b if {
+	benchmark_supplied
+	_spine_loaded
+	some pid, ev in _bench_map
+	count(ev.spine) > 0
+	b := {
+		"status": _bench_status(ev),
+		"controls": {c: e.status | some c, e in ev.spine},
+		"controls_not_evaluated": ev.not_evaluated,
+		"rules": sort({r | some e in ev.spine; some r in e.rules}),
+		"open_rules": sort({r | some e in ev.spine; some r in e.open_rules}),
+		"not_reviewed_rules": sort({r | some e in ev.spine; some r in e.not_reviewed_rules}),
+		"chain": _chain_of(pid),
+	}
+}
+
+_chain_of(pid) := c if {
+	c := _bench_chain[pid]
+} else := {}
+
+# gap and satisfied are the overlay's; not_reviewed and not_applicable are the spine's own verdicts. None is a pass.
+_bench_status(ev) := "gap" if {
+	ev.status == "gap"
+} else := "satisfied" if {
+	ev.status == "satisfied"
+} else := "not_reviewed" if {
+	some e in ev.spine
+	e.status == "not_reviewed"
+} else := "not_applicable" if {
+	count(ev.not_evaluated) == 0
+	every e in ev.spine {
+		e.status == "not_applicable"
+	}
+} else := "not_covered"
+
+# r is a NIST SP 800-171 Rev 2 requirement number (3.1.8).
+_bench_gap(r) if _bench[level_2_id(r)].status == "gap"
+
+_bench_ids_with(st) := sort([pid | some pid, b in _bench; b.status == st])
+
+_bench_rule_list(rules) := concat(", ", rules) if {
+	count(rules) <= 5
+} else := sprintf("%s and %d more, listed on the practice", [concat(", ", array.slice(rules, 0, 5)), count(rules) - 5])
+
+_chain_text(pid) := sprintf("NIST SP 800-171 Rev 2 %s -> Rev 3 %s (%s) -> source controls", [c.r2, concat(", ", c.r3), c.relationship]) if {
+	c := _bench_chain[pid]
+} else := sprintf("%s -> Rev 3 -> source controls (chain not loaded)", [pid])
+
+practice_findings contains msg if {
+	some x in practice_scope
+	some r in x.nist
+	b := _bench[level_2_id(r)]
+	b.status == "gap"
+	gap_controls := sort([c | some c, st in b.controls; st == "gap"])
+	msg := sprintf("CMMC %s: benchmark results show a gap on SP 800-53 %s, joined by a composed map (%s; NIST's Rev 2 -> Rev 3 analysis, then NIST's Rev 3 source controls): %d mapped STIG rule(s) Open (%s); the practice fails regardless of its domain facts", [x.id, concat(", ", gap_controls), _chain_text(level_2_id(r)), count(b.open_rules), _bench_rule_list(b.open_rules)])
+}
+
+input_contract_findings contains "CMMC benchmark results: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_53/data.json and the cmmc_l2_via_800_171_r3 map in crosswalk/framework_maps/data.json) is not loaded, so no technical verdict could be taken; this is not a passing result" if {
+	benchmark_supplied
+	not _spine_loaded
+}
+
+input_contract_findings contains "CMMC benchmark results: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but no rule row could be read from them; this is not a passing result" if {
+	benchmark_supplied
+	_spine_loaded
+	spine.summary.rules_supplied == 0
+}
+
+input_contract_findings contains msg if {
+	benchmark_supplied
+	_spine_loaded
+	n := spine.summary.rules_supplied
+	is_number(n)
+	n > 0
+	count(spine.control_evidence) == 0
+	msg := sprintf("CMMC benchmark results: FAIL-CLOSED - none of the %d benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result", [n])
+}
+
+input_contract_findings contains msg if {
+	benchmark_supplied
+	_spine_loaded
+	n := spine.reports_without_facts
+	is_number(n)
+	n > 0
+	msg := sprintf("CMMC benchmark results: FAIL-CLOSED - %d benchmark report(s) had no facts supplied (facts_supplied is false); every rule in them counts as Open", [n])
+}
+
+_bench_row(pid) := _bench[pid] if {
+	_bench[pid]
+} else := {"status": "not_joined", "chain": nj, "reason": nj.reason} if {
+	nj := _bench_not_joined[pid]
+} else := {"status": "not_evaluated", "controls": {}, "controls_not_evaluated": [], "rules": [], "open_rules": [], "not_reviewed_rules": [], "chain": _chain_of(pid)}
+
+# On each practice row, keyed by the Level 2 practice(s) it reads: one at Level 2, one to three at Level 1.
+_bench_part(_) := {} if {
+	not benchmark_supplied
+}
+
+_bench_part(rs) := {"benchmark": {pid: _bench_row(pid) | some r in rs; pid := level_2_id(r)}} if {
+	benchmark_supplied
+}
+
+# Spine verdicts on 800-53 controls the map joins to no practice: shown, never a finding here.
+_bench_mapped_controls := {c | some c, _ in overlay.inherited_by[_bench_map_key]}
+
+_bench_outside := sort({c | some c, _ in spine.control_evidence; not c in _bench_mapped_controls})
+
+_bench_rule := "A benchmark gap on any mapped SP 800-53 control fails the practice, and every Level 1 practice that carries the same requirement, regardless of its domain facts. A satisfied benchmark verdict is recorded on the practice and changes nothing else. Benchmark results never turn a practice into a pass."
+
+_bench_source := "crosswalk.framework_overlay: STIG rule id -> CCI -> NIST SP 800-53 (DISA) -> CMMC Level 2 practice through a composed map: NIST's SP 800-171 Rev 2 -> Rev 3 change analysis, then NIST's Rev 3 source controls (CPRT export); base-control granularity"
+
+_bench_scope := "Level 2 practices (110), and Level 1 through the Level 2 requirements each carries. Not covered: the 24 Level 3 (SP 800-172) practices, which no map reaches."
+
+# The benchmark_evidence block; absent when no benchmark results were supplied. The crosswalk's values are bound
+# in the body, so anything it cannot give falls through to the short block and the report stays defined.
+_bench_block := {
+	"supplied": true,
+	"spine_loaded": true,
+	"source": _bench_source,
+	"map": _bench_map_key,
+	"composition": composition,
+	"combination_rule": _bench_rule,
+	"scope": _bench_scope,
+	"rules_supplied": summary.rules_supplied,
+	"rules_unmapped": summary.rules_unmapped,
+	"unmapped_rules": unmapped,
+	"reports_without_facts": without_facts,
+	"practices_reached": count(_bench),
+	"satisfied": _bench_ids_with("satisfied"),
+	"gap": _bench_ids_with("gap"),
+	"not_covered": _bench_ids_with("not_covered"),
+	"not_reviewed": _bench_ids_with("not_reviewed"),
+	"not_applicable": _bench_ids_with("not_applicable"),
+	"not_joined": {pid: nj.reason | some pid, nj in _bench_not_joined},
+	"controls_not_mapped": _bench_outside,
+	"gap_not_mapped": [c | some c in _bench_outside; spine.control_evidence[c].status == "gap"],
+} if {
+	benchmark_supplied
+	_spine_loaded
+	summary := spine.summary
+	is_number(summary.rules_supplied)
+	is_number(summary.rules_unmapped)
+	unmapped := sort(spine.unmapped_rules)
+	without_facts := spine.reports_without_facts
+	composition := object.get(_bench_info, ["meta", "composition"], "see meta.composition of maps.cmmc_l2_via_800_171_r3 in crosswalk/framework_maps/data.json")
+} else := {
+	"supplied": true,
+	"spine_loaded": false,
+	"map": _bench_map_key,
+	"combination_rule": _bench_rule,
+	"scope": _bench_scope,
+} if {
+	benchmark_supplied
+}
+
+default _bench_report_part := {}
+
+_bench_report_part := {"benchmark_evidence": _bench_block} if {
+	benchmark_supplied
 }

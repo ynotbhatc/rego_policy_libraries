@@ -25,12 +25,13 @@ and CCI list, and the sources are recorded in the data file's `meta`.
 
 Frameworks then attach to the same controls through maps their own publishers issue: NIST's baselines, the FedRAMP,
 GovRAMP and TX-RAMP baselines, and NIST's published mappings for the Cybersecurity Framework 2.0, SP 800-171 Rev 3
-and ISO/IEC 27001:2022.
+and ISO/IEC 27001:2022. CMMC Level 2 attaches through a composed map: NIST's SP 800-171 Rev 2 to Rev 3 change
+analysis, then the Rev 3 map.
 
 ```
 STIG rule result  →  800-53 control  →  every framework control that maps to it
 RHEL-09-411075       AC-7                NIST 800-53 AC-7, FedRAMP AC-7, 800-171 03.01.08,
-(account lockout)                        CSF PR.AA-03, ISO 27001 A.8.5
+(account lockout)                        CSF PR.AA-03, ISO 27001 A.8.5, CMMC AC.L2-3.1.8
 ```
 
 ## What is measured
@@ -60,8 +61,8 @@ DISA reuses rule ids within a product family. Where two STIGs give one id differ
 mapping is held under its own name and read for reports that name their benchmark; see
 [`crosswalk/README.md`](../crosswalk/README.md).
 
-Framework maps on the spine (`crosswalk/framework_maps/data.json`), each generated from the publisher's own file
-and pinned by sha256:
+Framework maps on the spine (`crosswalk/framework_maps/data.json`), each generated from the publisher's own files
+and pinned by sha256 (the CMMC map from two NIST files, chained):
 
 | Framework | Map keys | Ids mapped |
 |---|---|---|
@@ -72,6 +73,7 @@ and pinned by sha256:
 | NIST SP 800-171 Rev 3 | `nist_800_171_r3` | 97 requirements |
 | NIST CSF 2.0 | `nist_csf_2_0` | 106 Subcategories |
 | ISO/IEC 27001:2022 | `iso_27001_2022` | 91 Annex A controls and 30 clauses |
+| CMMC Level 2 (composed: SP 800-171 Rev 2 → Rev 3 → source controls) | `cmmc_l2_via_800_171_r3` | 104 of 110 practices |
 
 A separate lookup, `crosswalk/attack_800_53`, maps 109 controls to the 470 MITRE ATT&CK Enterprise techniques they
 mitigate (Center for Threat-Informed Defense, ATT&CK v16.1). The 76 spine controls reach all 470.
@@ -87,6 +89,7 @@ mitigate (Center for Threat-Informed Defense, ATT&CK v16.1). The 76 spine contro
 | NIST SP 800-171 Rev 3 | `frameworks/federal/nist/sp_800_171` (`nist_800_171`) | The same rule, per requirement, through the source controls NIST lists for it. A requirement whose sources include an enhancement can show a gap but never reads satisfied. |
 | NIST CSF 2.0 | `frameworks/federal/nist/cybersecurity_framework_2.0` (`nist.csf.main`, key `nist_csf`) | The same rule, per Subcategory, through NIST's informative references (OLIR 186). All 106 Subcategory ids join. |
 | ISO/IEC 27001:2022 | `frameworks/management/iso27001` (`iso27001`, key `iso27001`) | The same rule, per Annex A control, through NIST's 800-53 to ISO table (OLIR 155, inverted); NIST's caution, a relationship and not an equivalence, is printed in the report. The map's 30 ISMS clause keys are listed, never findings: the module does not evaluate clauses. A gap also makes `iso27001_assessment` non-compliant. |
+| CMMC Level 2 (and Level 1 through it) | `frameworks/federal/cmmc` (`cmmc`, key `cmmc`) | The same rule, per practice, through a composed map: NIST's Rev 2 → Rev 3 change analysis names the Rev 3 requirement(s) each practice is carried into, and their source controls join. A gap also fails every Level 1 practice that carries the same requirement. Each finding prints the chain. 6 practices NIST withdrew with no successor are not joined; the 24 Level 3 (SP 800-172) practices are not covered. |
 | STIG reports | every `benchmarks/stig/*/..._complete.rego` | Each report carries `rule_results`, every rule's DISA status, which is the shape the spine reads. A STIG report goes in as it comes out. |
 | Written policies | [`policy_documents/`](../policy_documents/README.md) | Each policy statement traces to 800-53 controls, and through them to the checks. |
 | OSCAL exports | `converters/exports/oscal/`, `converters/exports/crosswalk_csv/` | Baseline coverage and a framework-to-800-53 CSV built from the same maps. |
@@ -113,6 +116,10 @@ Unreadable results, or results supplied when the spine is not loaded, produce a 
 - **It works at base-control level.** An enhancement such as AC-2(1) never gets a verdict from STIG results.
 - **A mapping is a relationship, not an equivalence.** NIST says so of its own ISO table, and the library keeps
   that caution in the map's `meta`.
+- **The CMMC map is composed, not published.** NIST publishes the Rev 2 → Rev 3 change analysis and the Rev 3
+  source controls; neither states the composition. A Rev 3 requirement, and a set of requirements NIST says
+  "addresses" a withdrawn one, is broader than the Rev 2 requirement, so a gap can come from a part of the control
+  the practice does not ask for. The map's `chain` lets a reader check each link.
 - **CIS benchmarks are not on it yet.** CIS publishes a CIS Controls v8.1 to 800-53 workbook, but its licence
   (CC BY-NC-ND 4.0) does not allow the map to be shipped here. `crosswalk/README.md` shows how to build it locally
   from your own copy.
@@ -129,13 +136,14 @@ the result under `"lane": "editorial"`. The publisher lane does not read that da
 ## Reach of the non-identity maps, and what is not yet wired
 
 Every framework map in `crosswalk/framework_maps/data.json` is now read by its framework module. Measured reach of
-the three NIST-published maps:
+the NIST-published maps and the composed CMMC map:
 
 | Map | Framework ids | Reached by at least one STIG rule | Can read satisfied | Module reads it |
 |---|---|---|---|---|
 | `nist_800_171_r3` | 97 | 46 | 27 | yes |
 | `iso_27001_2022` | 121 | 50 | 13 | yes, the 91 Annex A ids; the 30 clause ids are listed only |
 | `nist_csf_2_0` | 106 | 38 | 2 | yes |
+| `cmmc_l2_via_800_171_r3` | 104 (of 110 practices) | 58 | 27 | yes; 6 practices not joined |
 
 Reach counts the framework ids a rule can speak to. It is not a count of ids that are met.
 
@@ -143,7 +151,6 @@ Not yet wired: frameworks with no map on the spine.
 
 | Module | Control ids it reports | What a join needs |
 |---|---|---|
-| CMMC (`frameworks/federal/cmmc`) | `AC.L2-3.1.1` … (SP 800-171 Rev 2 numbers) | A Rev 2 map: the shipped map is Rev 3, and NIST's Rev 2 table (SP 800-171r2 Appendix D) targets 800-53 Rev 4 |
 | CJIS (`frameworks/federal/cjis`) | 800-53 ids (`AC-2`, ...) | A map from the FBI's Requirements Companion Document, whose rows carry 800-53 ids |
 | IRS Publication 1075 (`frameworks/federal/irs_1075`) | the library's own ids (`CS-1`, ...) naming an 800-53 family | Per-control rows under Pub 1075's 800-53 Rev 5 ids before any map can join |
 | CMS MARS-E 2.0 (`frameworks/privacy/cms_mars_e`) | 800-53 Rev 4 ids (`AC-11 (1)`, ...) | A Rev 4 to Rev 5 step, or a module for ARC-AMPE, which replaces MARS-E |
