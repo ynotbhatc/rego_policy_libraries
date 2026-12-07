@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "a5f4d623-96b3-53b0-95c6-51f216471f03",
+  "uuid": "31d529f2-d3c9-57f4-aafa-f9a61e3d4869",
   "metadata": {
    "title": "Rego Policy Libraries — cis_databases (CIS Oracle Database 19c Benchmark - Complete Validation)",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#ffaabb5b-0f4c-5c18-817c-cd3f4e2d2f8e",
+        "href": "#3e8b4023-8f4d-58a4-8884-1270421275cc",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#ffaabb5b-0f4c-5c18-817c-cd3f4e2d2f8e",
+        "href": "#3e8b4023-8f4d-58a4-8884-1270421275cc",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#ffaabb5b-0f4c-5c18-817c-cd3f4e2d2f8e",
+        "href": "#3e8b4023-8f4d-58a4-8884-1270421275cc",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#ffaabb5b-0f4c-5c18-817c-cd3f4e2d2f8e",
+        "href": "#3e8b4023-8f4d-58a4-8884-1270421275cc",
         "rel": "implementation"
        }
       ],
@@ -241,7 +241,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -314,7 +314,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -347,7 +347,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -385,7 +385,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -418,7 +418,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -451,7 +451,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -484,7 +484,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -517,7 +517,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -550,7 +550,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -583,7 +583,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -616,7 +616,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -659,7 +659,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -692,7 +692,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -725,7 +725,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -758,7 +758,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -791,7 +791,7 @@
       ],
       "links": [
        {
-        "href": "#9f1cc330-3d60-54b6-92d3-5c6384cda942",
+        "href": "#de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
         "rel": "implementation"
        }
       ],
@@ -848,7 +848,7 @@
       ],
       "links": [
        {
-        "href": "#edd03a7b-957d-5903-9168-230e3a32a979",
+        "href": "#f5aa69d9-152d-5927-b76f-0c6336cf4ffd",
         "rel": "implementation"
        }
       ],
@@ -946,7 +946,7 @@
       ],
       "links": [
        {
-        "href": "#edd03a7b-957d-5903-9168-230e3a32a979",
+        "href": "#f5aa69d9-152d-5927-b76f-0c6336cf4ffd",
         "rel": "implementation"
        }
       ],
@@ -979,7 +979,7 @@
       ],
       "links": [
        {
-        "href": "#edd03a7b-957d-5903-9168-230e3a32a979",
+        "href": "#f5aa69d9-152d-5927-b76f-0c6336cf4ffd",
         "rel": "implementation"
        }
       ],
@@ -1036,7 +1036,7 @@
       ],
       "links": [
        {
-        "href": "#6701f0d9-4aca-51da-b31c-d2dfa65ccafb",
+        "href": "#5d5ad017-7646-53bf-9156-6ea56895e207",
         "rel": "implementation"
        }
       ],
@@ -1084,7 +1084,7 @@
       ],
       "links": [
        {
-        "href": "#6701f0d9-4aca-51da-b31c-d2dfa65ccafb",
+        "href": "#5d5ad017-7646-53bf-9156-6ea56895e207",
         "rel": "implementation"
        }
       ],
@@ -1122,7 +1122,7 @@
       ],
       "links": [
        {
-        "href": "#6701f0d9-4aca-51da-b31c-d2dfa65ccafb",
+        "href": "#5d5ad017-7646-53bf-9156-6ea56895e207",
         "rel": "implementation"
        }
       ],
@@ -1160,7 +1160,7 @@
       ],
       "links": [
        {
-        "href": "#6701f0d9-4aca-51da-b31c-d2dfa65ccafb",
+        "href": "#5d5ad017-7646-53bf-9156-6ea56895e207",
         "rel": "implementation"
        }
       ],
@@ -1198,7 +1198,7 @@
       ],
       "links": [
        {
-        "href": "#6701f0d9-4aca-51da-b31c-d2dfa65ccafb",
+        "href": "#5d5ad017-7646-53bf-9156-6ea56895e207",
         "rel": "implementation"
        }
       ],
@@ -1236,7 +1236,7 @@
       ],
       "links": [
        {
-        "href": "#6701f0d9-4aca-51da-b31c-d2dfa65ccafb",
+        "href": "#5d5ad017-7646-53bf-9156-6ea56895e207",
         "rel": "implementation"
        }
       ],
@@ -1279,7 +1279,7 @@
       ],
       "links": [
        {
-        "href": "#6701f0d9-4aca-51da-b31c-d2dfa65ccafb",
+        "href": "#5d5ad017-7646-53bf-9156-6ea56895e207",
         "rel": "implementation"
        }
       ],
@@ -1312,7 +1312,7 @@
       ],
       "links": [
        {
-        "href": "#6701f0d9-4aca-51da-b31c-d2dfa65ccafb",
+        "href": "#5d5ad017-7646-53bf-9156-6ea56895e207",
         "rel": "implementation"
        }
       ],
@@ -1369,7 +1369,7 @@
       ],
       "links": [
        {
-        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "href": "#553d568c-56bb-5942-8659-eb9cb38f0386",
         "rel": "implementation"
        }
       ],
@@ -1402,7 +1402,7 @@
       ],
       "links": [
        {
-        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "href": "#553d568c-56bb-5942-8659-eb9cb38f0386",
         "rel": "implementation"
        }
       ],
@@ -1435,7 +1435,7 @@
       ],
       "links": [
        {
-        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "href": "#553d568c-56bb-5942-8659-eb9cb38f0386",
         "rel": "implementation"
        }
       ],
@@ -1468,7 +1468,7 @@
       ],
       "links": [
        {
-        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "href": "#553d568c-56bb-5942-8659-eb9cb38f0386",
         "rel": "implementation"
        }
       ],
@@ -1546,7 +1546,7 @@
       ],
       "links": [
        {
-        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "href": "#553d568c-56bb-5942-8659-eb9cb38f0386",
         "rel": "implementation"
        }
       ],
@@ -1604,7 +1604,7 @@
       ],
       "links": [
        {
-        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "href": "#553d568c-56bb-5942-8659-eb9cb38f0386",
         "rel": "implementation"
        }
       ],
@@ -1657,7 +1657,7 @@
       ],
       "links": [
        {
-        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "href": "#553d568c-56bb-5942-8659-eb9cb38f0386",
         "rel": "implementation"
        }
       ],
@@ -1700,7 +1700,7 @@
       ],
       "links": [
        {
-        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "href": "#553d568c-56bb-5942-8659-eb9cb38f0386",
         "rel": "implementation"
        }
       ],
@@ -1748,7 +1748,7 @@
       ],
       "links": [
        {
-        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "href": "#553d568c-56bb-5942-8659-eb9cb38f0386",
         "rel": "implementation"
        }
       ],
@@ -1781,7 +1781,7 @@
       ],
       "links": [
        {
-        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "href": "#553d568c-56bb-5942-8659-eb9cb38f0386",
         "rel": "implementation"
        }
       ],
@@ -1814,7 +1814,7 @@
       ],
       "links": [
        {
-        "href": "#fb12d4e3-49d1-5bad-b12f-303bea37747b",
+        "href": "#553d568c-56bb-5942-8659-eb9cb38f0386",
         "rel": "implementation"
        }
       ],
@@ -1833,7 +1833,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "ffaabb5b-0f4c-5c18-817c-cd3f4e2d2f8e",
+     "uuid": "3e8b4023-8f4d-58a4-8884-1270421275cc",
      "title": "CIS Oracle Database 19c Benchmark - Complete Validation",
      "props": [
       {
@@ -1844,13 +1844,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/cis/databases/oracle_legacy/cis_oracle_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/databases/oracle_legacy/cis_oracle_complete.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "9f1cc330-3d60-54b6-92d3-5c6384cda942",
+     "uuid": "de64d607-e6bf-5bf3-9a33-d6d2c834d4ed",
      "title": "CIS Oracle Database 19c Benchmark - Section 2.2",
      "props": [
       {
@@ -1861,13 +1861,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/cis/databases/oracle_legacy/modules/database_parameters.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/databases/oracle_legacy/modules/database_parameters.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "edd03a7b-957d-5903-9168-230e3a32a979",
+     "uuid": "f5aa69d9-152d-5927-b76f-0c6336cf4ffd",
      "title": "CIS Oracle Database 19c Benchmark - Section 1",
      "props": [
       {
@@ -1878,13 +1878,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/cis/databases/oracle_legacy/modules/installation_patches.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/databases/oracle_legacy/modules/installation_patches.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "6701f0d9-4aca-51da-b31c-d2dfa65ccafb",
+     "uuid": "5d5ad017-7646-53bf-9156-6ea56895e207",
      "title": "CIS Oracle Database 19c Benchmark - Section 2.1",
      "props": [
       {
@@ -1895,13 +1895,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "fb12d4e3-49d1-5bad-b12f-303bea37747b",
+     "uuid": "553d568c-56bb-5942-8659-eb9cb38f0386",
      "title": "CIS Oracle Database 19c Benchmark - Section 3",
      "props": [
       {
@@ -1912,7 +1912,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego",
        "media-type": "text/plain"
       }
      ]

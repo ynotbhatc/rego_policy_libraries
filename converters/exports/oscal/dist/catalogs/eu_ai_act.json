@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "ef801d14-454e-5b14-bdf6-70f4d3e43743",
+  "uuid": "c2cc8374-b6ea-5e0b-9c99-436642815fae",
   "metadata": {
    "title": "Rego Policy Libraries — eu_ai_act (Eu Ai Act Governance)",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#a128034a-cb82-509d-ae95-5eece343a9c8",
+        "href": "#f6a76506-dd5e-5c75-be62-d0b8e5227c73",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#a128034a-cb82-509d-ae95-5eece343a9c8",
+        "href": "#f6a76506-dd5e-5c75-be62-d0b8e5227c73",
         "rel": "implementation"
        }
       ],
@@ -161,7 +161,7 @@
       ],
       "links": [
        {
-        "href": "#a128034a-cb82-509d-ae95-5eece343a9c8",
+        "href": "#f6a76506-dd5e-5c75-be62-d0b8e5227c73",
         "rel": "implementation"
        }
       ],
@@ -199,7 +199,7 @@
       ],
       "links": [
        {
-        "href": "#a128034a-cb82-509d-ae95-5eece343a9c8",
+        "href": "#f6a76506-dd5e-5c75-be62-d0b8e5227c73",
         "rel": "implementation"
        }
       ],
@@ -237,7 +237,7 @@
       ],
       "links": [
        {
-        "href": "#a128034a-cb82-509d-ae95-5eece343a9c8",
+        "href": "#f6a76506-dd5e-5c75-be62-d0b8e5227c73",
         "rel": "implementation"
        }
       ],
@@ -270,7 +270,7 @@
       ],
       "links": [
        {
-        "href": "#a128034a-cb82-509d-ae95-5eece343a9c8",
+        "href": "#f6a76506-dd5e-5c75-be62-d0b8e5227c73",
         "rel": "implementation"
        }
       ],
@@ -303,7 +303,7 @@
       ],
       "links": [
        {
-        "href": "#a128034a-cb82-509d-ae95-5eece343a9c8",
+        "href": "#f6a76506-dd5e-5c75-be62-d0b8e5227c73",
         "rel": "implementation"
        }
       ],
@@ -361,7 +361,7 @@
       ],
       "links": [
        {
-        "href": "#a128034a-cb82-509d-ae95-5eece343a9c8",
+        "href": "#f6a76506-dd5e-5c75-be62-d0b8e5227c73",
         "rel": "implementation"
        }
       ],
@@ -404,7 +404,7 @@
       ],
       "links": [
        {
-        "href": "#a128034a-cb82-509d-ae95-5eece343a9c8",
+        "href": "#f6a76506-dd5e-5c75-be62-d0b8e5227c73",
         "rel": "implementation"
        }
       ],
@@ -462,7 +462,7 @@
       ],
       "links": [
        {
-        "href": "#a128034a-cb82-509d-ae95-5eece343a9c8",
+        "href": "#f6a76506-dd5e-5c75-be62-d0b8e5227c73",
         "rel": "implementation"
        }
       ],
@@ -505,7 +505,7 @@
       ],
       "links": [
        {
-        "href": "#a128034a-cb82-509d-ae95-5eece343a9c8",
+        "href": "#f6a76506-dd5e-5c75-be62-d0b8e5227c73",
         "rel": "implementation"
        }
       ],
@@ -572,7 +572,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -605,7 +605,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -653,7 +653,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -691,7 +691,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -729,7 +729,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -762,7 +762,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -795,7 +795,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -828,7 +828,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -861,7 +861,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -909,7 +909,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -947,7 +947,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -985,7 +985,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -1018,7 +1018,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -1056,7 +1056,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -1089,7 +1089,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -1122,7 +1122,7 @@
       ],
       "links": [
        {
-        "href": "#3508459c-3338-575f-a552-34c9a1e65e81",
+        "href": "#686f7cdb-b61d-5623-9014-418075c3dbab",
         "rel": "implementation"
        }
       ],
@@ -1184,7 +1184,7 @@
       ],
       "links": [
        {
-        "href": "#d4990c44-6681-57e3-bb56-0f89c7dc93ba",
+        "href": "#6d99c9d1-39b2-5d0e-a341-ca340aa328d7",
         "rel": "implementation"
        }
       ],
@@ -1217,7 +1217,7 @@
       ],
       "links": [
        {
-        "href": "#d4990c44-6681-57e3-bb56-0f89c7dc93ba",
+        "href": "#6d99c9d1-39b2-5d0e-a341-ca340aa328d7",
         "rel": "implementation"
        }
       ],
@@ -1250,7 +1250,7 @@
       ],
       "links": [
        {
-        "href": "#d4990c44-6681-57e3-bb56-0f89c7dc93ba",
+        "href": "#6d99c9d1-39b2-5d0e-a341-ca340aa328d7",
         "rel": "implementation"
        }
       ],
@@ -1308,7 +1308,7 @@
       ],
       "links": [
        {
-        "href": "#d4990c44-6681-57e3-bb56-0f89c7dc93ba",
+        "href": "#6d99c9d1-39b2-5d0e-a341-ca340aa328d7",
         "rel": "implementation"
        }
       ],
@@ -1371,7 +1371,7 @@
       ],
       "links": [
        {
-        "href": "#d4990c44-6681-57e3-bb56-0f89c7dc93ba",
+        "href": "#6d99c9d1-39b2-5d0e-a341-ca340aa328d7",
         "rel": "implementation"
        }
       ],
@@ -1424,7 +1424,7 @@
       ],
       "links": [
        {
-        "href": "#d4990c44-6681-57e3-bb56-0f89c7dc93ba",
+        "href": "#6d99c9d1-39b2-5d0e-a341-ca340aa328d7",
         "rel": "implementation"
        }
       ],
@@ -1477,7 +1477,7 @@
       ],
       "links": [
        {
-        "href": "#d4990c44-6681-57e3-bb56-0f89c7dc93ba",
+        "href": "#6d99c9d1-39b2-5d0e-a341-ca340aa328d7",
         "rel": "implementation"
        }
       ],
@@ -1540,7 +1540,7 @@
       ],
       "links": [
        {
-        "href": "#d4990c44-6681-57e3-bb56-0f89c7dc93ba",
+        "href": "#6d99c9d1-39b2-5d0e-a341-ca340aa328d7",
         "rel": "implementation"
        }
       ],
@@ -1598,7 +1598,7 @@
       ],
       "links": [
        {
-        "href": "#d4990c44-6681-57e3-bb56-0f89c7dc93ba",
+        "href": "#6d99c9d1-39b2-5d0e-a341-ca340aa328d7",
         "rel": "implementation"
        }
       ],
@@ -1656,7 +1656,7 @@
       ],
       "links": [
        {
-        "href": "#d4990c44-6681-57e3-bb56-0f89c7dc93ba",
+        "href": "#6d99c9d1-39b2-5d0e-a341-ca340aa328d7",
         "rel": "implementation"
        }
       ],
@@ -1714,7 +1714,7 @@
       ],
       "links": [
        {
-        "href": "#d4990c44-6681-57e3-bb56-0f89c7dc93ba",
+        "href": "#6d99c9d1-39b2-5d0e-a341-ca340aa328d7",
         "rel": "implementation"
        }
       ],
@@ -1796,7 +1796,7 @@
       ],
       "links": [
        {
-        "href": "#ba4ae2cc-7fdf-5b28-a1db-88ccd4a0afad",
+        "href": "#8f1d6866-3ff1-5806-b924-458e08f50887",
         "rel": "implementation"
        }
       ],
@@ -1829,7 +1829,7 @@
       ],
       "links": [
        {
-        "href": "#ba4ae2cc-7fdf-5b28-a1db-88ccd4a0afad",
+        "href": "#8f1d6866-3ff1-5806-b924-458e08f50887",
         "rel": "implementation"
        }
       ],
@@ -1862,7 +1862,7 @@
       ],
       "links": [
        {
-        "href": "#ba4ae2cc-7fdf-5b28-a1db-88ccd4a0afad",
+        "href": "#8f1d6866-3ff1-5806-b924-458e08f50887",
         "rel": "implementation"
        }
       ],
@@ -1895,7 +1895,7 @@
       ],
       "links": [
        {
-        "href": "#ba4ae2cc-7fdf-5b28-a1db-88ccd4a0afad",
+        "href": "#8f1d6866-3ff1-5806-b924-458e08f50887",
         "rel": "implementation"
        }
       ],
@@ -1928,7 +1928,7 @@
       ],
       "links": [
        {
-        "href": "#ba4ae2cc-7fdf-5b28-a1db-88ccd4a0afad",
+        "href": "#8f1d6866-3ff1-5806-b924-458e08f50887",
         "rel": "implementation"
        }
       ],
@@ -1985,7 +1985,7 @@
       ],
       "links": [
        {
-        "href": "#0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+        "href": "#03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
         "rel": "implementation"
        }
       ],
@@ -2018,7 +2018,7 @@
       ],
       "links": [
        {
-        "href": "#0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+        "href": "#03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
         "rel": "implementation"
        }
       ],
@@ -2051,7 +2051,7 @@
       ],
       "links": [
        {
-        "href": "#0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+        "href": "#03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
         "rel": "implementation"
        }
       ],
@@ -2094,7 +2094,7 @@
       ],
       "links": [
        {
-        "href": "#0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+        "href": "#03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
         "rel": "implementation"
        }
       ],
@@ -2142,7 +2142,7 @@
       ],
       "links": [
        {
-        "href": "#0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+        "href": "#03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
         "rel": "implementation"
        }
       ],
@@ -2185,7 +2185,7 @@
       ],
       "links": [
        {
-        "href": "#0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+        "href": "#03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
         "rel": "implementation"
        }
       ],
@@ -2233,7 +2233,7 @@
       ],
       "links": [
        {
-        "href": "#0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+        "href": "#03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
         "rel": "implementation"
        }
       ],
@@ -2286,7 +2286,7 @@
       ],
       "links": [
        {
-        "href": "#0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+        "href": "#03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
         "rel": "implementation"
        }
       ],
@@ -2329,7 +2329,7 @@
       ],
       "links": [
        {
-        "href": "#0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+        "href": "#03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
         "rel": "implementation"
        }
       ],
@@ -2367,7 +2367,7 @@
       ],
       "links": [
        {
-        "href": "#0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+        "href": "#03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
         "rel": "implementation"
        }
       ],
@@ -2410,7 +2410,7 @@
       ],
       "links": [
        {
-        "href": "#0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+        "href": "#03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
         "rel": "implementation"
        }
       ],
@@ -2443,7 +2443,7 @@
       ],
       "links": [
        {
-        "href": "#0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+        "href": "#03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
         "rel": "implementation"
        }
       ],
@@ -2476,7 +2476,7 @@
       ],
       "links": [
        {
-        "href": "#0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+        "href": "#03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
         "rel": "implementation"
        }
       ],
@@ -2509,7 +2509,7 @@
       ],
       "links": [
        {
-        "href": "#0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+        "href": "#03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
         "rel": "implementation"
        }
       ],
@@ -2566,7 +2566,7 @@
       ],
       "links": [
        {
-        "href": "#a197f6cc-b1ce-59e0-97db-ef2f7c1170c1",
+        "href": "#148c1238-fd21-5224-8055-9def70887898",
         "rel": "implementation"
        }
       ],
@@ -2609,7 +2609,7 @@
       ],
       "links": [
        {
-        "href": "#a197f6cc-b1ce-59e0-97db-ef2f7c1170c1",
+        "href": "#148c1238-fd21-5224-8055-9def70887898",
         "rel": "implementation"
        }
       ],
@@ -2642,7 +2642,7 @@
       ],
       "links": [
        {
-        "href": "#a197f6cc-b1ce-59e0-97db-ef2f7c1170c1",
+        "href": "#148c1238-fd21-5224-8055-9def70887898",
         "rel": "implementation"
        }
       ],
@@ -2675,7 +2675,7 @@
       ],
       "links": [
        {
-        "href": "#a197f6cc-b1ce-59e0-97db-ef2f7c1170c1",
+        "href": "#148c1238-fd21-5224-8055-9def70887898",
         "rel": "implementation"
        }
       ],
@@ -2708,7 +2708,7 @@
       ],
       "links": [
        {
-        "href": "#a197f6cc-b1ce-59e0-97db-ef2f7c1170c1",
+        "href": "#148c1238-fd21-5224-8055-9def70887898",
         "rel": "implementation"
        }
       ],
@@ -2756,7 +2756,7 @@
       ],
       "links": [
        {
-        "href": "#a197f6cc-b1ce-59e0-97db-ef2f7c1170c1",
+        "href": "#148c1238-fd21-5224-8055-9def70887898",
         "rel": "implementation"
        }
       ],
@@ -2804,7 +2804,7 @@
       ],
       "links": [
        {
-        "href": "#a197f6cc-b1ce-59e0-97db-ef2f7c1170c1",
+        "href": "#148c1238-fd21-5224-8055-9def70887898",
         "rel": "implementation"
        }
       ],
@@ -2857,7 +2857,7 @@
       ],
       "links": [
        {
-        "href": "#a197f6cc-b1ce-59e0-97db-ef2f7c1170c1",
+        "href": "#148c1238-fd21-5224-8055-9def70887898",
         "rel": "implementation"
        }
       ],
@@ -2900,7 +2900,7 @@
       ],
       "links": [
        {
-        "href": "#a197f6cc-b1ce-59e0-97db-ef2f7c1170c1",
+        "href": "#148c1238-fd21-5224-8055-9def70887898",
         "rel": "implementation"
        }
       ],
@@ -2933,7 +2933,7 @@
       ],
       "links": [
        {
-        "href": "#a197f6cc-b1ce-59e0-97db-ef2f7c1170c1",
+        "href": "#148c1238-fd21-5224-8055-9def70887898",
         "rel": "implementation"
        }
       ],
@@ -2957,7 +2957,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "a128034a-cb82-509d-ae95-5eece343a9c8",
+     "uuid": "f6a76506-dd5e-5c75-be62-d0b8e5227c73",
      "title": "Eu Ai Act Governance",
      "props": [
       {
@@ -2968,13 +2968,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/governance/eu_ai_act/eu_ai_act_governance.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/governance/eu_ai_act/eu_ai_act_governance.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "3508459c-3338-575f-a552-34c9a1e65e81",
+     "uuid": "686f7cdb-b61d-5623-9014-418075c3dbab",
      "title": "Eu Ai Act Gpai",
      "props": [
       {
@@ -2985,13 +2985,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/governance/eu_ai_act/eu_ai_act_gpai.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/governance/eu_ai_act/eu_ai_act_gpai.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "d4990c44-6681-57e3-bb56-0f89c7dc93ba",
+     "uuid": "6d99c9d1-39b2-5d0e-a341-ca340aa328d7",
      "title": "Eu Ai Act High Risk",
      "props": [
       {
@@ -3002,13 +3002,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/governance/eu_ai_act/eu_ai_act_high_risk.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/governance/eu_ai_act/eu_ai_act_high_risk.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "ba4ae2cc-7fdf-5b28-a1db-88ccd4a0afad",
+     "uuid": "8f1d6866-3ff1-5806-b924-458e08f50887",
      "title": "Applicable modules based on risk tier",
      "props": [
       {
@@ -3019,13 +3019,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/governance/eu_ai_act/eu_ai_act_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/governance/eu_ai_act/eu_ai_act_main.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "0b42bf2c-5095-541d-ac41-a513dd7b9f92",
+     "uuid": "03beb1ee-c3f9-5243-b0b0-e331c7d8f2cd",
      "title": "EU AI Act Article 5 prohibited practices — Reg. (EU) 2024/1689 as",
      "props": [
       {
@@ -3036,13 +3036,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/governance/eu_ai_act/eu_ai_act_prohibited.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/governance/eu_ai_act/eu_ai_act_prohibited.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "a197f6cc-b1ce-59e0-97db-ef2f7c1170c1",
+     "uuid": "148c1238-fd21-5224-8055-9def70887898",
      "title": "Eu Ai Act Transparency",
      "props": [
       {
@@ -3053,7 +3053,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/governance/eu_ai_act/eu_ai_act_transparency.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/governance/eu_ai_act/eu_ai_act_transparency.rego",
        "media-type": "text/plain"
       }
      ]

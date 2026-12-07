@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "66e464e6-9a0b-5026-8a1f-1e2fe30dc6ec",
+  "uuid": "3bca80c9-16be-5633-b0bc-4a04b7639199",
   "metadata": {
    "title": "Rego Policy Libraries — iso_27018_2025 (ISO/IEC 27018:2025 — static index of the 25 Annex A extended controls (id, group, own label); generated)",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -547,7 +547,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -580,7 +580,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -613,7 +613,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -646,7 +646,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -679,7 +679,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -712,7 +712,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -745,7 +745,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -778,7 +778,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -811,7 +811,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -844,7 +844,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -877,7 +877,7 @@
       ],
       "links": [
        {
-        "href": "#34738e83-d739-5015-a58c-2c9facddcdbe",
+        "href": "#30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
         "rel": "implementation"
        }
       ],
@@ -896,7 +896,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "34738e83-d739-5015-a58c-2c9facddcdbe",
+     "uuid": "30395e50-e1e6-5ed1-bf64-2c4bb45ae15b",
      "title": "ISO/IEC 27018:2025 — static index of the 25 Annex A extended controls (id, group, own label); generated",
      "props": [
       {
@@ -907,7 +907,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/privacy/iso_27018_2025/iso_27018_2025_index.rego",
        "media-type": "text/plain"
       }
      ]

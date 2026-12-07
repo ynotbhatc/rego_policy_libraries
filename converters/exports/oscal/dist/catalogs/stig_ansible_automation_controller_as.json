@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "5f81dbf1-de8d-5265-ab9d-ce28e420e6e2",
+  "uuid": "4233b990-ad91-53c2-b1ce-f94f6253a5a2",
   "metadata": {
    "title": "Rego Policy Libraries — stig_ansible_automation_controller_as (DISA STIG — Red Hat Ansible Automation Controller Application Server Security Technical Implementation Guide)",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -547,7 +547,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -580,7 +580,7 @@
       ],
       "links": [
        {
-        "href": "#ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+        "href": "#ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
         "rel": "implementation"
        }
       ],
@@ -637,7 +637,7 @@
       ],
       "links": [
        {
-        "href": "#b67bb5ef-4a89-5ffc-91e9-5dfd0f084ff5",
+        "href": "#9b87637a-b607-5600-a48f-7043ebeb6ef6",
         "rel": "implementation"
        }
       ],
@@ -670,7 +670,7 @@
       ],
       "links": [
        {
-        "href": "#b67bb5ef-4a89-5ffc-91e9-5dfd0f084ff5",
+        "href": "#9b87637a-b607-5600-a48f-7043ebeb6ef6",
         "rel": "implementation"
        }
       ],
@@ -689,7 +689,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "ef1adb7f-030d-51a8-9d30-c14d983a2d8d",
+     "uuid": "ed3e95d5-6647-5e51-b0b8-c6e67a837fb9",
      "title": "DISA STIG — Red Hat Ansible Automation Controller Application Server Security Technical Implementation Guide",
      "props": [
       {
@@ -700,13 +700,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/ansible_automation_controller_as/core.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/ansible_automation_controller_as/core.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "b67bb5ef-4a89-5ffc-91e9-5dfd0f084ff5",
+     "uuid": "9b87637a-b607-5600-a48f-7043ebeb6ef6",
      "title": "V2R4 | Release: 4 Benchmark Date: 30 Sep 2026",
      "props": [
       {
@@ -717,7 +717,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/ansible_automation_controller_as/stig_ansible_automation_controller_as_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/ansible_automation_controller_as/stig_ansible_automation_controller_as_complete.rego",
        "media-type": "text/plain"
       }
      ]

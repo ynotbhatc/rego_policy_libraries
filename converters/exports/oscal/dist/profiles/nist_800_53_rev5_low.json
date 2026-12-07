@@ -1,10 +1,10 @@
 {
  "profile": {
-  "uuid": "a9f8156f-115d-57ec-a637-0bcb08aa7e08",
+  "uuid": "6ef94b2c-055a-5db5-a20d-bd14ab9dcdd9",
   "metadata": {
    "title": "Rego Policy Libraries — NIST SP 800-53 Rev 5 Low (imported baseline)",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -227,7 +227,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "d5f2d503-e8c7-5c5c-9099-2f20a76a4ce2",
+     "uuid": "802ad4eb-30d5-5773-8312-475ea03558d8",
      "title": "Electronic (OSCAL) Version of NIST Special Publication 800-53 Revision 5.2.0 LOW IMPACT BASELINE",
      "props": [
       {
@@ -249,7 +249,7 @@
      ]
     },
     {
-     "uuid": "ce18568c-5acf-5609-9b46-cd0b6c8fca6a",
+     "uuid": "ec03ef5c-f6cd-5085-af15-4004d5309411",
      "title": "NIST SP 800-53 Rev 5 catalog",
      "props": [
       {

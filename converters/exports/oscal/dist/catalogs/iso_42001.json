@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "677c86e6-b438-5a9f-a3ff-e0912f55b9f3",
+  "uuid": "a160a8dd-0075-59ab-a44b-5e64fe9c69b9",
   "metadata": {
    "title": "Rego Policy Libraries — iso_42001 (ISO/IEC 42001:2023 — Artificial Intelligence Management System (AIMS))",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -123,7 +123,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -156,7 +156,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -189,7 +189,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -222,7 +222,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -255,7 +255,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -288,7 +288,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -321,7 +321,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -354,7 +354,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -387,7 +387,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -420,7 +420,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -453,7 +453,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -486,7 +486,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -519,7 +519,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -552,7 +552,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -585,7 +585,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -618,7 +618,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -651,7 +651,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -684,7 +684,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -717,7 +717,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -750,7 +750,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -783,7 +783,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -816,7 +816,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -849,7 +849,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -882,7 +882,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -915,7 +915,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -948,7 +948,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -981,7 +981,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -1014,7 +1014,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -1047,7 +1047,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -1080,7 +1080,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -1113,7 +1113,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -1146,7 +1146,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -1179,7 +1179,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -1212,7 +1212,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -1245,7 +1245,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -1278,7 +1278,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -1311,7 +1311,7 @@
       ],
       "links": [
        {
-        "href": "#33875d17-d038-5055-bdea-f3273577ba54",
+        "href": "#ee3a69dd-fce5-5b12-b871-ba506f13586a",
         "rel": "implementation"
        }
       ],
@@ -1330,7 +1330,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "33875d17-d038-5055-bdea-f3273577ba54",
+     "uuid": "ee3a69dd-fce5-5b12-b871-ba506f13586a",
      "title": "ISO/IEC 42001:2023 — Artificial Intelligence Management System (AIMS)",
      "props": [
       {
@@ -1341,7 +1341,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/governance/iso_42001/iso_42001_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/governance/iso_42001/iso_42001_main.rego",
        "media-type": "text/plain"
       }
      ]

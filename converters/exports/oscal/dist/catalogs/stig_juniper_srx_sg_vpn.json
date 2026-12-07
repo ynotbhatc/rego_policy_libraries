@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "f5821211-3791-589f-848e-23c0400bba15",
+  "uuid": "70497b51-ac38-51bc-9d52-0d6b59fda85a",
   "metadata": {
    "title": "Rego Policy Libraries — stig_juniper_srx_sg_vpn (DISA STIG — Juniper SRX Services Gateway VPN Security Technical Implementation Guide)",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -547,7 +547,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -580,7 +580,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -613,7 +613,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -646,7 +646,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -679,7 +679,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -712,7 +712,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -745,7 +745,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -778,7 +778,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -811,7 +811,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -844,7 +844,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -877,7 +877,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -910,7 +910,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -943,7 +943,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -976,7 +976,7 @@
       ],
       "links": [
        {
-        "href": "#7dfe465e-84e6-5328-9988-111f7ad98e89",
+        "href": "#9fcae6ff-f652-534b-8c3b-165a9b075368",
         "rel": "implementation"
        }
       ],
@@ -1033,7 +1033,7 @@
       ],
       "links": [
        {
-        "href": "#8c564926-3f5b-577d-838d-ee8e10588f8c",
+        "href": "#c0b34e6a-cade-5d7b-bf2d-943217080d9c",
         "rel": "implementation"
        }
       ],
@@ -1066,7 +1066,7 @@
       ],
       "links": [
        {
-        "href": "#8c564926-3f5b-577d-838d-ee8e10588f8c",
+        "href": "#c0b34e6a-cade-5d7b-bf2d-943217080d9c",
         "rel": "implementation"
        }
       ],
@@ -1085,7 +1085,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "7dfe465e-84e6-5328-9988-111f7ad98e89",
+     "uuid": "9fcae6ff-f652-534b-8c3b-165a9b075368",
      "title": "DISA STIG — Juniper SRX Services Gateway VPN Security Technical Implementation Guide",
      "props": [
       {
@@ -1096,13 +1096,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/juniper_srx_sg_vpn/core.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/juniper_srx_sg_vpn/core.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "8c564926-3f5b-577d-838d-ee8e10588f8c",
+     "uuid": "c0b34e6a-cade-5d7b-bf2d-943217080d9c",
      "title": "DISA STIG — Juniper SRX Services Gateway VPN Security Technical Implementation Guide — Master Aggregator",
      "props": [
       {
@@ -1113,7 +1113,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/stig/juniper_srx_sg_vpn/stig_juniper_srx_sg_vpn_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/juniper_srx_sg_vpn/stig_juniper_srx_sg_vpn_complete.rego",
        "media-type": "text/plain"
       }
      ]

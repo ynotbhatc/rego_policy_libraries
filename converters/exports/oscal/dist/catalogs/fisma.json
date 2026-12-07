@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "3183a9ed-05b1-5ab3-bb0f-864264c328dc",
+  "uuid": "2173f64c-b358-5cc7-afd0-c3bbfecc56fa",
   "metadata": {
    "title": "Rego Policy Libraries — fisma (Authority to Operate (ATO) Assessment Policy)",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#187ac3a5-dbe9-54c2-a543-9797a030e391",
+        "href": "#9348acb3-f1c3-5875-b476-c48cfcc971bc",
         "rel": "implementation"
        }
       ],
@@ -157,7 +157,7 @@
       ],
       "links": [
        {
-        "href": "#6afc068a-8001-5c0d-88a0-5b7ae61a5197",
+        "href": "#a325d21b-45fd-56f1-82c7-1e7428037624",
         "rel": "implementation"
        }
       ],
@@ -214,7 +214,7 @@
       ],
       "links": [
        {
-        "href": "#6d1d9e93-6cd4-54ae-a106-a59413e2c65c",
+        "href": "#61891612-9e11-5038-9c5a-e0d3b34ef182",
         "rel": "implementation"
        }
       ],
@@ -247,7 +247,7 @@
       ],
       "links": [
        {
-        "href": "#6d1d9e93-6cd4-54ae-a106-a59413e2c65c",
+        "href": "#61891612-9e11-5038-9c5a-e0d3b34ef182",
         "rel": "implementation"
        }
       ],
@@ -280,7 +280,7 @@
       ],
       "links": [
        {
-        "href": "#6d1d9e93-6cd4-54ae-a106-a59413e2c65c",
+        "href": "#61891612-9e11-5038-9c5a-e0d3b34ef182",
         "rel": "implementation"
        }
       ],
@@ -313,7 +313,7 @@
       ],
       "links": [
        {
-        "href": "#6d1d9e93-6cd4-54ae-a106-a59413e2c65c",
+        "href": "#61891612-9e11-5038-9c5a-e0d3b34ef182",
         "rel": "implementation"
        }
       ],
@@ -346,7 +346,7 @@
       ],
       "links": [
        {
-        "href": "#6d1d9e93-6cd4-54ae-a106-a59413e2c65c",
+        "href": "#61891612-9e11-5038-9c5a-e0d3b34ef182",
         "rel": "implementation"
        }
       ],
@@ -379,7 +379,7 @@
       ],
       "links": [
        {
-        "href": "#6d1d9e93-6cd4-54ae-a106-a59413e2c65c",
+        "href": "#61891612-9e11-5038-9c5a-e0d3b34ef182",
         "rel": "implementation"
        }
       ],
@@ -412,7 +412,7 @@
       ],
       "links": [
        {
-        "href": "#6d1d9e93-6cd4-54ae-a106-a59413e2c65c",
+        "href": "#61891612-9e11-5038-9c5a-e0d3b34ef182",
         "rel": "implementation"
        }
       ],
@@ -431,7 +431,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "187ac3a5-dbe9-54c2-a543-9797a030e391",
+     "uuid": "9348acb3-f1c3-5875-b476-c48cfcc971bc",
      "title": "Authority to Operate (ATO) Assessment Policy",
      "props": [
       {
@@ -442,13 +442,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/frameworks/federal/fisma/authority_to_operate.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/federal/fisma/authority_to_operate.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "6afc068a-8001-5c0d-88a0-5b7ae61a5197",
+     "uuid": "a325d21b-45fd-56f1-82c7-1e7428037624",
      "title": "Federal Information Security Modernization Act (FISMA) 2014 Implementation",
      "props": [
       {
@@ -459,13 +459,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/frameworks/federal/fisma/fisma_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/federal/fisma/fisma_main.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "6d1d9e93-6cd4-54ae-a106-a59413e2c65c",
+     "uuid": "61891612-9e11-5038-9c5a-e0d3b34ef182",
      "title": "System Security Plan (SSP) Validation Policy",
      "props": [
       {
@@ -476,7 +476,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/frameworks/federal/fisma/system_security_plan.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/federal/fisma/system_security_plan.rego",
        "media-type": "text/plain"
       }
      ]

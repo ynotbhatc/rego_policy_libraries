@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "6b6b3dd7-1810-583f-927d-3e68525c9d3d",
+  "uuid": "cc73073f-a876-5958-937c-885e80373c6a",
   "metadata": {
    "title": "Rego Policy Libraries — supply_chain_scrm_800_161 (NIST SP 800-161r1 (Cybersecurity Supply Chain Risk Management) mapped onto the)",
-   "last-modified": "2026-11-13T00:00:00Z",
-   "version": "2.5.0",
+   "last-modified": "2026-12-07T00:00:00Z",
+   "version": "2.6.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#9ba6ae1c-8fcf-5423-ba60-bbc1e052b5ac",
+        "href": "#59fcb1c4-89f6-5da0-8023-6610d45d4107",
         "rel": "implementation"
        }
       ],
@@ -109,7 +109,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "9ba6ae1c-8fcf-5423-ba60-bbc1e052b5ac",
+     "uuid": "59fcb1c4-89f6-5da0-8023-6610d45d4107",
      "title": "NIST SP 800-161r1 (Cybersecurity Supply Chain Risk Management) mapped onto the",
      "props": [
       {
@@ -120,7 +120,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.5.0/benchmarks/supply_chain/scrm_800_161/scrm.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/supply_chain/scrm_800_161/scrm.rego",
        "media-type": "text/plain"
       }
      ]
