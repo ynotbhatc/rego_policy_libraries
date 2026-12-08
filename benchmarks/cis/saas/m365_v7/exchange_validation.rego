@@ -24,7 +24,12 @@
 #   input.exchange.owa_mailbox_policies[]    - {Name, IsDefault, AdditionalStorageProvidersAvailable,
 #                                               PersonalAccountsEnabled, PersonalAccountCalendarsEnabled}
 #   input.exchange.audit_bypass_associations[] - mailboxes with bypass ENABLED
-#   input.exchange.mailbox_audit             - {sampled, sample_limit, audit_disabled[]}
+#   input.exchange.mailbox_audit             - {sampled, sample_limit, audit_disabled[],
+#                                               mailboxes[]}
+#     mailboxes[] (added 2026-12-07; Get-EXOMailbox -PropertySets Audit, user mailboxes):
+#       {user_principal_name, AuditEnabled, AuditAdmin[], AuditDelegate[], AuditOwner[]}
+#   organization_config also carries MailTipsExternalRecipientsTipsEnabled and
+#   MailTipsGroupMetricsEnabled (6.5.2, read since 2026-12-07)
 #   input.exchange.unavailable               - {fact_key: reason}
 
 # METADATA
@@ -35,14 +40,14 @@
 #   source: cis
 #   domains: [saas, m365]
 #   coverage:
-#     checks: 15
+#     checks: 17
 #     cited: 13
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cis_m365_v7.exchange
 
 import rego.v1
@@ -91,9 +96,14 @@ violation contains msg if {
 	msg := "CIS 6.5.1: modern authentication for Exchange Online is not enabled; legacy authentication bypasses Conditional Access and multifactor requirements"
 }
 
+# CIS 6.5.2 -- all three MailTips switches. The large-audience threshold is
+# left to the organisation by the benchmark (no bound is stated) and is not read.
+MAILTIPS_FIELDS := ["MailTipsAllTipsEnabled", "MailTipsExternalRecipientsTipsEnabled", "MailTipsGroupMetricsEnabled"]
+
 violation contains msg if {
-	_object("organization_config").MailTipsAllTipsEnabled == false
-	msg := "CIS 6.5.2: MailTips are not enabled for end users, removing the warning shown before mail is sent to external recipients"
+	some field in MAILTIPS_FIELDS
+	_object("organization_config")[field] == false
+	msg := sprintf("CIS 6.5.2: MailTips are not fully enabled for end users -- %s is False", [field])
 }
 
 violation contains msg if {
@@ -120,6 +130,47 @@ _audit_disabled := input.exchange.mailbox_audit.audit_disabled if {
 violation contains msg if {
 	some m in _audit_disabled
 	msg := sprintf("CIS 6.1.2: mailbox audit actions are not configured for '%s' -- auditing is off for that mailbox", [object.get(m, "user_principal_name", "(unnamed)")])
+}
+
+# CIS 6.1.2 -- the audit actions each user mailbox must record, per sign-in
+# type (Exchange action names; the service defaults plus the additions the
+# benchmark asks for). Auditing switched on with a shorter action list does
+# not meet the control.
+REQUIRED_AUDIT_ACTIONS := {
+	"AuditAdmin": {
+		"ApplyRecord", "Copy", "Create", "FolderBind", "HardDelete", "MailItemsAccessed", "Move",
+		"MoveToDeletedItems", "SendAs", "SendOnBehalf", "Send", "SoftDelete", "Update",
+		"UpdateCalendarDelegation", "UpdateFolderPermissions", "UpdateInboxRules",
+	},
+	"AuditDelegate": {
+		"ApplyRecord", "Create", "FolderBind", "HardDelete", "Move", "MailItemsAccessed",
+		"MoveToDeletedItems", "SendAs", "SendOnBehalf", "SoftDelete", "Update",
+		"UpdateFolderPermissions", "UpdateInboxRules",
+	},
+	"AuditOwner": {
+		"ApplyRecord", "Create", "HardDelete", "MailboxLogin", "Move", "MailItemsAccessed",
+		"MoveToDeletedItems", "Send", "SoftDelete", "Update", "UpdateCalendarDelegation",
+		"UpdateFolderPermissions", "UpdateInboxRules",
+	},
+}
+
+_audited_mailboxes := input.exchange.mailbox_audit.mailboxes if {
+	is_array(_object("mailbox_audit").mailboxes)
+}
+
+violation contains msg if {
+	some m in _audited_mailboxes
+	m.AuditEnabled == false
+	msg := sprintf("CIS 6.1.2: mailbox audit actions are not configured for '%s' -- AuditEnabled is False", [object.get(m, "user_principal_name", "(unnamed)")])
+}
+
+violation contains msg if {
+	some m in _audited_mailboxes
+	some field, required in REQUIRED_AUDIT_ACTIONS
+	is_array(m[field])
+	missing := required - {a | some a in m[field]}
+	count(missing) > 0
+	msg := sprintf("CIS 6.1.2: mailbox '%s' does not record every required %s action -- missing %s", [object.get(m, "user_principal_name", "(unnamed)"), field, concat(", ", sort(missing))])
 }
 
 violation contains msg if {
@@ -162,11 +213,17 @@ violation contains msg if {
 	msg := "CIS 6.2.3: email from external senders is not identified in Outlook, removing the visual cue users rely on to spot impersonation"
 }
 
+# CIS 6.3.1 -- the three roles that let a user install an Outlook add-in. The
+# third is "My ReadWriteMailbox Apps"; the spelling without the space, which
+# this module used to test and which matches no Exchange role, is kept only so
+# that a collector that normalised to it is still caught.
+ADD_IN_ROLES := {"My Custom Apps", "My Marketplace Apps", "My ReadWriteMailbox Apps", "My ReadWriteMailboxApps"}
+
 violation contains msg if {
 	some p in _list("role_assignment_policies")
 	is_array(p.AssignedRoles)
 	some r in p.AssignedRoles
-	r in {"My Custom Apps", "My Marketplace Apps", "My ReadWriteMailboxApps"}
+	r in ADD_IN_ROLES
 	msg := sprintf("CIS 6.3.1: role assignment policy '%s' grants '%s', which allows users installing Outlook add-ins", [object.get(p, "Name", "(unnamed)"), r])
 }
 
@@ -239,7 +296,7 @@ compliance_report := {
 # together.
 CONTROL_EVIDENCE := {
 	"6.1.1": ["exchange.organization_config.AuditDisabled"],
-	"6.1.2": ["exchange.mailbox_audit.audit_disabled", "exchange.mailbox_audit.sample_limit", "exchange.mailbox_audit.sampled"],
+	"6.1.2": ["exchange.mailbox_audit.audit_disabled", "exchange.mailbox_audit.mailboxes[].AuditAdmin", "exchange.mailbox_audit.mailboxes[].AuditDelegate", "exchange.mailbox_audit.mailboxes[].AuditEnabled", "exchange.mailbox_audit.mailboxes[].AuditOwner", "exchange.mailbox_audit.sample_limit", "exchange.mailbox_audit.sampled"],
 	"6.1.3": ["exchange.audit_bypass_associations"],
 	"6.2.1": ["exchange.outbound_spam_policies[].AutoForwardingMode", "exchange.transport_rules[].RedirectMessageTo", "exchange.transport_rules[].State"],
 	"6.2.2": ["exchange.transport_rules[].SenderDomainIs", "exchange.transport_rules[].SetSCL", "exchange.transport_rules[].State"],
@@ -247,7 +304,7 @@ CONTROL_EVIDENCE := {
 	"6.3.1": ["exchange.role_assignment_policies[].AssignedRoles"],
 	"6.3.2": ["exchange.owa_mailbox_policies[].IsDefault", "exchange.owa_mailbox_policies[].PersonalAccountCalendarsEnabled", "exchange.owa_mailbox_policies[].PersonalAccountsEnabled"],
 	"6.5.1": ["exchange.organization_config.OAuth2ClientProfileEnabled"],
-	"6.5.2": ["exchange.organization_config.MailTipsAllTipsEnabled"],
+	"6.5.2": [concat(".", ["exchange.organization_config", f]) | some f in MAILTIPS_FIELDS],
 	"6.5.3": ["exchange.owa_mailbox_policies[].AdditionalStorageProvidersAvailable"],
 	"6.5.4": ["exchange.transport_config.SmtpClientAuthenticationDisabled"],
 	"6.5.5": ["exchange.organization_config.RejectDirectSend"],
@@ -265,7 +322,11 @@ decidable contains "6.1.1" if _org_carries("AuditDisabled")
 
 decidable contains "6.5.1" if _org_carries("OAuth2ClientProfileEnabled")
 
-decidable contains "6.5.2" if _org_carries("MailTipsAllTipsEnabled")
+decidable contains "6.5.2" if {
+	every field in MAILTIPS_FIELDS {
+		_org_carries(field)
+	}
+}
 
 decidable contains "6.5.5" if _org_carries("RejectDirectSend")
 
@@ -279,6 +340,12 @@ decidable contains "6.1.2" if {
 	is_array(_audit_disabled)
 	is_number(_object("mailbox_audit").sampled)
 	is_number(_object("mailbox_audit").sample_limit)
+	every m in _audited_mailboxes {
+		is_boolean(m.AuditEnabled)
+		every field, _ in REQUIRED_AUDIT_ACTIONS {
+			is_array(m[field])
+		}
+	}
 }
 
 # a transport rule field that is not set is null or absent; anything else must be a list

@@ -246,7 +246,7 @@
   "cis_debian_11": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_debian_11/schema.json",
-   "known_paths": 290,
+   "known_paths": 291,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/debian_11/"
@@ -318,7 +318,7 @@
   "cis_m365_v7": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_m365_v7/schema.json",
-   "known_paths": 341,
+   "known_paths": 468,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/saas/m365_v7/"
@@ -462,7 +462,7 @@
   "cis_ubuntu_2004": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_ubuntu_2004/schema.json",
-   "known_paths": 290,
+   "known_paths": 291,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/ubuntu_20_04/"
@@ -471,7 +471,7 @@
   "cis_ubuntu_20_04": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_ubuntu_20_04/schema.json",
-   "known_paths": 290,
+   "known_paths": 291,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/ubuntu_20_04/"

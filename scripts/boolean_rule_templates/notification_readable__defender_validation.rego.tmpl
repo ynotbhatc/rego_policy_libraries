@@ -1,0 +1,13 @@
+# Variant notification_readable__defender_validation: first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego (root rule _notification_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _addresses
+package boolean_rule_templates.notification_readable__defender_validation
+
+import rego.v1
+
+_notification_readable(p, switch, _) if p[switch] == false
+
+_notification_readable(p, switch, recipients) if {
+	p[switch] == true
+	is_array(_addresses(object.get(p, recipients, false)))
+}

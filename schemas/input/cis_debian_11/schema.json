@@ -740,6 +740,14 @@
       true
      ]
     },
+    "gdm_lock_delay": {
+     "description": "Read in initial_setup_validation.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      5
+     ]
+    },
     "gdm_screen_lock_enabled": {
      "description": "Read in initial_setup_validation.rego.",
      "type": "boolean",
@@ -1138,7 +1146,7 @@
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
-      "password [success=1 default=ignore] pam_unix.so obscure use_authtok try_first_pass yescrypt remember=5\n"
+      "password [success=1 default=ignore] pam_unix.so obscure use_authtok try_first_pass yescrypt remember=24\n"
      ]
     },
     "default_umask": {
@@ -1226,7 +1234,7 @@
      "type": "number",
      "x-type-source": "fixture",
      "examples": [
-      5
+      24
      ]
     },
     "system_accounts_with_login_shell": {
@@ -2450,6 +2458,7 @@
   "initial_setup.gdm_banner_configured",
   "initial_setup.gdm_idle_delay",
   "initial_setup.gdm_installed",
+  "initial_setup.gdm_lock_delay",
   "initial_setup.gdm_screen_lock_enabled",
   "initial_setup.gpg_keys",
   "initial_setup.grub_config_mode",

@@ -803,7 +803,7 @@
      },
      {
       "id": "cis_mysql-2.15",
-      "title": "Password Expiration must be at most 90 Days",
+      "title": "Password Expiration must be set and at most 365 Days",
       "props": [
        {
         "name": "label",
@@ -829,14 +829,14 @@
        {
         "id": "cis_mysql-2.15_stmt",
         "name": "statement",
-        "prose": "Password Expiration must be at most 90 Days"
+        "prose": "Password Expiration must be set and at most 365 Days"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_mysql-2.16",
-      "title": "'default_password_lifetime' must be at most 90",
+      "title": "'default_password_lifetime' must be 1 to 365",
       "props": [
        {
         "name": "label",
@@ -862,14 +862,14 @@
        {
         "id": "cis_mysql-2.16_stmt",
         "name": "statement",
-        "prose": "'default_password_lifetime' must be at most 90"
+        "prose": "'default_password_lifetime' must be 1 to 365"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_mysql-2.17",
-      "title": "'validate_password_length' must be explicitly configured",
+      "title": "'validate_password_length' must be 14 or more",
       "props": [
        {
         "name": "label",
@@ -895,7 +895,7 @@
        {
         "id": "cis_mysql-2.17_stmt",
         "name": "statement",
-        "prose": "'validate_password_length' must be explicitly configured"
+        "prose": "'validate_password_length' must be 14 or more"
        }
       ],
       "class": "security"
@@ -1930,7 +1930,7 @@
      },
      {
       "id": "cis_mysql-4.15",
-      "title": "'password_lifetime' must be at most 90",
+      "title": "'password_lifetime' must be 1 to 365",
       "props": [
        {
         "name": "label",
@@ -1956,7 +1956,7 @@
        {
         "id": "cis_mysql-4.15_stmt",
         "name": "statement",
-        "prose": "'password_lifetime' must be at most 90"
+        "prose": "'password_lifetime' must be 1 to 365"
        }
       ],
       "class": "security"
@@ -3057,7 +3057,7 @@
      },
      {
       "id": "cis_mysql-6.3",
-      "title": "'log_error_verbosity' must not be '1'",
+      "title": "'log_error_verbosity' must be 2",
       "props": [
        {
         "name": "label",
@@ -3083,7 +3083,7 @@
        {
         "id": "cis_mysql-6.3_stmt",
         "name": "statement",
-        "prose": "'log_error_verbosity' must not be '1'"
+        "prose": "'log_error_verbosity' must be 2"
        }
       ],
       "class": "security"
@@ -4173,6 +4173,11 @@
         "id": "cis_mysql-7.12_stmt",
         "name": "statement",
         "prose": "Account Locking must be explicitly configured"
+       },
+       {
+        "id": "cis_mysql-7.12_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — mysql.users[%d].%s not collected"
        }
       ],
       "class": "security"
@@ -5410,7 +5415,7 @@
      },
      {
       "id": "cis_mysql-cis.mysql_8-6",
-      "title": "%s: evidence missing — mysql.%s.%s not collected",
+      "title": "%s: evidence invalid — %s is not a list (got %s)",
       "props": [
        {
         "name": "label",
@@ -5436,14 +5441,14 @@
        {
         "id": "cis_mysql-cis.mysql_8-6_stmt",
         "name": "statement",
-        "prose": "%s: evidence missing — mysql.%s.%s not collected"
+        "prose": "%s: evidence invalid — %s is not a list (got %s)"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_mysql-cis.mysql_8-7",
-      "title": "%s: evidence invalid — mysql.%s.%s is not a boolean (got %s)",
+      "title": "%s: evidence missing — mysql.%s.%s not collected",
       "props": [
        {
         "name": "label",
@@ -5469,14 +5474,14 @@
        {
         "id": "cis_mysql-cis.mysql_8-7_stmt",
         "name": "statement",
-        "prose": "%s: evidence invalid — mysql.%s.%s is not a boolean (got %s)"
+        "prose": "%s: evidence missing — mysql.%s.%s not collected"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_mysql-cis.mysql_8-8",
-      "title": "%s: evidence invalid — mysql.%s.%s must be the server value \"ON\" or \"OFF\" (got %s)",
+      "title": "%s: evidence invalid — mysql.%s.%s is not a boolean (got %s)",
       "props": [
        {
         "name": "label",
@@ -5501,6 +5506,39 @@
       "parts": [
        {
         "id": "cis_mysql-cis.mysql_8-8_stmt",
+        "name": "statement",
+        "prose": "%s: evidence invalid — mysql.%s.%s is not a boolean (got %s)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_mysql-cis.mysql_8-9",
+      "title": "%s: evidence invalid — mysql.%s.%s must be the server value \"ON\" or \"OFF\" (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis.mysql_8#9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis.mysql_8#9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis.mysql_8"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5b957d8f-84ec-5474-b611-0b61e0ffbfbc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_mysql-cis.mysql_8-9_stmt",
         "name": "statement",
         "prose": "%s: evidence invalid — mysql.%s.%s must be the server value \"ON\" or \"OFF\" (got %s)"
        }

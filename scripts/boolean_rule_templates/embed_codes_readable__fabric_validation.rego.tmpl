@@ -1,0 +1,32 @@
+# Variant embed_codes_readable__fabric_validation: first registered from benchmarks/cis/saas/m365_v7/fabric_validation.rego (root rule _embed_codes_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: settings available
+package boolean_rule_templates.embed_codes_readable__fabric_validation
+
+import rego.v1
+
+_embed_codes_readable(name) if name != "PublishToWeb"
+
+_embed_codes_readable("PublishToWeb") if not _publish_scoped
+
+_embed_codes_readable("PublishToWeb") if {
+	_publish_scoped
+	is_boolean(_flag(settings.PublishToWeb.create_p2w))
+}
+
+_publish_scoped if {
+	available("PublishToWeb")
+	settings.PublishToWeb.enabled == true
+	count(_groups(settings.PublishToWeb)) > 0
+}
+
+_flag(v) := v if is_boolean(v)
+
+_flag(v) := lower(v) == "true" if {
+	is_string(v)
+	lower(v) in {"true", "false"}
+}
+
+_groups(s) := object.get(s, "enabled_security_groups", []) if is_array(object.get(s, "enabled_security_groups", []))
+
+_groups(s) := [] if object.get(s, "enabled_security_groups", []) == null

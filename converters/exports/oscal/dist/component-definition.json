@@ -59869,7 +59869,7 @@
        {
         "uuid": "bfc31001-e478-5cfb-bde6-d6d23b990c93",
         "control-id": "cis_debian_11-CIS-6.1.6",
-        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): /etc/shadow has insecure permissions (mode: %s, expected: 0000/0400/0600)",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): /etc/shadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)",
         "props": [
          {
           "name": "label",
@@ -59894,7 +59894,7 @@
        {
         "uuid": "5536de1e-6c1b-5e67-9b32-84bcc99867b4",
         "control-id": "cis_debian_11-CIS-6.1.8",
-        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): /etc/gshadow has insecure permissions (mode: %s, expected: 0000/0400/0600)",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): /etc/gshadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)",
         "props": [
          {
           "name": "label",
@@ -61969,7 +61969,7 @@
        {
         "uuid": "af8a4d3a-4b99-5079-bbdc-355bdd52bc1e",
         "control-id": "cis_debian_11-CIS-5.4.1.2",
-        "description": "Evaluated by Rego package cis_debian_11.pam (benchmarks/cis/debian_11/pam_validation.rego): Password complexity not configured (minclass or dcredit not set)",
+        "description": "Evaluated by Rego package cis_debian_11.pam (benchmarks/cis/debian_11/pam_validation.rego): Password complexity not configured (minclass below 2 and no negative dcredit/ucredit/lcredit/ocredit)",
         "props": [
          {
           "name": "label",
@@ -62144,7 +62144,7 @@
        {
         "uuid": "5e868210-ce2f-5ec2-9b82-923df64dc802",
         "control-id": "cis_debian_11-CIS-5.5.4",
-        "description": "Evaluated by Rego package cis_debian_11.pam (benchmarks/cis/debian_11/pam_validation.rego): INACTIVE is %d days, should be 30 or less",
+        "description": "Evaluated by Rego package cis_debian_11.pam (benchmarks/cis/debian_11/pam_validation.rego): INACTIVE is %d days, should be 45 or less",
         "props": [
          {
           "name": "label",
@@ -63594,7 +63594,7 @@
        {
         "uuid": "b5428943-181a-51a5-871f-13eda27efc0d",
         "control-id": "cis_debian_11-CIS-5.3.6",
-        "description": "Evaluated by Rego package cis_debian_11.sudo (benchmarks/cis/debian_11/sudo_validation.rego): sudo timestamp_timeout is %d minutes, should be 15 or less",
+        "description": "Evaluated by Rego package cis_debian_11.sudo (benchmarks/cis/debian_11/sudo_validation.rego): sudo timestamp_timeout is %v minutes, should be 15 or less",
         "props": [
          {
           "name": "label",
@@ -101711,7 +101711,7 @@
      {
       "uuid": "98428a1e-088d-56db-b69a-5e7e0b9df774",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.6.0/converters/exports/oscal/dist/catalogs/cis_mysql.json",
-      "description": "Controls of cis_mysql evaluated by the Rego Policy Libraries (164 controls, 1 Rego modules).",
+      "description": "Controls of cis_mysql evaluated by the Rego Policy Libraries (165 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -102273,7 +102273,7 @@
        {
         "uuid": "1915da93-d27d-5cec-859c-a57dfc508039",
         "control-id": "cis_mysql-2.15",
-        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): Password Expiration must be at most 90 Days",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): Password Expiration must be set and at most 365 Days",
         "props": [
          {
           "name": "label",
@@ -102298,7 +102298,7 @@
        {
         "uuid": "c755d179-2368-5c7e-8b46-4e08e250b0e0",
         "control-id": "cis_mysql-2.16",
-        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): 'default_password_lifetime' must be at most 90",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): 'default_password_lifetime' must be 1 to 365",
         "props": [
          {
           "name": "label",
@@ -102323,7 +102323,7 @@
        {
         "uuid": "32209c17-4336-545f-84f4-cc86715a0e6e",
         "control-id": "cis_mysql-2.17",
-        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): 'validate_password_length' must be explicitly configured",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): 'validate_password_length' must be 14 or more",
         "props": [
          {
           "name": "label",
@@ -103123,7 +103123,7 @@
        {
         "uuid": "f0bc9af6-c076-5def-b13a-e816b2d95bb9",
         "control-id": "cis_mysql-4.15",
-        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): 'password_lifetime' must be at most 90",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): 'password_lifetime' must be 1 to 365",
         "props": [
          {
           "name": "label",
@@ -103973,7 +103973,7 @@
        {
         "uuid": "8f253c27-e3f0-5988-907b-9e3f95f9956d",
         "control-id": "cis_mysql-6.3",
-        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): 'log_error_verbosity' must not be '1'",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): 'log_error_verbosity' must be 2",
         "props": [
          {
           "name": "label",
@@ -105748,7 +105748,7 @@
        {
         "uuid": "1c688968-05bf-5321-be1d-d866e3a3a59d",
         "control-id": "cis_mysql-cis.mysql_8-6",
-        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence missing — mysql.%s.%s not collected",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence invalid — %s is not a list (got %s)",
         "props": [
          {
           "name": "label",
@@ -105773,7 +105773,7 @@
        {
         "uuid": "dd11ed68-782c-5abf-810f-9d52c463ec95",
         "control-id": "cis_mysql-cis.mysql_8-7",
-        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence invalid — mysql.%s.%s is not a boolean (got %s)",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence missing — mysql.%s.%s not collected",
         "props": [
          {
           "name": "label",
@@ -105798,11 +105798,36 @@
        {
         "uuid": "1adb1d3d-cea2-5dea-8963-73c86e0f3061",
         "control-id": "cis_mysql-cis.mysql_8-8",
-        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence invalid — mysql.%s.%s must be the server value \"ON\" or \"OFF\" (got %s)",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence invalid — mysql.%s.%s is not a boolean (got %s)",
         "props": [
          {
           "name": "label",
           "value": "cis.mysql_8#8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis.mysql_8"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/mysql/cis_mysql_8.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "16ceffa4-c64d-5385-8322-86b610554ea4",
+        "control-id": "cis_mysql-cis.mysql_8-9",
+        "description": "Evaluated by Rego package cis.mysql_8 (benchmarks/cis/mysql/cis_mysql_8.rego): %s: evidence invalid — mysql.%s.%s must be the server value \"ON\" or \"OFF\" (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis.mysql_8#9"
          },
          {
           "name": "rego-package",
@@ -120820,7 +120845,7 @@
      {
       "uuid": "69a9b40a-44bd-5641-afbe-adc784f20401",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.6.0/converters/exports/oscal/dist/catalogs/cis_oracle.json",
-      "description": "Controls of cis_oracle evaluated by the Rego Policy Libraries (178 controls, 1 Rego modules).",
+      "description": "Controls of cis_oracle evaluated by the Rego Policy Libraries (182 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -125262,6 +125287,106 @@
          {
           "name": "label",
           "value": "8.10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis.oracle_19c"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/oracle/cis_oracle_19c.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "78d8e60d-d141-5440-b33a-6b329b3cca43",
+        "control-id": "cis_oracle-cis.oracle_19c-1",
+        "description": "Evaluated by Rego package cis.oracle_19c (benchmarks/cis/oracle/cis_oracle_19c.rego): %s: evidence invalid — oracle.%s is not a list (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis.oracle_19c#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis.oracle_19c"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/oracle/cis_oracle_19c.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "db7b95f2-15b6-5701-8ed4-af55304f4317",
+        "control-id": "cis_oracle-cis.oracle_19c-2",
+        "description": "Evaluated by Rego package cis.oracle_19c (benchmarks/cis/oracle/cis_oracle_19c.rego): %s: evidence missing — oracle.%s[%d].%s %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis.oracle_19c#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis.oracle_19c"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/oracle/cis_oracle_19c.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b08acf50-6ab4-5e83-8f26-d1bcd6dc936b",
+        "control-id": "cis_oracle-cis.oracle_19c-3",
+        "description": "Evaluated by Rego package cis.oracle_19c (benchmarks/cis/oracle/cis_oracle_19c.rego): %s: evidence invalid — oracle.%s[%d] is not an object (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis.oracle_19c#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis.oracle_19c"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/oracle/cis_oracle_19c.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "161463dd-6833-5716-bda2-5f959ce0b1f8",
+        "control-id": "cis_oracle-cis.oracle_19c-4",
+        "description": "Evaluated by Rego package cis.oracle_19c (benchmarks/cis/oracle/cis_oracle_19c.rego): %s: evidence invalid — oracle.%s[%d] is not a string (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis.oracle_19c#4"
          },
          {
           "name": "rego-package",
@@ -177085,7 +177210,7 @@
      {
       "uuid": "bf229701-038e-54fb-8ac1-24ae983e5f3c",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.6.0/converters/exports/oscal/dist/catalogs/cis_saas.json",
-      "description": "Controls of cis_saas evaluated by the Rego Policy Libraries (257 controls, 17 Rego modules).",
+      "description": "Controls of cis_saas evaluated by the Rego Policy Libraries (258 controls, 17 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -179397,7 +179522,7 @@
        {
         "uuid": "5b4e6965-0e9a-569a-a298-e46434480702",
         "control-id": "cis_saas-CIS-1.3.7",
-        "description": "Evaluated by Rego package cis_m365_v7.admin_center (benchmarks/cis/saas/m365_v7/admin_center_validation.rego): third-party storage service '%s' is enabled in Microsoft 365 on the web -- corporate documents can be saved outside the tenant",
+        "description": "Evaluated by Rego package cis_m365_v7.admin_center (benchmarks/cis/saas/m365_v7/admin_center_validation.rego): third-party storage services are not restricted in Microsoft 365 on the web -- the service principal that carries the setting does not exist, so the default (allowed) applies",
         "props": [
          {
           "name": "label",
@@ -179447,7 +179572,7 @@
        {
         "uuid": "186c6cdf-4560-5fd9-b698-c9733860a471",
         "control-id": "cis_saas-CIS-1.3.9",
-        "description": "Evaluated by Rego package cis_m365_v7.admin_center (benchmarks/cis/saas/m365_v7/admin_center_validation.rego): shared bookings pages are not restricted to select users -- Bookings is enabled without requiring authentication, so pages are reachable anonymously",
+        "description": "Evaluated by Rego package cis_m365_v7.admin_center (benchmarks/cis/saas/m365_v7/admin_center_validation.rego): shared bookings pages are not restricted to select users -- Bookings is enabled and the default OWA mailbox policy '%s' lets every user create a Bookings mailbox",
         "props": [
          {
           "name": "label",
@@ -180170,9 +180295,34 @@
         ]
        },
        {
+        "uuid": "e56ea1db-ce7a-5b35-a860-b8a83447c20e",
+        "control-id": "cis_saas-cis_m365_v7.defender-2",
+        "description": "Evaluated by Rego package cis_m365_v7.defender (benchmarks/cis/saas/m365_v7/defender_validation.rego): CIS %s: evidence missing -- the %s record of domain '%s' could not be evaluated: %v (this is not a pass)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_m365_v7.defender#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_m365_v7.defender"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/saas/m365_v7/defender_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "502cc524-3c25-543c-87a3-8fa70ef02345",
         "control-id": "cis_saas-CIS-2.1.6",
-        "description": "Evaluated by Rego package cis_m365_v7.defender (benchmarks/cis/saas/m365_v7/defender_validation.rego): Exchange Online spam policy '%s' is not set to notify administrators when outbound spam is detected",
+        "description": "Evaluated by Rego package cis_m365_v7.defender (benchmarks/cis/saas/m365_v7/defender_validation.rego): Exchange Online spam policy '%s' is not set to notify administrators of outbound spam -- %s is False",
         "props": [
          {
           "name": "label",
@@ -180197,7 +180347,7 @@
        {
         "uuid": "00d0c0f1-85cd-5ad0-af07-eb5bcc4832fc",
         "control-id": "cis_saas-CIS-2.1.11",
-        "description": "Evaluated by Rego package cis_m365_v7.defender (benchmarks/cis/saas/m365_v7/defender_validation.rego): malware filter policy '%s' filters %d file types; comprehensive attachment filtering expects at least %d",
+        "description": "Evaluated by Rego package cis_m365_v7.defender (benchmarks/cis/saas/m365_v7/defender_validation.rego): no malware filter policy that is in force has the attachment filter on with more than %d file types listed, so comprehensive attachment filtering is not applied",
         "props": [
          {
           "name": "label",
@@ -180395,13 +180545,13 @@
         ]
        },
        {
-        "uuid": "e56ea1db-ce7a-5b35-a860-b8a83447c20e",
-        "control-id": "cis_saas-cis_m365_v7.defender-2",
+        "uuid": "5c63e2e4-0b1a-5e50-bc11-5fed870bc188",
+        "control-id": "cis_saas-cis_m365_v7.defender-3",
         "description": "Evaluated by Rego package cis_m365_v7.defender (benchmarks/cis/saas/m365_v7/defender_validation.rego): Implemented by a Rego rule in benchmarks/cis/saas/m365_v7/defender_validation.rego (package cis_m365_v7.defender); see the rule body.",
         "props": [
          {
           "name": "label",
-          "value": "cis_m365_v7.defender#2"
+          "value": "cis_m365_v7.defender#3"
          },
          {
           "name": "rego-package",
@@ -180547,7 +180697,7 @@
        {
         "uuid": "7c4ce3ac-5e37-5b05-ab1e-3e6ca36fefc3",
         "control-id": "cis_saas-CIS-5.1.6.2",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): guest user access is not restricted -- guest role is '%s' rather than the most restrictive role, so guests can enumerate directory objects",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): guest user access is not restricted -- guest role is '%s' rather than the limited or the most restrictive role, so guests can enumerate directory objects",
         "props": [
          {
           "name": "label",
@@ -180647,7 +180797,7 @@
        {
         "uuid": "e7fdfad1-9d6b-5a2b-a70e-78f60f690bd7",
         "control-id": "cis_saas-CIS-5.2.3.7",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): the email OTP authentication method is enabled; a mailbox compromise then satisfies the second factor",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): the email OTP authentication method is '%s', not disabled; a mailbox compromise then satisfies the second factor",
         "props": [
          {
           "name": "label",
@@ -180822,7 +180972,7 @@
        {
         "uuid": "8d0b549a-e51b-5868-bd94-5dadaded908b",
         "control-id": "cis_saas-CIS-5.2.2.1",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy requires multifactor authentication for administrative roles",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy requires multifactor authentication (or an authentication strength) for the administrator roles on all resources",
         "props": [
          {
           "name": "label",
@@ -180847,7 +180997,7 @@
        {
         "uuid": "0be685f7-eaac-57c1-ba0f-d56a3933c7ae",
         "control-id": "cis_saas-CIS-5.2.2.2",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy requires multifactor authentication for all users",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy requires multifactor authentication (or an authentication strength) for all users on all resources",
         "props": [
          {
           "name": "label",
@@ -180872,7 +181022,7 @@
        {
         "uuid": "8f778012-53bf-5d2c-9ae1-7c57e82930b8",
         "control-id": "cis_saas-CIS-5.2.2.3",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy blocks legacy authentication; legacy protocols bypass multifactor authentication",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy blocks legacy authentication (Exchange ActiveSync and other clients) for all users on all resources; legacy protocols bypass multifactor authentication",
         "props": [
          {
           "name": "label",
@@ -180897,7 +181047,7 @@
        {
         "uuid": "2d4e20b0-a48d-5b1d-9b2e-cf622efd9883",
         "control-id": "cis_saas-CIS-5.2.2.4",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy sets a sign-in frequency with browser sessions made non-persistent, so a stolen session cookie stays valid indefinitely",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy gives the administrator roles a sign-in frequency of %d hours or less on all resources with browser sessions never persistent, so a stolen administrator session stays valid",
         "props": [
          {
           "name": "label",
@@ -180922,7 +181072,7 @@
        {
         "uuid": "254e6f38-3d5f-5280-bbd5-9d74f83ad782",
         "control-id": "cis_saas-CIS-5.2.2.5",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): phishing-resistant MFA strength is not required for administrators; a policy requiring generic MFA still admits phishable factors",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy requires, for the administrator roles on all resources, an authentication strength limited to phishing-resistant methods (Windows Hello for Business, FIDO2, multifactor certificate)",
         "props": [
          {
           "name": "label",
@@ -180947,7 +181097,7 @@
        {
         "uuid": "51e7d799-cba9-51d8-9330-f3e14de37e1c",
         "control-id": "cis_saas-CIS-5.2.2.6",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Identity Protection user risk policy exists, so a user flagged as compromised is not challenged or blocked",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy answers high user risk for all users on all resources with a password change, multifactor authentication and a sign-in frequency of every time",
         "props": [
          {
           "name": "label",
@@ -180972,7 +181122,7 @@
        {
         "uuid": "c5220c18-36ab-50d8-a053-192a42699261",
         "control-id": "cis_saas-CIS-5.2.2.7",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Identity Protection sign-in risk policy exists, so a risky sign-in is not challenged",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy answers medium and high sign-in risk for all users on all resources with multifactor authentication at every sign-in (or a block)",
         "props": [
          {
           "name": "label",
@@ -180997,7 +181147,7 @@
        {
         "uuid": "1f2449ae-8956-51c1-adf5-f991345ac495",
         "control-id": "cis_saas-CIS-5.2.2.8",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): sign-in risk is not blocked for both medium and high risk levels",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy blocks both medium and high sign-in risk for all users on all resources without resource exclusions",
         "props": [
          {
           "name": "label",
@@ -181022,7 +181172,7 @@
        {
         "uuid": "99d124ec-5007-5b4d-8757-cb4bea3116c4",
         "control-id": "cis_saas-CIS-5.2.2.9",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy requires a managed device for authentication",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy requires a managed device (compliant, or hybrid joined as the only alternative) for all users on all resources",
         "props": [
          {
           "name": "label",
@@ -181047,7 +181197,7 @@
        {
         "uuid": "dab2adaa-7037-5faf-9690-0319301e03f4",
         "control-id": "cis_saas-CIS-5.2.2.10",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy requires a managed device to register security information, so an attacker can enrol their own MFA method",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy requires a managed device for all users to register security information, so an attacker can enrol their own MFA method",
         "props": [
          {
           "name": "label",
@@ -181072,7 +181222,7 @@
        {
         "uuid": "a3686a12-2835-5170-93a7-3f1572cef635",
         "control-id": "cis_saas-CIS-5.2.2.11",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): sign-in frequency for Intune enrollment is not set to every time",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy for all users on Microsoft Intune Enrollment requires multifactor authentication with a sign-in frequency of every time",
         "props": [
          {
           "name": "label",
@@ -181097,7 +181247,7 @@
        {
         "uuid": "c067e48f-8f2f-5294-9da0-8f6d57764eee",
         "control-id": "cis_saas-CIS-5.2.2.12",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): the device code sign-in flow is not blocked; it is a common phishing vector because the victim authenticates on their own device",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): the device code sign-in flow is not blocked for all users on all resources; it is a common phishing vector because the victim authenticates on their own device",
         "props": [
          {
           "name": "label",
@@ -181122,7 +181272,7 @@
        {
         "uuid": "d8ea921f-23a2-5eb9-9a0b-03b03ae86eed",
         "control-id": "cis_saas-CIS-5.2.2.13",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): periodic reauthentication is not required for all users -- no enabled policy sets a sign-in frequency",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy requires periodic reauthentication of all users on all resources within 7 days",
         "props": [
          {
           "name": "label",
@@ -181147,7 +181297,7 @@
        {
         "uuid": "826265c1-f24f-5c6d-8695-336ffabab64d",
         "control-id": "cis_saas-CIS-5.2.2.14",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no trusted named locations are defined, so location cannot be used as a signal in Conditional Access",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no trusted named location with an IP range is defined, so location cannot be used as a signal in Conditional Access",
         "props": [
          {
           "name": "label",
@@ -181172,7 +181322,7 @@
        {
         "uuid": "32a49292-ba4a-53e5-90ea-2e024d523653",
         "control-id": "cis_saas-CIS-5.2.2.15",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no exclusionary geographic access controls are utilized -- no country or region named location is defined",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy blocks all users on all resources from a named location that is not trusted while leaving the trusted locations out",
         "props": [
          {
           "name": "label",
@@ -181197,7 +181347,7 @@
        {
         "uuid": "896391f6-dc98-595c-b8ca-22d7c27c6b93",
         "control-id": "cis_saas-CIS-5.2.2.16",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): token protection is not enforced for session tokens, so a stolen refresh token can be replayed from another device",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled Conditional Access policy enforces token protection for Exchange Online, SharePoint Online and Teams on Windows mobile and desktop clients, so a stolen refresh token can be replayed from another device",
         "props": [
          {
           "name": "label",
@@ -181222,7 +181372,7 @@
        {
         "uuid": "9a0601f4-89ed-53ea-b7f6-a77f988eb24b",
         "control-id": "cis_saas-CIS-5.2.2.17",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): authentication transfer is not blocked, so a session can be handed from a desktop to an attacker-controlled device",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): authentication transfer is not blocked for all users on all resources, so a session can be handed from a desktop to an attacker-controlled device",
         "props": [
          {
           "name": "label",
@@ -181247,7 +181397,7 @@
        {
         "uuid": "896e2d7c-2388-55dc-b293-8463e3d10c4a",
         "control-id": "cis_saas-CIS-5.1.4.1",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): the ability to join devices to Entra is not restricted -- every user may join a device, so an attacker with credentials can register one",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): the ability to join devices to Entra is not restricted -- it is '%s' rather than selected users or none, so an attacker with credentials can register a device",
         "props": [
          {
           "name": "label",
@@ -181322,7 +181472,7 @@
        {
         "uuid": "22b4ca33-7f48-5396-9087-c2c546a31252",
         "control-id": "cis_saas-CIS-5.1.4.4",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): local administrator assignment is not limited during Entra join -- the registering user becomes a local admin on the device",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): local administrator assignment is not limited during Entra join -- the registering user setting is '%s' rather than selected users or none",
         "props": [
          {
           "name": "label",
@@ -181370,9 +181520,34 @@
         ]
        },
        {
+        "uuid": "43377be8-b156-5af0-a2b9-12fb75b14089",
+        "control-id": "cis_saas-cis_m365_v7.entra-1",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): CIS %s: the default app management policy is not enabled, so none of its application credential restrictions is applied",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_m365_v7.entra#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_m365_v7.entra"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/saas/m365_v7/entra_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "3c8a238b-e0ad-5325-891b-7c9df403a3b8",
         "control-id": "cis_saas-CIS-5.1.5.3",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): password addition is not blocked for applications, so a secret can be added to an existing app registration",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): password addition is not blocked for %s -- no enabled passwordAddition restriction applies, so a secret can be added",
         "props": [
          {
           "name": "label",
@@ -181397,7 +181572,7 @@
        {
         "uuid": "8d82e061-736b-5446-8af2-ffdba77cff20",
         "control-id": "cis_saas-CIS-5.1.5.4",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no password lifetime restriction is enforced for applications, so an application password can exceed 180 days",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled passwordLifetime restriction limits password lifetime for %s to %d days or less",
         "props": [
          {
           "name": "label",
@@ -181422,7 +181597,7 @@
        {
         "uuid": "03a160cc-3364-5e3f-95fc-9325f9d79353",
         "control-id": "cis_saas-CIS-5.1.5.5",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): new application passwords are not required to be system-generated, so a weak secret can be supplied by hand",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): new passwords for %s are not required to be system-generated -- no enabled customPasswordAddition restriction applies, so a weak secret can be supplied by hand",
         "props": [
          {
           "name": "label",
@@ -181447,7 +181622,7 @@
        {
         "uuid": "ecd87a25-6001-5ac0-8a7b-6ce5d0cf984d",
         "control-id": "cis_saas-CIS-5.1.5.6",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no maximum certificate lifetime is enforced for applications, so an application certificate can exceed 180 days",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no enabled asymmetricKeyLifetime restriction limits certificate lifetime for %s to %d days or less",
         "props": [
          {
           "name": "label",
@@ -181472,7 +181647,7 @@
        {
         "uuid": "4f571d6d-e52a-5a59-921f-24aca7b0cd09",
         "control-id": "cis_saas-CIS-5.3.2",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no access review is configured for guest users, so external access is never re-attested",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no access review of guest users is configured as required (monthly or weekly, never ending, reviewers assigned, notifications and reminders on, reason required, %d days or less, results applied automatically, access removed when reviewers do not respond)",
         "props": [
          {
           "name": "label",
@@ -181497,7 +181672,7 @@
        {
         "uuid": "b7a8cc20-ed6f-5e6b-b104-13df6f9d745d",
         "control-id": "cis_saas-CIS-5.3.3",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no access review is configured for privileged roles, so standing administrative access is never re-attested",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): no access review of the %s role is configured as required (eligible and active assignments, started, monthly or weekly, never ending, reviewers assigned, notifications and reminders on, reason required, %d days or less, results applied automatically, no change when reviewers do not respond)",
         "props": [
          {
           "name": "label",
@@ -181522,7 +181697,7 @@
        {
         "uuid": "d970248f-08fa-5162-b3cd-70f5c4e20232",
         "control-id": "cis_saas-CIS-5.2.3.1",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): Microsoft Authenticator is not configured to protect against MFA fatigue -- '%s' is not enabled, so a push can be approved without seeing what is being approved",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): Microsoft Authenticator is '%s', not enabled, so its protections against MFA fatigue apply to nobody",
         "props": [
          {
           "name": "label",
@@ -181547,7 +181722,7 @@
        {
         "uuid": "380a5f9d-371b-5f42-847d-e53885fb93d9",
         "control-id": "cis_saas-CIS-5.2.3.10",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): Microsoft Authenticator on companion applications is not disabled, which widens the surface on which an approval can be granted",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): Microsoft Authenticator on companion applications is '%s', not disabled, which widens the surface on which an approval can be granted",
         "props": [
          {
           "name": "label",
@@ -181720,34 +181895,9 @@
         ]
        },
        {
-        "uuid": "43377be8-b156-5af0-a2b9-12fb75b14089",
-        "control-id": "cis_saas-cis_m365_v7.entra-1",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): CIS %s: activating the %s role does not require approval, so an eligible principal can elevate unilaterally",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_m365_v7.entra#1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_m365_v7.entra"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/saas/m365_v7/entra_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "48c6cc82-9dfe-5558-9428-ebb0eb0f6c39",
         "control-id": "cis_saas-cis_m365_v7.entra-2",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): CIS %s: activating the %s role requires approval but no approvers are assigned, so the requirement gates nothing",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): CIS %s: activating the %s role does not require approval, so an eligible principal can elevate unilaterally",
         "props": [
          {
           "name": "label",
@@ -181772,11 +181922,36 @@
        {
         "uuid": "593643c1-9d5f-5912-9e6e-921d2e768546",
         "control-id": "cis_saas-cis_m365_v7.entra-3",
-        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): Implemented by a Rego rule in benchmarks/cis/saas/m365_v7/entra_validation.rego (package cis_m365_v7.entra); see the rule body.",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): CIS %s: activating the %s role requires approval but no approvers are assigned, so the requirement gates nothing",
         "props": [
          {
           "name": "label",
           "value": "cis_m365_v7.entra#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_m365_v7.entra"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/saas/m365_v7/entra_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5145da39-71d3-5b7d-b11f-537b6a2ca087",
+        "control-id": "cis_saas-cis_m365_v7.entra-4",
+        "description": "Evaluated by Rego package cis_m365_v7.entra (benchmarks/cis/saas/m365_v7/entra_validation.rego): Implemented by a Rego rule in benchmarks/cis/saas/m365_v7/entra_validation.rego (package cis_m365_v7.entra); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_m365_v7.entra#4"
          },
          {
           "name": "rego-package",
@@ -181872,7 +182047,7 @@
        {
         "uuid": "6022938f-9c2e-5345-9fd9-2378f6e3254d",
         "control-id": "cis_saas-CIS-6.5.2",
-        "description": "Evaluated by Rego package cis_m365_v7.exchange (benchmarks/cis/saas/m365_v7/exchange_validation.rego): MailTips are not enabled for end users, removing the warning shown before mail is sent to external recipients",
+        "description": "Evaluated by Rego package cis_m365_v7.exchange (benchmarks/cis/saas/m365_v7/exchange_validation.rego): MailTips are not fully enabled for end users -- %s is False",
         "props": [
          {
           "name": "label",
@@ -182245,31 +182420,6 @@
         ]
        },
        {
-        "uuid": "698bc165-4833-5bf6-9ec3-03dcd924d105",
-        "control-id": "cis_saas-RScriptVisual",
-        "description": "Evaluated by Rego package cis_m365_v7.fabric (benchmarks/cis/saas/m365_v7/fabric_validation.rego): 9.1.5",
-        "props": [
-         {
-          "name": "label",
-          "value": "RScriptVisual"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_m365_v7.fabric"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/saas/m365_v7/fabric_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "12514cd2-0de1-5ebf-8aa1-f1fcb7d9fa5b",
         "control-id": "cis_saas-ServicePrincipalAccessGlobalAPIs",
         "description": "Evaluated by Rego package cis_m365_v7.fabric (benchmarks/cis/saas/m365_v7/fabric_validation.rego): 9.1.12",
@@ -182352,6 +182502,56 @@
          {
           "name": "label",
           "value": "cis_m365_v7.fabric#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_m365_v7.fabric"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/saas/m365_v7/fabric_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dfe463cd-6026-58cd-ac95-fb788ec4c58c",
+        "control-id": "cis_saas-CIS-9.1.4",
+        "description": "Evaluated by Rego package cis_m365_v7.fabric (benchmarks/cis/saas/m365_v7/fabric_validation.rego): 'Publish to web' is limited to security groups but still allows new embed codes (createP2w is true), so reports can be newly exposed publicly",
+        "props": [
+         {
+          "name": "label",
+          "value": "CIS 9.1.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_m365_v7.fabric"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/saas/m365_v7/fabric_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9418e91f-7ea4-51d1-9ca1-f3a7a138315a",
+        "control-id": "cis_saas-CIS-9.1.5",
+        "description": "Evaluated by Rego package cis_m365_v7.fabric (benchmarks/cis/saas/m365_v7/fabric_validation.rego): interact with and share R and Python visuals is not disabled (Fabric tenant setting 'RScriptVisual' is enabled)",
+        "props": [
+         {
+          "name": "label",
+          "value": "CIS 9.1.5"
          },
          {
           "name": "rego-package",
@@ -182502,56 +182702,6 @@
          {
           "name": "label",
           "value": "CIS 9.1.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_m365_v7.fabric"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/saas/m365_v7/fabric_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "dfe463cd-6026-58cd-ac95-fb788ec4c58c",
-        "control-id": "cis_saas-CIS-9.1.4",
-        "description": "Evaluated by Rego package cis_m365_v7.fabric (benchmarks/cis/saas/m365_v7/fabric_validation.rego): checks PublishToWeb (table-driven rule; id from the module's CONTROL_INDEX)",
-        "props": [
-         {
-          "name": "label",
-          "value": "CIS 9.1.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_m365_v7.fabric"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/saas/m365_v7/fabric_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "9418e91f-7ea4-51d1-9ca1-f3a7a138315a",
-        "control-id": "cis_saas-CIS-9.1.5",
-        "description": "Evaluated by Rego package cis_m365_v7.fabric (benchmarks/cis/saas/m365_v7/fabric_validation.rego): checks RScriptVisual (table-driven rule; id from the module's CONTROL_INDEX)",
-        "props": [
-         {
-          "name": "label",
-          "value": "CIS 9.1.5"
          },
          {
           "name": "rego-package",
@@ -182772,7 +182922,7 @@
        {
         "uuid": "1f5695cd-b817-54c4-aa7d-9efce74500bf",
         "control-id": "cis_saas-CIS-3.2.2",
-        "description": "Evaluated by Rego package cis_m365_v7.purview (benchmarks/cis/saas/m365_v7/purview_validation.rego): no enabled DLP policy covers Microsoft Teams, so sensitive content shared in chats and channels is not inspected",
+        "description": "Evaluated by Rego package cis_m365_v7.purview (benchmarks/cis/saas/m365_v7/purview_validation.rego): no DLP policy in Mode Enable covers all Microsoft Teams accounts, so sensitive content shared in chats and channels is not inspected",
         "props": [
          {
           "name": "label",
@@ -182797,7 +182947,7 @@
        {
         "uuid": "0d534a50-c14d-526f-81b1-75d9d74e9daa",
         "control-id": "cis_saas-CIS-3.2.3",
-        "description": "Evaluated by Rego package cis_m365_v7.purview (benchmarks/cis/saas/m365_v7/purview_validation.rego): no DLP policy is published for Copilot users, so content Copilot can surface is not covered by data loss prevention",
+        "description": "Evaluated by Rego package cis_m365_v7.purview (benchmarks/cis/saas/m365_v7/purview_validation.rego): no DLP policy in Mode Enable covers Copilot interactions for all accounts, so content Copilot can surface is not covered by data loss prevention",
         "props": [
          {
           "name": "label",
@@ -182847,7 +182997,7 @@
        {
         "uuid": "c06ea729-240a-5a4d-b1b6-c09735d54842",
         "control-id": "cis_saas-CIS-7.2.3",
-        "description": "Evaluated by Rego package cis_m365_v7.sharepoint (benchmarks/cis/saas/m365_v7/sharepoint_validation.rego): external content sharing is set to the most permissive value (ExternalUserAndGuestSharing), which allows anonymous links",
+        "description": "Evaluated by Rego package cis_m365_v7.sharepoint (benchmarks/cis/saas/m365_v7/sharepoint_validation.rego): external content sharing is '%s'; the benchmark expects new and existing guests or a less permissive level",
         "props": [
          {
           "name": "label",
@@ -182870,34 +183020,9 @@
         ]
        },
        {
-        "uuid": "24da8e23-d259-5902-9af7-12bf5914af18",
-        "control-id": "cis_saas-CIS-7.2.6",
-        "description": "Evaluated by Rego package cis_m365_v7.sharepoint (benchmarks/cis/saas/m365_v7/sharepoint_validation.rego): SharePoint external sharing is '%s'; restrict it to New and existing guests or Only people in your organization",
-        "props": [
-         {
-          "name": "label",
-          "value": "CIS 7.2.6"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_m365_v7.sharepoint"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/saas/m365_v7/sharepoint_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "71973268-db57-5f27-a83e-610a10705cd2",
         "control-id": "cis_saas-CIS-7.2.4",
-        "description": "Evaluated by Rego package cis_m365_v7.sharepoint (benchmarks/cis/saas/m365_v7/sharepoint_validation.rego): OneDrive content sharing is '%s' and is not restricted; OneDrive inherits the tenant default unless set separately",
+        "description": "Evaluated by Rego package cis_m365_v7.sharepoint (benchmarks/cis/saas/m365_v7/sharepoint_validation.rego): OneDrive content sharing is '%s' rather than Disabled (only people in the organization)",
         "props": [
          {
           "name": "label",
@@ -182945,9 +183070,34 @@
         ]
        },
        {
+        "uuid": "24da8e23-d259-5902-9af7-12bf5914af18",
+        "control-id": "cis_saas-CIS-7.2.6",
+        "description": "Evaluated by Rego package cis_m365_v7.sharepoint (benchmarks/cis/saas/m365_v7/sharepoint_validation.rego): SharePoint external sharing is not limited to allowed domains -- SharingDomainRestrictionMode is '%s' rather than AllowList",
+        "props": [
+         {
+          "name": "label",
+          "value": "CIS 7.2.6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_m365_v7.sharepoint"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/saas/m365_v7/sharepoint_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "04ea8cd3-2780-5d61-af66-72c1694c278c",
         "control-id": "cis_saas-CIS-7.2.7",
-        "description": "Evaluated by Rego package cis_m365_v7.sharepoint (benchmarks/cis/saas/m365_v7/sharepoint_validation.rego): link sharing in SharePoint and OneDrive defaults to anonymous access, so newly created links are world-readable",
+        "description": "Evaluated by Rego package cis_m365_v7.sharepoint (benchmarks/cis/saas/m365_v7/sharepoint_validation.rego): the default sharing link type in SharePoint and OneDrive is '%s' rather than Direct (specific people) or Internal (the organization)",
         "props": [
          {
           "name": "label",
@@ -182972,7 +183122,7 @@
        {
         "uuid": "546e3c96-baa8-549a-ad3d-084fa8486cdc",
         "control-id": "cis_saas-CIS-7.2.8",
-        "description": "Evaluated by Rego package cis_m365_v7.sharepoint (benchmarks/cis/saas/m365_v7/sharepoint_validation.rego): external sharing is not restricted by security group or domain; any user may share with any external party",
+        "description": "Evaluated by Rego package cis_m365_v7.sharepoint (benchmarks/cis/saas/m365_v7/sharepoint_validation.rego): external sharing is not restricted by security group -- no group is named in WhoCanShareAuthenticatedGuestAllowList, so any user may share externally",
         "props": [
          {
           "name": "label",
@@ -183047,7 +183197,7 @@
        {
         "uuid": "bb7bcb18-165b-524c-a4a6-3eeee0b208ae",
         "control-id": "cis_saas-CIS-7.2.11",
-        "description": "Evaluated by Rego package cis_m365_v7.sharepoint (benchmarks/cis/saas/m365_v7/sharepoint_validation.rego): the SharePoint default sharing link permission is set to Edit; a default of View limits accidental modification by recipients",
+        "description": "Evaluated by Rego package cis_m365_v7.sharepoint (benchmarks/cis/saas/m365_v7/sharepoint_validation.rego): the SharePoint default sharing link permission is '%s' rather than View; a default of View limits accidental modification by recipients",
         "props": [
          {
           "name": "label",
@@ -183297,7 +183447,7 @@
        {
         "uuid": "2ad41feb-f2ed-5af4-a91b-9655db96a2ca",
         "control-id": "cis_saas-CIS-8.5.3",
-        "description": "Evaluated by Rego package cis_m365_v7.teams (benchmarks/cis/saas/m365_v7/teams_validation.rego): meeting policy '%s' admits '%s' automatically; only people in the org should bypass the lobby",
+        "description": "Evaluated by Rego package cis_m365_v7.teams (benchmarks/cis/saas/m365_v7/teams_validation.rego): meeting policy '%s' admits '%s' automatically; only invited people, people in the org (guests excluded) or organizers should bypass the lobby",
         "props": [
          {
           "name": "label",
@@ -183347,7 +183497,7 @@
        {
         "uuid": "bed35bf8-601d-5436-bcc8-d326134f803f",
         "control-id": "cis_saas-CIS-8.5.5",
-        "description": "Evaluated by Rego package cis_m365_v7.teams (benchmarks/cis/saas/m365_v7/teams_validation.rego): meeting policy '%s' allows meeting chat for anonymous users",
+        "description": "Evaluated by Rego package cis_m365_v7.teams (benchmarks/cis/saas/m365_v7/teams_validation.rego): meeting policy '%s' has meeting chat '%s', which does not keep anonymous users out of the chat",
         "props": [
          {
           "name": "label",
@@ -196003,7 +196153,7 @@
        {
         "uuid": "cf02caa0-8687-5afd-903a-01ac6f9743c3",
         "control-id": "cis_ubuntu_20_04-CIS-6.1.6",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): /etc/shadow has insecure permissions (mode: %s, expected: 0000/0400/0600)",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): /etc/shadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)",
         "props": [
          {
           "name": "label",
@@ -196028,7 +196178,7 @@
        {
         "uuid": "5f2c77da-e515-5bb6-a46f-5f140dedd8ae",
         "control-id": "cis_ubuntu_20_04-CIS-6.1.8",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): /etc/gshadow has insecure permissions (mode: %s, expected: 0000/0400/0600)",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): /etc/gshadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)",
         "props": [
          {
           "name": "label",
@@ -198003,7 +198153,7 @@
        {
         "uuid": "bd64306a-ae9a-592a-841b-b55a6d108dbf",
         "control-id": "cis_ubuntu_20_04-CIS-5.4.1.2",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.pam (benchmarks/cis/ubuntu_20_04/pam_validation.rego): Password complexity not configured (minclass or dcredit not set)",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.pam (benchmarks/cis/ubuntu_20_04/pam_validation.rego): Password complexity not configured (minclass below 2 and no negative dcredit/ucredit/lcredit/ocredit)",
         "props": [
          {
           "name": "label",
@@ -198178,7 +198328,7 @@
        {
         "uuid": "8f1648d3-367d-5f17-9c3e-2229c572a75e",
         "control-id": "cis_ubuntu_20_04-CIS-5.5.4",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.pam (benchmarks/cis/ubuntu_20_04/pam_validation.rego): INACTIVE is %d days, should be 30 or less",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.pam (benchmarks/cis/ubuntu_20_04/pam_validation.rego): INACTIVE is %d days, should be 45 or less",
         "props": [
          {
           "name": "label",
@@ -199628,7 +199778,7 @@
        {
         "uuid": "64b4d16b-cbe7-57f6-9eb8-94f612c1e5c7",
         "control-id": "cis_ubuntu_20_04-CIS-5.3.6",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.sudo (benchmarks/cis/ubuntu_20_04/sudo_validation.rego): sudo timestamp_timeout is %d minutes, should be 15 or less",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.sudo (benchmarks/cis/ubuntu_20_04/sudo_validation.rego): sudo timestamp_timeout is %v minutes, should be 15 or less",
         "props": [
          {
           "name": "label",

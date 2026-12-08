@@ -1,0 +1,22 @@
+# Variant spf_readable__defender_validation: first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego (root rule _spf_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _spf_deciding
+package boolean_rule_templates.spf_readable__defender_validation
+
+import rego.v1
+
+_spf_readable(d) if d.dns_unavailable
+
+_spf_readable(d) if {
+	_dns_known(d)
+	d.spf_present == false
+}
+
+_spf_readable(d) if {
+	_dns_known(d)
+	not d.spf_present == false
+	is_string(d.spf_record)
+	is_string(_spf_deciding(d))
+}
+
+_dns_known(d) if not d.dns_unavailable

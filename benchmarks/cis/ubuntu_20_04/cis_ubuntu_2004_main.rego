@@ -9,14 +9,14 @@
 #     checks: 0
 #     cited: 0
 #     expected: 163
-#     found: 408
+#     found: 430
 #     scope: directory
 #     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cis_ubuntu_20_04.main
 
 # Bridge: expose cis_ubuntu_20_04 under the /v1/data/<framework>/main/compliance_report

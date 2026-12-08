@@ -78,18 +78,18 @@ violations contains msg if {
 }
 
 # CIS 5.3.6: sudo authentication timeout must match the approved configuration.
-# An unset timestamp_timeout passes: sudo's default (5 minutes) is within the limit (decision 2026-10-19, as in
+# An unset timestamp_timeout passes: sudo's default (15 minutes per the benchmark; 5 in upstream sudo) is within the limit (decision 2026-10-19, as in
 # benchmarks/cis/debian_11/sudo_validation.rego). A value that is sent must be a number from 0 to 15.
 violations contains msg if {
 	is_number(input.sudo.timestamp_timeout)
 	input.sudo.timestamp_timeout > 15
-	msg := sprintf("CIS 5.3.6: sudo timestamp_timeout is %d minutes, should be 15 or less", [input.sudo.timestamp_timeout])
+	msg := sprintf("CIS 5.3.6: sudo timestamp_timeout is %v minutes, should be 15 or less", [input.sudo.timestamp_timeout])
 }
 
 violations contains msg if {
 	is_number(input.sudo.timestamp_timeout)
 	input.sudo.timestamp_timeout < 0
-	msg := "CIS 5.3.6: sudo timestamp_timeout is negative (0 is recommended for high security)"
+	msg := sprintf("CIS 5.3.6: sudo timestamp_timeout is %v; a negative value disables the timeout, should be 0 to 15", [input.sudo.timestamp_timeout])
 }
 
 violations contains msg if {

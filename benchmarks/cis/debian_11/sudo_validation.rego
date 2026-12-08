@@ -49,7 +49,7 @@ has_key(obj, k) if {
 	_ = obj[k]
 }
 
-# Missing evidence fails closed. timestamp_timeout is exempt: sudo's default (5 minutes) passes CIS 5.3.6 (decision 2026-10-19).
+# Missing evidence fails closed. timestamp_timeout is exempt: sudo's default (15 minutes per the benchmark; 5 in upstream sudo) passes CIS 5.3.6 (decision 2026-10-19).
 violations contains msg if {
 	some k in ["sudoers_mode"]
 	not has_key(object.get(input_doc, "sudo", {}), k)
@@ -92,13 +92,13 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.sudo.timestamp_timeout)
 	input.sudo.timestamp_timeout > 15
-	msg := sprintf("CIS 5.3.6: sudo timestamp_timeout is %d minutes, should be 15 or less", [input.sudo.timestamp_timeout])
+	msg := sprintf("CIS 5.3.6: sudo timestamp_timeout is %v minutes, should be 15 or less", [input.sudo.timestamp_timeout])
 }
 
 violations contains msg if {
 	is_number(input.sudo.timestamp_timeout)
 	input.sudo.timestamp_timeout < 0
-	msg := "CIS 5.3.6: sudo timestamp_timeout is negative (0 is recommended for high security)"
+	msg := sprintf("CIS 5.3.6: sudo timestamp_timeout is %v; a negative value disables the timeout, should be 0 to 15", [input.sudo.timestamp_timeout])
 }
 
 violations contains msg if {

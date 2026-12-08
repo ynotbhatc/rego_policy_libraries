@@ -17,6 +17,9 @@
 package cis_ubuntu_20_04.cron
 
 # CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 5.1: Configure time-based job schedulers
+#
+# Input contract (value bounds confirmed against the publisher's benchmark text, 2026-12). No new fields.
+#   cron.cron_allow_mode, cron.at_allow_mode  octal mode, 0640 or more restrictive (was 0600)
 
 import rego.v1
 
@@ -222,8 +225,8 @@ violations contains msg if {
 
 violations contains msg if {
 	input.cron.cron_allow_exists == true
-	not mode_within(input.cron.cron_allow_mode, "0600")
-	msg := sprintf("CIS 5.1.8: /etc/cron.allow has mode %s, should be 0600", [input.cron.cron_allow_mode])
+	not mode_within(input.cron.cron_allow_mode, "0640")
+	msg := sprintf("CIS 5.1.8: /etc/cron.allow has mode %s, should be 0640 or more restrictive", [input.cron.cron_allow_mode])
 }
 
 violations contains msg if {
@@ -245,8 +248,8 @@ violations contains msg if {
 
 violations contains msg if {
 	input.cron.at_allow_exists == true
-	not mode_within(input.cron.at_allow_mode, "0600")
-	msg := sprintf("CIS 5.1.9: /etc/at.allow has mode %s, should be 0600", [input.cron.at_allow_mode])
+	not mode_within(input.cron.at_allow_mode, "0640")
+	msg := sprintf("CIS 5.1.9: /etc/at.allow has mode %s, should be 0640 or more restrictive", [input.cron.at_allow_mode])
 }
 
 violations contains msg if {

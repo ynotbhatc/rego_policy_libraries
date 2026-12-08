@@ -2,7 +2,7 @@
  "version": "2.6.0",
  "oscal-version": "1.2.3",
  "frameworks": 234,
- "controls": 27647,
+ "controls": 27653,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -238,7 +238,7 @@
   {
    "framework": "cis_mysql",
    "file": "catalogs/cis_mysql.json",
-   "controls": 164,
+   "controls": 165,
    "modules": 1,
    "uuid": "826a3855-d7a2-5e77-9be4-79438adede8f"
   },
@@ -280,7 +280,7 @@
   {
    "framework": "cis_oracle",
    "file": "catalogs/cis_oracle.json",
-   "controls": 178,
+   "controls": 182,
    "modules": 1,
    "uuid": "cae41cc1-21d7-5aa4-a466-5e879f252907"
   },
@@ -350,7 +350,7 @@
   {
    "framework": "cis_saas",
    "file": "catalogs/cis_saas.json",
-   "controls": 257,
+   "controls": 258,
    "modules": 17,
    "uuid": "ea956cb6-ca26-53e4-814d-2ffb8f7c7d64"
   },

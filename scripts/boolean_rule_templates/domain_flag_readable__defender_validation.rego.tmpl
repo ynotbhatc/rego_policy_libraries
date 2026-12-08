@@ -1,0 +1,15 @@
+# Variant domain_flag_readable__defender_validation: first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego (root rule _domain_flag_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.domain_flag_readable__defender_validation
+
+import rego.v1
+
+_domain_flag_readable(d, _) if d.dns_unavailable
+
+_domain_flag_readable(d, flag) if {
+	_dns_known(d)
+	is_boolean(d[flag])
+}
+
+_dns_known(d) if not d.dns_unavailable

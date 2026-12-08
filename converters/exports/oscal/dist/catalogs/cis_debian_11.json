@@ -562,6 +562,11 @@
         "id": "cis_debian_11-CIS-4.1.2.1_stmt",
         "name": "statement",
         "prose": "max_log_file not configured in auditd.conf"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.1.2.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "max_log_file is %s, should be a whole number of megabytes"
        }
       ],
       "class": "security"
@@ -600,6 +605,16 @@
         "id": "cis_debian_11-CIS-4.1.2.2_obj.1",
         "name": "assessment-objective",
         "prose": "max_log_file_action set to ignore (no action on full logs)"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.1.2.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "max_log_file_action is %s, should be keep_logs"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.1.2.2_obj.3",
+        "name": "assessment-objective",
+        "prose": "max_log_file_action not configured in auditd.conf (the default rotates logs away), should be keep_logs"
        }
       ],
       "class": "security"
@@ -2096,7 +2111,7 @@
        {
         "id": "cis_debian_11-CIS-5.1.8_obj.3",
         "name": "assessment-objective",
-        "prose": "/etc/cron.allow has mode %s, should be 0600"
+        "prose": "/etc/cron.allow has mode %s, should be 0640 or more restrictive"
        }
       ],
       "class": "security"
@@ -2144,7 +2159,7 @@
        {
         "id": "cis_debian_11-CIS-5.1.9_obj.3",
         "name": "assessment-objective",
-        "prose": "/etc/at.allow has mode %s, should be 0600"
+        "prose": "/etc/at.allow has mode %s, should be 0640 or more restrictive"
        }
       ],
       "class": "security"
@@ -2294,7 +2309,7 @@
      },
      {
       "id": "cis_debian_11-CIS-6.1.6",
-      "title": "/etc/shadow has insecure permissions (mode: %s, expected: 0000/0400/0600)",
+      "title": "/etc/shadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)",
       "props": [
        {
         "name": "label",
@@ -2320,14 +2335,14 @@
        {
         "id": "cis_debian_11-CIS-6.1.6_stmt",
         "name": "statement",
-        "prose": "/etc/shadow has insecure permissions (mode: %s, expected: 0000/0400/0600)"
+        "prose": "/etc/shadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_debian_11-CIS-6.1.8",
-      "title": "/etc/gshadow has insecure permissions (mode: %s, expected: 0000/0400/0600)",
+      "title": "/etc/gshadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)",
       "props": [
        {
         "name": "label",
@@ -2353,7 +2368,7 @@
        {
         "id": "cis_debian_11-CIS-6.1.8_stmt",
         "name": "statement",
-        "prose": "/etc/gshadow has insecure permissions (mode: %s, expected: 0000/0400/0600)"
+        "prose": "/etc/gshadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)"
        }
       ],
       "class": "security"
@@ -3383,6 +3398,31 @@
        },
        {
         "id": "cis_debian_11-CIS-1.8.4_obj.2",
+        "name": "assessment-objective",
+        "prose": "GDM idle delay is %v, which disables the idle lock; should be 1 to 900 seconds"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.8.4_obj.3",
+        "name": "assessment-objective",
+        "prose": "GDM lock delay is %v seconds, should be 5 or less"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.8.4_obj.4",
+        "name": "assessment-objective",
+        "prose": "GDM lock delay is %v, not a valid delay; should be 0 to 5 seconds"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.8.4_obj.5",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gdm_lock_delay is not a number"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.8.4_obj.6",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gdm_lock_delay not collected"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.8.4_obj.7",
         "name": "assessment-objective",
         "prose": "evidence missing — initial_setup.gdm_idle_delay is not a number"
        }
@@ -5466,7 +5506,7 @@
      },
      {
       "id": "cis_debian_11-CIS-5.4.1.2",
-      "title": "Password complexity not configured (minclass or dcredit not set)",
+      "title": "Password complexity not configured (minclass below 2 and no negative dcredit/ucredit/lcredit/ocredit)",
       "props": [
        {
         "name": "label",
@@ -5492,7 +5532,17 @@
        {
         "id": "cis_debian_11-CIS-5.4.1.2_stmt",
         "name": "statement",
-        "prose": "Password complexity not configured (minclass or dcredit not set)"
+        "prose": "Password complexity not configured (minclass below 2 and no negative dcredit/ucredit/lcredit/ocredit)"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.4.1.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "pwquality %s is %d, a length credit; should be 0 or negative"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.4.1.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "pwquality %s is not a whole number (%s)"
        }
       ],
       "class": "security"
@@ -5535,15 +5585,25 @@
        {
         "id": "cis_debian_11-CIS-5.4.2_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing — pam.faillock_deny is not a number"
+        "prose": "Account lockout threshold is %v, which disables the lockout; should be 1 to 5"
        },
        {
         "id": "cis_debian_11-CIS-5.4.2_obj.3",
         "name": "assessment-objective",
-        "prose": "Account unlock time is %d seconds, should be 900 or more (or 0 for never)"
+        "prose": "evidence missing — pam.faillock_deny is not a number"
        },
        {
         "id": "cis_debian_11-CIS-5.4.2_obj.4",
+        "name": "assessment-objective",
+        "prose": "Account unlock time is %d seconds, should be 900 or more (or 0 for never)"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.4.2_obj.5",
+        "name": "assessment-objective",
+        "prose": "Account unlock time is %v, which is not a valid time; should be 900 or more (or 0 for never)"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.4.2_obj.6",
         "name": "assessment-objective",
         "prose": "evidence missing — pam.faillock_unlock_time is not a number"
        }
@@ -5583,7 +5643,7 @@
        {
         "id": "cis_debian_11-CIS-5.4.3_obj.1",
         "name": "assessment-objective",
-        "prose": "Password history remembers only %d passwords, should be 5 or more"
+        "prose": "Password history remembers only %d passwords, should be 24 or more"
        },
        {
         "id": "cis_debian_11-CIS-5.4.3_obj.2",
@@ -5697,6 +5757,11 @@
        {
         "id": "cis_debian_11-CIS-5.5.2_obj.1",
         "name": "assessment-objective",
+        "prose": "PASS_MAX_DAYS is %v, which disables password expiry; should be 1 to 365"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.5.2_obj.2",
+        "name": "assessment-objective",
         "prose": "evidence missing — pam.pass_max_days is not a number"
        }
       ],
@@ -5742,7 +5807,7 @@
      },
      {
       "id": "cis_debian_11-CIS-5.5.4",
-      "title": "INACTIVE is %d days, should be 30 or less",
+      "title": "INACTIVE is %d days, should be 45 or less",
       "props": [
        {
         "name": "label",
@@ -5768,7 +5833,7 @@
        {
         "id": "cis_debian_11-CIS-5.5.4_stmt",
         "name": "statement",
-        "prose": "INACTIVE is %d days, should be 30 or less"
+        "prose": "INACTIVE is %d days, should be 45 or less"
        },
        {
         "id": "cis_debian_11-CIS-5.5.4_obj.1",
@@ -5892,10 +5957,15 @@
        {
         "id": "cis_debian_11-CIS-5.5.x_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing — pam.tmout_value is not a number"
+        "prose": "TMOUT is %v, which disables the session timeout; should be 1 to 900"
        },
        {
         "id": "cis_debian_11-CIS-5.5.x_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — pam.tmout_value is not a number"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.5.x_obj.4",
         "name": "assessment-objective",
         "prose": "Default umask is %v, should be 027 or more restrictive"
        }
@@ -7310,6 +7380,11 @@
         "id": "cis_debian_11-CIS-5.2.14_obj.1",
         "name": "assessment-objective",
         "prose": "SSH banner is set to none"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.14_obj.2",
+        "name": "assessment-objective",
+        "prose": "SSH Banner is %s, should be the path of a banner file"
        }
       ],
       "class": "security"
@@ -7386,6 +7461,16 @@
         "id": "cis_debian_11-CIS-5.2.16_stmt",
         "name": "statement",
         "prose": "SSH MaxStartups is not configured"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.16_obj.1",
+        "name": "assessment-objective",
+        "prose": "SSH MaxStartups is %s, not a start:rate:full value; should be 10:30:60 or more restrictive"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.16_obj.2",
+        "name": "assessment-objective",
+        "prose": "SSH MaxStartups is %s, should be 10:30:60 or more restrictive"
        }
       ],
       "class": "security"
@@ -7510,6 +7595,26 @@
         "id": "cis_debian_11-CIS-5.2.19_obj.1",
         "name": "assessment-objective",
         "prose": "SSH ClientAliveCountMax is not configured"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.19_obj.2",
+        "name": "assessment-objective",
+        "prose": "SSH ClientAliveInterval is %s, not a time value; should be greater than 0"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.19_obj.3",
+        "name": "assessment-objective",
+        "prose": "SSH ClientAliveInterval is %s (0 disables the keepalive), should be greater than 0"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.19_obj.4",
+        "name": "assessment-objective",
+        "prose": "SSH ClientAliveCountMax is %s, not a whole number; should be greater than 0"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.19_obj.5",
+        "name": "assessment-objective",
+        "prose": "SSH ClientAliveCountMax is %s (0 never ends an unresponsive session), should be greater than 0"
        }
       ],
       "class": "security"
@@ -7903,7 +8008,7 @@
      },
      {
       "id": "cis_debian_11-CIS-5.3.6",
-      "title": "sudo timestamp_timeout is %d minutes, should be 15 or less",
+      "title": "sudo timestamp_timeout is %v minutes, should be 15 or less",
       "props": [
        {
         "name": "label",
@@ -7929,12 +8034,12 @@
        {
         "id": "cis_debian_11-CIS-5.3.6_stmt",
         "name": "statement",
-        "prose": "sudo timestamp_timeout is %d minutes, should be 15 or less"
+        "prose": "sudo timestamp_timeout is %v minutes, should be 15 or less"
        },
        {
         "id": "cis_debian_11-CIS-5.3.6_obj.1",
         "name": "assessment-objective",
-        "prose": "sudo timestamp_timeout is negative (0 is recommended for high security)"
+        "prose": "sudo timestamp_timeout is %v; a negative value disables the timeout, should be 0 to 15"
        },
        {
         "id": "cis_debian_11-CIS-5.3.6_obj.2",

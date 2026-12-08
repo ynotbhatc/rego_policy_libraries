@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [database, mysql]
 #   coverage:
-#     checks: 170
+#     checks: 172
 #     cited: 156
 #     expected: 156
 #     found: 156
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cis.mysql_8
 
 import rego.v1
@@ -24,6 +24,31 @@ import rego.v1
 # CIS MySQL 8.0 Benchmark v1.2.0
 # This policy implements the CIS benchmarks for MySQL 8.0 Community and Enterprise Server
 # Reference: https://www.cisecurity.org/benchmark/mysql
+#
+# Numbering: the recommendation ids in this module are the module's own and do not follow the numbering of
+# CIS Oracle MySQL Enterprise Edition 8.0 Benchmark v1.5.0. The thresholds and value checks were reviewed
+# against the v1.5.0 text on 2026-12-07; where a rule enforces a v1.5.0 value the comment above it cites the
+# v1.5.0 recommendation ("v1.5.0 7.5"). The ids were not renumbered.
+#
+# Input contract (fields whose meaning the 2026-12-07 review fixed; every other field is read as named in
+# the rule that uses it). Missing, null or wrongly typed evidence is a finding.
+#   mysql.config.default_password_lifetime, .password_lifetime, mysql.config.password_expiration
+#                                        number of days, 1..365 (0 = never expires, fails)
+#   mysql.config.validate_password_length  number, at least 14
+#   mysql.config.validate_password_policy  "STRONG"
+#   mysql.config.validate_password_dictionary_file  non-empty string (path)
+#   mysql.config.log_error_verbosity       number, exactly 2
+#   mysql.config.secure_file_priv          non-empty string: a path, or the string "NULL" (import/export off)
+#   mysql.config.tls_version               comma separated string; every entry TLSv1.2 or TLSv1.3
+#   mysql.config.connection_control_failed_connections_threshold  number, at least 5        (new)
+#   mysql.config.connection_control_min_connection_delay          number of ms, >= 60000    (new)
+#   mysql.config.connection_control_max_connection_delay          number of ms, >= 1920000  (new)
+#   mysql.users[].failed_login_attempts    number, at least 12 (the account's FAILED_LOGIN_ATTEMPTS) (new)
+#   mysql.users[].password_lock_time       number of DAYS >= 1, or the string "UNBOUNDED"            (new)
+#   mysql.users[].password_lifetime        null (the account follows the global value) or number 1..365
+#   mysql.environment.mysql_pwd_set        boolean; only false passes
+#   mysql.file_permissions.<name>.mode     octal string ("640", "0640"); passes when it grants nothing
+#                                          beyond the limit of the rule
 
 # Main compliance evaluation
 default compliant := false
@@ -98,6 +123,39 @@ compliance_report := {
 	},
 }
 
+# Parse an octal permission string ("640", "0640", "0o640") to an integer; undefined if not octal.
+# A number is not accepted: 600 as a JSON number does not say whether it is octal or decimal.
+_octal(s) := n if {
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
+	regex.match(`^[0-7]{1,4}$`, t)
+	p := concat("", [substring("0000", 0, 4 - count(t)), t])
+	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
+	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
+}
+
+# true when mode grants nothing beyond max (both octal strings); an unparsable mode is undefined, so it fails.
+_mode_within(mode, max) if bits.and(_octal(mode), bits.and(bits.negate(_octal(max)), 4095)) == 0
+
+_owned_within(perms, owner, group, max) if {
+	perms.owner == owner
+	perms.group == group
+	_mode_within(perms.mode, max)
+}
+
+# A configured value: a string with something in it. null, a number or "" is not evidence of a setting.
+_nonempty_string(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+# A password lifetime in days that expires within a year. 0 means "never expires" and fails (v1.5.0 2.7, 7.4).
+_lifetime_days_ok(v) if {
+	is_number(v)
+	v > 0
+	v <= 365
+}
+
 # Section 1: Installation and Planning
 installation_violations := [v |
 	arrays := [
@@ -131,9 +189,8 @@ mysql_history_disabled if {
 	input.mysql.config.disable_mysql_history == true
 }
 
-mysql_pwd_not_used if {
-	not input.mysql.environment.mysql_pwd_set
-}
+# Only the boolean false passes: `not input...mysql_pwd_set` passed when the fact was never collected.
+mysql_pwd_not_used if input.mysql.environment.mysql_pwd_set == false
 
 interactive_login_disabled if {
 	shell := input.mysql.user_account.shell
@@ -156,6 +213,8 @@ logs_on_non_system_partitions if {
 	general_log_file := input.mysql.config.general_log_file
 	slow_query_log_file := input.mysql.config.slow_query_log_file
 
+	is_string(general_log_file)
+	is_string(slow_query_log_file)
 	startswith(log_bin, "/")
 	not startswith(log_bin, "/var")
 	not startswith(log_bin, "/usr")
@@ -180,9 +239,9 @@ mysql_configuration_violations := [v |
 		["2.12: checked condition — 'sql_mode' Contains 'NO_AUTO_VALUE_ON_ZERO'" | not no_auto_value_on_zero],
 		["2.13: Password Complexity must be In Place" | not password_complexity_enabled],
 		["2.14: Password Reuse must be limited to named principals" | not password_reuse_limited],
-		["2.15: Password Expiration must be at most 90 Days" | not password_expiration_90_days],
-		["2.16: 'default_password_lifetime' must be at most 90" | not default_password_lifetime_90],
-		["2.17: 'validate_password_length' must be explicitly configured" | not password_length_configured],
+		["2.15: Password Expiration must be set and at most 365 Days" | not password_expiration_365_days],
+		["2.16: 'default_password_lifetime' must be 1 to 365" | not default_password_lifetime_365],
+		["2.17: 'validate_password_length' must be 14 or more" | not password_length_configured],
 		["2.18: 'validate_password_mixed_case_count' must be explicitly configured" | not mixed_case_count_configured],
 		["2.19: 'validate_password_number_count' must be explicitly configured" | not number_count_configured],
 		["2.20: 'validate_password_special_char_count' must be explicitly configured" | not special_char_count_configured],
@@ -209,11 +268,9 @@ symbolic_links_disabled if {
 	input.mysql.config.symbolic_links == "OFF"
 }
 
-secure_file_priv_set if {
-	secure_file_priv := input.mysql.config.secure_file_priv
-	secure_file_priv != ""
-	secure_file_priv != "NULL"
-}
+# v1.5.0 4.8: a path, or NULL (import and export disabled entirely), passes; only the empty string fails.
+# The string "NULL" used to fail. A JSON null is missing evidence, not the server value NULL.
+secure_file_priv_set if _nonempty_string(input.mysql.config.secure_file_priv)
 
 strict_trans_tables_enabled if {
 	sql_mode := input.mysql.config.sql_mode
@@ -245,8 +302,9 @@ no_auto_value_on_zero if {
 	contains(sql_mode, "NO_AUTO_VALUE_ON_ZERO")
 }
 
+# v1.5.0 7.5: the policy must be STRONG (MEDIUM, the server default, has no dictionary check).
 password_complexity_enabled if {
-	input.mysql.config.validate_password_policy in ["MEDIUM", "STRONG"]
+	input.mysql.config.validate_password_policy == "STRONG"
 }
 
 password_reuse_limited if {
@@ -254,21 +312,15 @@ password_reuse_limited if {
 	input.mysql.config.password_history >= 5
 }
 
-password_expiration_90_days if {
-	is_number(input.mysql.config.password_expiration)
-	input.mysql.config.password_expiration <= 90
-	input.mysql.config.password_expiration > 0
-}
+# v1.5.0 2.7 / 7.4: not 0 and at most 365 days (was 90).
+password_expiration_365_days if _lifetime_days_ok(input.mysql.config.password_expiration)
 
-default_password_lifetime_90 if {
-	is_number(input.mysql.config.default_password_lifetime)
-	input.mysql.config.default_password_lifetime <= 90
-	input.mysql.config.default_password_lifetime > 0
-}
+default_password_lifetime_365 if _lifetime_days_ok(input.mysql.config.default_password_lifetime)
 
+# v1.5.0 7.5: 14 or more (was 8, the server default).
 password_length_configured if {
 	is_number(input.mysql.config.validate_password_length)
-	input.mysql.config.validate_password_length >= 8
+	input.mysql.config.validate_password_length >= 14
 }
 
 mixed_case_count_configured if {
@@ -317,89 +369,37 @@ filesystem_permissions_violations := [v |
 	v := arrays[_][_]
 ]
 
-datadir_permissions_correct if {
-	perms := input.mysql.file_permissions.datadir
-	perms.owner == "mysql"
-	perms.group == "mysql"
-	perms.mode == "750"
-}
+# v1.5.0 3.1: 750, mysql:mysql.
+datadir_permissions_correct if _owned_within(input.mysql.file_permissions.datadir, "mysql", "mysql", "750")
 
-log_bin_permissions_correct if {
-	perms := input.mysql.file_permissions.log_bin_basename
-	perms.owner == "mysql"
-	perms.group == "mysql"
-	perms.mode == "660"
-}
+# v1.5.0 3.2: nothing beyond 660.
+log_bin_permissions_correct if _owned_within(input.mysql.file_permissions.log_bin_basename, "mysql", "mysql", "660")
 
-log_error_permissions_correct if {
-	perms := input.mysql.file_permissions.log_error
-	perms.owner == "mysql"
-	perms.group == "mysql"
-	perms.mode == "660"
-}
+# v1.5.0 3.3: owner read/write only, 600 (was 660).
+log_error_permissions_correct if _owned_within(input.mysql.file_permissions.log_error, "mysql", "mysql", "600")
 
-slow_query_log_permissions_correct if {
-	perms := input.mysql.file_permissions.slow_query_log
-	perms.owner == "mysql"
-	perms.group == "mysql"
-	perms.mode == "660"
-}
+# v1.5.0 3.4: nothing beyond 660.
+slow_query_log_permissions_correct if _owned_within(input.mysql.file_permissions.slow_query_log, "mysql", "mysql", "660")
 
-relay_log_permissions_correct if {
-	perms := input.mysql.file_permissions.relay_log_basename
-	perms.owner == "mysql"
-	perms.group == "mysql"
-	perms.mode == "660"
-}
+# v1.5.0 3.5: nothing beyond 660.
+relay_log_permissions_correct if _owned_within(input.mysql.file_permissions.relay_log_basename, "mysql", "mysql", "660")
 
-general_log_permissions_correct if {
-	perms := input.mysql.file_permissions.general_log_file
-	perms.owner == "mysql"
-	perms.group == "mysql"
-	perms.mode == "660"
-}
+# v1.5.0 3.6: owner read/write only, 600 (was 660).
+general_log_permissions_correct if _owned_within(input.mysql.file_permissions.general_log_file, "mysql", "mysql", "600")
 
-ssl_key_permissions_correct if {
-	perms := input.mysql.file_permissions.ssl_key
-	perms.owner == "mysql"
-	perms.group == "mysql"
-	perms.mode == "600"
-}
+# v1.5.0 3.7: owner read only, 400 (was 600).
+ssl_key_permissions_correct if _owned_within(input.mysql.file_permissions.ssl_key, "mysql", "mysql", "400")
 
-ssl_cert_permissions_correct if {
-	perms := input.mysql.file_permissions.ssl_cert
-	perms.owner == "mysql"
-	perms.group == "mysql"
-	perms.mode == "644"
-}
+ssl_cert_permissions_correct if _owned_within(input.mysql.file_permissions.ssl_cert, "mysql", "mysql", "644")
 
-plugin_dir_permissions_correct if {
-	perms := input.mysql.file_permissions.plugin_dir
-	perms.owner == "mysql"
-	perms.group == "mysql"
-	perms.mode == "755"
-}
+# v1.5.0 3.8: 550 or 554, never writable (was 755).
+plugin_dir_permissions_correct if _owned_within(input.mysql.file_permissions.plugin_dir, "mysql", "mysql", "554")
 
-mysql_dir_permissions_correct if {
-	perms := input.mysql.file_permissions.mysql_dir
-	perms.owner == "mysql"
-	perms.group == "mysql"
-	perms.mode == "755"
-}
+mysql_dir_permissions_correct if _owned_within(input.mysql.file_permissions.mysql_dir, "mysql", "mysql", "755")
 
-mysql_binary_permissions_correct if {
-	perms := input.mysql.file_permissions.mysql_binary
-	perms.owner == "root"
-	perms.group == "mysql"
-	perms.mode == "755"
-}
+mysql_binary_permissions_correct if _owned_within(input.mysql.file_permissions.mysql_binary, "root", "mysql", "755")
 
-mysqld_binary_permissions_correct if {
-	perms := input.mysql.file_permissions.mysqld_binary
-	perms.owner == "root"
-	perms.group == "mysql"
-	perms.mode == "755"
-}
+mysqld_binary_permissions_correct if _owned_within(input.mysql.file_permissions.mysqld_binary, "root", "mysql", "755")
 
 # Section 4: General
 general_violations := [v |
@@ -418,7 +418,7 @@ general_violations := [v |
 		["4.12: 'automatic_sp_privileges' must be turned off" | not automatic_sp_privileges_disabled],
 		["4.13: checked condition — SQL_MODE Contains 'STRICT_TRANS_TABLES'" | not sql_mode_strict_trans_tables],
 		["4.14: 'log-raw' must be turned off" | not log_raw_disabled],
-		["4.15: 'password_lifetime' must be at most 90" | not password_lifetime_90],
+		["4.15: 'password_lifetime' must be 1 to 365" | not password_lifetime_365],
 		["4.16: 'password_reuse_interval' must be at least 365" | not password_reuse_interval_365],
 		["4.17: 'password_require_current' must be turned on" | not password_require_current_enabled],
 		["4.18: required value of 'default_table_encryption' is 'ON'" | not default_table_encryption_on],
@@ -480,8 +480,9 @@ mysql_sandbox_enabled if {
 	input.mysql.config.sandbox_mode == "ON"
 }
 
+# v1.5.0 4.3 names the value OFF; "FALSE" is kept for collectors that already send it.
 allow_suspicious_udfs_disabled if {
-	input.mysql.config.allow_suspicious_udfs == "FALSE"
+	input.mysql.config.allow_suspicious_udfs in {"OFF", "FALSE"}
 }
 
 automatic_sp_privileges_disabled if {
@@ -497,10 +498,8 @@ log_raw_disabled if {
 	input.mysql.config.log_raw == "OFF"
 }
 
-password_lifetime_90 if {
-	is_number(input.mysql.config.password_lifetime)
-	input.mysql.config.password_lifetime <= 90
-}
+# v1.5.0 2.7: at most 365 days (was 90), and 0 (never expires) used to pass.
+password_lifetime_365 if _lifetime_days_ok(input.mysql.config.password_lifetime)
 
 password_reuse_interval_365 if {
 	is_number(input.mysql.config.password_reuse_interval)
@@ -683,9 +682,16 @@ no_duplicate_users if {
 	count(user_host_pairs) == count(unique_pairs)
 }
 
+# v1.5.0 2.7: an account lifetime of 0 (never expires) or above 365 days fails; null follows the global value,
+# which 2.16 checks. A row without the field, or with a string in it, used to pass.
+_user_lifetime_ok(u) if u.password_lifetime == null
+
+_user_lifetime_ok(u) if _lifetime_days_ok(u.password_lifetime)
+
 password_expiration_set if {
 	users := input.mysql.users
-	users_no_expiration := [u | u := users[_]; u.password_lifetime == 0]
+	is_array(users)
+	users_no_expiration := [u | some u in users; not _user_lifetime_ok(u)]
 	count(users_no_expiration) == 0
 }
 
@@ -709,7 +715,7 @@ auditing_logging_violations := [v |
 	arrays := [
 		["6.1: 'log_error' must be Not Empty" | not log_error_configured],
 		["6.2: Log Files must be Stored on a Non-System Partition" | not log_files_non_system_partition],
-		["6.3: 'log_error_verbosity' must not be '1'" | not log_error_verbosity_adequate],
+		["6.3: 'log_error_verbosity' must be 2" | not log_error_verbosity_adequate],
 		["6.4: required value of 'log_warnings' is '2'" | not log_warnings_level_2],
 		["6.5: required value of 'log_raw' is 'OFF'" | not log_raw_off],
 		["6.6: required value of audit_log_policy is log logins" | not audit_log_policy_logins],
@@ -735,10 +741,11 @@ auditing_logging_violations := [v |
 	v := arrays[_][_]
 ]
 
+# v1.5.0 6.1: a path to a file, not the stderr default. null used to pass.
 log_error_configured if {
 	log_error := input.mysql.config.log_error
-	log_error != ""
-	log_error != "stderr"
+	_nonempty_string(log_error)
+	not log_error in {"stderr", "./stderr.err", "stderr.err"}
 }
 
 log_files_non_system_partition if {
@@ -746,14 +753,18 @@ log_files_non_system_partition if {
 	general_log_file := input.mysql.config.general_log_file
 	slow_query_log_file := input.mysql.config.slow_query_log_file
 
+	_nonempty_string(log_error)
+	_nonempty_string(general_log_file)
+	_nonempty_string(slow_query_log_file)
 	not startswith(log_error, "/var")
 	not startswith(general_log_file, "/var")
 	not startswith(slow_query_log_file, "/var")
 }
 
+# v1.5.0 6.3: exactly 2 (errors and warnings); 3 used to pass.
 log_error_verbosity_adequate if {
 	is_number(input.mysql.config.log_error_verbosity)
-	input.mysql.config.log_error_verbosity >= 2
+	input.mysql.config.log_error_verbosity == 2
 }
 
 log_warnings_level_2 if {
@@ -770,7 +781,8 @@ audit_log_policy_logins if {
 }
 
 audit_log_connection_policy_set if {
-	input.mysql.config.audit_log_connection_policy != "NONE"
+	_nonempty_string(input.mysql.config.audit_log_connection_policy)
+	upper(input.mysql.config.audit_log_connection_policy) != "NONE"
 }
 
 audit_log_exclude_accounts_configured if {
@@ -799,6 +811,9 @@ log_files_not_tmp if {
 	general_log_file := input.mysql.config.general_log_file
 	slow_query_log_file := input.mysql.config.slow_query_log_file
 
+	_nonempty_string(log_error)
+	_nonempty_string(general_log_file)
+	_nonempty_string(slow_query_log_file)
 	not startswith(log_error, "/tmp")
 	not startswith(general_log_file, "/tmp")
 	not startswith(slow_query_log_file, "/tmp")
@@ -806,6 +821,7 @@ log_files_not_tmp if {
 
 general_log_file_non_default if {
 	general_log_file := input.mysql.config.general_log_file
+	_nonempty_string(general_log_file)
 	not endswith(general_log_file, "general.log")
 }
 
@@ -817,10 +833,7 @@ slow_query_log_enabled if {
 	input.mysql.config.slow_query_log == "ON"
 }
 
-slow_query_log_file_set if {
-	slow_query_log_file := input.mysql.config.slow_query_log_file
-	slow_query_log_file != ""
-}
+slow_query_log_file_set if _nonempty_string(input.mysql.config.slow_query_log_file)
 
 long_query_time_10 if {
 	is_number(input.mysql.config.long_query_time)
@@ -835,8 +848,10 @@ log_throttle_queries_disabled if {
 	input.mysql.config.log_throttle_queries_not_using_indexes == 0
 }
 
+# log_bin arrives as the binary log base path (see 1.8) or as the server's ON; OFF, "0", "" and null are not enabled.
 binary_logging_enabled if {
-	input.mysql.config.log_bin != ""
+	_nonempty_string(input.mysql.config.log_bin)
+	not upper(trim_space(input.mysql.config.log_bin)) in {"OFF", "0", "NULL"}
 }
 
 binlog_format_row if {
@@ -893,10 +908,11 @@ password_validation_plugin_active if {
 	count(validation_plugins) > 0
 }
 
+# v1.5.0 7.5: policy STRONG and length 14 or more (was MEDIUM or STRONG, and 8).
 password_complexity_configured if {
-	input.mysql.config.validate_password_policy in ["MEDIUM", "STRONG"]
+	input.mysql.config.validate_password_policy == "STRONG"
 	is_number(input.mysql.config.validate_password_length)
-	input.mysql.config.validate_password_length >= 8
+	input.mysql.config.validate_password_length >= 14
 	is_number(input.mysql.config.validate_password_mixed_case_count)
 	input.mysql.config.validate_password_mixed_case_count >= 1
 	is_number(input.mysql.config.validate_password_number_count)
@@ -907,7 +923,7 @@ password_complexity_configured if {
 
 password_policy_enforced if {
 	input.mysql.config.validate_password_check_user_name == "ON"
-	input.mysql.config.validate_password_dictionary_file != ""
+	_nonempty_string(input.mysql.config.validate_password_dictionary_file)
 }
 
 password_reuse_limited_auth if {
@@ -917,11 +933,8 @@ password_reuse_limited_auth if {
 	input.mysql.config.password_reuse_interval >= 365
 }
 
-password_expiration_enforced if {
-	is_number(input.mysql.config.default_password_lifetime)
-	input.mysql.config.default_password_lifetime <= 90
-	input.mysql.config.default_password_lifetime > 0
-}
+# v1.5.0 7.4: not 0 and at most 365 days (was 90).
+password_expiration_enforced if _lifetime_days_ok(input.mysql.config.default_password_lifetime)
 
 passwords_not_in_history if {
 	history_length := input.mysql.config.password_history
@@ -955,15 +968,38 @@ default_roles_set if {
 
 password_lifetime_set if {
 	users := input.mysql.users
-	users_no_lifetime := [u | u := users[_]; u.password_lifetime == 0; u.user != "root"]
+	is_array(users)
+	users_no_lifetime := [u | some u in users; not _user_lifetime_ok(u); not u.user == "root"]
 	count(users_no_lifetime) == 0
 }
 
+# v1.5.0 2.18 (last audit step): failed-login tracking is an attribute of each account, not a server variable,
+# so it is read from every mysql.users row. The benchmark fails an account whose FAILED_LOGIN_ATTEMPTS is below
+# 12 (0 or NULL = no tracking). MySQL only locks when PASSWORD_LOCK_TIME is also non-zero; its unit is DAYS
+# (or UNBOUNDED), so the old `password_lock_time >= 3600` could not be met by a sane setting.
+# The rule used to read mysql.config.failed_login_attempts (at most 5) and mysql.config.password_lock_time.
+_account_locking_ok(u) if {
+	is_number(u.failed_login_attempts)
+	u.failed_login_attempts >= 12
+	_lock_time_set(u.password_lock_time)
+}
+
+_lock_time_set(v) if {
+	is_number(v)
+	v >= 1
+}
+
+_lock_time_set(v) if {
+	is_string(v)
+	upper(trim_space(v)) == "UNBOUNDED"
+}
+
 account_locking_configured if {
-	is_number(input.mysql.config.failed_login_attempts)
-	input.mysql.config.failed_login_attempts <= 5
-	is_number(input.mysql.config.password_lock_time)
-	input.mysql.config.password_lock_time >= 3600
+	users := input.mysql.users
+	is_array(users)
+	count(users) > 0
+	unlocked := [u | some u in users; not _account_locking_ok(u)]
+	count(unlocked) == 0
 }
 
 default_authentication_plugin_set if {
@@ -983,10 +1019,19 @@ caching_sha2_plugin_used if {
 	count(caching_sha2_plugins) > 0
 }
 
+# v1.5.0 2.18: both plugins active, and the delay settings at or above the benchmark values. Below 5 failed
+# connections, below 60000 ms minimum delay, or a maximum delay of 0 or below 1920000 ms is a fail.
 connection_control_plugin_active if {
 	plugins := input.mysql.plugins
 	connection_control_plugins := [p | p := plugins[_]; startswith(p.name, "CONNECTION_CONTROL"); p.status == "ACTIVE"]
 	count(connection_control_plugins) >= 2
+	cfg := input.mysql.config
+	is_number(cfg.connection_control_failed_connections_threshold)
+	cfg.connection_control_failed_connections_threshold >= 5
+	is_number(cfg.connection_control_min_connection_delay)
+	cfg.connection_control_min_connection_delay >= 60000
+	is_number(cfg.connection_control_max_connection_delay)
+	cfg.connection_control_max_connection_delay >= 1920000
 }
 
 # Section 8: Network
@@ -1010,14 +1055,15 @@ network_violations := [v |
 	v := arrays[_][_]
 ]
 
+# null (not collected) used to pass both checks, and so did the port as the string "3306".
 bind_address_specific if {
 	bind_address := input.mysql.config.bind_address
-	bind_address != "0.0.0.0"
-	bind_address != "::"
-	bind_address != "*"
+	_nonempty_string(bind_address)
+	not trim_space(bind_address) in {"0.0.0.0", "::", "*"}
 }
 
 port_non_default if {
+	is_number(input.mysql.config.port)
 	input.mysql.config.port != 3306
 }
 
@@ -1028,9 +1074,9 @@ skip_name_resolve_enabled if {
 }
 
 ssl_configured_enabled if {
-	input.mysql.config.ssl_cert != ""
-	input.mysql.config.ssl_key != ""
-	input.mysql.config.ssl_ca != ""
+	_nonempty_string(input.mysql.config.ssl_cert)
+	_nonempty_string(input.mysql.config.ssl_key)
+	_nonempty_string(input.mysql.config.ssl_ca)
 	input.mysql.ssl.enabled == true
 }
 
@@ -1058,16 +1104,23 @@ require_secure_transport_enabled if {
 	input.mysql.config.require_secure_transport == "ON"
 }
 
+# v1.5.0 2.15: a list that includes TLSv1 or TLSv1.1 fails. The rule used to pass as soon as one accepted
+# version was secure, so "TLSv1.1,TLSv1.2" passed.
 tls_version_secure if {
 	tls_version := input.mysql.config.tls_version
-	secure_versions := ["TLSv1.2", "TLSv1.3"]
-	supported_versions := [trim_space(t) | some t in split(tls_version, ",")]
-	secure_version_found := [v | v := supported_versions[_]; v in secure_versions]
-	count(secure_version_found) > 0
+	is_string(tls_version)
+	supported_versions := [trim_space(t) | some t in split(tls_version, ","); trim_space(t) != ""]
+	count(supported_versions) > 0
+	every v in supported_versions {
+		v in {"TLSv1.2", "TLSv1.3"}
+	}
 }
 
 ssl_cipher_secure if {
 	ssl_cipher := input.mysql.config.ssl_cipher
+
+	# an empty or uncollected list means the server defaults, which is not a restricted list
+	_nonempty_string(ssl_cipher)
 
 	# checked condition — no weak ciphers
 	not contains(ssl_cipher, "DES")
@@ -1122,8 +1175,8 @@ replication_violations := [v |
 replication_traffic_secured if {
 	replication := input.mysql.replication
 	replication.ssl_enabled == true
-	replication.ssl_cert != ""
-	replication.ssl_key != ""
+	_nonempty_string(replication.ssl_cert)
+	_nonempty_string(replication.ssl_key)
 }
 
 master_ssl_verify_server_cert_on if {
@@ -1143,7 +1196,7 @@ master_ssl_ca_set if {
 
 master_ssl_ca_set if {
 	input.mysql.replication.is_slave
-	input.mysql.config.master_ssl_ca != ""
+	_nonempty_string(input.mysql.config.master_ssl_ca)
 }
 
 master_ssl_capath_set if {
@@ -1153,7 +1206,7 @@ master_ssl_capath_set if {
 
 master_ssl_capath_set if {
 	input.mysql.replication.is_slave
-	input.mysql.config.master_ssl_capath != ""
+	_nonempty_string(input.mysql.config.master_ssl_capath)
 }
 
 master_ssl_cert_set if {
@@ -1163,7 +1216,7 @@ master_ssl_cert_set if {
 
 master_ssl_cert_set if {
 	input.mysql.replication.is_slave
-	input.mysql.config.master_ssl_cert != ""
+	_nonempty_string(input.mysql.config.master_ssl_cert)
 }
 
 master_ssl_key_set if {
@@ -1173,7 +1226,7 @@ master_ssl_key_set if {
 
 master_ssl_key_set if {
 	input.mysql.replication.is_slave
-	input.mysql.config.master_ssl_key != ""
+	_nonempty_string(input.mysql.config.master_ssl_key)
 }
 
 master_ssl_crl_set if {
@@ -1183,7 +1236,7 @@ master_ssl_crl_set if {
 
 master_ssl_crl_set if {
 	input.mysql.replication.is_slave
-	input.mysql.config.master_ssl_crl != ""
+	_nonempty_string(input.mysql.config.master_ssl_crl)
 }
 
 master_ssl_crlpath_set if {
@@ -1193,7 +1246,7 @@ master_ssl_crlpath_set if {
 
 master_ssl_crlpath_set if {
 	input.mysql.replication.is_slave
-	input.mysql.config.master_ssl_crlpath != ""
+	_nonempty_string(input.mysql.config.master_ssl_crlpath)
 }
 
 slave_ssl_verify_server_cert_on if {
@@ -1353,6 +1406,33 @@ mysql_row_evidence_violations contains sprintf("1.6: evidence missing — mysql.
 	some i, r in _rows(["mysql", "user_profiles"])
 	is_object(r)
 	_row_problem(object.get(r, "content", null), "string")
+}
+
+# A collection that is present but is not a list (null, a string, an object) iterates as empty, so every check
+# that counts offending rows in it used to pass. It is a finding under the first recommendation that reads it.
+_mysql_collections := [
+	[["mysql", "users"], "2.21"],
+	[["mysql", "plugins"], "6.24"],
+	[["mysql", "databases"], "4.2"],
+	[["mysql", "database_grants"], "5.9"],
+	[["mysql", "database_privileges", "mysql_db"], "1.7"],
+	[["mysql", "user_profiles"], "1.6"],
+	[["mysql", "replication", "users"], "9.10"],
+]
+
+mysql_row_evidence_violations contains sprintf("%s: evidence invalid — %s is not a list (got %s)", [id, concat(".", path), type_name(v)]) if {
+	some [path, id] in _mysql_collections
+	v := object.get(input, path, "__absent__")
+	v != "__absent__"
+	not is_array(v)
+}
+
+# 7.12 reads the two account-locking attributes from every user row.
+mysql_row_evidence_violations contains sprintf("7.12: evidence missing — mysql.users[%d].%s not collected", [i, field]) if {
+	some i, u in _rows(["mysql", "users"])
+	is_object(u)
+	some field in ["failed_login_attempts", "password_lock_time"]
+	object.get(u, field, null) == null
 }
 
 # Why a skip flag did not pass (audit 2026-11-28 M1): missing or wrongly typed evidence is named, so a

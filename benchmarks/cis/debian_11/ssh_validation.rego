@@ -6,17 +6,25 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 38
+#     checks: 45
 #     cited: 23
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cis_debian_11.ssh
 
 # DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 — applied to Debian 11 (provenance: see README) - Section 5.2: Configure SSH Server
+#
+# Input contract (value bounds confirmed against the publisher's benchmark text, 2026-12). No new fields: every
+# value is read from ssh.sshd_config_raw (active lines before the first Match block, first occurrence wins).
+#   PermitRootLogin      no (any other value, or unset, fails)
+#   MaxStartups          start:rate:full with start <= 10, rate <= 30, full <= 60 (a single number n is n:30:n)
+#   ClientAliveInterval  a time value greater than 0;  ClientAliveCountMax  a whole number greater than 0
+#   LoginGraceTime       1 to 60 seconds;  MaxAuthTries  4 or less;  MaxSessions  10 or less
+#   Banner               the absolute path of a banner file
 
 import rego.v1
 
@@ -179,9 +187,9 @@ config_violations contains msg if {
 	msg := "CIS 5.2.6: SSH UsePAM is disabled"
 }
 
-# CIS 5.2.7: SSH root login must be turned off
+# CIS 5.2.7: SSH root login must be turned off: only `no` passes (key-only and forced-command root logins are still root logins)
 config_violations contains msg if {
-	not dir_in("PermitRootLogin", {"no", "prohibit-password", "without-password", "forced-commands-only"})
+	not dir_in("PermitRootLogin", {"no"})
 	msg := "CIS 5.2.7: SSH root login is not disabled"
 }
 
@@ -232,6 +240,14 @@ config_violations contains msg if {
 	msg := "CIS 5.2.14: SSH banner is set to none"
 }
 
+# the banner must name a file: any value that is not an absolute path (and is not "none", reported above) fails
+config_violations contains msg if {
+	v := directive("Banner")
+	v != "none"
+	not startswith(v, "/")
+	msg := sprintf("CIS 5.2.14: SSH Banner is %s, should be the path of a banner file", [v])
+}
+
 # CIS 5.2.15: required value of SSH MaxAuthTries is 4 or less (sshd default is 6, so unset fails)
 config_violations contains msg if {
 	v := directive("MaxAuthTries")
@@ -255,6 +271,34 @@ config_violations contains msg if {
 config_violations contains msg if {
 	not directive("MaxStartups")
 	msg := "CIS 5.2.16: SSH MaxStartups is not configured"
+}
+
+# MaxStartups as [start, rate, full]. sshd also takes a single number n, which sets start and full to n and
+# leaves the rate at its default of 30. Anything else (text, negative numbers, two fields) is undefined.
+maxstartups_parts(v) := [to_number(m[1]), to_number(m[2]), to_number(m[3])] if {
+	m := regex.find_all_string_submatch_n(`^(\d+):(\d+):(\d+)$`, v, 1)[0]
+}
+
+maxstartups_parts(v) := [to_number(m[1]), 30, to_number(m[1])] if {
+	m := regex.find_all_string_submatch_n(`^(\d+)$`, v, 1)[0]
+}
+
+maxstartups_limits := [10, 30, 60]
+
+# CIS 5.2.16: required value of SSH MaxStartups is 10:30:60 or more restrictive (each field at or below its limit)
+config_violations contains msg if {
+	v := directive("MaxStartups")
+	not maxstartups_parts(v)
+	msg := sprintf("CIS 5.2.16: SSH MaxStartups is %s, not a start:rate:full value; should be 10:30:60 or more restrictive", [v])
+}
+
+config_violations contains msg if {
+	v := directive("MaxStartups")
+	parts := maxstartups_parts(v)
+	some i, limit in maxstartups_limits
+	is_number(parts[i])
+	parts[i] > limit
+	msg := sprintf("CIS 5.2.16: SSH MaxStartups is %s, should be 10:30:60 or more restrictive", [v])
 }
 
 # CIS 5.2.17: required value of SSH MaxSessions is 10 or less (sshd default is 10)
@@ -306,8 +350,39 @@ config_violations contains msg if {
 	msg := "CIS 5.2.19: SSH ClientAliveCountMax is not configured"
 }
 
+# both values must be above 0: an interval of 0 sends no keepalive at all (the sshd default), and a count of 0
+# never ends an unresponsive session
+config_violations contains msg if {
+	v := directive("ClientAliveInterval")
+	not seconds(v)
+	msg := sprintf("CIS 5.2.19: SSH ClientAliveInterval is %s, not a time value; should be greater than 0", [v])
+}
+
+config_violations contains msg if {
+	v := directive("ClientAliveInterval")
+	n := seconds(v)
+	is_number(n)
+	n < 1
+	msg := sprintf("CIS 5.2.19: SSH ClientAliveInterval is %s (0 disables the keepalive), should be greater than 0", [v])
+}
+
+config_violations contains msg if {
+	v := directive("ClientAliveCountMax")
+	not regex.match(`^[0-9]+$`, v)
+	msg := sprintf("CIS 5.2.19: SSH ClientAliveCountMax is %s, not a whole number; should be greater than 0", [v])
+}
+
+config_violations contains msg if {
+	v := directive("ClientAliveCountMax")
+	regex.match(`^[0-9]+$`, v)
+	n := to_number(v)
+	is_number(n)
+	n < 1
+	msg := sprintf("CIS 5.2.19: SSH ClientAliveCountMax is %s (0 never ends an unresponsive session), should be greater than 0", [v])
+}
+
 # CIS 5.2.20: SSH Ciphers must be explicitly configured
-weak_ciphers := ["arcfour", "arcfour128", "arcfour256", "3des-cbc", "blowfish-cbc", "cast128-cbc", "aes128-cbc", "aes192-cbc", "aes256-cbc"]
+weak_ciphers := ["arcfour", "arcfour128", "arcfour256", "3des-cbc", "blowfish-cbc", "cast128-cbc", "aes128-cbc", "aes192-cbc", "aes256-cbc", "rijndael-cbc@lysator.liu.se"]
 
 crypto_violations contains msg if {
 	some t in enabled_tokens("Ciphers")
@@ -321,6 +396,7 @@ weak_macs := [
 	"hmac-md5", "hmac-md5-96", "hmac-ripemd160", "hmac-sha1", "hmac-sha1-96", "umac-64@openssh.com",
 	"hmac-md5-etm@openssh.com", "hmac-md5-96-etm@openssh.com", "hmac-ripemd160-etm@openssh.com",
 	"hmac-sha1-etm@openssh.com", "hmac-sha1-96-etm@openssh.com", "umac-64-etm@openssh.com",
+	"umac-128-etm@openssh.com",
 ]
 
 crypto_violations contains msg if {

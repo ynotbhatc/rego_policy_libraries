@@ -180,7 +180,7 @@ compliance_assessment := {
 }
 
 # =============================================================================
-# COVERAGE — honest representation
+# COVERAGE — plain representation
 # =============================================================================
 #
 # Rule heads implemented across all modules in this policy set: 240

@@ -15,7 +15,7 @@ good_cfg := concat("\n", [
 	"MaxSessions 10",
 	"LoginGraceTime 60",
 	"ClientAliveInterval 300",
-	"ClientAliveCountMax 0",
+	"ClientAliveCountMax 3",
 	"Ciphers aes256-gcm@openssh.com,chacha20-poly1305@openssh.com",
 	"MACs hmac-sha2-512-etm@openssh.com",
 	"KexAlgorithms curve25519-sha256",
