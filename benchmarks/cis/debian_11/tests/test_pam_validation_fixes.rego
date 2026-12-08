@@ -6,7 +6,7 @@ good := {"pam": {
 	"pwquality_conf_raw": "minlen = 14\ndcredit = -1\n",
 	"common_password_raw": "password [success=1 default=ignore] pam_unix.so obscure use_authtok yescrypt\n",
 	"faillock_configured": true, "faillock_deny": 5, "faillock_unlock_time": 900,
-	"remember_configured": true, "remember_count": 5,
+	"remember_configured": true, "remember_count": 24,
 	"pass_min_days": 1, "pass_max_days": 365, "pass_warn_age": 7, "inactive_days": 30,
 	"users_with_future_password_change": [], "system_accounts_with_login_shell": [],
 	"tmout_configured": true, "tmout_value": 900, "default_umask": "027",

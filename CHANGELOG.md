@@ -23,6 +23,47 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `examples/stig_rhel9/`: a sample RHEL 9 input for `stig.rhel_9.main` (445 rules, 6 open: 2 CAT I, 4 CAT II),
   with a README that explains each finding and a `check.sh` that CI runs.
 
+### Fixed — values checked against the publisher's benchmark text: CIS Microsoft 365 v7.0.0, Debian 11, Ubuntu 20.04, MySQL 8.0, Oracle 19c (2026-12-07)
+**Stricter, and breaking for collectors.** These modules were written without the benchmark text in hand; each check
+was now read against it. Results change for systems that passed before, and several checks need facts that
+collectors do not send yet: until they do, those checks report evidence missing.
+- **CIS Microsoft 365 Foundations v7.0.0 (`cis_m365_v7.*`).** All 160 ids exist in v7.0.0 and carry the right
+  subject. 62 of the 144 evaluated recommendations tested less than, or something other than, the benchmark's
+  audit: a setting present but its value never read (guest expiry 7.2.9, reauthentication 7.2.10, application
+  credential lifetime 5.1.5.3 to 5.1.5.6), one field of several (Safe Links 2.1.1, anti-phishing 2.1.7, the
+  Conditional Access policies 5.2.2.1 to 5.2.2.17), a deny-list where the benchmark gives the allowed values
+  (7.2.3, 7.2.7, 7.2.11, 8.5.5), the wrong property (1.3.9, 7.2.6, 7.2.8), SPF and DMARC by presence only
+  (2.1.8, 2.1.10), privileged role assignments and access reviews by a flag (5.3.1 to 5.3.3). Wrong numbers:
+  device quota 5.1.4.2 is 10 (was 20), file-type threshold 2.1.11 is more than 120 (was 100). Three checks were
+  stricter than the benchmark and now follow it (5.1.6.2 guest role, 5.2.3.1 number matching, 7.2.6). About 55
+  recommendations read facts the collector does not send today; each is listed with its Microsoft Graph or
+  PowerShell source in the module headers.
+  Not done: 2.1.11 also requires 90 % of the benchmark's own list of 184 extensions, which is not reproduced here.
+- **CIS Ubuntu 20.04 and Debian 11 (`cis_ubuntu_20_04.*`, `cis_debian_11.*`).** A value that disables the control
+  passed: faillock `deny` 0, `PASS_MAX_DAYS` -1 or 0, `TMOUT` 0, GDM idle delay 0. Password history accepted 5
+  (the benchmark says 24). `MaxStartups`, `ClientAliveInterval` and `ClientAliveCountMax` passed on presence;
+  their values are read. `PermitRootLogin` accepts only `no`; `max_log_file_action` only `keep_logs`. Kernel
+  audit parameters and auditd settings are read from active lines, not by substring. Two limits were stricter
+  than the benchmark and are relaxed: account inactivity 45 days (was 30), `cron.allow` and `at.allow` 0640
+  (was 0600). New fact: `initial_setup.gdm_lock_delay`.
+  **Known and not changed:** the recommendation ids of both modules follow an older numbering, not the v3.0.0
+  the Ubuntu module names; the Debian 11 module is derived from the Ubuntu benchmark, not from CIS Debian 11.
+- **CIS MySQL 8.0 (`cis_mysql_8`).** Password length 14 (was 8) with policy STRONG; password lifetime 1 to 365
+  days (0, never expires, passed); every listed TLS version must be 1.2 or 1.3; file modes are upper limits, so a
+  stricter mode no longer fails; account locking is read per account. About twenty checks passed on a null or
+  wrongly typed value and now fail closed. New facts: three `connection_control_*` settings and, per account,
+  `failed_login_attempts` and `password_lock_time`.
+- **CIS Oracle Database 19c (`cis_oracle_19c`).** `SEC_MAX_FAILED_LOGIN_ATTEMPTS` must be 1 to 3 (4 and 5 passed,
+  1 and 2 failed); `SEC_PROTOCOL_ERROR_FURTHER_ACTION` must be `(DROP,3)`; password lifetime plus grace at most
+  365 days; reuse max `UNLIMITED`; lock time accepts `UNLIMITED`. Lists that arrive null, or rows without the
+  field a check reads, are reported. Profile limits are a number or the string `UNLIMITED`; an unresolved
+  `DEFAULT` fails.
+  **Known and not changed:** the ids of the MySQL and Oracle 19c modules match neither the version they name nor
+  the current one.
+- **CIS Oracle 23ai and 26ai.** Two defects shared with 19c: `sec_max_failed_login_attempts` accepted 0 and
+  negative values, and a `PASSWORD_LOCK_TIME` of `UNLIMITED` failed.
+
+
 ## [2.6.0] - 2026-12-07
 
 The compliance spine and 37 more DISA STIGs. Benchmark results now reach six frameworks through a shared set of NIST SP 800-53 controls (SP 800-53, FedRAMP, SP 800-171, CSF 2.0, ISO/IEC 27001, CMMC), the STIG side grows to 6,803 rules on 60 platforms, PQC Readiness reports migration progress, and the bad-input backlog is closed. Many entries below are marked stricter or breaking: read them before moving a pin from 2.5.0.

@@ -189,11 +189,27 @@
      "type": "array",
      "x-type-source": "fixture",
      "items": {
-      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
-     },
-     "examples": [
-      []
-     ]
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "account_enabled": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         false
+        ]
+       },
+       "display_name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Third-party storage"
+        ]
+       }
+      }
+     }
     },
     "unavailable": {
      "description": "Read in admin_center_validation.rego.",
@@ -302,7 +318,7 @@
    "description": "Read in cis_m365_v7_complete.rego."
   },
   "defender": {
-   "description": "Read in defender_validation.rego.",
+   "description": "Read in defender_validation.rego, teams_validation.rego.",
    "type": "object",
    "properties": {
     "anti_phish_policies": {
@@ -313,12 +329,108 @@
       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
       "type": "object",
       "properties": {
+       "EnableFirstContactSafetyTips": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "EnableMailboxIntelligence": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "EnableMailboxIntelligenceProtection": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "EnableOrganizationDomainsProtection": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "EnableSimilarDomainsSafetyTips": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "EnableSimilarUsersSafetyTips": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "EnableSpoofIntelligence": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "EnableTargetedUserProtection": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "EnableUnusualCharactersSafetyTips": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
        "Enabled": {
         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
         "type": "boolean",
         "x-type-source": "fixture",
         "examples": [
          true
+        ]
+       },
+       "HonorDmarcPolicy": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "IsDefault": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "MailboxIntelligenceProtectionAction": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Quarantine"
         ]
        },
        "Name": {
@@ -328,15 +440,84 @@
         "examples": [
          "anti-phish"
         ]
+       },
+       "PhishThresholdLevel": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         3
+        ]
+       },
+       "TargetedDomainProtectionAction": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Quarantine"
+        ]
+       },
+       "TargetedUserProtectionAction": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Quarantine"
+        ]
+       },
+       "TargetedUsersToProtect": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "Chief Executive;ceo@example.com"
+         ]
+        },
+        "examples": [
+         [
+          "Chief Executive;ceo@example.com"
+         ]
+        ]
        }
       }
      }
+    },
+    "anti_phish_rules": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
     },
     "atp_policy_for_o365": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
+      "AllowSafeDocsOpen": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
       "EnableATPForSPOTeamsODB": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EnableSafeDocs": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -398,7 +579,7 @@
      }
     },
     "collected": {
-     "description": "Read in defender_validation.rego.",
+     "description": "Read in defender_validation.rego, teams_validation.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
@@ -606,14 +787,14 @@
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
-          "ext0"
+          "ace"
          ]
         },
         "examples": [
          [
-          "ext0",
-          "ext1",
-          "ext2"
+          "ace",
+          "ani",
+          "apk"
          ]
         ]
        },
@@ -623,6 +804,14 @@
         "x-type-source": "fixture",
         "examples": [
          "Default"
+        ]
+       },
+       "InternalSenderAdminAddress": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "secops@example.com"
         ]
        },
        "Name": {
@@ -635,6 +824,17 @@
        }
       }
      }
+    },
+    "malware_filter_rules": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
     },
     "outbound_spam_policies": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
@@ -650,6 +850,32 @@
         "x-type-source": "fixture",
         "examples": [
          "BlockUser"
+        ]
+       },
+       "BccSuspiciousOutboundAdditionalRecipients": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "secops@example.com"
+         ]
+        },
+        "examples": [
+         [
+          "secops@example.com"
+         ]
+        ]
+       },
+       "BccSuspiciousOutboundMail": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
         ]
        },
        "Name": {
@@ -798,6 +1024,106 @@
       }
      }
     },
+    "report_submission_policy": {
+     "description": "Read in teams_validation.rego.",
+     "type": "object",
+     "properties": {
+      "ReportChatMessageEnabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "ReportChatMessageToCustomizedAddressEnabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ReportJunkAddresses": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "soc@example.com"
+        ]
+       },
+       "examples": [
+        [
+         "soc@example.com"
+        ]
+       ]
+      },
+      "ReportJunkToCustomizedAddress": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ReportNotJunkAddresses": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "soc@example.com"
+        ]
+       },
+       "examples": [
+        [
+         "soc@example.com"
+        ]
+       ]
+      },
+      "ReportNotJunkToCustomizedAddress": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ReportPhishAddresses": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "soc@example.com"
+        ]
+       },
+       "examples": [
+        [
+         "soc@example.com"
+        ]
+       ]
+      },
+      "ReportPhishToCustomizedAddress": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "safe_attachment_policies": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "array",
@@ -806,6 +1132,14 @@
       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
       "type": "object",
       "properties": {
+       "Action": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Block"
+        ]
+       },
        "Enable": {
         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
         "type": "boolean",
@@ -821,6 +1155,14 @@
         "examples": [
          "safe attachments"
         ]
+       },
+       "QuarantineTag": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "AdminOnlyAccessPolicy"
+        ]
        }
       }
      }
@@ -833,7 +1175,55 @@
       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
       "type": "object",
       "properties": {
+       "AllowClickThrough": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         false
+        ]
+       },
+       "DeliverMessageAfterScan": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "DisableUrlRewrite": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         false
+        ]
+       },
+       "EnableForInternalSenders": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "EnableSafeLinksForEmail": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
        "EnableSafeLinksForOffice": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "EnableSafeLinksForTeams": {
         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
         "type": "boolean",
         "x-type-source": "fixture",
@@ -847,6 +1237,22 @@
         "x-type-source": "fixture",
         "examples": [
          "safe links"
+        ]
+       },
+       "ScanUrls": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "TrackClicks": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
         ]
        }
       }
@@ -867,7 +1273,7 @@
      }
     },
     "unavailable": {
-     "description": "Read in defender_validation.rego.",
+     "description": "Read in defender_validation.rego, teams_validation.rego.",
      "type": "object"
     }
    },
@@ -888,9 +1294,124 @@
       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
       "type": "object",
       "properties": {
-       "scope_query": {
+       "auto_apply_decisions_enabled": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "default_decision": {
         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
         "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Deny"
+        ]
+       },
+       "instance_duration_in_days": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         14
+        ]
+       },
+       "justification_required_on_approval": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "mail_notifications_enabled": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "principal_scope_queries": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/v1.0/users"
+         ]
+        },
+        "examples": [
+         []
+        ]
+       },
+       "recurrence_pattern_type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "absoluteMonthly"
+        ]
+       },
+       "recurrence_range_start_date": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "2026-01-01"
+        ]
+       },
+       "recurrence_range_type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "noEnd"
+        ]
+       },
+       "reminder_notifications_enabled": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "resource_scope_queries": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/beta/roleManagement/directory/roleDefinitions/62e90394-69f5-4237-9190-012177145e10"
+         ]
+        },
+        "examples": [
+         []
+        ]
+       },
+       "reviewers_count": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         1
+        ]
+       },
+       "scope_query": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": [
+         "null",
+         "string"
+        ],
         "x-type-source": "fixture",
         "examples": [
          "/users?$filter=(userType eq 'Guest')"
@@ -911,6 +1432,14 @@
      "description": "Read in entra_validation.rego.",
      "type": "object",
      "properties": {
+      "is_enabled": {
+       "description": "Read in entra_validation.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "key_credentials": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "array",
@@ -919,6 +1448,22 @@
         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
         "type": "object",
         "properties": {
+         "maxLifetime": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "P180D"
+          ]
+         },
+         "restrictForAppsCreatedAfterDateTime": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "0001-01-01T00:00:00Z"
+          ]
+         },
          "restrictionType": {
           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
           "type": "string",
@@ -946,6 +1491,25 @@
         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
         "type": "object",
         "properties": {
+         "maxLifetime": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": [
+           "null",
+           "string"
+          ],
+          "x-type-source": "fixture",
+          "examples": [
+           "P180D"
+          ]
+         },
+         "restrictForAppsCreatedAfterDateTime": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "0001-01-01T00:00:00Z"
+          ]
+         },
          "restrictionType": {
           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
           "type": "string",
@@ -964,19 +1528,132 @@
          }
         }
        }
+      },
+      "service_principal_restrictions": {
+       "description": "Read in entra_validation.rego.",
+       "type": "object",
+       "properties": {
+        "key_credentials": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "maxLifetime": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "P180D"
+            ]
+           },
+           "restrictForAppsCreatedAfterDateTime": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "0001-01-01T00:00:00Z"
+            ]
+           },
+           "restrictionType": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "asymmetricKeyLifetime"
+            ]
+           },
+           "state": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "enabled"
+            ]
+           }
+          }
+         }
+        },
+        "password_credentials": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "maxLifetime": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": [
+             "null",
+             "string"
+            ],
+            "x-type-source": "fixture",
+            "examples": [
+             "P180D"
+            ]
+           },
+           "restrictForAppsCreatedAfterDateTime": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "0001-01-01T00:00:00Z"
+            ]
+           },
+           "restrictionType": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "passwordAddition"
+            ]
+           },
+           "state": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "enabled"
+            ]
+           }
+          }
+         }
+        }
+       }
       }
      }
     },
     "authenticator": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in entra_validation.rego.",
      "type": "object",
      "properties": {
       "companion_app_allowed_state": {
-       "description": "Read in entra_validation.rego.",
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "string",
        "x-type-source": "fixture",
        "examples": [
         "disabled"
+       ]
+      },
+      "include_target_ids": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "all_users"
+        ]
+       },
+       "examples": [
+        [
+         "all_users"
+        ]
        ]
       },
       "number_matching_state": {
@@ -984,7 +1661,15 @@
        "type": "string",
        "x-type-source": "fixture",
        "examples": [
-        "enabled"
+        "default"
+       ]
+      },
+      "show_app_information_include_target_id": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "all_users"
        ]
       },
       "show_app_information_state": {
@@ -993,6 +1678,14 @@
        "x-type-source": "fixture",
        "examples": [
         "enabled"
+       ]
+      },
+      "show_geographic_location_include_target_id": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "all_users"
        ]
       },
       "show_geographic_location_state": {
@@ -1004,18 +1697,14 @@
        ]
       },
       "state": {
-       "description": "Read in entra_validation.rego.",
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "string",
        "x-type-source": "fixture",
        "examples": [
         "enabled"
        ]
       }
-     },
-     "additionalProperties": {
-      "description": "Read in entra_validation.rego."
-     },
-     "x-variable-key": "<feature>"
+     }
     },
     "authorization_policy": {
      "description": "Read in entra_validation.rego.",
@@ -1145,12 +1834,12 @@
              "type": "string",
              "x-type-source": "fixture",
              "examples": [
-              "Office365"
+              "All"
              ]
             },
             "examples": [
              [
-              "Office365"
+              "All"
              ]
             ]
            },
@@ -1180,21 +1869,10 @@
           "properties": {
            "transferMethods": {
             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-            "type": "array",
+            "type": "string",
             "x-type-source": "fixture",
-            "items": {
-             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-             "type": "string",
-             "x-type-source": "fixture",
-             "examples": [
-              "deviceCodeFlow"
-             ]
-            },
             "examples": [
-             [
-              "deviceCodeFlow",
-              "authenticationTransfer"
-             ]
+             "deviceCodeFlow,authenticationTransfer"
             ]
            }
           }
@@ -1216,6 +1894,72 @@
             "all"
            ]
           ]
+         },
+         "locations": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "excludeLocations": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "array",
+            "x-type-source": "fixture",
+            "items": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "string",
+             "x-type-source": "fixture",
+             "examples": [
+              "AllTrusted"
+             ]
+            },
+            "examples": [
+             [
+              "AllTrusted"
+             ]
+            ]
+           },
+           "includeLocations": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "array",
+            "x-type-source": "fixture",
+            "items": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "string",
+             "x-type-source": "fixture",
+             "examples": [
+              "22222222-2222-2222-2222-222222222222"
+             ]
+            },
+            "examples": [
+             [
+              "22222222-2222-2222-2222-222222222222"
+             ]
+            ]
+           }
+          }
+         },
+         "platforms": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "includePlatforms": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "array",
+            "x-type-source": "fixture",
+            "items": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "string",
+             "x-type-source": "fixture",
+             "examples": [
+              "windows"
+             ]
+            },
+            "examples": [
+             [
+              "windows"
+             ]
+            ]
+           }
+          }
          },
          "signInRiskLevels": {
           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
@@ -1267,12 +2011,14 @@
              "type": "string",
              "x-type-source": "fixture",
              "examples": [
-              "62e90394-69f5-4237-9190-012177145e10"
+              "9b895d92-2cd3-44c7-9d02-a6ac2d5ea5c3"
              ]
             },
             "examples": [
              [
-              "62e90394-69f5-4237-9190-012177145e10"
+              "9b895d92-2cd3-44c7-9d02-a6ac2d5ea5c3",
+              "c4e39bd9-1100-46d3-8c65-fb160da0071f",
+              "b0f54661-2d74-4c50-afa3-1ec803f12efe"
              ]
             ]
            },
@@ -1312,12 +2058,40 @@
           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
           "type": "object",
           "properties": {
+           "allowedCombinations": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "array",
+            "x-type-source": "fixture",
+            "items": {
+             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+             "type": "string",
+             "x-type-source": "fixture",
+             "examples": [
+              "windowsHelloForBusiness"
+             ]
+            },
+            "examples": [
+             [
+              "windowsHelloForBusiness",
+              "fido2",
+              "x509CertificateMultiFactor"
+             ]
+            ]
+           },
            "displayName": {
             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
             "type": "string",
             "x-type-source": "fixture",
             "examples": [
              "Phishing-resistant MFA"
+            ]
+           },
+           "id": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "00000000-0000-0000-0000-000000000004"
             ]
            }
           }
@@ -1335,9 +2109,15 @@
            ]
           },
           "examples": [
-           [
-            "mfa"
-           ]
+           []
+          ]
+         },
+         "operator": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "OR"
           ]
          }
         }
@@ -1364,6 +2144,14 @@
           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
           "type": "object",
           "properties": {
+           "isEnabled": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "boolean",
+            "x-type-source": "fixture",
+            "examples": [
+             true
+            ]
+           },
            "mode": {
             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
             "type": "string",
@@ -1406,6 +2194,22 @@
             "x-type-source": "fixture",
             "examples": [
              true
+            ]
+           },
+           "type": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "hours"
+            ]
+           },
+           "value": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "number",
+            "x-type-source": "fixture",
+            "examples": [
+             4
             ]
            }
           }
@@ -1579,12 +2383,12 @@
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
-          "US"
+          "KP"
          ]
         },
         "examples": [
          [
-          "US"
+          "KP"
          ]
         ]
        },
@@ -1594,6 +2398,32 @@
         "x-type-source": "fixture",
         "examples": [
          "offices"
+        ]
+       },
+       "id": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "33333333-3333-3333-3333-333333333333"
+        ]
+       },
+       "ip_ranges": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "192.0.2.0/24"
+         ]
+        },
+        "examples": [
+         [
+          "192.0.2.0/24"
+         ]
         ]
        },
        "is_trusted": {
@@ -1628,6 +2458,14 @@
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
+      "custom_banned_check_enabled": {
+       "description": "Read in entra_validation.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "True"
+       ]
+      },
       "custom_banned_list": {
        "description": "Read in entra_validation.rego.",
        "type": "string",
@@ -1642,6 +2480,14 @@
        "x-type-source": "fixture",
        "examples": [
         "True"
+       ]
+      },
+      "on_premises_mode": {
+       "description": "Read in entra_validation.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "Enforce"
        ]
       }
      }
@@ -1713,6 +2559,78 @@
      "x-type-source": "fixture",
      "examples": [
       true
+     ]
+    },
+    "privileged_role_assignments": {
+     "description": "Read in entra_validation.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "assignment_type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Assigned"
+        ]
+       },
+       "end_date_time": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": [
+         "null",
+         "string"
+        ],
+        "x-type-source": "fixture",
+        "examples": [
+         "2026-12-07T18:00:00Z"
+        ]
+       },
+       "principal_id": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "bg1"
+        ]
+       },
+       "principal_type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "user"
+        ]
+       },
+       "role_definition_id": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "62e90394-69f5-4237-9190-012177145e10"
+        ]
+       }
+      }
+     }
+    },
+    "system_preferred_mfa_include_target_ids": {
+     "description": "Read in entra_validation.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "all_users"
+      ]
+     },
+     "examples": [
+      [
+       "all_users"
+      ]
      ]
     },
     "system_preferred_mfa_state": {
@@ -1820,6 +2738,93 @@
         []
        ]
       },
+      "mailboxes": {
+       "description": "Read in exchange_validation.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "AuditAdmin": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "array",
+          "x-type-source": "fixture",
+          "items": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "ApplyRecord"
+           ]
+          },
+          "examples": [
+           [
+            "ApplyRecord",
+            "Copy",
+            "Create"
+           ]
+          ]
+         },
+         "AuditDelegate": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "array",
+          "x-type-source": "fixture",
+          "items": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "ApplyRecord"
+           ]
+          },
+          "examples": [
+           [
+            "ApplyRecord",
+            "Create",
+            "FolderBind"
+           ]
+          ]
+         },
+         "AuditEnabled": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "AuditOwner": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "array",
+          "x-type-source": "fixture",
+          "items": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "ApplyRecord"
+           ]
+          },
+          "examples": [
+           [
+            "ApplyRecord",
+            "Create",
+            "HardDelete"
+           ]
+          ]
+         },
+         "user_principal_name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "user1@example.com"
+          ]
+         }
+        }
+       }
+      },
       "sample_limit": {
        "description": "Read in exchange_validation.rego.",
        "type": "number",
@@ -1855,7 +2860,7 @@
        "type": "boolean",
        "x-type-source": "fixture",
        "examples": [
-        false
+        true
        ]
       },
       "CustomerLockBoxEnabled": {
@@ -1867,6 +2872,22 @@
        ]
       },
       "MailTipsAllTipsEnabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MailTipsExternalRecipientsTipsEnabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MailTipsGroupMetricsEnabled": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
        "x-type-source": "fixture",
@@ -1928,6 +2949,14 @@
       "type": "object",
       "properties": {
        "AdditionalStorageProvidersAvailable": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         false
+        ]
+       },
+       "BookingsMailboxCreationEnabled": {
         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
         "type": "boolean",
         "x-type-source": "fixture",
@@ -2106,12 +3135,12 @@
          true
         ]
        },
-       "dmarc_present": {
+       "dmarc_record": {
         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-        "type": "boolean",
+        "type": "string",
         "x-type-source": "fixture",
         "examples": [
-         true
+         "v=DMARC1; p=reject; pct=100; rua=mailto:rua@example.com; ruf=mailto:ruf@example.com; fo=1"
         ]
        },
        "id": {
@@ -2130,12 +3159,12 @@
          false
         ]
        },
-       "spf_present": {
+       "spf_record": {
         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-        "type": "boolean",
+        "type": "string",
         "x-type-source": "fixture",
         "examples": [
-         true
+         "v=spf1 include:spf.protection.outlook.com -all"
         ]
        }
       }
@@ -2367,10 +3396,74 @@
          "default"
         ]
        },
+       "id": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "00000000-0000-0000-0000-000000000000_DefaultPlatformRestrictions"
+        ]
+       },
        "platforms": {
         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
         "type": "object",
         "properties": {
+         "android": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "personal_device_enrollment_blocked": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "boolean",
+            "x-type-source": "fixture",
+            "examples": [
+             true
+            ]
+           }
+          }
+         },
+         "androidForWork": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "personal_device_enrollment_blocked": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "boolean",
+            "x-type-source": "fixture",
+            "examples": [
+             true
+            ]
+           }
+          }
+         },
+         "ios": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "personal_device_enrollment_blocked": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "boolean",
+            "x-type-source": "fixture",
+            "examples": [
+             true
+            ]
+           }
+          }
+         },
+         "macOS": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "personal_device_enrollment_blocked": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "boolean",
+            "x-type-source": "fixture",
+            "examples": [
+             true
+            ]
+           }
+          }
+         },
          "windows": {
           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
           "type": "object",
@@ -2386,6 +3479,14 @@
           }
          }
         }
+       },
+       "priority": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         0
+        ]
        }
       }
      }
@@ -2409,6 +3510,14 @@
    "type": "object",
    "properties": {
     "audit_log_accessible": {
+     "description": "Read in purview_validation.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "unified_audit_log_ingestion_enabled": {
      "description": "Read in purview_validation.rego.",
      "type": "boolean",
      "x-type-source": "fixture",
@@ -2446,6 +3555,69 @@
          true
         ]
        },
+       "EnforcementPlanes": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": [
+         "array",
+         "null"
+        ],
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "CopilotExperiences"
+         ]
+        },
+        "examples": [
+         [
+          "CopilotExperiences"
+         ]
+        ]
+       },
+       "ExchangeLocation": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": [
+         "array",
+         "null"
+        ],
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "All"
+         ]
+        },
+        "examples": [
+         [
+          "All"
+         ]
+        ]
+       },
+       "LocationInclusions": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": [
+         "array",
+         "null"
+        ],
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "All"
+         ]
+        },
+        "examples": [
+         [
+          "All"
+         ]
+        ]
+       },
        "Mode": {
         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
         "type": "string",
@@ -2462,9 +3634,18 @@
          "dlp"
         ]
        },
+       "OneDriveLocation": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "SharePointLocation": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
        "TeamsLocation": {
         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-        "type": "array",
+        "type": [
+         "array",
+         "null"
+        ],
         "x-type-source": "fixture",
         "items": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
@@ -2485,7 +3666,7 @@
         "type": "string",
         "x-type-source": "fixture",
         "examples": [
-         "Exchange, Teams, CopilotExperiences"
+         "Exchange, Teams"
         ]
        }
       }
@@ -2513,6 +3694,14 @@
         "x-type-source": "fixture",
         "examples": [
          "labels"
+        ]
+       },
+       "Type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "PublishedSensitivityLabel"
         ]
        }
       }
@@ -2579,6 +3768,14 @@
         true
        ]
       },
+      "EmailAttestationReAuthDays": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        15
+       ]
+      },
       "EmailAttestationRequired": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "boolean",
@@ -2601,6 +3798,14 @@
        "x-type-source": "fixture",
        "examples": [
         true
+       ]
+      },
+      "ExternalUserExpireInDays": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        30
        ]
       },
       "LegacyAuthProtocolsEnabled": {
@@ -2627,6 +3832,14 @@
         true
        ]
       },
+      "SharingAllowedDomainList": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "partner.example"
+       ]
+      },
       "SharingCapability": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "string",
@@ -2641,6 +3854,24 @@
        "x-type-source": "fixture",
        "examples": [
         "AllowList"
+       ]
+      },
+      "WhoCanShareAuthenticatedGuestAllowList": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "11111111-1111-1111-1111-111111111111"
+        ]
+       },
+       "examples": [
+        [
+         "11111111-1111-1111-1111-111111111111"
+        ]
        ]
       }
      }
@@ -2924,6 +4155,8 @@
   "admin_center.global_admins[].user_principal_name",
   "admin_center.public_groups",
   "admin_center.third_party_storage_service_principals",
+  "admin_center.third_party_storage_service_principals[].account_enabled",
+  "admin_center.third_party_storage_service_principals[].display_name",
   "admin_center.unavailable",
   "admin_center.user_owned_apps_and_services",
   "admin_center.user_owned_apps_and_services.is_app_and_services_trial_enabled",
@@ -2940,10 +4173,29 @@
   "cis_profile",
   "defender",
   "defender.anti_phish_policies",
+  "defender.anti_phish_policies[].EnableFirstContactSafetyTips",
+  "defender.anti_phish_policies[].EnableMailboxIntelligence",
+  "defender.anti_phish_policies[].EnableMailboxIntelligenceProtection",
+  "defender.anti_phish_policies[].EnableOrganizationDomainsProtection",
+  "defender.anti_phish_policies[].EnableSimilarDomainsSafetyTips",
+  "defender.anti_phish_policies[].EnableSimilarUsersSafetyTips",
+  "defender.anti_phish_policies[].EnableSpoofIntelligence",
+  "defender.anti_phish_policies[].EnableTargetedUserProtection",
+  "defender.anti_phish_policies[].EnableUnusualCharactersSafetyTips",
   "defender.anti_phish_policies[].Enabled",
+  "defender.anti_phish_policies[].HonorDmarcPolicy",
+  "defender.anti_phish_policies[].IsDefault",
+  "defender.anti_phish_policies[].MailboxIntelligenceProtectionAction",
   "defender.anti_phish_policies[].Name",
+  "defender.anti_phish_policies[].PhishThresholdLevel",
+  "defender.anti_phish_policies[].TargetedDomainProtectionAction",
+  "defender.anti_phish_policies[].TargetedUserProtectionAction",
+  "defender.anti_phish_policies[].TargetedUsersToProtect",
+  "defender.anti_phish_rules",
   "defender.atp_policy_for_o365",
+  "defender.atp_policy_for_o365.AllowSafeDocsOpen",
   "defender.atp_policy_for_o365.EnableATPForSPOTeamsODB",
+  "defender.atp_policy_for_o365.EnableSafeDocs",
   "defender.atp_protection_rules",
   "defender.atp_protection_rules[].Name",
   "defender.atp_protection_rules[].RecipientDomainIs",
@@ -2975,9 +4227,13 @@
   "defender.malware_filter_policies[].EnableInternalSenderAdminNotifications",
   "defender.malware_filter_policies[].FileTypes",
   "defender.malware_filter_policies[].Identity",
+  "defender.malware_filter_policies[].InternalSenderAdminAddress",
   "defender.malware_filter_policies[].Name",
+  "defender.malware_filter_rules",
   "defender.outbound_spam_policies",
   "defender.outbound_spam_policies[].ActionWhenThresholdReached",
+  "defender.outbound_spam_policies[].BccSuspiciousOutboundAdditionalRecipients",
+  "defender.outbound_spam_policies[].BccSuspiciousOutboundMail",
   "defender.outbound_spam_policies[].Name",
   "defender.outbound_spam_policies[].NotifyOutboundSpam",
   "defender.outbound_spam_policies[].NotifyOutboundSpamRecipients",
@@ -2993,30 +4249,80 @@
   "defender.priority_account_alerts[].RecipientTags",
   "defender.priority_account_alerts[].Severity",
   "defender.priority_account_alerts[].ThreatType",
+  "defender.report_submission_policy",
+  "defender.report_submission_policy.ReportChatMessageEnabled",
+  "defender.report_submission_policy.ReportChatMessageToCustomizedAddressEnabled",
+  "defender.report_submission_policy.ReportJunkAddresses",
+  "defender.report_submission_policy.ReportJunkToCustomizedAddress",
+  "defender.report_submission_policy.ReportNotJunkAddresses",
+  "defender.report_submission_policy.ReportNotJunkToCustomizedAddress",
+  "defender.report_submission_policy.ReportPhishAddresses",
+  "defender.report_submission_policy.ReportPhishToCustomizedAddress",
   "defender.safe_attachment_policies",
+  "defender.safe_attachment_policies[].Action",
   "defender.safe_attachment_policies[].Enable",
   "defender.safe_attachment_policies[].Name",
+  "defender.safe_attachment_policies[].QuarantineTag",
   "defender.safe_links_policies",
+  "defender.safe_links_policies[].AllowClickThrough",
+  "defender.safe_links_policies[].DeliverMessageAfterScan",
+  "defender.safe_links_policies[].DisableUrlRewrite",
+  "defender.safe_links_policies[].EnableForInternalSenders",
+  "defender.safe_links_policies[].EnableSafeLinksForEmail",
   "defender.safe_links_policies[].EnableSafeLinksForOffice",
+  "defender.safe_links_policies[].EnableSafeLinksForTeams",
   "defender.safe_links_policies[].Name",
+  "defender.safe_links_policies[].ScanUrls",
+  "defender.safe_links_policies[].TrackClicks",
   "defender.teams_protection_policy",
   "defender.teams_protection_policy.ZapEnabled",
   "defender.unavailable",
   "entra",
   "entra.access_reviews",
+  "entra.access_reviews[].auto_apply_decisions_enabled",
+  "entra.access_reviews[].default_decision",
+  "entra.access_reviews[].instance_duration_in_days",
+  "entra.access_reviews[].justification_required_on_approval",
+  "entra.access_reviews[].mail_notifications_enabled",
+  "entra.access_reviews[].principal_scope_queries",
+  "entra.access_reviews[].recurrence_pattern_type",
+  "entra.access_reviews[].recurrence_range_start_date",
+  "entra.access_reviews[].recurrence_range_type",
+  "entra.access_reviews[].reminder_notifications_enabled",
+  "entra.access_reviews[].resource_scope_queries",
+  "entra.access_reviews[].reviewers_count",
   "entra.access_reviews[].scope_query",
   "entra.admin_consent_workflow_enabled",
   "entra.app_management",
+  "entra.app_management.is_enabled",
   "entra.app_management.key_credentials",
+  "entra.app_management.key_credentials[].maxLifetime",
+  "entra.app_management.key_credentials[].restrictForAppsCreatedAfterDateTime",
   "entra.app_management.key_credentials[].restrictionType",
   "entra.app_management.key_credentials[].state",
   "entra.app_management.password_credentials",
+  "entra.app_management.password_credentials[].maxLifetime",
+  "entra.app_management.password_credentials[].restrictForAppsCreatedAfterDateTime",
   "entra.app_management.password_credentials[].restrictionType",
   "entra.app_management.password_credentials[].state",
+  "entra.app_management.service_principal_restrictions",
+  "entra.app_management.service_principal_restrictions.key_credentials",
+  "entra.app_management.service_principal_restrictions.key_credentials[].maxLifetime",
+  "entra.app_management.service_principal_restrictions.key_credentials[].restrictForAppsCreatedAfterDateTime",
+  "entra.app_management.service_principal_restrictions.key_credentials[].restrictionType",
+  "entra.app_management.service_principal_restrictions.key_credentials[].state",
+  "entra.app_management.service_principal_restrictions.password_credentials",
+  "entra.app_management.service_principal_restrictions.password_credentials[].maxLifetime",
+  "entra.app_management.service_principal_restrictions.password_credentials[].restrictForAppsCreatedAfterDateTime",
+  "entra.app_management.service_principal_restrictions.password_credentials[].restrictionType",
+  "entra.app_management.service_principal_restrictions.password_credentials[].state",
   "entra.authenticator",
   "entra.authenticator.companion_app_allowed_state",
+  "entra.authenticator.include_target_ids",
   "entra.authenticator.number_matching_state",
+  "entra.authenticator.show_app_information_include_target_id",
   "entra.authenticator.show_app_information_state",
+  "entra.authenticator.show_geographic_location_include_target_id",
   "entra.authenticator.show_geographic_location_state",
   "entra.authenticator.state",
   "entra.authorization_policy",
@@ -3040,6 +4346,11 @@
   "entra.conditional_access_policies[].conditions.authenticationFlows",
   "entra.conditional_access_policies[].conditions.authenticationFlows.transferMethods",
   "entra.conditional_access_policies[].conditions.clientAppTypes",
+  "entra.conditional_access_policies[].conditions.locations",
+  "entra.conditional_access_policies[].conditions.locations.excludeLocations",
+  "entra.conditional_access_policies[].conditions.locations.includeLocations",
+  "entra.conditional_access_policies[].conditions.platforms",
+  "entra.conditional_access_policies[].conditions.platforms.includePlatforms",
   "entra.conditional_access_policies[].conditions.signInRiskLevels",
   "entra.conditional_access_policies[].conditions.userRiskLevels",
   "entra.conditional_access_policies[].conditions.users",
@@ -3048,18 +4359,24 @@
   "entra.conditional_access_policies[].displayName",
   "entra.conditional_access_policies[].grant_controls",
   "entra.conditional_access_policies[].grant_controls.authenticationStrength",
+  "entra.conditional_access_policies[].grant_controls.authenticationStrength.allowedCombinations",
   "entra.conditional_access_policies[].grant_controls.authenticationStrength.displayName",
+  "entra.conditional_access_policies[].grant_controls.authenticationStrength.id",
   "entra.conditional_access_policies[].grant_controls.builtInControls",
+  "entra.conditional_access_policies[].grant_controls.operator",
   "entra.conditional_access_policies[].session_controls",
   "entra.conditional_access_policies[].session_controls.applicationEnforcedRestrictions",
   "entra.conditional_access_policies[].session_controls.applicationEnforcedRestrictions.isEnabled",
   "entra.conditional_access_policies[].session_controls.persistentBrowser",
+  "entra.conditional_access_policies[].session_controls.persistentBrowser.isEnabled",
   "entra.conditional_access_policies[].session_controls.persistentBrowser.mode",
   "entra.conditional_access_policies[].session_controls.secureSignInSession",
   "entra.conditional_access_policies[].session_controls.secureSignInSession.isEnabled",
   "entra.conditional_access_policies[].session_controls.signInFrequency",
   "entra.conditional_access_policies[].session_controls.signInFrequency.frequencyInterval",
   "entra.conditional_access_policies[].session_controls.signInFrequency.isEnabled",
+  "entra.conditional_access_policies[].session_controls.signInFrequency.type",
+  "entra.conditional_access_policies[].session_controls.signInFrequency.value",
   "entra.conditional_access_policies[].state",
   "entra.device_registration",
   "entra.device_registration.azure_ad_join_allowed_to_join",
@@ -3081,16 +4398,27 @@
   "entra.named_locations",
   "entra.named_locations[].countries_and_regions",
   "entra.named_locations[].display_name",
+  "entra.named_locations[].id",
+  "entra.named_locations[].ip_ranges",
   "entra.named_locations[].is_trusted",
   "entra.on_premises_sync",
   "entra.on_premises_sync.configured",
   "entra.on_premises_sync.password_sync_enabled",
   "entra.password_protection",
+  "entra.password_protection.custom_banned_check_enabled",
   "entra.password_protection.custom_banned_list",
   "entra.password_protection.on_premises_check_enabled",
+  "entra.password_protection.on_premises_mode",
   "entra.per_user_mfa",
   "entra.per_user_mfa.legacy_per_user_mfa",
   "entra.pim_available",
+  "entra.privileged_role_assignments",
+  "entra.privileged_role_assignments[].assignment_type",
+  "entra.privileged_role_assignments[].end_date_time",
+  "entra.privileged_role_assignments[].principal_id",
+  "entra.privileged_role_assignments[].principal_type",
+  "entra.privileged_role_assignments[].role_definition_id",
+  "entra.system_preferred_mfa_include_target_ids",
   "entra.system_preferred_mfa_state",
   "entra.unavailable",
   "entra.weak_methods_enabled",
@@ -3111,6 +4439,12 @@
   "exchange.external_in_outlook[].Identity",
   "exchange.mailbox_audit",
   "exchange.mailbox_audit.audit_disabled",
+  "exchange.mailbox_audit.mailboxes",
+  "exchange.mailbox_audit.mailboxes[].AuditAdmin",
+  "exchange.mailbox_audit.mailboxes[].AuditDelegate",
+  "exchange.mailbox_audit.mailboxes[].AuditEnabled",
+  "exchange.mailbox_audit.mailboxes[].AuditOwner",
+  "exchange.mailbox_audit.mailboxes[].user_principal_name",
   "exchange.mailbox_audit.sample_limit",
   "exchange.mailbox_audit.sampled",
   "exchange.organization_config",
@@ -3118,6 +4452,8 @@
   "exchange.organization_config.BookingsEnabled",
   "exchange.organization_config.CustomerLockBoxEnabled",
   "exchange.organization_config.MailTipsAllTipsEnabled",
+  "exchange.organization_config.MailTipsExternalRecipientsTipsEnabled",
+  "exchange.organization_config.MailTipsGroupMetricsEnabled",
   "exchange.organization_config.OAuth2ClientProfileEnabled",
   "exchange.organization_config.RejectDirectSend",
   "exchange.outbound_spam_policies",
@@ -3125,6 +4461,7 @@
   "exchange.outbound_spam_policies[].Name",
   "exchange.owa_mailbox_policies",
   "exchange.owa_mailbox_policies[].AdditionalStorageProvidersAvailable",
+  "exchange.owa_mailbox_policies[].BookingsMailboxCreationEnabled",
   "exchange.owa_mailbox_policies[].IsDefault",
   "exchange.owa_mailbox_policies[].Name",
   "exchange.owa_mailbox_policies[].PersonalAccountCalendarsEnabled",
@@ -3144,10 +4481,10 @@
   "exchange.unavailable",
   "exchange.verified_domains",
   "exchange.verified_domains[].dkim_present",
-  "exchange.verified_domains[].dmarc_present",
+  "exchange.verified_domains[].dmarc_record",
   "exchange.verified_domains[].id",
   "exchange.verified_domains[].is_initial",
-  "exchange.verified_domains[].spf_present",
+  "exchange.verified_domains[].spf_record",
   "fabric",
   "fabric.collected",
   "fabric.settings",
@@ -3180,24 +4517,41 @@
   "intune.collected",
   "intune.enrollment_platform_restrictions",
   "intune.enrollment_platform_restrictions[].display_name",
+  "intune.enrollment_platform_restrictions[].id",
   "intune.enrollment_platform_restrictions[].platforms",
+  "intune.enrollment_platform_restrictions[].platforms.android",
+  "intune.enrollment_platform_restrictions[].platforms.android.personal_device_enrollment_blocked",
+  "intune.enrollment_platform_restrictions[].platforms.androidForWork",
+  "intune.enrollment_platform_restrictions[].platforms.androidForWork.personal_device_enrollment_blocked",
+  "intune.enrollment_platform_restrictions[].platforms.ios",
+  "intune.enrollment_platform_restrictions[].platforms.ios.personal_device_enrollment_blocked",
+  "intune.enrollment_platform_restrictions[].platforms.macOS",
+  "intune.enrollment_platform_restrictions[].platforms.macOS.personal_device_enrollment_blocked",
   "intune.enrollment_platform_restrictions[].platforms.windows",
   "intune.enrollment_platform_restrictions[].platforms.windows.personal_device_enrollment_blocked",
+  "intune.enrollment_platform_restrictions[].priority",
   "intune.secure_by_default",
   "intune.unavailable",
   "purview",
   "purview.audit_log_accessible",
+  "purview.unified_audit_log_ingestion_enabled",
   "purview_ps",
   "purview_ps.collected",
   "purview_ps.dlp_policies",
   "purview_ps.dlp_policies[].Enabled",
+  "purview_ps.dlp_policies[].EnforcementPlanes",
+  "purview_ps.dlp_policies[].ExchangeLocation",
+  "purview_ps.dlp_policies[].LocationInclusions",
   "purview_ps.dlp_policies[].Mode",
   "purview_ps.dlp_policies[].Name",
+  "purview_ps.dlp_policies[].OneDriveLocation",
+  "purview_ps.dlp_policies[].SharePointLocation",
   "purview_ps.dlp_policies[].TeamsLocation",
   "purview_ps.dlp_policies[].Workload",
   "purview_ps.label_policies",
   "purview_ps.label_policies[].Enabled",
   "purview_ps.label_policies[].Name",
+  "purview_ps.label_policies[].Type",
   "purview_ps.unavailable",
   "sharepoint",
   "sharepoint.collected",
@@ -3206,14 +4560,18 @@
   "sharepoint.tenant.DefaultLinkPermission",
   "sharepoint.tenant.DefaultSharingLinkType",
   "sharepoint.tenant.DisallowInfectedFileDownload",
+  "sharepoint.tenant.EmailAttestationReAuthDays",
   "sharepoint.tenant.EmailAttestationRequired",
   "sharepoint.tenant.EnableAzureADB2BIntegration",
   "sharepoint.tenant.ExternalUserExpirationRequired",
+  "sharepoint.tenant.ExternalUserExpireInDays",
   "sharepoint.tenant.LegacyAuthProtocolsEnabled",
   "sharepoint.tenant.OneDriveSharingCapability",
   "sharepoint.tenant.PreventExternalUsersFromResharing",
+  "sharepoint.tenant.SharingAllowedDomainList",
   "sharepoint.tenant.SharingCapability",
   "sharepoint.tenant.SharingDomainRestrictionMode",
+  "sharepoint.tenant.WhoCanShareAuthenticatedGuestAllowList",
   "sharepoint.unavailable",
   "teams",
   "teams.client_configuration",

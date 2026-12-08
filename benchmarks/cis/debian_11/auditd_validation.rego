@@ -6,17 +6,24 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 24
+#     checks: 27
 #     cited: 14
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.6.0
 package cis_debian_11.auditd
 
 # DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 — applied to Debian 11 (provenance: see README) - Section 4.1: Configure System Accounting (auditd)
+#
+# Input contract (value bounds confirmed against the publisher's benchmark text, 2026-12). No new fields.
+#   auditd.config           text of auditd.conf; active lines only, last occurrence of a key wins:
+#                           max_log_file a whole number, max_log_file_action keep_logs,
+#                           space_left_action email|exec|single|halt, admin_space_left_action single|halt
+#   bootloader.grub_config  kernel command line text; active lines only: audit=1 and
+#                           audit_backlog_limit=<number, 8192 or more> as whole words
 
 import rego.v1
 
@@ -109,8 +116,20 @@ conf_value(key) := v if {
 
 conf_in(key, allowed) if conf_value(key) in allowed
 
+# kernel command line: active (non-comment) lines only; a parameter is a whole word, and quotes around the
+# parameter list are allowed
+grub_lines := [t |
+	some l in split(input.bootloader.grub_config, "\n")
+	t := trim_space(l)
+	t != ""
+	not startswith(t, "#")
+] if {
+	is_string(input.bootloader.grub_config)
+}
+
 grub_has_token(tok) if {
-	some t in split(regex.replace(input.bootloader.grub_config, `\s+`, " "), " ")
+	some l in grub_lines
+	some t in split(regex.replace(l, `[\s"']+`, " "), " ")
 	t == tok
 }
 
@@ -138,16 +157,27 @@ config_violations contains msg if {
 	msg := "CIS 4.1.1.4: audit_backlog_limit not configured (should be 8192 or higher)"
 }
 
+# set to a number on an active line; 8192 or more is the size the benchmark recommends
 backlog_ok if {
-	some t in split(regex.replace(input.bootloader.grub_config, `\s+`, " "), " ")
+	some l in grub_lines
+	some t in split(regex.replace(l, `[\s"']+`, " "), " ")
 	m := regex.find_all_string_submatch_n(`^audit_backlog_limit=([0-9]+)$`, t, 1)[0]
-	to_number(m[1]) >= 8192
+	n := to_number(m[1])
+	is_number(n)
+	n >= 8192
 }
 
 # CIS 4.1.2.1: audit log storage size must be explicitly configured
 config_violations contains msg if {
 	not conf_value("max_log_file")
 	msg := "CIS 4.1.2.1: max_log_file not configured in auditd.conf"
+}
+
+# the size is a whole number of megabytes: text, a negative number or an empty value is not a size
+config_violations contains msg if {
+	v := conf_value("max_log_file")
+	not regex.match(`^[0-9]+$`, v)
+	msg := sprintf("CIS 4.1.2.1: max_log_file is %s, should be a whole number of megabytes", [v])
 }
 
 # CIS 4.1.2.2: audit logs must be not automatically deleted
@@ -159,6 +189,20 @@ config_violations contains msg if {
 config_violations contains msg if {
 	conf_value("max_log_file_action") == "ignore"
 	msg := "CIS 4.1.2.2: max_log_file_action set to ignore (no action on full logs)"
+}
+
+# only keep_logs passes: rotate (the auditd default when the key is unset), suspend, syslog and the rest all
+# stop or overwrite the record
+config_violations contains msg if {
+	v := conf_value("max_log_file_action")
+	not v in {"keep_logs", "delete", "ignore"}
+	msg := sprintf("CIS 4.1.2.2: max_log_file_action is %s, should be keep_logs", [v])
+}
+
+config_violations contains msg if {
+	is_string(object.get(input_doc, ["auditd", "config"], null))
+	not conf_value("max_log_file_action")
+	msg := "CIS 4.1.2.2: max_log_file_action not configured in auditd.conf (the default rotates logs away), should be keep_logs"
 }
 
 # CIS 4.1.2.3: system must be turned off when audit logs are full

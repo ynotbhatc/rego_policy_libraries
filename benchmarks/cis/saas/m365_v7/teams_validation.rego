@@ -25,6 +25,11 @@
 #   input.teams.meeting_policies_global    - the Global policy, or null
 #   input.teams.messaging_policies[]       - all policies
 #   input.teams.unavailable                - {key: reason}
+#   input.defender.report_submission_policy - object (Get-ReportSubmissionPolicy, Exchange
+#       Online PowerShell; added 2026-12-07): ReportJunkToCustomizedAddress,
+#       ReportNotJunkToCustomizedAddress, ReportPhishToCustomizedAddress, ReportJunkAddresses[],
+#       ReportNotJunkAddresses[], ReportPhishAddresses[], ReportChatMessageEnabled,
+#       ReportChatMessageToCustomizedAddressEnabled -- the Defender half of 8.6.1
 
 # METADATA
 # title: "CIS Microsoft 365 Foundations Benchmark v7.0.0"
@@ -34,14 +39,14 @@
 #   source: cis
 #   domains: [saas, m365]
 #   coverage:
-#     checks: 17
+#     checks: 19
 #     cited: 16
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cis_m365_v7.teams
 
 import rego.v1
@@ -154,11 +159,17 @@ violation contains msg if {
 
 # ── CIS 8.2.4 -- trial tenants ───────────────────────────────────────
 violation contains msg if {
-	federation.ExternalAccessWithTrialTenants == "Allowed"
+	is_string(federation.ExternalAccessWithTrialTenants)
+	federation.ExternalAccessWithTrialTenants != "Blocked"
 	msg := "CIS 8.2.4: the organization can communicate with accounts in trial Teams tenants, which are trivially created and commonly used for impersonation"
 }
 
 # ── Meeting policies (8.5.1 through 8.5.9) ───────────────────────────
+# 8.5.3: EveryoneInCompany, the service default, admits guests and is NOT accepted.
+LOBBY_BYPASS_ACCEPTED := {"InvitedUsers", "EveryoneInCompanyExcludingGuests", "OrganizerOnly"}
+
+MEETING_CHAT_ACCEPTED := {"EnabledExceptAnonymous", "EnabledInMeetingOnlyForAllExceptAnonymous", "Disabled"}
+
 violation contains msg if {
 	some p in meeting_policies
 	p.AllowAnonymousUsersToJoinMeeting == true
@@ -174,8 +185,8 @@ violation contains msg if {
 violation contains msg if {
 	some p in meeting_policies
 	is_string(p.AutoAdmittedUsers)
-	not p.AutoAdmittedUsers in {"EveryoneInCompany", "EveryoneInCompanyExcludingGuests", "InvitedUsers", "OrganizerOnly"}
-	msg := sprintf("CIS 8.5.3: meeting policy '%s' admits '%s' automatically; only people in the org should bypass the lobby", [object.get(p, "Identity", "(unnamed)"), p.AutoAdmittedUsers])
+	not p.AutoAdmittedUsers in LOBBY_BYPASS_ACCEPTED
+	msg := sprintf("CIS 8.5.3: meeting policy '%s' admits '%s' automatically; only invited people, people in the org (guests excluded) or organizers should bypass the lobby", [object.get(p, "Identity", "(unnamed)"), p.AutoAdmittedUsers])
 }
 
 violation contains msg if {
@@ -186,8 +197,9 @@ violation contains msg if {
 
 violation contains msg if {
 	some p in meeting_policies
-	p.MeetingChatEnabledType == "Enabled"
-	msg := sprintf("CIS 8.5.5: meeting policy '%s' allows meeting chat for anonymous users", [object.get(p, "Identity", "(unnamed)")])
+	is_string(p.MeetingChatEnabledType)
+	not p.MeetingChatEnabledType in MEETING_CHAT_ACCEPTED
+	msg := sprintf("CIS 8.5.5: meeting policy '%s' has meeting chat '%s', which does not keep anonymous users out of the chat", [object.get(p, "Identity", "(unnamed)"), p.MeetingChatEnabledType])
 }
 
 violation contains msg if {
@@ -220,6 +232,43 @@ violation contains msg if {
 	some p in messaging_policies
 	p.AllowSecurityEndUserReporting == false
 	msg := sprintf("CIS 8.6.1: messaging policy '%s' does not let users report security concerns in Teams, removing the reporting path for suspicious messages", [object.get(p, "Identity", "(unnamed)")])
+}
+
+# The Defender half of 8.6.1: reported messages go to the organisation's own
+# reporting mailbox, for junk, not-junk and phishing alike, and Teams message
+# reporting is routed the same way.
+default _defender_unavailable := {}
+
+_defender_unavailable := input.defender.unavailable if is_object(input.defender.unavailable)
+
+report_policy := input.defender.report_submission_policy if {
+	input.defender.collected == true
+	not _defender_unavailable.report_submission_policy
+	is_object(input.defender.report_submission_policy)
+}
+
+REPORT_FLAGS := {
+	"ReportJunkToCustomizedAddress": true,
+	"ReportNotJunkToCustomizedAddress": true,
+	"ReportPhishToCustomizedAddress": true,
+	"ReportChatMessageEnabled": false,
+	"ReportChatMessageToCustomizedAddressEnabled": true,
+}
+
+REPORT_ADDRESS_FIELDS := ["ReportJunkAddresses", "ReportNotJunkAddresses", "ReportPhishAddresses"]
+
+violation contains msg if {
+	some field, expected in REPORT_FLAGS
+	is_boolean(report_policy[field])
+	report_policy[field] != expected
+	msg := sprintf("CIS 8.6.1: the report submission policy has %s %v where %v is expected, so messages users report are not sent to the organization's reporting mailbox", [field, report_policy[field], expected])
+}
+
+violation contains msg if {
+	some field in REPORT_ADDRESS_FIELDS
+	is_array(report_policy[field])
+	count([a | some a in report_policy[field]; is_string(a); trim_space(a) != ""]) == 0
+	msg := sprintf("CIS 8.6.1: the report submission policy names no address in %s, so reported messages have no reporting mailbox to go to", [field])
 }
 
 compliant if {
@@ -306,7 +355,10 @@ _federation_paths(id, field) := [concat(".", ["teams", "federation_configuration
 CONTROL_EVIDENCE := object.union(object.union(_meeting_evidence, _federation_evidence), {
 	"8.1.1": [concat(".", ["teams", "client_configuration", f]) | some f in APPROVED_STORAGE_FIELDS],
 	"8.1.2": ["teams.client_configuration.AllowEmailIntoChannel"],
-	"8.6.1": ["teams.messaging_policies[].AllowSecurityEndUserReporting"],
+	"8.6.1": array.concat(
+		[concat(".", ["defender.report_submission_policy", f]) | some f in array.concat(REPORT_ADDRESS_FIELDS, sort(object.keys(REPORT_FLAGS)))],
+		["teams.messaging_policies[].AllowSecurityEndUserReporting"],
+	),
 })
 
 decidable contains "8.1.1" if {
@@ -341,6 +393,12 @@ decidable contains "8.6.1" if {
 	every p in messaging_policies {
 		is_boolean(p.AllowSecurityEndUserReporting)
 	}
+	every field, _ in REPORT_FLAGS {
+		is_boolean(report_policy[field])
+	}
+	every field in REPORT_ADDRESS_FIELDS {
+		is_array(report_policy[field])
+	}
 }
 
 # ── Evidence gaps, reported by control id ─────────────────────────────
@@ -370,6 +428,13 @@ _source_gaps contains [_section_controls, "Teams facts were not collected (teams
 _source_gaps contains [FACT_CONTROLS[key], sprintf("teams.unavailable.%s: %v", [key, reason])] if {
 	collected
 	some key, reason in unavailable
+}
+
+_source_gaps contains [["8.6.1"], "Defender facts were not collected (defender.collected is not true)"] if not input.defender.collected == true
+
+_source_gaps contains [["8.6.1"], sprintf("defender.unavailable.report_submission_policy: %v", [reason])] if {
+	input.defender.collected == true
+	reason := _defender_unavailable.report_submission_policy
 }
 
 _gap_ids contains id if {

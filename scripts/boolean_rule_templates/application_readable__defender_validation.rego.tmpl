@@ -1,0 +1,26 @@
+# Variant application_readable__defender_validation: first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego (root rule _application_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: _anti_phish_configured _list
+package boolean_rule_templates.application_readable__defender_validation
+
+import rego.v1
+
+_application_readable(p) if not _anti_phish_configured(p)
+
+_application_readable(p) if p.IsDefault == true
+
+_application_readable(p) if {
+	is_boolean(p.IsDefault)
+	is_string(_policy_name(p))
+	every r in _list("anti_phish_rules") {
+		is_string(r.AntiPhishPolicy)
+		is_string(r.State)
+	}
+}
+
+_policy_name(p) := p.Name if is_string(p.Name)
+
+_policy_name(p) := p.Identity if {
+	not is_string(object.get(p, "Name", null))
+	is_string(p.Identity)
+}

@@ -39,8 +39,8 @@ opa eval -d benchmarks/cis/saas/m365_v7 --ignore tests -i examples/cis_m365_v7/f
 - **2.1.9**: mail from `contoso.example` is not DKIM-signed; the signing configuration is switched off
 - **5.2.2.3**: the Conditional Access policy that should block legacy sign-in protocols exists but is disabled
 - **6.5.4**: SMTP client submission with a password alone is still allowed
-- **7.2.3** and **7.2.6**: SharePoint lets people share with anyone, including through links that need no
-  sign-in. One setting, two recommendations
+- **7.2.3**: SharePoint lets people share with anyone, including through links that need no sign-in
+- **7.2.6**: external sharing is not limited to a list of approved domains
 - **8.5.1**: anonymous people can join Teams meetings
 
 Fix one and run again: set `exchange.transport_config.SmtpClientAuthenticationDisabled` to `true` and

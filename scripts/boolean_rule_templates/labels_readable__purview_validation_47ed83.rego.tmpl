@@ -1,0 +1,13 @@
+# Variant labels_readable__purview_validation_47ed83: first registered from benchmarks/cis/saas/m365_v7/purview_validation.rego (root rule _labels_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: label_policies
+package boolean_rule_templates.labels_readable__purview_validation_47ed83
+
+import rego.v1
+
+_labels_readable if {
+	every p in label_policies {
+		is_boolean(p.Enabled)
+		is_string(p.Type)
+	}
+}

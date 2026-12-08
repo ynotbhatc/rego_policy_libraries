@@ -396,8 +396,11 @@ violations contains "2.3.7: required value of 'REMOTE_OS_ROLES' is 'FALSE'" if {
 # 2.3.8 (Automated)
 default r_2_3_8 := false
 
+# 0 and negative values do not limit attempts and are not accepted (threshold review 2026-12-07).
 r_2_3_8 if {
-	to_number(input.oracle.parameters.sec_max_failed_login_attempts) <= 3
+	n := to_number(input.oracle.parameters.sec_max_failed_login_attempts)
+	n >= 1
+	n <= 3
 }
 
 violations contains "2.3.8: required value of 'SEC_MAX_FAILED_LOGIN_ATTEMPTS' is '3' Or Less" if {
@@ -485,9 +488,18 @@ violations contains "3.1: 'FAILED_LOGIN_ATTEMPTS' must be at most '5'" if {
 # 3.2 (Automated)
 default r_3_2 := false
 
+# UNLIMITED keeps a locked account locked until an administrator unlocks it, which is stricter than any number
+# of days: it passes. Before 2026-12-07 it failed, because to_number("UNLIMITED") is undefined.
 r_3_2 if {
-	profiles_every_ge("PASSWORD_LOCK_TIME", 1)
+	count(input.oracle.profiles) > 0
+	every _, p in input.oracle.profiles {
+		_lock_time_ok(p.PASSWORD_LOCK_TIME)
+	}
 }
+
+_lock_time_ok(v) if upper(sprintf("%v", [v])) == "UNLIMITED"
+
+_lock_time_ok(v) if to_number(v) >= 1
 
 violations contains "3.2: 'PASSWORD_LOCK_TIME' must be at least '1'" if {
 	not r_3_2

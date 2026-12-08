@@ -41,7 +41,12 @@ test_password_complexity_low_fails if {
 }
 
 test_tls_version_with_space_passes if {
-	data.cis.mysql_8.tls_version_secure with input as {"mysql": {"config": {"tls_version": "TLSv1.1, TLSv1.2"}}}
+	data.cis.mysql_8.tls_version_secure with input as {"mysql": {"config": {"tls_version": "TLSv1.2, TLSv1.3"}}}
+}
+
+# This test used to expect "TLSv1.1, TLSv1.2" to pass; a list that still accepts TLSv1.1 is a failure.
+test_tls_version_list_with_a_weak_version_fails if {
+	not data.cis.mysql_8.tls_version_secure with input as {"mysql": {"config": {"tls_version": "TLSv1.1, TLSv1.2"}}}
 }
 
 test_tls_version_insecure_only_fails if {

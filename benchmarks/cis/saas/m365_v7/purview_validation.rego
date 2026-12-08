@@ -18,6 +18,15 @@
 #                                        TeamsLocation, ...}
 #   input.purview_ps.label_policies[] - {Name, Mode, Enabled, Labels}
 #   input.purview_ps.unavailable      - {key: reason}
+#
+# Fields added 2026-12-07, when every value was checked against the benchmark text:
+#   input.purview.unified_audit_log_ingestion_enabled - bool; Get-AdminAuditLogConfig
+#       UnifiedAuditLogIngestionEnabled (Exchange Online PowerShell), the value 3.1.1 audits
+#   input.purview_ps.dlp_policies[].ExchangeLocation, .SharePointLocation, .OneDriveLocation
+#       (Get-DlpCompliancePolicy; a list, or null when the location is not used), read by 3.2.1
+#   input.purview_ps.dlp_policies[].EnforcementPlanes, .LocationInclusions
+#       (Get-DlpCompliancePolicy), read by 3.2.3
+#   input.purview_ps.label_policies[].Type (Get-LabelPolicy), read by 3.3.1
 
 # METADATA
 # title: "CIS Microsoft 365 Foundations Benchmark v7.0.0"
@@ -27,14 +36,14 @@
 #   source: cis
 #   domains: [saas, m365]
 #   coverage:
-#     checks: 6
+#     checks: 7
 #     cited: 5
 #     density: section
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cis_m365_v7.purview
 
 import rego.v1
@@ -52,14 +61,21 @@ facts_present if {
 	is_boolean(input.purview.audit_log_accessible)
 }
 
-# CIS 3.1.1 -- unified audit log search must be enabled. If the audit log
-# cannot be read the control is unevaluable, not compliant. The fact is a
-# probe of the Entra directoryAudits endpoint (it returned at least one
-# record); the benchmark itself reads UnifiedAuditLogIngestionEnabled from
-# Get-AdminAuditLogConfig (Exchange Online PowerShell), which the collector
-# does not call yet, so a pass here is the probe's, not the benchmark's.
+# CIS 3.1.1 -- audit log search enabled. The benchmark reads
+# UnifiedAuditLogIngestionEnabled from Get-AdminAuditLogConfig; that flag
+# decides the control. The directoryAudits probe is a different log (Entra's)
+# and cannot establish that the unified audit log is ingesting, so on its own
+# it is not evidence of a pass; a probe that returned nothing is still reported.
+violation contains msg if {
+	input.purview.unified_audit_log_ingestion_enabled == false
+	msg := "CIS 3.1.1: audit log search is not enabled (UnifiedAuditLogIngestionEnabled is False), so tenant activity is not recorded for investigation"
+}
+
+# Reported when the ingestion flag has not already failed the control: with the flag False the line above says
+# why, and a second line for the same control adds nothing.
 violation contains msg if {
 	input.purview.audit_log_accessible == false
+	not input.purview.unified_audit_log_ingestion_enabled == false
 	msg := "CIS 3.1.1: unified audit log search returned no records -- audit logging is not enabled, so tenant activity is not retained for investigation"
 }
 
@@ -87,12 +103,11 @@ dlp_policies := _ps_list("dlp_policies")
 
 label_policies := _ps_list("label_policies")
 
-# A DLP policy enforces when it is enabled and not in a Test mode. Mode must
-# be read: an absent Mode used to default to "" and count as enforcing.
+# A DLP policy enforces when it is enabled and its Mode is Enable. The test
+# modes report matches without preventing anything and Disable does nothing.
 enforcing(p) if {
 	p.Enabled == true
-	is_string(p.Mode)
-	not startswith(lower(p.Mode), "test")
+	p.Mode == "Enable"
 }
 
 _dlp_readable(p) if {
@@ -100,69 +115,133 @@ _dlp_readable(p) if {
 	is_string(p.Mode)
 }
 
-# TeamsLocation: a list of locations; null is no location
-_teams_locations(p) := p.TeamsLocation if is_array(p.TeamsLocation)
+# a location or inclusion property: a list; null is "not used". Absent is not read.
+_location(p, field) := p[field] if is_array(p[field])
 
-_teams_locations(p) := [] if object.get(p, "TeamsLocation", false) == null
+_location(p, field) := [] if object.get(p, field, false) == null
 
-# Workload: a comma-separated string or a list of strings
-_workloads(p) := [p.Workload] if is_string(p.Workload)
-
-_workloads(p) := [w | some w in p.Workload; is_string(w)] if is_array(p.Workload)
-
-_covers_teams(p) if {
-	enforcing(p)
-	count(_teams_locations(p)) > 0
+# the list names every account ("All"), as a string or as an object carrying it
+_includes_all(entries) if {
+	some e in entries
+	_is_all(e)
 }
 
+_is_all(e) if e == "All"
+
+_is_all(e) if e.Name == "All"
+
+_is_all(e) if e.DisplayName == "All"
+
+DLP_LOCATIONS := ["ExchangeLocation", "SharePointLocation", "OneDriveLocation", "TeamsLocation"]
+
+_has_location(p) if {
+	some field in DLP_LOCATIONS
+	count(_location(p, field)) > 0
+}
+
+# CIS 3.2.1: a DLP policy that is enforcing, with at least one of the four locations defined
+_protects_a_location(p) if {
+	enforcing(p)
+	_has_location(p)
+}
+
+# CIS 3.2.2: enforcing, for all Teams accounts
+_covers_teams(p) if {
+	enforcing(p)
+	_includes_all(_location(p, "TeamsLocation"))
+}
+
+# EnforcementPlanes: one string or a list of strings
+_planes(p) := [p.EnforcementPlanes] if is_string(p.EnforcementPlanes)
+
+_planes(p) := [e | some e in p.EnforcementPlanes; is_string(e)] if is_array(p.EnforcementPlanes)
+
+_planes(p) := [] if object.get(p, "EnforcementPlanes", false) == null
+
+_copilot_policy(p) if {
+	some e in _planes(p)
+	contains(lower(e), "copilotexperiences")
+}
+
+# CIS 3.2.3: enforcing, on the Copilot enforcement plane, for all accounts
 _covers_copilot(p) if {
 	enforcing(p)
-	some w in _workloads(p)
-	contains(lower(w), "copilot")
+	_copilot_policy(p)
+	_includes_all(_location(p, "LocationInclusions"))
 }
 
 # a control that asks for SOME qualifying policy fails only when every policy
 # could be read and none qualifies
-_dlp_all_readable(extra) if {
+_dlp_all_readable(control) if {
 	every p in dlp_policies {
 		_dlp_readable(p)
-		_dlp_field_readable(p, extra)
+		_dlp_decidable(p, control)
 	}
 }
 
-_dlp_field_readable(_, "") := true
+# a policy that does not enforce cannot meet any of the three, whatever it covers
+_dlp_decidable(p, _) if not enforcing(p)
 
-_dlp_field_readable(p, "TeamsLocation") if is_array(_teams_locations(p))
+_dlp_decidable(p, control) if {
+	enforcing(p)
+	_dlp_fields_readable(p, control)
+}
 
-_dlp_field_readable(p, "Workload") if is_array(_workloads(p))
+_dlp_fields_readable(p, "3.2.1") if {
+	every field in DLP_LOCATIONS {
+		is_array(_location(p, field))
+	}
+}
 
-violation contains msg if {
-	_dlp_all_readable("")
-	count([p | some p in dlp_policies; enforcing(p)]) == 0
-	msg := "CIS 3.2.1: no DLP policy is enabled and enforcing -- a policy in Test mode reports matches but does not prevent the data loss it detects"
+_dlp_fields_readable(p, "3.2.2") if is_array(_location(p, "TeamsLocation"))
+
+# a policy that is not on the Copilot plane needs no inclusions to be ruled out
+_dlp_fields_readable(p, "3.2.3") if {
+	is_array(_planes(p))
+	not _copilot_policy(p)
+}
+
+_dlp_fields_readable(p, "3.2.3") if {
+	_copilot_policy(p)
+	is_array(_location(p, "LocationInclusions"))
 }
 
 violation contains msg if {
-	_dlp_all_readable("TeamsLocation")
+	_dlp_all_readable("3.2.1")
+	count([p | some p in dlp_policies; _protects_a_location(p)]) == 0
+	msg := "CIS 3.2.1: no DLP policy is in Mode Enable with an Exchange, SharePoint, OneDrive or Teams location -- a policy in a test mode reports matches but does not prevent the data loss it detects"
+}
+
+violation contains msg if {
+	_dlp_all_readable("3.2.2")
 	count([p | some p in dlp_policies; _covers_teams(p)]) == 0
-	msg := "CIS 3.2.2: no enabled DLP policy covers Microsoft Teams, so sensitive content shared in chats and channels is not inspected"
+	msg := "CIS 3.2.2: no DLP policy in Mode Enable covers all Microsoft Teams accounts, so sensitive content shared in chats and channels is not inspected"
 }
 
 violation contains msg if {
-	_dlp_all_readable("Workload")
+	_dlp_all_readable("3.2.3")
 	count([p | some p in dlp_policies; _covers_copilot(p)]) == 0
-	msg := "CIS 3.2.3: no DLP policy is published for Copilot users, so content Copilot can surface is not covered by data loss prevention"
+	msg := "CIS 3.2.3: no DLP policy in Mode Enable covers Copilot interactions for all accounts, so content Copilot can surface is not covered by data loss prevention"
+}
+
+# CIS 3.3.1 -- a published sensitivity label policy (Type PublishedSensitivityLabel)
+PUBLISHED_LABEL_POLICY := "PublishedSensitivityLabel"
+
+_published_label_policy(p) if {
+	p.Enabled == true
+	p.Type == PUBLISHED_LABEL_POLICY
 }
 
 _labels_readable if {
 	every p in label_policies {
 		is_boolean(p.Enabled)
+		is_string(p.Type)
 	}
 }
 
 violation contains msg if {
 	_labels_readable
-	count([p | some p in label_policies; p.Enabled == true]) == 0
+	count([p | some p in label_policies; _published_label_policy(p)]) == 0
 	msg := "CIS 3.3.1: no Information Protection sensitivity label policy is published, so users have no labels to classify content with"
 }
 
@@ -194,40 +273,45 @@ compliance_report := {
 # pass. Each gate restates the condition of its rule above; change them
 # together.
 CONTROL_EVIDENCE := {
-	"3.1.1": ["purview.audit_log_accessible"],
-	"3.2.1": ["purview_ps.dlp_policies[].Enabled", "purview_ps.dlp_policies[].Mode"],
+	"3.1.1": ["purview.audit_log_accessible", "purview.unified_audit_log_ingestion_enabled"],
+	"3.2.1": array.concat(["purview_ps.dlp_policies[].Enabled", "purview_ps.dlp_policies[].Mode"], [concat("", ["purview_ps.dlp_policies[].", f]) | some f in DLP_LOCATIONS]),
 	"3.2.2": ["purview_ps.dlp_policies[].Enabled", "purview_ps.dlp_policies[].Mode", "purview_ps.dlp_policies[].TeamsLocation"],
-	"3.2.3": ["purview_ps.dlp_policies[].Enabled", "purview_ps.dlp_policies[].Mode", "purview_ps.dlp_policies[].Workload"],
-	"3.3.1": ["purview_ps.label_policies[].Enabled"],
+	"3.2.3": ["purview_ps.dlp_policies[].Enabled", "purview_ps.dlp_policies[].EnforcementPlanes", "purview_ps.dlp_policies[].LocationInclusions", "purview_ps.dlp_policies[].Mode"],
+	"3.3.1": ["purview_ps.label_policies[].Enabled", "purview_ps.label_policies[].Type"],
 }
 
-decidable contains "3.1.1" if facts_present
+# the ingestion flag decides 3.1.1; the probe alone does not, but it is part of
+# the collected evidence and must be readable too
+decidable contains "3.1.1" if {
+	facts_present
+	is_boolean(input.purview.unified_audit_log_ingestion_enabled)
+}
 
 # some qualifying policy decides on its own; otherwise every policy must be readable
 decidable contains "3.2.1" if {
 	some p in dlp_policies
-	enforcing(p)
+	_protects_a_location(p)
 }
 
-decidable contains "3.2.1" if _dlp_all_readable("")
+decidable contains "3.2.1" if _dlp_all_readable("3.2.1")
 
 decidable contains "3.2.2" if {
 	some p in dlp_policies
 	_covers_teams(p)
 }
 
-decidable contains "3.2.2" if _dlp_all_readable("TeamsLocation")
+decidable contains "3.2.2" if _dlp_all_readable("3.2.2")
 
 decidable contains "3.2.3" if {
 	some p in dlp_policies
 	_covers_copilot(p)
 }
 
-decidable contains "3.2.3" if _dlp_all_readable("Workload")
+decidable contains "3.2.3" if _dlp_all_readable("3.2.3")
 
 decidable contains "3.3.1" if {
 	some p in label_policies
-	p.Enabled == true
+	_published_label_policy(p)
 }
 
 decidable contains "3.3.1" if _labels_readable

@@ -5938,6 +5938,138 @@
        }
       ],
       "class": "security"
+     },
+     {
+      "id": "cis_oracle-cis.oracle_19c-1",
+      "title": "%s: evidence invalid — oracle.%s is not a list (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis.oracle_19c#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis.oracle_19c#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis.oracle_19c"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8700ed9a-347a-51f0-a7e8-797c7a5874ea",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_oracle-cis.oracle_19c-1_stmt",
+        "name": "statement",
+        "prose": "%s: evidence invalid — oracle.%s is not a list (got %s)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_oracle-cis.oracle_19c-2",
+      "title": "%s: evidence missing — oracle.%s[%d].%s %s",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis.oracle_19c#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis.oracle_19c#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis.oracle_19c"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8700ed9a-347a-51f0-a7e8-797c7a5874ea",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_oracle-cis.oracle_19c-2_stmt",
+        "name": "statement",
+        "prose": "%s: evidence missing — oracle.%s[%d].%s %s"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_oracle-cis.oracle_19c-3",
+      "title": "%s: evidence invalid — oracle.%s[%d] is not an object (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis.oracle_19c#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis.oracle_19c#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis.oracle_19c"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8700ed9a-347a-51f0-a7e8-797c7a5874ea",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_oracle-cis.oracle_19c-3_stmt",
+        "name": "statement",
+        "prose": "%s: evidence invalid — oracle.%s[%d] is not an object (got %s)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_oracle-cis.oracle_19c-4",
+      "title": "%s: evidence invalid — oracle.%s[%d] is not a string (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis.oracle_19c#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis.oracle_19c#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis.oracle_19c"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8700ed9a-347a-51f0-a7e8-797c7a5874ea",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_oracle-cis.oracle_19c-4_stmt",
+        "name": "statement",
+        "prose": "%s: evidence invalid — oracle.%s[%d] is not a string (got %s)"
+       }
+      ],
+      "class": "security"
      }
     ]
    }
