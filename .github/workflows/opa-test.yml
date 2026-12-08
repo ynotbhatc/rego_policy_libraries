@@ -18,10 +18,12 @@ on:
 permissions:
   contents: read
 
-# A new push to a pull request cancels that PR's run still in progress; main and scheduled runs
-# are never cancelled.
+# A new push to a pull request cancels that PR's run still in progress. Runs on main are not cancelled
+# while in progress, but GitHub keeps only one run waiting per group, so a second push to main replaces a
+# run that is still queued. Scheduled and manual runs have a group of their own: a push to main on a Monday
+# used to displace the weekly run before its newest-OPA job had started (audits of 2026-11-30 and 2026-12-07).
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'scheduled' || 'change' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -29,7 +31,11 @@ jobs:
     # Matrix legs show up as "Check and Test Rego Policies (OPA <version>)".
     # The validate-all job below keeps the historical check name so a required
     # status check pinned to it still fires, and it fails unless every leg passed.
-    name: Check and Test Rego Policies (OPA ${{ matrix.opa }})
+    # Each leg is split into parts that run side by side (the `if:` on every step names its part), so the run
+    # takes as long as its longest part instead of the sum: about 62 minutes in one job on 2026-12-07
+    # (bad-input harness 16, wasm 11, bundle check 8, tests twice 9, Regal 4.5, per-file load 3.5).
+    # Every step still runs on every pull request; nothing is skipped by path.
+    name: Check and Test Rego Policies (OPA ${{ matrix.opa }}, ${{ matrix.part }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -42,6 +48,9 @@ jobs:
         # Pull requests run the full suite on 1.23.0 only (one ~18-minute leg instead of two) plus a
         # parse and type check on 1.10.0 (step below); pushes to main and the weekly run keep both legs.
         opa: ${{ fromJSON(github.event_name == 'pull_request' && '["1.23.0"]' || '["1.10.0", "1.23.0"]') }}
+        # lint: compile, lint and the static checks. tests: the unit tests. coverage: make check-coverage-static.
+        # harness: make check-bad-input. converters: wasm bundles and round-trip tests.
+        part: [lint, tests, coverage, harness, converters]
 
     steps:
       - name: Checkout
@@ -63,7 +72,7 @@ jobs:
           opa version
 
       - name: Oldest supported OPA (1.10.0) parses and type-checks the tree (pull requests)
-        if: github.event_name == 'pull_request'
+        if: matrix.part == 'lint' && github.event_name == 'pull_request'
         run: |
           curl -sSL -o /tmp/opa_linux_amd64_static \
             "https://github.com/open-policy-agent/opa/releases/download/v1.10.0/opa_linux_amd64_static"
@@ -74,20 +83,32 @@ jobs:
           /tmp/opa_linux_amd64_static check . --ignore .github --ignore converters
 
       - name: Count control-level checks (scripts/count_controls.py must run clean)
+        if: matrix.part == 'lint'
         run: python3 scripts/count_controls.py --check-readme
 
-      - name: Site builds (scripts/build_site.py must run clean and list every page in sitemap.xml)
+      - name: Site builds (scripts/build_site.py must run clean, list every page in sitemap.xml, and change nothing)
+        if: matrix.part == 'lint'
         run: |
           python3 scripts/build_site.py
           test "$(grep -c '<loc>' sitemap.xml)" -ge 60
+          # GitHub Pages serves the committed pages. A build that changes or adds a file means the committed
+          # site is behind the tree (it advertised 1,083 policies for two releases; audit 2026-12-07).
+          # sitemap.xml is left out: its <lastmod> dates come from commit dates, which a pull request's merge
+          # commit and a shallow checkout change.
+          if [ -n "$(git status --porcelain -- . ':!sitemap.xml')" ]; then
+            echo "::error::the committed site is stale: run python3 scripts/build_site.py and commit the result"
+            git status --porcelain -- . ':!sitemap.xml' | head -40
+            exit 1
+          fi
 
       - name: Strict mode — unused imports, variables and arguments fail the build
+        if: matrix.part == 'lint'
         run: |
           opa check --strict benchmarks frameworks governance threat_detection crosswalk enforcement
 
       - name: Regal — the bugs category must stay clean (.regal/ci.yaml)
         # One leg is enough: the linter does not depend on the OPA version under test.
-        if: matrix.opa == '1.23.0'
+        if: matrix.part == 'lint' && matrix.opa == '1.23.0'
         env:
           REGAL_VERSION: "0.36.1"
           REGAL_SHA256: "75509b89de9d2fa12ac30157cc7269e7abc61e8c4c407a29ce897b681a78f8a4"
@@ -102,6 +123,7 @@ jobs:
             benchmarks frameworks governance threat_detection crosswalk enforcement tests
 
       - name: Per-file load — every module must compile on its own when uploaded one file at a time
+        if: matrix.part == 'lint'
         run: |
           # The product loads the library with one PUT /v1/policies per non-test file
           # into an empty OPA server. `opa check <dir>` compiles a directory as a unit
@@ -110,12 +132,19 @@ jobs:
           python3 scripts/check_per_file_load.py --quiet
 
       - name: Coverage stamps are current (custom.coverage in every module's METADATA)
-        run: make check-coverage
+        if: matrix.part == 'coverage'
+        run: make check-coverage-static
+
+      - name: Bad-input harness (a missing, null or wrongly typed fact never produces a pass)
+        if: matrix.part == 'harness'
+        run: make check-bad-input
 
       - name: Validate workflow YAML (a bad workflow file registers silently and never runs)
+        if: matrix.part == 'lint'
         run: python3 -c "import glob,yaml; [yaml.safe_load(open(f)) for f in glob.glob('.github/workflows/*.yml')]; print('workflows parse')"
 
       - name: Integration examples (docs/INTEGRATIONS.md must stay true — empty facts must fail closed)
+        if: matrix.part == 'lint'
         run: |
           set +e
           bash docs/ci-examples/evaluate.sh benchmarks/cis/rhel_9 docs/ci-examples/empty-facts.json cis_rhel9 | head -3
@@ -124,6 +153,7 @@ jobs:
           rm -f report.json
 
       - name: Quick-start examples (each examples/*/check.sh asserts the result its README states)
+        if: matrix.part == 'lint'
         run: |
           for c in examples/*/check.sh; do
             echo "== $c"
@@ -131,11 +161,12 @@ jobs:
           done
 
       - name: Converters — build the per-class wasm bundles (newest OPA leg) and run the round-trip tests
+        if: matrix.part == 'converters'
         env:
           OPA_LEG: ${{ matrix.opa }}
         run: |
-          # Per-class bundles only: the combined "all" bundle peaks near the runner's 16 GB.
-          # converters.yml still builds it on every release tag.
+          # Per-class bundles only, the same build converters.yml runs on a release tag (make wasm).
+          # The combined "all" bundle (make wasm-all) is a local build.
           # The build runs on the newest pinned leg (1.23.0) only. On 1.10.0 the runner was shut down during this
           # step often enough (main at ea38b446, and the next pull request) that the leg's tests
           # never ran; the bundle build does not depend on the OPA version under test, so one leg
@@ -146,10 +177,14 @@ jobs:
             echo "wasm bundle build skipped on OPA ${OPA_LEG}; it runs on the 1.23.0 leg"
           fi
           python3 -m pip install -q jsonschema
+          # pipefail: without it the step takes tee's exit status and a failed check-converters passes
+          # (the XCCDF id export was stale on main and the job stayed green; audit 2026-12-07)
+          set -o pipefail
           make check-converters 2>&1 | tee /tmp/cc.log
           ! grep -q '^SKIP schema validation' /tmp/cc.log
 
       - name: Syntax check — benchmarks
+        if: matrix.part == 'tests'
         run: |
           # Package-aware: check the whole tree at once so cross-file
           # references within a package resolve (per-file `opa check`
@@ -159,6 +194,7 @@ jobs:
           echo "benchmarks/ OK"
 
       - name: Syntax check — frameworks
+        if: matrix.part == 'tests'
         run: |
           # Package-aware: check the whole tree at once so cross-file
           # references within a package resolve (per-file `opa check`
@@ -168,6 +204,7 @@ jobs:
           echo "frameworks/ OK"
 
       - name: Syntax check — enforcement
+        if: matrix.part == 'tests'
         run: |
           # Package-aware: check the whole tree at once so cross-file
           # references within a package resolve (per-file `opa check`
@@ -177,6 +214,7 @@ jobs:
           echo "enforcement/ OK"
 
       - name: Syntax check — governance
+        if: matrix.part == 'tests'
         run: |
           # Package-aware: check the whole tree at once so cross-file
           # references within a package resolve (per-file `opa check`
@@ -186,6 +224,7 @@ jobs:
           echo "governance/ OK"
 
       - name: Syntax check — threat_detection
+        if: matrix.part == 'tests'
         run: |
           # Package-aware: check the whole tree at once so cross-file
           # references within a package resolve (per-file `opa check`
@@ -195,6 +234,7 @@ jobs:
           echo "threat_detection/ OK"
 
       - name: Run policy tests
+        if: matrix.part == 'tests'
         run: |
           # Load the WHOLE repo in one run, per CLAUDE.md. Two reasons this
           # is not a per-directory loop:
@@ -211,9 +251,12 @@ jobs:
           echo "Running tests ..."
           # --timeout: the whole-benchmark report tests (Windows 2019/2022, 400 controls) take ~1 s
           # locally and several times that on shared runners; OPA's 5 s default made them flaky.
-          opa test . --ignore .github --ignore converters --timeout 30s
+          # pipefail: the step must take opa's exit status, not tee's. The log feeds the next step.
+          set -o pipefail
+          opa test . --ignore .github --ignore converters --timeout 30s 2>&1 | tee /tmp/opa-test.log
 
       - name: Guard against silent test-discovery loss
+        if: matrix.part == 'tests'
         run: |
           # A drop in test count means tests stopped being discovered, which
           # looks identical to "all tests pass". Fail loudly instead.
@@ -223,7 +266,8 @@ jobs:
           # than the current total, so that a branch which does not carry
           # this tree's tests still passes. Ratchet it upward deliberately.
           MIN_TESTS=3000
-          count=$(opa test . --ignore .github --ignore converters --timeout 30s 2>&1 | grep -oE 'PASS: [0-9]+' | grep -oE '[0-9]+')
+          # Reads the summary of the run above instead of running the whole suite a second time.
+          count=$(grep -oE 'PASS: [0-9]+' /tmp/opa-test.log | grep -oE '[0-9]+' | tail -1)
           echo "tests run: ${count:-0} (floor: $MIN_TESTS)"
           if [ "${count:-0}" -lt "$MIN_TESTS" ]; then
             echo "ERROR: expected at least $MIN_TESTS tests, ran ${count:-0}."
@@ -232,9 +276,11 @@ jobs:
           fi
 
       - name: Reject verbatim CIS recommendation titles
+        if: matrix.part == 'lint'
         run: python3 scripts/check_cis_verbatim.py benchmarks/cis
 
       - name: Verify CIS control ids against the benchmark enumeration
+        if: matrix.part == 'lint'
         run: |
           # Unit tests cannot catch a violation message that cites the wrong
           # CIS control number -- they assert against the same wrong number.
@@ -252,6 +298,7 @@ jobs:
             --policy-dir benchmarks/cis/windows_server_2019_modular
 
       - name: Verify every recommendation is accounted for exactly once
+        if: matrix.part == 'lint'
         run: |
           # check_cis_ids.py verifies the ids we DO cite. It cannot see a
           # control that nothing mentions -- and neither can opa test,
@@ -277,6 +324,7 @@ jobs:
             --package cis_windows_server_2019
 
       - name: Assert the guard still rejects the deprecated m365 tree
+        if: matrix.part == 'lint'
         run: |
           # benchmarks/cis/saas/m365/ is deprecated precisely because its
           # control ids do not match the benchmark. If this ever starts
@@ -292,6 +340,7 @@ jobs:
           echo "OK: guard correctly rejects the deprecated m365/ tree"
 
       - name: Count policies
+        if: matrix.part == 'lint'
         run: |
           total=$(find . -name "*.rego" -not -path "./.git/*" | wc -l)
           echo "Total .rego files: $total"
@@ -303,14 +352,14 @@ jobs:
 
   # Same display name the branch protection rule already requires. A matrix
   # leg replaces that name, so this job is the one that stays required: it
-  # passes only when every OPA version in the matrix passed.
+  # passes only when every OPA version and every part in the matrix passed.
   validate-all:
     name: Check and Test Rego Policies
     needs: validate
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Require every OPA version
+      - name: Require every OPA version and every part
         run: |
           result="${{ needs.validate.result }}"
           echo "OPA matrix result: ${result}"
