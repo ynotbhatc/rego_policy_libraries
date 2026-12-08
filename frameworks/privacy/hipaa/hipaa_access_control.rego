@@ -393,7 +393,7 @@ _typed_sections := {
 # list -> the yes/no facts and the numeric facts this module reads from each entry
 _typed_items := {
 	"users": {"bool": {"shared_account", "phi_access_disabled", "phi_access", "phi_access_justified", "minimum_necessary_justified"}, "num": {"last_access_review_days"}},
-	"phi_systems": {"bool": {"data_at_rest_encrypted"}, "num": {}},
+	"phi_systems": {"bool": {"data_at_rest_encrypted"}, "num": set()},
 }
 
 evidence_invalid contains msg if {

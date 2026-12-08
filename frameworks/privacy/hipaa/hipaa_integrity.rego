@@ -254,7 +254,7 @@ _std := "164.312(c)"
 
 # section -> the yes/no facts and the numeric facts this module reads from it
 _typed_sections := {
-	"integrity": {"bool": {"policies_and_procedures_implemented", "change_management_process", "write_protection_on_archived_phi", "checksum_or_hash_enabled", "digital_signatures_for_phi_export", "secure_deletion_policy", "media_reuse_without_sanitization"}, "num": {}},
+	"integrity": {"bool": {"policies_and_procedures_implemented", "change_management_process", "write_protection_on_archived_phi", "checksum_or_hash_enabled", "digital_signatures_for_phi_export", "secure_deletion_policy", "media_reuse_without_sanitization"}, "num": set()},
 	"backup": {"bool": {"regular_backups_enabled", "offsite_or_cloud_backup", "restore_tested"}, "num": {"backup_frequency_hours", "restore_test_days"}},
 }
 
