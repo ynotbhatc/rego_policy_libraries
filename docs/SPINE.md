@@ -1,7 +1,7 @@
 # The Compliance Spine
 
-**Version:** v1.1
-**Date:** 2026-12-05
+**Version:** v1.2
+**Date:** 2026-12-07
 **Authors:** Tim Coulter (Red Hat) with Claude (Anthropic)
 
 A technical check is run once, on the system it applies to. Its result is then reported against every standard
@@ -43,7 +43,7 @@ Counted from `crosswalk/` on 2026-12-05, after 37 STIGs were added.
 | STIG rules on the spine | 6,803 |
 | STIG platforms | 60 (Linux, Windows, macOS, directory and DNS, databases, containers, network, virtualisation, web and application servers, browsers and office software, automation) |
 | Distinct 800-53 base controls those rules reach | 76, in 11 control families |
-| Rule-to-control pairs | 8,315 (907 rules map to more than one control) |
+| Rule-to-control pairs | 8,315: 8,310 in the main table and 5 held per benchmark, where two STIGs give one rule id different controls (907 rules map to more than one control) |
 | Controls checked on 20 or more of the 60 platforms | 36 |
 | Controls checked on 40 or more | 6: CM-6 (53), CM-7 (51), IA-5 (45), AU-3 (45), AU-12 (44), SC-5 (42) |
 | Controls checked on all 60 platforms | none |
@@ -158,6 +158,16 @@ Not yet wired: frameworks with no map on the spine.
 | CMS MARS-E 2.0 (`frameworks/privacy/cms_mars_e`) | 800-53 Rev 4 ids (`AC-11 (1)`, ...) | A Rev 4 to Rev 5 step, or a module for ARC-AMPE, which replaces MARS-E |
 
 Two ISO Annex A controls, `A.7.6` and `A.8.34`, are in no NIST mapping, so benchmark results never reach them.
+
+## Further reading
+
+Two articles describe the spine for a general reader. Their figures are counts on the dates given and will differ
+from this page as the library grows; this page and the data files are the current reading.
+
+- [The Compliance Spine](https://www.linkedin.com/feed/update/urn:li:activity:7534673775280418817/), 4 December
+  2026: the security view, one list of controls for the whole estate.
+- [The Compliance Spine, Part 2](https://www.linkedin.com/feed/update/urn:li:activity:7535755468166660097/),
+  7 December 2026: the compliance view, what one assessment reaches in each framework and where it stops.
 
 ## Prior work
 
