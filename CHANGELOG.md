@@ -9,10 +9,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Fixed — release assets, stale figures, a STIG quick start
-- **Release assets.** The v2.6.0 release has no download files: its converter build was stopped on the runner
-  while building the WASM bundles. `make wasm`, which the release workflow calls, now builds the per-class bundles
-  (`opa-security`, `opa-compliance`, `opa-ot`) only, the same build pull-request CI runs. The combined bundle of
-  the whole library moves to `make wasm-all` and is no longer a release asset.
+- **Release assets.** The v2.6.0 release has no download files: the release workflow builds the WASM bundles on
+  OPA 1.10.0, and at the library's current size the `opa-security` bundle alone passes 17 GB of memory within
+  seconds on that version, so the runner was shut down. Pull-request CI builds the same bundles on 1.23.0 and
+  passes. `make wasm`, which the release workflow calls, now builds the per-class bundles (`opa-security`,
+  `opa-compliance`, `opa-ot`) only, the same build pull-request CI runs; the combined bundle moves to
+  `make wasm-all` and is no longer a release asset. Moving the release workflow to OPA 1.23.0 is a separate,
+  owner-approved workflow change; the assets attach once both are in a tag.
 - **Figures.** `converters/README.md` said 143 OSCAL catalogs (234); `docs/ASSURANCE.md` said 61,328 tests
   (61,382, passing on OPA 1.10.0 and 1.23.0 at `cb75d518`).
 

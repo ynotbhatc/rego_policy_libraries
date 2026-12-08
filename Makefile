@@ -66,8 +66,8 @@ wasm:
 wasm-classes:
 	@python3 converters/packaging/wasm/build.py --no-all
 
-# Per-class bundles plus one bundle of the whole library. Not built in CI: at v2.6.0 the combined build needs more
-# memory than a GitHub-hosted runner has (16 GB). Run it on a machine with 32 GB or more.
+# Per-class bundles plus one bundle of the whole library. Not built in CI: the combined build already peaked near
+# the 16 GB of a GitHub-hosted runner at v2.5.0. Run it on a machine with 32 GB or more.
 wasm-all:
 	@python3 converters/packaging/wasm/build.py
 

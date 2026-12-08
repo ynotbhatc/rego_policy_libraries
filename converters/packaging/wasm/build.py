@@ -13,8 +13,9 @@ Output: out/<class>.tar.gz (policy.wasm + data + .manifest), out/manifest.json
     python3 converters/packaging/wasm/build.py [--out DIR] [--classes security,compliance,ot] [--no-all]
 
 --no-all skips the combined bundle. Pull-request CI and the release workflow (converters.yml, through
-`make wasm`) both use it: the combined build needs more than the 16 GB of a GitHub-hosted runner at
-v2.6.0, so a release publishes the per-class bundles. `make wasm-all` builds the combined bundle on a
+`make wasm`) both use it: the combined build already peaked near the 16 GB of a GitHub-hosted runner
+at v2.5.0, so a release publishes the per-class bundles. Build with the newest pinned OPA (1.23.0): on 1.10.0
+the opa-security bundle alone passes 17 GB within seconds at the library's v2.6.0 size. `make wasm-all` builds the combined bundle on a
 machine with enough memory.
 
 Data files: a data.json / data.yaml in the tree lands in the bundle's data.json at its path from the
