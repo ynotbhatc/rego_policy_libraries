@@ -8,6 +8,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed — release assets, stale figures, a STIG quick start
+- **Release assets.** The v2.6.0 release has no download files: its converter build was stopped on the runner
+  while building the WASM bundles. `make wasm`, which the release workflow calls, now builds the per-class bundles
+  (`opa-security`, `opa-compliance`, `opa-ot`) only, the same build pull-request CI runs. The combined bundle of
+  the whole library moves to `make wasm-all` and is no longer a release asset.
+- **Figures.** `converters/README.md` said 143 OSCAL catalogs (234); `docs/ASSURANCE.md` said 61,328 tests
+  (61,382, passing on OPA 1.10.0 and 1.23.0 at `cb75d518`).
+
+### Added — DISA STIG quick start
+- `examples/stig_rhel9/`: a sample RHEL 9 input for `stig.rhel_9.main` (445 rules, 6 open: 2 CAT I, 4 CAT II),
+  with a README that explains each finding and a `check.sh` that CI runs.
+
 ## [2.6.0] - 2026-12-07
 
 The compliance spine and 37 more DISA STIGs. Benchmark results now reach six frameworks through a shared set of NIST SP 800-53 controls (SP 800-53, FedRAMP, SP 800-171, CSF 2.0, ISO/IEC 27001, CMMC), the STIG side grows to 6,803 rules on 60 platforms, PQC Readiness reports migration progress, and the bad-input backlog is closed. Many entries below are marked stricter or breaking: read them before moving a pin from 2.5.0.

@@ -18,7 +18,7 @@ oldest supported OPA (1.10.0) and the newest pinned one (1.23.0). A weekly job r
 
 | Gate | What it proves | Reproduce |
 |---|---|---|
-| Unit tests | 61,328 tests pass (main at `926775b1`, 2026-12-07, OPA 1.23.0) | `opa test . --ignore .github --ignore converters` |
+| Unit tests | 61,382 tests pass (main at `cb75d518`, 2026-12-07, OPA 1.10.0 and 1.23.0) | `opa test . --ignore .github --ignore converters` |
 | Strict compile on two OPA versions | Every module compiles, including on its own with no other package loaded | `make lint`, `make check-per-file-load` |
 | Bad-input harness | About 70,000 generated cases: a fact that is missing, null, wrongly typed or a string where a boolean is expected never produces a pass | `make check-bad-input` |
 | Empty input | Every framework entrypoint reports `compliant: false` with a `FAIL-CLOSED` reason when given no facts | `make check-no-data` |
