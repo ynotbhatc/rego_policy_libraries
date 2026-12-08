@@ -3,7 +3,7 @@
 
 OPA ?= opa
 
-.PHONY: test lint metadata check count mutation wasm wasm-classes coverage check-no-data check-no-library-tests check-bad-input check-boolean-rule check-generated check-bundle check-coverage check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases policy-documents policy-documents-docx load-security load-compliance load-ot help
+.PHONY: test lint metadata check count mutation wasm wasm-classes coverage check-no-data check-no-library-tests check-bad-input check-boolean-rule check-generated check-bundle check-coverage check-coverage-static check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases policy-documents policy-documents-docx load-security load-compliance load-ot help
 
 help:
 	@echo "Targets:"
@@ -134,6 +134,12 @@ check-bundle:
 	@D=$$(mktemp -d) && { OPA=$(OPA) bash scripts/build_bundle.sh "$$D/bundle.tar.gz" check && OPA=$(OPA) python3 scripts/check_bundle.py "$$D/bundle.tar.gz"; RC=$$?; rm -rf "$$D"; exit $$RC; }
 
 check-coverage:
+	@$(MAKE) --no-print-directory check-coverage-static
+	@$(MAKE) --no-print-directory check-bad-input
+
+# check-coverage without the bad-input harness. CI runs the two halves side by side (the harness is the
+# longest single gate); `make check-coverage` runs both, so the local command is unchanged.
+check-coverage-static:
 	@$(MAKE) --no-print-directory check-bundle
 	@$(MAKE) --no-print-directory check-no-library-tests
 	@python3 scripts/check_duplicate_test_names.py
@@ -142,7 +148,6 @@ check-coverage:
 	@OPA=$(OPA) python3 scripts/check_undefined_negation.py --check
 	@python3 scripts/coverage_report.py --check
 	@$(MAKE) --no-print-directory check-generated
-	@$(MAKE) --no-print-directory check-bad-input
 	@$(MAKE) --no-print-directory check-boolean-rule
 
 # generated files that CI must see current: the no-data test lists every entrypoint; the NIST 800-53 index

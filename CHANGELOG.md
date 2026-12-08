@@ -8,6 +8,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — CI runs its gates side by side
+- `make check-coverage-static` is `make check-coverage` without the bad-input harness; `make check-coverage` runs
+  both, so the local command is unchanged. The workflow runs the two halves, the unit tests, the lint steps and
+  the converters as parallel parts of the same required check, and runs the unit-test suite once instead of
+  twice. Every gate still runs on every pull request. A run took about 62 minutes in one job on 2026-12-07; the
+  longest part (the bad-input harness) is about 16.
+
 ### Fixed — values checked against the publisher's benchmark text: CIS Microsoft 365 v7.0.0, Debian 11, Ubuntu 20.04, MySQL 8.0, Oracle 19c (2026-12-07)
 **Stricter, and breaking for collectors.** These modules were written without the benchmark text in hand; each check
 was now read against it. Results change for systems that passed before, and several checks need facts that
