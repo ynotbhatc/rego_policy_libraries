@@ -3,7 +3,7 @@
 
 OPA ?= opa
 
-.PHONY: test lint metadata check count mutation wasm wasm-classes coverage check-no-data check-no-library-tests check-bad-input check-boolean-rule check-generated check-bundle check-coverage check-coverage-static check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases policy-documents policy-documents-docx load-security load-compliance load-ot help
+.PHONY: test lint metadata check count mutation wasm wasm-classes wasm-all coverage check-no-data check-no-library-tests check-bad-input check-boolean-rule check-generated check-bundle check-coverage check-coverage-static check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases policy-documents policy-documents-docx load-security load-compliance load-ot help
 
 help:
 	@echo "Targets:"
@@ -57,12 +57,19 @@ count:
 	@echo "=== Control-level check count (scripts/count_controls.py) — also restamps docs/metrics.json ==="
 	@python3 scripts/count_controls.py --write-json
 
+# One bundle per OPA class (opa-security, opa-compliance, opa-ot): what a release publishes and what the product
+# loads, one per container. `make wasm` and `make wasm-classes` are the same build; both names are kept because the
+# release workflow calls the first and pull-request CI the second.
 wasm:
-	@python3 converters/packaging/wasm/build.py
+	@python3 converters/packaging/wasm/build.py --no-all
 
-# per-class bundles only (pull-request CI; the combined bundle is built at release)
 wasm-classes:
 	@python3 converters/packaging/wasm/build.py --no-all
+
+# Per-class bundles plus one bundle of the whole library. Not built in CI: the combined build already peaked near
+# the 16 GB of a GitHub-hosted runner at v2.5.0. Run it on a machine with 32 GB or more.
+wasm-all:
+	@python3 converters/packaging/wasm/build.py
 
 oscal:
 	@python3 converters/exports/oscal/build.py

@@ -25,6 +25,7 @@ repository root.
 | platform | framework key | command | headline |
 |---|---|---|---|
 | [RHEL 9 server](../examples/rhel9/) | `cis_rhel9` | `opa eval -d benchmarks/cis/rhel_9 -i examples/rhel9/facts.json -f pretty 'data.cis_rhel9.main.compliance_report'` | 25 of 352 controls fail, none evidence missing |
+| [RHEL 9 server, DISA STIG](../examples/stig_rhel9/) | `stig_rhel_9` | `opa eval -d benchmarks/stig/rhel_9 -i examples/stig_rhel9/facts.json -f pretty 'data.stig.rhel_9.main.compliance_report'` | 6 of 445 rules open (2 CAT I, 4 CAT II), none evidence missing |
 | [Windows Server 2022](../examples/cis_windows_2022/) | `cis_windows_2022` | `opa eval -d benchmarks/cis/windows_server_2022_modular --ignore tests -i examples/cis_windows_2022/facts.json -f pretty 'data.cis_windows_2022.main.compliance_report'` | 5 of 378 applicable controls fail (Level 2 member server), none evidence missing |
 | [Microsoft 365 tenant](../examples/cis_m365_v7/) | `cis_m365_v7` | `opa eval -d benchmarks/cis/saas/m365_v7 --ignore tests -i examples/cis_m365_v7/facts.json -f pretty 'data.cis_m365_v7.main.compliance_report'` | 6 of 160 controls fail (E5 Level 2), none evidence missing |
 | [NIST SP 800-53, Access Control family](../examples/nist_800_53/) | `nist.sp800_53.access_control` | `opa eval -d frameworks/federal/nist/sp_800_53/access_control -i examples/nist_800_53/facts.json -f pretty 'data.nist.sp800_53.access_control.compliance_report'` | 5 of 61 AC controls fail, none evidence missing |
