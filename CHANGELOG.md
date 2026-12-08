@@ -27,6 +27,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Docs: `docs/SPINE.md` v1.2, `crosswalk/README.md`. Tests: `crosswalk/tests/test_pqc_readiness_lane.rego`.
 
 
+### Fixed — release assets, stale figures, a STIG quick start
+- **Release assets.** The v2.6.0 release has no download files: the release workflow builds the WASM bundles on
+  OPA 1.10.0, and at the library's current size the `opa-security` bundle alone passes 17 GB of memory within
+  seconds on that version, so the runner was shut down. Pull-request CI builds the same bundles on 1.23.0 and
+  passes. `make wasm`, which the release workflow calls, now builds the per-class bundles (`opa-security`,
+  `opa-compliance`, `opa-ot`) only, the same build pull-request CI runs; the combined bundle moves to
+  `make wasm-all` and is no longer a release asset. Moving the release workflow to OPA 1.23.0 is a separate,
+  owner-approved workflow change; the assets attach once both are in a tag.
+- **Figures.** `converters/README.md` said 143 OSCAL catalogs (234); `docs/ASSURANCE.md` said 61,328 tests
+  (61,382, passing on OPA 1.10.0 and 1.23.0 at `cb75d518`).
+
+### Added — DISA STIG quick start
+- `examples/stig_rhel9/`: a sample RHEL 9 input for `stig.rhel_9.main` (445 rules, 6 open: 2 CAT I, 4 CAT II),
+  with a README that explains each finding and a `check.sh` that CI runs.
+
 ### Changed — CI runs its gates side by side
 - `make check-coverage-static` is `make check-coverage` without the bad-input harness; `make check-coverage` runs
   both, so the local command is unchanged. The workflow runs the two halves, the unit tests, the lint steps and

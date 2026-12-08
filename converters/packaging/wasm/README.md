@@ -4,11 +4,13 @@
 **Kind:** packaging — the policies are compiled, not translated
 **Covers:** every `<framework>.main` orchestrator plus `kubernetes.admission`, with the checks those entrypoints evaluate (the library's current count is on the [README](../../../README.md) count line, which CI verifies)
 **How:** `build.py` discovers the entrypoints from the tree and runs `opa build -t wasm` once per OPA class
-(`opa-security`, `opa-compliance`, `opa-ot`) and once for everything, writing `out/<class>.tar.gz` and
-`out/manifest.json` (entrypoints, sha256, size).
+(`opa-security`, `opa-compliance`, `opa-ot`), writing `out/<class>.tar.gz` and `out/manifest.json` (entrypoints,
+sha256, size). A release publishes these per-class bundles. `make wasm-all` adds one bundle of the whole library;
+it needs more memory than a GitHub-hosted runner has, so it is a local build, not a release asset.
 
 ```
-make wasm                       # builds into converters/packaging/wasm/out/
+make wasm                       # per-class bundles into converters/packaging/wasm/out/
+make wasm-all                   # the same plus the combined bundle (32 GB of memory or more)
 make check-converters           # round-trip test (needs an opa with the wasm engine)
 ```
 
