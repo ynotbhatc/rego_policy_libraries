@@ -235,8 +235,8 @@ def render_md(doc: dict) -> str:
         "     and examples/. Do not edit: `make check-generated` fails when it is stale. -->",
         "",
         f"One row per framework key at library version {doc['library_version']}: {len(rows)} keys. Search this page for a "
-        "standard, a version or a platform (Ctrl-F or Cmd-F), use the filter on the "
-        f"[published catalog](https://ynotbhatc.github.io/rego_policy_libraries/), or ask the command line:",
+        "standard, a version or a platform (Ctrl-F or Cmd-F), use the "
+        f"[search page](https://ynotbhatc.github.io/rego_policy_libraries/find.html), or ask the command line:",
         "",
         "```bash",
         "python3 scripts/policy_lookup.py find rhel 9            # every word must match",
