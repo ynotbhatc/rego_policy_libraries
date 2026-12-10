@@ -1,6 +1,6 @@
 # Rego Policy Libraries
 
-> The largest open library of executable compliance policy anyone can verify: 33,582 control-level checks in 1,234 policy files, mapped to 234 framework catalogs, written in
+> The largest open library of executable compliance policy anyone can verify: 33,598 control-level checks in 1,236 policy files, mapped to 234 framework catalogs, written in
 > Open Policy Agent (OPA) Rego v1. Apache 2.0. Every framework exposes a uniform compliance_report
 > entrypoint that fails closed: no facts means non-compliant, with the reason.
 
@@ -40,15 +40,15 @@ each named in `violations`. Drop `-i examples/rhel9/facts.json` and every contro
   (a list of strings, each starting with the control id). Most frameworks add `passed_controls`,
   `compliance_percentage` and per-section results.
 - Missing evidence fails: a control whose facts were not collected reports "evidence missing"; it never passes by default.
-- Size at release 2.7.0: 33,582 control-level checks in 1,234 policy files, mapped to 234 framework catalogs.
+- Size at release 2.7.0: 33,598 control-level checks in 1,236 policy files, mapped to 234 framework catalogs.
 - Release bundle (OCI, built with OPA 1.10.0): `ghcr.io/ynotbhatc/rego_policy_libraries:<version>`, for example
   `oras pull ghcr.io/ynotbhatc/rego_policy_libraries:latest`, then `opa run --server --bundle bundle.tar.gz`.
 
 ## Standards
 
-One page per standard directory that holds at least 4 policy files: 106 pages covering 1,029 of the
-1,234 policy files. The other 205 files sit in smaller directories and in `crosswalk/`; the
-[homepage catalog](https://ynotbhatc.github.io/rego_policy_libraries/) lists every directory, and its sections add up to 1,234.
+One page per standard directory that holds at least 4 policy files: 106 pages covering 1,030 of the
+1,236 policy files. The other 206 files sit in smaller directories and in `crosswalk/`; the
+[homepage catalog](https://ynotbhatc.github.io/rego_policy_libraries/) lists every directory, and its sections add up to 1,236.
 
 - [AI Governance](https://ynotbhatc.github.io/rego_policy_libraries/standard/governance-ai.html): 5 policy files
 - [AMI / NIST IR 7628](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-critical-infrastructure-ami.html): 12 policy files
@@ -83,7 +83,7 @@ One page per standard directory that holds at least 4 policy files: 106 pages co
 - [Cjis](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-federal-cjis.html): 14 policy files
 - [Corporate](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-management-corporate.html): 4 policy files
 - [Cyber Essentials](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-regional-cyber-essentials.html): 6 policy files
-- [DORA](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-financial-dora.html): 4 policy files
+- [DORA](https://ynotbhatc.github.io/rego_policy_libraries/standard/frameworks-financial-dora.html): 5 policy files
 - [Databases](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-databases.html): 5 policy files
 - [Debian 12](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-debian-12.html): 23 policy files
 - [Debian 13](https://ynotbhatc.github.io/rego_policy_libraries/standard/benchmarks-cis-debian-13.html): 23 policy files

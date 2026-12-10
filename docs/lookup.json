@@ -3092,7 +3092,7 @@
    "entrypoints": [
     "data.dora.main.compliance_report"
    ],
-   "policy_files": 4,
+   "policy_files": 5,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -5657,6 +5657,7 @@
    ],
    "domains": [
     "cryptography",
+    "financial",
     "us-federal"
    ],
    "directories": [
@@ -5669,7 +5670,7 @@
    "entrypoints": [
     "data.pqc.main.compliance_report"
    ],
-   "policy_files": 2,
+   "policy_files": 3,
    "label": "partial",
    "example": null,
    "gaps": [

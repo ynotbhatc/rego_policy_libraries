@@ -2044,6 +2044,9 @@
     },
     "transaction_volume": {
       "annual": 1500000
+    },
+    "cryptography_review": {
+      "industry_trends_monitored": true
     }
   },
   "openshift": {
@@ -2220,5 +2223,25 @@
         "default": true
       }
     }
+  },
+  "pqc": {
+    "assessment_date": "2026-12-01",
+    "inventory": {
+      "reviewed_date": "2026-06-30",
+      "migration_plan_exists": true
+    },
+    "crypto_inventory": [
+      {
+        "asset": "payment-gateway-tls",
+        "algorithm": "ECDHE-P256",
+        "usage": "key_establishment",
+        "pqc_migration_planned": true
+      },
+      {
+        "asset": "cardholder-data-vault",
+        "algorithm": "AES-256",
+        "usage": "symmetric"
+      }
+    ]
   }
 }
