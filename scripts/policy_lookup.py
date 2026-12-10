@@ -69,8 +69,10 @@ def inspect_tree() -> tuple[dict, dict]:
             fw = custom.get("framework")
             if a.get("scope") != "package" or not isinstance(fw, str):
                 continue
-            row = keys.setdefault(fw, {"dirs": set(), "class": set(), "domains": set()})
+            row = keys.setdefault(fw, {"dirs": set(), "class": set(), "domains": set(), "titles": {}})
             row["dirs"].add(str(Path(ann["location"]["file"]).parent))
+            if isinstance(a.get("title"), str):
+                row["titles"][ann["location"]["file"]] = a["title"].strip()
             if isinstance(custom.get("class"), str):
                 row["class"].add(custom["class"])
             row["domains"].update(d for d in custom.get("domains") or [] if isinstance(d, str))
@@ -159,6 +161,11 @@ def build_rows() -> dict:
         # no <key>.main: list the reports that no other report in the set sits above (the tree's own top level)
         other = [] if entrypoints else [f"data.{p}.compliance_report" for p in reports
                                         if not any(p.startswith(q + ".") for q in reports)][:8]
+        # the module's own name for itself: the title of its <key>.main package, else of its shortest-named file
+        titled = sorted(live["titles"], key=lambda f: (not packages.get(f, "").endswith(".main"), len(f), f))
+        title = live["titles"][titled[0]] if titled else ""
+        if title.startswith("Bridge:"):  # a routing alias describes the route, not the policy
+            title = ""
         found = sorted({labels[e[5:-len(".main.compliance_report")]]["label"] for e in entrypoints
                         if e[5:-len(".main.compliance_report")] in labels}, key=LABEL_RANK.get)
         standards = [{"standard": s["standard"], "version": str(s["version"]), "publisher": s.get("publisher", "")}
@@ -175,6 +182,7 @@ def build_rows() -> dict:
                 gaps.append("evidence-incomplete")
         rows.append({
             "key": key,
+            "title": title,
             "internal": bool(entry.get("internal")),
             "standards": standards,
             "class": sorted(live["class"]),
@@ -221,9 +229,12 @@ GAP_TEXT = {
 def std_cell(row: dict) -> tuple[str, str, str]:
     if row["internal"] or not row["standards"]:
         return "AAC policy (no upstream standard)", "", "AAC"
-    return (" + ".join(s["standard"] for s in row["standards"]),
-            " + ".join(s["version"] for s in row["standards"]),
-            " + ".join(dict.fromkeys(s["publisher"] for s in row["standards"])))
+    stds = row["standards"]
+    pubs = " + ".join(dict.fromkeys(s["publisher"] for s in stds))
+    if len(stds) == 1:
+        return stds[0]["standard"], stds[0]["version"], pubs
+    # several source documents: each keeps its own version beside its name
+    return "; ".join(f"{s['standard']} ({s['version']})" for s in stds), f"{len(stds)} documents", pubs
 
 
 def render_md(doc: dict) -> str:
@@ -279,7 +290,8 @@ def render_md(doc: dict) -> str:
             std, ver, _ = std_cell(r)
             ep = "<br>".join(f"`{e}`" for e in r["entrypoints"]) or "—"
             sample = f"[sample](../{r['example']}/)" if r["example"] else "—"
-            out.append(f"| [{std}](../{r['directories'][0]}/) | {ver or '—'} | `{r['key']}` | {ep} | {r['label'] or '—'} | {sample} |")
+            name = f"[{std}](../{r['directories'][0]}/)" + (f"<br><sub>{r['title'].replace('|', '/')}</sub>" if r.get("title") else "")
+            out.append(f"| {name} | {ver or '—'} | `{r['key']}` | {ep} | {r['label'] or '—'} | {sample} |")
         out.append("")
     out += render_gaps_md(doc)
     return "\n".join(out) + "\n"
@@ -366,7 +378,7 @@ def load_index(a) -> dict:
 
 
 def tokens(r: dict) -> set[str]:
-    text = " ".join([r["key"], *r["domains"], *r["directories"],
+    text = " ".join([r["key"], r.get("title", ""), *r["domains"], *r["directories"],
                      *(f"{s['standard']} {s['version']} {s['publisher']}" for s in r["standards"])]).lower()
     return set(re.findall(r"[a-z0-9]+", text))
 
@@ -397,7 +409,7 @@ def cmd_find(a) -> int:
     w = max(len(r["key"]) for r in hits)
     for r in hits:
         std, ver, _ = std_cell(r)
-        print(f"{r['key']:<{w}}  {ver or '-':<14}  {r['label'] or '-':<12}  {std}")
+        print(f"{r['key']:<{w}}  {ver or '-':<14}  {r['label'] or '-':<12}  {std}" + (f"  [{r['title']}]" if r.get("title") else ""))
     print(f"\n{len(hits)} of {len(doc['rows'])} keys (library {doc['library_version']}). "
           "Next: policy_lookup.py show <key>, or get <key> --out DIR")
     return 0
@@ -422,7 +434,7 @@ def eval_line(r: dict, base: str = ".") -> str | None:
 def cmd_show(a) -> int:
     r = one(load_index(a), a.key)
     std, ver, pub = std_cell(r)
-    print(f"key          {r['key']}\nstandard     {std}\nversion      {ver or '-'}\npublisher    {pub}")
+    print(f"key          {r['key']}\nmodule       {r.get('title') or '-'}\nstandard     {std}\nversion      {ver or '-'}\npublisher    {pub}")
     print(f"class        {', '.join(r['class']) or '-'}\ndomains      {', '.join(r['domains']) or '-'}")
     print(f"label        {r['label'] or '-'}\npolicy files {r['policy_files']}\nsample       {r['example'] or '-'}")
     print("entrypoints  " + ("\n             ".join(r["entrypoints"]) or "-"))

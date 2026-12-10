@@ -32,6 +32,7 @@ table.find th,table.find td{text-align:left;padding:.5rem .6rem;border-bottom:1p
 table.find th{background:var(--card);color:var(--ink);position:sticky;top:0}
 table.find tr.row{cursor:pointer}
 table.find tr.row:hover,table.find tr.detail td{background:var(--card)}
+table.find small{color:var(--muted)}
 table.find code{font-size:.85rem;word-break:break-all}
 .cmd{display:flex;gap:.5rem;align-items:flex-start;margin:.3rem 0}
 .cmd code{flex:1;background:var(--page);border:1px solid var(--line);padding:.4rem .5rem;border-radius:4px}
@@ -49,7 +50,7 @@ JS = r"""
       empty = document.getElementById('fempty');
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
   rows.forEach(function (r) {
-    r.toks = (r.k + ' ' + r.d.join(' ') + ' ' + r.dirs + ' ' + r.s + ' ' + r.v + ' ' + r.p).toLowerCase().match(/[a-z0-9]+/g) || [];
+    r.toks = (r.k + ' ' + r.t + ' ' + r.d.join(' ') + ' ' + r.dirs + ' ' + r.s + ' ' + r.vs + ' ' + r.p).toLowerCase().match(/[a-z0-9]+/g) || [];
   });
   var pubs = {};
   rows.forEach(function (r) { pubs[r.p] = 1; });
@@ -88,7 +89,7 @@ JS = r"""
       if (gap.value && r.g.indexOf(gap.value) === -1) { return; }
       for (var w = 0; w < words.length; w++) { if (!hit(words[w], r.toks)) { return; } }
       shown++;
-      out.push('<tr class="row" data-i="' + i + '"><td>' + esc(r.s) + '</td><td>' + esc(r.v || '—') + '</td><td>' + esc(r.p) +
+      out.push('<tr class="row" data-i="' + i + '"><td>' + esc(r.s).replace(/; /g, '<br>') + (r.t ? '<br><small>' + esc(r.t) + '</small>' : '') + '</td><td>' + esc(r.v || '—') + '</td><td>' + esc(r.p) +
         '</td><td><code>' + esc(r.k) + '</code></td><td>' + (r.l ? '<span class="lbl lbl-' + esc(r.l) + '">' + esc(r.l) + '</span>' : '—') + '</td></tr>');
     });
     body.innerHTML = out.join('');
@@ -144,9 +145,11 @@ def data(doc: dict) -> dict:
         internal = r["internal"] or not stds
         gaps = list(r["gaps"]) + ([] if internal or r["example"] else ["no-sample"])
         rows.append({
-            "k": r["key"],
-            "s": "AAC policy (no upstream standard)" if internal else " + ".join(s["standard"] for s in stds),
-            "v": "" if internal else " + ".join(s["version"] for s in stds),
+            "k": r["key"], "t": r.get("title", ""),
+            "s": "AAC policy (no upstream standard)" if internal else "; ".join(
+                s["standard"] + (f" ({s['version']})" if len(stds) > 1 else "") for s in stds),
+            "v": "" if internal else (stds[0]["version"] if len(stds) == 1 else f"{len(stds)} documents"),
+            "vs": "" if internal else " ".join(s["version"] for s in stds),
             "p": "AAC" if internal else " + ".join(dict.fromkeys(s["publisher"] for s in stds)),
             "d": r["domains"], "dirs": " ".join(r["directories"]), "l": r["label"] or "", "e": r["entrypoints"],
             "paths": r["paths"], "x": r["example"] or "", "g": gaps,

@@ -5,6 +5,7 @@
  "rows": [
   {
    "key": "aca_155_260",
+   "title": "45 CFR 155.260 \u2014 ACA Exchange privacy and security of PII, obligations attested",
    "internal": false,
    "standards": [
     {
@@ -40,6 +41,7 @@
   },
   {
    "key": "ai",
+   "title": "",
    "internal": true,
    "standards": [],
    "class": [
@@ -65,6 +67,7 @@
   },
   {
    "key": "ami",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -106,6 +109,7 @@
   },
   {
    "key": "apra_cps234",
+   "title": "APRA CPS 234 Information Security (Australia, July 2019)",
    "internal": false,
    "standards": [
     {
@@ -140,6 +144,7 @@
   },
   {
    "key": "as9100d",
+   "title": "SAE AS9100D (9100:2016) \u2014 Aerospace quality management system, clauses 4\u201310",
    "internal": false,
    "standards": [
     {
@@ -174,6 +179,7 @@
   },
   {
    "key": "bnm_rmit",
+   "title": "BNM Risk Management in Technology (RMiT), September 2026 \u2014 Part B standards",
    "internal": false,
    "standards": [
     {
@@ -208,6 +214,7 @@
   },
   {
    "key": "bsi_c5",
+   "title": "BSI C5:2026 \u2014 168 criteria in 17 subject areas, attested",
    "internal": false,
    "standards": [
     {
@@ -242,6 +249,7 @@
   },
   {
    "key": "c2m2",
+   "title": "DOE C2M2 Version 2.1 (June 2022) \u2014 356 practices across 10 domains, attested, MIL-gated",
    "internal": false,
    "standards": [
     {
@@ -276,6 +284,7 @@
   },
   {
    "key": "ccpa",
+   "title": "Ccpa Main",
    "internal": false,
    "standards": [
     {
@@ -311,6 +320,7 @@
   },
   {
    "key": "cert_in",
+   "title": "CERT-In Directions under s.70B(6) IT Act (28 April 2022)",
    "internal": false,
    "standards": [
     {
@@ -344,6 +354,7 @@
   },
   {
    "key": "cert_rmm",
+   "title": "CERT Resilience Management Model v1.2 \u2014 248 specific practices across 26 process areas, attested",
    "internal": false,
    "standards": [
     {
@@ -378,6 +389,7 @@
   },
   {
    "key": "cfr_part_11",
+   "title": "FDA 21 CFR Part 11 \u2014 Electronic Records; Electronic Signatures",
    "internal": false,
    "standards": [
     {
@@ -412,6 +424,7 @@
   },
   {
    "key": "cis_aks",
+   "title": "CIS Azure Kubernetes Service (AKS) Benchmark v2.1.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -447,6 +460,7 @@
   },
   {
    "key": "cis_aks_automatic",
+   "title": "CIS Azure Kubernetes Service Automatic (AKS Automatic) Benchmark v1.0.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -482,6 +496,7 @@
   },
   {
    "key": "cis_amazon_linux_2023",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -516,6 +531,7 @@
   },
   {
    "key": "cis_apache",
+   "title": "CIS Apache HTTP Server 2.4 Benchmark v2.4.0",
    "internal": false,
    "standards": [
     {
@@ -549,6 +565,7 @@
   },
   {
    "key": "cis_aws",
+   "title": "CIS Amazon Web Services Foundations Benchmark v7.1.0",
    "internal": false,
    "standards": [
     {
@@ -583,6 +600,7 @@
   },
   {
    "key": "cis_azure",
+   "title": "CIS Microsoft Azure Foundations Benchmark v7.0.0",
    "internal": false,
    "standards": [
     {
@@ -617,6 +635,7 @@
   },
   {
    "key": "cis_cloud",
+   "title": "CIS Google Cloud Platform Foundation Benchmark v5.0.0",
    "internal": false,
    "standards": [
     {
@@ -668,6 +687,7 @@
   },
   {
    "key": "cis_containers",
+   "title": "CIS Docker Benchmark",
    "internal": false,
    "standards": [
     {
@@ -708,6 +728,7 @@
   },
   {
    "key": "cis_controls_v8",
+   "title": "CIS Controls v8.1 \u2014 master orchestrator",
    "internal": false,
    "standards": [
     {
@@ -741,6 +762,7 @@
   },
   {
    "key": "cis_databases",
+   "title": "CIS Oracle Database 19c Benchmark - Complete Validation",
    "internal": false,
    "standards": [
     {
@@ -775,6 +797,7 @@
   },
   {
    "key": "cis_debian_11",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -809,6 +832,7 @@
   },
   {
    "key": "cis_debian_12",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -843,6 +867,7 @@
   },
   {
    "key": "cis_debian_13",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -877,6 +902,7 @@
   },
   {
    "key": "cis_docker",
+   "title": "CIS Docker Benchmark v1.9.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -910,6 +936,7 @@
   },
   {
    "key": "cis_eks",
+   "title": "CIS Amazon EKS Benchmark v2.0.0",
    "internal": false,
    "standards": [
     {
@@ -945,6 +972,7 @@
   },
   {
    "key": "cis_gcp",
+   "title": "CIS Google Cloud Platform Foundation Benchmark v5.0.0 - Level 2 Additional Controls",
    "internal": false,
    "standards": [
     {
@@ -979,6 +1007,7 @@
   },
   {
    "key": "cis_gke",
+   "title": "CIS Google GKE (Google Kubernetes Engine) Benchmark v1.9.0",
    "internal": false,
    "standards": [
     {
@@ -1014,6 +1043,7 @@
   },
   {
    "key": "cis_intune_defender_antivirus",
+   "title": "CIS Microsoft Intune for Microsoft Defender Antivirus Benchmark v1.0.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -1050,6 +1080,7 @@
   },
   {
    "key": "cis_kubernetes",
+   "title": "CIS Kubernetes Benchmark v2.1.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -1084,6 +1115,7 @@
   },
   {
    "key": "cis_mcp_server",
+   "title": "CIS MCP Server Benchmark v1.0.0 \u2014 master orchestrator",
    "internal": false,
    "standards": [
     {
@@ -1118,6 +1150,7 @@
   },
   {
    "key": "cis_mobile_devices",
+   "title": "CIS Apple iOS 27 Benchmark v1.0.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -1161,6 +1194,7 @@
   },
   {
    "key": "cis_mysql",
+   "title": "CIS MySQL 8.0 Benchmark v1.2.0",
    "internal": false,
    "standards": [
     {
@@ -1195,6 +1229,7 @@
   },
   {
    "key": "cis_network",
+   "title": "CIS Cisco IOS Benchmark",
    "internal": false,
    "standards": [
     {
@@ -1228,6 +1263,7 @@
   },
   {
    "key": "cis_network_devices",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -1327,6 +1363,7 @@
   },
   {
    "key": "cis_nginx",
+   "title": "CIS NGINX Benchmark v3.1.0",
    "internal": false,
    "standards": [
     {
@@ -1360,6 +1397,7 @@
   },
   {
    "key": "cis_oci",
+   "title": "CIS Oracle Cloud Infrastructure Foundations Benchmark v3.1",
    "internal": false,
    "standards": [
     {
@@ -1394,6 +1432,7 @@
   },
   {
    "key": "cis_openshift",
+   "title": "CIS Red Hat OpenShift Container Platform Benchmark v2.0.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -1429,6 +1468,7 @@
   },
   {
    "key": "cis_oracle",
+   "title": "CIS Oracle Database 19c Benchmark v2.0.0",
    "internal": false,
    "standards": [
     {
@@ -1465,6 +1505,7 @@
   },
   {
    "key": "cis_oracle_23ai",
+   "title": "CIS Oracle Database 23ai Benchmark v1.0.0 (deprecated)",
    "internal": false,
    "standards": [
     {
@@ -1501,6 +1542,7 @@
   },
   {
    "key": "cis_oracle_26ai",
+   "title": "CIS Oracle Database 26ai Benchmark v1.0.0",
    "internal": false,
    "standards": [
     {
@@ -1537,6 +1579,7 @@
   },
   {
    "key": "cis_os",
+   "title": "CIS Benchmark - Network Configuration",
    "internal": false,
    "standards": [
     {
@@ -1575,6 +1618,7 @@
   },
   {
    "key": "cis_postgresql",
+   "title": "CIS PostgreSQL - default compliance_report entrypoint (latest version: PostgreSQL 17 v1.1.0)",
    "internal": false,
    "standards": [
     {
@@ -1630,6 +1674,7 @@
   },
   {
    "key": "cis_postgresql_16",
+   "title": "CIS PostgreSQL 16 - compliance_report entrypoint (CIS PostgreSQL 16 Benchmark v1.1.0)",
    "internal": false,
    "standards": [
     {
@@ -1664,6 +1709,7 @@
   },
   {
    "key": "cis_postgresql_18",
+   "title": "CIS PostgreSQL 18 - compliance_report entrypoint (CIS PostgreSQL 18 Benchmark v1.0.0)",
    "internal": false,
    "standards": [
     {
@@ -1698,6 +1744,7 @@
   },
   {
    "key": "cis_rhel_10",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -1733,6 +1780,7 @@
   },
   {
    "key": "cis_rhel_8",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -1767,6 +1815,7 @@
   },
   {
    "key": "cis_rhel_9",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -1799,6 +1848,7 @@
   },
   {
    "key": "cis_rocky_linux_8",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -1833,6 +1883,7 @@
   },
   {
    "key": "cis_rocky_linux_9",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -1867,6 +1918,7 @@
   },
   {
    "key": "cis_saas",
+   "title": "CIS Microsoft 365 Foundations Benchmark v7.0.0 -- master orchestrator",
    "internal": false,
    "standards": [
     {
@@ -1908,6 +1960,7 @@
   },
   {
    "key": "cis_sql_server_2022",
+   "title": "CIS Microsoft SQL Server 2022 Benchmark v1.3.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -1942,6 +1995,7 @@
   },
   {
    "key": "cis_sql_server_2025",
+   "title": "CIS Microsoft SQL Server 2025 Benchmark v1.0.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -1976,6 +2030,7 @@
   },
   {
    "key": "cis_suse_16",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -2010,6 +2065,7 @@
   },
   {
    "key": "cis_ubuntu_20_04",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -2045,6 +2101,7 @@
   },
   {
    "key": "cis_ubuntu_22_04",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -2080,6 +2137,7 @@
   },
   {
    "key": "cis_ubuntu_24_04",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -2115,6 +2173,7 @@
   },
   {
    "key": "cis_ubuntu_26_04",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -2149,6 +2208,7 @@
   },
   {
    "key": "cis_vmware",
+   "title": "CIS VMware ESXi 8.0 Benchmark v1.4.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -2199,6 +2259,7 @@
   },
   {
    "key": "cis_web_servers",
+   "title": "CIS MySQL Benchmark",
    "internal": false,
    "standards": [
     {
@@ -2232,6 +2293,7 @@
   },
   {
    "key": "cis_windows_10_modular",
+   "title": "CIS Microsoft Windows 10 Enterprise Benchmark v5.0.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -2265,6 +2327,7 @@
   },
   {
    "key": "cis_windows_11_modular",
+   "title": "CIS Microsoft Windows 11 Enterprise Benchmark v5.1.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -2298,6 +2361,7 @@
   },
   {
    "key": "cis_windows_server_2016_modular",
+   "title": "CIS Microsoft Windows Server 2016 Benchmark v4.0.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -2331,6 +2395,7 @@
   },
   {
    "key": "cis_windows_server_2019_modular",
+   "title": "CIS Microsoft Windows Server 2019 Benchmark v5.0.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -2365,6 +2430,7 @@
   },
   {
    "key": "cis_windows_server_2022",
+   "title": "CIS Microsoft Windows Server 2022 Benchmark v5.0.0",
    "internal": false,
    "standards": [
     {
@@ -2396,6 +2462,7 @@
   },
   {
    "key": "cis_windows_server_2022_modular",
+   "title": "CIS Microsoft Windows Server 2022 Benchmark v5.1.0 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -2428,6 +2495,7 @@
   },
   {
    "key": "cis_windows_server_2025_modular",
+   "title": "CIS Microsoft Windows Server 2025 Benchmark v2.1.1 - compliance_report entrypoint",
    "internal": false,
    "standards": [
     {
@@ -2461,6 +2529,7 @@
   },
   {
    "key": "cisa_cpg",
+   "title": "CISA Cross-Sector Cybersecurity Performance Goals (CPG) 2.0",
    "internal": false,
    "standards": [
     {
@@ -2495,6 +2564,7 @@
   },
   {
    "key": "cisa_ssdaf",
+   "title": "CISA Secure Software Development Attestation Form v1.0 (OMB 1670-0052) \u2014 Section III attestations",
    "internal": false,
    "standards": [
     {
@@ -2530,6 +2600,7 @@
   },
   {
    "key": "cisa_tic3",
+   "title": "CISA TIC 3.0 Security Capabilities Catalog v3.3 \u2014 116 universal and PEP security capabilities, attested",
    "internal": false,
    "standards": [
     {
@@ -2565,6 +2636,7 @@
   },
   {
    "key": "cjis",
+   "title": "FBI CJIS Security Policy \u2014 master orchestrator",
    "internal": false,
    "standards": [
     {
@@ -2600,6 +2672,7 @@
   },
   {
    "key": "cmmc",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -2644,6 +2717,7 @@
   },
   {
    "key": "cms_mars_e",
+   "title": "CMS MARS-E 2.0 (2015, superseded by ARC-AMPE) \u2014 352 security and privacy controls, attested",
    "internal": false,
    "standards": [
     {
@@ -2680,6 +2754,7 @@
   },
   {
    "key": "cobit",
+   "title": "COBIT 2019 \u2014 Governance and Management of Enterprise I&T (ISACA)",
    "internal": false,
    "standards": [
     {
@@ -2713,6 +2788,7 @@
   },
   {
    "key": "coppa",
+   "title": "COPPA \u2014 Children's Online Privacy Protection Rule",
    "internal": false,
    "standards": [
     {
@@ -2747,6 +2823,7 @@
   },
   {
    "key": "corporate",
+   "title": "Corporate Backup and Recovery Policy Implementation",
    "internal": true,
    "standards": [],
    "class": [
@@ -2770,6 +2847,7 @@
   },
   {
    "key": "cra",
+   "title": "EU Cyber Resilience Act (CRA) \u2014 Master orchestrator",
    "internal": false,
    "standards": [
     {
@@ -2849,6 +2927,7 @@
   },
   {
    "key": "crosswalk",
+   "title": "The editorial lane of the 800-53 spine",
    "internal": true,
    "standards": [],
    "class": [
@@ -2876,6 +2955,7 @@
   },
   {
    "key": "crypto_mining",
+   "title": "",
    "internal": true,
    "standards": [],
    "class": [
@@ -2902,6 +2982,7 @@
   },
   {
    "key": "csa_ccm",
+   "title": "Csa Ccm Main",
    "internal": false,
    "standards": [
     {
@@ -2935,6 +3016,7 @@
   },
   {
    "key": "cyber_essentials",
+   "title": "UK Cyber Essentials \u2014 master orchestrator",
    "internal": false,
    "standards": [
     {
@@ -2968,6 +3050,7 @@
   },
   {
    "key": "dcc",
+   "title": "UK MoD Defence Cyber Certification (DCC) \u2014 DEF STAN 05-138 Issue 4",
    "internal": false,
    "standards": [
     {
@@ -3002,6 +3085,7 @@
   },
   {
    "key": "dfars_7012",
+   "title": "DFARS 252.204-7012 (MAY 2024) \u2014 Safeguarding Covered Defense Information and Cyber Incident Reporting",
    "internal": false,
    "standards": [
     {
@@ -3036,6 +3120,7 @@
   },
   {
    "key": "digital_sovereignty",
+   "title": "Digital Sovereignty \u2014 Aggregator",
    "internal": true,
    "standards": [],
    "class": [
@@ -3062,6 +3147,7 @@
   },
   {
    "key": "dora",
+   "title": "EU Digital Operational Resilience Act (DORA) \u2014 Regulation (EU) 2022/2554",
    "internal": false,
    "standards": [
     {
@@ -3101,6 +3187,7 @@
   },
   {
    "key": "dpdp_india",
+   "title": "India DPDP Act 2023 + DPDP Rules 2025 \u2014 Data Fiduciary obligations",
    "internal": false,
    "standards": [
     {
@@ -3135,6 +3222,7 @@
   },
   {
    "key": "enforcement_aap",
+   "title": "AAP job policy \u2014 what variables may enter automation",
    "internal": true,
    "standards": [],
    "class": [
@@ -3159,6 +3247,7 @@
   },
   {
    "key": "enforcement_ansible",
+   "title": "",
    "internal": true,
    "standards": [],
    "class": [
@@ -3184,6 +3273,7 @@
   },
   {
    "key": "enforcement_cicd",
+   "title": "CI/CD Pipeline Security Governance",
    "internal": true,
    "standards": [],
    "class": [
@@ -3209,6 +3299,7 @@
   },
   {
    "key": "enforcement_dockerfile",
+   "title": "",
    "internal": true,
    "standards": [],
    "class": [
@@ -3234,6 +3325,7 @@
   },
   {
    "key": "enforcement_kubernetes",
+   "title": "",
    "internal": true,
    "standards": [],
    "class": [
@@ -3259,6 +3351,7 @@
   },
   {
    "key": "enforcement_provider",
+   "title": "Provider change gate \u2014 allow or deny one planned Terraform-provider resource change",
    "internal": true,
    "standards": [],
    "class": [
@@ -3289,6 +3382,7 @@
   },
   {
    "key": "enforcement_repo",
+   "title": "Install-configuration hygiene \u2014 keep one environment's addresses and credentials out of another environment's install",
    "internal": true,
    "standards": [],
    "class": [
@@ -3314,6 +3408,7 @@
   },
   {
    "key": "enforcement_terraform",
+   "title": "",
    "internal": true,
    "standards": [],
    "class": [
@@ -3340,6 +3435,7 @@
   },
   {
    "key": "ens",
+   "title": "ENS (Real Decreto 311/2022) \u2014 attested results for the security measures of Anexo II at the declared system category, with reinforcements, one result per measure",
    "internal": false,
    "standards": [
     {
@@ -3374,6 +3470,7 @@
   },
   {
    "key": "eo_14028",
+   "title": "Executive Order 14028 (May 12, 2021) \u2014 Improving the Nation's Cybersecurity: agency and supplier directives",
    "internal": false,
    "standards": [
     {
@@ -3409,6 +3506,7 @@
   },
   {
    "key": "essential_eight",
+   "title": "ACSC Essential Eight Maturity Model (Nov 2023) \u2014 master orchestrator",
    "internal": false,
    "standards": [
     {
@@ -3442,6 +3540,7 @@
   },
   {
    "key": "estate_continuity",
+   "title": "AAC estate continuity: every expected asset is evaluated, explained or retired",
    "internal": true,
    "standards": [],
    "class": [
@@ -3468,6 +3567,7 @@
   },
   {
    "key": "eu_ai_act",
+   "title": "Applicable modules based on risk tier",
    "internal": false,
    "standards": [
     {
@@ -3502,6 +3602,7 @@
   },
   {
    "key": "exceptions",
+   "title": "Security exception waivers \u2014 waived, never hidden",
    "internal": true,
    "standards": [],
    "class": [
@@ -3525,6 +3626,7 @@
   },
   {
    "key": "far_cyber",
+   "title": "FAR cyber clauses 52.204-21, 52.204-25, 52.204-27 \u2014 contractor obligations, attested",
    "internal": false,
    "standards": [
     {
@@ -3559,6 +3661,7 @@
   },
   {
    "key": "fedramp",
+   "title": "FedRAMP main adapter \u2014 exposes the standard contract",
    "internal": false,
    "standards": [
     {
@@ -3603,6 +3706,7 @@
   },
   {
    "key": "fedramp_20x",
+   "title": "FedRAMP 20x \u2014 Key Security Indicators (KSI)",
    "internal": false,
    "standards": [
     {
@@ -3637,6 +3741,7 @@
   },
   {
    "key": "ferpa",
+   "title": "FERPA \u2014 Family Educational Rights and Privacy Act",
    "internal": false,
    "standards": [
     {
@@ -3671,6 +3776,7 @@
   },
   {
    "key": "finops",
+   "title": "FinOps / Cost Governance \u2014 Resource Tagging & Organization Policy",
    "internal": true,
    "standards": [],
    "class": [
@@ -3697,6 +3803,7 @@
   },
   {
    "key": "fisma",
+   "title": "Federal Information Security Modernization Act (FISMA) 2014 Implementation",
    "internal": false,
    "standards": [
     {
@@ -3730,6 +3837,7 @@
   },
   {
    "key": "ftc_red_flags",
+   "title": "FTC Identity Theft Red Flags Rule (16 CFR 681.1) and Disposal Rule (16 CFR 682.3) \u2014 obligations attested",
    "internal": false,
    "standards": [
     {
@@ -3765,6 +3873,7 @@
   },
   {
    "key": "gdpr",
+   "title": "GDPR Compliance Aggregator",
    "internal": false,
    "standards": [
     {
@@ -3799,6 +3908,7 @@
   },
   {
    "key": "geisa",
+   "title": "GEISA ADM Pillar \u2014 Application/Device Management via LwM2M",
    "internal": false,
    "standards": [
     {
@@ -3839,6 +3949,7 @@
   },
   {
    "key": "glba",
+   "title": "Gramm-Leach-Bliley Act \u2014 FTC Safeguards Rule, 16 CFR Part 314",
    "internal": false,
    "standards": [
     {
@@ -3873,6 +3984,7 @@
   },
   {
    "key": "govramp",
+   "title": "GovRAMP (formerly StateRAMP) \u2014 Low / Moderate / High baselines and Core / Ready / Authorized statuses: one result per baseline control, taken from the NIST SP 800-53 module",
    "internal": false,
    "standards": [
     {
@@ -3957,6 +4069,7 @@
   },
   {
    "key": "hipaa",
+   "title": "HIPAA Administrative Simplification aggregator - 45 CFR Parts 160, 162 and 164 (Subparts C, D, E) and the HITECH Act",
    "internal": false,
    "standards": [
     {
@@ -3991,6 +4104,7 @@
   },
   {
    "key": "hitrust",
+   "title": "HITRUST Common Security Framework (CSF) v11.3.0",
    "internal": false,
    "standards": [
     {
@@ -4024,6 +4138,7 @@
   },
   {
    "key": "hkma_trm",
+   "title": "HKMA SPM TM-G-1 Technology Risk Management + TM-C-1 Cyber Risk (Hong Kong)",
    "internal": false,
    "standards": [
     {
@@ -4058,6 +4173,7 @@
   },
   {
    "key": "iec_62443",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -4098,6 +4214,7 @@
   },
   {
    "key": "irs_1075",
+   "title": "IRS Publication 1075 (Rev. 11-2021) \u2014 master orchestrator",
    "internal": false,
    "standards": [
     {
@@ -4132,6 +4249,7 @@
   },
   {
    "key": "iso27001",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -4180,6 +4298,7 @@
   },
   {
    "key": "iso27701",
+   "title": "Iso27701 Main",
    "internal": false,
    "standards": [
     {
@@ -4214,6 +4333,7 @@
   },
   {
    "key": "iso_27017",
+   "title": "ISO/IEC 27017:2026 \u2014 the 4 additional cloud controls (CLD) of ISO/IEC 27002-based cloud security guidance, one attested result per control and role",
    "internal": false,
    "standards": [
     {
@@ -4270,6 +4390,7 @@
   },
   {
    "key": "iso_27018",
+   "title": "ISO/IEC 27018:2019 \u2014 the 25 Annex A extended controls for PII in public clouds acting as PII processors, one attested result per control",
    "internal": false,
    "standards": [
     {
@@ -4326,6 +4447,7 @@
   },
   {
    "key": "iso_27018_2025",
+   "title": "ISO/IEC 27018:2025 \u2014 the 25 Annex A extended controls for PII in public clouds acting as PII processors, one attested result per control",
    "internal": false,
    "standards": [
     {
@@ -4382,6 +4504,7 @@
   },
   {
    "key": "iso_42001",
+   "title": "ISO/IEC 42001:2023 \u2014 Artificial Intelligence Management System (AIMS)",
    "internal": false,
    "standards": [
     {
@@ -4415,6 +4538,7 @@
   },
   {
    "key": "iso_42005",
+   "title": "ISO/IEC 42005:2025 \u2014 AI system impact assessment (first edition, published 2025-05-28)",
    "internal": false,
    "standards": [
     {
@@ -4448,6 +4572,7 @@
   },
   {
    "key": "itar",
+   "title": "ITAR \u2014 International Traffic in Arms Regulations, 22 CFR Parts 120-130",
    "internal": false,
    "standards": [
     {
@@ -4483,6 +4608,7 @@
   },
   {
    "key": "mas_trm",
+   "title": "MAS Technology Risk Management Guidelines (January 2021)",
    "internal": false,
    "standards": [
     {
@@ -4517,6 +4643,7 @@
   },
   {
    "key": "mcp",
+   "title": "MCP Governance Policy",
    "internal": true,
    "standards": [],
    "class": [
@@ -4541,6 +4668,7 @@
   },
   {
    "key": "meti_csm",
+   "title": "METI Cybersecurity Management Guidelines Ver. 3.0 (Japan) \u2014 Appendix A check sheets",
    "internal": false,
    "standards": [
     {
@@ -4575,6 +4703,7 @@
   },
   {
    "key": "ncsc_caf",
+   "title": "NCSC Cyber Assessment Framework 4.0",
    "internal": false,
    "standards": [
     {
@@ -4609,6 +4738,7 @@
   },
   {
    "key": "nerc_cip",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -4709,6 +4839,7 @@
   },
   {
    "key": "nis2",
+   "title": "EU Network and Information Security Directive 2 (NIS2) \u2014 Directive (EU) 2022/2555",
    "internal": false,
    "standards": [
     {
@@ -4743,6 +4874,7 @@
   },
   {
    "key": "nispom_32cfr117",
+   "title": "32 CFR Part 117 (NISPOM) \u2014 contractor obligations \u00a7\u00a7117.7\u2013117.23, 599 paragraphs attested",
    "internal": false,
    "standards": [
     {
@@ -4777,6 +4909,7 @@
   },
   {
    "key": "nist_800_82",
+   "title": "NIST Special Publication 800-82 Revision 3",
    "internal": false,
    "standards": [
     {
@@ -4811,6 +4944,7 @@
   },
   {
    "key": "nist_ai_600_1",
+   "title": "NIST AI 600-1 Generative AI Profile \u2014 212 suggested actions on AI RMF 1.0 subcategories, scope-gated, attested",
    "internal": false,
    "standards": [
     {
@@ -4847,6 +4981,7 @@
   },
   {
    "key": "nist_ai_rmf",
+   "title": "NIST AI RMF 1.0 \u2014 72 Core subcategories (AI 100-1 ids), facts or attestation, with the AI 600-1 GAI profile",
    "internal": false,
    "standards": [
     {
@@ -4883,6 +5018,7 @@
   },
   {
    "key": "nist_cybersecurity_framework_2_0",
+   "title": "NIST Cybersecurity Framework 2.0 \u2014 106 subcategories (CPRT ids), facts or attestation",
    "internal": false,
    "standards": [
     {
@@ -4934,6 +5070,7 @@
   },
   {
    "key": "nist_privacy_framework",
+   "title": "NIST Privacy Framework 1.0 \u2014 100 Core Subcategories (CPRT ids), attested",
    "internal": false,
    "standards": [
     {
@@ -4968,6 +5105,7 @@
   },
   {
    "key": "nist_risk_management_framework",
+   "title": "NIST SP 800-37 Rev 2 Risk Management Framework \u2014 47 Chapter 3 tasks, all seven steps, attested",
    "internal": false,
    "standards": [
     {
@@ -5004,6 +5142,7 @@
   },
   {
    "key": "nist_sp_800_160v2",
+   "title": "NIST SP 800-160 Vol. 2 Rev. 1 \u2014 50 cyber resiliency implementation approaches (Table D-4), attested",
    "internal": false,
    "standards": [
     {
@@ -5038,6 +5177,7 @@
   },
   {
    "key": "nist_sp_800_171",
+   "title": "NIST SP 800-171 Rev 3 \u2014 97 requirements (CPRT ids), fact-evaluated or attested",
    "internal": false,
    "standards": [
     {
@@ -5096,6 +5236,7 @@
   },
   {
    "key": "nist_sp_800_171_r2",
+   "title": "NIST SP 800-171 Rev 2 \u2014 110 security requirements (DFARS 252.204-7012 / CMMC 2.0 Level 2)",
    "internal": false,
    "standards": [
     {
@@ -5130,6 +5271,7 @@
   },
   {
    "key": "nist_sp_800_171a",
+   "title": "NIST SP 800-171A Rev 3 \u2014 422 assessment determination statements (CPRT ids), attested",
    "internal": false,
    "standards": [
     {
@@ -5165,6 +5307,7 @@
   },
   {
    "key": "nist_sp_800_171a_r2",
+   "title": "NIST SP 800-171A (June 2018) \u2014 320 assessment objectives for the 110 SP 800-171 Rev 2 requirements, attested",
    "internal": false,
    "standards": [
     {
@@ -5200,6 +5343,7 @@
   },
   {
    "key": "nist_sp_800_172",
+   "title": "NIST SP 800-172 Rev 3 \u2014 enhanced security requirements for CUI, with SP 800-172A Rev 3 determinations",
    "internal": false,
    "standards": [
     {
@@ -5234,6 +5378,7 @@
   },
   {
    "key": "nist_sp_800_39",
+   "title": "NIST SP 800-39 Managing Information Security Risk \u2014 12 risk management process tasks (frame, assess, respond, monitor), attested",
    "internal": false,
    "standards": [
     {
@@ -5268,6 +5413,7 @@
   },
   {
    "key": "nist_sp_800_53",
+   "title": "NIST SP 800-53 Rev 5 \u2014 catalog check: all 300 base controls, every Low/Moderate/High and Privacy baseline control, the Release 5.2.0 additions, AC-17(9) and SA-10(1), 546 ids",
    "internal": false,
    "standards": [
     {
@@ -5330,6 +5476,7 @@
   },
   {
    "key": "nist_ssdf",
+   "title": "NIST SSDF (SP 800-218 v1.1) \u2014 Master Orchestrator",
    "internal": false,
    "standards": [
     {
@@ -5364,6 +5511,7 @@
   },
   {
    "key": "nrc_10cfr73_54",
+   "title": "10 CFR 73.54 \u2014 NRC cyber security rule for nuclear power reactors, 34 paragraphs attested",
    "internal": false,
    "standards": [
     {
@@ -5400,6 +5548,7 @@
   },
   {
    "key": "nsa_cisa_kubernetes",
+   "title": "NSA/CISA Kubernetes Hardening Guidance v1.2 (August 2022)",
    "internal": false,
    "standards": [
     {
@@ -5434,6 +5583,7 @@
   },
   {
    "key": "ny_dfs",
+   "title": "New York Department of Financial Services \u2014 23 NYCRR Part 500",
    "internal": false,
    "standards": [
     {
@@ -5468,6 +5618,7 @@
   },
   {
    "key": "oidc",
+   "title": "OIDC Token Validation Policy",
    "internal": true,
    "standards": [],
    "class": [
@@ -5491,6 +5642,7 @@
   },
   {
    "key": "owasp_asvs",
+   "title": "OWASP ASVS 5.0.0 \u2014 verification results for the requirements of the declared level, one result per requirement",
    "internal": false,
    "standards": [
     {
@@ -5524,6 +5676,7 @@
   },
   {
    "key": "owasp_llm",
+   "title": "OWASP Top 10 for LLM Applications \u2014 2026 edition (OWASP GenAI",
    "internal": false,
    "standards": [
     {
@@ -5562,6 +5715,7 @@
   },
   {
    "key": "owasp_top10",
+   "title": "OWASP Top 10:2025 \u2014 ten web application security risk categories with mapped CWEs, attested",
    "internal": false,
    "standards": [
     {
@@ -5595,6 +5749,7 @@
   },
   {
    "key": "pci_dss",
+   "title": "PCI DSS v4.0.1 - Main Aggregation Policy (All 12 Requirements)",
    "internal": false,
    "standards": [
     {
@@ -5639,6 +5794,7 @@
   },
   {
    "key": "pqc",
+   "title": "Post-Quantum Cryptography (PQC) Readiness \u2014 v1.1",
    "internal": false,
    "standards": [
     {
@@ -5650,6 +5806,26 @@
      "standard": "NIST FIPS 203 / 204 / 205",
      "version": "203",
      "publisher": "NIST"
+    },
+    {
+     "standard": "NIST IR 8547 Transition to Post-Quantum Cryptography Standards",
+     "version": "current",
+     "publisher": "NIST"
+    },
+    {
+     "standard": "EO 14412 Securing the Nation Against Advanced Cryptographic Attacks",
+     "version": "current",
+     "publisher": "Executive Office of the President"
+    },
+    {
+     "standard": "OMB M-26-15 Execution of the Migration to Post-Quantum Cryptography",
+     "version": "current",
+     "publisher": "OMB"
+    },
+    {
+     "standard": "NSA CNSA 2.0 (Commercial National Security Algorithm Suite)",
+     "version": "2.0",
+     "publisher": "NSA"
     }
    ],
    "class": [
@@ -5678,6 +5854,7 @@
   },
   {
    "key": "pss_kubernetes",
+   "title": "Kubernetes Pod Security Standards (PSS)",
    "internal": false,
    "standards": [
     {
@@ -5712,6 +5889,7 @@
   },
   {
    "key": "sap_abap_baseline",
+   "title": "SAP Security Baseline Template v2.6 \u2014 ABAP stack, host-collectable checks",
    "internal": false,
    "standards": [
     {
@@ -5755,6 +5933,7 @@
   },
   {
    "key": "scuba_m365",
+   "title": "CISA SCuBA \u2014 Secure Configuration Baselines for Microsoft 365",
    "internal": false,
    "standards": [
     {
@@ -5789,6 +5968,7 @@
   },
   {
    "key": "sec_cyber",
+   "title": "SEC Cybersecurity Disclosure Rules",
    "internal": false,
    "standards": [
     {
@@ -5824,6 +6004,7 @@
   },
   {
    "key": "soc2",
+   "title": "SOC 2 Trust Services Criteria - all 33 common criteria and up to 28 optional-category criteria, per-criterion results",
    "internal": false,
    "standards": [
     {
@@ -5868,6 +6049,7 @@
   },
   {
    "key": "sox",
+   "title": "SOX (Sarbanes-Oxley Act) Compliance Framework",
    "internal": false,
    "standards": [
     {
@@ -5905,6 +6087,7 @@
   },
   {
    "key": "stig_active_directory_domain",
+   "title": "Wrapper exposing the Active Directory Domain STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -5939,6 +6122,7 @@
   },
   {
    "key": "stig_active_directory_forest",
+   "title": "Wrapper exposing the Active Directory Forest STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -5973,6 +6157,7 @@
   },
   {
    "key": "stig_almalinux_9",
+   "title": "Framework-key entrypoint alias with the fail-closed gate (pattern from",
    "internal": false,
    "standards": [
     {
@@ -6006,6 +6191,7 @@
   },
   {
    "key": "stig_amazon_linux_2023",
+   "title": "Amazon Linux 2023 must use a Linux Security Module configured to enforce limits on system services. \u2014 framework-key entrypoint alias (fail-closed)",
    "internal": false,
    "standards": [
     {
@@ -6041,6 +6227,7 @@
   },
   {
    "key": "stig_ansible_automation_controller_as",
+   "title": "Wrapper exposing the Red Hat Ansible Automation Controller (Application Server) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6077,6 +6264,7 @@
   },
   {
    "key": "stig_ansible_automation_controller_ws",
+   "title": "Wrapper exposing the Red Hat Ansible Automation Controller (NGINX Web Server) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6113,6 +6301,7 @@
   },
   {
    "key": "stig_apache_2_4_unix",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -6147,6 +6336,7 @@
   },
   {
    "key": "stig_apache_tomcat_9",
+   "title": "Wrapper exposing the Apache Tomcat Application Server 9 STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6182,6 +6372,7 @@
   },
   {
    "key": "stig_apple_macos_26",
+   "title": "Wrapper exposing the Apple macOS 26 (Tahoe) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6216,6 +6407,7 @@
   },
   {
    "key": "stig_cisco_asa_firewall",
+   "title": "Wrapper exposing the Cisco ASA (Firewall) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6250,6 +6442,7 @@
   },
   {
    "key": "stig_cisco_asa_ips",
+   "title": "Wrapper exposing the Cisco ASA (IPS) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6284,6 +6477,7 @@
   },
   {
    "key": "stig_cisco_asa_ndm",
+   "title": "Wrapper exposing the Cisco ASA (NDM) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6318,6 +6512,7 @@
   },
   {
    "key": "stig_cisco_asa_vpn",
+   "title": "Wrapper exposing the Cisco ASA (VPN) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6352,6 +6547,7 @@
   },
   {
    "key": "stig_cisco_ios_xe_router",
+   "title": "Framework-key entrypoint alias with the fail-closed gate (pattern from",
    "internal": false,
    "standards": [
     {
@@ -6387,6 +6583,7 @@
   },
   {
    "key": "stig_cisco_nx_os_switch_l2s",
+   "title": "Wrapper exposing the Cisco NX-OS Switch (L2S) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6421,6 +6618,7 @@
   },
   {
    "key": "stig_cisco_nx_os_switch_ndm",
+   "title": "Wrapper exposing the Cisco NX-OS Switch (NDM) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6455,6 +6653,7 @@
   },
   {
    "key": "stig_cisco_nx_os_switch_rtr",
+   "title": "Wrapper exposing the Cisco NX-OS Switch (RTR) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6489,6 +6688,7 @@
   },
   {
    "key": "stig_f5_big_ip_tmos_alg",
+   "title": "Wrapper exposing the F5 BIG-IP TMOS (ALG / APM, ASM, AFM) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6523,6 +6723,7 @@
   },
   {
    "key": "stig_f5_big_ip_tmos_dns",
+   "title": "Wrapper exposing the F5 BIG-IP TMOS (DNS) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6557,6 +6758,7 @@
   },
   {
    "key": "stig_f5_big_ip_tmos_fw",
+   "title": "Wrapper exposing the F5 BIG-IP TMOS (Firewall / AFM) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6591,6 +6793,7 @@
   },
   {
    "key": "stig_f5_big_ip_tmos_ndm",
+   "title": "Wrapper exposing the F5 BIG-IP TMOS (NDM) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6625,6 +6828,7 @@
   },
   {
    "key": "stig_f5_big_ip_tmos_vpn",
+   "title": "Wrapper exposing the F5 BIG-IP TMOS (IPsec VPN) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6659,6 +6863,7 @@
   },
   {
    "key": "stig_google_chrome",
+   "title": "Framework-key entrypoint alias with the fail-closed gate \u2014 Google Chrome Current Windows Security Technical Implementation Guide",
    "internal": false,
    "standards": [
     {
@@ -6694,6 +6899,7 @@
   },
   {
    "key": "stig_iis_10_server",
+   "title": "Wrapper exposing the Microsoft IIS 10.0 Server STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6728,6 +6934,7 @@
   },
   {
    "key": "stig_iis_10_site",
+   "title": "Wrapper exposing the Microsoft IIS 10.0 Site STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6762,6 +6969,7 @@
   },
   {
    "key": "stig_jboss_eap_6_3",
+   "title": "Wrapper exposing the JBoss Enterprise Application Platform 6.3 STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6797,6 +7005,7 @@
   },
   {
    "key": "stig_juniper_ex_switches_l2s",
+   "title": "Wrapper exposing the Juniper EX Series Switches (Layer 2 Switch) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6831,6 +7040,7 @@
   },
   {
    "key": "stig_juniper_ex_switches_ndm",
+   "title": "Wrapper exposing the Juniper EX Series Switches (NDM) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6865,6 +7075,7 @@
   },
   {
    "key": "stig_juniper_ex_switches_rtr",
+   "title": "Wrapper exposing the Juniper EX Series Switches Router (RTR) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6899,6 +7110,7 @@
   },
   {
    "key": "stig_juniper_router_ndm",
+   "title": "Wrapper exposing the Juniper Router (NDM) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6933,6 +7145,7 @@
   },
   {
    "key": "stig_juniper_router_rtr",
+   "title": "Wrapper exposing the Juniper Router (RTR) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -6967,6 +7180,7 @@
   },
   {
    "key": "stig_juniper_srx_sg_alg",
+   "title": "Wrapper exposing the Juniper SRX Services Gateway (ALG) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -7001,6 +7215,7 @@
   },
   {
    "key": "stig_juniper_srx_sg_idps",
+   "title": "Wrapper exposing the Juniper SRX Services Gateway (IDPS) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -7035,6 +7250,7 @@
   },
   {
    "key": "stig_juniper_srx_sg_ndm",
+   "title": "Wrapper exposing the Juniper SRX Services Gateway (NDM) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -7069,6 +7285,7 @@
   },
   {
    "key": "stig_juniper_srx_sg_vpn",
+   "title": "Wrapper exposing the Juniper SRX Services Gateway (VPN) STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -7103,6 +7320,7 @@
   },
   {
    "key": "stig_kubernetes",
+   "title": "Wrapper exposing the Kubernetes STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -7138,6 +7356,7 @@
   },
   {
    "key": "stig_mariadb_enterprise_10",
+   "title": "Wrapper exposing the MariaDB Enterprise 10.x STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -7171,6 +7390,7 @@
   },
   {
    "key": "stig_microsoft_edge",
+   "title": "Framework-key entrypoint alias with the fail-closed gate \u2014 Microsoft Edge Security Technical Implementation Guide",
    "internal": false,
    "standards": [
     {
@@ -7206,6 +7426,7 @@
   },
   {
    "key": "stig_mongodb_enterprise_7",
+   "title": "Wrapper exposing the MongoDB Enterprise Advanced 7.x STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -7239,6 +7460,7 @@
   },
   {
    "key": "stig_ms_sql_2016",
+   "title": "Framework-key entrypoint alias with the fail-closed gate (pattern from",
    "internal": false,
    "standards": [
     {
@@ -7274,6 +7496,7 @@
   },
   {
    "key": "stig_office_365_proplus",
+   "title": "Framework-key entrypoint alias with the fail-closed gate \u2014 Microsoft Office 365 ProPlus Security Technical Implementation Guide",
    "internal": false,
    "standards": [
     {
@@ -7309,6 +7532,7 @@
   },
   {
    "key": "stig_openshift_4",
+   "title": "Wrapper exposing the OpenShift 4 STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -7345,6 +7569,7 @@
   },
   {
    "key": "stig_oracle_database_19c",
+   "title": "Framework-key entrypoint alias with the fail-closed gate \u2014 Oracle Database 19c Security Technical Implementation Guide",
    "internal": false,
    "standards": [
     {
@@ -7379,6 +7604,7 @@
   },
   {
    "key": "stig_oracle_linux_8",
+   "title": "Framework-key entrypoint alias with the fail-closed gate (pattern from",
    "internal": false,
    "standards": [
     {
@@ -7413,6 +7639,7 @@
   },
   {
    "key": "stig_oracle_linux_9",
+   "title": "Framework-key entrypoint alias with the fail-closed gate (pattern from",
    "internal": false,
    "standards": [
     {
@@ -7447,6 +7674,7 @@
   },
   {
    "key": "stig_oracle_mysql_8",
+   "title": "Framework-key entrypoint alias with the fail-closed gate \u2014 Oracle MySQL 8.0 Security Technical Implementation Guide",
    "internal": false,
    "standards": [
     {
@@ -7481,6 +7709,7 @@
   },
   {
    "key": "stig_postgresql_16",
+   "title": "Framework-key entrypoint alias with the fail-closed gate (pattern from",
    "internal": false,
    "standards": [
     {
@@ -7516,6 +7745,7 @@
   },
   {
    "key": "stig_rhel_10",
+   "title": "Framework-key entrypoint alias with the fail-closed gate (pattern from",
    "internal": false,
    "standards": [
     {
@@ -7550,6 +7780,7 @@
   },
   {
    "key": "stig_rhel_8",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -7585,6 +7816,7 @@
   },
   {
    "key": "stig_rhel_9",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -7620,6 +7852,7 @@
   },
   {
    "key": "stig_rke2",
+   "title": "Wrapper exposing the Rancher Government Solutions RKE2 STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -7654,6 +7887,7 @@
   },
   {
    "key": "stig_sles_15",
+   "title": "The SUSE operating system must not allow unattended or automatic logon via SSH. \u2014 framework-key entrypoint alias (fail-closed)",
    "internal": false,
    "standards": [
     {
@@ -7689,6 +7923,7 @@
   },
   {
    "key": "stig_ubuntu_20_04",
+   "title": "DISA STIG for Ubuntu 20.04 LTS - Simplified Complete Assessment",
    "internal": false,
    "standards": [
     {
@@ -7721,6 +7956,7 @@
   },
   {
    "key": "stig_ubuntu_22_04",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -7756,6 +7992,7 @@
   },
   {
    "key": "stig_ubuntu_24_04",
+   "title": "Ubuntu 24.04 LTS must be a vendor-supported release. \u2014 framework-key entrypoint alias (fail-closed)",
    "internal": false,
    "standards": [
     {
@@ -7790,6 +8027,7 @@
   },
   {
    "key": "stig_vmware_vsphere_8",
+   "title": "",
    "internal": false,
    "standards": [
     {
@@ -7825,6 +8063,7 @@
   },
   {
    "key": "stig_windows_11",
+   "title": "Framework-key entrypoint alias with the fail-closed gate \u2014 Microsoft Windows 11 Security Technical Implementation Guide",
    "internal": false,
    "standards": [
     {
@@ -7859,6 +8098,7 @@
   },
   {
    "key": "stig_windows_server_2016",
+   "title": "Framework-key entrypoint alias with the fail-closed gate \u2014 Microsoft Windows Server 2016 Security Technical Implementation Guide",
    "internal": false,
    "standards": [
     {
@@ -7892,6 +8132,7 @@
   },
   {
    "key": "stig_windows_server_2019",
+   "title": "Framework-key entrypoint alias with the fail-closed gate \u2014 Microsoft Windows Server 2019 Security Technical Implementation Guide",
    "internal": false,
    "standards": [
     {
@@ -7925,6 +8166,7 @@
   },
   {
    "key": "stig_windows_server_2022",
+   "title": "Framework-key entrypoint alias with the fail-closed gate \u2014 Microsoft Windows Server 2022 Security Technical Implementation Guide",
    "internal": false,
    "standards": [
     {
@@ -7959,6 +8201,7 @@
   },
   {
    "key": "stig_windows_server_2025",
+   "title": "Framework-key entrypoint alias with the fail-closed gate \u2014 Microsoft Windows Server 2025 Security Technical Implementation Guide",
    "internal": false,
    "standards": [
     {
@@ -7993,6 +8236,7 @@
   },
   {
    "key": "stig_windows_server_dns",
+   "title": "Wrapper exposing the Microsoft Windows Server DNS STIG compliance report at the package path",
    "internal": false,
    "standards": [
     {
@@ -8027,6 +8271,7 @@
   },
   {
    "key": "supply_chain_baseline",
+   "title": "AAC Supply-Chain Baseline \u2014 the default check (the supply-chain spine)",
    "internal": true,
    "standards": [],
    "class": [
@@ -8055,6 +8300,7 @@
   },
   {
    "key": "supply_chain_coverage",
+   "title": "Spine-coverage risk triage (basis of the evaluation-depth model, P28)",
    "internal": true,
    "standards": [],
    "class": [
@@ -8078,6 +8324,7 @@
   },
   {
    "key": "supply_chain_metrics",
+   "title": "The collapse, measured. Five independent supply-chain frameworks each map their",
    "internal": true,
    "standards": [],
    "class": [
@@ -8118,6 +8365,7 @@
   },
   {
    "key": "supply_chain_s2c2f",
+   "title": "OpenSSF Secure Supply Chain Consumption Framework (S2C2F) mapped onto the",
    "internal": false,
    "standards": [
     {
@@ -8150,6 +8398,7 @@
   },
   {
    "key": "supply_chain_scrm_800_161",
+   "title": "NIST SP 800-161r1 (Cybersecurity Supply Chain Risk Management) mapped onto the",
    "internal": false,
    "standards": [
     {
@@ -8182,6 +8431,7 @@
   },
   {
    "key": "supply_chain_slsa",
+   "title": "SLSA v1.2 (build track) mapped onto the supply-chain substrate",
    "internal": false,
    "standards": [
     {
@@ -8217,6 +8467,7 @@
   },
   {
    "key": "supply_chain_ssdf",
+   "title": "NIST SSDF (SP 800-218) mapped onto the supply-chain substrate (representative",
    "internal": false,
    "standards": [
     {
@@ -8253,6 +8504,7 @@
   },
   {
    "key": "supply_chain_ssdf_genai",
+   "title": "NIST SSDF for Generative AI (SP 800-218A) mapped onto the supply-chain",
    "internal": false,
    "standards": [
     {
@@ -8290,6 +8542,7 @@
   },
   {
    "key": "supply_chain_substrate",
+   "title": "AAC Supply-Chain Control Substrate",
    "internal": true,
    "standards": [],
    "class": [
@@ -8313,6 +8566,7 @@
   },
   {
    "key": "swift_csp",
+   "title": "SWIFT Customer Security Programme (CSP)",
    "internal": false,
    "standards": [
     {
@@ -8347,6 +8601,7 @@
   },
   {
    "key": "technical_debt",
+   "title": "AAC Technical Debt Scoring Policy",
    "internal": true,
    "standards": [],
    "class": [
@@ -8370,6 +8625,7 @@
   },
   {
    "key": "tisax",
+   "title": "TISAX \u2014 VDA ISA2027.1 (Information Security, Prototype Protection, Data Protection)",
    "internal": false,
    "standards": [
     {
@@ -8403,6 +8659,7 @@
   },
   {
    "key": "tsa_pipeline",
+   "title": "TSA Pipeline Security Directives \u2014 Main Orchestrator",
    "internal": false,
    "standards": [
     {
@@ -8437,6 +8694,7 @@
   },
   {
    "key": "txramp",
+   "title": "TX-RAMP (Texas Risk and Authorization Management Program) \u2014 Level 1 and Level 2 baselines: one result per baseline control, taken from the NIST SP 800-53 module",
    "internal": false,
    "standards": [
     {
@@ -8521,6 +8779,7 @@
   },
   {
    "key": "uk_dpa_2018",
+   "title": "UK Data Protection Act 2018 (revised to 2026-09-30) \u2014 controller and processor duties beyond the UK GDPR, per subsection",
    "internal": false,
    "standards": [
     {
@@ -8555,6 +8814,7 @@
   },
   {
    "key": "uscg_33cfr101_subpart_f",
+   "title": "33 CFR 101 Subpart F \u2014 USCG maritime cybersecurity, owner/operator and CySO obligations, 105 attested",
    "internal": false,
    "standards": [
     {
@@ -8590,6 +8850,7 @@
   },
   {
    "key": "zero_trust",
+   "title": "CISA Zero Trust Maturity Model v2.0 \u2014 master orchestrator",
    "internal": false,
    "standards": [
     {
