@@ -2489,7 +2489,7 @@
    {
     "id": "pqc-pqc_main",
     "class": "rego-module",
-    "title": "Post-Quantum Cryptography (PQC) Readiness — v1.1",
+    "title": "Post-Quantum Cryptography (PQC) Readiness — v1.2",
     "props": [
      {
       "name": "rego-package",
@@ -3749,7 +3749,7 @@
     },
     {
      "uuid": "43760bc8-ee19-5855-94b0-a62335fd61c6",
-     "title": "Post-Quantum Cryptography (PQC) Readiness — v1.1",
+     "title": "Post-Quantum Cryptography (PQC) Readiness — v1.2",
      "props": [
       {
        "name": "rego-package",
