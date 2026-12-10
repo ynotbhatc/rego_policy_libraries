@@ -37,7 +37,7 @@ test_cnsa_2_0_algorithms_pass if {
 		_row("AES-256", "symmetric"), _row("AES-256-GCM", "symmetric"),
 		_row("SHA-384", "hashing"), _row("SHA-512", "hashing"),
 		_row("LMS_SHA256_M32_H10", "signature"), _row("XMSS-SHA2_10_256", "signature"),
-		_row("TLS_AES_256_GCM_SHA384", "symmetric"), _row("SecP384r1MLKEM1024", "key_establishment"),
+		_row("TLS_AES_256_GCM_SHA384", "symmetric"), _row("MLKEM1024", "key_establishment"),
 	]
 	r := main.compliance_report with input as _with(base, rows)
 	r.compliant == true

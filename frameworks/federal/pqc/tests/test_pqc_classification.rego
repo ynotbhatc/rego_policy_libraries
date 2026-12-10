@@ -71,8 +71,12 @@ test_one_pqc_row_is_compliant if {
 
 test_dilithium3_classified_post_quantum_pre_standard if {
 	r := main.compliance_report with input as with_inv([row("signer", "Dilithium3", "signature", false)])
-	r.inventory_classification == [{"asset": "signer", "algorithm": "Dilithium3", "class": "post_quantum", "not_nist_approved": true, "public_key_bits": "not applicable", "migration_state": "post_quantum_not_nist_approved", "migration_priority": "not applicable"}]
-	r.inventory_assets_pqc == 1
+	r.inventory_classification == [{"asset": "signer", "algorithm": "Dilithium3", "class": "post_quantum_not_nist_approved", "not_nist_approved": true, "public_key_bits": "not applicable", "migration_state": "post_quantum_not_nist_approved", "migration_priority": "not applicable"}]
+
+	# reported in its own class and count, never credited as post-quantum (v1.2)
+	r.inventory_assets_pqc == 0
+	r.inventory_assets_post_quantum == 0
+	r.inventory_assets_post_quantum_not_nist_approved == 1
 	r.inventory_assets_pqc_pre_standard == 1
 	r.inventory_assets_quantum_vulnerable == 0
 	r.inventory_assets_unrecognised == 0
@@ -96,20 +100,20 @@ expected := {
 	"XMSS": "post_quantum",
 	"XMSS^MT": "post_quantum",
 	# pre-standard names
-	"Kyber768": "post_quantum",
-	"CRYSTALS-Kyber-1024": "post_quantum",
-	"Dilithium2": "post_quantum",
-	"Dilithium5": "post_quantum",
-	"SPHINCS+-SHA2-128s-simple": "post_quantum",
+	"Kyber768": "post_quantum_not_nist_approved",
+	"CRYSTALS-Kyber-1024": "post_quantum_not_nist_approved",
+	"Dilithium2": "post_quantum_not_nist_approved",
+	"Dilithium5": "post_quantum_not_nist_approved",
+	"SPHINCS+-SHA2-128s-simple": "post_quantum_not_nist_approved",
 	# selected, FIPS pending
-	"FN-DSA-512": "post_quantum",
-	"Falcon-1024": "post_quantum",
-	"HQC-256": "post_quantum",
+	"FN-DSA-512": "post_quantum_not_nist_approved",
+	"Falcon-1024": "post_quantum_not_nist_approved",
+	"HQC-256": "post_quantum_not_nist_approved",
 	# hybrids
 	"X25519MLKEM768": "hybrid",
 	"SecP256r1MLKEM768": "hybrid",
 	"SecP384r1MLKEM1024": "hybrid",
-	"X25519Kyber768Draft00": "hybrid",
+	"X25519Kyber768Draft00": "hybrid_not_nist_approved",
 	"mlkem768x25519-sha256": "hybrid",
 	# quantum-vulnerable, in every spelling
 	"RSASSA-PSS": "quantum_vulnerable",
@@ -277,7 +281,8 @@ test_pending_standard_counted_not_flagged if {
 	r := main.compliance_report with input as with_inv(rows)
 	r.compliant == true
 	r.inventory_assets_pqc_pending_standard == 2
-	r.inventory_assets_pqc == 2
+	r.inventory_assets_pqc == 0
+	r.inventory_assets_post_quantum_not_nist_approved == 2
 }
 
 # ── Follow-up: non-NIST algorithms by profile ────────────────────────────────
