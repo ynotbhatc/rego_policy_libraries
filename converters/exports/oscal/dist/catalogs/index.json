@@ -1,5 +1,5 @@
 {
- "version": "2.6.0",
+ "version": "2.7.0",
  "oscal-version": "1.2.3",
  "frameworks": 234,
  "controls": 27653,
@@ -9,1638 +9,1638 @@
    "file": "catalogs/aca_155_260.json",
    "controls": 39,
    "modules": 1,
-   "uuid": "7fffbfd2-2850-52f9-b349-8e9f09aa672e"
+   "uuid": "f91a5386-d0ed-5e50-9d73-8ae72463478d"
   },
   {
    "framework": "ai",
    "file": "catalogs/ai.json",
    "controls": 15,
    "modules": 2,
-   "uuid": "63358774-858d-555a-bffb-2e2fae609641"
+   "uuid": "1ccb7815-d182-58df-87bf-cbb03dbb2d0c"
   },
   {
    "framework": "ami",
    "file": "catalogs/ami.json",
    "controls": 53,
    "modules": 9,
-   "uuid": "4cb2f7cc-b043-5644-a355-5a73f4c47e11"
+   "uuid": "9586598e-0ed4-5c9d-aa0f-37d389db343a"
   },
   {
    "framework": "apra_cps234",
    "file": "catalogs/apra_cps234.json",
    "controls": 27,
    "modules": 1,
-   "uuid": "ad3c20de-8cf6-5af4-8d16-b6b446a25cfb"
+   "uuid": "ac4b5c79-aa44-58e1-8004-ab8b119d2263"
   },
   {
    "framework": "as9100d",
    "file": "catalogs/as9100d.json",
    "controls": 88,
    "modules": 8,
-   "uuid": "54c8b39a-78ec-5df6-9b57-2e0c817c7bdb"
+   "uuid": "a921e5d9-360d-5ab3-b033-a1697b572a1c"
   },
   {
    "framework": "bnm_rmit",
    "file": "catalogs/bnm_rmit.json",
    "controls": 107,
    "modules": 1,
-   "uuid": "13b2fec2-9cd2-5e3b-a1fa-2a891b5df727"
+   "uuid": "3b6b8210-c622-5beb-9e0a-92c823e83592"
   },
   {
    "framework": "bsi_c5",
    "file": "catalogs/bsi_c5.json",
    "controls": 188,
    "modules": 18,
-   "uuid": "a822243e-7763-5213-b650-cef7c1ecd9da"
+   "uuid": "11299603-f88e-5a0f-887f-4fa2f2a754ac"
   },
   {
    "framework": "c2m2",
    "file": "catalogs/c2m2.json",
    "controls": 359,
    "modules": 1,
-   "uuid": "12a4e6cd-6827-58bd-be8d-1d0b394b5aa3"
+   "uuid": "d280c1b9-71c6-5d1c-a45d-c42b7d4742e3"
   },
   {
    "framework": "ccpa",
    "file": "catalogs/ccpa.json",
    "controls": 157,
    "modules": 8,
-   "uuid": "237572ad-29fa-512a-a4fe-150586aa420f"
+   "uuid": "ddc6bae6-6d46-5494-8e61-d276b461f9fb"
   },
   {
    "framework": "cert_in",
    "file": "catalogs/cert_in.json",
    "controls": 54,
    "modules": 1,
-   "uuid": "22017a0e-2cd4-5d46-b45e-65d1eff687bd"
+   "uuid": "d71256ee-9e05-5dff-a96a-3b576cb6ec7a"
   },
   {
    "framework": "cert_rmm",
    "file": "catalogs/cert_rmm.json",
    "controls": 251,
    "modules": 1,
-   "uuid": "33c56334-d650-50b2-b55e-820e6ec4ba08"
+   "uuid": "4a86d0a0-2265-581a-9f68-46b0e0646664"
   },
   {
    "framework": "cfr_part_11",
    "file": "catalogs/cfr_part_11.json",
    "controls": 34,
    "modules": 1,
-   "uuid": "de271c7f-2029-563c-bd1a-4690943076b5"
+   "uuid": "0491642d-dffb-55c1-ae84-bf78936f1bdd"
   },
   {
    "framework": "cis_aks",
    "file": "catalogs/cis_aks.json",
    "controls": 58,
    "modules": 1,
-   "uuid": "358d9cc8-e730-53f7-9ac7-c97d2ac48031"
+   "uuid": "d6c86654-31ca-54cf-91d5-37f7674dd863"
   },
   {
    "framework": "cis_aks_automatic",
    "file": "catalogs/cis_aks_automatic.json",
    "controls": 37,
    "modules": 1,
-   "uuid": "d9ea4dfe-d627-5474-9753-65a9dde8389c"
+   "uuid": "3ccd3a40-805f-57e5-9dd0-49b93b1a7195"
   },
   {
    "framework": "cis_amazon_linux_2023",
    "file": "catalogs/cis_amazon_linux_2023.json",
    "controls": 247,
    "modules": 4,
-   "uuid": "8556d4b6-d48f-594d-a136-1f716929110d"
+   "uuid": "b7fc7046-3df4-5495-a6f1-2750c74b8f03"
   },
   {
    "framework": "cis_apache",
    "file": "catalogs/cis_apache.json",
    "controls": 98,
    "modules": 1,
-   "uuid": "2806a02f-23fa-5f3f-8f79-aad9577fc31a"
+   "uuid": "f4c7280e-3efd-5b95-9ed4-f5f633eb31f9"
   },
   {
    "framework": "cis_aws",
    "file": "catalogs/cis_aws.json",
    "controls": 96,
    "modules": 3,
-   "uuid": "9942ca9b-6a28-5c0c-8040-015b3c3b4f8f"
+   "uuid": "eaf1894c-a017-5a4b-a67e-15ebcbcc483d"
   },
   {
    "framework": "cis_azure",
    "file": "catalogs/cis_azure.json",
    "controls": 130,
    "modules": 3,
-   "uuid": "e3858f99-e0f8-509e-b882-f667d374763b"
+   "uuid": "b779adec-54db-5b3a-ad27-7932792ed34e"
   },
   {
    "framework": "cis_cloud",
    "file": "catalogs/cis_cloud.json",
    "controls": 39,
    "modules": 3,
-   "uuid": "ae16f679-37cf-5fe3-a56e-0649acc0b975"
+   "uuid": "74558c05-67f1-51cc-8614-b13194086b80"
   },
   {
    "framework": "cis_containers",
    "file": "catalogs/cis_containers.json",
    "controls": 37,
    "modules": 2,
-   "uuid": "a894f03d-d6bb-52ee-a4ad-dde39274a10f"
+   "uuid": "2be0b9ff-e724-5610-8ab0-b286c3fab6b4"
   },
   {
    "framework": "cis_controls_v8",
    "file": "catalogs/cis_controls_v8.json",
    "controls": 171,
    "modules": 18,
-   "uuid": "4fd7aa77-8610-5539-a244-630d983579f0"
+   "uuid": "ebed0043-2a4c-5f32-9778-b14c6a416e5d"
   },
   {
    "framework": "cis_databases",
    "file": "catalogs/cis_databases.json",
    "controls": 42,
    "modules": 5,
-   "uuid": "31d529f2-d3c9-57f4-aafa-f9a61e3d4869"
+   "uuid": "7aaefe64-4394-5d83-aef8-8a11cb664d8c"
   },
   {
    "framework": "cis_debian_11",
    "file": "catalogs/cis_debian_11.json",
    "controls": 223,
    "modules": 15,
-   "uuid": "8eade968-7baa-5af1-a9e2-8a872f4fbac8"
+   "uuid": "0d15eac2-d1de-5d80-a590-38262bca0b79"
   },
   {
    "framework": "cis_debian_12",
    "file": "catalogs/cis_debian_12.json",
    "controls": 337,
    "modules": 23,
-   "uuid": "f338b76c-fb79-5aae-8334-11df9bf90cb7"
+   "uuid": "b637ceee-de8b-5112-80fd-fc5076675df5"
   },
   {
    "framework": "cis_debian_13",
    "file": "catalogs/cis_debian_13.json",
    "controls": 356,
    "modules": 23,
-   "uuid": "63e94f32-1583-5b88-b90a-5bb0fe1ec312"
+   "uuid": "4b7956e9-ec62-5b8e-a444-9dec6d6e8207"
   },
   {
    "framework": "cis_docker",
    "file": "catalogs/cis_docker.json",
    "controls": 126,
    "modules": 2,
-   "uuid": "fa931333-f280-5524-9b27-20c3d6562c5c"
+   "uuid": "86c68965-6bec-59ae-a1a7-22eec5295db5"
   },
   {
    "framework": "cis_eks",
    "file": "catalogs/cis_eks.json",
    "controls": 68,
    "modules": 1,
-   "uuid": "29990ee0-fa51-5520-81a7-d471b0343b29"
+   "uuid": "e3d68b31-ca27-5cc4-bb46-9a965902ec8b"
   },
   {
    "framework": "cis_gcp",
    "file": "catalogs/cis_gcp.json",
    "controls": 149,
    "modules": 2,
-   "uuid": "5da508f3-d021-52e7-80b8-324eca1c6b44"
+   "uuid": "637f174b-5e96-5eb5-9a0e-7ce1ef5f1b2f"
   },
   {
    "framework": "cis_gke",
    "file": "catalogs/cis_gke.json",
    "controls": 40,
    "modules": 1,
-   "uuid": "a294b208-57af-5774-a14c-8ad0d91b03f1"
+   "uuid": "90a34799-366d-57c7-86d0-cae9116dd186"
   },
   {
    "framework": "cis_intune_defender_antivirus",
    "file": "catalogs/cis_intune_defender_antivirus.json",
    "controls": 56,
    "modules": 1,
-   "uuid": "ed0886c7-ae0e-581d-9b21-53fd5f6478ae"
+   "uuid": "9cf62dff-c8b0-50e0-8e89-f41176834410"
   },
   {
    "framework": "cis_kubernetes",
    "file": "catalogs/cis_kubernetes.json",
    "controls": 144,
    "modules": 1,
-   "uuid": "59ea9226-2b21-5789-b297-0884e0848dc2"
+   "uuid": "4d648656-d9bb-51c6-ad3b-c613b1572212"
   },
   {
    "framework": "cis_mcp_server",
    "file": "catalogs/cis_mcp_server.json",
    "controls": 85,
    "modules": 10,
-   "uuid": "a5e103d5-641a-5a67-a715-4119d6f57344"
+   "uuid": "e2f5ee82-ffe4-5409-9f28-571d719d7218"
   },
   {
    "framework": "cis_mobile_devices",
    "file": "catalogs/cis_mobile_devices.json",
    "controls": 136,
    "modules": 2,
-   "uuid": "bf6f13df-fd57-5427-a8a2-3df3d521d5ec"
+   "uuid": "dcbe0d6a-4ad8-5730-b7a8-8431cd695f52"
   },
   {
    "framework": "cis_mysql",
    "file": "catalogs/cis_mysql.json",
    "controls": 165,
    "modules": 1,
-   "uuid": "826a3855-d7a2-5e77-9be4-79438adede8f"
+   "uuid": "76f34bb5-2f0f-5e1a-8e40-155a0f531075"
   },
   {
    "framework": "cis_network",
    "file": "catalogs/cis_network.json",
    "controls": 42,
    "modules": 1,
-   "uuid": "79c9cda7-d799-5971-b74b-dfffa6a28363"
+   "uuid": "6d9a7dc7-099b-5fb3-a585-5f8211aa5172"
   },
   {
    "framework": "cis_network_devices",
    "file": "catalogs/cis_network_devices.json",
    "controls": 323,
    "modules": 9,
-   "uuid": "c31e9190-28b3-56c1-99af-90b88065d7a7"
+   "uuid": "8d52cc8c-0294-5fe7-8170-44e7a440f230"
   },
   {
    "framework": "cis_nginx",
    "file": "catalogs/cis_nginx.json",
    "controls": 44,
    "modules": 1,
-   "uuid": "b5f523d3-5f0a-5223-8f60-debc8edc8214"
+   "uuid": "b1a83d0a-d60f-5dec-8d7a-2066fbe897bd"
   },
   {
    "framework": "cis_oci",
    "file": "catalogs/cis_oci.json",
    "controls": 63,
    "modules": 1,
-   "uuid": "7d5ef6ca-929e-5d13-9671-30c9ffead875"
+   "uuid": "90f13f6d-9ddd-5ffa-9d1a-ddeae49c3509"
   },
   {
    "framework": "cis_openshift",
    "file": "catalogs/cis_openshift.json",
    "controls": 125,
    "modules": 1,
-   "uuid": "8461b8de-5ec0-5c0a-b398-5f5b6d1ddedb"
+   "uuid": "fd13cf14-eff8-544c-904c-33c7ed918ccc"
   },
   {
    "framework": "cis_oracle",
    "file": "catalogs/cis_oracle.json",
    "controls": 182,
    "modules": 1,
-   "uuid": "cae41cc1-21d7-5aa4-a466-5e879f252907"
+   "uuid": "f77c407d-e272-5956-ad2c-6ffed442804f"
   },
   {
    "framework": "cis_oracle_23ai",
    "file": "catalogs/cis_oracle_23ai.json",
    "controls": 88,
    "modules": 1,
-   "uuid": "0bdca668-c083-5458-abe3-332268ea8078"
+   "uuid": "be9fdb86-be3e-5958-95ef-aebf95f65a12"
   },
   {
    "framework": "cis_oracle_26ai",
    "file": "catalogs/cis_oracle_26ai.json",
    "controls": 95,
    "modules": 1,
-   "uuid": "4b074bfa-68d3-5480-9753-18a2a2349819"
+   "uuid": "9e414122-09b0-5c6c-9892-9d794bdbfeaa"
   },
   {
    "framework": "cis_os",
    "file": "catalogs/cis_os.json",
    "controls": 189,
    "modules": 9,
-   "uuid": "66a2bce0-033d-563a-8adf-42a4137464ab"
+   "uuid": "86d64483-71df-5e47-8b24-4c7bde6c1b32"
   },
   {
    "framework": "cis_postgresql",
    "file": "catalogs/cis_postgresql.json",
    "controls": 213,
    "modules": 4,
-   "uuid": "e6ffa778-383e-56e6-b7a6-d6528d96b386"
+   "uuid": "dbcb54f9-c0a1-5db5-9862-44ffda32e8a8"
   },
   {
    "framework": "cis_rhel_10",
    "file": "catalogs/cis_rhel_10.json",
    "controls": 25,
    "modules": 1,
-   "uuid": "8801704c-1453-55e0-8d46-72090d66852c"
+   "uuid": "c0551efb-1a80-58d6-939d-481acf60bbfc"
   },
   {
    "framework": "cis_rhel_8",
    "file": "catalogs/cis_rhel_8.json",
    "controls": 344,
    "modules": 17,
-   "uuid": "6967bd73-b3a4-57ec-89bf-e48d326bc77d"
+   "uuid": "714f0c0e-64df-5de5-af68-27f61996bac4"
   },
   {
    "framework": "cis_rhel_9",
    "file": "catalogs/cis_rhel_9.json",
    "controls": 395,
    "modules": 20,
-   "uuid": "6749b95f-024f-5e30-96ef-a154dee0926f"
+   "uuid": "f2a4fad7-79db-5a00-a8e0-bb0fb1e579e8"
   },
   {
    "framework": "cis_rocky_linux_8",
    "file": "catalogs/cis_rocky_linux_8.json",
    "controls": 344,
    "modules": 17,
-   "uuid": "906d553e-1155-5765-9c62-60ba63e5743f"
+   "uuid": "e8154777-9bf0-505c-8b55-fbaa716d9502"
   },
   {
    "framework": "cis_rocky_linux_9",
    "file": "catalogs/cis_rocky_linux_9.json",
    "controls": 374,
    "modules": 17,
-   "uuid": "052ba54c-4a81-5622-9f87-754fe8383dbe"
+   "uuid": "2ca099be-9f3c-54b6-ab18-0f312b51fe70"
   },
   {
    "framework": "cis_saas",
    "file": "catalogs/cis_saas.json",
    "controls": 258,
    "modules": 17,
-   "uuid": "ea956cb6-ca26-53e4-814d-2ffb8f7c7d64"
+   "uuid": "73c19a50-8286-50f0-8ada-40a67af49391"
   },
   {
    "framework": "cis_sql_server_2022",
    "file": "catalogs/cis_sql_server_2022.json",
    "controls": 49,
    "modules": 1,
-   "uuid": "8ab41cbd-2a2c-5b62-9ba0-2eda997aeff1"
+   "uuid": "b5bac6d5-2e87-57b0-83f1-0036d9d738f7"
   },
   {
    "framework": "cis_sql_server_2025",
    "file": "catalogs/cis_sql_server_2025.json",
    "controls": 50,
    "modules": 1,
-   "uuid": "159cf9b0-0289-5f6d-8633-09480724371b"
+   "uuid": "4d95a6a4-3678-59c8-aeb8-8d27bba99e8f"
   },
   {
    "framework": "cis_suse_16",
    "file": "catalogs/cis_suse_16.json",
    "controls": 342,
    "modules": 24,
-   "uuid": "a3a78a38-e518-5710-8e6d-d382ae737505"
+   "uuid": "aeb29cf6-f061-59ce-9384-43cc08d34c42"
   },
   {
    "framework": "cis_ubuntu_20_04",
    "file": "catalogs/cis_ubuntu_20_04.json",
    "controls": 224,
    "modules": 15,
-   "uuid": "cf57ee10-c76c-503b-9cc8-092557ff4e7e"
+   "uuid": "6157e066-e89b-507f-8dc2-c987272a87b4"
   },
   {
    "framework": "cis_ubuntu_22_04",
    "file": "catalogs/cis_ubuntu_22_04.json",
    "controls": 312,
    "modules": 23,
-   "uuid": "835d644d-17ba-5f46-95d4-347dfd032c2f"
+   "uuid": "226cdd3e-160a-5809-b82f-dbb61e3342f8"
   },
   {
    "framework": "cis_ubuntu_24_04",
    "file": "catalogs/cis_ubuntu_24_04.json",
    "controls": 338,
    "modules": 23,
-   "uuid": "38c29993-95e6-595f-bd12-410e36ae30fb"
+   "uuid": "c07c37da-9804-5e4f-860b-d7ac6d0e3d7a"
   },
   {
    "framework": "cis_ubuntu_26_04",
    "file": "catalogs/cis_ubuntu_26_04.json",
    "controls": 356,
    "modules": 23,
-   "uuid": "2d84c951-cae1-52c3-a669-3f718d7f6086"
+   "uuid": "1c439a07-9ea9-5100-86f6-0ad5eabdc9c0"
   },
   {
    "framework": "cis_vmware",
    "file": "catalogs/cis_vmware.json",
    "controls": 158,
    "modules": 2,
-   "uuid": "60b4a49f-6ca7-558e-8c0f-a426a70d23ef"
+   "uuid": "47438bb0-98f6-5292-8e73-79e5a3ff90f3"
   },
   {
    "framework": "cis_web_servers",
    "file": "catalogs/cis_web_servers.json",
    "controls": 32,
    "modules": 1,
-   "uuid": "8d9b65b7-316e-58b8-a1c3-294d14be7928"
+   "uuid": "02046938-7098-5632-934c-47548d451d29"
   },
   {
    "framework": "cis_windows_10_modular",
    "file": "catalogs/cis_windows_10_modular.json",
    "controls": 506,
    "modules": 9,
-   "uuid": "0a78f3b0-8d63-594c-83e9-b6c64106b3b5"
+   "uuid": "25327e92-973a-54c5-bde5-257a65258198"
   },
   {
    "framework": "cis_windows_11_modular",
    "file": "catalogs/cis_windows_11_modular.json",
    "controls": 540,
    "modules": 9,
-   "uuid": "9cab0164-49be-5e99-b8f0-d0c25d4cc178"
+   "uuid": "a41c553c-215f-5075-ae5e-58c40ec97916"
   },
   {
    "framework": "cis_windows_server_2016_modular",
    "file": "catalogs/cis_windows_server_2016_modular.json",
    "controls": 425,
    "modules": 9,
-   "uuid": "5fecfc65-9dc2-5092-89eb-6c44a8980ef8"
+   "uuid": "47e92604-da8d-5fa5-bf98-1c0948da46bc"
   },
   {
    "framework": "cis_windows_server_2019_modular",
    "file": "catalogs/cis_windows_server_2019_modular.json",
    "controls": 403,
    "modules": 9,
-   "uuid": "7a508049-e794-5c81-ab80-492f89f994e9"
+   "uuid": "9c9cb3cf-09b1-5780-a878-32ba3086fe1e"
   },
   {
    "framework": "cis_windows_server_2022",
    "file": "catalogs/cis_windows_server_2022.json",
    "controls": 10,
    "modules": 1,
-   "uuid": "d06f5813-2d78-5c98-98af-c8ba418dafd6"
+   "uuid": "51b64d0c-aab7-567d-a4a8-73929c6d2745"
   },
   {
    "framework": "cis_windows_server_2022_modular",
    "file": "catalogs/cis_windows_server_2022_modular.json",
    "controls": 410,
    "modules": 8,
-   "uuid": "c8218aee-b4ee-57f5-8079-f4f7ecbcc5cf"
+   "uuid": "b2455da0-5912-535d-b6f2-acefda75cd2a"
   },
   {
    "framework": "cis_windows_server_2025_modular",
    "file": "catalogs/cis_windows_server_2025_modular.json",
    "controls": 431,
    "modules": 9,
-   "uuid": "32be7a2e-704c-5f9d-b993-6ae005d4380b"
+   "uuid": "63ae4f63-def7-5fff-a8f2-b18c74245288"
   },
   {
    "framework": "cisa_cpg",
    "file": "catalogs/cisa_cpg.json",
    "controls": 34,
    "modules": 1,
-   "uuid": "8f74e14a-4238-521f-ac1c-2be5ec05dc44"
+   "uuid": "63b741d7-1570-5bff-8896-0a8b41022b7b"
   },
   {
    "framework": "cisa_ssdaf",
    "file": "catalogs/cisa_ssdaf.json",
    "controls": 26,
    "modules": 1,
-   "uuid": "63c3524a-acf1-5f12-bb46-409a6c171dd4"
+   "uuid": "90e6d1d5-f39c-54c2-8702-0ef0590378b0"
   },
   {
    "framework": "cisa_tic3",
    "file": "catalogs/cisa_tic3.json",
    "controls": 119,
    "modules": 1,
-   "uuid": "6974afe0-918b-5163-9188-4b40feb60547"
+   "uuid": "8862e1d6-8e09-504b-b745-dff483d3f7f5"
   },
   {
    "framework": "cjis",
    "file": "catalogs/cjis.json",
    "controls": 111,
    "modules": 13,
-   "uuid": "492717c9-bc96-5125-b39a-bd615b47996b"
+   "uuid": "cc296a60-dc52-5de4-bb3e-4b7b9f8425bd"
   },
   {
    "framework": "cmmc",
    "file": "catalogs/cmmc.json",
    "controls": 214,
    "modules": 15,
-   "uuid": "0bdd09a7-7256-5a34-ab50-7f7acf2aa053"
+   "uuid": "7d66c1ae-0f94-5021-9cef-08f4c4912bca"
   },
   {
    "framework": "cms_mars_e",
    "file": "catalogs/cms_mars_e.json",
    "controls": 355,
    "modules": 1,
-   "uuid": "11c4b925-eece-536a-99b5-cc3ab185d3ef"
+   "uuid": "c05c5cfb-16d5-5b61-a6ba-592ba1da136e"
   },
   {
    "framework": "cobit",
    "file": "catalogs/cobit.json",
    "controls": 18,
    "modules": 1,
-   "uuid": "8966ea23-4bb1-5174-863b-10edb9e83f37"
+   "uuid": "8dfa20f0-6144-57e0-8041-854a6a3d596d"
   },
   {
    "framework": "coppa",
    "file": "catalogs/coppa.json",
    "controls": 19,
    "modules": 1,
-   "uuid": "76fcd667-b921-5654-a5df-58d2a73cdf14"
+   "uuid": "05a8375a-4bfa-5493-9bee-35f13fed391f"
   },
   {
    "framework": "corporate",
    "file": "catalogs/corporate.json",
    "controls": 3,
    "modules": 1,
-   "uuid": "fadc9e46-a9e3-56be-b096-f318a80997be"
+   "uuid": "3e2ca60b-8137-54fe-b92b-f53644ef62f4"
   },
   {
    "framework": "cra",
    "file": "catalogs/cra.json",
    "controls": 181,
    "modules": 17,
-   "uuid": "1288c9e6-aab6-57e5-8e24-5542deeb368f"
+   "uuid": "24ac4259-a9d5-5246-9e7f-75086e6abe1a"
   },
   {
    "framework": "crypto_mining",
    "file": "catalogs/crypto_mining.json",
    "controls": 22,
    "modules": 1,
-   "uuid": "4aa801a3-c8a9-5a87-a484-9ca96a80e756"
+   "uuid": "7198edda-3ebb-5027-adeb-ca0d5db59352"
   },
   {
    "framework": "csa_ccm",
    "file": "catalogs/csa_ccm.json",
    "controls": 565,
    "modules": 17,
-   "uuid": "9ed0d495-18da-5fb2-afa9-c671937f2435"
+   "uuid": "cd95b9ba-3bfc-56e9-9adf-64a864525948"
   },
   {
    "framework": "cyber_essentials",
    "file": "catalogs/cyber_essentials.json",
    "controls": 33,
    "modules": 5,
-   "uuid": "627ac060-24f4-504a-b891-33680200eb47"
+   "uuid": "cebf1e56-f34e-5189-b4dd-871c29ee38a7"
   },
   {
    "framework": "dcc",
    "file": "catalogs/dcc.json",
    "controls": 152,
    "modules": 1,
-   "uuid": "32c64929-a2e6-59ae-9856-0eae2368c1d7"
+   "uuid": "9b90d8e2-5e8d-517e-8955-4c47c54a046c"
   },
   {
    "framework": "dfars_7012",
    "file": "catalogs/dfars_7012.json",
    "controls": 36,
    "modules": 1,
-   "uuid": "fa7f5dc7-c9ea-565c-aa7c-dfe582c38ed3"
+   "uuid": "0238fb15-3d89-50d9-89e8-141925ad1cea"
   },
   {
    "framework": "digital_sovereignty",
    "file": "catalogs/digital_sovereignty.json",
    "controls": 300,
    "modules": 12,
-   "uuid": "97d3730b-72f9-5539-80b6-a6c5489a65fe"
+   "uuid": "1a090c99-1076-5695-a725-9dd3f75a5e38"
   },
   {
    "framework": "dora",
    "file": "catalogs/dora.json",
    "controls": 396,
    "modules": 4,
-   "uuid": "b50ea5fc-b6dc-5a72-88e6-21bdd964ea1e"
+   "uuid": "10385273-7abb-5d8e-98e5-7aa478cc4028"
   },
   {
    "framework": "dpdp_india",
    "file": "catalogs/dpdp_india.json",
    "controls": 78,
    "modules": 1,
-   "uuid": "101c6ca4-4fbc-5c57-baa2-9e292e45a861"
+   "uuid": "6dc562f3-da8e-5cfd-8cf6-a35ed7a2bd0b"
   },
   {
    "framework": "enforcement_aap",
    "file": "catalogs/enforcement_aap.json",
    "controls": 9,
    "modules": 2,
-   "uuid": "4f87b89e-9b45-51e1-a418-4d7cbc138ea3"
+   "uuid": "dc2047b2-5276-585c-ab84-e7f057d09d2f"
   },
   {
    "framework": "enforcement_ansible",
    "file": "catalogs/enforcement_ansible.json",
    "controls": 10,
    "modules": 2,
-   "uuid": "43febb58-2dfe-520f-b971-ac63909e8c45"
+   "uuid": "0eee7502-913c-5a0f-85b6-ee21952f5a5c"
   },
   {
    "framework": "enforcement_cicd",
    "file": "catalogs/enforcement_cicd.json",
    "controls": 27,
    "modules": 1,
-   "uuid": "9d2de19c-358e-5b33-ac11-9ee8421d244d"
+   "uuid": "f5b7655c-93d2-51e9-8499-1343599104d7"
   },
   {
    "framework": "enforcement_dockerfile",
    "file": "catalogs/enforcement_dockerfile.json",
    "controls": 12,
    "modules": 1,
-   "uuid": "96a55567-4c59-5325-802c-f35442c810d0"
+   "uuid": "3ce008ad-92a0-5754-b7b3-af70f4399324"
   },
   {
    "framework": "enforcement_git",
    "file": "catalogs/enforcement_git.json",
    "controls": 1,
    "modules": 1,
-   "uuid": "73ed4732-3cea-5ee5-af63-4403c2890f4e"
+   "uuid": "957c4ba9-14bd-5a89-8549-aec692ebb1cf"
   },
   {
    "framework": "enforcement_kubernetes",
    "file": "catalogs/enforcement_kubernetes.json",
    "controls": 45,
    "modules": 2,
-   "uuid": "6b256c7c-7d09-57fc-93bf-413183be4dc8"
+   "uuid": "8effbf23-95f5-58fc-8156-2bdb538dee6a"
   },
   {
    "framework": "enforcement_provider",
    "file": "catalogs/enforcement_provider.json",
    "controls": 8,
    "modules": 1,
-   "uuid": "f0197f1a-d112-5c83-ad82-85b1e07b4787"
+   "uuid": "f8306475-322e-562a-a226-6a92f02075c0"
   },
   {
    "framework": "enforcement_repo",
    "file": "catalogs/enforcement_repo.json",
    "controls": 4,
    "modules": 1,
-   "uuid": "e7d29a4f-c590-5e49-afd1-dba6015956c4"
+   "uuid": "aa572a57-a063-532f-a653-8a095f899d43"
   },
   {
    "framework": "enforcement_supply_chain",
    "file": "catalogs/enforcement_supply_chain.json",
    "controls": 30,
    "modules": 1,
-   "uuid": "724ed075-5d3b-53ca-827c-b1d9815a4156"
+   "uuid": "92bae4f4-abfe-50af-8802-e11d842921c5"
   },
   {
    "framework": "enforcement_terraform",
    "file": "catalogs/enforcement_terraform.json",
    "controls": 22,
    "modules": 2,
-   "uuid": "080a646d-7b9f-56c1-993b-4bd4e1f99859"
+   "uuid": "4fa6dba7-bcd9-551e-a69e-ebbff65b38f5"
   },
   {
    "framework": "ens",
    "file": "catalogs/ens.json",
    "controls": 120,
    "modules": 2,
-   "uuid": "82ffad38-ade2-550f-8cae-bebb54f986ea"
+   "uuid": "c4cfba8e-41d4-5142-8305-65f374a47681"
   },
   {
    "framework": "eo_14028",
    "file": "catalogs/eo_14028.json",
    "controls": 52,
    "modules": 1,
-   "uuid": "e2cf0fcf-334c-5b6d-bf21-15a0541d941e"
+   "uuid": "41eecdbc-ff4d-5a07-90e0-38e216dd38e5"
   },
   {
    "framework": "essential_eight",
    "file": "catalogs/essential_eight.json",
    "controls": 104,
    "modules": 8,
-   "uuid": "bf43a4b5-0bac-58e9-97a6-bc7bf55483b2"
+   "uuid": "12bd28cf-957e-59be-9a61-ead5ad1acca9"
   },
   {
    "framework": "estate_continuity",
    "file": "catalogs/estate_continuity.json",
    "controls": 7,
    "modules": 1,
-   "uuid": "5d448f63-0e04-5fd5-aecd-72fe41ec485a"
+   "uuid": "e00d8fad-9e95-56d8-b5b6-b1ccbbc5f783"
   },
   {
    "framework": "eu_ai_act",
    "file": "catalogs/eu_ai_act.json",
    "controls": 67,
    "modules": 6,
-   "uuid": "c2cc8374-b6ea-5e0b-9c99-436642815fae"
+   "uuid": "2ddca9ae-678e-5687-b994-76f7f761b4a1"
   },
   {
    "framework": "exceptions",
    "file": "catalogs/exceptions.json",
    "controls": 5,
    "modules": 1,
-   "uuid": "d2f4b997-b1c1-5f88-8d81-8a92ca8370ca"
+   "uuid": "7ba0eb1d-4121-5e0b-9310-231152a06d86"
   },
   {
    "framework": "far_cyber",
    "file": "catalogs/far_cyber.json",
    "controls": 28,
    "modules": 1,
-   "uuid": "4b32bd56-0752-5ea2-9d75-005445a0e453"
+   "uuid": "e7022246-1200-52fe-822d-df52fb4d88f0"
   },
   {
    "framework": "fedramp",
    "file": "catalogs/fedramp.json",
    "controls": 23,
    "modules": 1,
-   "uuid": "2bea9510-343e-5368-9138-14f6f55ef657"
+   "uuid": "a2b83d71-4314-52fa-b7db-e00cbac71716"
   },
   {
    "framework": "fedramp_20x",
    "file": "catalogs/fedramp_20x.json",
    "controls": 48,
    "modules": 1,
-   "uuid": "e91b52a8-8d52-5b8b-8b6b-16a5a5c25549"
+   "uuid": "c9bd4eb9-36c8-5b65-9159-b5f72d012add"
   },
   {
    "framework": "ferpa",
    "file": "catalogs/ferpa.json",
    "controls": 32,
    "modules": 1,
-   "uuid": "0b4a4f48-dc23-5842-aecc-884688719c0c"
+   "uuid": "26200277-e971-541f-b5c5-82ae5e2e7f70"
   },
   {
    "framework": "finops",
    "file": "catalogs/finops.json",
    "controls": 27,
    "modules": 1,
-   "uuid": "a20aa02f-2ace-569b-9629-e9676f22d4b6"
+   "uuid": "6150e1b1-85ec-59b0-8a33-247d3cfb778d"
   },
   {
    "framework": "fisma",
    "file": "catalogs/fisma.json",
    "controls": 9,
    "modules": 3,
-   "uuid": "2173f64c-b358-5cc7-afd0-c3bbfecc56fa"
+   "uuid": "9518f9c0-6199-586d-bfc8-caa8ac1c6d4d"
   },
   {
    "framework": "ftc_red_flags",
    "file": "catalogs/ftc_red_flags.json",
    "controls": 16,
    "modules": 1,
-   "uuid": "4368c1a5-a049-5b0a-9093-5f243f323a54"
+   "uuid": "89aaa6b9-baed-5108-9789-407b196ab2f9"
   },
   {
    "framework": "gdpr",
    "file": "catalogs/gdpr.json",
    "controls": 76,
    "modules": 5,
-   "uuid": "4d1a8eaf-2a23-5f91-8f13-9d0d47f1af7f"
+   "uuid": "7ad51efd-ca16-5e48-a4f1-7750810de850"
   },
   {
    "framework": "geisa",
    "file": "catalogs/geisa.json",
    "controls": 105,
    "modules": 5,
-   "uuid": "0c9b4a42-7c89-5e64-baa3-7b8146a3198a"
+   "uuid": "d07c3a67-bf45-560b-bad7-6eed4600e961"
   },
   {
    "framework": "glba",
    "file": "catalogs/glba.json",
    "controls": 27,
    "modules": 1,
-   "uuid": "8e9c6a80-30de-59a5-820a-f57ef161d16b"
+   "uuid": "eadfde14-58e2-5465-af84-2bfa0c71c86b"
   },
   {
    "framework": "govramp",
    "file": "catalogs/govramp.json",
    "controls": 420,
    "modules": 2,
-   "uuid": "817c8b05-b093-5bfb-80b9-b09e9e464611"
+   "uuid": "c93af324-9d51-5dca-919f-15cefc973eec"
   },
   {
    "framework": "hipaa",
    "file": "catalogs/hipaa.json",
    "controls": 337,
    "modules": 11,
-   "uuid": "c2f64a61-5126-5a50-bebb-0cb907a3e6ba"
+   "uuid": "49cf3008-e25c-5694-969d-fd1c085c8080"
   },
   {
    "framework": "hitrust",
    "file": "catalogs/hitrust.json",
    "controls": 63,
    "modules": 1,
-   "uuid": "c02ddcf0-deb9-50eb-be38-547770800a43"
+   "uuid": "dcfda97a-6d81-5bdf-b891-beb214232def"
   },
   {
    "framework": "hkma_trm",
    "file": "catalogs/hkma_trm.json",
    "controls": 74,
    "modules": 1,
-   "uuid": "091ac83c-1320-5eb5-8e59-9e5b8ffd8822"
+   "uuid": "fe8a46c0-9064-59b2-885e-4d6aa30c9bfe"
   },
   {
    "framework": "iec_62443",
    "file": "catalogs/iec_62443.json",
    "controls": 146,
    "modules": 12,
-   "uuid": "3aaab6ce-9fd0-50f4-acd9-03c65e88c94e"
+   "uuid": "84a6d964-f0c4-52ce-a62f-8dd6bf03ec34"
   },
   {
    "framework": "irs_1075",
    "file": "catalogs/irs_1075.json",
    "controls": 65,
    "modules": 8,
-   "uuid": "f7383eb5-bf58-5d94-8479-6d90e08c3cc0"
+   "uuid": "b36ba076-6af5-5080-9762-c37404a4e981"
   },
   {
    "framework": "iso27001",
    "file": "catalogs/iso27001.json",
    "controls": 226,
    "modules": 6,
-   "uuid": "e09ebe3a-ac3b-5c51-8a4e-bb7580dd3c1e"
+   "uuid": "d41138ff-e1c7-5264-b7a7-679a701ccfb5"
   },
   {
    "framework": "iso27701",
    "file": "catalogs/iso27701.json",
    "controls": 108,
    "modules": 1,
-   "uuid": "fff02020-1850-5d45-98c7-2c96723b31c8"
+   "uuid": "4fa92c91-980c-5523-bcf6-f91be428bb55"
   },
   {
    "framework": "iso_27017",
    "file": "catalogs/iso_27017.json",
    "controls": 4,
    "modules": 1,
-   "uuid": "0da821bd-a65d-5065-b62a-de92f7351336"
+   "uuid": "247db236-be83-58b2-9720-e62137716dcf"
   },
   {
    "framework": "iso_27018",
    "file": "catalogs/iso_27018.json",
    "controls": 25,
    "modules": 1,
-   "uuid": "4fded59d-906e-5383-ba54-769ac024aa73"
+   "uuid": "7c88725a-4054-5128-a91a-cf912781f3ea"
   },
   {
    "framework": "iso_27018_2025",
    "file": "catalogs/iso_27018_2025.json",
    "controls": 25,
    "modules": 1,
-   "uuid": "3bca80c9-16be-5633-b0bc-4a04b7639199"
+   "uuid": "7f616db7-4f67-5e02-9733-0625d8677c0a"
   },
   {
    "framework": "iso_42001",
    "file": "catalogs/iso_42001.json",
    "controls": 38,
    "modules": 1,
-   "uuid": "a160a8dd-0075-59ab-a44b-5e64fe9c69b9"
+   "uuid": "0608b804-1340-50ce-aa8c-c7cff8359220"
   },
   {
    "framework": "iso_42005",
    "file": "catalogs/iso_42005.json",
    "controls": 22,
    "modules": 1,
-   "uuid": "105e1347-ef3c-55d3-9b34-a4472eb1d9f4"
+   "uuid": "eff6a28c-12f3-5b67-9171-b5923f74b9e3"
   },
   {
    "framework": "itar",
    "file": "catalogs/itar.json",
    "controls": 17,
    "modules": 1,
-   "uuid": "9d09de6d-7508-5c1e-ad29-b35548418329"
+   "uuid": "5d9b910b-4ed0-58b7-bcda-1f95edb2acd9"
   },
   {
    "framework": "mas_trm",
    "file": "catalogs/mas_trm.json",
    "controls": 240,
    "modules": 2,
-   "uuid": "f7e9774c-cded-5896-a6a1-1d57f8604f04"
+   "uuid": "cca5f573-18b3-5679-94e3-afd81788e288"
   },
   {
    "framework": "mcp",
    "file": "catalogs/mcp.json",
    "controls": 4,
    "modules": 1,
-   "uuid": "bef900e4-2af4-5b79-915c-dfe769221074"
+   "uuid": "1c880070-9d42-5ca0-94ce-afc2a31220a1"
   },
   {
    "framework": "meti_csm",
    "file": "catalogs/meti_csm.json",
    "controls": 52,
    "modules": 1,
-   "uuid": "02040b96-142d-5f1c-8dc5-4d8f572c29d4"
+   "uuid": "ff84bb65-677c-5029-9e4d-307cf3142277"
   },
   {
    "framework": "ncsc_caf",
    "file": "catalogs/ncsc_caf.json",
    "controls": 22,
    "modules": 6,
-   "uuid": "9a76d8d4-ddc1-5709-b119-ac0f9915be59"
+   "uuid": "0a3b58dd-bacc-586e-bb76-dc805bdd0ea4"
   },
   {
    "framework": "nerc_cip",
    "file": "catalogs/nerc_cip.json",
    "controls": 243,
    "modules": 15,
-   "uuid": "f63ec511-b170-587e-a2a3-adc1b5cf28c6"
+   "uuid": "66b25a86-6f17-584f-abdb-8dbf0fbdadea"
   },
   {
    "framework": "nis2",
    "file": "catalogs/nis2.json",
    "controls": 15,
    "modules": 1,
-   "uuid": "7ca2b3ce-c5c3-5809-ba6d-ede5e7b28be0"
+   "uuid": "55260a61-96c9-5872-a86f-43de81d6fb48"
   },
   {
    "framework": "nispom_32cfr117",
    "file": "catalogs/nispom_32cfr117.json",
    "controls": 603,
    "modules": 1,
-   "uuid": "44b64817-16c5-541e-ab15-5ea21f277a88"
+   "uuid": "262ecd54-56cd-581c-9d55-52d778c2f26c"
   },
   {
    "framework": "nist_800_82",
    "file": "catalogs/nist_800_82.json",
    "controls": 24,
    "modules": 1,
-   "uuid": "097927fa-4b12-5123-b154-45e47e270ca7"
+   "uuid": "fb7a9992-c46a-5bd1-b185-8980f1a4883b"
   },
   {
    "framework": "nist_ai_600_1",
    "file": "catalogs/nist_ai_600_1.json",
    "controls": 215,
    "modules": 1,
-   "uuid": "198a2ece-93ed-504c-bf64-46a9e6456522"
+   "uuid": "942e1b8e-9713-5801-a38d-71e6118e96c4"
   },
   {
    "framework": "nist_ai_rmf",
    "file": "catalogs/nist_ai_rmf.json",
    "controls": 92,
    "modules": 2,
-   "uuid": "f7564853-1318-5785-9e67-1acc6593c460"
+   "uuid": "02e5ea45-9714-5129-b3f5-0366aea9f0b2"
   },
   {
    "framework": "nist_cybersecurity_framework_2_0",
    "file": "catalogs/nist_cybersecurity_framework_2_0.json",
    "controls": 152,
    "modules": 7,
-   "uuid": "d21abfed-cde3-5af4-8557-a429caef6ca0"
+   "uuid": "5f7b9465-fc23-5bae-8a9a-dfb74fdf271d"
   },
   {
    "framework": "nist_privacy_framework",
    "file": "catalogs/nist_privacy_framework.json",
    "controls": 129,
    "modules": 1,
-   "uuid": "54f0ca40-ed02-5f2a-b9a4-377b4dcda77e"
+   "uuid": "bbc51ff4-505b-594d-a37a-c97816c1379b"
   },
   {
    "framework": "nist_risk_management_framework",
    "file": "catalogs/nist_risk_management_framework.json",
    "controls": 51,
    "modules": 1,
-   "uuid": "9d3246b1-8ff9-5645-bdb6-38cb5ee79799"
+   "uuid": "f92ac18a-9ef4-5ce3-9fed-13a8dab6e2a9"
   },
   {
    "framework": "nist_sp_800_160v2",
    "file": "catalogs/nist_sp_800_160v2.json",
    "controls": 53,
    "modules": 1,
-   "uuid": "765a8de6-cb43-50fd-b1b2-5052effefef5"
+   "uuid": "50bb0bdf-d197-5442-91f0-1db71d808da7"
   },
   {
    "framework": "nist_sp_800_171",
    "file": "catalogs/nist_sp_800_171.json",
    "controls": 272,
    "modules": 15,
-   "uuid": "88ac13ee-fa08-5ccc-adb3-cafd5b314119"
+   "uuid": "9137881c-3be2-5695-89bb-a3f032deddc2"
   },
   {
    "framework": "nist_sp_800_171_r2",
    "file": "catalogs/nist_sp_800_171_r2.json",
    "controls": 113,
    "modules": 1,
-   "uuid": "35f104dc-dd88-56f4-adb1-f1089a63cb1e"
+   "uuid": "822f55c8-7bf6-5087-b9e1-dd094018ffac"
   },
   {
    "framework": "nist_sp_800_171a",
    "file": "catalogs/nist_sp_800_171a.json",
    "controls": 456,
    "modules": 1,
-   "uuid": "18d40c27-a0ea-59ac-b725-365cad398b69"
+   "uuid": "44f6fc94-1406-5ad7-92ef-ce3b02904722"
   },
   {
    "framework": "nist_sp_800_171a_r2",
    "file": "catalogs/nist_sp_800_171a_r2.json",
    "controls": 324,
    "modules": 1,
-   "uuid": "ad5429a2-05e6-5bcd-8fbc-4c06bc6f8de9"
+   "uuid": "36ce4970-1324-5f71-b45f-4a9f0fb1cbf5"
   },
   {
    "framework": "nist_sp_800_172",
    "file": "catalogs/nist_sp_800_172.json",
    "controls": 141,
    "modules": 1,
-   "uuid": "7e265d90-2515-530e-8b17-9988a42063f9"
+   "uuid": "39b1d4e3-cfe7-5708-a568-3c30385e55ca"
   },
   {
    "framework": "nist_sp_800_39",
    "file": "catalogs/nist_sp_800_39.json",
    "controls": 15,
    "modules": 1,
-   "uuid": "0cd429bb-1942-5bf2-b517-a0f64c97557d"
+   "uuid": "3e6c94b9-b1e2-59d6-86ab-06a9899c5dc1"
   },
   {
    "framework": "nist_sp_800_53",
    "file": "catalogs/nist_sp_800_53.json",
    "controls": 612,
    "modules": 20,
-   "uuid": "b1051dd8-cb5f-536c-9817-2617c49390e3"
+   "uuid": "5c984ea1-2c07-5b15-95ba-c415d49203af"
   },
   {
    "framework": "nist_ssdf",
    "file": "catalogs/nist_ssdf.json",
    "controls": 42,
    "modules": 4,
-   "uuid": "de59e06b-d403-542d-bc4c-2a76fa3c8c9e"
+   "uuid": "b234815a-f620-5ed1-8603-1abb9d4aceb1"
   },
   {
    "framework": "nrc_10cfr73_54",
    "file": "catalogs/nrc_10cfr73_54.json",
    "controls": 37,
    "modules": 1,
-   "uuid": "6fb79933-afce-505c-90f8-de4b013b9247"
+   "uuid": "fb918a11-0611-5b50-b3b5-ad3fda549c26"
   },
   {
    "framework": "nsa_cisa_kubernetes",
    "file": "catalogs/nsa_cisa_kubernetes.json",
    "controls": 5,
    "modules": 1,
-   "uuid": "bc002c0c-dbef-5e8d-b2a4-eea69d80ef96"
+   "uuid": "e6e63c74-1a60-5b48-8026-a7c5a3a5c539"
   },
   {
    "framework": "ny_dfs",
    "file": "catalogs/ny_dfs.json",
    "controls": 39,
    "modules": 1,
-   "uuid": "938300ae-dee2-5b50-b011-efcbd811e7ac"
+   "uuid": "71d3c6be-a9a0-5434-8e7f-f7c20990e402"
   },
   {
    "framework": "oidc",
    "file": "catalogs/oidc.json",
    "controls": 3,
    "modules": 1,
-   "uuid": "b14e2b11-a566-58b4-9d53-b68d42c51f55"
+   "uuid": "a8a9afd6-a015-5fad-8443-c89d5ee545ba"
   },
   {
    "framework": "owasp_asvs",
    "file": "catalogs/owasp_asvs.json",
    "controls": 345,
    "modules": 1,
-   "uuid": "6e081e96-c592-50df-a896-e4569958f236"
+   "uuid": "87c5fa9e-c4df-50ab-8f8a-f8cefdc4ba07"
   },
   {
    "framework": "owasp_llm",
    "file": "catalogs/owasp_llm.json",
    "controls": 30,
    "modules": 1,
-   "uuid": "7445d78f-a6a6-5c12-b786-568a51277115"
+   "uuid": "204016ac-77b8-52e5-8fc2-406df39b7c01"
   },
   {
    "framework": "owasp_top10",
    "file": "catalogs/owasp_top10.json",
    "controls": 13,
    "modules": 1,
-   "uuid": "83da933c-da03-5b0d-ab5d-a75880bbedda"
+   "uuid": "86a826dd-2c62-5795-94fa-c9a212fddf21"
   },
   {
    "framework": "pci_dss",
    "file": "catalogs/pci_dss.json",
    "controls": 208,
    "modules": 14,
-   "uuid": "d745c2fe-6674-52b9-8722-6619644dda1d"
+   "uuid": "7b5ae427-f78c-505b-af8c-882a3c1b0fd9"
   },
   {
    "framework": "pqc",
    "file": "catalogs/pqc.json",
    "controls": 100,
    "modules": 2,
-   "uuid": "03b28ecd-9811-58dd-9491-e2bb41c6e71f"
+   "uuid": "3b7e2424-30e9-5f8c-a48c-7b631915a42f"
   },
   {
    "framework": "pss_kubernetes",
    "file": "catalogs/pss_kubernetes.json",
    "controls": 36,
    "modules": 1,
-   "uuid": "3bfc76fc-9a10-5a07-902b-576de7ebf12f"
+   "uuid": "8808a86b-49e7-534f-869c-ad0477248d77"
   },
   {
    "framework": "sap_abap_baseline",
    "file": "catalogs/sap_abap_baseline.json",
    "controls": 139,
    "modules": 3,
-   "uuid": "6d5ea22c-b7b7-5f20-b4fd-970f4d6f6aa4"
+   "uuid": "5fff8e61-05f8-5789-8c3e-0837a9d4f0d7"
   },
   {
    "framework": "scuba_m365",
    "file": "catalogs/scuba_m365.json",
    "controls": 134,
    "modules": 8,
-   "uuid": "0a67998b-cda3-53d7-84e1-a19b030b3477"
+   "uuid": "af2139c8-09a3-5b7d-993a-d0c5c1e3e39d"
   },
   {
    "framework": "sec_cyber",
    "file": "catalogs/sec_cyber.json",
    "controls": 8,
    "modules": 1,
-   "uuid": "34cadb36-d4c1-53d4-a723-1cae039ba679"
+   "uuid": "b20dc148-b795-50d0-9026-b8424063a48a"
   },
   {
    "framework": "soc2",
    "file": "catalogs/soc2.json",
    "controls": 299,
    "modules": 13,
-   "uuid": "2bda8e89-912e-57e1-9a9d-c2c6ae1d8bb5"
+   "uuid": "9a496d7d-78b0-5875-bd12-8e5045b0eb3c"
   },
   {
    "framework": "sox",
    "file": "catalogs/sox.json",
    "controls": 101,
    "modules": 3,
-   "uuid": "c41ff705-7e51-55a8-80d7-320ed52f9ddf"
+   "uuid": "51386dfb-cacb-5758-88b5-7416739dd6f8"
   },
   {
    "framework": "stig_active_directory_domain",
    "file": "catalogs/stig_active_directory_domain.json",
    "controls": 38,
    "modules": 2,
-   "uuid": "d6049d98-bbd0-50e0-9e9e-65baf4e1dab4"
+   "uuid": "5685dfb4-0c6c-5533-9586-e24a024b0cbe"
   },
   {
    "framework": "stig_active_directory_forest",
    "file": "catalogs/stig_active_directory_forest.json",
    "controls": 9,
    "modules": 2,
-   "uuid": "3dba4e06-4d44-5666-9044-c61f72845f79"
+   "uuid": "484499fe-8fb9-5b4c-9d2d-e9719b58925c"
   },
   {
    "framework": "stig_almalinux_9",
    "file": "catalogs/stig_almalinux_9.json",
    "controls": 411,
    "modules": 10,
-   "uuid": "00462524-fe9c-5e26-bba0-4680ce7a237d"
+   "uuid": "6ba052df-55d6-5a0c-954a-703a7488bff5"
   },
   {
    "framework": "stig_amazon_linux_2023",
    "file": "catalogs/stig_amazon_linux_2023.json",
    "controls": 25,
    "modules": 2,
-   "uuid": "2c0782a2-1586-5ca7-b29c-a36934e8780e"
+   "uuid": "a9e60454-ef7a-5536-b6b5-aa46ccd25502"
   },
   {
    "framework": "stig_ansible_automation_controller_as",
    "file": "catalogs/stig_ansible_automation_controller_as.json",
    "controls": 18,
    "modules": 2,
-   "uuid": "4233b990-ad91-53c2-b1ce-f94f6253a5a2"
+   "uuid": "0e8db83d-d1fd-549e-bf1c-ad2de284a942"
   },
   {
    "framework": "stig_ansible_automation_controller_ws",
    "file": "catalogs/stig_ansible_automation_controller_ws.json",
    "controls": 30,
    "modules": 2,
-   "uuid": "430459d4-0910-57d2-a24f-333e7834da4a"
+   "uuid": "85603d60-f3f7-5c5e-88e2-86f8d628f818"
   },
   {
    "framework": "stig_apache_2_4_unix",
    "file": "catalogs/stig_apache_2_4_unix.json",
    "controls": 12,
    "modules": 2,
-   "uuid": "bec26e85-c210-53f4-8c63-2ddb174afca1"
+   "uuid": "5fc884f8-8df0-50a3-a592-5e4ecaa41e22"
   },
   {
    "framework": "stig_apache_tomcat_9",
    "file": "catalogs/stig_apache_tomcat_9.json",
    "controls": 81,
    "modules": 2,
-   "uuid": "48b4e2f1-71c9-5850-9a43-6cfb52e882ae"
+   "uuid": "a40ac69f-bc06-5204-82c0-f8efde033b2a"
   },
   {
    "framework": "stig_apple_macos_26",
    "file": "catalogs/stig_apple_macos_26.json",
    "controls": 162,
    "modules": 2,
-   "uuid": "2271354f-f685-5b60-a9e1-be7a40cd3311"
+   "uuid": "2ef4e98a-5190-5fe2-9de0-e12ca8417ae7"
   },
   {
    "framework": "stig_cisco_asa_firewall",
    "file": "catalogs/stig_cisco_asa_firewall.json",
    "controls": 23,
    "modules": 2,
-   "uuid": "6f06b7ec-4811-5fd8-a26e-70f7c310a514"
+   "uuid": "80bed098-becc-533b-8a2a-102315882861"
   },
   {
    "framework": "stig_cisco_asa_ips",
    "file": "catalogs/stig_cisco_asa_ips.json",
    "controls": 25,
    "modules": 2,
-   "uuid": "38549d26-daa8-5793-b5f8-660a33617587"
+   "uuid": "a1d3fa75-4409-5856-a7ee-fe459f7849bd"
   },
   {
    "framework": "stig_cisco_asa_ndm",
    "file": "catalogs/stig_cisco_asa_ndm.json",
    "controls": 49,
    "modules": 2,
-   "uuid": "845a75bd-16ba-5e3a-aec5-4fde2b24b7ef"
+   "uuid": "d515451e-8883-5301-af54-ef5e1003d1aa"
   },
   {
    "framework": "stig_cisco_asa_vpn",
    "file": "catalogs/stig_cisco_asa_vpn.json",
    "controls": 47,
    "modules": 2,
-   "uuid": "6e0e2a6a-0024-5be1-8184-704b91cccc5b"
+   "uuid": "f89d7be5-92f9-537d-94d4-807559821c59"
   },
   {
    "framework": "stig_cisco_ios_xe_router",
    "file": "catalogs/stig_cisco_ios_xe_router.json",
    "controls": 12,
    "modules": 2,
-   "uuid": "9f2c304a-bd52-5889-a1e5-53ed91dd70cc"
+   "uuid": "204f4bc2-76e3-5021-a0d7-bb8ca1f24efd"
   },
   {
    "framework": "stig_cisco_nx_os_switch_l2s",
    "file": "catalogs/stig_cisco_nx_os_switch_l2s.json",
    "controls": 24,
    "modules": 2,
-   "uuid": "564a7286-3f3e-5d67-80d4-ae94d4a2d5ef"
+   "uuid": "06cd01a3-5ea0-5a13-a258-4d99ea89d6cf"
   },
   {
    "framework": "stig_cisco_nx_os_switch_ndm",
    "file": "catalogs/stig_cisco_nx_os_switch_ndm.json",
    "controls": 44,
    "modules": 2,
-   "uuid": "0632853a-7021-5a28-b7bd-4c2bc470d942"
+   "uuid": "2000ad6a-e71b-53f4-b22b-2422dbedaa37"
   },
   {
    "framework": "stig_cisco_nx_os_switch_rtr",
    "file": "catalogs/stig_cisco_nx_os_switch_rtr.json",
    "controls": 80,
    "modules": 2,
-   "uuid": "993e8396-c7b7-5616-b914-0ba6869df14e"
+   "uuid": "6f45ce89-abb6-54d6-9ec1-a670f840042c"
   },
   {
    "framework": "stig_f5_big_ip_tmos_alg",
    "file": "catalogs/stig_f5_big_ip_tmos_alg.json",
    "controls": 39,
    "modules": 2,
-   "uuid": "284af188-7b8e-52bc-9d31-060084d84e2b"
+   "uuid": "3a3d03f0-e3dd-51c5-94b2-3506ae385cd0"
   },
   {
    "framework": "stig_f5_big_ip_tmos_dns",
    "file": "catalogs/stig_f5_big_ip_tmos_dns.json",
    "controls": 14,
    "modules": 2,
-   "uuid": "2bb96f49-9286-5f9d-aee3-a6420ba67303"
+   "uuid": "25ad8f7c-548e-52b7-9c5e-1a0af90cb5f4"
   },
   {
    "framework": "stig_f5_big_ip_tmos_fw",
    "file": "catalogs/stig_f5_big_ip_tmos_fw.json",
    "controls": 16,
    "modules": 2,
-   "uuid": "033a0a2f-cce7-5d09-b30d-3b6725640242"
+   "uuid": "5580e05b-d32c-5195-886a-ed04056066ed"
   },
   {
    "framework": "stig_f5_big_ip_tmos_ndm",
    "file": "catalogs/stig_f5_big_ip_tmos_ndm.json",
    "controls": 31,
    "modules": 2,
-   "uuid": "354cf35f-bc9a-5c43-b138-f1dc4a2b506f"
+   "uuid": "058d8056-ea5b-5719-9cb4-8c4683133488"
   },
   {
    "framework": "stig_f5_big_ip_tmos_vpn",
    "file": "catalogs/stig_f5_big_ip_tmos_vpn.json",
    "controls": 14,
    "modules": 2,
-   "uuid": "f2919f76-b209-5ca2-80eb-0989f10a7e07"
+   "uuid": "2b840f48-e949-590e-a34c-a6495447ab86"
   },
   {
    "framework": "stig_google_chrome",
    "file": "catalogs/stig_google_chrome.json",
    "controls": 48,
    "modules": 2,
-   "uuid": "e31971cb-1331-5b79-93f8-d1a83b7228fe"
+   "uuid": "e46f0ee4-706a-519d-9284-5a4f8040c767"
   },
   {
    "framework": "stig_iis_10_server",
    "file": "catalogs/stig_iis_10_server.json",
    "controls": 42,
    "modules": 2,
-   "uuid": "4ea0b54b-6033-5453-b34a-b62d37b90e89"
+   "uuid": "d82ab828-1039-5ec2-bd4b-ac943ba0fb6e"
   },
   {
    "framework": "stig_iis_10_site",
    "file": "catalogs/stig_iis_10_site.json",
    "controls": 46,
    "modules": 2,
-   "uuid": "bba98aef-8b43-5b35-be77-e2604a66867d"
+   "uuid": "33429056-8c64-5054-bb7f-01108728528d"
   },
   {
    "framework": "stig_jboss_eap_6_3",
    "file": "catalogs/stig_jboss_eap_6_3.json",
    "controls": 69,
    "modules": 2,
-   "uuid": "0cd2e4ff-5d37-5344-bc50-14bb1e5aad0b"
+   "uuid": "126bba2a-e14b-51b6-8cd3-f04dea3eac2c"
   },
   {
    "framework": "stig_juniper_ex_switches_l2s",
    "file": "catalogs/stig_juniper_ex_switches_l2s.json",
    "controls": 26,
    "modules": 2,
-   "uuid": "fa429872-1cc6-59e4-ba4a-aff16019c1e3"
+   "uuid": "fc6a1e0d-c93e-5ea4-a1ca-881bca33a6de"
   },
   {
    "framework": "stig_juniper_ex_switches_ndm",
    "file": "catalogs/stig_juniper_ex_switches_ndm.json",
    "controls": 57,
    "modules": 2,
-   "uuid": "0811b6bf-cd44-5b05-b970-a31cc3af6809"
+   "uuid": "835f7d48-74cb-551a-bce2-7396d0890676"
   },
   {
    "framework": "stig_juniper_ex_switches_rtr",
    "file": "catalogs/stig_juniper_ex_switches_rtr.json",
    "controls": 104,
    "modules": 2,
-   "uuid": "dd611bae-de3c-53bf-84b8-97169db1a407"
+   "uuid": "14386ac6-ff18-5450-ab20-f45032614e9c"
   },
   {
    "framework": "stig_juniper_router_ndm",
    "file": "catalogs/stig_juniper_router_ndm.json",
    "controls": 51,
    "modules": 2,
-   "uuid": "d4538088-f632-5050-91e8-d26516f64315"
+   "uuid": "096a3387-3782-5fbd-9445-cbdc565c6911"
   },
   {
    "framework": "stig_juniper_router_rtr",
    "file": "catalogs/stig_juniper_router_rtr.json",
    "controls": 98,
    "modules": 2,
-   "uuid": "31be5cfc-019c-5d5d-bacd-ec42a362db45"
+   "uuid": "6a6f9064-05bf-5108-8a9f-5d9e00bc0a06"
   },
   {
    "framework": "stig_juniper_srx_sg_alg",
    "file": "catalogs/stig_juniper_srx_sg_alg.json",
    "controls": 26,
    "modules": 2,
-   "uuid": "fa52f8ec-981c-5410-9e8d-8ae450901f7e"
+   "uuid": "436f5213-b89d-5c85-97eb-e4cd1fd837a9"
   },
   {
    "framework": "stig_juniper_srx_sg_idps",
    "file": "catalogs/stig_juniper_srx_sg_idps.json",
    "controls": 30,
    "modules": 2,
-   "uuid": "e82d8279-890b-50f1-a005-2d79d56c848f"
+   "uuid": "96c50a26-ad50-5393-9f6b-4a9526a60e3a"
   },
   {
    "framework": "stig_juniper_srx_sg_ndm",
    "file": "catalogs/stig_juniper_srx_sg_ndm.json",
    "controls": 70,
    "modules": 2,
-   "uuid": "89ba573a-1cee-5243-b0b4-bb0d9a922a05"
+   "uuid": "926a502d-e075-5977-aa3a-f54285eb3447"
   },
   {
    "framework": "stig_juniper_srx_sg_vpn",
    "file": "catalogs/stig_juniper_srx_sg_vpn.json",
    "controls": 30,
    "modules": 2,
-   "uuid": "70497b51-ac38-51bc-9d52-0d6b59fda85a"
+   "uuid": "a7c55869-efa4-562f-9b92-d87541478524"
   },
   {
    "framework": "stig_kubernetes",
    "file": "catalogs/stig_kubernetes.json",
    "controls": 94,
    "modules": 2,
-   "uuid": "46e28d8c-26b8-540b-9501-046752d57c7d"
+   "uuid": "c506a305-6b72-5acd-b398-6068ecd02c50"
   },
   {
    "framework": "stig_mariadb_enterprise_10",
    "file": "catalogs/stig_mariadb_enterprise_10.json",
    "controls": 109,
    "modules": 2,
-   "uuid": "d2868c1b-8a2c-537a-b35a-3150348fb7c1"
+   "uuid": "9e6c2d55-b24c-5250-a31c-e58831ab742e"
   },
   {
    "framework": "stig_microsoft_edge",
    "file": "catalogs/stig_microsoft_edge.json",
    "controls": 63,
    "modules": 2,
-   "uuid": "778dda2b-3695-509e-aef8-e38afb43e676"
+   "uuid": "be70415f-fc6f-58ac-8028-57a2dc24704c"
   },
   {
    "framework": "stig_mongodb_enterprise_7",
    "file": "catalogs/stig_mongodb_enterprise_7.json",
    "controls": 53,
    "modules": 2,
-   "uuid": "8c919a63-1b88-5c70-815b-98d9980d9dda"
+   "uuid": "07c45798-8be0-514b-82ba-08a49bc6731b"
   },
   {
    "framework": "stig_ms_sql_2016",
    "file": "catalogs/stig_ms_sql_2016.json",
    "controls": 15,
    "modules": 2,
-   "uuid": "35876dff-31c1-590a-a6ce-89f742f83893"
+   "uuid": "efd56186-eff0-5a9c-b225-7b92d89e6fd5"
   },
   {
    "framework": "stig_office_365_proplus",
    "file": "catalogs/stig_office_365_proplus.json",
    "controls": 141,
    "modules": 7,
-   "uuid": "c486b36e-bb6c-5f90-917a-4dc8f2853f8a"
+   "uuid": "d96542da-4551-5905-88a8-5bb9d19315e2"
   },
   {
    "framework": "stig_openshift_4",
    "file": "catalogs/stig_openshift_4.json",
    "controls": 16,
    "modules": 2,
-   "uuid": "fd0d878b-b24b-5e27-9a84-5797e8915999"
+   "uuid": "cee2c823-1f63-5328-b31c-95f34c5379d5"
   },
   {
    "framework": "stig_oracle_database_19c",
    "file": "catalogs/stig_oracle_database_19c.json",
    "controls": 98,
    "modules": 2,
-   "uuid": "de13d44c-c0a7-5129-b4d2-d45a23d0c81e"
+   "uuid": "f895078a-8134-5dc2-9f10-3c925388a197"
   },
   {
    "framework": "stig_oracle_linux_8",
    "file": "catalogs/stig_oracle_linux_8.json",
    "controls": 113,
    "modules": 10,
-   "uuid": "70346918-c235-51ef-9654-8679e44f4b3a"
+   "uuid": "38685e41-5a32-577a-818b-a76ec5dd3d7c"
   },
   {
    "framework": "stig_oracle_linux_9",
    "file": "catalogs/stig_oracle_linux_9.json",
    "controls": 132,
    "modules": 10,
-   "uuid": "b6098fce-a9bd-5278-91c1-e72ffdc4b7a5"
+   "uuid": "273d463a-3878-5738-92ac-f2a14437c356"
   },
   {
    "framework": "stig_oracle_mysql_8",
    "file": "catalogs/stig_oracle_mysql_8.json",
    "controls": 102,
    "modules": 2,
-   "uuid": "76f7be10-322c-514b-9053-a6782cb36cf8"
+   "uuid": "6e698f5c-769d-58dc-8180-e6cf8f1d5ea8"
   },
   {
    "framework": "stig_postgresql_16",
    "file": "catalogs/stig_postgresql_16.json",
    "controls": 15,
    "modules": 2,
-   "uuid": "bc56c3b5-9f2e-5c36-b914-ce873cacb385"
+   "uuid": "67ce2d95-c0e8-5bb8-8ebc-42c978373ede"
   },
   {
    "framework": "stig_rhel_10",
    "file": "catalogs/stig_rhel_10.json",
    "controls": 118,
    "modules": 10,
-   "uuid": "d65e49d2-b5b4-5904-987f-5d22a6020a7d"
+   "uuid": "ef1df69e-a770-5e86-8c4b-53f956c7454b"
   },
   {
    "framework": "stig_rhel_8",
    "file": "catalogs/stig_rhel_8.json",
    "controls": 66,
    "modules": 8,
-   "uuid": "a1e066aa-eb96-56cb-b8ae-b604057c238c"
+   "uuid": "4a05ea1f-7f02-518d-a6a5-0b2822651b98"
   },
   {
    "framework": "stig_rhel_9",
    "file": "catalogs/stig_rhel_9.json",
    "controls": 463,
    "modules": 10,
-   "uuid": "7c18847b-852e-544d-ae58-52136ee1aefc"
+   "uuid": "7d6e5724-4f82-5887-867d-fbf331766fc2"
   },
   {
    "framework": "stig_rke2",
    "file": "catalogs/stig_rke2.json",
    "controls": 23,
    "modules": 2,
-   "uuid": "e4b2327b-a62f-5572-bebb-6dd0b748d5fa"
+   "uuid": "a76483ed-6fdc-57df-959e-1bd59f3cd51f"
   },
   {
    "framework": "stig_sles_15",
    "file": "catalogs/stig_sles_15.json",
    "controls": 29,
    "modules": 2,
-   "uuid": "290144df-1a19-5b4c-863d-f4238827686e"
+   "uuid": "b4b057de-bc0b-5ec1-b570-70a480a7707c"
   },
   {
    "framework": "stig_ubuntu_20_04",
    "file": "catalogs/stig_ubuntu_20_04.json",
    "controls": 6,
    "modules": 1,
-   "uuid": "ec5adb4c-2c39-5999-9506-a341b58497de"
+   "uuid": "556e24c2-38a9-5c7f-bcb1-56d4e11c5d74"
   },
   {
    "framework": "stig_ubuntu_22_04",
    "file": "catalogs/stig_ubuntu_22_04.json",
    "controls": 24,
    "modules": 2,
-   "uuid": "88ea956e-ebdb-5fc6-9f94-bacae50e8266"
+   "uuid": "4ee0ccaa-0453-58e1-bd8b-2194c6e1be08"
   },
   {
    "framework": "stig_ubuntu_24_04",
    "file": "catalogs/stig_ubuntu_24_04.json",
    "controls": 24,
    "modules": 2,
-   "uuid": "d6275c79-576b-5627-b00d-c877961ccd15"
+   "uuid": "b02ae70c-a8c0-524d-bc73-eb0b0b791f47"
   },
   {
    "framework": "stig_vmware_vsphere_8",
    "file": "catalogs/stig_vmware_vsphere_8.json",
    "controls": 12,
    "modules": 2,
-   "uuid": "19c52f0b-60e5-5a29-a68c-4dcef4be5966"
+   "uuid": "84473bb1-37fa-5a51-b7c1-e3779140989b"
   },
   {
    "framework": "stig_windows_11",
    "file": "catalogs/stig_windows_11.json",
    "controls": 119,
    "modules": 4,
-   "uuid": "d84c740c-8758-5cf9-92b6-39e06cd39fc8"
+   "uuid": "1efdbd9f-f0d7-5e60-953f-67dd3689044b"
   },
   {
    "framework": "stig_windows_server_2016",
    "file": "catalogs/stig_windows_server_2016.json",
    "controls": 105,
    "modules": 4,
-   "uuid": "00e35655-d567-5567-b2bc-5b1e5438196c"
+   "uuid": "f7742308-e1af-5d51-8a59-1197a9be9a9e"
   },
   {
    "framework": "stig_windows_server_2019",
    "file": "catalogs/stig_windows_server_2019.json",
    "controls": 106,
    "modules": 4,
-   "uuid": "8b8d1bfd-b544-5691-9791-eba7cca43aa1"
+   "uuid": "0cb9b444-e96a-590d-8ab4-2f39fbc3831c"
   },
   {
    "framework": "stig_windows_server_2022",
    "file": "catalogs/stig_windows_server_2022.json",
    "controls": 105,
    "modules": 4,
-   "uuid": "4b1d7e72-a102-53e3-b08f-ee9d6ec656cf"
+   "uuid": "303eb9ff-4497-5c30-bac8-ef373d1bc740"
   },
   {
    "framework": "stig_windows_server_2025",
    "file": "catalogs/stig_windows_server_2025.json",
    "controls": 96,
    "modules": 4,
-   "uuid": "fec24390-dd95-5bcb-b2cf-1a312befe835"
+   "uuid": "39b4bb77-d16d-582a-8bba-786b219ee09c"
   },
   {
    "framework": "stig_windows_server_dns",
    "file": "catalogs/stig_windows_server_dns.json",
    "controls": 82,
    "modules": 2,
-   "uuid": "204587a9-1c35-5973-96fa-a9b7042b1605"
+   "uuid": "42635055-61cb-5af0-a069-5cd88817a7b3"
   },
   {
    "framework": "supply_chain_baseline",
    "file": "catalogs/supply_chain_baseline.json",
    "controls": 1,
    "modules": 1,
-   "uuid": "c90e2c15-202c-5b19-a9de-d0636e76a404"
+   "uuid": "cda94b5e-fb8e-5022-8b7e-839f26ecc4c0"
   },
   {
    "framework": "supply_chain_scrm_800_161",
    "file": "catalogs/supply_chain_scrm_800_161.json",
    "controls": 1,
    "modules": 1,
-   "uuid": "cc73073f-a876-5958-937c-885e80373c6a"
+   "uuid": "97046464-a793-5ba0-a01f-fed21ae2a752"
   },
   {
    "framework": "supply_chain_substrate",
    "file": "catalogs/supply_chain_substrate.json",
    "controls": 14,
    "modules": 1,
-   "uuid": "af065112-6f69-514e-9ba8-0e9d7458f706"
+   "uuid": "3a1cdee6-9eb7-564b-9f54-658878541c4e"
   },
   {
    "framework": "swift_csp",
    "file": "catalogs/swift_csp.json",
    "controls": 36,
    "modules": 1,
-   "uuid": "67fad27e-4fb2-5559-9f52-0e4452070fd2"
+   "uuid": "d7443d2d-edcc-5dcc-8340-ed3e43b7908f"
   },
   {
    "framework": "technical_debt",
    "file": "catalogs/technical_debt.json",
    "controls": 172,
    "modules": 1,
-   "uuid": "3c6b47e8-8dbc-5992-94af-3e0066d9ad15"
+   "uuid": "9f35b2bd-32b6-5e49-8240-259c11bcd8b5"
   },
   {
    "framework": "tisax",
    "file": "catalogs/tisax.json",
    "controls": 77,
    "modules": 1,
-   "uuid": "62640ed1-7fea-5122-bb7e-3f73689ebb72"
+   "uuid": "a83163d0-1a49-59fc-9f70-3e7ad68158c3"
   },
   {
    "framework": "tsa_pipeline",
    "file": "catalogs/tsa_pipeline.json",
    "controls": 114,
    "modules": 12,
-   "uuid": "f024d152-1a73-56bf-b6bb-cf0b961b392e"
+   "uuid": "b823d798-3ff2-59a9-9137-9052fb7af2ca"
   },
   {
    "framework": "txramp",
    "file": "catalogs/txramp.json",
    "controls": 237,
    "modules": 2,
-   "uuid": "26a7bf80-48bb-514a-ac36-80e7e1e341c9"
+   "uuid": "dcdeca48-6499-5a58-b258-c6da10207e84"
   },
   {
    "framework": "uk_dpa_2018",
    "file": "catalogs/uk_dpa_2018.json",
    "controls": 157,
    "modules": 1,
-   "uuid": "edbbf7dc-7cf7-5470-8cd3-10f95d0cdaf1"
+   "uuid": "aab44078-3f78-57fb-aa01-f1958f560050"
   },
   {
    "framework": "uscg_33cfr101_subpart_f",
    "file": "catalogs/uscg_33cfr101_subpart_f.json",
    "controls": 108,
    "modules": 1,
-   "uuid": "eb629662-d8b7-512a-9e56-6108cd2d0a3d"
+   "uuid": "b5604f8f-bcea-5fa8-bf7b-ac42c53f2a51"
   },
   {
    "framework": "zero_trust",
    "file": "catalogs/zero_trust.json",
    "controls": 91,
    "modules": 8,
-   "uuid": "1d5e4588-1b56-5604-a790-2898eabf0956"
+   "uuid": "d498d38d-be4b-5832-8fea-266c62f4a1ad"
   }
  ]
 }

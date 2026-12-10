@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "8e9c6a80-30de-59a5-820a-f57ef161d16b",
+  "uuid": "eadfde14-58e2-5465-af84-2bfa0c71c86b",
   "metadata": {
    "title": "Rego Policy Libraries — glba (Gramm-Leach-Bliley Act — FTC Safeguards Rule, 16 CFR Part 314)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -189,7 +189,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -222,7 +222,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -265,7 +265,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -303,7 +303,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -341,7 +341,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -379,7 +379,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -412,7 +412,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -450,7 +450,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -483,7 +483,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -521,7 +521,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -554,7 +554,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -587,7 +587,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -620,7 +620,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -653,7 +653,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -686,7 +686,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -719,7 +719,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -752,7 +752,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -785,7 +785,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -818,7 +818,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -851,7 +851,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -884,7 +884,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -917,7 +917,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -950,7 +950,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -983,7 +983,7 @@
       ],
       "links": [
        {
-        "href": "#85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+        "href": "#bf770965-3c71-58e6-9b9e-e22e090ec9dd",
         "rel": "implementation"
        }
       ],
@@ -1002,7 +1002,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "85c8811e-e7a1-53bd-ac13-19ab3fa0449e",
+     "uuid": "bf770965-3c71-58e6-9b9e-e22e090ec9dd",
      "title": "Gramm-Leach-Bliley Act — FTC Safeguards Rule, 16 CFR Part 314",
      "props": [
       {
@@ -1013,7 +1013,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/financial/glba/glba_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/financial/glba/glba_main.rego",
        "media-type": "text/plain"
       }
      ]

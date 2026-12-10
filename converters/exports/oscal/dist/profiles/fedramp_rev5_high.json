@@ -1,10 +1,10 @@
 {
  "profile": {
-  "uuid": "fe6be8d5-8e1b-5b4b-9d2d-ad40a87ec25a",
+  "uuid": "89cafedb-375d-5c73-bebc-e2039d56e767",
   "metadata": {
    "title": "Rego Policy Libraries — FedRAMP Rev 5 High (imported baseline)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -488,7 +488,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "8847a39b-3de9-535d-b4a5-0cae4fc8e599",
+     "uuid": "818bc10a-328c-5012-8b87-119e05d1e74a",
      "title": "FedRAMP Rev 5 High Baseline",
      "props": [
       {
@@ -510,7 +510,7 @@
      ]
     },
     {
-     "uuid": "ec03ef5c-f6cd-5085-af15-4004d5309411",
+     "uuid": "f71dda00-b7f0-5624-9fd1-be14fa0f255d",
      "title": "NIST SP 800-53 Rev 5 catalog",
      "props": [
       {

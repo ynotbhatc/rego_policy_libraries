@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "6fb79933-afce-505c-90f8-de4b013b9247",
+  "uuid": "fb918a11-0611-5b50-b3b5-ad3fda549c26",
   "metadata": {
    "title": "Rego Policy Libraries — nrc_10cfr73_54 (Source of truth: U.S. Government Publishing Office, Code of Federal Regulations annual edition, bulk XML)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -547,7 +547,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -580,7 +580,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -613,7 +613,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -646,7 +646,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -679,7 +679,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -712,7 +712,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -745,7 +745,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -778,7 +778,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -811,7 +811,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -844,7 +844,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -877,7 +877,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -910,7 +910,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -943,7 +943,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -976,7 +976,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -1009,7 +1009,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -1042,7 +1042,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -1075,7 +1075,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -1108,7 +1108,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -1141,7 +1141,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -1174,7 +1174,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -1207,7 +1207,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -1240,7 +1240,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -1273,7 +1273,7 @@
       ],
       "links": [
        {
-        "href": "#efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+        "href": "#7eb1e82d-610c-51e3-a7b9-e010202952fd",
         "rel": "implementation"
        }
       ],
@@ -1292,7 +1292,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "efaed269-6fe9-5381-8c5a-1ffa4e11e42d",
+     "uuid": "7eb1e82d-610c-51e3-a7b9-e010202952fd",
      "title": "Source of truth: U.S. Government Publishing Office, Code of Federal Regulations annual edition, bulk XML",
      "props": [
       {
@@ -1303,7 +1303,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/critical_infrastructure/nrc_73_54/nrc_73_54_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/critical_infrastructure/nrc_73_54/nrc_73_54_main.rego",
        "media-type": "text/plain"
       }
      ]

@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "284af188-7b8e-52bc-9d31-060084d84e2b",
+  "uuid": "3a3d03f0-e3dd-51c5-94b2-3506ae385cd0",
   "metadata": {
    "title": "Rego Policy Libraries — stig_f5_big_ip_tmos_alg (DISA STIG — F5 BIG-IP TMOS ALG Security Technical Implementation Guide)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -547,7 +547,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -580,7 +580,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -613,7 +613,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -646,7 +646,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -679,7 +679,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -712,7 +712,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -745,7 +745,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -778,7 +778,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -811,7 +811,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -844,7 +844,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -877,7 +877,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -910,7 +910,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -943,7 +943,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -976,7 +976,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -1009,7 +1009,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -1042,7 +1042,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -1075,7 +1075,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -1108,7 +1108,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -1141,7 +1141,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -1174,7 +1174,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -1207,7 +1207,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -1240,7 +1240,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -1273,7 +1273,7 @@
       ],
       "links": [
        {
-        "href": "#fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+        "href": "#1526aeb5-cb99-5a08-8b99-b4811d77596f",
         "rel": "implementation"
        }
       ],
@@ -1330,7 +1330,7 @@
       ],
       "links": [
        {
-        "href": "#6d13cf17-1e0a-5f45-9380-5590462574ab",
+        "href": "#2b010101-303d-553f-8552-bc95c6b5694e",
         "rel": "implementation"
        }
       ],
@@ -1363,7 +1363,7 @@
       ],
       "links": [
        {
-        "href": "#6d13cf17-1e0a-5f45-9380-5590462574ab",
+        "href": "#2b010101-303d-553f-8552-bc95c6b5694e",
         "rel": "implementation"
        }
       ],
@@ -1382,7 +1382,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "fdaee6cc-9b36-52cc-ba70-93ad3caa2aa1",
+     "uuid": "1526aeb5-cb99-5a08-8b99-b4811d77596f",
      "title": "DISA STIG — F5 BIG-IP TMOS ALG Security Technical Implementation Guide",
      "props": [
       {
@@ -1393,13 +1393,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/f5_big_ip_tmos_alg/core.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/f5_big_ip_tmos_alg/core.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "6d13cf17-1e0a-5f45-9380-5590462574ab",
+     "uuid": "2b010101-303d-553f-8552-bc95c6b5694e",
      "title": "DISA STIG — F5 BIG-IP TMOS ALG Security Technical Implementation Guide — Master Aggregator",
      "props": [
       {
@@ -1410,7 +1410,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/f5_big_ip_tmos_alg/stig_f5_big_ip_tmos_alg_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/f5_big_ip_tmos_alg/stig_f5_big_ip_tmos_alg_complete.rego",
        "media-type": "text/plain"
       }
      ]

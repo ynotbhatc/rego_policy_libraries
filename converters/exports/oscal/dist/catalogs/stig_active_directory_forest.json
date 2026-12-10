@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "3dba4e06-4d44-5666-9044-c61f72845f79",
+  "uuid": "484499fe-8fb9-5b4c-9d2d-e9719b58925c",
   "metadata": {
    "title": "Rego Policy Libraries — stig_active_directory_forest (DISA STIG — Active Directory Forest Security Technical Implementation Guide)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#877f2a00-88a1-5539-bb0e-063f0ee4b30c",
+        "href": "#f1dc34a0-ab22-5baa-bdbf-877414e7d620",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#877f2a00-88a1-5539-bb0e-063f0ee4b30c",
+        "href": "#f1dc34a0-ab22-5baa-bdbf-877414e7d620",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#877f2a00-88a1-5539-bb0e-063f0ee4b30c",
+        "href": "#f1dc34a0-ab22-5baa-bdbf-877414e7d620",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#877f2a00-88a1-5539-bb0e-063f0ee4b30c",
+        "href": "#f1dc34a0-ab22-5baa-bdbf-877414e7d620",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#877f2a00-88a1-5539-bb0e-063f0ee4b30c",
+        "href": "#f1dc34a0-ab22-5baa-bdbf-877414e7d620",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#877f2a00-88a1-5539-bb0e-063f0ee4b30c",
+        "href": "#f1dc34a0-ab22-5baa-bdbf-877414e7d620",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#877f2a00-88a1-5539-bb0e-063f0ee4b30c",
+        "href": "#f1dc34a0-ab22-5baa-bdbf-877414e7d620",
         "rel": "implementation"
        }
       ],
@@ -340,7 +340,7 @@
       ],
       "links": [
        {
-        "href": "#c48b5344-2fd4-53b9-9536-6c5a284a6d30",
+        "href": "#5e3c3bb4-c19c-56a8-acbe-7a0c6d161a4f",
         "rel": "implementation"
        }
       ],
@@ -373,7 +373,7 @@
       ],
       "links": [
        {
-        "href": "#c48b5344-2fd4-53b9-9536-6c5a284a6d30",
+        "href": "#5e3c3bb4-c19c-56a8-acbe-7a0c6d161a4f",
         "rel": "implementation"
        }
       ],
@@ -392,7 +392,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "877f2a00-88a1-5539-bb0e-063f0ee4b30c",
+     "uuid": "f1dc34a0-ab22-5baa-bdbf-877414e7d620",
      "title": "DISA STIG — Active Directory Forest Security Technical Implementation Guide",
      "props": [
       {
@@ -403,13 +403,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/active_directory_forest/core.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/active_directory_forest/core.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "c48b5344-2fd4-53b9-9536-6c5a284a6d30",
+     "uuid": "5e3c3bb4-c19c-56a8-acbe-7a0c6d161a4f",
      "title": "DISA STIG — Active Directory Forest Security Technical Implementation Guide — Master Aggregator",
      "props": [
       {
@@ -420,7 +420,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/active_directory_forest/stig_active_directory_forest_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/active_directory_forest/stig_active_directory_forest_complete.rego",
        "media-type": "text/plain"
       }
      ]

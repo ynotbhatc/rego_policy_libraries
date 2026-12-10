@@ -8,6 +8,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-09
+
+Values checked against the publishers' benchmark text, post-quantum readiness on the 800-53 spine, and release
+assets that build again. Five CIS modules (Microsoft 365 v7.0.0, Debian 11, Ubuntu 20.04, MySQL 8.0, Oracle 19c)
+were read against the benchmark documents and corrected: results change for systems that passed before, and
+several checks need facts collectors do not send yet. PQC Readiness findings now reach NIST SP 800-53 controls
+through a lane of their own. v2.6.0 was published without download files; this release carries them, built as
+per-class WASM bundles. Read the entries marked stricter or breaking before moving a pin from 2.6.0.
+
 ### Added — post-quantum readiness on the 800-53 spine, in a lane of its own (2026-12-07)
 `crosswalk/pqc_readiness.rego` (`data.crosswalk.pqc_readiness.report`) places the findings of PQC Readiness
 (`pqc.main`) beside the 800-53 controls they concern, for every framework that inherits those controls: 24 of the

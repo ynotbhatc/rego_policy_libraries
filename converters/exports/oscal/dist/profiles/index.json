@@ -4,7 +4,7 @@
   {
    "key": "fedramp_rev5_high",
    "file": "profiles/fedramp_rev5_high.json",
-   "uuid": "fe6be8d5-8e1b-5b4b-9d2d-ad40a87ec25a",
+   "uuid": "89cafedb-375d-5c73-bebc-e2039d56e767",
    "title": "Rego Policy Libraries \u2014 FedRAMP Rev 5 High (imported baseline)",
    "kind": "fedramp",
    "controls": 410,
@@ -14,7 +14,7 @@
   {
    "key": "fedramp_rev5_li_saas",
    "file": "profiles/fedramp_rev5_li_saas.json",
-   "uuid": "5c762422-c4ba-56f8-9b82-ffd4e9ccdc42",
+   "uuid": "79d71002-aaf2-5a92-b317-d6ccc9a46593",
    "title": "Rego Policy Libraries \u2014 FedRAMP Rev 5 LI-SaaS (imported baseline)",
    "kind": "fedramp",
    "controls": 156,
@@ -24,7 +24,7 @@
   {
    "key": "fedramp_rev5_low",
    "file": "profiles/fedramp_rev5_low.json",
-   "uuid": "d9e8f016-b457-562c-97f5-de4204e4ebf3",
+   "uuid": "b506f378-7c9d-5522-9aa4-737be3002951",
    "title": "Rego Policy Libraries \u2014 FedRAMP Rev 5 Low (imported baseline)",
    "kind": "fedramp",
    "controls": 156,
@@ -34,7 +34,7 @@
   {
    "key": "fedramp_rev5_moderate",
    "file": "profiles/fedramp_rev5_moderate.json",
-   "uuid": "3575eb04-ea29-5985-8863-d9d2fa280aa4",
+   "uuid": "dd0478c5-9e48-55e8-b42a-295522497da2",
    "title": "Rego Policy Libraries \u2014 FedRAMP Rev 5 Moderate (imported baseline)",
    "kind": "fedramp",
    "controls": 323,
@@ -44,7 +44,7 @@
   {
    "key": "nist_800_53_rev5_high",
    "file": "profiles/nist_800_53_rev5_high.json",
-   "uuid": "a8abb4dd-b798-5e62-b447-f83935301a5e",
+   "uuid": "08b1eb33-29b6-5366-bb9d-6d0aedf5f383",
    "title": "Rego Policy Libraries \u2014 NIST SP 800-53 Rev 5 High (imported baseline)",
    "kind": "nist",
    "controls": 370,
@@ -54,7 +54,7 @@
   {
    "key": "nist_800_53_rev5_low",
    "file": "profiles/nist_800_53_rev5_low.json",
-   "uuid": "6ef94b2c-055a-5db5-a20d-bd14ab9dcdd9",
+   "uuid": "a4d84a59-fc66-5e4a-bdb1-6e59e719464f",
    "title": "Rego Policy Libraries \u2014 NIST SP 800-53 Rev 5 Low (imported baseline)",
    "kind": "nist",
    "controls": 149,
@@ -64,7 +64,7 @@
   {
    "key": "nist_800_53_rev5_moderate",
    "file": "profiles/nist_800_53_rev5_moderate.json",
-   "uuid": "04e2beb1-84fe-57ee-ac33-6903429f90c4",
+   "uuid": "b161fb6d-6772-5d1c-83fd-7362f29d782e",
    "title": "Rego Policy Libraries \u2014 NIST SP 800-53 Rev 5 Moderate (imported baseline)",
    "kind": "nist",
    "controls": 287,
@@ -74,7 +74,7 @@
   {
    "key": "nist_800_53_rev5_privacy",
    "file": "profiles/nist_800_53_rev5_privacy.json",
-   "uuid": "900ca7ac-3311-502b-bff2-069daa5c2fa6",
+   "uuid": "fc5471f5-e006-574b-8cb7-1d3ab9a1739f",
    "title": "Rego Policy Libraries \u2014 NIST SP 800-53 Rev 5 Privacy (imported baseline)",
    "kind": "nist",
    "controls": 96,
