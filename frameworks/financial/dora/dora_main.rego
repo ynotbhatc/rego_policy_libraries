@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [financial, eu]
 #   coverage:
-#     checks: 40
+#     checks: 41
 #     cited: 16
 #     density: orchestrator
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package dora.main
 
 import rego.v1
@@ -27,10 +27,15 @@ import rego.v1
 #                        entity by input.dora.rts.simplified_framework
 #   RTS (EU) 2025/532  — ICT subcontracting (in force 2025-07-22)
 #   RTS (EU) 2025/1190 — threat-led penetration testing (applicable 2025-07-08)
+# and one evidence module:
+#   dora.crypto_inventory — three checks that read the PQC readiness module's cryptographic inventory
+#                        (input.pqc.*) as evidence for Regulation Arts 7, 8(4), 8(6), 9(4)(d) and
+#                        RTS (EU) 2024/1774 Arts 6 and 7 (dora_crypto_inventory.rego)
 #
 # Counts (the report total is computed from what was evaluated for this entity, not a fixed number):
 #   total_controls   = Level-1 checks in this file
 #                      + RTS 2025/532 checks + RTS 2025/1190 checks
+#                      + the three cryptographic inventory evidence checks
 #                      + the RTS 2024/1774 rows that apply to this entity: ONE title (II or III, by
 #                        input.dora.rts.simplified_framework) and, in Title II, the rows its declared roles open.
 #                      The two titles are alternatives, so the 308 rows the RTS module carries are never all
@@ -251,10 +256,16 @@ violations contains msg if {
 	some msg in data.dora.rts_ict_risk.violation
 }
 
+# ── Cryptographic inventory evidence — aggregated into the main violation set ─
+
+violations contains msg if {
+	some msg in data.dora.crypto_inventory.violation
+}
+
 # ── Pillars ──────────────────────────────────────────────────────────────────
 
-# Level-1 messages start "DORA Art.<n>:"; every RTS message starts "DORA RTS ", so neither set can be
-# counted in the other.
+# Level-1 messages start "DORA Art.<n>:"; every RTS message starts "DORA RTS " and every cryptographic
+# inventory evidence message "DORA cryptographic inventory evidence", so no set can be counted in another.
 level1_failed_checks contains v if {
 	some v in violations
 	startswith(v, "DORA Art.")
@@ -310,9 +321,11 @@ _rts_1190 := data.dora.rts_tlpt.compliance_report
 
 _rts_1774 := data.dora.rts_ict_risk.compliance_report
 
-total_controls := ((level1_total + _rts_532.total_controls) + _rts_1190.total_controls) + _rts_1774.total_controls
+_crypto := data.dora.crypto_inventory.compliance_report
 
-failed_controls := ((level1_failed + _rts_532.failed_controls) + _rts_1190.failed_controls) + _rts_1774.failed_controls
+total_controls := (((level1_total + _rts_532.total_controls) + _rts_1190.total_controls) + _rts_1774.total_controls) + _crypto.total_controls
+
+failed_controls := (((level1_failed + _rts_532.failed_controls) + _rts_1190.failed_controls) + _rts_1774.failed_controls) + _crypto.failed_controls
 
 passed_controls := total_controls - failed_controls
 
@@ -368,6 +381,7 @@ compliance_report := {
 		},
 		"rts_2025_532_subcontracting": _counts(_rts_532),
 		"rts_2025_1190_tlpt": _counts(_rts_1190),
+		"cryptographic_inventory_evidence": _counts(_crypto),
 		"rts_2024_1774_ict_risk_management": object.union(
 			_counts(_rts_1774),
 			{
@@ -388,6 +402,7 @@ compliance_report := {
 		"rts_2025_532_subcontracting": data.dora.rts_subcontracting.violation,
 		"rts_2025_1190_tlpt": data.dora.rts_tlpt.violation,
 		"rts_2024_1774_ict_risk_management": data.dora.rts_ict_risk.violation,
+		"cryptographic_inventory_evidence": data.dora.crypto_inventory.violation,
 	},
 	"rts_2024_1774_ict_risk_management": {
 		"gate": _rts_1774.gate,

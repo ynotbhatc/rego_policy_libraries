@@ -60,6 +60,39 @@ nss test fixture's hybrid row became `MLKEM1024`. **Rollout:** a consumer that r
 values; one that charts `inventory_assets_pqc` will see it fall where pre-standard names are deployed; an `nss`
 consumer with hybrid rows gets new findings.
 
+### Added — one cryptographic inventory reported against PCI DSS 12.3.3, DORA and 23 NYCRR Part 500
+**Stricter for `pci_dss.main`, `dora.main` and `ny_dfs.main`: a PCI DSS, DORA or 23 NYCRR Part 500 assessment that
+does not supply the PQC cryptographic inventory under `input.pqc` now fails the new checks as evidence missing.**
+This is intended: each provision requires the inventory, so its absence is a finding. Collectors for the three
+frameworks must send `input.pqc` (the PQC readiness module's document, plus `inventory.reviewed_date`); a
+deployment that already runs `pqc.main` sends the same document. Mapping, sources and limits:
+[`frameworks/federal/pqc/README.md`](frameworks/federal/pqc/README.md).
+- **Evidence.** `input.pqc.crypto_inventory` (a non-empty list, every row stating `asset`, `algorithm` and `usage`),
+  `input.pqc.inventory.reviewed_date` (new, `YYYY-MM-DD`) not more than 12 calendar months before
+  `input.pqc.assessment_date`, and `input.pqc.inventory.migration_plan_exists`. No policy reads the clock.
+- **PCI DSS v4.0.1 requirement 12.3.3 (`pci_dss.governance.requirement_12`).** New check
+  `cryptographic_suites_reviewed`, gating requirement 12: the three evidence facts plus
+  `input.pci.cryptography_review.industry_trends_monitored`. Requirement 12 has 21 gating checks (was 20);
+  `pci_dss.main` still reports 12 requirements. `scripts/gen_pci_dss_evidence_spec.py` gains two term tests
+  (`inventory`, `date_within_12m`) so the main report tells evidence missing from a present, failing fact.
+- **DORA (`dora.crypto_inventory`, new, aggregated by `dora.main`).** Three evidence checks: Regulation (EU)
+  2022/2554 Art.8(4) and 8(6); Art.9(4)(d) with Delegated Regulation (EU) 2024/1774 Art.6(1)-(3) and
+  Art.7(1)-(2); Delegated Regulation Art.6(4) with Regulation Art.7. `total_controls` on empty input grows by 3.
+  The attested Level-1 checks and RTS rows are unchanged.
+- **23 NYCRR Part 500 (`ny_dfs.main`).** Two evidence checks, under 500.13(a) and 500.15(a). `total_controls`
+  45 → 47.
+- **PQC readiness (`pqc.main`).** The report gains `regulation_evidence` (`pqc.regulation_evidence`): the three
+  evidence facts and, for each of the six controls above, whether the evidence it reads is met. The module's own
+  controls, counts and verdict are unchanged (`total_controls` 14 on the general profile).
+  `tests/pqc_regulation_evidence/` runs all four modules on the same inputs and requires the same answer.
+- **CISA automated cryptography discovery and inventory strategy (August 2024).** A table in the PQC README of
+  what the module's input covers of the nine OMB M-23-02 inventory data items. Documentation only, no rule.
+
+### Fixed — `policy_lookup.py` explains a ref that has no index
+- `get`, `find`, `show` and `gaps` with `--ref` set to a release that predates `docs/lookup.json` (v2.7.0 and
+  earlier) ended in a Python traceback on the HTTP 404. They now say that the ref carries no index and to use
+  `--ref main` or a later tag; other fetch failures are reported in one line.
+
 ### Added — find a policy by standard or version, download one set, list the gaps
 - `scripts/policy_lookup.py`: `find` (standard, version, platform, publisher or key), `show`, `get` (copies or
   downloads only the files one framework key needs, as a directory or a `.tar.gz`), `gaps`. `find`, `show`, `get`

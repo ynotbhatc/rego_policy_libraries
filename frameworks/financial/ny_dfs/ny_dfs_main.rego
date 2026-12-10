@@ -6,10 +6,10 @@
 #   source: ny-dfs
 #   domains: [financial, us-state]
 #   coverage:
-#     checks: 46
+#     checks: 48
 #     cited: 35
-#     expected: 45
-#     found: 46
+#     expected: 47
+#     found: 48
 #     scope: directory
 #     density: over
 #     basis: declared-total
@@ -57,7 +57,9 @@ import rego.v1
 #   500.17  Notices to Superintendent
 #
 # Input contract: every fact is a yes/no fact at the path shown in its rule and only the boolean true
-# passes; a missing, null or non-boolean fact is a finding (fail closed).
+# passes; a missing, null or non-boolean fact is a finding (fail closed). The two cryptographic inventory
+# evidence checks (500.13(a), 500.15(a)) read input.pqc.crypto_inventory, input.pqc.inventory.reviewed_date,
+# input.pqc.inventory.migration_plan_exists and input.pqc.assessment_date, the PQC readiness module's input.
 # Record retention, 500.6(b) — the fact names state the period the text requires:
 #   audit_trail.retention.minimum_5_years_financial        records under 500.6(a)(1), material financial
 #                                                          transactions, kept not fewer than five years
@@ -359,6 +361,121 @@ violations contains msg if {
 	msg := concat("", [text, note])
 }
 
+# ── Cryptographic inventory evidence for 500.13(a) and 500.15(a) ─────────────
+#
+# Two checks read the cryptographic inventory the PQC readiness module reads (input.pqc.*, see
+# frameworks/federal/pqc/README.md), so one inventory is reported against Part 500 as well:
+#   500.13(a)  the asset inventory is complete, documented and updated at a set frequency. Evidence: the
+#              cryptographic assets of the information systems are listed (pqc.crypto_inventory, each row
+#              stating asset, algorithm and usage) and the list was reviewed not more than 12 months before
+#              pqc.assessment_date (pqc.inventory.reviewed_date). 500.13(a)(2) leaves the frequency to the
+#              entity's written policy; 12 months is the outer limit this module accepts.
+#   500.15(a)  encryption that meets industry standards. Evidence: the algorithms in use are listed and a
+#              plan exists to replace those the standards retire (pqc.inventory.migration_plan_exists).
+# These are evidence checks beside the attested facts above, not a substitute for them: a listed and current
+# inventory does not show that nonpublic information is encrypted. Fail closed: no input.pqc, an empty or
+# malformed inventory, a missing or unparseable date and anything but the boolean true on the plan are findings.
+# The policy never reads the clock.
+
+violations contains msg if {
+	problems := _crypto_inventory_problems | _crypto_review_problems
+	count(problems) > 0
+	msg := sprintf(
+		"23 NYCRR 500.13(a), (a)(2): cryptographic assets are not in a documented inventory reviewed within the last 12 months — %s",
+		[concat("; ", sort(problems))],
+	)
+}
+
+violations contains msg if {
+	problems := _crypto_inventory_problems | _crypto_plan_problems
+	count(problems) > 0
+	msg := sprintf(
+		"23 NYCRR 500.15(a): no evidence that the encryption in use is kept to industry standards (the algorithms are not inventoried, or no plan exists to replace those the standards retire) — %s",
+		[concat("; ", sort(problems))],
+	)
+}
+
+_crypto_rows := _fact(_root, ["pqc", "crypto_inventory"])
+
+_crypto_inventory_problems contains "evidence missing: pqc.crypto_inventory not collected" if _crypto_rows == null
+
+_crypto_inventory_problems contains msg if {
+	_crypto_rows != null
+	not is_array(_crypto_rows)
+	msg := sprintf("evidence invalid: pqc.crypto_inventory is not a list (got %s)", [type_name(_crypto_rows)])
+}
+
+_crypto_inventory_problems contains "pqc.crypto_inventory is empty: no cryptographic asset is listed" if _crypto_rows == []
+
+_crypto_inventory_problems contains msg if {
+	is_array(_crypto_rows)
+	some i, row in _crypto_rows
+	not _crypto_row_listed(row)
+	msg := sprintf("pqc.crypto_inventory[%d] does not state asset, algorithm and usage", [i])
+}
+
+_crypto_row_listed(row) if {
+	_nonblank(row.asset)
+	_nonblank(row.algorithm)
+	_nonblank(row.usage)
+}
+
+_nonblank(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+_is_date(v) if {
+	is_string(v)
+	regex.match(`^[0-9]{4}-[0-9]{2}-[0-9]{2}$`, v)
+	time.parse_ns("2006-01-02", v) > 0
+}
+
+_crypto_reviewed := _fact(_root, ["pqc", "inventory", "reviewed_date"])
+
+_crypto_assessed := _fact(_root, ["pqc", "assessment_date"])
+
+_crypto_review_problems contains "evidence missing: pqc.inventory.reviewed_date not collected" if _crypto_reviewed == null
+
+_crypto_review_problems contains "evidence missing: pqc.assessment_date not collected" if _crypto_assessed == null
+
+_crypto_review_problems contains msg if {
+	some name, value in {"pqc.inventory.reviewed_date": _crypto_reviewed, "pqc.assessment_date": _crypto_assessed}
+	value != null
+	not _is_date(value)
+	msg := sprintf("evidence invalid: %s is not a YYYY-MM-DD date", [name])
+}
+
+_crypto_review_problems contains msg if {
+	_is_date(_crypto_reviewed)
+	_is_date(_crypto_assessed)
+	reviewed := time.parse_ns("2006-01-02", _crypto_reviewed)
+	assessed := time.parse_ns("2006-01-02", _crypto_assessed)
+	reviewed > assessed
+	msg := sprintf("pqc.inventory.reviewed_date %s is after pqc.assessment_date %s", [_crypto_reviewed, _crypto_assessed])
+}
+
+_crypto_review_problems contains msg if {
+	_is_date(_crypto_reviewed)
+	_is_date(_crypto_assessed)
+	reviewed := time.parse_ns("2006-01-02", _crypto_reviewed)
+	assessed := time.parse_ns("2006-01-02", _crypto_assessed)
+	time.add_date(reviewed, 0, 12, 0) < assessed
+	msg := sprintf("inventory last reviewed %s, more than 12 months before the assessment date %s", [_crypto_reviewed, _crypto_assessed])
+}
+
+_crypto_plan := _fact(_root, ["pqc", "inventory", "migration_plan_exists"])
+
+_crypto_plan_problems contains "evidence missing: pqc.inventory.migration_plan_exists not collected" if _crypto_plan == null
+
+_crypto_plan_problems contains "pqc.inventory.migration_plan_exists is false: no migration plan" if _crypto_plan == false
+
+_crypto_plan_problems contains msg if {
+	_crypto_plan != null
+	not is_boolean(_crypto_plan)
+	msg := sprintf("evidence invalid: pqc.inventory.migration_plan_exists is not a boolean (got %s)", [type_name(_crypto_plan)])
+}
+
 # ── 500.16 — Incident Response Plan ──────────────────────────────────────────
 
 violations contains msg if {
@@ -436,16 +553,18 @@ compliance_report := {
 }
 
 # ── Counting ─────────────────────────────────────────────────────────────────
-# 45 controls, one finding each. By section of 23 NYCRR 500:
-#   .2: 2 · .3: 3 · .4: 3 · .5: 3 · .6: 3 · .7: 4 · .9: 3 · .10: 2 · .11: 4 · .12: 4 · .13: 3
-#   .14: 3 · .15: 2 · .16: 4 · .17: 2  = 45
-# The module has 46 check rules: the two 500.13(a) rules are one control (the asset inventory is
+# 47 controls, one finding each. By section of 23 NYCRR 500:
+#   .2: 2 · .3: 3 · .4: 3 · .5: 3 · .6: 3 · .7: 4 · .9: 3 · .10: 2 · .11: 4 · .12: 4 · .13: 4
+#   .14: 3 · .15: 3 · .16: 4 · .17: 2  = 47
+# Two of them (one under .13, one under .15) are the cryptographic inventory evidence checks, which read
+# input.pqc.* and report every problem with that evidence in one finding each.
+# The module has 48 check rules: the two attested 500.13(a) rules are one control (the asset inventory is
 # maintained and tracks the required fields). The field rule fires only when the inventory is stated as
 # maintained and the other fires only when it is not, so they never report together and a failed
 # control is one finding. The total was declared as 44, from before the 2025-11-01 tranche added the
 # 500.12 all-individuals check: 45 findings sat beside 44 and failed_controls was capped (audit
 # 2026-11-24). No check is ever out of scope, so not_applicable_controls is 0.
-total_controls := 45
+total_controls := 47
 
 # ── Evidence helpers ─────────────────────────────────────────────────────────
 # Evidence rule: only the boolean true passes a yes/no fact. _unmet is defined when the fact is not the

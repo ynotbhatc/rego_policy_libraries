@@ -50,6 +50,13 @@ _level1_pass := {
 	"information_sharing": {"arrangements": {"in_place": true}},
 }
 
+# The cryptographic inventory evidence the three dora.crypto_inventory checks read (the PQC module's input).
+_crypto_pass := {"pqc": {
+	"assessment_date": "2026-12-01",
+	"inventory": {"reviewed_date": "2026-06-30", "migration_plan_exists": true},
+	"crypto_inventory": [{"asset": "payments-api-tls", "algorithm": "ECDHE-P256", "usage": "key_establishment"}],
+}}
+
 _rows_all := {id: true | some id, _ in rts_ict_risk.obligations}
 
 _roles(ccp, csd, venue, micro) := {
@@ -109,6 +116,7 @@ test_module_reports_passed_plus_failed_is_total_on_every_input if {
 		_invariant(rts_subcontracting.compliance_report) with input as inp
 		_invariant(rts_tlpt.compliance_report) with input as inp
 		_invariant(rts_ict_risk.compliance_report) with input as inp
+		_invariant(data.dora.crypto_inventory.compliance_report) with input as inp
 	}
 }
 
@@ -131,12 +139,13 @@ test_empty_input_counts if {
 	r := main.compliance_report with input as {}
 
 	# 31 Level-1 + 30 + 31 + 208 Title II rows (no role declared, microenterprise not declared true)
-	r.total_controls == 300
-	r.failed_controls == 300
+	# + the 3 cryptographic inventory evidence checks
+	r.total_controls == 303
+	r.failed_controls == 303
 	r.passed_controls == 0
 	r.compliance_score == 0
 	r.input_contract_violations == 6
-	r.violation_count == 306
+	r.violation_count == 309
 	r.compliant == false
 }
 
@@ -144,8 +153,8 @@ test_fully_failing_title_ii_fails_every_control if {
 	r := main.compliance_report with input as _fully_failing_title_ii
 
 	# before: total_controls 399 against 320 findings, so 79 controls read as passed with nothing attested
-	r.total_controls == 320
-	r.failed_controls == 320
+	r.total_controls == 323 # 320 + the 3 cryptographic inventory evidence checks
+	r.failed_controls == 323
 	r.passed_controls == 0
 	r.compliance_score == 0
 	r.input_contract_violations == 0
@@ -155,8 +164,8 @@ test_fully_failing_title_ii_fails_every_control if {
 
 test_fully_failing_title_iii_fails_every_control if {
 	r := main.compliance_report with input as _fully_failing_title_iii
-	r.total_controls == 172 # 92 + the 80 Title III rows; Title II's 228 are not in scope
-	r.failed_controls == 172
+	r.total_controls == 175 # 92 + the 80 Title III rows + 3 evidence checks; Title II's 228 are not in scope
+	r.failed_controls == 175
 	r.passed_controls == 0
 	r.control_summary.rts_2024_1774_ict_risk_management.total_controls == 80
 	r.control_summary.rts_2024_1774_ict_risk_management.title_evaluated == "III"
@@ -164,10 +173,11 @@ test_fully_failing_title_iii_fails_every_control if {
 
 test_mixed_input_counts if {
 	r := main.compliance_report with input as _mixed
-	r.total_controls == 300 # 31 + 30 + 31 + 208
-	r.failed_controls == 64 # 0 Level-1, 30 + 31 RTS, 3 Title II rows (false, "true", null)
+	r.total_controls == 303 # 31 + 30 + 31 + 208 + 3
+	r.failed_controls == 67 # 0 Level-1, 30 + 31 RTS, 3 Title II rows (false, "true", null), 3 evidence checks
 	r.passed_controls == 236
-	r.compliance_score == 78 # floor(23600 / 300)
+	r.compliance_score == 77 # floor(23600 / 303)
+	r.control_summary.cryptographic_inventory_evidence.failed_controls == 3
 	r.control_summary.level_1_regulation_2022_2554.failed_controls == 0
 	r.control_summary.rts_2024_1774_ict_risk_management.failed_controls == 3
 	r.compliant == false
@@ -226,11 +236,11 @@ test_score_is_100_only_when_everything_evaluated_passes if {
 		"internal_testers": {"policy_established": true, "authority_approved_and_disclosed": true},
 		"frequency": {"three_year_cycle_met": true},
 	}}}
-	all_pass := object.union(object.union(object.union(_level1_pass, sub), tlpt), _rts(_title_ii_no_roles, _rows_all))
+	all_pass := object.union(object.union(object.union(object.union(_level1_pass, sub), tlpt), _rts(_title_ii_no_roles, _rows_all)), _crypto_pass)
 	r := main.compliance_report with input as all_pass
 	r.compliant == true
-	r.total_controls == 300
-	r.passed_controls == 300
+	r.total_controls == 303
+	r.passed_controls == 303
 	r.failed_controls == 0
 	r.compliance_score == 100
 

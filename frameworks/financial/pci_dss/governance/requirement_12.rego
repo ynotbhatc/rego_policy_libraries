@@ -9,14 +9,14 @@
 #   source: pci-ssc
 #   domains: [financial, payment-cards]
 #   coverage:
-#     checks: 19
+#     checks: 20
 #     cited: 9
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.6.0
 package pci_dss.governance.requirement_12
 
 import rego.v1
@@ -80,7 +80,61 @@ targeted_risk_analysis if {
 	input.pci.targeted_risk_analysis.documents.likelihood_and_impact == true
 }
 
-# Hardware and software technologies reviewed annually
+# 12.3.3 - Cryptographic cipher suites and protocols in use are documented and reviewed at least once every
+# 12 months (required since 31 March 2025). The requirement names three elements; each is read here:
+#   an up-to-date inventory, with purpose and where used   input.pqc.crypto_inventory: a non-empty list whose
+#                                                           rows each state asset (where used), algorithm and
+#                                                           usage (purpose), and input.pqc.inventory.reviewed_date
+#                                                           not more than 12 months before input.pqc.assessment_date
+#   active monitoring of industry trends on viability      input.pci.cryptography_review.industry_trends_monitored
+#   a documented plan to respond to anticipated changes    input.pqc.inventory.migration_plan_exists
+#   in cryptographic vulnerabilities
+# The inventory, its dates and the plan are the evidence the PQC readiness module (pqc.main) reads, so one
+# cryptographic inventory serves both reports. Fail closed: an absent, empty or malformed inventory, a missing
+# or unparseable date, a review older than 12 months or dated after the assessment, and anything but the
+# boolean true on the two attested facts all fail the check. The policy never reads the clock.
+# Verified against PCI DSS v4.0.1 (June 2024), Requirements and Testing Procedures, requirement 12.3.3.
+cryptographic_suites_reviewed if {
+	_crypto_inventory_listed(input.pqc.crypto_inventory)
+	_reviewed_within_12_months(input.pqc.inventory.reviewed_date, input.pqc.assessment_date)
+	input.pqc.inventory.migration_plan_exists == true
+	input.pci.cryptography_review.industry_trends_monitored == true
+}
+
+# A cryptographic inventory that can be read: a non-empty array whose every row names the asset, the
+# algorithm and the usage.
+_crypto_inventory_listed(rows) if {
+	is_array(rows)
+	count(rows) > 0
+	every row in rows {
+		_nonblank(row.asset)
+		_nonblank(row.algorithm)
+		_nonblank(row.usage)
+	}
+}
+
+_nonblank(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+_is_date(v) if {
+	is_string(v)
+	regex.match(`^[0-9]{4}-[0-9]{2}-[0-9]{2}$`, v)
+	time.parse_ns("2006-01-02", v) > 0
+}
+
+# The review is dated on or before the assessment and not more than 12 calendar months before it.
+_reviewed_within_12_months(reviewed, assessed) if {
+	_is_date(reviewed)
+	_is_date(assessed)
+	r := time.parse_ns("2006-01-02", reviewed)
+	a := time.parse_ns("2006-01-02", assessed)
+	r <= a
+	time.add_date(r, 0, 12, 0) >= a
+}
+
+# 12.3.4 - Hardware and software technologies reviewed annually
 technology_review if {
 	input.pci.technology_review.hardware.annual == true
 	input.pci.technology_review.software.annual == true
@@ -243,6 +297,8 @@ default targeted_risk_analysis := false
 
 default technology_review := false
 
+default cryptographic_suites_reviewed := false
+
 default pci_compliance_management := false
 
 default pci_responsibilities_assigned := false
@@ -283,6 +339,7 @@ pci_requirement_12_compliant if {
 	acceptable_use_policy
 	risk_management_program
 	targeted_risk_analysis
+	cryptographic_suites_reviewed
 	technology_review
 	pci_compliance_management
 	pci_responsibilities_assigned
@@ -311,6 +368,7 @@ pci_requirement_12_score := score if {
 		acceptable_use_policy,
 		risk_management_program,
 		targeted_risk_analysis,
+		cryptographic_suites_reviewed,
 		technology_review,
 		pci_compliance_management,
 		pci_responsibilities_assigned,
@@ -341,6 +399,7 @@ pci_requirement_12_findings := {
 	"requirement_12_3": {
 		"risk_management": risk_management_program,
 		"targeted_risk_analysis": targeted_risk_analysis,
+		"cryptographic_suites_reviewed": cryptographic_suites_reviewed,
 		"technology_review": technology_review,
 	},
 	"requirement_12_4": {
@@ -404,6 +463,12 @@ evidence_spec := {
 		"passed": targeted_risk_analysis,
 		"alternatives": [
 			[["pci.targeted_risk_analysis.performed", "true"], ["pci.targeted_risk_analysis.frequency.defined", "true"], ["pci.targeted_risk_analysis.documents.what_is_being_protected", "true"], ["pci.targeted_risk_analysis.documents.threat_actors", "true"], ["pci.targeted_risk_analysis.documents.likelihood_and_impact", "true"]],
+		],
+	},
+	"cryptographic_suites_reviewed": {
+		"passed": cryptographic_suites_reviewed,
+		"alternatives": [
+			[["pqc.crypto_inventory", "inventory"], ["pqc.inventory.reviewed_date", "date_within_12m", "pqc.assessment_date"], ["pqc.inventory.migration_plan_exists", "true"], ["pci.cryptography_review.industry_trends_monitored", "true"]],
 		],
 	},
 	"technology_review": {

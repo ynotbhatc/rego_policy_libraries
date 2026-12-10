@@ -287,8 +287,12 @@ _typed(test, v) if {
 
 _typed("str_ge", v) if is_string(v)
 
+_typed("inventory", v) if is_array(v)
+
+_typed("date_within_12m", v) if _is_date(v)
+
 _term_paths(t) := [t[0], t[2]] if {
-	t[1] == "within"
+	t[1] in {"within", "date_within_12m"}
 } else := [t[0]]
 
 _term_missing(t) := {concat(".", ["input", p]) | some p in _term_paths(t); not _typed(t[1], _value(p))}
@@ -326,6 +330,64 @@ _term_bad(t) if {
 	v := _value(t[0])
 	is_string(v)
 	v < t[2]
+}
+
+# Requirement 12.3.3 terms (governance/requirement_12.rego): an inventory that is an array but empty, or has a
+# row without asset, algorithm or usage, is present and non-compliant; so is a pair of readable dates more
+# than 12 months apart or in the wrong order. Anything else that fails is evidence missing.
+_term_bad(t) if {
+	t[1] == "inventory"
+	v := _value(t[0])
+	is_array(v)
+	_inventory_unlisted(v)
+}
+
+_term_bad(t) if {
+	t[1] == "date_within_12m"
+	reviewed := _value(t[0])
+	assessed := _value(t[2])
+	_is_date(reviewed)
+	_is_date(assessed)
+	_date_outside_12m(reviewed, assessed)
+}
+
+# Stated positively, so a row that cannot be read counts as present and non-compliant, never as a pass.
+_inventory_unlisted(rows) if count(rows) == 0
+
+_inventory_unlisted(rows) if {
+	some row in rows
+	_row_incomplete(row)
+}
+
+_row_incomplete(row) if is_object(row) == false
+
+_row_incomplete(row) if {
+	is_object(row)
+	some key in ["asset", "algorithm", "usage"]
+	_blank(object.get(row, key, null))
+}
+
+_blank(v) if is_string(v) == false
+
+_blank(v) if {
+	is_string(v)
+	trim_space(v) == ""
+}
+
+_is_date(v) if {
+	is_string(v)
+	regex.match(`^[0-9]{4}-[0-9]{2}-[0-9]{2}$`, v)
+	time.parse_ns("2006-01-02", v) > 0
+}
+
+# The review is dated after the assessment ...
+_date_outside_12m(reviewed, assessed) if {
+	time.parse_ns("2006-01-02", reviewed) > time.parse_ns("2006-01-02", assessed)
+}
+
+# ... or more than 12 calendar months before it.
+_date_outside_12m(reviewed, assessed) if {
+	time.add_date(time.parse_ns("2006-01-02", reviewed), 0, 12, 0) < time.parse_ns("2006-01-02", assessed)
 }
 
 _within(a, d) if {

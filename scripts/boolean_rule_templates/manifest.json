@@ -1437,7 +1437,7 @@
   "frameworks/financial/pci_dss/pci_dss_main.rego": [
    {
     "root": "_typed",
-    "variant": "typed__pci_dss_main"
+    "variant": "typed__pci_dss_main_f3faca"
    }
   ],
   "frameworks/financial/sec_cyber/sec_cyber_main.rego": [
@@ -2348,6 +2348,11 @@
    "description": "first registered from frameworks/financial/pci_dss/pci_dss_main.rego",
    "root": "_typed",
    "template": "typed__pci_dss_main.rego.tmpl"
+  },
+  "typed__pci_dss_main_f3faca": {
+   "description": "first registered from frameworks/financial/pci_dss/pci_dss_main.rego",
+   "root": "_typed",
+   "template": "typed__pci_dss_main_f3faca.rego.tmpl"
   },
   "typed__sharepoint_validation": {
    "description": "first registered from benchmarks/cis/saas/m365_v7/sharepoint_validation.rego",
