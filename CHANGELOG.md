@@ -21,6 +21,54 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   with no sample input, modules that do not state their version, keys with no `<key>.main` entrypoint.
 - README: a "Find a policy" section ahead of the quick start.
 
+### Fixed — PQC Readiness (`pqc.main`): citations checked against the sources, and what applies to national security systems (2026-12-09)
+From an audit that read every citation of the module against the published document. Sources read: EO 14412
+(91 FR 38483), OMB M-26-15, NIST IR 8547 (final), NIST CSWP 39-upd1, NIST CSWP 48 ipd, NSA's
+draft-becker-cnsa2-tls-profile-06 and the IANA IKEv2 registry. NSA's own PDFs (advisory PP-26-4956, CNSA 2.0 FAQ)
+returned HTTP 403 and were not read. **Behaviour changes; control count under `nss` changes (26 → 20; general 14 and
+federal 21 are unchanged).**
+- **`nss` no longer cites EO 14412 or OMB M-26-15.** OMB M-26-15 section 1: "This memorandum does not apply to
+  national security systems." EO 14412 Sec. 4(b)(i): "review their inventory of HVAs and high impact systems,
+  excluding National Security Systems". Under `nss` the five `federal.*` facts are not read,
+  `data.inventory_context` is out of scope, the EO dates no longer fire `data.deadline_passed`, and `deadlines`
+  lists neither document's dates. The checks are dropped from the profile, not re-cited: no NSS source that could
+  be read states them. `data.nist_approved_only`, the four `nss.*` facts and `data.cnsa_suite_algorithms` stay.
+  **Rollout:** an `nss` consumer sees fewer controls and can stop sending `federal.*`; a civilian federal system
+  that was assessed as `nss` to get both sets must be assessed as `federal`.
+- **Multi-tree HSS and XMSS^MT fail the CNSA suite check** (`data.cnsa_suite_algorithms`, `nss`). CNSA 2.0 takes
+  single-tree LMS and XMSS only; any name starting `HSS` or `XMSSMT` passed. Checked against published descriptions
+  of the CNSA 2.0 FAQ v2.0 and v2.1 and against NSA's TLS profile draft; FAQ Ver. 2.2 could not be opened. Both
+  remain NIST-approved post-quantum schemes (SP 800-208) in the other profiles. **Stricter under `nss`.**
+- **OMB M-26-15 locators.** The memorandum body has four sections and no "§5"; its "§4" is "Coordination and
+  Support". TLS 1.3 by 2030-01-02 is Appendix A §4; the continuously updated inventory is body §3.C.5 and
+  Appendix A §6; PQC-capable key exchange on TLS terminators is Appendix A §7. Messages, header and tests now say
+  so, and the header quotes the memorandum's headings and sentences.
+- **Outside profile `federal`, the inventory and plan findings cite NIST CSWP 39 chapter 5**, not OMB M-26-15 or
+  EO 14412, which bind federal agencies only (this applies to `general`, `nss` and an absent or unrecognised
+  profile). "Automated cryptographic inventory ... is not complete" is now "Cryptographic inventory ... is not
+  complete": both sources recommend automation ("should"), neither requires it. **Message texts change**; a
+  consumer that matches on "PQC OMB M-26-15:" or "PQC EO 14412:" must match on the control id instead.
+- **EO 14412 messages name no required algorithm.** "PQC key establishment (for example ML-KEM, FIPS 203)" and
+  "PQC digital signatures (for example ML-DSA or SLH-DSA, FIPS 204/205)": the order says "use PQC".
+- **`DH14`, `DH-group14` and the like are IKE group numbers, not modulus sizes.** `DH14` was read as a 14-bit
+  modulus and reported undersized; `DH-group19` and `DH-group20` had no size, so the 384-bit ECP group failed the
+  CNSA check. Group numbers are now read from the IANA IKEv2 "Transform Type 4" registry (MODP 1, 2, 5, 14 to 18,
+  22 to 24; ECP 19 to 21, 25, 26; Brainpool 27 to 30; Curve25519 31, Curve448 32). A number the registry does not
+  assign to such a group (`DH-group99`, `DH33`) is **unrecognised**, a finding in every profile.
+- **Wording.** IR 8547 Tables 2 and 4 are cited for the families NIST lists there (ECDSA, EdDSA, RSA, DH, MQV);
+  DSA, X25519/X448, ElGamal, ECIES and non-NIST curves are stated as this library's classification. "FIPS 206" is
+  no longer attributed to IR 8547 §2.1.1. The header lists all eight row classes.
+- **Crosswalk and docs.** `crosswalk/editorial_800_53/data.json` gives NIST CSWP 48 its cover title and says CP-2
+  is the base control of CP-2(8); `docs/SPINE.md` and `crosswalk/pqc_readiness.rego` name OMB M-26-15 and EO 14412
+  and no longer say approved algorithms "today are classical" (FIPS 203/204/205 are approved); `docs/ASSURANCE.md`
+  and the `pqc` coverage label now say the same thing about the one live run.
+- Tests: `frameworks/federal/pqc/tests/test_pqc_citations_2026_12_09.rego` (14 tests); 159 in the directory. The
+  nss test fixture (`main_test.base`) no longer carries a `federal` block, so the fixture the input schema is
+  typed from is `main_test.federal_base` (`schemas/input/pqc/schema.json` regenerated).
+- Not changed here, listed in the pull request for a decision or as follow-up: the OSCAL catalog title and the
+  placeholder control titles of `pqc.main` (generator-wide), the three different counts published for the two
+  modules, the input-schema fields read through an alias, and seven classification and source questions.
+
 ## [2.7.0] - 2026-12-09
 
 Values checked against the publishers' benchmark text, post-quantum readiness on the 800-53 spine, and release
@@ -393,7 +441,7 @@ federal 18 → 19, nss 22 → 24).**
   accepted), and a name that does not state its size, curve or parameter set is reported the same way.
 - **`profile` is required.** Absent or null was read as "general"; it is now a finding and the report shows
   `profile: "not stated"`. Empty input gives 9 violations (was 8).
-- **New fact `federal.tls_1_3_supported`** (federal and nss): OMB M-26-15 §4, TLS 1.3 or a successor not later than
+- **New fact `federal.tls_1_3_supported`** (federal and nss; federal only since the 2026-12-09 entry): OMB M-26-15 Appendix A §4 (this entry first said "§4", which in the memorandum body is "Coordination and Support"), TLS 1.3 or a successor not later than
   2030-01-02.
 - **A post-quantum scheme filed under the wrong usage** (ML-KEM as `signature`, ML-DSA as `key_establishment`) is
   an input-contract finding.

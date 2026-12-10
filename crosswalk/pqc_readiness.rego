@@ -26,13 +26,14 @@ import rego.v1
 # own:
 #
 #   - It never changes a control's verdict. SP 800-53 Rev. 5 does not require post-quantum algorithms: a system
-#     can meet SC-13 in full and hold only quantum-vulnerable algorithms. The federal obligation comes from the
-#     OMB memoranda and the executive order pqc.main cites, not from the control. So the statuses here are
+#     can meet SC-13 in full and hold only quantum-vulnerable algorithms. The federal obligation comes from
+#     OMB M-26-15 and EO 14412, which pqc.main cites, not from the control. So the statuses here are
 #     "ready" and "not_ready", never "satisfied" and "gap", and the report says `affects_control_verdict: false`.
 #   - crosswalk.correlation and crosswalk.framework_overlay never read the map this module uses; their output is
 #     unchanged by it. A PQC report in input.reports is this lane's and is not counted there as unreadable.
 #   - The direction is one way. A benchmark result never counts towards post-quantum readiness: the STIG rules on
-#     SC-13 and SC-8 check for FIPS-validated or approved algorithms, which today are classical.
+#     SC-13 and SC-8 check for FIPS-validated or approved algorithms, which may be classical: passing them says
+#     nothing about post-quantum readiness.
 #
 # The map (data.crosswalk.editorial_800_53.maps.pqc_readiness) has two steps. NIST CSWP 48 (initial public draft)
 # states which 800-53 controls each capability of the NCCoE Migration to PQC project supports. Which capability

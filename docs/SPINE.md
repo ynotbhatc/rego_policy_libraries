@@ -146,18 +146,20 @@ ready for the move, with the failed PQC controls named.
 Three rules keep this lane apart:
 
 - **It never changes a control's verdict.** SP 800-53 Rev. 5 does not require post-quantum algorithms. A system
-  can meet SC-13 in full and hold only quantum-vulnerable algorithms; the federal obligation comes from the OMB
-  memoranda and the executive order `pqc.main` cites. The statuses are `ready` and `not_ready`, and the report
+  can meet SC-13 in full and hold only quantum-vulnerable algorithms; the federal obligation comes from OMB
+  M-26-15 and EO 14412, which `pqc.main` cites. The statuses are `ready` and `not_ready`, and the report
   carries `"lane": "pqc_readiness"` and `"affects_control_verdict": false`.
 - **It runs one way.** A benchmark result never counts towards readiness. The STIG rules on SC-13 and SC-8 check
-  for FIPS-validated or approved algorithms, which today are classical.
+  for FIPS-validated or approved algorithms, which may be classical: passing them says nothing about post-quantum
+  readiness.
 - **The publisher lane does not read it.** A PQC report in `input.reports` changes nothing in
   `crosswalk.correlation` or `crosswalk.framework_overlay`.
 
 The map has two steps, and the report states both. NIST CSWP 48 (initial public draft, September 2025) says which
 800-53 controls each capability of the NCCoE Migration to PQC project supports. Which capability a control of
 `pqc.main` belongs to is this library's assignment. 24 of the 27 controls are placed, on 10 base controls (CM-8,
-CP-2, RA-3, RA-5, RA-7, SC-8, SC-12, SC-13, SC-28, SI-7); the three about suppliers and contracts are not, and the
+CP-2, RA-3, RA-5, RA-7, SC-8, SC-12, SC-13, SC-28, SI-7; CP-2 is the base control of CP-2(8), the enhancement
+NIST lists); the three about suppliers and contracts are not, and the
 report says why. The map is to be revised when NIST publishes the final. Details: `crosswalk/README.md`.
 
 ## Reach of the non-identity maps, and what is not yet wired

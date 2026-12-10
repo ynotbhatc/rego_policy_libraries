@@ -2,7 +2,7 @@
 
 > **Generated** — do not edit by hand. Refresh with `python3 scripts/coverage_report.py > COVERAGE.md`
 
-**1047 of 1234 policy files have tests (85%).** 1830 test files, 187 policies still uncovered.
+**1047 of 1234 policy files have tests (85%).** 1831 test files, 187 policies still uncovered.
 
 ## How far each framework has been validated
 
@@ -25,7 +25,7 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `cis_amazon_linux_2023` | partial | `benchmarks/cis/amazon_linux_2023` | Fed real host evidence 2026-11-19; collector gaps open (issue #332). |
 | `cis_ubuntu_2204` | partial | `benchmarks/cis/ubuntu_22_04` | Fed real host evidence 2026-11-19; collector gaps open (issue #332). |
 | `cis_ubuntu_22_04` | partial | `benchmarks/cis/ubuntu_22_04` | Same module tree as cis_ubuntu_2204. Fed real host evidence 2026-11-19; collector gaps open (issue #332). |
-| `pqc` | partial | `frameworks/federal/pqc` | Rules read against the source documents 2026-12-03 (NIST IR 8547 final, EO 14412, OMB M-26-15, NSA PP-26-4956, NSA CNSA 2.0 FAQ Ver. 2.2) and unit-tested, with a product collector for the inventory; no run on real host evidence is recorded in this repository. |
+| `pqc` | partial | `frameworks/federal/pqc` | Rules read against the source documents 2026-12-03 (NIST IR 8547 final, EO 14412, OMB M-26-15, NSA PP-26-4956, NSA CNSA 2.0 FAQ Ver. 2.2) and unit-tested, with a product collector for the inventory. One live run was made in the consumer, on RHEL 10 (2026-12-03, docs/ASSURANCE.md); its output is not stored in this repository. |
 | `stig.rhel_9` | partial | `benchmarks/stig/rhel_9` | All 445 V2R10 rules written against DISA's check text. 104 ran on a real RHEL 9.6 host 2026-11-20; the 341 added 2026-11-22 are unit-tested only and most of their fact paths are not collected yet, so those rules report evidence missing. |
 | `stig_rhel9` | partial | `benchmarks/stig/rhel_9` | Bridge onto stig.rhel_9. All 445 V2R10 rules written against DISA's check text; 104 ran on a real RHEL 9.6 host 2026-11-20, the 341 added 2026-11-22 are unit-tested only and most of their fact paths are not collected yet. |
 | `aca_155_260` | experimental |  |  |

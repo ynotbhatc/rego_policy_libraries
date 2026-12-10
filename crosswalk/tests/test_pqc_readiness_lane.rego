@@ -142,9 +142,14 @@ test_every_assigned_control_is_one_nist_lists_for_the_capability if {
 # Every control of pqc.main is either placed or listed as not mapped with a reason; none is forgotten.
 test_every_control_of_pqc_main_is_placed_or_stated if {
 	known := object.keys(_spec.by_control) | object.keys(_spec.not_mapped)
-	r := data.pqc.main.compliance_report with input as {"pqc": {"profile": "nss"}, "host": {}}
-	count(r.evaluated_control_ids) >= 26
-	every id in r.evaluated_control_ids {
+
+	# No single profile evaluates every control: the EO 14412 / OMB M-26-15 controls are federal only and the
+	# CNSA controls are nss only, so the union of the two (with host evidence supplied) is the whole set.
+	rf := data.pqc.main.compliance_report with input as {"pqc": {"profile": "federal", "host": {}}}
+	rn := data.pqc.main.compliance_report with input as {"pqc": {"profile": "nss", "host": {}}}
+	ids := {id | some id in rf.evaluated_control_ids} | {id | some id in rn.evaluated_control_ids}
+	count(ids) == 27
+	every id in ids {
 		id in known
 	}
 	"host.pqc_not_disabled" in known
