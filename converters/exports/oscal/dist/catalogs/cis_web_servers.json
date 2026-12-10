@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "8d9b65b7-316e-58b8-a1c3-294d14be7928",
+  "uuid": "02046938-7098-5632-934c-47548d451d29",
   "metadata": {
    "title": "Rego Policy Libraries — cis_web_servers (CIS MySQL Benchmark)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -547,7 +547,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -580,7 +580,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -613,7 +613,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -646,7 +646,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -679,7 +679,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -712,7 +712,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -745,7 +745,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -778,7 +778,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -811,7 +811,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -844,7 +844,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -877,7 +877,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -910,7 +910,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -943,7 +943,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -976,7 +976,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -1009,7 +1009,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -1042,7 +1042,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -1075,7 +1075,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -1108,7 +1108,7 @@
       ],
       "links": [
        {
-        "href": "#514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+        "href": "#6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
         "rel": "implementation"
        }
       ],
@@ -1127,7 +1127,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "514c7d7b-9de8-59e7-bb68-63cdc70486b9",
+     "uuid": "6cd00fa3-35f8-5617-8d98-7d2b9ccd22f2",
      "title": "CIS MySQL Benchmark",
      "props": [
       {
@@ -1138,7 +1138,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/web_servers/mysql/mysql_security.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/web_servers/mysql/mysql_security.rego",
        "media-type": "text/plain"
       }
      ]

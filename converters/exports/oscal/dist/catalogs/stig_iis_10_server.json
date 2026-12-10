@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "4ea0b54b-6033-5453-b34a-b62d37b90e89",
+  "uuid": "d82ab828-1039-5ec2-bd4b-ac943ba0fb6e",
   "metadata": {
    "title": "Rego Policy Libraries — stig_iis_10_server (DISA STIG — Microsoft IIS 10.0 Server Security Technical Implementation Guide)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -547,7 +547,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -580,7 +580,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -613,7 +613,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -646,7 +646,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -679,7 +679,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -712,7 +712,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -745,7 +745,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -778,7 +778,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -811,7 +811,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -844,7 +844,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -877,7 +877,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -910,7 +910,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -943,7 +943,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -976,7 +976,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -1009,7 +1009,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -1042,7 +1042,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -1075,7 +1075,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -1108,7 +1108,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -1141,7 +1141,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -1174,7 +1174,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -1207,7 +1207,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -1240,7 +1240,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -1273,7 +1273,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -1306,7 +1306,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -1339,7 +1339,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -1372,7 +1372,7 @@
       ],
       "links": [
        {
-        "href": "#a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+        "href": "#fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
         "rel": "implementation"
        }
       ],
@@ -1429,7 +1429,7 @@
       ],
       "links": [
        {
-        "href": "#38d03149-8a84-5f72-ba76-bedb131d2819",
+        "href": "#c9d6163d-2126-5c0a-a2d4-65f0cc1f9495",
         "rel": "implementation"
        }
       ],
@@ -1462,7 +1462,7 @@
       ],
       "links": [
        {
-        "href": "#38d03149-8a84-5f72-ba76-bedb131d2819",
+        "href": "#c9d6163d-2126-5c0a-a2d4-65f0cc1f9495",
         "rel": "implementation"
        }
       ],
@@ -1481,7 +1481,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "a8ff7aed-afac-5f15-b7bf-e2d7b9e48f61",
+     "uuid": "fdaa7dd8-f6c2-5305-b399-cdfc5b9c63af",
      "title": "DISA STIG — Microsoft IIS 10.0 Server Security Technical Implementation Guide",
      "props": [
       {
@@ -1492,13 +1492,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/iis_10_server/core.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/iis_10_server/core.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "38d03149-8a84-5f72-ba76-bedb131d2819",
+     "uuid": "c9d6163d-2126-5c0a-a2d4-65f0cc1f9495",
      "title": "DISA STIG — Microsoft IIS 10.0 Server Security Technical Implementation Guide — Master Aggregator",
      "props": [
       {
@@ -1509,7 +1509,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/iis_10_server/stig_iis_10_server_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/iis_10_server/stig_iis_10_server_complete.rego",
        "media-type": "text/plain"
       }
      ]

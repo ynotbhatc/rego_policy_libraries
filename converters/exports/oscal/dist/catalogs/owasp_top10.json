@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "83da933c-da03-5b0d-ab5d-a75880bbedda",
+  "uuid": "86a826dd-2c62-5795-94fa-c9a212fddf21",
   "metadata": {
    "title": "Rego Policy Libraries — owasp_top10 (OWASP Top 10:2025 — ten web application security risk categories with mapped CWEs, attested)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#41938de7-96b6-5c4a-8a0b-6de373a322b9",
+        "href": "#4a472481-b3d5-5b43-98a4-419b014c0ea7",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#41938de7-96b6-5c4a-8a0b-6de373a322b9",
+        "href": "#4a472481-b3d5-5b43-98a4-419b014c0ea7",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#41938de7-96b6-5c4a-8a0b-6de373a322b9",
+        "href": "#4a472481-b3d5-5b43-98a4-419b014c0ea7",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#41938de7-96b6-5c4a-8a0b-6de373a322b9",
+        "href": "#4a472481-b3d5-5b43-98a4-419b014c0ea7",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#41938de7-96b6-5c4a-8a0b-6de373a322b9",
+        "href": "#4a472481-b3d5-5b43-98a4-419b014c0ea7",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#41938de7-96b6-5c4a-8a0b-6de373a322b9",
+        "href": "#4a472481-b3d5-5b43-98a4-419b014c0ea7",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#41938de7-96b6-5c4a-8a0b-6de373a322b9",
+        "href": "#4a472481-b3d5-5b43-98a4-419b014c0ea7",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#41938de7-96b6-5c4a-8a0b-6de373a322b9",
+        "href": "#4a472481-b3d5-5b43-98a4-419b014c0ea7",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#41938de7-96b6-5c4a-8a0b-6de373a322b9",
+        "href": "#4a472481-b3d5-5b43-98a4-419b014c0ea7",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#41938de7-96b6-5c4a-8a0b-6de373a322b9",
+        "href": "#4a472481-b3d5-5b43-98a4-419b014c0ea7",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#41938de7-96b6-5c4a-8a0b-6de373a322b9",
+        "href": "#4a472481-b3d5-5b43-98a4-419b014c0ea7",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#41938de7-96b6-5c4a-8a0b-6de373a322b9",
+        "href": "#4a472481-b3d5-5b43-98a4-419b014c0ea7",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#41938de7-96b6-5c4a-8a0b-6de373a322b9",
+        "href": "#4a472481-b3d5-5b43-98a4-419b014c0ea7",
         "rel": "implementation"
        }
       ],
@@ -500,7 +500,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "41938de7-96b6-5c4a-8a0b-6de373a322b9",
+     "uuid": "4a472481-b3d5-5b43-98a4-419b014c0ea7",
      "title": "OWASP Top 10:2025 — ten web application security risk categories with mapped CWEs, attested",
      "props": [
       {
@@ -511,7 +511,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/governance/owasp_top10/owasp_top10_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/governance/owasp_top10/owasp_top10_main.rego",
        "media-type": "text/plain"
       }
      ]

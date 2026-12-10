@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "9d2de19c-358e-5b33-ac11-9ee8421d244d",
+  "uuid": "f5b7655c-93d2-51e9-8499-1343599104d7",
   "metadata": {
    "title": "Rego Policy Libraries — enforcement_cicd (CI/CD Pipeline Security Governance)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -547,7 +547,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -580,7 +580,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -613,7 +613,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -646,7 +646,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -679,7 +679,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -712,7 +712,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -745,7 +745,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -778,7 +778,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -811,7 +811,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -844,7 +844,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -877,7 +877,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -910,7 +910,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -943,7 +943,7 @@
       ],
       "links": [
        {
-        "href": "#c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+        "href": "#6dcbffee-578f-5f0e-9f38-c77813e7fb28",
         "rel": "implementation"
        }
       ],
@@ -962,7 +962,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "c0d6c8c4-607b-5dc3-9d39-b7a665ef774c",
+     "uuid": "6dcbffee-578f-5f0e-9f38-c77813e7fb28",
      "title": "CI/CD Pipeline Security Governance",
      "props": [
       {
@@ -973,7 +973,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/enforcement/cicd/cicd_pipeline.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/enforcement/cicd/cicd_pipeline.rego",
        "media-type": "text/plain"
       }
      ]

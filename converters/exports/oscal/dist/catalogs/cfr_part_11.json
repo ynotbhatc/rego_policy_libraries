@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "de271c7f-2029-563c-bd1a-4690943076b5",
+  "uuid": "0491642d-dffb-55c1-ae84-bf78936f1bdd",
   "metadata": {
    "title": "Rego Policy Libraries — cfr_part_11 (FDA 21 CFR Part 11 — Electronic Records; Electronic Signatures)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -123,7 +123,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -161,7 +161,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -199,7 +199,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -237,7 +237,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -295,7 +295,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -328,7 +328,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -361,7 +361,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -394,7 +394,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -432,7 +432,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -465,7 +465,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -498,7 +498,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -531,7 +531,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -574,7 +574,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -607,7 +607,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -640,7 +640,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -673,7 +673,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -706,7 +706,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -744,7 +744,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -777,7 +777,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -810,7 +810,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -843,7 +843,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -876,7 +876,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -909,7 +909,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -942,7 +942,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -975,7 +975,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -1008,7 +1008,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -1041,7 +1041,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -1079,7 +1079,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -1117,7 +1117,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -1150,7 +1150,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -1183,7 +1183,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -1216,7 +1216,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -1254,7 +1254,7 @@
       ],
       "links": [
        {
-        "href": "#218c0753-f511-5de6-8295-ce0442ca98d1",
+        "href": "#b8cd7dfd-8841-5ad3-8f67-eb651843824c",
         "rel": "implementation"
        }
       ],
@@ -1273,7 +1273,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "218c0753-f511-5de6-8295-ce0442ca98d1",
+     "uuid": "b8cd7dfd-8841-5ad3-8f67-eb651843824c",
      "title": "FDA 21 CFR Part 11 — Electronic Records; Electronic Signatures",
      "props": [
       {
@@ -1284,7 +1284,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/regulatory/cfr_part_11/cfr_part_11_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/regulatory/cfr_part_11/cfr_part_11_main.rego",
        "media-type": "text/plain"
       }
      ]

@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "34cadb36-d4c1-53d4-a723-1cae039ba679",
+  "uuid": "b20dc148-b795-50d0-9026-b8424063a48a",
   "metadata": {
    "title": "Rego Policy Libraries — sec_cyber (SEC Cybersecurity Disclosure Rules)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#139c7203-fe70-542e-a588-d51a6b3f0eef",
+        "href": "#e6d592b1-ab59-5510-93a4-28ea6e7f6992",
         "rel": "implementation"
        }
       ],
@@ -123,7 +123,7 @@
       ],
       "links": [
        {
-        "href": "#139c7203-fe70-542e-a588-d51a6b3f0eef",
+        "href": "#e6d592b1-ab59-5510-93a4-28ea6e7f6992",
         "rel": "implementation"
        }
       ],
@@ -161,7 +161,7 @@
       ],
       "links": [
        {
-        "href": "#139c7203-fe70-542e-a588-d51a6b3f0eef",
+        "href": "#e6d592b1-ab59-5510-93a4-28ea6e7f6992",
         "rel": "implementation"
        }
       ],
@@ -199,7 +199,7 @@
       ],
       "links": [
        {
-        "href": "#139c7203-fe70-542e-a588-d51a6b3f0eef",
+        "href": "#e6d592b1-ab59-5510-93a4-28ea6e7f6992",
         "rel": "implementation"
        }
       ],
@@ -232,7 +232,7 @@
       ],
       "links": [
        {
-        "href": "#139c7203-fe70-542e-a588-d51a6b3f0eef",
+        "href": "#e6d592b1-ab59-5510-93a4-28ea6e7f6992",
         "rel": "implementation"
        }
       ],
@@ -295,7 +295,7 @@
       ],
       "links": [
        {
-        "href": "#139c7203-fe70-542e-a588-d51a6b3f0eef",
+        "href": "#e6d592b1-ab59-5510-93a4-28ea6e7f6992",
         "rel": "implementation"
        }
       ],
@@ -333,7 +333,7 @@
       ],
       "links": [
        {
-        "href": "#139c7203-fe70-542e-a588-d51a6b3f0eef",
+        "href": "#e6d592b1-ab59-5510-93a4-28ea6e7f6992",
         "rel": "implementation"
        }
       ],
@@ -376,7 +376,7 @@
       ],
       "links": [
        {
-        "href": "#139c7203-fe70-542e-a588-d51a6b3f0eef",
+        "href": "#e6d592b1-ab59-5510-93a4-28ea6e7f6992",
         "rel": "implementation"
        }
       ],
@@ -410,7 +410,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "139c7203-fe70-542e-a588-d51a6b3f0eef",
+     "uuid": "e6d592b1-ab59-5510-93a4-28ea6e7f6992",
      "title": "SEC Cybersecurity Disclosure Rules",
      "props": [
       {
@@ -421,7 +421,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/financial/sec_cyber/sec_cyber_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/financial/sec_cyber/sec_cyber_main.rego",
        "media-type": "text/plain"
       }
      ]
