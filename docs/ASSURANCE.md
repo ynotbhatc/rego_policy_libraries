@@ -65,7 +65,7 @@ stricter.
 - **Runs against live systems.** The tests in this repository evaluate fixtures. Evaluation of facts gathered from
   a live system happens in a consumer; the first is
   [Ansible Automated Compliance](https://github.com/Ansible-Automated-Compliance/aac), which gathers the facts with
-  Ansible. Live runs recorded so far include CIS RHEL 9, the STIG RHEL 9 FIPS rule with FIPS mode off and on
+  Ansible. Live runs made in that consumer so far (their output is kept there, not in this repository) include CIS RHEL 9, the STIG RHEL 9 FIPS rule with FIPS mode off and on
   (2026-11-20), and PQC Readiness on RHEL 10 (2026-12-03). The 37 STIGs added in December 2026 have not been run
   against a live device; each module header names the Ansible module or command that returns its facts.
 - **Mappings the library assigned.** Where a publisher issues no mapping to NIST 800-53, the library's own
