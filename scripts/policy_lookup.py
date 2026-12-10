@@ -28,6 +28,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -341,8 +342,15 @@ def cmd_build(a) -> int:
 def fetch(url: str) -> bytes:
     if not url.startswith("https://"):
         sys.exit(f"refusing to fetch {url}")
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "policy-lookup"}), timeout=120) as r:  # noqa: S310
-        return r.read()
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "policy-lookup"}), timeout=120) as r:  # noqa: S310
+            return r.read()
+    except urllib.error.HTTPError as e:
+        if e.code == 404 and url.endswith(LOOKUP_JSON):
+            sys.exit(f"no index at that ref ({url}): releases up to v2.7.0 do not carry {LOOKUP_JSON}; use --ref main or a later tag")
+        sys.exit(f"could not fetch {url}: HTTP {e.code}")
+    except urllib.error.URLError as e:
+        sys.exit(f"could not fetch {url}: {e.reason}")
 
 
 def load_index(a) -> dict:
