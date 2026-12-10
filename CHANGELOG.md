@@ -8,6 +8,58 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — PQC Readiness (`pqc.main`) v1.2: only NIST-approved post-quantum algorithms are credited; DSA; hybrids under nss (2026-12-10)
+The seven points the 2026-12-09 correction left for a decision. The owner's direction: do what a readable source
+clearly supports, and record the rest. Sources read: NIST IR 8547 (final), FIPS 186-5, SP 800-186, NSA's
+draft-becker-cnsa2-tls-profile-06. **`version` is "1.2". Control counts are unchanged (general 14, federal 21,
+nss 20). Asset counts and some results change:**
+- **A pre-standard or not-yet-published post-quantum name is no longer counted as post-quantum.** Kyber,
+  Dilithium, SPHINCS+, FN-DSA/Falcon and HQC rows had class `post_quantum` and were in `inventory_assets_pqc`.
+  They now have class `post_quantum_not_nist_approved` (`hybrid_not_nist_approved` when combined with a classical
+  algorithm, such as `X25519Kyber768Draft00`) and are counted in the new
+  `inventory_assets_post_quantum_not_nist_approved` (which also holds the sntrup761 classes). IR 8547 §2.1: the
+  FIPS are "derived from" those submissions; §4.1.2: HQC will be approved "after publication". The finding under
+  federal and nss (`data.nist_approved_only`) is unchanged.
+- **`inventory_assets_pqc` = `inventory_assets_post_quantum` (new: post-quantum only) + `inventory_assets_hybrid`**
+  (a classical algorithm with an approved post-quantum one; IR 8547 §3.2). `inventory_assets_hybrid` no longer
+  includes a hybrid whose post-quantum part is pre-standard; `inventory_assets_hybrid_not_nist_approved` is new.
+  `tls_key_establishment_measured.post_quantum_or_hybrid` follows the same rule.
+- **`migration_progress.percent_migrated` keeps its meaning** (migrated + hybrid_deployed over the public-key rows;
+  it never credited an unapproved row). `percent_post_quantum` and `percent_hybrid` are new and give its two parts,
+  at the top level and in `by_usage`.
+- **DSA is not NIST-approved** (`DSA`, `DSA-2048`, `ssh-dss`, `dsaEncryption`). FIPS 186-5: "DSA is no longer
+  approved for digital signature generation. DSA may be used to verify signatures generated prior to the
+  implementation date of this standard." A DSA row now fails `data.nist_approved_only` under federal and nss and
+  sets `not_nist_approved` in every profile. A key that only verifies old signatures is reported too: the row
+  cannot say which it is. **Stricter under federal and nss.**
+- **Brainpool and secp256k1 are checked and not flagged**: SP 800-186 allows the Brainpool curves "for
+  interoperability reasons" and secp256k1 "for blockchain-related applications".
+- **Under `nss` a hybrid is never a pass.** Any hybrid row (`SecP384r1MLKEM1024`, `X25519MLKEM768`, …) gets a
+  `data.cnsa_suite_algorithms` finding that says it is not judged against CNSA 2.0, naming
+  draft-becker-cnsa2-tls-profile-06 §7.2 ("CNSA 2.0 requires the use of ML-KEM-1024 for key establishment in TLS.")
+  and §7.2.1. A hybrid whose parts were each in a suite passed before. **Stricter under nss.**
+- **SHA-1 message**: "deprecated now for all remaining applications and will be disallowed in FIPS-validated
+  cryptographic modules after 2030 — it is not yet disallowed" (IR 8547 Table 8 note 4). The control id
+  `data.disallowed_symmetric_or_hash` keeps its name: it is part of the report contract; the header says why.
+- **Open points** are listed in the module header with the date, behaviour unchanged: P-521 under CNSA 1.0, the
+  2033 per-category CNSA dates, X25519/X448 and ElGamal/ECIES under `data.nist_approved_only`, verification-only
+  DSA, a criticality value for "highly-sensitive data" systems (M-26-15 §3.C.2), the input-schema fields read
+  through an alias. The header also says the module reflects its sources as read on its version date.
+
+Counts on one mixed inventory of 12 rows (2 FIPS post-quantum, 2 hybrids with ML-KEM, 4 pre-standard or pending,
+1 Kyber hybrid, 1 sntrup761 hybrid, RSA-3072 planned, AES-256), every attested fact true:
+
+| Profile | Controls (before → after) | Failed controls | Violations | `inventory_assets_pqc` | post-quantum / hybrid / not approved | `percent_migrated` |
+|---|---|---|---|---|---|---|
+| general | 14 → 14 | 0 → 0 | 0 → 0 | 9 → 4 | – → 2 / 3 → 2 / – → 6 | 36.4 → 36.4 (18.2 + 18.2) |
+| federal | 21 → 21 | 1 → 1 | 6 → 6 | 9 → 4 | same | same |
+| nss | 20 → 20 | 2 → 2 | 12 → 16 | 9 → 4 | same | same |
+
+Tests: `frameworks/federal/pqc/tests/test_pqc_classification_2026_12_10.rego` (12 tests); 171 in the directory. The
+nss test fixture's hybrid row became `MLKEM1024`. **Rollout:** a consumer that reads `class` must accept the two new
+values; one that charts `inventory_assets_pqc` will see it fall where pre-standard names are deployed; an `nss`
+consumer with hybrid rows gets new findings.
+
 ### Added — find a policy by standard or version, download one set, list the gaps
 - `scripts/policy_lookup.py`: `find` (standard, version, platform, publisher or key), `show`, `get` (copies or
   downloads only the files one framework key needs, as a directory or a `.tar.gz`), `gaps`. `find`, `show`, `get`
