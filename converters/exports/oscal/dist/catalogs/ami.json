@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "4cb2f7cc-b043-5644-a355-5a73f4c47e11",
+  "uuid": "9586598e-0ed4-5c9d-aa0f-37d389db343a",
   "metadata": {
    "title": "Rego Policy Libraries — ami (AMI 2.0 Device Compliance Policy)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#7b2ae888-c999-5d12-ae4b-20f33b7915ee",
+        "href": "#8287eb54-1a7b-5e05-a1e7-b5588d93c6a6",
         "rel": "implementation"
        }
       ],
@@ -142,7 +142,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -175,7 +175,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -208,7 +208,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -241,7 +241,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -274,7 +274,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -307,7 +307,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -340,7 +340,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -373,7 +373,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -406,7 +406,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -439,7 +439,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -472,7 +472,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -505,7 +505,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -538,7 +538,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -571,7 +571,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -604,7 +604,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -637,7 +637,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -670,7 +670,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -703,7 +703,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -736,7 +736,7 @@
       ],
       "links": [
        {
-        "href": "#d27cbb37-207b-5e56-9da0-c438305d3949",
+        "href": "#b7472c36-7876-52bc-bddd-4a19f1b0ec36",
         "rel": "implementation"
        }
       ],
@@ -793,7 +793,7 @@
       ],
       "links": [
        {
-        "href": "#e1e4352b-f1be-59dc-8abf-2f8b0ed98e62",
+        "href": "#333f5aba-a159-5bdd-9faf-e43642e74cf4",
         "rel": "implementation"
        }
       ],
@@ -831,7 +831,7 @@
       ],
       "links": [
        {
-        "href": "#e1e4352b-f1be-59dc-8abf-2f8b0ed98e62",
+        "href": "#333f5aba-a159-5bdd-9faf-e43642e74cf4",
         "rel": "implementation"
        }
       ],
@@ -864,7 +864,7 @@
       ],
       "links": [
        {
-        "href": "#e1e4352b-f1be-59dc-8abf-2f8b0ed98e62",
+        "href": "#333f5aba-a159-5bdd-9faf-e43642e74cf4",
         "rel": "implementation"
        }
       ],
@@ -897,7 +897,7 @@
       ],
       "links": [
        {
-        "href": "#e1e4352b-f1be-59dc-8abf-2f8b0ed98e62",
+        "href": "#333f5aba-a159-5bdd-9faf-e43642e74cf4",
         "rel": "implementation"
        }
       ],
@@ -930,7 +930,7 @@
       ],
       "links": [
        {
-        "href": "#e1e4352b-f1be-59dc-8abf-2f8b0ed98e62",
+        "href": "#333f5aba-a159-5bdd-9faf-e43642e74cf4",
         "rel": "implementation"
        }
       ],
@@ -963,7 +963,7 @@
       ],
       "links": [
        {
-        "href": "#e1e4352b-f1be-59dc-8abf-2f8b0ed98e62",
+        "href": "#333f5aba-a159-5bdd-9faf-e43642e74cf4",
         "rel": "implementation"
        }
       ],
@@ -1020,7 +1020,7 @@
       ],
       "links": [
        {
-        "href": "#42e9a293-e57a-5864-aaf0-ebac215b9ab2",
+        "href": "#98d7eb0c-2b28-54a3-b168-2792b08717bc",
         "rel": "implementation"
        }
       ],
@@ -1053,7 +1053,7 @@
       ],
       "links": [
        {
-        "href": "#42e9a293-e57a-5864-aaf0-ebac215b9ab2",
+        "href": "#98d7eb0c-2b28-54a3-b168-2792b08717bc",
         "rel": "implementation"
        }
       ],
@@ -1086,7 +1086,7 @@
       ],
       "links": [
        {
-        "href": "#42e9a293-e57a-5864-aaf0-ebac215b9ab2",
+        "href": "#98d7eb0c-2b28-54a3-b168-2792b08717bc",
         "rel": "implementation"
        }
       ],
@@ -1124,7 +1124,7 @@
       ],
       "links": [
        {
-        "href": "#42e9a293-e57a-5864-aaf0-ebac215b9ab2",
+        "href": "#98d7eb0c-2b28-54a3-b168-2792b08717bc",
         "rel": "implementation"
        }
       ],
@@ -1157,7 +1157,7 @@
       ],
       "links": [
        {
-        "href": "#42e9a293-e57a-5864-aaf0-ebac215b9ab2",
+        "href": "#98d7eb0c-2b28-54a3-b168-2792b08717bc",
         "rel": "implementation"
        }
       ],
@@ -1214,7 +1214,7 @@
       ],
       "links": [
        {
-        "href": "#276e3290-4bea-5ddf-882f-e578c682b934",
+        "href": "#ed2a4bd5-6652-5bbe-b39c-37ebaf143e7c",
         "rel": "implementation"
        }
       ],
@@ -1271,7 +1271,7 @@
       ],
       "links": [
        {
-        "href": "#155e1f43-398c-5cae-b145-f8d32d2d3354",
+        "href": "#61abb05e-dc19-5ad3-a600-de766be9898e",
         "rel": "implementation"
        }
       ],
@@ -1309,7 +1309,7 @@
       ],
       "links": [
        {
-        "href": "#155e1f43-398c-5cae-b145-f8d32d2d3354",
+        "href": "#61abb05e-dc19-5ad3-a600-de766be9898e",
         "rel": "implementation"
        }
       ],
@@ -1342,7 +1342,7 @@
       ],
       "links": [
        {
-        "href": "#155e1f43-398c-5cae-b145-f8d32d2d3354",
+        "href": "#61abb05e-dc19-5ad3-a600-de766be9898e",
         "rel": "implementation"
        }
       ],
@@ -1375,7 +1375,7 @@
       ],
       "links": [
        {
-        "href": "#155e1f43-398c-5cae-b145-f8d32d2d3354",
+        "href": "#61abb05e-dc19-5ad3-a600-de766be9898e",
         "rel": "implementation"
        }
       ],
@@ -1408,7 +1408,7 @@
       ],
       "links": [
        {
-        "href": "#155e1f43-398c-5cae-b145-f8d32d2d3354",
+        "href": "#61abb05e-dc19-5ad3-a600-de766be9898e",
         "rel": "implementation"
        }
       ],
@@ -1465,7 +1465,7 @@
       ],
       "links": [
        {
-        "href": "#13ff4d10-095c-5170-8781-991fcd265f7d",
+        "href": "#b42211de-c43a-538e-99f0-463ab1769652",
         "rel": "implementation"
        }
       ],
@@ -1498,7 +1498,7 @@
       ],
       "links": [
        {
-        "href": "#13ff4d10-095c-5170-8781-991fcd265f7d",
+        "href": "#b42211de-c43a-538e-99f0-463ab1769652",
         "rel": "implementation"
        }
       ],
@@ -1551,7 +1551,7 @@
       ],
       "links": [
        {
-        "href": "#13ff4d10-095c-5170-8781-991fcd265f7d",
+        "href": "#b42211de-c43a-538e-99f0-463ab1769652",
         "rel": "implementation"
        }
       ],
@@ -1584,7 +1584,7 @@
       ],
       "links": [
        {
-        "href": "#13ff4d10-095c-5170-8781-991fcd265f7d",
+        "href": "#b42211de-c43a-538e-99f0-463ab1769652",
         "rel": "implementation"
        }
       ],
@@ -1641,7 +1641,7 @@
       ],
       "links": [
        {
-        "href": "#828feecf-a41d-5869-8240-9c470f35d222",
+        "href": "#5a28e4be-00c0-513a-a92f-541f978e6d1c",
         "rel": "implementation"
        }
       ],
@@ -1679,7 +1679,7 @@
       ],
       "links": [
        {
-        "href": "#828feecf-a41d-5869-8240-9c470f35d222",
+        "href": "#5a28e4be-00c0-513a-a92f-541f978e6d1c",
         "rel": "implementation"
        }
       ],
@@ -1712,7 +1712,7 @@
       ],
       "links": [
        {
-        "href": "#828feecf-a41d-5869-8240-9c470f35d222",
+        "href": "#5a28e4be-00c0-513a-a92f-541f978e6d1c",
         "rel": "implementation"
        }
       ],
@@ -1745,7 +1745,7 @@
       ],
       "links": [
        {
-        "href": "#828feecf-a41d-5869-8240-9c470f35d222",
+        "href": "#5a28e4be-00c0-513a-a92f-541f978e6d1c",
         "rel": "implementation"
        }
       ],
@@ -1778,7 +1778,7 @@
       ],
       "links": [
        {
-        "href": "#828feecf-a41d-5869-8240-9c470f35d222",
+        "href": "#5a28e4be-00c0-513a-a92f-541f978e6d1c",
         "rel": "implementation"
        }
       ],
@@ -1811,7 +1811,7 @@
       ],
       "links": [
        {
-        "href": "#828feecf-a41d-5869-8240-9c470f35d222",
+        "href": "#5a28e4be-00c0-513a-a92f-541f978e6d1c",
         "rel": "implementation"
        }
       ],
@@ -1868,7 +1868,7 @@
       ],
       "links": [
        {
-        "href": "#0758faf7-618a-58da-86af-fadaf3baa220",
+        "href": "#566580ce-08ca-5144-b5ea-e1587b9e7324",
         "rel": "implementation"
        }
       ],
@@ -1901,7 +1901,7 @@
       ],
       "links": [
        {
-        "href": "#0758faf7-618a-58da-86af-fadaf3baa220",
+        "href": "#566580ce-08ca-5144-b5ea-e1587b9e7324",
         "rel": "implementation"
        }
       ],
@@ -1934,7 +1934,7 @@
       ],
       "links": [
        {
-        "href": "#0758faf7-618a-58da-86af-fadaf3baa220",
+        "href": "#566580ce-08ca-5144-b5ea-e1587b9e7324",
         "rel": "implementation"
        }
       ],
@@ -1982,7 +1982,7 @@
       ],
       "links": [
        {
-        "href": "#0758faf7-618a-58da-86af-fadaf3baa220",
+        "href": "#566580ce-08ca-5144-b5ea-e1587b9e7324",
         "rel": "implementation"
        }
       ],
@@ -2015,7 +2015,7 @@
       ],
       "links": [
        {
-        "href": "#0758faf7-618a-58da-86af-fadaf3baa220",
+        "href": "#566580ce-08ca-5144-b5ea-e1587b9e7324",
         "rel": "implementation"
        }
       ],
@@ -2048,7 +2048,7 @@
       ],
       "links": [
        {
-        "href": "#0758faf7-618a-58da-86af-fadaf3baa220",
+        "href": "#566580ce-08ca-5144-b5ea-e1587b9e7324",
         "rel": "implementation"
        }
       ],
@@ -2067,7 +2067,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "7b2ae888-c999-5d12-ae4b-20f33b7915ee",
+     "uuid": "8287eb54-1a7b-5e05-a1e7-b5588d93c6a6",
      "title": "AMI 2.0 Device Compliance Policy",
      "props": [
       {
@@ -2078,13 +2078,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/critical_infrastructure/ami/device_compliance/ami_device_compliance.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/critical_infrastructure/ami/device_compliance/ami_device_compliance.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "d27cbb37-207b-5e56-9da0-c438305d3949",
+     "uuid": "b7472c36-7876-52bc-bddd-4a19f1b0ec36",
      "title": "AMI Head-End System Security Policy",
      "props": [
       {
@@ -2095,13 +2095,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/critical_infrastructure/ami/headend/ami_headend_security.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/critical_infrastructure/ami/headend/ami_headend_security.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "e1e4352b-f1be-59dc-8abf-2f8b0ed98e62",
+     "uuid": "333f5aba-a159-5bdd-9faf-e43642e74cf4",
      "title": "NIST IR 7628 Rev 1 - Smart Grid Cybersecurity",
      "props": [
       {
@@ -2112,13 +2112,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_access_control.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_access_control.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "42e9a293-e57a-5864-aaf0-ebac215b9ab2",
+     "uuid": "98d7eb0c-2b28-54a3-b168-2792b08717bc",
      "title": "NIST IR 7628 Rev 1 - Smart Grid Cybersecurity",
      "props": [
       {
@@ -2129,13 +2129,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_audit.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_audit.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "276e3290-4bea-5ddf-882f-e578c682b934",
+     "uuid": "ed2a4bd5-6652-5bbe-b39c-37ebaf143e7c",
      "title": "NIST IR 7628 Rev 1 - Smart Grid Cybersecurity",
      "props": [
       {
@@ -2146,13 +2146,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_complete.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "155e1f43-398c-5cae-b145-f8d32d2d3354",
+     "uuid": "61abb05e-dc19-5ad3-a600-de766be9898e",
      "title": "NIST IR 7628 Rev 1 - Smart Grid Cybersecurity",
      "props": [
       {
@@ -2163,13 +2163,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_config_management.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_config_management.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "13ff4d10-095c-5170-8781-991fcd265f7d",
+     "uuid": "b42211de-c43a-538e-99f0-463ab1769652",
      "title": "NIST IR 7628 Rev 1 - Smart Grid Cybersecurity",
      "props": [
       {
@@ -2180,13 +2180,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_identification_auth.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_identification_auth.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "828feecf-a41d-5869-8240-9c470f35d222",
+     "uuid": "5a28e4be-00c0-513a-a92f-541f978e6d1c",
      "title": "NIST IR 7628 Rev 1 - Smart Grid Cybersecurity",
      "props": [
       {
@@ -2197,13 +2197,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_incident_response.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_incident_response.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "0758faf7-618a-58da-86af-fadaf3baa220",
+     "uuid": "566580ce-08ca-5144-b5ea-e1587b9e7324",
      "title": "NIST IR 7628 Rev 1 - Smart Grid Cybersecurity",
      "props": [
       {
@@ -2214,7 +2214,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_system_comms.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/critical_infrastructure/ami/nist_ir_7628/nist_ir7628_system_comms.rego",
        "media-type": "text/plain"
       }
      ]

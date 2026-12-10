@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "938300ae-dee2-5b50-b011-efcbd811e7ac",
+  "uuid": "71d3c6be-a9a0-5434-8e7f-f7c20990e402",
   "metadata": {
    "title": "Rego Policy Libraries — ny_dfs (New York Department of Financial Services — 23 NYCRR Part 500)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -194,7 +194,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -227,7 +227,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -260,7 +260,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -293,7 +293,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -326,7 +326,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -359,7 +359,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -392,7 +392,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -425,7 +425,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -463,7 +463,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -496,7 +496,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -529,7 +529,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -562,7 +562,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -595,7 +595,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -638,7 +638,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -671,7 +671,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -704,7 +704,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -737,7 +737,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -770,7 +770,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -803,7 +803,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -836,7 +836,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -869,7 +869,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -902,7 +902,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -935,7 +935,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -968,7 +968,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -1001,7 +1001,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -1034,7 +1034,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -1072,7 +1072,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -1105,7 +1105,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -1138,7 +1138,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -1171,7 +1171,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -1209,7 +1209,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -1242,7 +1242,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -1275,7 +1275,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -1308,7 +1308,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -1341,7 +1341,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -1374,7 +1374,7 @@
       ],
       "links": [
        {
-        "href": "#bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+        "href": "#b622c943-48c3-5b29-ba3d-63a3d0d551e4",
         "rel": "implementation"
        }
       ],
@@ -1393,7 +1393,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "bcc02b61-0a94-5b5f-9acd-75c8d17c644a",
+     "uuid": "b622c943-48c3-5b29-ba3d-63a3d0d551e4",
      "title": "New York Department of Financial Services — 23 NYCRR Part 500",
      "props": [
       {
@@ -1404,7 +1404,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/financial/ny_dfs/ny_dfs_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/financial/ny_dfs/ny_dfs_main.rego",
        "media-type": "text/plain"
       }
      ]

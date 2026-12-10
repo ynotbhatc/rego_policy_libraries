@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "5d448f63-0e04-5fd5-aecd-72fe41ec485a",
+  "uuid": "e00d8fad-9e95-56d8-b5b6-b1ccbbc5f783",
   "metadata": {
    "title": "Rego Policy Libraries — estate_continuity (AAC estate continuity: every expected asset is evaluated, explained or retired)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#e40953ee-e919-5812-94a0-745542a904d6",
+        "href": "#872abf0e-db26-538a-81f5-8f70adeade8d",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#e40953ee-e919-5812-94a0-745542a904d6",
+        "href": "#872abf0e-db26-538a-81f5-8f70adeade8d",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#e40953ee-e919-5812-94a0-745542a904d6",
+        "href": "#872abf0e-db26-538a-81f5-8f70adeade8d",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#e40953ee-e919-5812-94a0-745542a904d6",
+        "href": "#872abf0e-db26-538a-81f5-8f70adeade8d",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#e40953ee-e919-5812-94a0-745542a904d6",
+        "href": "#872abf0e-db26-538a-81f5-8f70adeade8d",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#e40953ee-e919-5812-94a0-745542a904d6",
+        "href": "#872abf0e-db26-538a-81f5-8f70adeade8d",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#e40953ee-e919-5812-94a0-745542a904d6",
+        "href": "#872abf0e-db26-538a-81f5-8f70adeade8d",
         "rel": "implementation"
        }
       ],
@@ -302,7 +302,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "e40953ee-e919-5812-94a0-745542a904d6",
+     "uuid": "872abf0e-db26-538a-81f5-8f70adeade8d",
      "title": "AAC estate continuity: every expected asset is evaluated, explained or retired",
      "props": [
       {
@@ -313,7 +313,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/governance/estate_continuity/estate_continuity_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/governance/estate_continuity/estate_continuity_main.rego",
        "media-type": "text/plain"
       }
      ]

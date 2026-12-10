@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "2bb96f49-9286-5f9d-aee3-a6420ba67303",
+  "uuid": "25ad8f7c-548e-52b7-9c5e-1a0af90cb5f4",
   "metadata": {
    "title": "Rego Policy Libraries — stig_f5_big_ip_tmos_dns (DISA STIG — F5 BIG-IP TMOS DNS Security Technical Implementation Guide)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#2b08c8a7-1543-5cdc-a2b6-21123be0966f",
+        "href": "#3fe4486b-265e-51e6-82b4-413a1e446b11",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#2b08c8a7-1543-5cdc-a2b6-21123be0966f",
+        "href": "#3fe4486b-265e-51e6-82b4-413a1e446b11",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#2b08c8a7-1543-5cdc-a2b6-21123be0966f",
+        "href": "#3fe4486b-265e-51e6-82b4-413a1e446b11",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#2b08c8a7-1543-5cdc-a2b6-21123be0966f",
+        "href": "#3fe4486b-265e-51e6-82b4-413a1e446b11",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#2b08c8a7-1543-5cdc-a2b6-21123be0966f",
+        "href": "#3fe4486b-265e-51e6-82b4-413a1e446b11",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#2b08c8a7-1543-5cdc-a2b6-21123be0966f",
+        "href": "#3fe4486b-265e-51e6-82b4-413a1e446b11",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#2b08c8a7-1543-5cdc-a2b6-21123be0966f",
+        "href": "#3fe4486b-265e-51e6-82b4-413a1e446b11",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#2b08c8a7-1543-5cdc-a2b6-21123be0966f",
+        "href": "#3fe4486b-265e-51e6-82b4-413a1e446b11",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#2b08c8a7-1543-5cdc-a2b6-21123be0966f",
+        "href": "#3fe4486b-265e-51e6-82b4-413a1e446b11",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#2b08c8a7-1543-5cdc-a2b6-21123be0966f",
+        "href": "#3fe4486b-265e-51e6-82b4-413a1e446b11",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#2b08c8a7-1543-5cdc-a2b6-21123be0966f",
+        "href": "#3fe4486b-265e-51e6-82b4-413a1e446b11",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#2b08c8a7-1543-5cdc-a2b6-21123be0966f",
+        "href": "#3fe4486b-265e-51e6-82b4-413a1e446b11",
         "rel": "implementation"
        }
       ],
@@ -505,7 +505,7 @@
       ],
       "links": [
        {
-        "href": "#b8e91fca-427c-5695-bcfb-2f001b8c95e4",
+        "href": "#b19657c8-adb3-543a-bd16-81b822ee83d8",
         "rel": "implementation"
        }
       ],
@@ -538,7 +538,7 @@
       ],
       "links": [
        {
-        "href": "#b8e91fca-427c-5695-bcfb-2f001b8c95e4",
+        "href": "#b19657c8-adb3-543a-bd16-81b822ee83d8",
         "rel": "implementation"
        }
       ],
@@ -557,7 +557,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "2b08c8a7-1543-5cdc-a2b6-21123be0966f",
+     "uuid": "3fe4486b-265e-51e6-82b4-413a1e446b11",
      "title": "DISA STIG — F5 BIG-IP TMOS DNS Security Technical Implementation Guide",
      "props": [
       {
@@ -568,13 +568,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/f5_big_ip_tmos_dns/core.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/f5_big_ip_tmos_dns/core.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "b8e91fca-427c-5695-bcfb-2f001b8c95e4",
+     "uuid": "b19657c8-adb3-543a-bd16-81b822ee83d8",
      "title": "DISA STIG — F5 BIG-IP TMOS DNS Security Technical Implementation Guide — Master Aggregator",
      "props": [
       {
@@ -585,7 +585,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/f5_big_ip_tmos_dns/stig_f5_big_ip_tmos_dns_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/f5_big_ip_tmos_dns/stig_f5_big_ip_tmos_dns_complete.rego",
        "media-type": "text/plain"
       }
      ]

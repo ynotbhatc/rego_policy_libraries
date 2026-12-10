@@ -1,10 +1,10 @@
 {
  "profile": {
-  "uuid": "900ca7ac-3311-502b-bff2-069daa5c2fa6",
+  "uuid": "fc5471f5-e006-574b-8cb7-1d3ab9a1739f",
   "metadata": {
    "title": "Rego Policy Libraries — NIST SP 800-53 Rev 5 Privacy (imported baseline)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -174,7 +174,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "860ed7e4-e669-512c-8263-c4d13810fbef",
+     "uuid": "14461593-e0fd-5bb5-8ee0-02f50d10a36e",
      "title": "Electronic (OSCAL) Version of NIST Special Publication 800-53 Revision 5.2.0 PRIVACY BASELINE",
      "props": [
       {
@@ -196,7 +196,7 @@
      ]
     },
     {
-     "uuid": "ec03ef5c-f6cd-5085-af15-4004d5309411",
+     "uuid": "f71dda00-b7f0-5624-9fd1-be14fa0f255d",
      "title": "NIST SP 800-53 Rev 5 catalog",
      "props": [
       {

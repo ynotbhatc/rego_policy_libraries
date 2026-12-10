@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "f0197f1a-d112-5c83-ad82-85b1e07b4787",
+  "uuid": "f8306475-322e-562a-a226-6a92f02075c0",
   "metadata": {
    "title": "Rego Policy Libraries — enforcement_provider (PC-006: No IAM user console access (aws_iam_user declaring a login profile))",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#4ffadeb8-0459-5100-9bc9-6de029f97df4",
+        "href": "#6db42532-d97a-5ed7-98ec-e6ee31e9a137",
         "rel": "implementation"
        }
       ],
@@ -138,7 +138,7 @@
       ],
       "links": [
        {
-        "href": "#4ffadeb8-0459-5100-9bc9-6de029f97df4",
+        "href": "#6db42532-d97a-5ed7-98ec-e6ee31e9a137",
         "rel": "implementation"
        }
       ],
@@ -181,7 +181,7 @@
       ],
       "links": [
        {
-        "href": "#4ffadeb8-0459-5100-9bc9-6de029f97df4",
+        "href": "#6db42532-d97a-5ed7-98ec-e6ee31e9a137",
         "rel": "implementation"
        }
       ],
@@ -219,7 +219,7 @@
       ],
       "links": [
        {
-        "href": "#4ffadeb8-0459-5100-9bc9-6de029f97df4",
+        "href": "#6db42532-d97a-5ed7-98ec-e6ee31e9a137",
         "rel": "implementation"
        }
       ],
@@ -282,7 +282,7 @@
       ],
       "links": [
        {
-        "href": "#4ffadeb8-0459-5100-9bc9-6de029f97df4",
+        "href": "#6db42532-d97a-5ed7-98ec-e6ee31e9a137",
         "rel": "implementation"
        }
       ],
@@ -325,7 +325,7 @@
       ],
       "links": [
        {
-        "href": "#4ffadeb8-0459-5100-9bc9-6de029f97df4",
+        "href": "#6db42532-d97a-5ed7-98ec-e6ee31e9a137",
         "rel": "implementation"
        }
       ],
@@ -363,7 +363,7 @@
       ],
       "links": [
        {
-        "href": "#4ffadeb8-0459-5100-9bc9-6de029f97df4",
+        "href": "#6db42532-d97a-5ed7-98ec-e6ee31e9a137",
         "rel": "implementation"
        }
       ],
@@ -406,7 +406,7 @@
       ],
       "links": [
        {
-        "href": "#4ffadeb8-0459-5100-9bc9-6de029f97df4",
+        "href": "#6db42532-d97a-5ed7-98ec-e6ee31e9a137",
         "rel": "implementation"
        }
       ],
@@ -425,7 +425,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "4ffadeb8-0459-5100-9bc9-6de029f97df4",
+     "uuid": "6db42532-d97a-5ed7-98ec-e6ee31e9a137",
      "title": "PC-006: No IAM user console access (aws_iam_user declaring a login profile)",
      "props": [
       {
@@ -436,7 +436,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/enforcement/provider/provider_change.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/enforcement/provider/provider_change.rego",
        "media-type": "text/plain"
       }
      ]

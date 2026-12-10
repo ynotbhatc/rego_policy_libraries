@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "d2f4b997-b1c1-5f88-8d81-8a92ca8370ca",
+  "uuid": "7ba0eb1d-4121-5e0b-9310-231152a06d86",
   "metadata": {
    "title": "Rego Policy Libraries — exceptions (Security exception waivers — waived, never hidden)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#6e796888-68b0-57ff-8783-1f4027d72109",
+        "href": "#58c1e5f2-50a5-5f54-a1af-7ff4a5d478a5",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#6e796888-68b0-57ff-8783-1f4027d72109",
+        "href": "#58c1e5f2-50a5-5f54-a1af-7ff4a5d478a5",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#6e796888-68b0-57ff-8783-1f4027d72109",
+        "href": "#58c1e5f2-50a5-5f54-a1af-7ff4a5d478a5",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#6e796888-68b0-57ff-8783-1f4027d72109",
+        "href": "#58c1e5f2-50a5-5f54-a1af-7ff4a5d478a5",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#6e796888-68b0-57ff-8783-1f4027d72109",
+        "href": "#58c1e5f2-50a5-5f54-a1af-7ff4a5d478a5",
         "rel": "implementation"
        }
       ],
@@ -236,7 +236,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "6e796888-68b0-57ff-8783-1f4027d72109",
+     "uuid": "58c1e5f2-50a5-5f54-a1af-7ff4a5d478a5",
      "title": "Security exception waivers — waived, never hidden",
      "props": [
       {
@@ -247,7 +247,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/governance/exceptions/waivers.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/governance/exceptions/waivers.rego",
        "media-type": "text/plain"
       }
      ]

@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "ec5adb4c-2c39-5999-9506-a341b58497de",
+  "uuid": "556e24c2-38a9-5c7f-bcb1-56d4e11c5d74",
   "metadata": {
    "title": "Rego Policy Libraries — stig_ubuntu_20_04 (DISA STIG for Ubuntu 20.04 LTS - Simplified Complete Assessment)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#45d3f88e-fe15-5763-bf34-6c85ac23d1a3",
+        "href": "#cf096555-c20d-5954-b967-283627c93e29",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#45d3f88e-fe15-5763-bf34-6c85ac23d1a3",
+        "href": "#cf096555-c20d-5954-b967-283627c93e29",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#45d3f88e-fe15-5763-bf34-6c85ac23d1a3",
+        "href": "#cf096555-c20d-5954-b967-283627c93e29",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#45d3f88e-fe15-5763-bf34-6c85ac23d1a3",
+        "href": "#cf096555-c20d-5954-b967-283627c93e29",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#45d3f88e-fe15-5763-bf34-6c85ac23d1a3",
+        "href": "#cf096555-c20d-5954-b967-283627c93e29",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#45d3f88e-fe15-5763-bf34-6c85ac23d1a3",
+        "href": "#cf096555-c20d-5954-b967-283627c93e29",
         "rel": "implementation"
        }
       ],
@@ -269,7 +269,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "45d3f88e-fe15-5763-bf34-6c85ac23d1a3",
+     "uuid": "cf096555-c20d-5954-b967-283627c93e29",
      "title": "DISA STIG for Ubuntu 20.04 LTS - Simplified Complete Assessment",
      "props": [
       {
@@ -280,7 +280,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/ubuntu_20_04/stig_ubuntu_20_04_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/ubuntu_20_04/stig_ubuntu_20_04_complete.rego",
        "media-type": "text/plain"
       }
      ]
