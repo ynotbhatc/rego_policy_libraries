@@ -26,9 +26,16 @@ _bits_of(r, alg) := [c.public_key_bits | some c in r.inventory_classification; c
 
 # OMB M-26-15 section 1 and EO 14412 Sec. 4(b)(i) exclude national security systems.
 test_nss_passes_without_any_federal_fact if {
-	r := main.compliance_report with input as {"pqc": object.remove(base.pqc, {"federal"})}
+	object.get(base.pqc, "federal", null) == null
+	r := main.compliance_report with input as base
 	r.compliant == true
 	r.total_controls == 20
+
+	# and the federal facts are not read: all five false changes nothing
+	not_on_track := {k: false | some k, _ in data.pqc.main_test.federal_facts}
+	r2 := main.compliance_report with input as json.patch(base, [{"op": "add", "path": "/pqc/federal", "value": not_on_track}])
+	r2.compliant == true
+	r2.total_controls == 20
 }
 
 test_nss_never_carries_an_eo_or_omb_label if {

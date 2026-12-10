@@ -13,9 +13,18 @@ import rego.v1
 import data.pqc.main
 
 # Fully compliant NSS-profile fixture — every fact affirmatively true,
-# inventory already on PQC algorithms. The `federal` block is carried so that
-# federal_base can be derived from it; under profile nss it is not read (EO 14412
-# and OMB M-26-15 exclude national security systems).
+# inventory already on PQC algorithms. It carries no `federal` block: under profile
+# nss those facts are not read (EO 14412 and OMB M-26-15 exclude national security
+# systems), so a fixture that carried them would hold facts nothing evaluates.
+# The attested facts of profile federal (EO 14412 / OMB M-26-15).
+federal_facts := {
+	"key_establishment_migration_on_track": true,
+	"signature_migration_on_track": true,
+	"tls_endpoints_support_pqc_kem": true,
+	"contractor_fips_pqc_required": true,
+	"tls_1_3_supported": true,
+}
+
 base := {"pqc": {
 	"profile": "nss",
 	"assessment_date": "2026-12-04",
@@ -35,13 +44,6 @@ base := {"pqc": {
 		"algorithms_replaceable": true,
 		"library_inventory_maintained": true,
 		"vendor_roadmaps_tracked": true,
-	},
-	"federal": {
-		"key_establishment_migration_on_track": true,
-		"signature_migration_on_track": true,
-		"tls_endpoints_support_pqc_kem": true,
-		"contractor_fips_pqc_required": true,
-		"tls_1_3_supported": true,
 	},
 	"nss": {
 		"sw_fw_signing_cnsa": true,
@@ -179,7 +181,7 @@ test_nss_symmetric if {
 
 # general profile with federal+nss facts absent: no federal/nss violations.
 general_base := {"pqc": object.union(
-	object.remove(base.pqc, {"federal", "nss"}),
+	object.remove(base.pqc, {"nss"}),
 	{"profile": "general"},
 )}
 
@@ -190,7 +192,7 @@ test_general_profile_skips_federal_and_nss if {
 # federal profile fires federal checks but not nss checks.
 federal_base := {"pqc": object.union(
 	object.remove(base.pqc, {"nss"}),
-	{"profile": "federal"},
+	{"profile": "federal", "federal": federal_facts},
 )}
 
 test_federal_profile_skips_nss if {
@@ -455,21 +457,19 @@ _evidence_flag_paths := [p | some p in _evidence_bool_paths; p[count(p) - 1] == 
 
 _evidence_attested_paths := [p | some p in _evidence_bool_paths; p[count(p) - 1] != "pqc_migration_planned"]
 
-# Read under profile nss: everything but the federal.* block. Read under profile federal: everything but nss.*.
-_evidence_nss_paths := [p | some p in _evidence_attested_paths; p[1] != "federal"]
-
-_evidence_federal_paths := [p | some p in _evidence_attested_paths; p[1] != "nss"]
+# The same for the federal fixture, which carries the federal.* facts and no nss.* block.
+_evidence_federal_paths := [p | walk(federal_base, [p, v]); is_boolean(v); p[count(p) - 1] != "pqc_migration_planned"]
 
 test_evidence_base_fixture_passes if {
 	r := main.compliance_report with input as base
 	r.compliant == true
-	count(_evidence_nss_paths) > 0
-	count(_evidence_federal_paths) > count(_evidence_nss_paths)
+	count(_evidence_attested_paths) > 0
+	count(_evidence_federal_paths) > count(_evidence_attested_paths)
 	count(_evidence_flag_paths) > 0
 }
 
 test_evidence_attested_boolean_wrong_type_null_or_removed_never_passes if {
-	every p in _evidence_nss_paths {
+	every p in _evidence_attested_paths {
 		every bad in ["true", "false", "no", 0, 1, null] {
 			r := main.compliance_report with input as json.patch(base, [{"op": "replace", "path": p, "value": bad}])
 			r.compliant == false

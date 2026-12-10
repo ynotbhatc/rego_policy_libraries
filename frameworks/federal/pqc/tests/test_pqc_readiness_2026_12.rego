@@ -104,7 +104,7 @@ test_tls_1_3_required_for_federal_only if {
 	}
 
 	# the memorandum does not apply to national security systems: the fact is not read under nss
-	_hits(main.violations, "TLS 1.3") == 0 with input as json.patch(base, [{"op": "remove", "path": "/pqc/federal/tls_1_3_supported"}])
+	_hits(main.violations, "TLS 1.3") == 0 with input as json.patch(base, [{"op": "add", "path": "/pqc/federal", "value": {"tls_1_3_supported": false}}])
 	_hits(main.violations, "TLS 1.3") == 0 with input as general_base
 }
 

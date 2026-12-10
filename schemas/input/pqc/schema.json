@@ -10,7 +10,7 @@
   "frameworks/federal/pqc/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.pqc.main_test.base",
+ "x-fixture": "data.pqc.main_test.federal_base",
  "type": "object",
  "properties": {
   "pqc": {
@@ -259,7 +259,7 @@
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
-      "nss"
+      "federal"
      ]
     }
    }
