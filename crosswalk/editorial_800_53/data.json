@@ -1,8 +1,8 @@
 {
   "meta": {
     "status": "editorial",
-    "note": "Maps in this file are this library's own reading. No publisher issued them. They are read only by crosswalk/editorial.rego, never by crosswalk/correlation.rego or crosswalk/framework_overlay.rego, so a result that rests on them is always reported in the editorial lane and never mixed into the publisher lane (DISA CCI, NIST).",
-    "as_of": "2026-12-05"
+    "note": "Maps in this file are this library's own reading, in whole or in part. They are read only by crosswalk/editorial.rego (SAP) and crosswalk/pqc_readiness.rego (post-quantum readiness), never by crosswalk/correlation.rego or crosswalk/framework_overlay.rego, so a result that rests on them is always reported in its own lane and never mixed into the publisher lane (DISA CCI, NIST).",
+    "as_of": "2026-12-07"
   },
   "maps": {
     "sap_abap_baseline": {
@@ -10,10 +10,7 @@
       "status": "editorial",
       "benchmark": "SAP Security Baseline Template v2.6.0 (ABAP)",
       "basis": "Assigned by the library from each requirement's title and the checks under it (benchmarks/sap/abap/sap_abap_baseline_registry.rego), against the control statements of NIST SP 800-53 Rev. 5. SAP publishes no 800-53 mapping for the Baseline.",
-      "sources": [
-        "SAP-samples/frun-csa-policies-best-practices, BaselinePolicies/SOS/v2.6/ABAP_ALL (Apache-2.0)",
-        "NIST SP 800-53 Rev. 5, https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
-      ],
+      "sources": ["SAP-samples/frun-csa-policies-best-practices, BaselinePolicies/SOS/v2.6/ABAP_ALL (Apache-2.0)", "NIST SP 800-53 Rev. 5, https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"],
       "by_requirement": {
         "AUDIT-A": ["AU-2", "AU-3", "AU-12"],
         "AUTHASSIGN-A": ["AC-2", "AC-6"],
@@ -36,6 +33,202 @@
         "USRCHAR-A": ["IA-4"],
         "USRCTR-A": ["AC-3"],
         "USRTYP-A": ["AC-2"]
+      }
+    },
+    "pqc_readiness": {
+      "name": "Post-Quantum Cryptography Readiness control to NIST SP 800-53 Rev. 5 base control, through the NCCoE migration-capability mapping",
+      "status": "editorial",
+      "benchmark": "Post-Quantum Cryptography Readiness",
+      "basis": "Two steps. (1) NIST CSWP 48 (initial public draft, 2025-09-18), Table 2, states which SP 800-53 Rev. 5 controls each capability of the NCCoE Migration to PQC project supports; those rows are recorded under `components` as printed, 'Supports' relationships only. (2) Which capability each control of pqc.main belongs to, and which of that capability's controls it speaks to, is this library's assignment (`by_control`). Every control named in `by_control` is one NIST lists for that capability. SP 800-53 Rev. 5 does not require post-quantum algorithms, so a result in this lane describes the quantum-readiness of what a control protects and is never the control's own verdict.",
+      "sources": ["NIST CSWP 48 ipd, Mappings of Migration to PQC Project Capabilities to Risk Framework Documents, 2025-09-18, https://doi.org/10.6028/NIST.CSWP.48.ipd (draft: revise this map when the final is published)", "NIST SP 800-53 Rev. 5, https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final", "frameworks/federal/pqc/pqc_main.rego (the control ids)"],
+      "components": {
+        "Cryptographic Data Collection Tools": {
+          "group": "Discovery and Inventory Tools",
+          "supports": {
+            "CM-8": "integral to",
+            "CM-12": "precedes",
+            "CP-2(8)": "precedes"
+          }
+        },
+        "Cryptographic Inventory Tools": {
+          "group": "Discovery and Inventory Tools",
+          "supports": {
+            "CM-8": "integral to",
+            "CP-2(8)": "precedes"
+          }
+        },
+        "Cryptographic Analytics Tools": {
+          "group": "Discovery and Inventory Tools",
+          "supports": {
+            "CA-2": "example of",
+            "RA-3": "example of",
+            "RA-5": "example of",
+            "RA-7": "example of",
+            "SA-11": "example of",
+            "SA-15": "example of",
+            "SC-8": "example of",
+            "SC-12": "example of",
+            "SC-28": "example of"
+          }
+        },
+        "Certificate Discovery and Management Tools": {
+          "group": "Discovery and Inventory Tools",
+          "supports": {
+            "CM-8": "precedes",
+            "CP-2(8)": "example of",
+            "RA-3": "example of",
+            "RA-7": "example of"
+          }
+        },
+        "Quantum-Ready Algorithm Implementations": {
+          "group": "Post-Quantum Cryptography Implementations",
+          "supports": {
+            "AC-3": "example of",
+            "CM-11": "example of",
+            "SC-8": "integral to",
+            "SC-12": "integral to",
+            "SC-13": "integral to",
+            "SC-28": "integral to",
+            "SC-40": "example of",
+            "SI-7": "integral to"
+          }
+        },
+        "Quantum-Ready Cryptographic Service Implementations": {
+          "group": "Post-Quantum Cryptography Implementations",
+          "supports": {
+            "SC-8": "integral to",
+            "SC-13": "integral to"
+          },
+          "note": "The draft prints this row's second relationship as 'SC-13: Protection of Information at Rest'; SC-13 is Cryptographic Protection and the id is recorded as printed."
+        },
+        "Quantum-Ready Integration Tools and Application Plugins": {
+          "group": "Post-Quantum Cryptography Implementations",
+          "supports": {
+            "CM-11": "example of",
+            "SC-8": "integral to",
+            "SC-12": "example of",
+            "SC-13": "integral to",
+            "SC-28": "integral to"
+          }
+        },
+        "Quantum-Ready Certificate Authority Implementations": {
+          "group": "Post-Quantum Cryptography Implementations",
+          "supports": {
+            "SC-12": "example of",
+            "SC-17": "integral to",
+            "SC-23(5)": "example of"
+          }
+        },
+        "Quantum-Ready Hardware Security Modules (HSMs)": {
+          "group": "Post-Quantum Cryptography Implementations",
+          "supports": {
+            "SC-12": "example of",
+            "SC-28": "example of"
+          }
+        }
+      },
+      "by_control": {
+        "inventory.complete": {
+          "component": "Cryptographic Inventory Tools",
+          "controls": ["CM-8", "CP-2"]
+        },
+        "inventory.refreshed_within_year": {
+          "component": "Cryptographic Inventory Tools",
+          "controls": ["CM-8"]
+        },
+        "inventory.hndl_data_identified": {
+          "component": "Cryptographic Analytics Tools",
+          "controls": ["RA-3", "SC-8", "SC-28"]
+        },
+        "inventory.migration_plan_exists": {
+          "component": "Cryptographic Analytics Tools",
+          "controls": ["RA-7"]
+        },
+        "agility.algorithms_replaceable": {
+          "component": "Quantum-Ready Algorithm Implementations",
+          "controls": ["SC-13"]
+        },
+        "agility.library_inventory_maintained": {
+          "component": "Cryptographic Data Collection Tools",
+          "controls": ["CM-8"]
+        },
+        "data.input_contract_and_inventory_evidence": {
+          "component": "Cryptographic Data Collection Tools",
+          "controls": ["CM-8"]
+        },
+        "data.unrecognised_algorithm": {
+          "component": "Cryptographic Analytics Tools",
+          "controls": ["RA-3", "RA-5"]
+        },
+        "data.quantum_vulnerable_migration": {
+          "component": "Quantum-Ready Algorithm Implementations",
+          "controls": ["SC-12", "SC-13"]
+        },
+        "data.undersized_public_key": {
+          "component": "Quantum-Ready Algorithm Implementations",
+          "controls": ["SC-12", "SC-13"]
+        },
+        "data.legacy_112_bit_hash": {
+          "component": "Quantum-Ready Algorithm Implementations",
+          "controls": ["SC-13"]
+        },
+        "data.disallowed_symmetric_or_hash": {
+          "component": "Quantum-Ready Algorithm Implementations",
+          "controls": ["SC-13", "SC-28"]
+        },
+        "data.deadline_passed": {
+          "component": "Cryptographic Analytics Tools",
+          "controls": ["RA-7"]
+        },
+        "federal.key_establishment_migration_on_track": {
+          "component": "Quantum-Ready Algorithm Implementations",
+          "controls": ["SC-12"]
+        },
+        "federal.signature_migration_on_track": {
+          "component": "Quantum-Ready Algorithm Implementations",
+          "controls": ["SC-13"]
+        },
+        "federal.tls_endpoints_support_pqc_kem": {
+          "component": "Quantum-Ready Cryptographic Service Implementations",
+          "controls": ["SC-8", "SC-13"]
+        },
+        "federal.tls_1_3_supported": {
+          "component": "Quantum-Ready Cryptographic Service Implementations",
+          "controls": ["SC-8"]
+        },
+        "data.nist_approved_only": {
+          "component": "Quantum-Ready Algorithm Implementations",
+          "controls": ["SC-13"]
+        },
+        "data.inventory_context": {
+          "component": "Cryptographic Inventory Tools",
+          "controls": ["CM-8"]
+        },
+        "nss.sw_fw_signing_cnsa": {
+          "component": "Quantum-Ready Algorithm Implementations",
+          "controls": ["SI-7"]
+        },
+        "nss.network_equipment_on_track": {
+          "component": "Quantum-Ready Cryptographic Service Implementations",
+          "controls": ["SC-8"]
+        },
+        "nss.symmetric_cnsa_compliant": {
+          "component": "Quantum-Ready Algorithm Implementations",
+          "controls": ["SC-13", "SC-28"]
+        },
+        "data.cnsa_suite_algorithms": {
+          "component": "Quantum-Ready Algorithm Implementations",
+          "controls": ["SC-13"]
+        },
+        "host.pqc_not_disabled": {
+          "component": "Quantum-Ready Algorithm Implementations",
+          "controls": ["SC-13"]
+        }
+      },
+      "not_mapped": {
+        "agility.vendor_roadmaps_tracked": "Supplier roadmaps: CSWP 48 lists the acquisition controls (SA-4, SA-9) only as controls a capability depends on, not as controls it supports.",
+        "federal.contractor_fips_pqc_required": "Contract language: same reason.",
+        "nss.acquisitions_require_cnsa": "Acquisition requirement: same reason."
       }
     }
   }
