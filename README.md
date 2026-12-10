@@ -10,6 +10,21 @@ It covers the benchmarks and regulations most teams are asked about: CIS Benchma
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Rego](https://img.shields.io/badge/Rego-v1-green)](https://www.openpolicyagent.org/docs/latest/policy-language/)
 
+## Find a policy
+
+Looking for one standard or one version? Search the index, then take only that set.
+
+```bash
+python3 scripts/policy_lookup.py find rhel 9              # standard, platform, publisher or key; every word must match
+python3 scripts/policy_lookup.py find stig --version V2R10
+python3 scripts/policy_lookup.py get stig_rhel_9 --out ./policies    # only the files that key needs
+python3 scripts/policy_lookup.py gaps                     # what is missing or unfinished
+```
+
+- **Browse or search in a browser:** [docs/LOOKUP.md](docs/LOOKUP.md) lists every framework key with its standard, version, entrypoint and coverage label; the [published catalog](https://ynotbhatc.github.io/rego_policy_libraries/) has a filter box.
+- **Download one set without cloning:** save [`scripts/policy_lookup.py`](scripts/policy_lookup.py) (one file, Python 3.9 or later) and run `python3 policy_lookup.py get <key> --ref main --out ./policies`. Each set carries the modules and data it reads from elsewhere in the library, and CI proves it compiles on its own.
+- **Not there, or not finished?** [Gaps that can be filled](docs/LOOKUP.md#gaps-that-can-be-filled) lists what is open, and a [framework request](https://github.com/ynotbhatc/rego_policy_libraries/issues/new?template=framework_request.yml) asks for a standard that is missing.
+
 ## Try it in two minutes
 
 ```bash

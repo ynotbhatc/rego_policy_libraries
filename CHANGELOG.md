@@ -8,6 +8,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — find a policy by standard or version, download one set, list the gaps
+- `scripts/policy_lookup.py`: `find` (standard, version, platform, publisher or key), `show`, `get` (copies or
+  downloads only the files one framework key needs, as a directory or a `.tar.gz`), `gaps`. `find`, `show`, `get`
+  and `gaps` need only Python; the script also works on its own without a clone, reading the index and the files
+  from GitHub at a tag or `main`.
+- `docs/lookup.json` and `docs/LOOKUP.md` (generated): one row per framework key with its standard, version,
+  publisher, entrypoints, coverage label, sample input and download paths. A row's paths include every module and
+  data file its modules read from elsewhere in the library; `make check-generated` fails when the index is stale
+  or when a row's set does not compile on its own.
+- Gaps are generated from the same index: keys not yet run on real evidence, keys with incomplete evidence, keys
+  with no sample input, modules that do not state their version, keys with no `<key>.main` entrypoint.
+- README: a "Find a policy" section ahead of the quick start.
+
 ### Fixed — PQC Readiness (`pqc.main`): citations checked against the sources, and what applies to national security systems (2026-12-09)
 From an audit that read every citation of the module against the published document. Sources read: EO 14412
 (91 FR 38483), OMB M-26-15, NIST IR 8547 (final), NIST CSWP 39-upd1, NIST CSWP 48 ipd, NSA's

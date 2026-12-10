@@ -169,6 +169,7 @@ check-coverage-static:
 # NIST-published maps,
 # their recorded map hash and pinned sources (no network)
 check-generated: check-no-data check-standards
+	@OPA=$(OPA) python3 scripts/policy_lookup.py build --check --verify
 	@OPA=$(OPA) python3 scripts/gen_nist_800_53_index.py --check
 	@echo "NIST 800-53 index current; the evaluated-id count stated in the module header and docs matches"
 	@python3 scripts/gen_pci_dss_evidence_spec.py --check
