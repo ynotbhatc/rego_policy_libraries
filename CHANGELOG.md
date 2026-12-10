@@ -36,6 +36,11 @@ deployment that already runs `pqc.main` sends the same document. Mapping, source
 - **CISA automated cryptography discovery and inventory strategy (August 2024).** A table in the PQC README of
   what the module's input covers of the nine OMB M-23-02 inventory data items. Documentation only, no rule.
 
+### Fixed — `policy_lookup.py` explains a ref that has no index
+- `get`, `find`, `show` and `gaps` with `--ref` set to a release that predates `docs/lookup.json` (v2.7.0 and
+  earlier) ended in a Python traceback on the HTTP 404. They now say that the ref carries no index and to use
+  `--ref main` or a later tag; other fetch failures are reported in one line.
+
 ### Added — find a policy by standard or version, download one set, list the gaps
 - `scripts/policy_lookup.py`: `find` (standard, version, platform, publisher or key), `show`, `get` (copies or
   downloads only the files one framework key needs, as a directory or a `.tar.gz`), `gaps`. `find`, `show`, `get`
