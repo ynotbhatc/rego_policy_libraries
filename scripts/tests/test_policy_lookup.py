@@ -102,6 +102,14 @@ class Helpers(unittest.TestCase):
         self.assertIn("-d out ", pl.eval_line(ROWS["rows"][0], "out/"))
         self.assertIsNone(pl.eval_line(ROWS["rows"][1], "out"))
 
+    def test_a_ref_without_the_index_is_explained(self):
+        import urllib.error
+        from unittest import mock
+        err = urllib.error.HTTPError("u", 404, "Not Found", None, None)
+        with mock.patch("urllib.request.urlopen", side_effect=err), self.assertRaises(SystemExit) as e:
+            pl.fetch("https://raw.githubusercontent.com/x/y/v2.7.0/" + pl.LOOKUP_JSON)
+        self.assertIn("--ref main", str(e.exception))
+
     def test_fetch_refuses_anything_but_https(self):
         with self.assertRaises(SystemExit):
             pl.fetch("file:///etc/passwd")
