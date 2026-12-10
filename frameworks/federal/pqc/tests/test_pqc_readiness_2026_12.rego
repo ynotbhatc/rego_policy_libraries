@@ -1,5 +1,5 @@
 # Tests for the 2026-12-03 readiness review of pqc.main: the CNSA suite check on the inventory (nss), the
-# required profile, TLS 1.3 (OMB M-26-15 §4), usage of a post-quantum scheme, and OpenSSH names.
+# required profile, TLS 1.3 (OMB M-26-15 Appendix A §4), usage of a post-quantum scheme, and OpenSSH names.
 
 package pqc.readiness_2026_12_test
 
@@ -36,7 +36,7 @@ test_cnsa_2_0_algorithms_pass if {
 		_row("ML-KEM-1024", "key_establishment"), _row("ML-DSA-87", "signature"),
 		_row("AES-256", "symmetric"), _row("AES-256-GCM", "symmetric"),
 		_row("SHA-384", "hashing"), _row("SHA-512", "hashing"),
-		_row("LMS_SHA256_M32_H10", "signature"), _row("XMSSMT-SHA2_20/2_256", "signature"),
+		_row("LMS_SHA256_M32_H10", "signature"), _row("XMSS-SHA2_10_256", "signature"),
 		_row("TLS_AES_256_GCM_SHA384", "symmetric"), _row("SecP384r1MLKEM1024", "key_establishment"),
 	]
 	r := main.compliance_report with input as _with(base, rows)
@@ -93,16 +93,18 @@ test_stated_profiles_have_no_profile_finding if {
 	_hits(main.violations, "profile") == 0 with input as base
 }
 
-# ── TLS 1.3 (OMB M-26-15 §4) ─────────────────────────────────────────────────
+# ── TLS 1.3 (OMB M-26-15 Appendix A §4), profile federal only ────────────────
 
-test_tls_1_3_required_for_federal_and_nss if {
+test_tls_1_3_required_for_federal_only if {
 	every bad in [false, null, "true", 1] {
 		inp := json.patch(federal_base, [{"op": "add", "path": "/pqc/federal/tls_1_3_supported", "value": bad}])
 		v := main.violations with input as inp
 		count(v) == 1
-		_hits(v, "OMB M-26-15 §4: TLS endpoints do not all support TLS 1.3") == 1
+		_hits(v, "OMB M-26-15 Appendix A §4: TLS endpoints do not all support TLS 1.3") == 1
 	}
-	_hits(main.violations, "TLS 1.3") == 1 with input as json.patch(base, [{"op": "remove", "path": "/pqc/federal/tls_1_3_supported"}])
+
+	# the memorandum does not apply to national security systems: the fact is not read under nss
+	_hits(main.violations, "TLS 1.3") == 0 with input as json.patch(base, [{"op": "remove", "path": "/pqc/federal/tls_1_3_supported"}])
 	_hits(main.violations, "TLS 1.3") == 0 with input as general_base
 }
 
