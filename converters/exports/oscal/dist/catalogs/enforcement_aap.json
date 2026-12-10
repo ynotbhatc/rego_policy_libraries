@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "4f87b89e-9b45-51e1-a418-4d7cbc138ea3",
+  "uuid": "dc2047b2-5276-585c-ab84-e7f057d09d2f",
   "metadata": {
    "title": "Rego Policy Libraries — enforcement_aap (AAP job policy — what variables may enter automation)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,23 +85,23 @@
       ],
       "links": [
        {
-        "href": "#01e69c74-3468-5b5c-8303-f1d78d95a649",
+        "href": "#2a0a4555-ad82-5704-a995-8e5aa34f1300",
         "rel": "implementation"
        },
        {
-        "href": "#3fc5b88f-2ced-5936-8a9c-d87b62c99362",
+        "href": "#32cefe0e-6299-5f1c-bc5b-ef40c3be3ac6",
         "rel": "implementation"
        },
        {
-        "href": "#1b1f1a8b-cf4b-564e-b25e-4e202130c3c6",
+        "href": "#0942c0f3-7071-5b28-b27e-4efbad8c0bca",
         "rel": "implementation"
        },
        {
-        "href": "#87aab5c1-4539-5288-b978-8231219b5aec",
+        "href": "#0454264e-fa60-5fdc-9c51-25ff0619d6b6",
         "rel": "implementation"
        },
        {
-        "href": "#db39d9eb-8875-590c-9216-bf40d32d898a",
+        "href": "#b1c9b468-1880-5e61-955f-b4fefd812e96",
         "rel": "implementation"
        }
       ],
@@ -154,23 +154,23 @@
       ],
       "links": [
        {
-        "href": "#01e69c74-3468-5b5c-8303-f1d78d95a649",
+        "href": "#2a0a4555-ad82-5704-a995-8e5aa34f1300",
         "rel": "implementation"
        },
        {
-        "href": "#3fc5b88f-2ced-5936-8a9c-d87b62c99362",
+        "href": "#32cefe0e-6299-5f1c-bc5b-ef40c3be3ac6",
         "rel": "implementation"
        },
        {
-        "href": "#1b1f1a8b-cf4b-564e-b25e-4e202130c3c6",
+        "href": "#0942c0f3-7071-5b28-b27e-4efbad8c0bca",
         "rel": "implementation"
        },
        {
-        "href": "#87aab5c1-4539-5288-b978-8231219b5aec",
+        "href": "#0454264e-fa60-5fdc-9c51-25ff0619d6b6",
         "rel": "implementation"
        },
        {
-        "href": "#db39d9eb-8875-590c-9216-bf40d32d898a",
+        "href": "#b1c9b468-1880-5e61-955f-b4fefd812e96",
         "rel": "implementation"
        }
       ],
@@ -223,23 +223,23 @@
       ],
       "links": [
        {
-        "href": "#01e69c74-3468-5b5c-8303-f1d78d95a649",
+        "href": "#2a0a4555-ad82-5704-a995-8e5aa34f1300",
         "rel": "implementation"
        },
        {
-        "href": "#3fc5b88f-2ced-5936-8a9c-d87b62c99362",
+        "href": "#32cefe0e-6299-5f1c-bc5b-ef40c3be3ac6",
         "rel": "implementation"
        },
        {
-        "href": "#1b1f1a8b-cf4b-564e-b25e-4e202130c3c6",
+        "href": "#0942c0f3-7071-5b28-b27e-4efbad8c0bca",
         "rel": "implementation"
        },
        {
-        "href": "#87aab5c1-4539-5288-b978-8231219b5aec",
+        "href": "#0454264e-fa60-5fdc-9c51-25ff0619d6b6",
         "rel": "implementation"
        },
        {
-        "href": "#db39d9eb-8875-590c-9216-bf40d32d898a",
+        "href": "#b1c9b468-1880-5e61-955f-b4fefd812e96",
         "rel": "implementation"
        }
       ],
@@ -292,23 +292,23 @@
       ],
       "links": [
        {
-        "href": "#01e69c74-3468-5b5c-8303-f1d78d95a649",
+        "href": "#2a0a4555-ad82-5704-a995-8e5aa34f1300",
         "rel": "implementation"
        },
        {
-        "href": "#3fc5b88f-2ced-5936-8a9c-d87b62c99362",
+        "href": "#32cefe0e-6299-5f1c-bc5b-ef40c3be3ac6",
         "rel": "implementation"
        },
        {
-        "href": "#1b1f1a8b-cf4b-564e-b25e-4e202130c3c6",
+        "href": "#0942c0f3-7071-5b28-b27e-4efbad8c0bca",
         "rel": "implementation"
        },
        {
-        "href": "#87aab5c1-4539-5288-b978-8231219b5aec",
+        "href": "#0454264e-fa60-5fdc-9c51-25ff0619d6b6",
         "rel": "implementation"
        },
        {
-        "href": "#db39d9eb-8875-590c-9216-bf40d32d898a",
+        "href": "#b1c9b468-1880-5e61-955f-b4fefd812e96",
         "rel": "implementation"
        }
       ],
@@ -361,19 +361,19 @@
       ],
       "links": [
        {
-        "href": "#01e69c74-3468-5b5c-8303-f1d78d95a649",
+        "href": "#2a0a4555-ad82-5704-a995-8e5aa34f1300",
         "rel": "implementation"
        },
        {
-        "href": "#1b1f1a8b-cf4b-564e-b25e-4e202130c3c6",
+        "href": "#0942c0f3-7071-5b28-b27e-4efbad8c0bca",
         "rel": "implementation"
        },
        {
-        "href": "#87aab5c1-4539-5288-b978-8231219b5aec",
+        "href": "#0454264e-fa60-5fdc-9c51-25ff0619d6b6",
         "rel": "implementation"
        },
        {
-        "href": "#db39d9eb-8875-590c-9216-bf40d32d898a",
+        "href": "#b1c9b468-1880-5e61-955f-b4fefd812e96",
         "rel": "implementation"
        }
       ],
@@ -421,19 +421,19 @@
       ],
       "links": [
        {
-        "href": "#01e69c74-3468-5b5c-8303-f1d78d95a649",
+        "href": "#2a0a4555-ad82-5704-a995-8e5aa34f1300",
         "rel": "implementation"
        },
        {
-        "href": "#1b1f1a8b-cf4b-564e-b25e-4e202130c3c6",
+        "href": "#0942c0f3-7071-5b28-b27e-4efbad8c0bca",
         "rel": "implementation"
        },
        {
-        "href": "#87aab5c1-4539-5288-b978-8231219b5aec",
+        "href": "#0454264e-fa60-5fdc-9c51-25ff0619d6b6",
         "rel": "implementation"
        },
        {
-        "href": "#db39d9eb-8875-590c-9216-bf40d32d898a",
+        "href": "#b1c9b468-1880-5e61-955f-b4fefd812e96",
         "rel": "implementation"
        }
       ],
@@ -481,19 +481,19 @@
       ],
       "links": [
        {
-        "href": "#01e69c74-3468-5b5c-8303-f1d78d95a649",
+        "href": "#2a0a4555-ad82-5704-a995-8e5aa34f1300",
         "rel": "implementation"
        },
        {
-        "href": "#1b1f1a8b-cf4b-564e-b25e-4e202130c3c6",
+        "href": "#0942c0f3-7071-5b28-b27e-4efbad8c0bca",
         "rel": "implementation"
        },
        {
-        "href": "#87aab5c1-4539-5288-b978-8231219b5aec",
+        "href": "#0454264e-fa60-5fdc-9c51-25ff0619d6b6",
         "rel": "implementation"
        },
        {
-        "href": "#db39d9eb-8875-590c-9216-bf40d32d898a",
+        "href": "#b1c9b468-1880-5e61-955f-b4fefd812e96",
         "rel": "implementation"
        }
       ],
@@ -541,11 +541,11 @@
       ],
       "links": [
        {
-        "href": "#01e69c74-3468-5b5c-8303-f1d78d95a649",
+        "href": "#2a0a4555-ad82-5704-a995-8e5aa34f1300",
         "rel": "implementation"
        },
        {
-        "href": "#1b1f1a8b-cf4b-564e-b25e-4e202130c3c6",
+        "href": "#0942c0f3-7071-5b28-b27e-4efbad8c0bca",
         "rel": "implementation"
        }
       ],
@@ -607,7 +607,7 @@
       ],
       "links": [
        {
-        "href": "#1b1f1a8b-cf4b-564e-b25e-4e202130c3c6",
+        "href": "#0942c0f3-7071-5b28-b27e-4efbad8c0bca",
         "rel": "implementation"
        }
       ],
@@ -626,7 +626,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "01e69c74-3468-5b5c-8303-f1d78d95a649",
+     "uuid": "2a0a4555-ad82-5704-a995-8e5aa34f1300",
      "title": "AAP job policy — what variables may enter automation",
      "props": [
       {
@@ -637,13 +637,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/enforcement/aap/extra_vars_control.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/enforcement/aap/extra_vars_control.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "3fc5b88f-2ced-5936-8a9c-d87b62c99362",
+     "uuid": "32cefe0e-6299-5f1c-bc5b-ef40c3be3ac6",
      "title": "AAP job policy — time-of-day windows, change freezes, and maintenance mode",
      "props": [
       {
@@ -654,13 +654,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/enforcement/aap/maintenance_window.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/enforcement/aap/maintenance_window.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "1b1f1a8b-cf4b-564e-b25e-4e202130c3c6",
+     "uuid": "0942c0f3-7071-5b28-b27e-4efbad8c0bca",
      "title": "AAP job policy — naming standards and trusted automation sources",
      "props": [
       {
@@ -671,13 +671,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/enforcement/aap/naming_and_source.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/enforcement/aap/naming_and_source.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "87aab5c1-4539-5288-b978-8231219b5aec",
+     "uuid": "0454264e-fa60-5fdc-9c51-25ff0619d6b6",
      "title": "AAP job policy — who may automate what",
      "props": [
       {
@@ -688,13 +688,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/enforcement/aap/owner_scope.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/enforcement/aap/owner_scope.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "db39d9eb-8875-590c-9216-bf40d32d898a",
+     "uuid": "b1c9b468-1880-5e61-955f-b4fefd812e96",
      "title": "AAP job policy — label-driven gating",
      "props": [
       {
@@ -705,7 +705,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/enforcement/aap/required_labels.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/enforcement/aap/required_labels.rego",
        "media-type": "text/plain"
       }
      ]

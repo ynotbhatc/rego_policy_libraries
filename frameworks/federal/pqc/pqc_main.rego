@@ -18,9 +18,42 @@
 #     quantum-vulnerable public-key algorithms (Tables 2 and 4) deprecated
 #     after 2030 and disallowed after 2035
 #   EO 14412 "Securing the Nation Against Advanced Cryptographic Attacks"
-#     (2026-06-22) + OMB M-26-15: high-value/high-impact federal systems
-#     migrate key establishment to PQC by 2030-12-31 and digital signatures
-#     by 2031-12-31; FAR rule to bind covered contractors to FIPS PQC
+#     (2026-06-22, 91 FR 38483,
+#     https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf)
+#     Sec. 4(b)(ii)-(iii): "transition all HVAs and high impact systems to
+#     use PQC for key establishment by December 31, 2030" and "for digital
+#     signatures by December 31, 2031" (the order names no algorithm);
+#     Sec. 4(b)(iv): "develop and submit ... a plan to accomplish this
+#     directive"; Sec. 6(c): a proposed FAR rule "to require covered
+#     contractors to comply by December 31, 2030, with NIST's FIPS"
+#   OMB M-26-15 "Execution of the Migration to Post-Quantum Cryptography"
+#     (2026-06-24, https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf).
+#     The memorandum body has four numbered sections (1 Overview,
+#     2 Background, 3 Required Agency Actions, 4 Coordination and Support)
+#     and two appendices. The places this module cites, by the memorandum's
+#     own headings:
+#       body 3.C.5 "Making Use of Automation": "Agencies should use
+#         automation when feasible and appropriate to achieve a comprehensive
+#         and continuously updated understanding of their cryptographic
+#         posture."
+#       Appendix A "Technical Implementation Guidance", section 4 "The Role
+#         of TLS 1.3 in PQC Migration": "agencies must support Transport
+#         Layer Security (TLS) protocol version 1.3 or a successor version as
+#         soon as practicable, but not later than January 2, 2030."
+#       Appendix A section 6 "Leveraging Automation for Discovery and
+#         Enforcement": "The foundation of the migration plan is a dynamic,
+#         continuously updated inventory of all cryptographic assets. This
+#         inventory should be created and maintained through automated tools
+#         wherever possible"
+#       Appendix A section 7 "Integrating PQC into a Zero Trust
+#         Architecture", Networks: infrastructure that terminates TLS or
+#         IPsec "must be configured to support PQC-capable key exchanges
+#         that utilize NIST PQC algorithms."
+#   National security systems are outside both documents, so neither is cited
+#     under profile nss: OMB M-26-15 section 1, "This memorandum does not
+#     apply to national security systems."; EO 14412 Sec. 4(b)(i), "review
+#     their inventory of HVAs and high impact systems, excluding National
+#     Security Systems". See the profile table below for what nss evaluates.
 #   NSA CNSA 2.0 (National Security Systems): ML-KEM-1024, ML-DSA-87,
 #     AES-256, SHA-384/512, LMS, XMSS; CNSA 1.0: RSA/DH >= 3072, ECDH/ECDSA
 #     P-384, SHA-384, AES-256 — both lists re-verified 2026-12-03 against
@@ -34,14 +67,37 @@
 #     (NSM-10 goal 2035). The same FAQ: SLH-DSA "is not part of CNSA";
 #     HashML-DSA is not allowed "at the present time"; a hybrid is "CNSA
 #     2.0 compliant" only as the solution NSA identified
-#   Re-verified 2026-12-03 against the documents: IR 8547 final (Tables 2, 4,
-#     8, §3.2, §4.1.3), EO 14412 Sec. 4(b) and 6(c), OMB M-26-15 §4 and §5
+#     Stateful hash-based signatures under CNSA 2.0 are single-tree LMS and
+#     XMSS only: the multi-tree HSS and XMSS^MT of SP 800-208 are not in the
+#     suite, so an HSS or XMSS^MT row is a data.cnsa_suite_algorithms finding
+#     under nss. Checked 2026-12-09 against published descriptions of the
+#     CNSA 2.0 FAQ v2.0 (April 2024) and v2.1 (December 2024):
+#     https://postquantum.com/security-pqc/nsa-cnsa-2-0-faq-v2-1-update/ and
+#     https://www.wolfssl.com/cnsa-2-0-update-part-3-lms-and-xmss-2/, and
+#     against NSA's draft-becker-cnsa2-tls-profile-06 section 3, which lists
+#     "LMS, and XMSS". NSA's own PDFs, FAQ Ver. 2.2 included, could not be
+#     opened on that date (media.defense.gov returned HTTP 403), so Ver. 2.2
+#     was not available to check this point.
+#   Re-verified 2026-12-09 against the documents: IR 8547 final (Tables 2, 4,
+#     8, §3.2, §4.1.3), EO 14412 Sec. 4(b) and 6(c), OMB M-26-15 section 1,
+#     body 3.C.5 and Appendix A sections 4, 6 and 7
+#   NIST CSWP 39-upd1 chapter 5 (cswp39_crypto_agility.rego holds the rows),
+#     the source of the inventory and plan findings outside profile federal:
+#     "Inventory the use of cryptography for data protection across the
+#     organization ..." (row 5-d); "Develop a prioritized list of assets to be
+#     mitigated based on the data collected in the previous steps." (5-h);
+#     "These steps are continuously repeated to mitigate evolving
+#     cryptographic risks ..." (5-k). CSWP 39 is a considerations paper: these
+#     are its recommendations, not requirements.
 #
-# Spine context (public crosswalk, docs/CONTROL_CORRELATION_PATTERN.md):
-# PQC obligations land on the 800-53 cryptographic controls the spine
-# already carries — SC-8, SC-12, SC-13, SC-28, IA-5 — so a PQC assessment
-# here discharges the quantum-readiness dimension of those controls for
-# every framework that inherits them. The ISO 27001 cryptography module's
+# Spine context (crosswalk/pqc_readiness.rego, docs/SPINE.md): this report
+# can be placed in input.reports of the crosswalk as it is. The post-quantum
+# readiness lane then shows, beside each 800-53 control a finding concerns
+# (SC-8, SC-12, SC-13, SC-28, CM-8, RA-3 and others), whether what the control
+# protects is ready, for every framework that inherits the control. It never
+# changes the control's own verdict: SP 800-53 Rev. 5 does not require
+# post-quantum algorithms. This module does not read the crosswalk, and no
+# benchmark result counts towards readiness. The ISO 27001 cryptography module's
 # `quantum_resistance_planned` (frameworks/management/iso27001/) is the
 # shallow self-attestation hook; this module is the deep, algorithm-level
 # assessment behind it.
@@ -68,10 +124,26 @@
 #
 #   profile                      — REQUIRED: "general" | "federal" | "nss"
 #                                  (absent or null is a finding)
-#     general : inventory, algorithm, and agility checks only
-#     federal : + EO 14412 / OMB M-26-15 / NIST IR 8547 timeline checks
-#     nss     : + all federal checks + CNSA 2.0 checks, including the
-#               inventory itself against the CNSA 2.0 and 1.0 algorithm lists
+#     general : inventory, algorithm, and agility checks only (14
+#               controls). Findings cite NIST IR 8547 and NIST CSWP 39;
+#               nothing is labelled EO 14412 or OMB M-26-15, which bind
+#               federal agencies only.
+#     federal : civilian federal systems. + the EO 14412 / OMB M-26-15
+#               checks (federal.*, data.inventory_context, the EO dates in
+#               data.deadline_passed) and data.nist_approved_only (21)
+#     nss     : national security systems. The general set +
+#               data.nist_approved_only + the CNSA checks, including the
+#               inventory itself against the CNSA 2.0 and 1.0 algorithm
+#               lists (20). The EO 14412 / OMB M-26-15 checks are NOT
+#               evaluated: federal.* is not read, data.inventory_context is
+#               out of scope, no finding carries either label and `deadlines`
+#               lists neither document's dates. Both documents exclude
+#               national security systems (quoted under Sources), and no NSS
+#               source this library could read states those five attested
+#               checks for NSS, so they are dropped from this profile rather
+#               than re-cited. Until 2026-12-09 this profile included every
+#               federal check (26 controls).
+#     One more control in any profile when host evidence is supplied.
 #
 #   inventory.*                  — source: CBOM/discovery tooling + program records
 #     complete                     bool — automated cryptographic inventory
@@ -102,7 +174,8 @@
 #                                          # must be the boolean true to count
 #       }, ... ]
 #     Each row is classified quantum_vulnerable | post_quantum | hybrid |
-#     symmetric_or_hash | unrecognised (report: inventory_classification).
+#     hybrid_non_nist | post_quantum_non_nist | symmetric_or_hash |
+#     symmetric_non_nist | unrecognised (report: inventory_classification).
 #
 # What `compliant` means, and what it does not: a quantum-vulnerable row with
 # a recorded migration plan is permitted during the transition (IR 8547
@@ -122,8 +195,8 @@
 #                        not_planned | not_applicable | unrecognised
 #
 #     Optional context on a row (v1.1). Each is checked for type when present;
-#     under the federal and nss profiles a public-key row must state protocol
-#     and criticality, because the EO 14412 dates apply to high-value and
+#     under the federal profile a public-key row must state protocol and
+#     criticality, because the EO 14412 dates apply to high-value and
 #     high-impact systems and cannot be evaluated without them:
 #         "protocol":            "tls" | "ssh" | "ike" | "x509" |
 #                                "code_signing" | "s_mime" | "other"
@@ -161,13 +234,17 @@
 #     library_inventory_maintained bool
 #     vendor_roadmaps_tracked      bool
 #
-#   federal.*                    — profile "federal"/"nss" only; program records
-#     key_establishment_migration_on_track   bool — PQC KEM by 2030-12-31
+#   federal.*                    — profile "federal" only (not read under nss);
+#                                  program records
+#     key_establishment_migration_on_track   bool — PQC key establishment
+#                                            by 2030-12-31
 #     signature_migration_on_track           bool — PQC signatures by 2031-12-31
 #     tls_endpoints_support_pqc_kem          bool — hybrid acceptable
+#                                            (M-26-15 Appendix A §7)
 #     tls_1_3_supported                      bool — TLS 1.3 or successor on
-#                                            every endpoint (M-26-15 §4,
-#                                            not later than 2030-01-02)
+#                                            every endpoint (M-26-15
+#                                            Appendix A §4, not later than
+#                                            2030-01-02)
 #     contractor_fips_pqc_required           bool — FIPS PQC flowed to vendors
 #
 #   nss.*                        — profile "nss" only; program records
@@ -229,7 +306,9 @@ compliant if {
 #               ML-DSA-44/65/87 incl. HashML-DSA (FIPS 204), SLH-DSA
 #               SHA2/SHAKE-128/192/256 s/f incl. HashSLH-DSA (FIPS 205) — there
 #               is no "HashML-KEM", so that spelling is unrecognised — LMS/HSS and XMSS/XMSS^MT
-#               (SP 800-208) — NIST IR 8547 Tables 3 and 5
+#               (SP 800-208) — NIST IR 8547 Tables 3 and 5. All four are
+#               NIST-approved; CNSA 2.0 takes only single-tree LMS and XMSS,
+#               so HSS and XMSS^MT fail the CNSA suite check under nss
 #   pq_pre      pre-standard names of the same schemes: CRYSTALS-KYBER
 #               (Kyber512/768/1024), CRYSTALS-Dilithium (Dilithium2/3/5),
 #               SPHINCS+ — IR 8547 §2.1: FIPS 203/204/205 are "derived from"
@@ -237,14 +316,22 @@ compliant if {
 #               algorithm (round-3 Dilithium is not wire-identical to ML-DSA);
 #               reported in their own count, not a violation
 #   pq_pending  selected for standardisation, FIPS not yet published:
-#               FN-DSA / FALCON (IR 8547 §2.1.1: a FALCON-derived FIPS is under
-#               development; NIST calls it FIPS 206 FN-DSA) and HQC (NIST IR
+#               FN-DSA / FALCON (IR 8547 §2.1.1: "NIST is developing a FIPS
+#               that specifies a digital signature algorithm derived from
+#               FALCON"; the report does not name or number it, "FN-DSA" and
+#               "FIPS 206" are the names NIST uses elsewhere) and HQC (NIST IR
 #               8545, March 2025; IR 8547 §4.1.2: approved once published).
 #               Reported in their own count, not a violation
-#   qv          quantum-vulnerable public-key (Shor): RSA (incl. RSASSA-PSS,
-#               RSAES-OAEP, rsaEncryption), DSA, ECDSA, EdDSA/Ed25519/Ed448,
-#               finite-field DH/FFDHE/MODP (incl. OpenSSH "diffie-hellman-*"), ECDH, MQV/ECMQV, X25519/X448,
-#               ElGamal, ECIES and the named curves — IR 8547 Tables 2 and 4
+#   qv          quantum-vulnerable public-key (Shor). The families NIST lists
+#               in IR 8547 Tables 2 and 4: ECDSA, EdDSA (Ed25519/Ed448) and
+#               RSA signatures (incl. RSASSA-PSS); finite-field DH and MQV
+#               (FFDHE/MODP, incl. OpenSSH "diffie-hellman-*"), elliptic-curve
+#               DH and MQV (ECDH, ECMQV), and RSA key establishment
+#               (RSAES-OAEP, rsaEncryption). The rest are not named in IR 8547
+#               and are classified by this library as vulnerable to Shor's
+#               algorithm, because each rests on integer factorisation or a
+#               discrete logarithm: DSA, X25519/X448, ElGamal, ECIES, and
+#               ECDH/ECDSA on curves outside SP 800-186 (Brainpool, secp256k1)
 #   sym         AES-128/192/256, Ascon-AEAD128 — IR 8547 §4.1.3 / Tables 6–7:
 #               ≥128-bit approved symmetric primitives meet Category 1+
 #   hash        SHA-256, SHA-512/256, SHA-384, SHA-512, SHA3-256/384/512,
@@ -270,7 +357,9 @@ compliant if {
 #
 # UNRECOGNISED means the classifier cannot tell what the name is (a typo, an
 # annotation glued on, a scheme outside this vocabulary such as Classic
-# McEliece or FrodoKEM): a finding in every profile.
+# McEliece or FrodoKEM, or a Diffie-Hellman group number the IANA IKEv2 registry
+# does not assign to a MODP, ECP, Brainpool or Curve25519/448 group): a finding
+# in every profile.
 #
 # "Not NIST-approved" (token classes pq_pre, pq_pending, pq_non_nist,
 # sym_non_nist) is NOT the same as unrecognised and is profile-dependent:
@@ -446,6 +535,7 @@ _recognised(alg) if {
 	n != ""
 	regex.replace(n, _token_re, "") == ""
 	count(_classes(alg) - {"neutral"}) > 0
+	not _unknown_dh_group(alg)
 }
 
 # One class per asset: quantum_vulnerable | post_quantum | hybrid |
@@ -511,8 +601,40 @@ _ffc_min := 2048
 
 _ecc_min := 224
 
-# Oakley/MODP group number → modulus bits (RFC 2409 §6, RFC 3526).
-_dh_group_bits := {"1": 768, "2": 1024, "5": 1536, "14": 2048, "15": 3072, "16": 4096, "17": 6144, "18": 8192}
+# A Diffie-Hellman name that carries a group number, not a modulus size: "DH-group14", OpenSSH
+# "diffie-hellman-group14-sha256", and the short form "DH14" (one or two digits; no finite-field modulus is
+# under 100 bits, so a number below 100 after DH is a group number). The numbers are the IANA "Transform Type 4 -
+# Key Exchange Method Transform IDs" registry of IKEv2
+# (https://www.iana.org/assignments/ikev2-parameters/ikev2-parameters.xhtml#ikev2-parameters-8, read 2026-12-09):
+#   MODP groups (RFC 7296, RFC 3526, RFC 5114): 1 = 768-bit, 2 = 1024-bit, 5 = 1536-bit, 14 = 2048-bit,
+#     15 = 3072-bit, 16 = 4096-bit, 17 = 6144-bit, 18 = 8192-bit, 22 = 1024-bit with 160-bit subgroup,
+#     23 and 24 = 2048-bit with 224- and 256-bit subgroups
+#   elliptic-curve groups: 19, 20, 21 = 256-, 384-, 521-bit random ECP (RFC 5903); 25, 26 = 192-, 224-bit random
+#     ECP (RFC 5114); 27 to 30 = brainpoolP224r1, P256r1, P384r1, P512r1 (RFC 6954); 31 = Curve25519,
+#     32 = Curve448 (RFC 8031)
+# Any other number (unassigned, reserved, GOST 33 and 34, ML-KEM 35 to 37, which are not Diffie-Hellman groups)
+# makes the name UNRECOGNISED: it is reported, never sized and never passed.
+_dh_group_modp_bits := {"1": 768, "2": 1024, "5": 1536, "14": 2048, "15": 3072, "16": 4096, "17": 6144, "18": 8192, "22": 1024, "23": 2048, "24": 2048}
+
+_dh_group_ecc_bits := {"19": 256, "20": 384, "21": 521, "25": 192, "26": 224, "27": 224, "28": 256, "29": 384, "30": 512, "31": 255, "32": 448}
+
+_dh_prefix := `(?:DIFFIEHELLMAN|(?:FF)?DHE?)`
+
+# The group number of a Diffie-Hellman token, as a string: the digits after GROUP, or one or two digits directly
+# after the name. Undefined for a token that carries a modulus size (DH-2048, ffdhe3072) or no number.
+_dh_group(tok) := regex.find_all_string_submatch_n(sprintf(`^%sGROUP(\d+)$`, [_dh_prefix]), tok, 1)[0][1]
+
+_dh_group(tok) := regex.find_all_string_submatch_n(sprintf(`^%s(\d{1,2})$`, [_dh_prefix]), tok, 1)[0][1]
+
+_dh_group_known(g) if _dh_group_modp_bits[g]
+
+_dh_group_known(g) if _dh_group_ecc_bits[g]
+
+_unknown_dh_group(alg) if {
+	some tok in regex.find_n(_token_re, _norm(alg), -1)
+	g := _dh_group(tok)
+	not _dh_group_known(g)
+}
 
 _num(pat, tok) := to_number(regex.find_all_string_submatch_n(pat, tok, 1)[0][1])
 
@@ -520,12 +642,11 @@ _tok_size(tok) := {"family": "IFC", "bits": _num(`^RSA(?:SSA|ES)?(\d+)$`, tok)} 
 
 _tok_size(tok) := {"family": "FFC", "bits": _num(`^DSA(\d+)$`, tok)} if regex.match(`^DSA\d+$`, tok)
 
-_tok_size(tok) := {"family": "FFC", "bits": _num(`^(?:DIFFIEHELLMAN|(?:FF)?DHE?)(\d+)$`, tok)} if regex.match(`^(?:DIFFIEHELLMAN|(?:FF)?DHE?)\d+$`, tok)
+_tok_size(tok) := {"family": "FFC", "bits": _num(`^(?:DIFFIEHELLMAN|(?:FF)?DHE?)(\d{3,})$`, tok)} if regex.match(`^(?:DIFFIEHELLMAN|(?:FF)?DHE?)\d{3,}$`, tok)
 
-_tok_size(tok) := {"family": "FFC", "bits": _dh_group_bits[g]} if {
-	regex.match(`^(?:DIFFIEHELLMAN|(?:FF)?DHE?)GROUP\d+$`, tok)
-	g := regex.find_all_string_submatch_n(`^(?:DIFFIEHELLMAN|(?:FF)?DHE?)GROUP(\d+)$`, tok, 1)[0][1]
-}
+_tok_size(tok) := {"family": "FFC", "bits": _dh_group_modp_bits[_dh_group(tok)]}
+
+_tok_size(tok) := {"family": "ECC", "bits": _dh_group_ecc_bits[_dh_group(tok)]}
 
 _tok_size(tok) := {"family": "FFC", "bits": _num(`^MODP(\d+)$`, tok)} if regex.match(`^MODP\d+$`, tok)
 
@@ -582,13 +703,18 @@ _has_class(alg, cls) if {
 	cls in _classes(alg)
 }
 
-# Profile gates — federal checks apply to "federal" and "nss";
-# CNSA 2.0 checks apply to "nss" only. The profile must be stated: an absent
+# Profile gates. The EO 14412 / OMB M-26-15 checks apply to "federal" only
+# (_eo_omb_profile): both documents exclude national security systems. The
+# NIST-approved-only control and the required assessment date apply to
+# "federal" and "nss" (_federal_profile). CNSA checks apply to "nss" only.
+# The profile must be stated: an absent
 # or null profile is a finding (the report still shows the general set, which
 # is all that could be evaluated), and so is an unrecognized one, so neither a
 # missing field nor a typo like "NSS" can silently skip the federal/CNSA
 # sections.
 _federal_profile if input.pqc.profile in {"federal", "nss"}
+
+_eo_omb_profile if input.pqc.profile == "federal"
 
 _nss_profile if input.pqc.profile == "nss"
 
@@ -624,16 +750,36 @@ _findings contains {"control": "data.input_contract_and_inventory_evidence", "ms
 # per control rather than per message.
 violations := {f.msg | some f in _findings}
 
-# ── Inventory & prioritization (OMB M-26-15) ─────────────────────────────────
+# ── Inventory & prioritization ───────────────────────────────────────────────
+#
+# The three inventory and plan findings are labelled by profile. Under "federal" they cite OMB M-26-15 and
+# EO 14412. Everywhere else (general, nss, and a profile that is absent or not recognised) they cite NIST CSWP 39
+# chapter 5, whose sentences are quoted in the header: neither federal document binds an organisation outside the
+# civilian federal government, and both exclude national security systems. Automation of the inventory is a
+# recommendation in both sources ("should"), so no profile reports the lack of it as a failed requirement.
 
 _findings contains {"control": "inventory.complete", "msg": msg} if {
 	not input.pqc.inventory.complete == true
-	msg := "PQC OMB M-26-15: Automated cryptographic inventory (systems, protocols, libraries, certificates) is not complete"
+	_eo_omb_profile
+	msg := "PQC OMB M-26-15 Appendix A §6: Cryptographic inventory (systems, protocols, libraries, certificates) is not complete — the memorandum calls a continuously updated inventory of all cryptographic assets the foundation of the migration plan and says it should be created and maintained through automated tools wherever possible"
+}
+
+_findings contains {"control": "inventory.complete", "msg": msg} if {
+	not input.pqc.inventory.complete == true
+	not _eo_omb_profile
+	msg := "PQC NIST CSWP 39 §5: Cryptographic inventory (systems, protocols, libraries, certificates) is not complete — the paper's strategic plan starts from an inventory of the use of cryptography across the organization"
 }
 
 _findings contains {"control": "inventory.refreshed_within_year", "msg": msg} if {
 	not input.pqc.inventory.refreshed_within_year == true
-	msg := "PQC OMB M-26-15 §5 (continuously updated inventory): Cryptographic inventory has not been refreshed within the last year — the memorandum asks for a continuously updated inventory; one year is the outer limit this module accepts"
+	_eo_omb_profile
+	msg := "PQC OMB M-26-15 §3.C.5 and Appendix A §6 (continuously updated inventory): Cryptographic inventory has not been refreshed within the last year — the memorandum asks for a continuously updated inventory; one year is the outer limit this module accepts"
+}
+
+_findings contains {"control": "inventory.refreshed_within_year", "msg": msg} if {
+	not input.pqc.inventory.refreshed_within_year == true
+	not _eo_omb_profile
+	msg := "PQC NIST CSWP 39 §5 (steps continuously repeated): Cryptographic inventory has not been refreshed within the last year — the paper has the inventory steps continuously repeated; one year is the outer limit this module accepts"
 }
 
 _findings contains {"control": "inventory.hndl_data_identified", "msg": msg} if {
@@ -643,7 +789,14 @@ _findings contains {"control": "inventory.hndl_data_identified", "msg": msg} if 
 
 _findings contains {"control": "inventory.migration_plan_exists", "msg": msg} if {
 	not input.pqc.inventory.migration_plan_exists == true
-	msg := "PQC EO 14412: No prioritized, milestoned PQC migration plan exists"
+	_eo_omb_profile
+	msg := "PQC EO 14412 Sec. 4(b)(iv) / OMB M-26-15 §3.B: No prioritized, milestoned PQC migration plan exists"
+}
+
+_findings contains {"control": "inventory.migration_plan_exists", "msg": msg} if {
+	not input.pqc.inventory.migration_plan_exists == true
+	not _eo_omb_profile
+	msg := "PQC NIST CSWP 39 §5: No prioritized, milestoned PQC migration plan exists — the paper's strategic plan asks for a prioritized list of assets to be mitigated and an implementation strategy"
 }
 
 # ── Algorithm usage (NIST IR 8547 / FIPS 203-205) — data-driven ─────────────
@@ -656,9 +809,10 @@ _findings contains {"control": "inventory.migration_plan_exists", "msg": msg} if
 #   empty array        → no cryptographic asset assessed. An explicitly empty
 #     inventory is never accepted: this module's own inventory.complete fact
 #     asserts the inventory covers systems, protocols, libraries and
-#     certificates; EO 14412 / OMB M-26-15 require that inventory; NIST CSWP
-#     39 §5 ("Inventory the use of cryptography ... across the organization")
-#     makes it the first data step. Any system in scope of a PQC assessment
+#     certificates; OMB M-26-15 (Appendix A §6) makes that inventory the
+#     foundation of a federal agency's migration plan; NIST CSWP 39 §5
+#     ("Inventory the use of cryptography ... across the organization")
+#     makes it the first data step for any organisation. Any system in scope of a PQC assessment
 #     uses public-key cryptography somewhere (TLS, SSH, code signing), so an
 #     empty list means the collection did not happen. A scope that genuinely
 #     uses no cryptography is out of scope for this assessment, not compliant.
@@ -739,7 +893,7 @@ _findings contains {"control": "data.unrecognised_algorithm", "msg": msg} if {
 	_valid_item(item)
 	_asset_class(item.algorithm) == "unrecognised"
 	msg := sprintf(
-		"PQC Unrecognised algorithm: asset '%s' uses '%s', which is not in the NIST vocabulary this module assesses (FIPS 203/204/205, SP 800-208, NIST IR 8547 Tables 2–8) — it was NOT classified as quantum-vulnerable or post-quantum; correct the name or classify the asset manually",
+		"PQC Unrecognised algorithm: asset '%s' uses '%s', which is not in the vocabulary this module assesses (FIPS 203/204/205, SP 800-208, NIST IR 8547 Tables 2–8, and the public-key algorithms this library classifies as vulnerable to Shor's algorithm) — it was NOT classified as quantum-vulnerable or post-quantum; correct the name or classify the asset manually",
 		[item.asset, item.algorithm],
 	)
 }
@@ -849,36 +1003,41 @@ _findings contains {"control": "agility.vendor_roadmaps_tracked", "msg": msg} if
 	msg := "PQC Crypto-Agility: Vendor PQC roadmaps and FIPS 140-3 PQC validation status are not tracked"
 }
 
-# ── Federal timeline (EO 14412 / OMB M-26-15) — profile federal or nss ──────
+# ── Federal timeline (EO 14412 / OMB M-26-15) — profile federal only ────────
+#
+# Not evaluated under nss: OMB M-26-15 "does not apply to national security systems" and EO 14412 Sec. 4(b)(i)
+# excludes them (both quoted in the header). The order names no algorithm ("use PQC for key establishment",
+# "use PQC for digital signatures"), so the messages give the FIPS algorithms as examples only.
 
 _findings contains {"control": "federal.key_establishment_migration_on_track", "msg": msg} if {
-	_federal_profile
+	_eo_omb_profile
 	not input.pqc.federal.key_establishment_migration_on_track == true
-	msg := "PQC EO 14412: Key-establishment migration to ML-KEM (FIPS 203) for high-value/high-impact systems is not on track for 2030-12-31"
+	msg := "PQC EO 14412 Sec. 4(b)(ii): Migration of high-value/high-impact systems to PQC key establishment (for example ML-KEM, FIPS 203) is not on track for 2030-12-31"
 }
 
 _findings contains {"control": "federal.signature_migration_on_track", "msg": msg} if {
-	_federal_profile
+	_eo_omb_profile
 	not input.pqc.federal.signature_migration_on_track == true
-	msg := "PQC EO 14412: Digital-signature migration to ML-DSA/SLH-DSA (FIPS 204/205) for high-value/high-impact systems is not on track for 2031-12-31"
+	msg := "PQC EO 14412 Sec. 4(b)(iii): Migration of high-value/high-impact systems to PQC digital signatures (for example ML-DSA or SLH-DSA, FIPS 204/205) is not on track for 2031-12-31"
 }
 
 _findings contains {"control": "federal.tls_endpoints_support_pqc_kem", "msg": msg} if {
-	_federal_profile
+	_eo_omb_profile
 	not input.pqc.federal.tls_endpoints_support_pqc_kem == true
-	msg := "PQC OMB M-26-15: TLS endpoints do not support PQC key establishment (hybrid ML-KEM groups acceptable)"
+	msg := "PQC OMB M-26-15 Appendix A §7: TLS endpoints do not support PQC key establishment (hybrid ML-KEM groups acceptable)"
 }
 
-# OMB M-26-15 §4: "agencies must support Transport Layer Security (TLS) protocol version 1.3 or a successor
-# version as soon as practicable, but not later than January 2, 2030."
+# OMB M-26-15 Appendix A §4 ("The Role of TLS 1.3 in PQC Migration"): "agencies must support Transport Layer
+# Security (TLS) protocol version 1.3 or a successor version as soon as practicable, but not later than
+# January 2, 2030." (The memorandum body's own section 4 is "Coordination and Support".)
 _findings contains {"control": "federal.tls_1_3_supported", "msg": msg} if {
-	_federal_profile
+	_eo_omb_profile
 	not input.pqc.federal.tls_1_3_supported == true
-	msg := "PQC OMB M-26-15 §4: TLS endpoints do not all support TLS 1.3 or a successor version (required as soon as practicable, not later than 2030-01-02)"
+	msg := "PQC OMB M-26-15 Appendix A §4: TLS endpoints do not all support TLS 1.3 or a successor version (required as soon as practicable, not later than 2030-01-02)"
 }
 
 _findings contains {"control": "federal.contractor_fips_pqc_required", "msg": msg} if {
-	_federal_profile
+	_eo_omb_profile
 	not input.pqc.federal.contractor_fips_pqc_required == true
 	msg := "PQC EO 14412 Sec. 6(c): FIPS PQC requirements are not flowed down to covered contractors and vendors (the order directs a proposed FAR rule requiring covered contractors to comply by 2030-12-31)"
 }
@@ -919,8 +1078,9 @@ _findings contains {"control": "nss.symmetric_cnsa_compliant", "msg": msg} if {
 #     P-384; SHA-384; DH, RSA key establishment and RSA signatures with a minimum 3072-bit modulus. The
 #     advisory's inventory step names what is outside both suites: "DSA, elliptic curves other than P-384
 #     or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups".
-# The same CNSA 2.0 list is in NSA's draft-becker-cnsa2-tls-profile-06 §3; draft-jenkins-cnsa2-pkix-profile-08
-# §4 adds "HashML-DSA is not permitted".
+# The same CNSA 2.0 list is in NSA's draft-becker-cnsa2-tls-profile-06 §3 ("SHA-384, SHA-512, AES-256, LMS, and
+# XMSS", read 2026-12-09); draft-jenkins-cnsa2-pkix-profile-08 §4 adds "HashML-DSA is not permitted".
+# LMS and XMSS here are the single-tree schemes: HSS and XMSS^MT are reported (see _cnsa_token).
 # Every algorithm a row names must be in one of the two suites. A size, curve or parameter set the name does
 # not carry (RSA, ECDSA, ML-KEM, AES) cannot be confirmed and is reported the same way. A classical CNSA 1.0
 # row still needs its migration plan (finding above); this control only says whether the algorithm is one
@@ -928,7 +1088,13 @@ _findings contains {"control": "nss.symmetric_cnsa_compliant", "msg": msg} if {
 # is the solution NSA identified (FAQ Ver. 2.2, "Hybrids and composites") is not judged here.
 _cnsa_token(tok) if regex.match(`^(?:MLKEM1024|MLDSA87|AES256|SHA384|SHA512|SHA2384|SHA2512)$`, tok)
 
-_cnsa_token(tok) if regex.match(`^(?:LMOTS|HSS|LMS|XMSS)`, tok)
+# Stateful hash-based signatures: single-tree LMS (with its LM-OTS one-time scheme) and XMSS only. The multi-tree
+# HSS and XMSS^MT of SP 800-208 are not CNSA 2.0 (sources and what could not be opened: see the header), so
+# their tokens are not CNSA tokens and the row is reported.
+_cnsa_token(tok) if {
+	regex.match(`^(?:LMOTS|LMS|XMSS)`, tok)
+	not regex.match(`^XMSSMT`, tok)
+}
 
 # CNSA 1.0 by size: RSA and finite-field DH at 3072 bits or more.
 _cnsa_token(tok) if {
@@ -941,6 +1107,9 @@ _cnsa_token(tok) if {
 
 # CNSA 1.0 curves: P-384, and P-521 as the advisory accepts it.
 _cnsa_curve(tok) if regex.match(`^(?:SECP(?:384|521)R1|(?:NIST)?P(?:384|521)|ECP(?:384|521))$`, tok)
+
+# IKE groups 20 and 21 are the 384- and 521-bit random ECP groups (IANA registry, see _dh_group above).
+_cnsa_curve(tok) if _dh_group(tok) in {"20", "21"}
 
 _cnsa_token(tok) if _cnsa_curve(tok)
 
@@ -969,7 +1138,7 @@ _findings contains {"control": "data.cnsa_suite_algorithms", "msg": msg} if {
 	outside := _outside_cnsa(item.algorithm)
 	count(outside) > 0
 	msg := sprintf(
-		"PQC CNSA (CNSS Policy 15): Asset '%s' uses '%s'; %s is in neither CNSA 2.0 (ML-KEM-1024, ML-DSA-87, AES-256, SHA-384, SHA-512, LMS, XMSS) nor CNSA 1.0 (RSA and DH of 3072 bits or more, ECDH and ECDSA on P-384), or does not state the size, curve or parameter set that would show it is",
+		"PQC CNSA (CNSS Policy 15): Asset '%s' uses '%s'; %s is in neither CNSA 2.0 (ML-KEM-1024, ML-DSA-87, AES-256, SHA-384, SHA-512, single-tree LMS and XMSS) nor CNSA 1.0 (RSA and DH of 3072 bits or more, ECDH and ECDSA on P-384), or does not state the size, curve or parameter set that would show it is",
 		[item.asset, item.algorithm, concat(", ", sort(outside))],
 	)
 }
@@ -1018,11 +1187,11 @@ _findings contains {"control": "data.input_contract_and_inventory_evidence", "ms
 	msg := sprintf("PQC Input Contract: evidence invalid — crypto_inventory[%v].data_lifetime_years is negative", [i])
 }
 
-# Federal and NSS: the EO 14412 dates fall on high-value and high-impact systems, key establishment first.
+# Federal only: the EO 14412 dates fall on high-value and high-impact systems, key establishment first.
 # A public-key row that does not say what protocol it serves and how critical its system is cannot be
-# placed against those dates, so it is reported.
+# placed against those dates, so it is reported. Not evaluated under nss, where those dates do not apply.
 _findings contains {"control": "data.inventory_context", "msg": msg} if {
-	_federal_profile
+	_eo_omb_profile
 	some item in _public_key_rows
 	missing := [field | some field in ["protocol", "criticality"]; object.get(item, field, null) == null]
 	count(missing) > 0
@@ -1085,11 +1254,11 @@ _findings contains {"control": "data.deadline_passed", "msg": msg} if {
 }
 
 # EO 14412 / OMB M-26-15: high-value and high-impact systems, key establishment by 2030-12-31 and digital
-# signatures by 2031-12-31.
+# signatures by 2031-12-31. Profile federal only.
 _federal_deadline := {"key_establishment": "2030-12-31", "signature": "2031-12-31"}
 
 _findings contains {"control": "data.deadline_passed", "msg": msg} if {
-	_federal_profile
+	_eo_omb_profile
 	some item in _valid_rows
 	_is_vulnerable(item.algorithm)
 	_critical(item)
@@ -1125,9 +1294,10 @@ _deadline_table := [
 
 _deadline_applies(d) if d.applies_to == "all"
 
+# The EO 14412 / OMB M-26-15 dates are listed for profile federal only.
 _deadline_applies(d) if {
 	d.applies_to == "federal"
-	_federal_profile
+	_eo_omb_profile
 }
 
 _deadline_applies(d) if {
@@ -1190,18 +1360,19 @@ _migration_priority := {
 	"tier_1_assets": _priority_assets(1),
 }
 
-# Measured TLS key establishment: rows the collector filed with protocol "tls". Under federal and nss a
+# Measured TLS key establishment: rows the collector filed with protocol "tls". Under federal a
 # classical result from a probe that offered a post-quantum group is evidence against the endpoint,
-# whatever federal.tls_endpoints_support_pqc_kem attests.
+# whatever federal.tls_endpoints_support_pqc_kem attests. (Under nss the same row is already a
+# data.cnsa_suite_algorithms finding unless it is in a CNSA suite.)
 _tls_rows := [item | some item in _valid_rows; item.protocol == "tls"; item.usage == "key_establishment"]
 
 _findings contains {"control": "federal.tls_endpoints_support_pqc_kem", "msg": msg} if {
-	_federal_profile
+	_eo_omb_profile
 	some item in _tls_rows
 	_is_vulnerable(item.algorithm)
 	item.client_offered_pqc == true
 	msg := sprintf(
-		"PQC OMB M-26-15: measured — TLS endpoint '%s' negotiated the classical group '%s' with a client that offered a post-quantum group",
+		"PQC OMB M-26-15 Appendix A §7: measured — TLS endpoint '%s' negotiated the classical group '%s' with a client that offered a post-quantum group",
 		[item.asset, item.algorithm],
 	)
 }
@@ -1386,8 +1557,10 @@ _profile := _profile_raw if _profile_raw != null
 
 # Controls evaluated for the active profile. general: 7 attested booleans +
 # 7 data-driven controls = 14; federal: + 5 federal booleans, the
-# NIST-approved-only control and the inventory-context control = 21; nss:
-# + 4 CNSA booleans + the CNSA suite algorithm control = 26. One more in any
+# inventory-context control and the NIST-approved-only control = 21; nss:
+# the general 14 + the NIST-approved-only control + 4 CNSA booleans + the
+# CNSA suite algorithm control = 20 (the six EO 14412 / OMB M-26-15 controls
+# are not evaluated for a national security system). One more in any
 # profile when host evidence is supplied.
 _base_controls := {
 	"inventory.complete", "inventory.refreshed_within_year",
@@ -1400,11 +1573,13 @@ _base_controls := {
 	"data.deadline_passed",
 }
 
-_federal_control_ids := {
+_eo_omb_control_ids := {
 	"federal.key_establishment_migration_on_track", "federal.signature_migration_on_track",
 	"federal.tls_endpoints_support_pqc_kem", "federal.contractor_fips_pqc_required",
-	"federal.tls_1_3_supported", "data.nist_approved_only", "data.inventory_context",
+	"federal.tls_1_3_supported", "data.inventory_context",
 }
+
+_federal_control_ids := {"data.nist_approved_only"}
 
 _nss_control_ids := {
 	"nss.sw_fw_signing_cnsa", "nss.acquisitions_require_cnsa",
@@ -1416,6 +1591,10 @@ default _federal_set := set()
 
 _federal_set := _federal_control_ids if _federal_profile
 
+default _eo_omb_set := set()
+
+_eo_omb_set := _eo_omb_control_ids if _eo_omb_profile
+
 default _nss_set := set()
 
 _nss_set := _nss_control_ids if _nss_profile
@@ -1426,7 +1605,7 @@ default _host_set := set()
 
 _host_set := {"host.pqc_not_disabled"} if _host_supplied
 
-_controls := ((_base_controls | _federal_set) | _nss_set) | _host_set
+_controls := (((_base_controls | _federal_set) | _eo_omb_set) | _nss_set) | _host_set
 
 _controls_evaluated := count(_controls)
 
@@ -1448,6 +1627,8 @@ _failed_controls := count(_failed_control_ids & _controls)
 
 compliance_report := {
 	"framework": "Post-Quantum Cryptography Readiness",
+	# the name crosswalk/pqc_readiness.rego recognises this report by in input.reports
+	"benchmark": "Post-Quantum Cryptography Readiness",
 	"version": "1.1",
 	"sources": [
 		"FIPS 203/204/205 (Aug 2024)",
@@ -1466,6 +1647,7 @@ compliance_report := {
 	"total_controls": _controls_evaluated,
 	"failed_controls": _failed_controls,
 	"failed_control_ids": sort([c | some c in (_failed_control_ids & _controls)]),
+	"evaluated_control_ids": sort([c | some c in _controls]),
 	"inventory_assets_total": _inventory_total,
 	"inventory_assets_pqc": count(_pqc_assets),
 	"inventory_assets_quantum_vulnerable": count(_vulnerable_assets),

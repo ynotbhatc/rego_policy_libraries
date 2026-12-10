@@ -9,9 +9,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added — one cryptographic inventory reported against PCI DSS 12.3.3, DORA and 23 NYCRR Part 500
-**Stricter for `pci_dss.main`, `dora.main` and `ny_dfs.main`: each now needs the cryptographic inventory evidence
-under `input.pqc`, and fails closed without it.** The evidence is the PQC readiness module's input, so a deployment
-that already runs `pqc.main` sends the same document. Mapping, sources and limits:
+**Stricter for `pci_dss.main`, `dora.main` and `ny_dfs.main`: a PCI DSS, DORA or 23 NYCRR Part 500 assessment that
+does not supply the PQC cryptographic inventory under `input.pqc` now fails the new checks as evidence missing.**
+This is intended: each provision requires the inventory, so its absence is a finding. Collectors for the three
+frameworks must send `input.pqc` (the PQC readiness module's document, plus `inventory.reviewed_date`); a
+deployment that already runs `pqc.main` sends the same document. Mapping, sources and limits:
 [`frameworks/federal/pqc/README.md`](frameworks/federal/pqc/README.md).
 - **Evidence.** `input.pqc.crypto_inventory` (a non-empty list, every row stating `asset`, `algorithm` and `usage`),
   `input.pqc.inventory.reviewed_date` (new, `YYYY-MM-DD`) not more than 12 calendar months before
@@ -23,7 +25,7 @@ that already runs `pqc.main` sends the same document. Mapping, sources and limit
   (`inventory`, `date_within_12m`) so the main report tells evidence missing from a present, failing fact.
 - **DORA (`dora.crypto_inventory`, new, aggregated by `dora.main`).** Three evidence checks: Regulation (EU)
   2022/2554 Art.8(4) and 8(6); Art.9(4)(d) with Delegated Regulation (EU) 2024/1774 Art.6(1)-(3) and
-  Art.7(1)-(2); Delegated Regulation Art.6(4) with Regulation Art.7. `total_controls` on empty input 300 → 303.
+  Art.7(1)-(2); Delegated Regulation Art.6(4) with Regulation Art.7. `total_controls` on empty input grows by 3.
   The attested Level-1 checks and RTS rows are unchanged.
 - **23 NYCRR Part 500 (`ny_dfs.main`).** Two evidence checks, under 500.13(a) and 500.15(a). `total_controls`
   45 → 47.
@@ -33,6 +35,158 @@ that already runs `pqc.main` sends the same document. Mapping, sources and limit
   `tests/pqc_regulation_evidence/` runs all four modules on the same inputs and requires the same answer.
 - **CISA automated cryptography discovery and inventory strategy (August 2024).** A table in the PQC README of
   what the module's input covers of the nine OMB M-23-02 inventory data items. Documentation only, no rule.
+
+### Added — find a policy by standard or version, download one set, list the gaps
+- `scripts/policy_lookup.py`: `find` (standard, version, platform, publisher or key), `show`, `get` (copies or
+  downloads only the files one framework key needs, as a directory or a `.tar.gz`), `gaps`. `find`, `show`, `get`
+  and `gaps` need only Python; the script also works on its own without a clone, reading the index and the files
+  from GitHub at a tag or `main`.
+- `docs/lookup.json` and `docs/LOOKUP.md` (generated): one row per framework key with its standard, version,
+  publisher, entrypoints, coverage label, sample input and download paths. A row's paths include every module and
+  data file its modules read from elsewhere in the library; `make check-generated` fails when the index is stale
+  or when a row's set does not compile on its own.
+- Gaps are generated from the same index: keys not yet run on real evidence, keys with incomplete evidence, keys
+  with no sample input, modules that do not state their version, keys with no `<key>.main` entrypoint.
+- README: a "Find a policy" section ahead of the quick start.
+
+### Fixed — PQC Readiness (`pqc.main`): citations checked against the sources, and what applies to national security systems (2026-12-09)
+From an audit that read every citation of the module against the published document. Sources read: EO 14412
+(91 FR 38483), OMB M-26-15, NIST IR 8547 (final), NIST CSWP 39-upd1, NIST CSWP 48 ipd, NSA's
+draft-becker-cnsa2-tls-profile-06 and the IANA IKEv2 registry. NSA's own PDFs (advisory PP-26-4956, CNSA 2.0 FAQ)
+returned HTTP 403 and were not read. **Behaviour changes; control count under `nss` changes (26 → 20; general 14 and
+federal 21 are unchanged).**
+- **`nss` no longer cites EO 14412 or OMB M-26-15.** OMB M-26-15 section 1: "This memorandum does not apply to
+  national security systems." EO 14412 Sec. 4(b)(i): "review their inventory of HVAs and high impact systems,
+  excluding National Security Systems". Under `nss` the five `federal.*` facts are not read,
+  `data.inventory_context` is out of scope, the EO dates no longer fire `data.deadline_passed`, and `deadlines`
+  lists neither document's dates. The checks are dropped from the profile, not re-cited: no NSS source that could
+  be read states them. `data.nist_approved_only`, the four `nss.*` facts and `data.cnsa_suite_algorithms` stay.
+  **Rollout:** an `nss` consumer sees fewer controls and can stop sending `federal.*`; a civilian federal system
+  that was assessed as `nss` to get both sets must be assessed as `federal`.
+- **Multi-tree HSS and XMSS^MT fail the CNSA suite check** (`data.cnsa_suite_algorithms`, `nss`). CNSA 2.0 takes
+  single-tree LMS and XMSS only; any name starting `HSS` or `XMSSMT` passed. Checked against published descriptions
+  of the CNSA 2.0 FAQ v2.0 and v2.1 and against NSA's TLS profile draft; FAQ Ver. 2.2 could not be opened. Both
+  remain NIST-approved post-quantum schemes (SP 800-208) in the other profiles. **Stricter under `nss`.**
+- **OMB M-26-15 locators.** The memorandum body has four sections and no "§5"; its "§4" is "Coordination and
+  Support". TLS 1.3 by 2030-01-02 is Appendix A §4; the continuously updated inventory is body §3.C.5 and
+  Appendix A §6; PQC-capable key exchange on TLS terminators is Appendix A §7. Messages, header and tests now say
+  so, and the header quotes the memorandum's headings and sentences.
+- **Outside profile `federal`, the inventory and plan findings cite NIST CSWP 39 chapter 5**, not OMB M-26-15 or
+  EO 14412, which bind federal agencies only (this applies to `general`, `nss` and an absent or unrecognised
+  profile). "Automated cryptographic inventory ... is not complete" is now "Cryptographic inventory ... is not
+  complete": both sources recommend automation ("should"), neither requires it. **Message texts change**; a
+  consumer that matches on "PQC OMB M-26-15:" or "PQC EO 14412:" must match on the control id instead.
+- **EO 14412 messages name no required algorithm.** "PQC key establishment (for example ML-KEM, FIPS 203)" and
+  "PQC digital signatures (for example ML-DSA or SLH-DSA, FIPS 204/205)": the order says "use PQC".
+- **`DH14`, `DH-group14` and the like are IKE group numbers, not modulus sizes.** `DH14` was read as a 14-bit
+  modulus and reported undersized; `DH-group19` and `DH-group20` had no size, so the 384-bit ECP group failed the
+  CNSA check. Group numbers are now read from the IANA IKEv2 "Transform Type 4" registry (MODP 1, 2, 5, 14 to 18,
+  22 to 24; ECP 19 to 21, 25, 26; Brainpool 27 to 30; Curve25519 31, Curve448 32). A number the registry does not
+  assign to such a group (`DH-group99`, `DH33`) is **unrecognised**, a finding in every profile.
+- **Wording.** IR 8547 Tables 2 and 4 are cited for the families NIST lists there (ECDSA, EdDSA, RSA, DH, MQV);
+  DSA, X25519/X448, ElGamal, ECIES and non-NIST curves are stated as this library's classification. "FIPS 206" is
+  no longer attributed to IR 8547 §2.1.1. The header lists all eight row classes.
+- **Crosswalk and docs.** `crosswalk/editorial_800_53/data.json` gives NIST CSWP 48 its cover title and says CP-2
+  is the base control of CP-2(8); `docs/SPINE.md` and `crosswalk/pqc_readiness.rego` name OMB M-26-15 and EO 14412
+  and no longer say approved algorithms "today are classical" (FIPS 203/204/205 are approved); `docs/ASSURANCE.md`
+  and the `pqc` coverage label now say the same thing about the one live run.
+- Tests: `frameworks/federal/pqc/tests/test_pqc_citations_2026_12_09.rego` (14 tests); 159 in the directory. The
+  nss test fixture (`main_test.base`) no longer carries a `federal` block, so the fixture the input schema is
+  typed from is `main_test.federal_base` (`schemas/input/pqc/schema.json` regenerated).
+- Not changed here, listed in the pull request for a decision or as follow-up: the OSCAL catalog title and the
+  placeholder control titles of `pqc.main` (generator-wide), the three different counts published for the two
+  modules, the input-schema fields read through an alias, and seven classification and source questions.
+
+## [2.7.0] - 2026-12-09
+
+Values checked against the publishers' benchmark text, post-quantum readiness on the 800-53 spine, and release
+assets that build again. Five CIS modules (Microsoft 365 v7.0.0, Debian 11, Ubuntu 20.04, MySQL 8.0, Oracle 19c)
+were read against the benchmark documents and corrected: results change for systems that passed before, and
+several checks need facts collectors do not send yet. PQC Readiness findings now reach NIST SP 800-53 controls
+through a lane of their own. v2.6.0 was published without download files; this release carries them, built as
+per-class WASM bundles. Read the entries marked stricter or breaking before moving a pin from 2.6.0.
+
+### Added — post-quantum readiness on the 800-53 spine, in a lane of its own (2026-12-07)
+`crosswalk/pqc_readiness.rego` (`data.crosswalk.pqc_readiness.report`) places the findings of PQC Readiness
+(`pqc.main`) beside the 800-53 controls they concern, for every framework that inherits those controls: 24 of the
+27 controls of `pqc.main` on 10 base controls (CM-8, CP-2, RA-3, RA-5, RA-7, SC-8, SC-12, SC-13, SC-28, SI-7).
+- It never changes a control's verdict: SP 800-53 Rev. 5 does not require post-quantum algorithms. Statuses are
+  `ready` and `not_ready`; the report carries `"lane": "pqc_readiness"` and `"affects_control_verdict": false`.
+  `crosswalk.correlation` and `crosswalk.framework_overlay` do not read the map and are unchanged by a PQC report.
+- It runs one way: a benchmark result never counts towards readiness.
+- The map (`crosswalk/editorial_800_53/data.json`, `pqc_readiness`) has two steps. The capability to control step
+  is NIST CSWP 48 (initial public draft, 2025-09-18), Table 2, recorded as printed; which capability a control of
+  `pqc.main` belongs to is the library's assignment. Three controls about suppliers and contracts are not placed,
+  with the reason. Revise the map when NIST publishes the final.
+- `pqc.main.compliance_report` gains `benchmark` and `evaluated_control_ids`, so the report can be put in
+  `input.reports` as it is. No existing field changes.
+- The header of `pqc_main.rego` said a PQC assessment "discharges the quantum-readiness dimension" of the
+  cryptographic controls for every framework. Nothing implemented that; the comment now says what the code does.
+Docs: `docs/SPINE.md` v1.2, `crosswalk/README.md`. Tests: `crosswalk/tests/test_pqc_readiness_lane.rego`.
+
+
+### Fixed — release assets, stale figures, a STIG quick start
+- **Release assets.** The v2.6.0 release has no download files: the release workflow builds the WASM bundles on
+  OPA 1.10.0, and at the library's current size the `opa-security` bundle alone passes 17 GB of memory within
+  seconds on that version, so the runner was shut down. Pull-request CI builds the same bundles on 1.23.0 and
+  passes. `make wasm`, which the release workflow calls, now builds the per-class bundles (`opa-security`,
+  `opa-compliance`, `opa-ot`) only, the same build pull-request CI runs; the combined bundle moves to
+  `make wasm-all` and is no longer a release asset. Moving the release workflow to OPA 1.23.0 is a separate,
+  owner-approved workflow change; the assets attach once both are in a tag.
+- **Figures.** `converters/README.md` said 143 OSCAL catalogs (234); `docs/ASSURANCE.md` said 61,328 tests
+  (61,382, passing on OPA 1.10.0 and 1.23.0 at `cb75d518`).
+
+### Added — DISA STIG quick start
+- `examples/stig_rhel9/`: a sample RHEL 9 input for `stig.rhel_9.main` (445 rules, 6 open: 2 CAT I, 4 CAT II),
+  with a README that explains each finding and a `check.sh` that CI runs.
+
+### Changed — CI runs its gates side by side
+- `make check-coverage-static` is `make check-coverage` without the bad-input harness; `make check-coverage` runs
+  both, so the local command is unchanged. The workflow runs the two halves, the unit tests, the lint steps and
+  the converters as parallel parts of the same required check, and runs the unit-test suite once instead of
+  twice. Every gate still runs on every pull request. A run took about 62 minutes in one job on 2026-12-07; the
+  longest part (the bad-input harness) is about 16.
+
+### Fixed — values checked against the publisher's benchmark text: CIS Microsoft 365 v7.0.0, Debian 11, Ubuntu 20.04, MySQL 8.0, Oracle 19c (2026-12-07)
+**Stricter, and breaking for collectors.** These modules were written without the benchmark text in hand; each check
+was now read against it. Results change for systems that passed before, and several checks need facts that
+collectors do not send yet: until they do, those checks report evidence missing.
+- **CIS Microsoft 365 Foundations v7.0.0 (`cis_m365_v7.*`).** All 160 ids exist in v7.0.0 and carry the right
+  subject. 62 of the 144 evaluated recommendations tested less than, or something other than, the benchmark's
+  audit: a setting present but its value never read (guest expiry 7.2.9, reauthentication 7.2.10, application
+  credential lifetime 5.1.5.3 to 5.1.5.6), one field of several (Safe Links 2.1.1, anti-phishing 2.1.7, the
+  Conditional Access policies 5.2.2.1 to 5.2.2.17), a deny-list where the benchmark gives the allowed values
+  (7.2.3, 7.2.7, 7.2.11, 8.5.5), the wrong property (1.3.9, 7.2.6, 7.2.8), SPF and DMARC by presence only
+  (2.1.8, 2.1.10), privileged role assignments and access reviews by a flag (5.3.1 to 5.3.3). Wrong numbers:
+  device quota 5.1.4.2 is 10 (was 20), file-type threshold 2.1.11 is more than 120 (was 100). Three checks were
+  stricter than the benchmark and now follow it (5.1.6.2 guest role, 5.2.3.1 number matching, 7.2.6). About 55
+  recommendations read facts the collector does not send today; each is listed with its Microsoft Graph or
+  PowerShell source in the module headers.
+  Not done: 2.1.11 also requires 90 % of the benchmark's own list of 184 extensions, which is not reproduced here.
+- **CIS Ubuntu 20.04 and Debian 11 (`cis_ubuntu_20_04.*`, `cis_debian_11.*`).** A value that disables the control
+  passed: faillock `deny` 0, `PASS_MAX_DAYS` -1 or 0, `TMOUT` 0, GDM idle delay 0. Password history accepted 5
+  (the benchmark says 24). `MaxStartups`, `ClientAliveInterval` and `ClientAliveCountMax` passed on presence;
+  their values are read. `PermitRootLogin` accepts only `no`; `max_log_file_action` only `keep_logs`. Kernel
+  audit parameters and auditd settings are read from active lines, not by substring. Two limits were stricter
+  than the benchmark and are relaxed: account inactivity 45 days (was 30), `cron.allow` and `at.allow` 0640
+  (was 0600). New fact: `initial_setup.gdm_lock_delay`.
+  **Known and not changed:** the recommendation ids of both modules follow an older numbering, not the v3.0.0
+  the Ubuntu module names; the Debian 11 module is derived from the Ubuntu benchmark, not from CIS Debian 11.
+- **CIS MySQL 8.0 (`cis_mysql_8`).** Password length 14 (was 8) with policy STRONG; password lifetime 1 to 365
+  days (0, never expires, passed); every listed TLS version must be 1.2 or 1.3; file modes are upper limits, so a
+  stricter mode no longer fails; account locking is read per account. About twenty checks passed on a null or
+  wrongly typed value and now fail closed. New facts: three `connection_control_*` settings and, per account,
+  `failed_login_attempts` and `password_lock_time`.
+- **CIS Oracle Database 19c (`cis_oracle_19c`).** `SEC_MAX_FAILED_LOGIN_ATTEMPTS` must be 1 to 3 (4 and 5 passed,
+  1 and 2 failed); `SEC_PROTOCOL_ERROR_FURTHER_ACTION` must be `(DROP,3)`; password lifetime plus grace at most
+  365 days; reuse max `UNLIMITED`; lock time accepts `UNLIMITED`. Lists that arrive null, or rows without the
+  field a check reads, are reported. Profile limits are a number or the string `UNLIMITED`; an unresolved
+  `DEFAULT` fails.
+  **Known and not changed:** the ids of the MySQL and Oracle 19c modules match neither the version they name nor
+  the current one.
+- **CIS Oracle 23ai and 26ai.** Two defects shared with 19c: `sec_max_failed_login_attempts` accepted 0 and
+  negative values, and a `PASSWORD_LOCK_TIME` of `UNLIMITED` failed.
+
 
 ## [2.6.0] - 2026-12-07
 
@@ -315,7 +469,7 @@ federal 18 → 19, nss 22 → 24).**
   accepted), and a name that does not state its size, curve or parameter set is reported the same way.
 - **`profile` is required.** Absent or null was read as "general"; it is now a finding and the report shows
   `profile: "not stated"`. Empty input gives 9 violations (was 8).
-- **New fact `federal.tls_1_3_supported`** (federal and nss): OMB M-26-15 §4, TLS 1.3 or a successor not later than
+- **New fact `federal.tls_1_3_supported`** (federal and nss; federal only since the 2026-12-09 entry): OMB M-26-15 Appendix A §4 (this entry first said "§4", which in the memorandum body is "Coordination and Support"), TLS 1.3 or a successor not later than
   2030-01-02.
 - **A post-quantum scheme filed under the wrong usage** (ML-KEM as `signature`, ML-DSA as `key_establishment`) is
   an input-contract finding.

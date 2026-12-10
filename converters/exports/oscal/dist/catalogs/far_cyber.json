@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "4b32bd56-0752-5ea2-9d75-005445a0e453",
+  "uuid": "e7022246-1200-52fe-822d-df52fb4d88f0",
   "metadata": {
    "title": "Rego Policy Libraries — far_cyber (FAR cyber clauses 52.204-21, 52.204-25, 52.204-27 — contractor obligations, attested)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -547,7 +547,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -580,7 +580,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -613,7 +613,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -646,7 +646,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -679,7 +679,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -712,7 +712,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -745,7 +745,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -778,7 +778,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -811,7 +811,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -844,7 +844,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -877,7 +877,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -910,7 +910,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -943,7 +943,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -976,7 +976,7 @@
       ],
       "links": [
        {
-        "href": "#0b60376b-26be-5b90-ac87-41f472b5f4af",
+        "href": "#f0bd03ca-ec8b-523e-857c-836e72c1bc73",
         "rel": "implementation"
        }
       ],
@@ -995,7 +995,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "0b60376b-26be-5b90-ac87-41f472b5f4af",
+     "uuid": "f0bd03ca-ec8b-523e-857c-836e72c1bc73",
      "title": "FAR cyber clauses 52.204-21, 52.204-25, 52.204-27 — contractor obligations, attested",
      "props": [
       {
@@ -1006,7 +1006,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/federal/far_cyber/far_cyber_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/far_cyber/far_cyber_main.rego",
        "media-type": "text/plain"
       }
      ]

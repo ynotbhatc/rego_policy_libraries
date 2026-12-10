@@ -34,10 +34,10 @@ import rego.v1
 # verdict on each control is the framework module's, which evaluates the same facts itself and so does not
 # depend on this package being loaded. tests/pqc_regulation_evidence pins the two to each other.
 #
-# Why this is not on the 800-53 spine (crosswalk/): the spine carries STIG rule results to framework controls
-# through maps their publishers issue. No publisher issues a PCI DSS, DORA or Part 500 map to SP 800-53, and
-# this evidence is an inventory and two program facts, not STIG rule results, so the frameworks read the
-# evidence directly and say so in their findings.
+# Beside the 800-53 spine (crosswalk/): the PQC report has a readiness lane there (crosswalk/pqc_readiness.rego)
+# that reaches every framework joined to SP 800-53. No publisher issues a PCI DSS, DORA or Part 500 map to
+# SP 800-53, so that lane cannot reach these three; their modules read the evidence directly and say so in
+# their findings.
 #
 # Evidence facts (input.pqc.*):
 #   inventory_listed                     crypto_inventory is a non-empty list and every row states asset,

@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "63358774-858d-555a-bffb-2e2fae609641",
+  "uuid": "1ccb7815-d182-58df-87bf-cbb03dbb2d0c",
   "metadata": {
    "title": "Rego Policy Libraries — ai (AI Governance - Master Policy)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#7c13a448-0a7d-5152-8928-4d8620b315d9",
+        "href": "#61f9de0c-733b-5bdb-a4a6-8f04c60f58b3",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#7c13a448-0a7d-5152-8928-4d8620b315d9",
+        "href": "#61f9de0c-733b-5bdb-a4a6-8f04c60f58b3",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#7c13a448-0a7d-5152-8928-4d8620b315d9",
+        "href": "#61f9de0c-733b-5bdb-a4a6-8f04c60f58b3",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#7c13a448-0a7d-5152-8928-4d8620b315d9",
+        "href": "#61f9de0c-733b-5bdb-a4a6-8f04c60f58b3",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#7c13a448-0a7d-5152-8928-4d8620b315d9",
+        "href": "#61f9de0c-733b-5bdb-a4a6-8f04c60f58b3",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#7c13a448-0a7d-5152-8928-4d8620b315d9",
+        "href": "#61f9de0c-733b-5bdb-a4a6-8f04c60f58b3",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#7c13a448-0a7d-5152-8928-4d8620b315d9",
+        "href": "#61f9de0c-733b-5bdb-a4a6-8f04c60f58b3",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#7c13a448-0a7d-5152-8928-4d8620b315d9",
+        "href": "#61f9de0c-733b-5bdb-a4a6-8f04c60f58b3",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#7c13a448-0a7d-5152-8928-4d8620b315d9",
+        "href": "#61f9de0c-733b-5bdb-a4a6-8f04c60f58b3",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#7c13a448-0a7d-5152-8928-4d8620b315d9",
+        "href": "#61f9de0c-733b-5bdb-a4a6-8f04c60f58b3",
         "rel": "implementation"
        }
       ],
@@ -439,7 +439,7 @@
       ],
       "links": [
        {
-        "href": "#9f3f8807-8542-5b6a-ad93-42e7dcc694ff",
+        "href": "#9d32b6f1-b3c0-5635-8766-7d325415c929",
         "rel": "implementation"
        }
       ],
@@ -472,7 +472,7 @@
       ],
       "links": [
        {
-        "href": "#9f3f8807-8542-5b6a-ad93-42e7dcc694ff",
+        "href": "#9d32b6f1-b3c0-5635-8766-7d325415c929",
         "rel": "implementation"
        }
       ],
@@ -505,7 +505,7 @@
       ],
       "links": [
        {
-        "href": "#9f3f8807-8542-5b6a-ad93-42e7dcc694ff",
+        "href": "#9d32b6f1-b3c0-5635-8766-7d325415c929",
         "rel": "implementation"
        }
       ],
@@ -538,7 +538,7 @@
       ],
       "links": [
        {
-        "href": "#9f3f8807-8542-5b6a-ad93-42e7dcc694ff",
+        "href": "#9d32b6f1-b3c0-5635-8766-7d325415c929",
         "rel": "implementation"
        }
       ],
@@ -571,7 +571,7 @@
       ],
       "links": [
        {
-        "href": "#9f3f8807-8542-5b6a-ad93-42e7dcc694ff",
+        "href": "#9d32b6f1-b3c0-5635-8766-7d325415c929",
         "rel": "implementation"
        }
       ],
@@ -590,7 +590,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "7c13a448-0a7d-5152-8928-4d8620b315d9",
+     "uuid": "61f9de0c-733b-5bdb-a4a6-8f04c60f58b3",
      "title": "AI Governance - Master Policy",
      "props": [
       {
@@ -601,13 +601,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/governance/ai/ai_governance_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/governance/ai/ai_governance_complete.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "9f3f8807-8542-5b6a-ad93-42e7dcc694ff",
+     "uuid": "9d32b6f1-b3c0-5635-8766-7d325415c929",
      "title": "AI Governance - Authorization Policy",
      "props": [
       {
@@ -618,7 +618,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/governance/ai/authorization.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/governance/ai/authorization.rego",
        "media-type": "text/plain"
       }
      ]

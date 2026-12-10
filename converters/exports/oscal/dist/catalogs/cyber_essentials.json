@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "627ac060-24f4-504a-b891-33680200eb47",
+  "uuid": "cebf1e56-f34e-5189-b4dd-871c29ee38a7",
   "metadata": {
    "title": "Rego Policy Libraries — cyber_essentials (UK Cyber Essentials (Willow question set, effective April 2025) — Control)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#af820dae-fe37-5ca7-96c2-2591135a320a",
+        "href": "#6d550bfb-53d8-5191-b1f0-08f726bccabf",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#af820dae-fe37-5ca7-96c2-2591135a320a",
+        "href": "#6d550bfb-53d8-5191-b1f0-08f726bccabf",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#af820dae-fe37-5ca7-96c2-2591135a320a",
+        "href": "#6d550bfb-53d8-5191-b1f0-08f726bccabf",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#af820dae-fe37-5ca7-96c2-2591135a320a",
+        "href": "#6d550bfb-53d8-5191-b1f0-08f726bccabf",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#af820dae-fe37-5ca7-96c2-2591135a320a",
+        "href": "#6d550bfb-53d8-5191-b1f0-08f726bccabf",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#af820dae-fe37-5ca7-96c2-2591135a320a",
+        "href": "#6d550bfb-53d8-5191-b1f0-08f726bccabf",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#af820dae-fe37-5ca7-96c2-2591135a320a",
+        "href": "#6d550bfb-53d8-5191-b1f0-08f726bccabf",
         "rel": "implementation"
        }
       ],
@@ -340,7 +340,7 @@
       ],
       "links": [
        {
-        "href": "#6f468f92-7bcb-51d8-a50d-aeeca284a796",
+        "href": "#0e1f114c-dc39-5b22-9267-bafc197ff61c",
         "rel": "implementation"
        }
       ],
@@ -373,7 +373,7 @@
       ],
       "links": [
        {
-        "href": "#6f468f92-7bcb-51d8-a50d-aeeca284a796",
+        "href": "#0e1f114c-dc39-5b22-9267-bafc197ff61c",
         "rel": "implementation"
        }
       ],
@@ -406,7 +406,7 @@
       ],
       "links": [
        {
-        "href": "#6f468f92-7bcb-51d8-a50d-aeeca284a796",
+        "href": "#0e1f114c-dc39-5b22-9267-bafc197ff61c",
         "rel": "implementation"
        }
       ],
@@ -439,7 +439,7 @@
       ],
       "links": [
        {
-        "href": "#6f468f92-7bcb-51d8-a50d-aeeca284a796",
+        "href": "#0e1f114c-dc39-5b22-9267-bafc197ff61c",
         "rel": "implementation"
        }
       ],
@@ -472,7 +472,7 @@
       ],
       "links": [
        {
-        "href": "#6f468f92-7bcb-51d8-a50d-aeeca284a796",
+        "href": "#0e1f114c-dc39-5b22-9267-bafc197ff61c",
         "rel": "implementation"
        }
       ],
@@ -529,7 +529,7 @@
       ],
       "links": [
        {
-        "href": "#f44ff7b2-de7d-52b6-9d84-0a0edec54c33",
+        "href": "#346e498a-b0c2-53b6-89c1-49e72b6f501b",
         "rel": "implementation"
        }
       ],
@@ -562,7 +562,7 @@
       ],
       "links": [
        {
-        "href": "#f44ff7b2-de7d-52b6-9d84-0a0edec54c33",
+        "href": "#346e498a-b0c2-53b6-89c1-49e72b6f501b",
         "rel": "implementation"
        }
       ],
@@ -595,7 +595,7 @@
       ],
       "links": [
        {
-        "href": "#f44ff7b2-de7d-52b6-9d84-0a0edec54c33",
+        "href": "#346e498a-b0c2-53b6-89c1-49e72b6f501b",
         "rel": "implementation"
        }
       ],
@@ -628,7 +628,7 @@
       ],
       "links": [
        {
-        "href": "#f44ff7b2-de7d-52b6-9d84-0a0edec54c33",
+        "href": "#346e498a-b0c2-53b6-89c1-49e72b6f501b",
         "rel": "implementation"
        }
       ],
@@ -661,7 +661,7 @@
       ],
       "links": [
        {
-        "href": "#f44ff7b2-de7d-52b6-9d84-0a0edec54c33",
+        "href": "#346e498a-b0c2-53b6-89c1-49e72b6f501b",
         "rel": "implementation"
        }
       ],
@@ -694,7 +694,7 @@
       ],
       "links": [
        {
-        "href": "#f44ff7b2-de7d-52b6-9d84-0a0edec54c33",
+        "href": "#346e498a-b0c2-53b6-89c1-49e72b6f501b",
         "rel": "implementation"
        }
       ],
@@ -727,7 +727,7 @@
       ],
       "links": [
        {
-        "href": "#f44ff7b2-de7d-52b6-9d84-0a0edec54c33",
+        "href": "#346e498a-b0c2-53b6-89c1-49e72b6f501b",
         "rel": "implementation"
        }
       ],
@@ -784,7 +784,7 @@
       ],
       "links": [
        {
-        "href": "#610569b7-63ab-5192-b702-6f09d4f8dd48",
+        "href": "#637112bd-e511-548c-81ae-fcdc088df0f0",
         "rel": "implementation"
        }
       ],
@@ -817,7 +817,7 @@
       ],
       "links": [
        {
-        "href": "#610569b7-63ab-5192-b702-6f09d4f8dd48",
+        "href": "#637112bd-e511-548c-81ae-fcdc088df0f0",
         "rel": "implementation"
        }
       ],
@@ -850,7 +850,7 @@
       ],
       "links": [
        {
-        "href": "#610569b7-63ab-5192-b702-6f09d4f8dd48",
+        "href": "#637112bd-e511-548c-81ae-fcdc088df0f0",
         "rel": "implementation"
        }
       ],
@@ -883,7 +883,7 @@
       ],
       "links": [
        {
-        "href": "#610569b7-63ab-5192-b702-6f09d4f8dd48",
+        "href": "#637112bd-e511-548c-81ae-fcdc088df0f0",
         "rel": "implementation"
        }
       ],
@@ -916,7 +916,7 @@
       ],
       "links": [
        {
-        "href": "#610569b7-63ab-5192-b702-6f09d4f8dd48",
+        "href": "#637112bd-e511-548c-81ae-fcdc088df0f0",
         "rel": "implementation"
        }
       ],
@@ -949,7 +949,7 @@
       ],
       "links": [
        {
-        "href": "#610569b7-63ab-5192-b702-6f09d4f8dd48",
+        "href": "#637112bd-e511-548c-81ae-fcdc088df0f0",
         "rel": "implementation"
        }
       ],
@@ -1006,7 +1006,7 @@
       ],
       "links": [
        {
-        "href": "#a9b89bd7-8017-5994-b3c1-b6ba8ebb9f52",
+        "href": "#aefbb99e-352d-53ab-baea-c117ab096708",
         "rel": "implementation"
        }
       ],
@@ -1039,7 +1039,7 @@
       ],
       "links": [
        {
-        "href": "#a9b89bd7-8017-5994-b3c1-b6ba8ebb9f52",
+        "href": "#aefbb99e-352d-53ab-baea-c117ab096708",
         "rel": "implementation"
        }
       ],
@@ -1072,7 +1072,7 @@
       ],
       "links": [
        {
-        "href": "#a9b89bd7-8017-5994-b3c1-b6ba8ebb9f52",
+        "href": "#aefbb99e-352d-53ab-baea-c117ab096708",
         "rel": "implementation"
        }
       ],
@@ -1105,7 +1105,7 @@
       ],
       "links": [
        {
-        "href": "#a9b89bd7-8017-5994-b3c1-b6ba8ebb9f52",
+        "href": "#aefbb99e-352d-53ab-baea-c117ab096708",
         "rel": "implementation"
        }
       ],
@@ -1138,7 +1138,7 @@
       ],
       "links": [
        {
-        "href": "#a9b89bd7-8017-5994-b3c1-b6ba8ebb9f52",
+        "href": "#aefbb99e-352d-53ab-baea-c117ab096708",
         "rel": "implementation"
        }
       ],
@@ -1171,7 +1171,7 @@
       ],
       "links": [
        {
-        "href": "#a9b89bd7-8017-5994-b3c1-b6ba8ebb9f52",
+        "href": "#aefbb99e-352d-53ab-baea-c117ab096708",
         "rel": "implementation"
        }
       ],
@@ -1204,7 +1204,7 @@
       ],
       "links": [
        {
-        "href": "#a9b89bd7-8017-5994-b3c1-b6ba8ebb9f52",
+        "href": "#aefbb99e-352d-53ab-baea-c117ab096708",
         "rel": "implementation"
        }
       ],
@@ -1237,7 +1237,7 @@
       ],
       "links": [
        {
-        "href": "#a9b89bd7-8017-5994-b3c1-b6ba8ebb9f52",
+        "href": "#aefbb99e-352d-53ab-baea-c117ab096708",
         "rel": "implementation"
        }
       ],
@@ -1256,7 +1256,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "af820dae-fe37-5ca7-96c2-2591135a320a",
+     "uuid": "6d550bfb-53d8-5191-b1f0-08f726bccabf",
      "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
      "props": [
       {
@@ -1267,13 +1267,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/regional/cyber_essentials/firewalls.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/regional/cyber_essentials/firewalls.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "6f468f92-7bcb-51d8-a50d-aeeca284a796",
+     "uuid": "0e1f114c-dc39-5b22-9267-bafc197ff61c",
      "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
      "props": [
       {
@@ -1284,13 +1284,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/regional/cyber_essentials/malware_protection.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/regional/cyber_essentials/malware_protection.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "f44ff7b2-de7d-52b6-9d84-0a0edec54c33",
+     "uuid": "346e498a-b0c2-53b6-89c1-49e72b6f501b",
      "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
      "props": [
       {
@@ -1301,13 +1301,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/regional/cyber_essentials/secure_configuration.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/regional/cyber_essentials/secure_configuration.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "610569b7-63ab-5192-b702-6f09d4f8dd48",
+     "uuid": "637112bd-e511-548c-81ae-fcdc088df0f0",
      "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
      "props": [
       {
@@ -1318,13 +1318,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/regional/cyber_essentials/security_update_management.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/regional/cyber_essentials/security_update_management.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "a9b89bd7-8017-5994-b3c1-b6ba8ebb9f52",
+     "uuid": "aefbb99e-352d-53ab-baea-c117ab096708",
      "title": "UK Cyber Essentials (Willow question set, effective April 2025) — Control",
      "props": [
       {
@@ -1335,7 +1335,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/regional/cyber_essentials/user_access_control.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/regional/cyber_essentials/user_access_control.rego",
        "media-type": "text/plain"
       }
      ]

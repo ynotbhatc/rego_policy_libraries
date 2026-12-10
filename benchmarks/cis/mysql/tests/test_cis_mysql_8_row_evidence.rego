@@ -7,6 +7,7 @@ import rego.v1
 _user := {
 	"host": "localhost", "user": "app", "password": "x", "password_strength": "strong", "sql_mode": "STRICT_TRANS_TABLES",
 	"roles": ["r1"], "default_roles": ["r1"], "password_lifetime": 90, "ssl_type": "X509", "user_type": "application",
+	"failed_login_attempts": 12, "password_lock_time": "UNBOUNDED",
 	"privileges": {
 		"all_privileges": "N", "file_priv": "N", "process_priv": "N", "super_priv": "N", "shutdown_priv": "N",
 		"create_user_priv": "N", "grant_priv": "N", "repl_slave_priv": "N",

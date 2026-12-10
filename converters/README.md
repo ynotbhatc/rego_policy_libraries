@@ -23,7 +23,7 @@ meet is in [`CONTRACT.md`](CONTRACT.md). Status at a glance is the table in §2 
 | Status | Targets |
 |---|---|
 | shipping | **Tier 0 complete:** `packaging/wasm` (4 bundles, 92 entrypoints, round-trip), `packaging/bundles` (GHCR publish; signing planned), `packaging/gatekeeper` (2 ConstraintTemplates + Constraints, round-trip, Artifact Hub metadata), `packaging/kubewarden` (3 policies, round-trip), `packaging/iac_scanners` (Conftest layout, round-trip with conftest), `packaging/terraform_platforms` (TFC/Spacelift/env0 policy set, round-trip) |
-| shipping | Tier 1: **oscal** catalog + component-definition + assessment-results (`exports/oscal`, 143 catalogs, OSCAL 1.2.3); **sarif** and **ocsf** runtime exports from `compliance_report` output, sharing one control id with the catalogs; **crosswalk_csv** and **xccdf_ids** data exports |
+| shipping | Tier 1: **oscal** catalog + component-definition + assessment-results (`exports/oscal`, 234 catalogs, OSCAL 1.2.3); **sarif** and **ocsf** runtime exports from `compliance_report` output, sharing one control id with the catalogs; **crosswalk_csv** and **xccdf_ids** data exports |
 | planned | Tier 1 complete (catalog, component-definition, assessment-results, sarif, ocsf, crosswalk_csv, xccdf_ids); then Tier 2 generators; Trivy/KICS/Regula/Snyk adapters inside iac_scanners |
 
 ## 1. Where the checks are, and what shape their input takes

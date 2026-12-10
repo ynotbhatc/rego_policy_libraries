@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "43febb58-2dfe-520f-b971-ac63909e8c45",
+  "uuid": "0eee7502-913c-5a0f-85b6-ee21952f5a5c",
   "metadata": {
    "title": "Rego Policy Libraries — enforcement_ansible (AAC repository hygiene — policy the delivery layer is gated by)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#e0e9d668-a47c-5642-9ebf-bc11f3c501c9",
+        "href": "#08bcc8c5-5aca-5ed2-ba9c-f1251079a187",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#e0e9d668-a47c-5642-9ebf-bc11f3c501c9",
+        "href": "#08bcc8c5-5aca-5ed2-ba9c-f1251079a187",
         "rel": "implementation"
        }
       ],
@@ -161,7 +161,7 @@
       ],
       "links": [
        {
-        "href": "#e0e9d668-a47c-5642-9ebf-bc11f3c501c9",
+        "href": "#08bcc8c5-5aca-5ed2-ba9c-f1251079a187",
         "rel": "implementation"
        }
       ],
@@ -209,7 +209,7 @@
       ],
       "links": [
        {
-        "href": "#e0e9d668-a47c-5642-9ebf-bc11f3c501c9",
+        "href": "#08bcc8c5-5aca-5ed2-ba9c-f1251079a187",
         "rel": "implementation"
        }
       ],
@@ -252,7 +252,7 @@
       ],
       "links": [
        {
-        "href": "#e0e9d668-a47c-5642-9ebf-bc11f3c501c9",
+        "href": "#08bcc8c5-5aca-5ed2-ba9c-f1251079a187",
         "rel": "implementation"
        }
       ],
@@ -309,7 +309,7 @@
       ],
       "links": [
        {
-        "href": "#d2c3231d-7d00-5f38-a3c9-5f293bd66bf1",
+        "href": "#aeaa0da1-baa1-593a-a9e2-6c74a32f0f7e",
         "rel": "implementation"
        }
       ],
@@ -347,7 +347,7 @@
       ],
       "links": [
        {
-        "href": "#d2c3231d-7d00-5f38-a3c9-5f293bd66bf1",
+        "href": "#aeaa0da1-baa1-593a-a9e2-6c74a32f0f7e",
         "rel": "implementation"
        }
       ],
@@ -385,7 +385,7 @@
       ],
       "links": [
        {
-        "href": "#d2c3231d-7d00-5f38-a3c9-5f293bd66bf1",
+        "href": "#aeaa0da1-baa1-593a-a9e2-6c74a32f0f7e",
         "rel": "implementation"
        }
       ],
@@ -418,7 +418,7 @@
       ],
       "links": [
        {
-        "href": "#d2c3231d-7d00-5f38-a3c9-5f293bd66bf1",
+        "href": "#aeaa0da1-baa1-593a-a9e2-6c74a32f0f7e",
         "rel": "implementation"
        }
       ],
@@ -451,7 +451,7 @@
       ],
       "links": [
        {
-        "href": "#d2c3231d-7d00-5f38-a3c9-5f293bd66bf1",
+        "href": "#aeaa0da1-baa1-593a-a9e2-6c74a32f0f7e",
         "rel": "implementation"
        }
       ],
@@ -470,7 +470,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "e0e9d668-a47c-5642-9ebf-bc11f3c501c9",
+     "uuid": "08bcc8c5-5aca-5ed2-ba9c-f1251079a187",
      "title": "AAC repository hygiene — policy the delivery layer is gated by",
      "props": [
       {
@@ -481,13 +481,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/enforcement/ansible/repo_hygiene.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/enforcement/ansible/repo_hygiene.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "d2c3231d-7d00-5f38-a3c9-5f293bd66bf1",
+     "uuid": "aeaa0da1-baa1-593a-a9e2-6c74a32f0f7e",
      "title": "Sentinel-equivalent policy for Ansible playbooks",
      "props": [
       {
@@ -498,7 +498,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/enforcement/ansible/sentinel_ansible.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/enforcement/ansible/sentinel_ansible.rego",
        "media-type": "text/plain"
       }
      ]

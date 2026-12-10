@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "96a55567-4c59-5325-802c-f35442c810d0",
+  "uuid": "3ce008ad-92a0-5754-b7b3-af70f4399324",
   "metadata": {
    "title": "Rego Policy Libraries — enforcement_dockerfile (Sentinel Policy Enforcement — Dockerfile Validation)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#9344d00c-a484-5adf-a7fe-a2ba7f2fa004",
+        "href": "#b07e30d5-0b2e-5372-aa63-4e34638cd4d8",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#9344d00c-a484-5adf-a7fe-a2ba7f2fa004",
+        "href": "#b07e30d5-0b2e-5372-aa63-4e34638cd4d8",
         "rel": "implementation"
        }
       ],
@@ -156,7 +156,7 @@
       ],
       "links": [
        {
-        "href": "#9344d00c-a484-5adf-a7fe-a2ba7f2fa004",
+        "href": "#b07e30d5-0b2e-5372-aa63-4e34638cd4d8",
         "rel": "implementation"
        }
       ],
@@ -199,7 +199,7 @@
       ],
       "links": [
        {
-        "href": "#9344d00c-a484-5adf-a7fe-a2ba7f2fa004",
+        "href": "#b07e30d5-0b2e-5372-aa63-4e34638cd4d8",
         "rel": "implementation"
        }
       ],
@@ -232,7 +232,7 @@
       ],
       "links": [
        {
-        "href": "#9344d00c-a484-5adf-a7fe-a2ba7f2fa004",
+        "href": "#b07e30d5-0b2e-5372-aa63-4e34638cd4d8",
         "rel": "implementation"
        }
       ],
@@ -270,7 +270,7 @@
       ],
       "links": [
        {
-        "href": "#9344d00c-a484-5adf-a7fe-a2ba7f2fa004",
+        "href": "#b07e30d5-0b2e-5372-aa63-4e34638cd4d8",
         "rel": "implementation"
        }
       ],
@@ -303,7 +303,7 @@
       ],
       "links": [
        {
-        "href": "#9344d00c-a484-5adf-a7fe-a2ba7f2fa004",
+        "href": "#b07e30d5-0b2e-5372-aa63-4e34638cd4d8",
         "rel": "implementation"
        }
       ],
@@ -341,7 +341,7 @@
       ],
       "links": [
        {
-        "href": "#9344d00c-a484-5adf-a7fe-a2ba7f2fa004",
+        "href": "#b07e30d5-0b2e-5372-aa63-4e34638cd4d8",
         "rel": "implementation"
        }
       ],
@@ -374,7 +374,7 @@
       ],
       "links": [
        {
-        "href": "#9344d00c-a484-5adf-a7fe-a2ba7f2fa004",
+        "href": "#b07e30d5-0b2e-5372-aa63-4e34638cd4d8",
         "rel": "implementation"
        }
       ],
@@ -407,7 +407,7 @@
       ],
       "links": [
        {
-        "href": "#9344d00c-a484-5adf-a7fe-a2ba7f2fa004",
+        "href": "#b07e30d5-0b2e-5372-aa63-4e34638cd4d8",
         "rel": "implementation"
        }
       ],
@@ -445,7 +445,7 @@
       ],
       "links": [
        {
-        "href": "#9344d00c-a484-5adf-a7fe-a2ba7f2fa004",
+        "href": "#b07e30d5-0b2e-5372-aa63-4e34638cd4d8",
         "rel": "implementation"
        }
       ],
@@ -483,7 +483,7 @@
       ],
       "links": [
        {
-        "href": "#9344d00c-a484-5adf-a7fe-a2ba7f2fa004",
+        "href": "#b07e30d5-0b2e-5372-aa63-4e34638cd4d8",
         "rel": "implementation"
        }
       ],
@@ -502,7 +502,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "9344d00c-a484-5adf-a7fe-a2ba7f2fa004",
+     "uuid": "b07e30d5-0b2e-5372-aa63-4e34638cd4d8",
      "title": "Sentinel Policy Enforcement — Dockerfile Validation",
      "props": [
       {
@@ -513,7 +513,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/enforcement/dockerfile/sentinel_dockerfile.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/enforcement/dockerfile/sentinel_dockerfile.rego",
        "media-type": "text/plain"
       }
      ]

@@ -1,7 +1,7 @@
 # PQC readiness: one cryptographic inventory, several regulations
 
-**Version:** v1.0
-**Date:** 2026-12-07
+**Version:** v1.1
+**Date:** 2026-12-10
 **Authors:** Tim Coulter (Red Hat) with Claude (Anthropic)
 
 The PQC readiness module (`pqc.main`, [`pqc_main.rego`](pqc_main.rego)) assesses a cryptographic inventory: every
@@ -26,6 +26,11 @@ Three facts, all under `input.pqc`. The input contract is in the header of [`pqc
 
 Every fact fails closed. An absent, null, empty or wrongly typed value is not met, and the finding names it. No
 policy reads the clock: the assessment date is supplied, so the same evidence always gives the same result.
+
+**A PCI DSS, DORA or 23 NYCRR Part 500 assessment that does not supply the PQC inventory fails these checks as
+evidence missing.** That is what the provisions ask for: each requires the inventory, so its absence is a
+finding and not a pass. A deployment that already runs `pqc.main` sends the same `input.pqc` document to the
+other three modules.
 
 `inventory.reviewed_date` is new with this page. The PQC module's own controls do not read it (they read
 `inventory.refreshed_within_year`); the regulation checks below do, because each of them sets or implies a review
@@ -67,14 +72,18 @@ What these checks do and do not show:
 - Scope is not narrowed. The DORA checks are evaluated for every entity, including those under the simplified
   framework (Article 16 of the Regulation), and the 23 NYCRR 500.19 exemptions are not modelled.
 
-### Why these are not on the 800-53 spine
+### How this sits beside the 800-53 spine
 
 [`docs/SPINE.md`](../../../docs/SPINE.md) describes how one technical check is reported against several frameworks:
-STIG rule results join NIST SP 800-53 controls, and frameworks join those controls through maps their publishers
-issue. That mechanism does not fit here. No publisher issues a PCI DSS, DORA or Part 500 map to SP 800-53, and
-this evidence is an inventory and two program facts, not STIG rule results. So the three modules read the evidence
-directly and name it in their findings. Where the PQC obligations land on 800-53 controls (SC-8, SC-12, SC-13,
-SC-28, IA-5) is stated in the header of `pqc_main.rego`.
+results join NIST SP 800-53 controls, and frameworks join those controls through maps their publishers issue. The
+PQC report has its own lane there (`crosswalk/pqc_readiness.rego`): placed in the crosswalk's `input.reports`, it
+shows post-quantum readiness beside each 800-53 control a finding concerns, for every framework that inherits the
+control.
+
+That lane does not reach PCI DSS, DORA or Part 500. No publisher issues a map from any of the three to SP 800-53,
+so nothing on the spine can carry a result to them. The three modules therefore read the inventory evidence
+directly and name it in their findings. The two mechanisms do not overlap: the lane reports readiness beside
+800-53 controls and never changes a verdict, and the checks on this page decide their own controls.
 
 ### Sources checked
 

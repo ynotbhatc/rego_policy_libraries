@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "e7d29a4f-c590-5e49-afd1-dba6015956c4",
+  "uuid": "aa572a57-a063-532f-a653-8a095f899d43",
   "metadata": {
    "title": "Rego Policy Libraries — enforcement_repo (WHAT THIS IS FOR)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#57dabfce-4f67-557f-920b-5a3152612157",
+        "href": "#6f35509c-54e2-5bac-9efd-a748716b8314",
         "rel": "implementation"
        }
       ],
@@ -148,7 +148,7 @@
       ],
       "links": [
        {
-        "href": "#57dabfce-4f67-557f-920b-5a3152612157",
+        "href": "#6f35509c-54e2-5bac-9efd-a748716b8314",
         "rel": "implementation"
        }
       ],
@@ -181,7 +181,7 @@
       ],
       "links": [
        {
-        "href": "#57dabfce-4f67-557f-920b-5a3152612157",
+        "href": "#6f35509c-54e2-5bac-9efd-a748716b8314",
         "rel": "implementation"
        }
       ],
@@ -214,7 +214,7 @@
       ],
       "links": [
        {
-        "href": "#57dabfce-4f67-557f-920b-5a3152612157",
+        "href": "#6f35509c-54e2-5bac-9efd-a748716b8314",
         "rel": "implementation"
        }
       ],
@@ -238,7 +238,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "57dabfce-4f67-557f-920b-5a3152612157",
+     "uuid": "6f35509c-54e2-5bac-9efd-a748716b8314",
      "title": "WHAT THIS IS FOR",
      "props": [
       {
@@ -249,7 +249,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/enforcement/repo/install_hygiene.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/enforcement/repo/install_hygiene.rego",
        "media-type": "text/plain"
       }
      ]

@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [database, oracle]
 #   coverage:
-#     checks: 178
+#     checks: 182
 #     cited: 178
 #     expected: 178
 #     found: 178
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.6.0
 package cis.oracle_19c
 
 import rego.v1
@@ -24,6 +24,33 @@ import rego.v1
 # CIS Oracle Database 19c Benchmark v2.0.0
 # This policy implements the CIS benchmarks for Oracle Database 19c
 # Reference: https://www.cisecurity.org/benchmark/oracle_database
+#
+# Numbering: the recommendation ids in this module are the module's own and do not follow the numbering of
+# CIS Oracle Database 19c Benchmark v2.0.1 (or v2.0.0). The thresholds and value checks were reviewed against
+# the v2.0.1 text on 2026-12-07; where a rule enforces a v2.0.1 value the comment above it cites the v2.0.1
+# recommendation ("v2.0.1 3.1"). The ids were not renumbered.
+#
+# Input contract (fields whose meaning the 2026-12-07 review fixed; every other field is read as named in
+# the rule that uses it). Missing, null or wrongly typed evidence is a finding.
+#   oracle.init_parameters.sec_max_failed_login_attempts      number 1, 2 or 3
+#   oracle.init_parameters.sec_protocol_error_further_action  string "(DROP,3)" (spaces and brackets ignored)
+#   oracle.password_policy.<limit>   a profile limit: a JSON number, or the string "UNLIMITED". "DEFAULT" must
+#                                    be resolved by the collector to the DEFAULT profile's value; an
+#                                    unresolved "DEFAULT", a numeric string ("5") or null fails.
+#     failed_login_attempts          number 1..5 (UNLIMITED fails)
+#     password_lock_time             days, number >= 1, or UNLIMITED
+#     password_life_time             days, number > 0; life + grace <= 365 (UNLIMITED fails)
+#     password_grace_time            days, number >= 0; life + grace <= 365 (UNLIMITED fails)
+#     password_reuse_max             UNLIMITED (a number below 9999 fails)
+#     password_reuse_time            days, number >= 365, or UNLIMITED
+#   oracle.resource_limits.idle_time / connect_time / sessions_per_user   numbers; UNLIMITED and DEFAULT fail
+#   oracle.listener.port                         number, not 1521
+#   oracle.listener_process.effective_uid        number, not 0
+#   oracle.sqlnet_config.inbound_connect_timeout seconds, 1..60 (0 = no timeout, fails)
+#   oracle.sqlnet_config.expire_time             minutes, 1..10 (0 = probe off, fails)
+#   oracle.connection_rate_limiting.max_connections_per_second   1..10 (0 = no limit, fails)
+#   every list the module iterates (oracle.users, oracle.roles, oracle.default_accounts, ...) must be a JSON
+#   array, and every row must carry the field its check selects on; see _oracle_collections / _oracle_row_fields.
 
 # Main compliance evaluation
 default compliant := false
@@ -43,6 +70,7 @@ violations := [v |
 		fine_grained_access_violations,
 		encryption_violations,
 		network_security_violations,
+		[e | some e in oracle_evidence_violations],
 	]
 	v := arrays[_][_]
 ]
@@ -89,6 +117,22 @@ compliance_report := {
 			"controls": 10,
 		},
 	},
+}
+
+# A configured value: a string with something in it. null, a number or "" is not evidence of a setting.
+_nonempty_string(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+# A profile limit as the benchmark's audit queries read it: a number, or UNLIMITED counted as 9999.
+# Undefined for anything else ("DEFAULT" left unresolved, a numeric string, null, missing), so a comparison
+# on it never passes by accident.
+_profile_limit(v) := v if is_number(v)
+
+_profile_limit(v) := 9999 if {
+	is_string(v)
+	upper(trim_space(v)) == "UNLIMITED"
 }
 
 # Section 1: Installation and Configuration
@@ -265,6 +309,7 @@ external_procedures_secured if {
 	external_proc := input.oracle.external_procedures
 	external_proc.enabled == true
 	external_proc.secured == true
+	_nonempty_string(external_proc.user)
 	external_proc.user != "oracle"
 }
 
@@ -301,9 +346,10 @@ sec_case_sensitive_logon_true if {
 sec_max_failed_login_attempts_set if {
 	parameters := input.oracle.init_parameters
 	attempts := parameters.sec_max_failed_login_attempts
+
+	# v2.0.1 2.3.7: 1, 2 or 3. The rule used to demand 3 to 5, so 4 and 5 passed and 1 and 2 failed.
 	is_number(attempts)
-	attempts >= 3
-	attempts <= 5
+	attempts in {1, 2, 3}
 }
 
 sec_protocol_error_trace_action_log if {
@@ -314,7 +360,10 @@ sec_protocol_error_trace_action_log if {
 sec_protocol_error_further_action_set if {
 	parameters := input.oracle.init_parameters
 	action := parameters.sec_protocol_error_further_action
-	action in ["CONTINUE", "DELAY", "DROP"]
+
+	# v2.0.1 2.3.8: drop the connection after three bad packets. CONTINUE, DELAY and a bare DROP used to pass.
+	is_string(action)
+	upper(regex.replace(action, `[\s()]`, "")) == "DROP,3"
 }
 
 sec_return_server_release_banner_false if {
@@ -360,6 +409,9 @@ listener_violations := [v |
 
 listener_not_default_port if {
 	listener_config := input.oracle.listener
+
+	# null (not collected) and the string "1521" used to pass
+	is_number(listener_config.port)
 	listener_config.port != 1521
 }
 
@@ -392,6 +444,7 @@ secure_control_on if {
 listener_non_privileged_user if {
 	listener_process := input.oracle.listener_process
 	listener_process.user == "oracle"
+	is_number(listener_process.effective_uid)
 	listener_process.effective_uid != 0
 }
 
@@ -413,6 +466,9 @@ connection_rate_limiting_configured if {
 	rate_limiting.enabled == true
 	is_number(rate_limiting.max_connections_per_second)
 	rate_limiting.max_connections_per_second <= 10
+
+	# 0 means no limit
+	rate_limiting.max_connections_per_second > 0
 }
 
 listener_registration_secured if {
@@ -449,13 +505,13 @@ sqlnet_auth_services_correct if {
 sqlnet_gssapi_service_correct if {
 	sqlnet_config := input.oracle.sqlnet_config
 	gssapi_service := sqlnet_config.authentication_gssapi_service
-	gssapi_service != ""
+	_nonempty_string(gssapi_service)
 }
 
 sqlnet_crypto_seed_configured if {
 	sqlnet_config := input.oracle.sqlnet_config
 	crypto_seed := sqlnet_config.crypto_seed
-	crypto_seed != ""
+	is_string(crypto_seed)
 	count(crypto_seed) >= 10
 }
 
@@ -463,9 +519,13 @@ connection_timeout_configured if {
 	sqlnet_config := input.oracle.sqlnet_config
 	inbound_timeout := sqlnet_config.inbound_connect_timeout
 	expire_time := sqlnet_config.expire_time
+
+	# 0 switches the timeout / the dead-connection probe off, so it is not "at most" anything
 	is_number(inbound_timeout)
+	inbound_timeout > 0
 	inbound_timeout <= 60
 	is_number(expire_time)
+	expire_time > 0
 	expire_time <= 10
 }
 
@@ -473,7 +533,7 @@ listener_ssl_configured if {
 	ssl_config := input.oracle.ssl_config
 	ssl_config.listener_ssl_enabled == true
 	ssl_config.ssl_cert_configured == true
-	ssl_config.ssl_cipher_suites != ""
+	_nonempty_string(ssl_config.ssl_cipher_suites)
 }
 
 # Section 3: Logging and Auditing
@@ -798,36 +858,42 @@ password_complexity_enforced if {
 	password_policy.special_chars_required == true
 }
 
-password_expiration_enforced if {
-	password_policy := input.oracle.password_policy
-	is_number(password_policy.password_life_time)
-	password_policy.password_life_time <= 90
-	password_policy.password_life_time > 0
+# v2.0.1 3.3: PASSWORD_LIFE_TIME plus PASSWORD_GRACE_TIME at most 365 days; UNLIMITED on either counts as 9999
+# and fails. The rule used to demand a life time of at most 90 on its own.
+_life_plus_grace_within_a_year(password_policy) if {
+	life := _profile_limit(password_policy.password_life_time)
+	grace := _profile_limit(password_policy.password_grace_time)
+	is_number(life)
+	life > 0
+	is_number(grace)
+	grace >= 0
+	life + grace <= 365
 }
 
+password_expiration_enforced if _life_plus_grace_within_a_year(input.oracle.password_policy)
+
+# v2.0.1 3.4: PASSWORD_REUSE_MAX is UNLIMITED (the audit fails anything below 9999), applied together with
+# PASSWORD_REUSE_TIME. With the count unlimited and a reuse time in days, Oracle never lets a password be
+# reused; the benchmark also accepts UNLIMITED for the time. The rule used to pass a count of 5 or more and to
+# fail UNLIMITED.
 password_reuse_limited if {
 	password_policy := input.oracle.password_policy
-	is_number(password_policy.password_reuse_max)
-	password_policy.password_reuse_max >= 5
-	is_number(password_policy.password_reuse_time)
-	password_policy.password_reuse_time >= 365
+	_profile_limit(password_policy.password_reuse_max) >= 9999
+	_profile_limit(password_policy.password_reuse_time) >= 365
 }
 
+# v2.0.1 3.1: FAILED_LOGIN_ATTEMPTS at most 5 (UNLIMITED fails). v2.0.1 3.2: PASSWORD_LOCK_TIME at least one
+# day; UNLIMITED (locked until an administrator unlocks) passes and used to fail.
 account_lockout_enforced if {
 	password_policy := input.oracle.password_policy
 	is_number(password_policy.failed_login_attempts)
 	password_policy.failed_login_attempts <= 5
 	password_policy.failed_login_attempts > 0
-	is_number(password_policy.password_lock_time)
-	password_policy.password_lock_time >= 1
+	_profile_limit(password_policy.password_lock_time) >= 1
 }
 
-password_grace_period_limited if {
-	password_policy := input.oracle.password_policy
-	is_number(password_policy.password_grace_time)
-	password_policy.password_grace_time <= 7
-	password_policy.password_grace_time >= 0
-}
+# v2.0.1 3.3 bounds the grace time only through life + grace <= 365 (the rule used to demand 7 or less).
+password_grace_period_limited if _life_plus_grace_within_a_year(input.oracle.password_policy)
 
 strong_authentication_used if {
 	auth_methods := input.oracle.authentication_methods
@@ -1293,9 +1359,11 @@ views_restrict_data_access if {
 synonyms_used_appropriately if {
 	synonyms := input.oracle.synonyms
 	public_synonyms := [syn | syn := synonyms[_]; syn.type == "PUBLIC"]
+
+	# a public synonym is appropriate only when it is reported as reviewed; a row without the flag used to pass
 	inappropriate_public_synonyms := [syn |
 		syn := public_synonyms[_]
-		syn.security_reviewed == false
+		not syn.security_reviewed == true
 	]
 	count(inappropriate_public_synonyms) == 0
 }
@@ -1654,4 +1722,96 @@ network_monitoring_ids if {
 	monitoring.enabled == true
 	monitoring.intrusion_detection == true
 	monitoring.real_time_alerts == true
+}
+
+# ---------------------------------------------------------------------------
+# Evidence. The checks above count offending rows in a list (`[acc | acc := default_accounts[_]; acc.status ==
+# "OPEN"]`). A list that is present but is not an array (null, "", {}) iterates as empty, and a row without the
+# field the check selects on drops out of the offending rows; both used to pass the control. Each is now a
+# finding under the first recommendation that reads the list or the field.
+# ---------------------------------------------------------------------------
+
+# [list under input.oracle, recommendation]
+_oracle_collections := [
+	["data_files", "1.5"], ["processes", "1.7"], ["default_accounts", "1.13"], ["schemas", "1.14"],
+	["database_links", "1.15"], ["fga_policies", "3.13"], ["sensitive_tables", "3.13"], ["users", "4.2"],
+	["accounts", "4.3"], ["authentication_methods", "4.10"], ["application_accounts", "4.11"],
+	["shared_accounts", "4.24"], ["roles", "5.1"], ["user_roles", "5.2"], ["custom_admin_roles", "5.4"],
+	["public_grants", "5.6"], ["admin_privilege_grants", "5.7"], ["system_privileges", "5.8"],
+	["system_privilege_grants", "5.11"], ["object_privilege_grants", "5.12"], ["admin_option_grants", "5.13"],
+	["grant_option_grants", "5.14"], ["database_link_privileges", "5.17"], ["directory_privileges", "5.18"],
+	["java_privileges", "5.19"], ["external_procedure_privileges", "5.20"], ["application_contexts", "6.2"],
+	["synonyms", "6.8"],
+]
+
+# [list, field, type, recommendation]
+_oracle_row_fields := [
+	["data_files", "path", "string", "1.5"],
+	["processes", "user", "string", "1.7"],
+	["default_accounts", "status", "string", "1.13"],
+	["default_accounts", "password_changed", "boolean", "4.1"],
+	["default_accounts", "needed", "boolean", "4.4"],
+	["schemas", "name", "string", "1.14"],
+	["database_links", "owner", "string", "1.15"],
+	["database_links", "password_stored", "boolean", "1.15"],
+	["database_links", "encrypted", "boolean", "1.15"],
+	["fga_policies", "table_name", "string", "3.13"],
+	["users", "username", "string", "4.2"],
+	["accounts", "necessary", "boolean", "4.3"],
+	["accounts", "status", "string", "4.3"],
+	["application_accounts", "authentication_method", "string", "4.11"],
+	["roles", "role_name", "string", "5.1"],
+	["user_roles", "role_name", "string", "5.2"],
+	["public_grants", "grant_type", "string", "5.6"],
+	["admin_privilege_grants", "justified", "boolean", "5.7"],
+	["system_privileges", "privilege", "string", "5.8"],
+	["system_privilege_grants", "justified", "boolean", "5.11"],
+	["object_privilege_grants", "justified", "boolean", "5.12"],
+	["admin_option_grants", "justified", "boolean", "5.13"],
+	["grant_option_grants", "justified", "boolean", "5.14"],
+	["database_link_privileges", "grantee", "string", "5.17"],
+	["directory_privileges", "grantee", "string", "5.18"],
+	["java_privileges", "grantee", "string", "5.19"],
+	["external_procedure_privileges", "grantee", "string", "5.20"],
+	["synonyms", "type", "string", "6.8"],
+]
+
+_oracle_rows(name) := rows if {
+	rows := object.get(input, ["oracle", name], null)
+	is_array(rows)
+} else := []
+
+_oracle_row_problem(v, _) := "not collected" if v == null
+
+_oracle_row_problem(v, type) := sprintf("is not a %s (got %s)", [type, type_name(v)]) if {
+	v != null
+	type_name(v) != type
+}
+
+oracle_evidence_violations contains sprintf("%s: evidence invalid — oracle.%s is not a list (got %s)", [id, name, type_name(v)]) if {
+	some [name, id] in _oracle_collections
+	v := object.get(input, ["oracle", name], "__absent__")
+	v != "__absent__"
+	not is_array(v)
+}
+
+oracle_evidence_violations contains sprintf("%s: evidence missing — oracle.%s[%d].%s %s", [id, name, i, field, _oracle_row_problem(object.get(r, field, null), type)]) if {
+	some [name, field, type, id] in _oracle_row_fields
+	some i, r in _oracle_rows(name)
+	is_object(r)
+	_oracle_row_problem(object.get(r, field, null), type)
+}
+
+oracle_evidence_violations contains sprintf("%s: evidence invalid — oracle.%s[%d] is not an object (got %s)", [id, name, i, type_name(r)]) if {
+	some [name, id] in _oracle_collections
+	not name in {"sensitive_tables", "authentication_methods"}
+	some i, r in _oracle_rows(name)
+	not is_object(r)
+}
+
+oracle_evidence_violations contains sprintf("%s: evidence invalid — oracle.%s[%d] is not a string (got %s)", [id, name, i, type_name(r)]) if {
+	some [name, id] in _oracle_collections
+	name in {"sensitive_tables", "authentication_methods"}
+	some i, r in _oracle_rows(name)
+	not is_string(r)
 }

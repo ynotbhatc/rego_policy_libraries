@@ -108,7 +108,7 @@ fixture_compliant := {
 		"issue_exists": true, "issue_mode": "0644", "issue_owner": "root", "issue_contains_sensitive_info": false,
 		"issue_net_exists": true, "issue_net_mode": "0644", "issue_net_owner": "root", "issue_net_contains_sensitive_info": false,
 		"gdm_installed": true, "server_environment": true, "gui_required": true,
-		"gdm_banner_configured": true, "gdm_screen_lock_enabled": true, "gdm_idle_delay": 600,
+		"gdm_banner_configured": true, "gdm_screen_lock_enabled": true, "gdm_idle_delay": 600, "gdm_lock_delay": 5,
 	},
 	"rsyslog": {
 		"installed": true, "service_active": true, "service_enabled": true,
@@ -137,9 +137,9 @@ fixture_compliant := {
 	"firewall": {"active": true, "type": "ufw", "default_incoming": "deny"},
 	"pam": {
 		"pwquality_conf_raw": "minlen = 14\nminclass = 4\n",
-		"common_password_raw": "password [success=1 default=ignore] pam_unix.so obscure use_authtok try_first_pass yescrypt remember=5\n",
+		"common_password_raw": "password [success=1 default=ignore] pam_unix.so obscure use_authtok try_first_pass yescrypt remember=24\n",
 		"faillock_configured": true, "faillock_deny": 5, "faillock_unlock_time": 900,
-		"remember_configured": true, "remember_count": 5,
+		"remember_configured": true, "remember_count": 24,
 		"pass_min_days": 1, "pass_max_days": 365, "pass_warn_age": 7, "inactive_days": 30,
 		"users_with_future_password_change": [], "system_accounts_with_login_shell": [],
 		"tmout_configured": true, "tmout_value": 900, "default_umask": "027",

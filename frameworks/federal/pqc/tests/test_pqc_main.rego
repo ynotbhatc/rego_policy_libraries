@@ -1,4 +1,4 @@
-# Tests for pqc.main — PQC Readiness v1.0
+# Tests for pqc.main — PQC Readiness v1.1
 #
 # Per-rule tests: a fully-compliant nss-profile fixture with exactly one fact
 # flipped false, asserting that rule's violation fires. Plus profile-gating
@@ -13,7 +13,18 @@ import rego.v1
 import data.pqc.main
 
 # Fully compliant NSS-profile fixture — every fact affirmatively true,
-# inventory already on PQC algorithms.
+# inventory already on PQC algorithms. It carries no `federal` block: under profile
+# nss those facts are not read (EO 14412 and OMB M-26-15 exclude national security
+# systems), so a fixture that carried them would hold facts nothing evaluates.
+# The attested facts of profile federal (EO 14412 / OMB M-26-15).
+federal_facts := {
+	"key_establishment_migration_on_track": true,
+	"signature_migration_on_track": true,
+	"tls_endpoints_support_pqc_kem": true,
+	"contractor_fips_pqc_required": true,
+	"tls_1_3_supported": true,
+}
+
 base := {"pqc": {
 	"profile": "nss",
 	"assessment_date": "2026-12-04",
@@ -34,13 +45,6 @@ base := {"pqc": {
 		"library_inventory_maintained": true,
 		"vendor_roadmaps_tracked": true,
 	},
-	"federal": {
-		"key_establishment_migration_on_track": true,
-		"signature_migration_on_track": true,
-		"tls_endpoints_support_pqc_kem": true,
-		"contractor_fips_pqc_required": true,
-		"tls_1_3_supported": true,
-	},
 	"nss": {
 		"sw_fw_signing_cnsa": true,
 		"acquisitions_require_cnsa": true,
@@ -51,6 +55,9 @@ base := {"pqc": {
 
 # Helper: base with one path flipped false.
 flip(path) := json.patch(base, [{"op": "replace", "path": path, "value": false}])
+
+# The same on the federal fixture: the federal.* facts are read under profile federal only.
+flip_federal(path) := json.patch(federal_base, [{"op": "replace", "path": path, "value": false}])
 
 test_compliant_nss if {
 	main.compliant with input as base
@@ -63,7 +70,7 @@ test_inventory_complete if {
 	v := main.violations with input as flip("/pqc/inventory/complete")
 	count(v) == 1
 	some msg in v
-	contains(msg, "cryptographic inventory")
+	contains(msg, "Cryptographic inventory (systems, protocols, libraries, certificates) is not complete")
 }
 
 test_inventory_refreshed if {
@@ -113,28 +120,28 @@ test_vendor_roadmaps if {
 # ── Federal (EO 14412 / OMB M-26-15) ─────────────────────────────────────────
 
 test_federal_kem_on_track if {
-	v := main.violations with input as flip("/pqc/federal/key_establishment_migration_on_track")
+	v := main.violations with input as flip_federal("/pqc/federal/key_establishment_migration_on_track")
 	count(v) == 1
 	some msg in v
 	contains(msg, "2030-12-31")
 }
 
 test_federal_sig_on_track if {
-	v := main.violations with input as flip("/pqc/federal/signature_migration_on_track")
+	v := main.violations with input as flip_federal("/pqc/federal/signature_migration_on_track")
 	count(v) == 1
 	some msg in v
 	contains(msg, "2031-12-31")
 }
 
 test_federal_tls_pqc if {
-	v := main.violations with input as flip("/pqc/federal/tls_endpoints_support_pqc_kem")
+	v := main.violations with input as flip_federal("/pqc/federal/tls_endpoints_support_pqc_kem")
 	count(v) == 1
 	some msg in v
 	contains(msg, "TLS")
 }
 
 test_federal_contractor_flowdown if {
-	v := main.violations with input as flip("/pqc/federal/contractor_fips_pqc_required")
+	v := main.violations with input as flip_federal("/pqc/federal/contractor_fips_pqc_required")
 	count(v) == 1
 	some msg in v
 	contains(msg, "contractors")
@@ -174,7 +181,7 @@ test_nss_symmetric if {
 
 # general profile with federal+nss facts absent: no federal/nss violations.
 general_base := {"pqc": object.union(
-	object.remove(base.pqc, {"federal", "nss"}),
+	object.remove(base.pqc, {"nss"}),
 	{"profile": "general"},
 )}
 
@@ -185,7 +192,7 @@ test_general_profile_skips_federal_and_nss if {
 # federal profile fires federal checks but not nss checks.
 federal_base := {"pqc": object.union(
 	object.remove(base.pqc, {"nss"}),
-	{"profile": "federal"},
+	{"profile": "federal", "federal": federal_facts},
 )}
 
 test_federal_profile_skips_nss if {
@@ -364,7 +371,7 @@ test_controls_evaluated_by_profile if {
 	rf := main.compliance_report with input as federal_base
 	rf.controls_evaluated == 21
 	rn := main.compliance_report with input as base
-	rn.controls_evaluated == 26
+	rn.controls_evaluated == 20
 }
 
 # F1: a string "false" (truthy non-boolean) must NOT satisfy a boolean check.
@@ -450,10 +457,14 @@ _evidence_flag_paths := [p | some p in _evidence_bool_paths; p[count(p) - 1] == 
 
 _evidence_attested_paths := [p | some p in _evidence_bool_paths; p[count(p) - 1] != "pqc_migration_planned"]
 
+# The same for the federal fixture, which carries the federal.* facts and no nss.* block.
+_evidence_federal_paths := [p | walk(federal_base, [p, v]); is_boolean(v); p[count(p) - 1] != "pqc_migration_planned"]
+
 test_evidence_base_fixture_passes if {
 	r := main.compliance_report with input as base
 	r.compliant == true
 	count(_evidence_attested_paths) > 0
+	count(_evidence_federal_paths) > count(_evidence_attested_paths)
 	count(_evidence_flag_paths) > 0
 }
 
@@ -464,6 +475,14 @@ test_evidence_attested_boolean_wrong_type_null_or_removed_never_passes if {
 			r.compliant == false
 		}
 		r2 := main.compliance_report with input as json.remove(base, [p])
+		r2.compliant == false
+	}
+	every p in _evidence_federal_paths {
+		every bad in ["true", "false", "no", 0, 1, null] {
+			r := main.compliance_report with input as json.patch(federal_base, [{"op": "replace", "path": p, "value": bad}])
+			r.compliant == false
+		}
+		r2 := main.compliance_report with input as json.remove(federal_base, [p])
 		r2.compliant == false
 	}
 }

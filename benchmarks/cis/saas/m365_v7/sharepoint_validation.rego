@@ -24,6 +24,14 @@
 #   input.sharepoint.missing_properties[] - expected properties ABSENT from
 #                                           the object (fail closed on these)
 #   input.sharepoint.unavailable         - {key: reason}
+#
+# Tenant properties added 2026-12-07, when every value was checked against the
+# benchmark text (Get-SPOTenant / Get-PnPTenant property of the same name):
+#   ExternalUserExpireInDays                 7.2.9  (number of days)
+#   EmailAttestationReAuthDays               7.2.10 (number of days)
+#   SharingAllowedDomainList                 7.2.6  (space-separated string, or a list)
+#   WhoCanShareAuthenticatedGuestAllowList   7.2.8  (list of security group ids)
+# 7.2.6 and 7.2.8 also read SharingCapability; 7.2.6 reads SharingDomainRestrictionMode.
 
 # METADATA
 # title: "CIS Microsoft 365 Foundations Benchmark v7.0.0"
@@ -33,24 +41,31 @@
 #   source: cis
 #   domains: [saas, m365]
 #   coverage:
-#     checks: 13
+#     checks: 16
 #     cited: 12
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cis_m365_v7.sharepoint
 
 import rego.v1
 
 default compliant := false
 
-# Sharing capability values, most to least permissive. The benchmark wants
-# anything other than the fully-external settings.
-PERMISSIVE_SHARING := {"ExternalUserAndGuestSharing"}
-ANONYMOUS_SHARING := "ExternalUserAndGuestSharing"
+# SharingCapability, most to least permissive: ExternalUserAndGuestSharing
+# (anyone), ExternalUserSharingOnly (new and existing guests),
+# ExistingExternalUserSharingOnly (existing guests), Disabled (only people in
+# the organisation). A value outside the accepted set fails, whatever it is.
+RESTRICTED_SHARING := {"ExternalUserSharingOnly", "ExistingExternalUserSharingOnly", "Disabled"}
+
+SHARING_OFF := "Disabled"
+
+MAX_GUEST_ACCESS_DAYS := 30
+
+MAX_REAUTHENTICATION_DAYS := 15
 
 default unavailable := {}
 
@@ -91,24 +106,20 @@ violation contains msg if {
 	msg := "CIS 7.2.2: SharePoint and OneDrive integration with Azure AD B2B is not enabled, so external guests are not governed by Entra guest identities"
 }
 
-# ── CIS 7.2.3 / 7.2.6 -- external and SharePoint sharing ─────────────
+# ── CIS 7.2.3 -- external content sharing ────────────────────────────
 violation contains msg if {
 	available("SharingCapability")
-	tenant.SharingCapability == ANONYMOUS_SHARING
-	msg := "CIS 7.2.3: external content sharing is set to the most permissive value (ExternalUserAndGuestSharing), which allows anonymous links"
+	is_string(tenant.SharingCapability)
+	not tenant.SharingCapability in RESTRICTED_SHARING
+	msg := sprintf("CIS 7.2.3: external content sharing is '%s'; the benchmark expects new and existing guests or a less permissive level", [tenant.SharingCapability])
 }
 
-violation contains msg if {
-	available("SharingCapability")
-	tenant.SharingCapability in PERMISSIVE_SHARING
-	msg := sprintf("CIS 7.2.6: SharePoint external sharing is '%s'; restrict it to New and existing guests or Only people in your organization", [tenant.SharingCapability])
-}
-
-# ── CIS 7.2.4 -- OneDrive sharing ────────────────────────────────────
+# ── CIS 7.2.4 -- OneDrive sharing: only people in the organisation ───
 violation contains msg if {
 	available("OneDriveSharingCapability")
-	tenant.OneDriveSharingCapability in PERMISSIVE_SHARING
-	msg := sprintf("CIS 7.2.4: OneDrive content sharing is '%s' and is not restricted; OneDrive inherits the tenant default unless set separately", [tenant.OneDriveSharingCapability])
+	is_string(tenant.OneDriveSharingCapability)
+	tenant.OneDriveSharingCapability != SHARING_OFF
+	msg := sprintf("CIS 7.2.4: OneDrive content sharing is '%s' rather than Disabled (only people in the organization)", [tenant.OneDriveSharingCapability])
 }
 
 # ── CIS 7.2.5 -- guests resharing items they do not own ──────────────
@@ -118,39 +129,112 @@ violation contains msg if {
 	msg := "CIS 7.2.5: SharePoint guest users can share items they don't own, so access granted to one external party can be forwarded to another"
 }
 
-# ── CIS 7.2.7 -- link sharing ────────────────────────────────────────
+# the entries of a list property: a list, a string of space- or comma-separated
+# entries, or null (nothing set)
+_entries(v) := [e | some e in v; is_string(e); trim_space(e) != ""] if is_array(v)
+
+_entries(v) := [e | some e in regex.split(`[\s,;]+`, v); e != ""] if is_string(v)
+
+_entries(v) := [] if v == null
+
+# external sharing is on: SharingCapability was read and is not Disabled
+_sharing_on if {
+	available("SharingCapability")
+	is_string(tenant.SharingCapability)
+	tenant.SharingCapability != SHARING_OFF
+}
+
+_sharing_off if {
+	available("SharingCapability")
+	tenant.SharingCapability == SHARING_OFF
+}
+
+# ── CIS 7.2.6 -- external sharing limited to an allow list of domains ─
+# Met when sharing is off altogether, or the domain restriction mode is
+# AllowList and the list names at least one domain.
+violation contains msg if {
+	_sharing_on
+	available("SharingDomainRestrictionMode")
+	is_string(tenant.SharingDomainRestrictionMode)
+	tenant.SharingDomainRestrictionMode != "AllowList"
+	msg := sprintf("CIS 7.2.6: SharePoint external sharing is not limited to allowed domains -- SharingDomainRestrictionMode is '%s' rather than AllowList", [tenant.SharingDomainRestrictionMode])
+}
+
+violation contains msg if {
+	_sharing_on
+	available("SharingDomainRestrictionMode")
+	tenant.SharingDomainRestrictionMode == "AllowList"
+	available("SharingAllowedDomainList")
+	count(_entries(tenant.SharingAllowedDomainList)) == 0
+	msg := "CIS 7.2.6: SharePoint external sharing is set to an allow list of domains but the list is empty"
+}
+
+# ── CIS 7.2.7 -- default link type: specific people or the organisation ─
 violation contains msg if {
 	available("DefaultSharingLinkType")
-	tenant.DefaultSharingLinkType == "AnonymousAccess"
-	msg := "CIS 7.2.7: link sharing in SharePoint and OneDrive defaults to anonymous access, so newly created links are world-readable"
+	is_string(tenant.DefaultSharingLinkType)
+	not tenant.DefaultSharingLinkType in {"Direct", "Internal"}
+	msg := sprintf("CIS 7.2.7: the default sharing link type in SharePoint and OneDrive is '%s' rather than Direct (specific people) or Internal (the organization)", [tenant.DefaultSharingLinkType])
 }
 
 # ── CIS 7.2.8 -- sharing restricted by security group ────────────────
+# Met when sharing is off altogether, or at least one security group is named
+# as allowed to share with authenticated guests. An empty or null list means
+# every user may share.
 violation contains msg if {
-	available("SharingDomainRestrictionMode")
-	tenant.SharingDomainRestrictionMode == "None"
-	msg := "CIS 7.2.8: external sharing is not restricted by security group or domain; any user may share with any external party"
+	_sharing_on
+	available("WhoCanShareAuthenticatedGuestAllowList")
+	count(_entries(tenant.WhoCanShareAuthenticatedGuestAllowList)) == 0
+	msg := "CIS 7.2.8: external sharing is not restricted by security group -- no group is named in WhoCanShareAuthenticatedGuestAllowList, so any user may share externally"
 }
 
-# ── CIS 7.2.9 -- guest access expiry ─────────────────────────────────
+# ── CIS 7.2.9 -- guest access expiry: required, at 30 days ───────────
 violation contains msg if {
 	available("ExternalUserExpirationRequired")
 	tenant.ExternalUserExpirationRequired == false
 	msg := "CIS 7.2.9: guest access to a site or OneDrive does not expire automatically, so external access persists indefinitely after a project ends"
 }
 
-# ── CIS 7.2.10 -- reauthentication with verification code ────────────
+violation contains msg if {
+	available("ExternalUserExpirationRequired")
+	tenant.ExternalUserExpirationRequired == true
+	available("ExternalUserExpireInDays")
+	_days_out_of_range(tenant.ExternalUserExpireInDays, MAX_GUEST_ACCESS_DAYS)
+	msg := sprintf("CIS 7.2.9: guest access to a site or OneDrive expires after %v days; the benchmark expects %d days", [tenant.ExternalUserExpireInDays, MAX_GUEST_ACCESS_DAYS])
+}
+
+# a number of days that is above the limit, or below 1 (not an expiry at all)
+_days_out_of_range(n, limit) if {
+	is_number(n)
+	n > limit
+}
+
+_days_out_of_range(n, _) if {
+	is_number(n)
+	n < 1
+}
+
+# ── CIS 7.2.10 -- reauthentication with verification code: 15 days or less ─
 violation contains msg if {
 	available("EmailAttestationRequired")
 	tenant.EmailAttestationRequired == false
 	msg := "CIS 7.2.10: reauthentication with a verification code is not restricted, so an external recipient's link stays valid without re-proving control of the mailbox"
 }
 
-# ── CIS 7.2.11 -- default sharing link permission ────────────────────
+violation contains msg if {
+	available("EmailAttestationRequired")
+	tenant.EmailAttestationRequired == true
+	available("EmailAttestationReAuthDays")
+	_days_out_of_range(tenant.EmailAttestationReAuthDays, MAX_REAUTHENTICATION_DAYS)
+	msg := sprintf("CIS 7.2.10: people who use a verification code reauthenticate after %v days; the benchmark expects %d days or less", [tenant.EmailAttestationReAuthDays, MAX_REAUTHENTICATION_DAYS])
+}
+
+# ── CIS 7.2.11 -- default sharing link permission: View ──────────────
 violation contains msg if {
 	available("DefaultLinkPermission")
-	tenant.DefaultLinkPermission == "Edit"
-	msg := "CIS 7.2.11: the SharePoint default sharing link permission is set to Edit; a default of View limits accidental modification by recipients"
+	is_string(tenant.DefaultLinkPermission)
+	tenant.DefaultLinkPermission != "View"
+	msg := sprintf("CIS 7.2.11: the SharePoint default sharing link permission is '%s' rather than View; a default of View limits accidental modification by recipients", [tenant.DefaultLinkPermission])
 }
 
 # ── CIS 7.3.1 -- infected file download ──────────────────────────────
@@ -191,24 +275,25 @@ compliance_report := {
 # decidable "evidence_missing" even where no violation above names it: an
 # absent fact must never read as a pass. Each gate restates the condition
 # of its rule above; change them together.
+# every tenant property a control reads
 SHAREPOINT_CONTROL_PROPERTIES := {
-	"7.2.1": "LegacyAuthProtocolsEnabled",
-	"7.2.2": "EnableAzureADB2BIntegration",
-	"7.2.3": "SharingCapability",
-	"7.2.4": "OneDriveSharingCapability",
-	"7.2.5": "PreventExternalUsersFromResharing",
-	"7.2.6": "SharingCapability",
-	"7.2.7": "DefaultSharingLinkType",
-	"7.2.8": "SharingDomainRestrictionMode",
-	"7.2.9": "ExternalUserExpirationRequired",
-	"7.2.10": "EmailAttestationRequired",
-	"7.2.11": "DefaultLinkPermission",
-	"7.3.1": "DisallowInfectedFileDownload",
+	"7.2.1": ["LegacyAuthProtocolsEnabled"],
+	"7.2.2": ["EnableAzureADB2BIntegration"],
+	"7.2.3": ["SharingCapability"],
+	"7.2.4": ["OneDriveSharingCapability"],
+	"7.2.5": ["PreventExternalUsersFromResharing"],
+	"7.2.6": ["SharingAllowedDomainList", "SharingCapability", "SharingDomainRestrictionMode"],
+	"7.2.7": ["DefaultSharingLinkType"],
+	"7.2.8": ["SharingCapability", "WhoCanShareAuthenticatedGuestAllowList"],
+	"7.2.9": ["ExternalUserExpirationRequired", "ExternalUserExpireInDays"],
+	"7.2.10": ["EmailAttestationReAuthDays", "EmailAttestationRequired"],
+	"7.2.11": ["DefaultLinkPermission"],
+	"7.3.1": ["DisallowInfectedFileDownload"],
 }
 
-CONTROL_EVIDENCE := {id: [path] |
-	some id, prop in SHAREPOINT_CONTROL_PROPERTIES
-	path := concat(".", ["sharepoint", "tenant", prop])
+CONTROL_EVIDENCE := {id: paths |
+	some id, props in SHAREPOINT_CONTROL_PROPERTIES
+	paths := [concat(".", ["sharepoint", "tenant", prop]) | some prop in props]
 }
 
 # the tenant properties that are enum strings; the others are booleans. A value
@@ -225,22 +310,74 @@ _typed(v, prop) if {
 	is_boolean(v)
 }
 
-# the rule's own gate (the property was returned and not reported unavailable), with its type
+# the controls decided by one property: the rule's own gate (the property was
+# returned and not reported unavailable), with its type
 decidable contains id if {
-	some id, prop in SHAREPOINT_CONTROL_PROPERTIES
+	some id, props in SHAREPOINT_CONTROL_PROPERTIES
+	count(props) == 1
+	prop := props[0]
 	available(prop)
 	_typed(tenant[prop], prop)
 }
 
+# 7.2.6: sharing off decides it; otherwise the mode, and for AllowList the list
+decidable contains "7.2.6" if _sharing_off
+
+decidable contains "7.2.6" if {
+	_sharing_on
+	available("SharingDomainRestrictionMode")
+	is_string(tenant.SharingDomainRestrictionMode)
+	tenant.SharingDomainRestrictionMode != "AllowList"
+}
+
+decidable contains "7.2.6" if {
+	_sharing_on
+	available("SharingDomainRestrictionMode")
+	tenant.SharingDomainRestrictionMode == "AllowList"
+	available("SharingAllowedDomainList")
+	is_array(_entries(tenant.SharingAllowedDomainList))
+}
+
+# 7.2.8: sharing off decides it; otherwise the group list (null is an empty list)
+decidable contains "7.2.8" if _sharing_off
+
+decidable contains "7.2.8" if {
+	_sharing_on
+	available("WhoCanShareAuthenticatedGuestAllowList")
+	is_array(_entries(tenant.WhoCanShareAuthenticatedGuestAllowList))
+}
+
+# 7.2.9 / 7.2.10: switched off is a decided failure; switched on, the number of
+# days must be a number
+DAY_LIMITED := {
+	"7.2.9": ["ExternalUserExpirationRequired", "ExternalUserExpireInDays"],
+	"7.2.10": ["EmailAttestationRequired", "EmailAttestationReAuthDays"],
+}
+
+decidable contains id if {
+	some id, props in DAY_LIMITED
+	available(props[0])
+	tenant[props[0]] == false
+}
+
+decidable contains id if {
+	some id, props in DAY_LIMITED
+	available(props[0])
+	tenant[props[0]] == true
+	available(props[1])
+	is_number(tenant[props[1]])
+}
+
 # ── Evidence gaps, reported by control id ─────────────────────────────
-# A gap names every control it blocks (SharingCapability blocks 7.2.3 and
-# 7.2.6), so the per-control results and an exporter reading the ids agree on
+# A gap names every control it blocks (SharingCapability blocks 7.2.3, 7.2.6
+# and 7.2.8), so the per-control results and an exporter reading the ids agree on
 # what was not evaluated. An unavailable key that is neither "tenant" nor a
 # property read here is reported on its own, attributed to no control.
 FACT_CONTROLS := object.union(
 	{prop: ids |
-		some _, prop in SHAREPOINT_CONTROL_PROPERTIES
-		ids := _natural_sort({id | some id, p in SHAREPOINT_CONTROL_PROPERTIES; p == prop})
+		some _, props in SHAREPOINT_CONTROL_PROPERTIES
+		some prop in props
+		ids := _natural_sort({id | some id, ps in SHAREPOINT_CONTROL_PROPERTIES; prop in ps})
 	},
 	{"tenant": _section_controls},
 )

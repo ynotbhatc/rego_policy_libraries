@@ -1,0 +1,13 @@
+# Variant oracle_row_problem__cis_oracle_19c: first registered from benchmarks/cis/oracle/cis_oracle_19c.rego (root rule _oracle_row_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.oracle_row_problem__cis_oracle_19c
+
+import rego.v1
+
+_oracle_row_problem(v, _) := "not collected" if v == null
+
+_oracle_row_problem(v, type) := sprintf("is not a %s (got %s)", [type, type_name(v)]) if {
+	v != null
+	type_name(v) != type
+}

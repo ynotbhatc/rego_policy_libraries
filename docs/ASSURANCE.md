@@ -18,7 +18,7 @@ oldest supported OPA (1.10.0) and the newest pinned one (1.23.0). A weekly job r
 
 | Gate | What it proves | Reproduce |
 |---|---|---|
-| Unit tests | 61,328 tests pass (main at `926775b1`, 2026-12-07, OPA 1.23.0) | `opa test . --ignore .github --ignore converters` |
+| Unit tests | 61,382 tests pass (main at `cb75d518`, 2026-12-07, OPA 1.10.0 and 1.23.0) | `opa test . --ignore .github --ignore converters` |
 | Strict compile on two OPA versions | Every module compiles, including on its own with no other package loaded | `make lint`, `make check-per-file-load` |
 | Bad-input harness | About 70,000 generated cases: a fact that is missing, null, wrongly typed or a string where a boolean is expected never produces a pass | `make check-bad-input` |
 | Empty input | Every framework entrypoint reports `compliant: false` with a `FAIL-CLOSED` reason when given no facts | `make check-no-data` |
@@ -65,7 +65,7 @@ stricter.
 - **Runs against live systems.** The tests in this repository evaluate fixtures. Evaluation of facts gathered from
   a live system happens in a consumer; the first is
   [Ansible Automated Compliance](https://github.com/Ansible-Automated-Compliance/aac), which gathers the facts with
-  Ansible. Live runs recorded so far include CIS RHEL 9, the STIG RHEL 9 FIPS rule with FIPS mode off and on
+  Ansible. Live runs made in that consumer so far (their output is kept there, not in this repository) include CIS RHEL 9, the STIG RHEL 9 FIPS rule with FIPS mode off and on
   (2026-11-20), and PQC Readiness on RHEL 10 (2026-12-03). The 37 STIGs added in December 2026 have not been run
   against a live device; each module header names the Ansible module or command that returns its facts.
 - **Mappings the library assigned.** Where a publisher issues no mapping to NIST 800-53, the library's own

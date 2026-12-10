@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "97d3730b-72f9-5539-80b6-a6c5489a65fe",
+  "uuid": "1a090c99-1076-5695-a725-9dd3f75a5e38",
   "metadata": {
    "title": "Rego Policy Libraries — digital_sovereignty (Digital Sovereignty — AI/ML Sovereignty)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -547,7 +547,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -580,7 +580,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -613,7 +613,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -646,7 +646,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -679,7 +679,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -712,7 +712,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -745,7 +745,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -778,7 +778,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -811,7 +811,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -844,7 +844,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -877,7 +877,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -910,7 +910,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -943,7 +943,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -976,7 +976,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -1009,7 +1009,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -1042,7 +1042,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -1075,7 +1075,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -1108,7 +1108,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -1141,7 +1141,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -1174,47 +1174,47 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        },
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        },
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        },
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        },
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        },
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        },
        {
-        "href": "#119a3e9d-2aba-52cd-a90e-fc9f27e0aee6",
+        "href": "#1a13612f-31ca-5de5-be76-77eb86dddceb",
         "rel": "implementation"
        },
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        },
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        },
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        },
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -1297,7 +1297,7 @@
       ],
       "links": [
        {
-        "href": "#d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+        "href": "#58d9c3bc-1aae-510c-95ab-8bd8911b542f",
         "rel": "implementation"
        }
       ],
@@ -1354,7 +1354,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1387,7 +1387,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1420,7 +1420,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1453,7 +1453,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1486,7 +1486,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1519,7 +1519,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1552,7 +1552,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1585,7 +1585,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1618,7 +1618,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1651,7 +1651,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1684,7 +1684,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1717,7 +1717,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1750,7 +1750,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1783,7 +1783,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1816,7 +1816,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1849,7 +1849,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1882,7 +1882,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1915,7 +1915,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1948,7 +1948,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -1981,7 +1981,7 @@
       ],
       "links": [
        {
-        "href": "#b4b97035-5e18-569e-bc35-eac1d60f30e1",
+        "href": "#20d96673-26f8-5f42-9a60-70f25bfaf12a",
         "rel": "implementation"
        }
       ],
@@ -2038,7 +2038,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2071,7 +2071,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2104,7 +2104,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2137,7 +2137,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2170,7 +2170,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2203,7 +2203,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2236,7 +2236,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2269,7 +2269,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2302,7 +2302,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2335,7 +2335,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2368,7 +2368,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2401,7 +2401,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2434,7 +2434,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2467,7 +2467,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2500,7 +2500,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2533,7 +2533,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2566,7 +2566,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2599,7 +2599,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2632,7 +2632,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2665,7 +2665,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2698,7 +2698,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2731,7 +2731,7 @@
       ],
       "links": [
        {
-        "href": "#5cec3247-e929-5be0-84cd-e17aea225ef5",
+        "href": "#a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
         "rel": "implementation"
        }
       ],
@@ -2788,7 +2788,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -2821,7 +2821,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -2854,7 +2854,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -2887,7 +2887,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -2920,7 +2920,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -2953,7 +2953,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -2986,7 +2986,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3019,7 +3019,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3052,7 +3052,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3085,7 +3085,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3118,7 +3118,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3151,7 +3151,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3184,7 +3184,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3217,7 +3217,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3250,7 +3250,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3283,7 +3283,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3316,7 +3316,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3349,7 +3349,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3382,7 +3382,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3415,7 +3415,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3448,7 +3448,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3481,7 +3481,7 @@
       ],
       "links": [
        {
-        "href": "#185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+        "href": "#fd96545c-9311-52ca-b672-ea8a4ac5834e",
         "rel": "implementation"
        }
       ],
@@ -3538,7 +3538,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -3571,7 +3571,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -3604,7 +3604,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -3637,7 +3637,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -3670,7 +3670,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -3703,7 +3703,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -3736,7 +3736,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -3769,7 +3769,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -3802,7 +3802,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -3835,7 +3835,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -3868,7 +3868,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -3901,7 +3901,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -3934,7 +3934,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -3967,7 +3967,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -4000,7 +4000,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -4033,7 +4033,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -4066,7 +4066,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -4099,7 +4099,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -4132,7 +4132,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -4165,7 +4165,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -4198,7 +4198,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -4231,7 +4231,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -4264,7 +4264,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -4297,7 +4297,7 @@
       ],
       "links": [
        {
-        "href": "#a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+        "href": "#01d815a7-9946-52c0-a057-41092a38ce54",
         "rel": "implementation"
        }
       ],
@@ -4354,7 +4354,7 @@
       ],
       "links": [
        {
-        "href": "#d9c8cf7f-331d-56a4-8685-db1377f51f7b",
+        "href": "#d6d7fd34-afbd-5b2b-b6c0-0acba94f9075",
         "rel": "implementation"
        }
       ],
@@ -4387,7 +4387,7 @@
       ],
       "links": [
        {
-        "href": "#d9c8cf7f-331d-56a4-8685-db1377f51f7b",
+        "href": "#d6d7fd34-afbd-5b2b-b6c0-0acba94f9075",
         "rel": "implementation"
        }
       ],
@@ -4420,7 +4420,7 @@
       ],
       "links": [
        {
-        "href": "#d9c8cf7f-331d-56a4-8685-db1377f51f7b",
+        "href": "#d6d7fd34-afbd-5b2b-b6c0-0acba94f9075",
         "rel": "implementation"
        }
       ],
@@ -4453,7 +4453,7 @@
       ],
       "links": [
        {
-        "href": "#d9c8cf7f-331d-56a4-8685-db1377f51f7b",
+        "href": "#d6d7fd34-afbd-5b2b-b6c0-0acba94f9075",
         "rel": "implementation"
        }
       ],
@@ -4486,7 +4486,7 @@
       ],
       "links": [
        {
-        "href": "#d9c8cf7f-331d-56a4-8685-db1377f51f7b",
+        "href": "#d6d7fd34-afbd-5b2b-b6c0-0acba94f9075",
         "rel": "implementation"
        }
       ],
@@ -4519,7 +4519,7 @@
       ],
       "links": [
        {
-        "href": "#d9c8cf7f-331d-56a4-8685-db1377f51f7b",
+        "href": "#d6d7fd34-afbd-5b2b-b6c0-0acba94f9075",
         "rel": "implementation"
        }
       ],
@@ -4552,7 +4552,7 @@
       ],
       "links": [
        {
-        "href": "#d9c8cf7f-331d-56a4-8685-db1377f51f7b",
+        "href": "#d6d7fd34-afbd-5b2b-b6c0-0acba94f9075",
         "rel": "implementation"
        }
       ],
@@ -4585,7 +4585,7 @@
       ],
       "links": [
        {
-        "href": "#d9c8cf7f-331d-56a4-8685-db1377f51f7b",
+        "href": "#d6d7fd34-afbd-5b2b-b6c0-0acba94f9075",
         "rel": "implementation"
        }
       ],
@@ -4618,7 +4618,7 @@
       ],
       "links": [
        {
-        "href": "#d9c8cf7f-331d-56a4-8685-db1377f51f7b",
+        "href": "#d6d7fd34-afbd-5b2b-b6c0-0acba94f9075",
         "rel": "implementation"
        }
       ],
@@ -4651,7 +4651,7 @@
       ],
       "links": [
        {
-        "href": "#d9c8cf7f-331d-56a4-8685-db1377f51f7b",
+        "href": "#d6d7fd34-afbd-5b2b-b6c0-0acba94f9075",
         "rel": "implementation"
        }
       ],
@@ -4684,7 +4684,7 @@
       ],
       "links": [
        {
-        "href": "#d9c8cf7f-331d-56a4-8685-db1377f51f7b",
+        "href": "#d6d7fd34-afbd-5b2b-b6c0-0acba94f9075",
         "rel": "implementation"
        }
       ],
@@ -4717,7 +4717,7 @@
       ],
       "links": [
        {
-        "href": "#d9c8cf7f-331d-56a4-8685-db1377f51f7b",
+        "href": "#d6d7fd34-afbd-5b2b-b6c0-0acba94f9075",
         "rel": "implementation"
        }
       ],
@@ -4750,7 +4750,7 @@
       ],
       "links": [
        {
-        "href": "#d9c8cf7f-331d-56a4-8685-db1377f51f7b",
+        "href": "#d6d7fd34-afbd-5b2b-b6c0-0acba94f9075",
         "rel": "implementation"
        }
       ],
@@ -4807,7 +4807,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -4840,7 +4840,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -4873,7 +4873,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -4906,7 +4906,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -4939,7 +4939,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -4972,7 +4972,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5005,7 +5005,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5038,7 +5038,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5071,7 +5071,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5104,7 +5104,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5137,7 +5137,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5170,7 +5170,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5203,7 +5203,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5236,7 +5236,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5269,7 +5269,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5302,7 +5302,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5335,7 +5335,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5368,7 +5368,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5401,7 +5401,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5434,7 +5434,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5467,7 +5467,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5500,7 +5500,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5533,7 +5533,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5566,7 +5566,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5599,7 +5599,7 @@
       ],
       "links": [
        {
-        "href": "#2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+        "href": "#0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
         "rel": "implementation"
        }
       ],
@@ -5656,7 +5656,7 @@
       ],
       "links": [
        {
-        "href": "#119a3e9d-2aba-52cd-a90e-fc9f27e0aee6",
+        "href": "#1a13612f-31ca-5de5-be76-77eb86dddceb",
         "rel": "implementation"
        }
       ],
@@ -5689,7 +5689,7 @@
       ],
       "links": [
        {
-        "href": "#119a3e9d-2aba-52cd-a90e-fc9f27e0aee6",
+        "href": "#1a13612f-31ca-5de5-be76-77eb86dddceb",
         "rel": "implementation"
        }
       ],
@@ -5722,7 +5722,7 @@
       ],
       "links": [
        {
-        "href": "#119a3e9d-2aba-52cd-a90e-fc9f27e0aee6",
+        "href": "#1a13612f-31ca-5de5-be76-77eb86dddceb",
         "rel": "implementation"
        }
       ],
@@ -5755,7 +5755,7 @@
       ],
       "links": [
        {
-        "href": "#119a3e9d-2aba-52cd-a90e-fc9f27e0aee6",
+        "href": "#1a13612f-31ca-5de5-be76-77eb86dddceb",
         "rel": "implementation"
        }
       ],
@@ -5788,7 +5788,7 @@
       ],
       "links": [
        {
-        "href": "#119a3e9d-2aba-52cd-a90e-fc9f27e0aee6",
+        "href": "#1a13612f-31ca-5de5-be76-77eb86dddceb",
         "rel": "implementation"
        }
       ],
@@ -5821,7 +5821,7 @@
       ],
       "links": [
        {
-        "href": "#119a3e9d-2aba-52cd-a90e-fc9f27e0aee6",
+        "href": "#1a13612f-31ca-5de5-be76-77eb86dddceb",
         "rel": "implementation"
        }
       ],
@@ -5854,7 +5854,7 @@
       ],
       "links": [
        {
-        "href": "#119a3e9d-2aba-52cd-a90e-fc9f27e0aee6",
+        "href": "#1a13612f-31ca-5de5-be76-77eb86dddceb",
         "rel": "implementation"
        }
       ],
@@ -5887,7 +5887,7 @@
       ],
       "links": [
        {
-        "href": "#119a3e9d-2aba-52cd-a90e-fc9f27e0aee6",
+        "href": "#1a13612f-31ca-5de5-be76-77eb86dddceb",
         "rel": "implementation"
        }
       ],
@@ -5920,7 +5920,7 @@
       ],
       "links": [
        {
-        "href": "#119a3e9d-2aba-52cd-a90e-fc9f27e0aee6",
+        "href": "#1a13612f-31ca-5de5-be76-77eb86dddceb",
         "rel": "implementation"
        }
       ],
@@ -5953,7 +5953,7 @@
       ],
       "links": [
        {
-        "href": "#119a3e9d-2aba-52cd-a90e-fc9f27e0aee6",
+        "href": "#1a13612f-31ca-5de5-be76-77eb86dddceb",
         "rel": "implementation"
        }
       ],
@@ -6010,7 +6010,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6043,7 +6043,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6076,7 +6076,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6109,7 +6109,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6142,7 +6142,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6175,7 +6175,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6208,7 +6208,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6241,7 +6241,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6274,7 +6274,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6307,7 +6307,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6340,7 +6340,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6373,7 +6373,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6406,7 +6406,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6439,7 +6439,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6472,7 +6472,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6505,7 +6505,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6538,7 +6538,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6571,7 +6571,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6604,7 +6604,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6637,7 +6637,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6670,7 +6670,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6703,7 +6703,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6736,7 +6736,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6769,7 +6769,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6802,7 +6802,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6835,7 +6835,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6868,7 +6868,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6901,7 +6901,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6934,7 +6934,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -6967,7 +6967,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -7000,7 +7000,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -7033,7 +7033,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -7066,7 +7066,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -7099,7 +7099,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -7132,7 +7132,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -7165,7 +7165,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -7198,7 +7198,7 @@
       ],
       "links": [
        {
-        "href": "#8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+        "href": "#e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
         "rel": "implementation"
        }
       ],
@@ -7255,7 +7255,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7288,7 +7288,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7321,7 +7321,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7354,7 +7354,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7387,7 +7387,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7420,7 +7420,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7453,7 +7453,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7486,7 +7486,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7519,7 +7519,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7552,7 +7552,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7585,7 +7585,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7618,7 +7618,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7651,7 +7651,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7684,7 +7684,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7717,7 +7717,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7750,7 +7750,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7783,7 +7783,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7816,7 +7816,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7849,7 +7849,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7882,7 +7882,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7915,7 +7915,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -7948,7 +7948,7 @@
       ],
       "links": [
        {
-        "href": "#8fc6af57-5751-5871-b058-03646395577e",
+        "href": "#d0f28cbe-8217-572c-9803-24bde100fb18",
         "rel": "implementation"
        }
       ],
@@ -8005,7 +8005,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8038,7 +8038,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8071,7 +8071,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8104,7 +8104,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8137,7 +8137,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8170,7 +8170,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8203,7 +8203,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8236,7 +8236,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8269,7 +8269,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8302,7 +8302,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8335,7 +8335,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8368,7 +8368,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8401,7 +8401,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8434,7 +8434,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8467,7 +8467,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8500,7 +8500,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8533,7 +8533,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8566,7 +8566,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8599,7 +8599,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8632,7 +8632,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8665,7 +8665,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8698,7 +8698,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8731,7 +8731,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8764,7 +8764,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8797,7 +8797,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8830,7 +8830,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8863,7 +8863,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8896,7 +8896,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8929,7 +8929,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8962,7 +8962,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -8995,7 +8995,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -9028,7 +9028,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -9061,7 +9061,7 @@
       ],
       "links": [
        {
-        "href": "#80cf509d-d037-541b-aa38-2d050f0db336",
+        "href": "#9a711c15-8d2d-5f0d-b485-3de41519d700",
         "rel": "implementation"
        }
       ],
@@ -9118,7 +9118,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9151,7 +9151,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9184,7 +9184,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9217,7 +9217,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9250,7 +9250,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9283,7 +9283,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9316,7 +9316,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9349,7 +9349,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9382,7 +9382,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9415,7 +9415,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9448,7 +9448,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9481,7 +9481,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9514,7 +9514,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9547,7 +9547,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9580,7 +9580,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9613,7 +9613,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9646,7 +9646,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9679,7 +9679,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9712,7 +9712,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9745,7 +9745,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9778,7 +9778,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9811,7 +9811,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9844,7 +9844,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9877,7 +9877,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9910,7 +9910,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9943,7 +9943,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -9976,7 +9976,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -10009,7 +10009,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -10042,7 +10042,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -10075,7 +10075,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -10108,7 +10108,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -10141,7 +10141,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -10174,7 +10174,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -10207,7 +10207,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -10240,7 +10240,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -10273,7 +10273,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -10306,7 +10306,7 @@
       ],
       "links": [
        {
-        "href": "#19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+        "href": "#6891a5f3-d20c-5482-924a-37b6be047adb",
         "rel": "implementation"
        }
       ],
@@ -10325,7 +10325,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "d1251bbb-585a-567d-b4d4-9cb2c522d19f",
+     "uuid": "58d9c3bc-1aae-510c-95ab-8bd8911b542f",
      "title": "Digital Sovereignty — AI/ML Sovereignty",
      "props": [
       {
@@ -10336,13 +10336,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "b4b97035-5e18-569e-bc35-eac1d60f30e1",
+     "uuid": "20d96673-26f8-5f42-9a60-70f25bfaf12a",
      "title": "Digital Sovereignty — Breach Notification Sovereignty",
      "props": [
       {
@@ -10353,13 +10353,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/sovereignty/digital_sovereignty/breach_notification_sovereignty.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/sovereignty/digital_sovereignty/breach_notification_sovereignty.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "5cec3247-e929-5be0-84cd-e17aea225ef5",
+     "uuid": "a88a9ade-a4d2-5914-8d71-55753f2bdcc8",
      "title": "Digital Sovereignty — Cryptographic Sovereignty",
      "props": [
       {
@@ -10370,13 +10370,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "185a8e04-bf72-59ab-b5d6-b5a5271d66e8",
+     "uuid": "fd96545c-9311-52ca-b672-ea8a4ac5834e",
      "title": "Digital Sovereignty — Cyber Resilience",
      "props": [
       {
@@ -10387,13 +10387,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/sovereignty/digital_sovereignty/cyber_resilience_sovereignty.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/sovereignty/digital_sovereignty/cyber_resilience_sovereignty.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "a6c11dfe-d4c4-5c31-a067-1e5a5eddb6e5",
+     "uuid": "01d815a7-9946-52c0-a057-41092a38ce54",
      "title": "Digital Sovereignty — Data Residency",
      "props": [
       {
@@ -10404,13 +10404,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/sovereignty/digital_sovereignty/data_residency.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/sovereignty/digital_sovereignty/data_residency.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "d9c8cf7f-331d-56a4-8685-db1377f51f7b",
+     "uuid": "d6d7fd34-afbd-5b2b-b6c0-0acba94f9075",
      "title": "Digital Sovereignty — Aggregator",
      "props": [
       {
@@ -10421,13 +10421,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/sovereignty/digital_sovereignty/digital_sovereignty_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/sovereignty/digital_sovereignty/digital_sovereignty_main.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "2ed45ded-e0f5-56a1-b9a2-7510adbdb9ad",
+     "uuid": "0ee3a61a-7291-58e8-9c05-97e99d0c11c4",
      "title": "Digital Sovereignty — DORA (Digital Operational Resilience Act)",
      "props": [
       {
@@ -10438,13 +10438,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/sovereignty/digital_sovereignty/dora_sovereignty.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/sovereignty/digital_sovereignty/dora_sovereignty.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "119a3e9d-2aba-52cd-a90e-fc9f27e0aee6",
+     "uuid": "1a13612f-31ca-5de5-be76-77eb86dddceb",
      "title": "Digital Sovereignty — Geopolitical Event Triggers",
      "props": [
       {
@@ -10455,13 +10455,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/sovereignty/digital_sovereignty/geopolitical_sovereignty.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/sovereignty/digital_sovereignty/geopolitical_sovereignty.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "8f8b0212-aeb3-59d6-b87a-bf27fef84ff6",
+     "uuid": "e8ee36c3-171e-58c9-8af8-0e2d27d092e1",
      "title": "Digital Sovereignty — Infrastructure Sovereignty",
      "props": [
       {
@@ -10472,13 +10472,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/sovereignty/digital_sovereignty/infrastructure_sovereignty.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/sovereignty/digital_sovereignty/infrastructure_sovereignty.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "8fc6af57-5751-5871-b058-03646395577e",
+     "uuid": "d0f28cbe-8217-572c-9803-24bde100fb18",
      "title": "Digital Sovereignty — Network Sovereignty",
      "props": [
       {
@@ -10489,13 +10489,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/sovereignty/digital_sovereignty/network_sovereignty.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/sovereignty/digital_sovereignty/network_sovereignty.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "80cf509d-d037-541b-aa38-2d050f0db336",
+     "uuid": "9a711c15-8d2d-5f0d-b485-3de41519d700",
      "title": "Digital Sovereignty — Operational Sovereignty",
      "props": [
       {
@@ -10506,13 +10506,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/sovereignty/digital_sovereignty/operational_sovereignty.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/sovereignty/digital_sovereignty/operational_sovereignty.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "19445f5d-d9f6-50a4-88b1-65a0015a03ee",
+     "uuid": "6891a5f3-d20c-5482-924a-37b6be047adb",
      "title": "Digital Sovereignty — Software Sovereignty",
      "props": [
       {
@@ -10523,7 +10523,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/frameworks/sovereignty/digital_sovereignty/software_sovereignty.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/sovereignty/digital_sovereignty/software_sovereignty.rego",
        "media-type": "text/plain"
       }
      ]

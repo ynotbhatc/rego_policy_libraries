@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "cf57ee10-c76c-503b-9cc8-092557ff4e7e",
+  "uuid": "6157e066-e89b-507f-8dc2-c987272a87b4",
   "metadata": {
    "title": "Rego Policy Libraries — cis_ubuntu_20_04 (CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 1.6: Mandatory Access Controls)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#94a0abb8-1478-550b-9c5f-1f24073b204d",
+        "href": "#d4a1604d-c18c-5942-81bf-26314dafc540",
         "rel": "implementation"
        }
       ],
@@ -123,11 +123,11 @@
       ],
       "links": [
        {
-        "href": "#94a0abb8-1478-550b-9c5f-1f24073b204d",
+        "href": "#d4a1604d-c18c-5942-81bf-26314dafc540",
         "rel": "implementation"
        },
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        }
       ],
@@ -195,7 +195,7 @@
       ],
       "links": [
        {
-        "href": "#94a0abb8-1478-550b-9c5f-1f24073b204d",
+        "href": "#d4a1604d-c18c-5942-81bf-26314dafc540",
         "rel": "implementation"
        }
       ],
@@ -258,7 +258,7 @@
       ],
       "links": [
        {
-        "href": "#94a0abb8-1478-550b-9c5f-1f24073b204d",
+        "href": "#d4a1604d-c18c-5942-81bf-26314dafc540",
         "rel": "implementation"
        }
       ],
@@ -306,7 +306,7 @@
       ],
       "links": [
        {
-        "href": "#94a0abb8-1478-550b-9c5f-1f24073b204d",
+        "href": "#d4a1604d-c18c-5942-81bf-26314dafc540",
         "rel": "implementation"
        }
       ],
@@ -339,7 +339,7 @@
       ],
       "links": [
        {
-        "href": "#94a0abb8-1478-550b-9c5f-1f24073b204d",
+        "href": "#d4a1604d-c18c-5942-81bf-26314dafc540",
         "rel": "implementation"
        }
       ],
@@ -396,7 +396,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -444,7 +444,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -482,7 +482,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -496,6 +496,11 @@
         "id": "cis_ubuntu_20_04-CIS-4.1.2.1_obj.1",
         "name": "assessment-objective",
         "prose": "max_log_file not configured in auditd.conf"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-4.1.2.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "max_log_file is %s, should be a whole number of megabytes"
        }
       ],
       "class": "security"
@@ -520,7 +525,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -558,7 +563,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -601,7 +606,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -610,6 +615,11 @@
         "id": "cis_ubuntu_20_04-CIS-4.1.1.4_stmt",
         "name": "statement",
         "prose": "audit_backlog_limit not configured (should be 8192 or higher)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-4.1.1.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "audit_backlog_limit is %d, should be 8192 or higher"
        }
       ],
       "class": "security"
@@ -634,7 +644,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -648,6 +658,16 @@
         "id": "cis_ubuntu_20_04-CIS-4.1.2.2_obj.1",
         "name": "assessment-objective",
         "prose": "max_log_file_action set to ignore (no action on full logs)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-4.1.2.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "max_log_file_action is %s, should be keep_logs"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-4.1.2.2_obj.3",
+        "name": "assessment-objective",
+        "prose": "max_log_file_action not configured in auditd.conf (the default rotates logs away), should be keep_logs"
        }
       ],
       "class": "security"
@@ -672,7 +692,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -710,7 +730,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -743,7 +763,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -776,7 +796,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -814,7 +834,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -847,7 +867,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -880,7 +900,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -913,7 +933,7 @@
       ],
       "links": [
        {
-        "href": "#97562657-7944-5009-a414-b62158300bff",
+        "href": "#e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
         "rel": "implementation"
        }
       ],
@@ -970,11 +990,11 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        },
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -1017,11 +1037,11 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        },
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -1059,11 +1079,11 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        },
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -1101,11 +1121,11 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        },
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -1163,7 +1183,7 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        }
       ],
@@ -1196,11 +1216,11 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        },
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -1243,11 +1263,11 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        },
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -1285,11 +1305,11 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        },
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -1327,11 +1347,11 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        },
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -1369,7 +1389,7 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        }
       ],
@@ -1402,7 +1422,7 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        }
       ],
@@ -1435,7 +1455,7 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        }
       ],
@@ -1468,7 +1488,7 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        }
       ],
@@ -1501,7 +1521,7 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        }
       ],
@@ -1534,7 +1554,7 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        }
       ],
@@ -1567,7 +1587,7 @@
       ],
       "links": [
        {
-        "href": "#814af161-1be5-596e-8b05-571b7f21982a",
+        "href": "#cab91707-5e3a-5596-9bbb-a276e823e530",
         "rel": "implementation"
        }
       ],
@@ -1624,7 +1644,7 @@
       ],
       "links": [
        {
-        "href": "#0e21a0a5-6759-5b00-a680-2141d73b389e",
+        "href": "#32d7c7a2-ab81-5579-8834-68d3c541cf4f",
         "rel": "implementation"
        }
       ],
@@ -1657,7 +1677,7 @@
       ],
       "links": [
        {
-        "href": "#0e21a0a5-6759-5b00-a680-2141d73b389e",
+        "href": "#32d7c7a2-ab81-5579-8834-68d3c541cf4f",
         "rel": "implementation"
        }
       ],
@@ -1714,7 +1734,7 @@
       ],
       "links": [
        {
-        "href": "#db1d9ab5-cf85-57d3-a3b4-085bd07f1578",
+        "href": "#c69e9ab8-84cd-50c8-9be6-f29ecd89e8f5",
         "rel": "implementation"
        }
       ],
@@ -1752,7 +1772,7 @@
       ],
       "links": [
        {
-        "href": "#db1d9ab5-cf85-57d3-a3b4-085bd07f1578",
+        "href": "#c69e9ab8-84cd-50c8-9be6-f29ecd89e8f5",
         "rel": "implementation"
        }
       ],
@@ -1810,7 +1830,7 @@
       ],
       "links": [
        {
-        "href": "#db1d9ab5-cf85-57d3-a3b4-085bd07f1578",
+        "href": "#c69e9ab8-84cd-50c8-9be6-f29ecd89e8f5",
         "rel": "implementation"
        }
       ],
@@ -1858,7 +1878,7 @@
       ],
       "links": [
        {
-        "href": "#db1d9ab5-cf85-57d3-a3b4-085bd07f1578",
+        "href": "#c69e9ab8-84cd-50c8-9be6-f29ecd89e8f5",
         "rel": "implementation"
        }
       ],
@@ -1906,7 +1926,7 @@
       ],
       "links": [
        {
-        "href": "#db1d9ab5-cf85-57d3-a3b4-085bd07f1578",
+        "href": "#c69e9ab8-84cd-50c8-9be6-f29ecd89e8f5",
         "rel": "implementation"
        }
       ],
@@ -1954,7 +1974,7 @@
       ],
       "links": [
        {
-        "href": "#db1d9ab5-cf85-57d3-a3b4-085bd07f1578",
+        "href": "#c69e9ab8-84cd-50c8-9be6-f29ecd89e8f5",
         "rel": "implementation"
        }
       ],
@@ -2002,7 +2022,7 @@
       ],
       "links": [
        {
-        "href": "#db1d9ab5-cf85-57d3-a3b4-085bd07f1578",
+        "href": "#c69e9ab8-84cd-50c8-9be6-f29ecd89e8f5",
         "rel": "implementation"
        }
       ],
@@ -2050,7 +2070,7 @@
       ],
       "links": [
        {
-        "href": "#db1d9ab5-cf85-57d3-a3b4-085bd07f1578",
+        "href": "#c69e9ab8-84cd-50c8-9be6-f29ecd89e8f5",
         "rel": "implementation"
        }
       ],
@@ -2068,7 +2088,7 @@
        {
         "id": "cis_ubuntu_20_04-CIS-5.1.8_obj.2",
         "name": "assessment-objective",
-        "prose": "/etc/cron.allow has mode %s, should be 0600"
+        "prose": "/etc/cron.allow has mode %s, should be 0640 or more restrictive"
        },
        {
         "id": "cis_ubuntu_20_04-CIS-5.1.8_obj.3",
@@ -2098,7 +2118,7 @@
       ],
       "links": [
        {
-        "href": "#db1d9ab5-cf85-57d3-a3b4-085bd07f1578",
+        "href": "#c69e9ab8-84cd-50c8-9be6-f29ecd89e8f5",
         "rel": "implementation"
        }
       ],
@@ -2116,7 +2136,7 @@
        {
         "id": "cis_ubuntu_20_04-CIS-5.1.9_obj.2",
         "name": "assessment-objective",
-        "prose": "/etc/at.allow has mode %s, should be 0600"
+        "prose": "/etc/at.allow has mode %s, should be 0640 or more restrictive"
        },
        {
         "id": "cis_ubuntu_20_04-CIS-5.1.9_obj.3",
@@ -2146,7 +2166,7 @@
       ],
       "links": [
        {
-        "href": "#db1d9ab5-cf85-57d3-a3b4-085bd07f1578",
+        "href": "#c69e9ab8-84cd-50c8-9be6-f29ecd89e8f5",
         "rel": "implementation"
        }
       ],
@@ -2179,7 +2199,7 @@
       ],
       "links": [
        {
-        "href": "#db1d9ab5-cf85-57d3-a3b4-085bd07f1578",
+        "href": "#c69e9ab8-84cd-50c8-9be6-f29ecd89e8f5",
         "rel": "implementation"
        }
       ],
@@ -2236,7 +2256,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2289,7 +2309,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2337,7 +2357,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2385,7 +2405,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2433,7 +2453,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2501,7 +2521,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2531,7 +2551,7 @@
      },
      {
       "id": "cis_ubuntu_20_04-CIS-6.1.6",
-      "title": "/etc/shadow has insecure permissions (mode: %s, expected: 0000/0400/0600)",
+      "title": "/etc/shadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)",
       "props": [
        {
         "name": "label",
@@ -2549,7 +2569,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2557,14 +2577,14 @@
        {
         "id": "cis_ubuntu_20_04-CIS-6.1.6_stmt",
         "name": "statement",
-        "prose": "/etc/shadow has insecure permissions (mode: %s, expected: 0000/0400/0600)"
+        "prose": "/etc/shadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_ubuntu_20_04-CIS-6.1.8",
-      "title": "/etc/gshadow has insecure permissions (mode: %s, expected: 0000/0400/0600)",
+      "title": "/etc/gshadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)",
       "props": [
        {
         "name": "label",
@@ -2582,7 +2602,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2590,7 +2610,7 @@
        {
         "id": "cis_ubuntu_20_04-CIS-6.1.8_stmt",
         "name": "statement",
-        "prose": "/etc/gshadow has insecure permissions (mode: %s, expected: 0000/0400/0600)"
+        "prose": "/etc/gshadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)"
        }
       ],
       "class": "security"
@@ -2615,7 +2635,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2648,7 +2668,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2681,7 +2701,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2714,7 +2734,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2747,7 +2767,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2780,7 +2800,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2813,7 +2833,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2846,7 +2866,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2879,7 +2899,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2912,7 +2932,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2945,7 +2965,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -2978,7 +2998,7 @@
       ],
       "links": [
        {
-        "href": "#ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+        "href": "#af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
         "rel": "implementation"
        }
       ],
@@ -3035,7 +3055,7 @@
       ],
       "links": [
        {
-        "href": "#e53d6909-d23f-5b14-855d-17757748589d",
+        "href": "#4ca10621-ae21-5374-808d-43638feae6be",
         "rel": "implementation"
        }
       ],
@@ -3093,7 +3113,7 @@
       ],
       "links": [
        {
-        "href": "#e53d6909-d23f-5b14-855d-17757748589d",
+        "href": "#4ca10621-ae21-5374-808d-43638feae6be",
         "rel": "implementation"
        }
       ],
@@ -3126,7 +3146,7 @@
       ],
       "links": [
        {
-        "href": "#e53d6909-d23f-5b14-855d-17757748589d",
+        "href": "#4ca10621-ae21-5374-808d-43638feae6be",
         "rel": "implementation"
        }
       ],
@@ -3159,7 +3179,7 @@
       ],
       "links": [
        {
-        "href": "#e53d6909-d23f-5b14-855d-17757748589d",
+        "href": "#4ca10621-ae21-5374-808d-43638feae6be",
         "rel": "implementation"
        }
       ],
@@ -3202,7 +3222,7 @@
       ],
       "links": [
        {
-        "href": "#e53d6909-d23f-5b14-855d-17757748589d",
+        "href": "#4ca10621-ae21-5374-808d-43638feae6be",
         "rel": "implementation"
        }
       ],
@@ -3240,7 +3260,7 @@
       ],
       "links": [
        {
-        "href": "#e53d6909-d23f-5b14-855d-17757748589d",
+        "href": "#4ca10621-ae21-5374-808d-43638feae6be",
         "rel": "implementation"
        }
       ],
@@ -3302,7 +3322,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3335,7 +3355,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3368,7 +3388,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3401,7 +3421,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3434,7 +3454,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3467,7 +3487,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3510,7 +3530,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3553,7 +3573,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3596,7 +3616,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3629,7 +3649,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3662,7 +3682,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3695,7 +3715,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3728,7 +3748,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3761,7 +3781,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3794,7 +3814,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3807,10 +3827,35 @@
        {
         "id": "cis_ubuntu_20_04-CIS-1.8.4_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing — initial_setup.gdm_idle_delay is not a number"
+        "prose": "GDM idle delay is %v, which disables the idle lock; should be 1 to 900 seconds"
        },
        {
         "id": "cis_ubuntu_20_04-CIS-1.8.4_obj.2",
+        "name": "assessment-objective",
+        "prose": "GDM lock delay is %v seconds, should be 5 or less"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.8.4_obj.3",
+        "name": "assessment-objective",
+        "prose": "GDM lock delay is %v, not a valid delay; should be 0 to 5 seconds"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.8.4_obj.4",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gdm_lock_delay is not a number"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.8.4_obj.5",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gdm_lock_delay not collected"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.8.4_obj.6",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gdm_idle_delay is not a number"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.8.4_obj.7",
         "name": "assessment-objective",
         "prose": "evidence missing — initial_setup.gdm_idle_delay not collected"
        }
@@ -3837,7 +3882,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3870,7 +3915,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3903,7 +3948,7 @@
       ],
       "links": [
        {
-        "href": "#c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+        "href": "#45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
         "rel": "implementation"
        }
       ],
@@ -3960,7 +4005,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -3993,7 +4038,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4026,7 +4071,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4074,7 +4119,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4107,7 +4152,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4145,7 +4190,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4178,7 +4223,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4211,7 +4256,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4254,7 +4299,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4287,7 +4332,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4320,7 +4365,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4353,7 +4398,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4386,7 +4431,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4419,7 +4464,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4452,7 +4497,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4485,7 +4530,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4518,7 +4563,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4551,7 +4596,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4584,7 +4629,7 @@
       ],
       "links": [
        {
-        "href": "#e4ba789b-bbe0-5165-b628-dce06af990e5",
+        "href": "#732c1f4c-907b-50c0-83c9-b3ca87f006c6",
         "rel": "implementation"
        }
       ],
@@ -4641,7 +4686,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -4689,7 +4734,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -4747,7 +4792,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -4790,7 +4835,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -4838,7 +4883,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -4871,7 +4916,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -4904,7 +4949,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -4937,7 +4982,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -4970,7 +5015,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -5008,7 +5053,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -5041,7 +5086,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -5074,7 +5119,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -5107,7 +5152,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -5150,7 +5195,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -5183,7 +5228,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -5221,7 +5266,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -5254,7 +5299,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -5287,7 +5332,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -5320,7 +5365,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -5353,7 +5398,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -5386,7 +5431,7 @@
       ],
       "links": [
        {
-        "href": "#61599137-10ae-5727-961c-e1b96f85507d",
+        "href": "#5e43629c-f1e4-5910-926e-07b545644b30",
         "rel": "implementation"
        }
       ],
@@ -5443,7 +5488,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -5476,7 +5521,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -5501,7 +5546,7 @@
      },
      {
       "id": "cis_ubuntu_20_04-CIS-5.4.1.2",
-      "title": "Password complexity not configured (minclass or dcredit not set)",
+      "title": "Password complexity not configured (minclass below 2 and no negative dcredit/ucredit/lcredit/ocredit)",
       "props": [
        {
         "name": "label",
@@ -5519,7 +5564,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -5527,7 +5572,17 @@
        {
         "id": "cis_ubuntu_20_04-CIS-5.4.1.2_stmt",
         "name": "statement",
-        "prose": "Password complexity not configured (minclass or dcredit not set)"
+        "prose": "Password complexity not configured (minclass below 2 and no negative dcredit/ucredit/lcredit/ocredit)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.4.1.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "pwquality %s is %d, a length credit; should be 0 or negative"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.4.1.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "pwquality %s is not a whole number (%s)"
        }
       ],
       "class": "security"
@@ -5552,7 +5607,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -5570,15 +5625,25 @@
        {
         "id": "cis_ubuntu_20_04-CIS-5.4.2_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing — pam.faillock_deny is not a number"
+        "prose": "Account lockout threshold is %v, which disables the lockout; should be 1 to 5"
        },
        {
         "id": "cis_ubuntu_20_04-CIS-5.4.2_obj.3",
         "name": "assessment-objective",
-        "prose": "Account unlock time is %d seconds, should be 900 or more (or 0 for never)"
+        "prose": "evidence missing — pam.faillock_deny is not a number"
        },
        {
         "id": "cis_ubuntu_20_04-CIS-5.4.2_obj.4",
+        "name": "assessment-objective",
+        "prose": "Account unlock time is %d seconds, should be 900 or more (or 0 for never)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.4.2_obj.5",
+        "name": "assessment-objective",
+        "prose": "Account unlock time is %v, which is not a valid time; should be 900 or more (or 0 for never)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.4.2_obj.6",
         "name": "assessment-objective",
         "prose": "evidence missing — pam.faillock_unlock_time is not a number"
        }
@@ -5605,7 +5670,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -5618,7 +5683,7 @@
        {
         "id": "cis_ubuntu_20_04-CIS-5.4.3_obj.1",
         "name": "assessment-objective",
-        "prose": "Password history remembers only %d passwords, should be 5 or more"
+        "prose": "Password history remembers only %d passwords, should be 24 or more"
        },
        {
         "id": "cis_ubuntu_20_04-CIS-5.4.3_obj.2",
@@ -5648,7 +5713,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -5686,7 +5751,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -5724,7 +5789,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -5736,6 +5801,11 @@
        },
        {
         "id": "cis_ubuntu_20_04-CIS-5.5.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "PASS_MAX_DAYS is %v, which disables password expiry; should be 1 to 365"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.5.2_obj.2",
         "name": "assessment-objective",
         "prose": "evidence missing — pam.pass_max_days is not a number"
        }
@@ -5762,7 +5832,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -5782,7 +5852,7 @@
      },
      {
       "id": "cis_ubuntu_20_04-CIS-5.5.4",
-      "title": "INACTIVE is %d days, should be 30 or less",
+      "title": "INACTIVE is %d days, should be 45 or less",
       "props": [
        {
         "name": "label",
@@ -5800,7 +5870,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -5808,7 +5878,7 @@
        {
         "id": "cis_ubuntu_20_04-CIS-5.5.4_stmt",
         "name": "statement",
-        "prose": "INACTIVE is %d days, should be 30 or less"
+        "prose": "INACTIVE is %d days, should be 45 or less"
        },
        {
         "id": "cis_ubuntu_20_04-CIS-5.5.4_obj.1",
@@ -5848,7 +5918,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -5881,7 +5951,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -5914,7 +5984,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -5932,20 +6002,25 @@
        {
         "id": "cis_ubuntu_20_04-CIS-5.5.x_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing — pam.tmout_value is not a number"
+        "prose": "TMOUT is %v, which disables the session timeout; should be 1 to 900"
        },
        {
         "id": "cis_ubuntu_20_04-CIS-5.5.x_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing — pam.default_umask not collected"
+        "prose": "evidence missing — pam.tmout_value is not a number"
        },
        {
         "id": "cis_ubuntu_20_04-CIS-5.5.x_obj.4",
         "name": "assessment-objective",
-        "prose": "Default umask is %v, should be 027 or more restrictive"
+        "prose": "evidence missing — pam.default_umask not collected"
        },
        {
         "id": "cis_ubuntu_20_04-CIS-5.5.x_obj.5",
+        "name": "assessment-objective",
+        "prose": "Default umask is %v, should be 027 or more restrictive"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.5.x_obj.6",
         "name": "assessment-objective",
         "prose": "Default umask is %s, should be 027 or more restrictive"
        }
@@ -5972,7 +6047,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -6005,7 +6080,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -6038,7 +6113,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -6071,7 +6146,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -6104,7 +6179,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -6137,7 +6212,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -6170,7 +6245,7 @@
       ],
       "links": [
        {
-        "href": "#9e0933a5-f440-58a5-ad15-049cfd9df18d",
+        "href": "#9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
         "rel": "implementation"
        }
       ],
@@ -6227,7 +6302,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6265,7 +6340,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6323,7 +6398,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6386,7 +6461,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6424,7 +6499,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6457,7 +6532,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6490,7 +6565,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6528,7 +6603,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6566,7 +6641,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6599,7 +6674,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6632,7 +6707,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6670,7 +6745,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6703,7 +6778,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6736,7 +6811,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6769,7 +6844,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6802,7 +6877,7 @@
       ],
       "links": [
        {
-        "href": "#6e81562e-3518-5c12-bd48-fec657ee5b9a",
+        "href": "#f142f2ae-8706-57ea-9442-7c93cf19c59a",
         "rel": "implementation"
        }
       ],
@@ -6859,7 +6934,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -6892,7 +6967,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -6940,7 +7015,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -6978,7 +7053,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7016,7 +7091,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7049,7 +7124,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7082,7 +7157,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7115,7 +7190,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7148,7 +7223,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7181,7 +7256,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7214,7 +7289,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7247,7 +7322,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7280,7 +7355,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7313,7 +7388,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7346,7 +7421,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7360,6 +7435,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.14_obj.1",
         "name": "assessment-objective",
         "prose": "SSH warning banner (Banner) is not configured"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.14_obj.2",
+        "name": "assessment-objective",
+        "prose": "SSH Banner is %s, should be the path of a banner file"
        }
       ],
       "class": "security"
@@ -7384,7 +7464,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7417,7 +7497,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7460,7 +7540,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7469,6 +7549,16 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.16_stmt",
         "name": "statement",
         "prose": "SSH MaxStartups is not configured"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.16_obj.1",
+        "name": "assessment-objective",
+        "prose": "SSH MaxStartups is %s, not a start:rate:full value; should be 10:30:60 or more restrictive"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.16_obj.2",
+        "name": "assessment-objective",
+        "prose": "SSH MaxStartups is %s, should be 10:30:60 or more restrictive"
        }
       ],
       "class": "security"
@@ -7493,7 +7583,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7531,7 +7621,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7579,7 +7669,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7593,6 +7683,26 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.19_obj.1",
         "name": "assessment-objective",
         "prose": "SSH ClientAliveCountMax is not configured"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.19_obj.2",
+        "name": "assessment-objective",
+        "prose": "SSH ClientAliveInterval is %s, not a time value; should be greater than 0"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.19_obj.3",
+        "name": "assessment-objective",
+        "prose": "SSH ClientAliveInterval is %s (0 disables the keepalive), should be greater than 0"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.19_obj.4",
+        "name": "assessment-objective",
+        "prose": "SSH ClientAliveCountMax is %s, not a whole number; should be greater than 0"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.19_obj.5",
+        "name": "assessment-objective",
+        "prose": "SSH ClientAliveCountMax is %s (0 never ends an unresponsive session), should be greater than 0"
        }
       ],
       "class": "security"
@@ -7617,7 +7727,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7650,7 +7760,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7683,7 +7793,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7716,7 +7826,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7749,7 +7859,7 @@
       ],
       "links": [
        {
-        "href": "#86553b37-1f2f-5e47-b48f-178770cc8773",
+        "href": "#afad9744-d742-5ecc-9784-3e493d3aa162",
         "rel": "implementation"
        }
       ],
@@ -7806,7 +7916,7 @@
       ],
       "links": [
        {
-        "href": "#4c475122-b2c4-5ec8-8b0e-c973ceeed5a0",
+        "href": "#e6e5dd00-ef01-5068-9bcb-d6d6e1bf077d",
         "rel": "implementation"
        }
       ],
@@ -7839,7 +7949,7 @@
       ],
       "links": [
        {
-        "href": "#4c475122-b2c4-5ec8-8b0e-c973ceeed5a0",
+        "href": "#e6e5dd00-ef01-5068-9bcb-d6d6e1bf077d",
         "rel": "implementation"
        }
       ],
@@ -7872,7 +7982,7 @@
       ],
       "links": [
        {
-        "href": "#4c475122-b2c4-5ec8-8b0e-c973ceeed5a0",
+        "href": "#e6e5dd00-ef01-5068-9bcb-d6d6e1bf077d",
         "rel": "implementation"
        }
       ],
@@ -7905,7 +8015,7 @@
       ],
       "links": [
        {
-        "href": "#4c475122-b2c4-5ec8-8b0e-c973ceeed5a0",
+        "href": "#e6e5dd00-ef01-5068-9bcb-d6d6e1bf077d",
         "rel": "implementation"
        }
       ],
@@ -7938,7 +8048,7 @@
       ],
       "links": [
        {
-        "href": "#4c475122-b2c4-5ec8-8b0e-c973ceeed5a0",
+        "href": "#e6e5dd00-ef01-5068-9bcb-d6d6e1bf077d",
         "rel": "implementation"
        }
       ],
@@ -7953,7 +8063,7 @@
      },
      {
       "id": "cis_ubuntu_20_04-CIS-5.3.6",
-      "title": "sudo timestamp_timeout is %d minutes, should be 15 or less",
+      "title": "sudo timestamp_timeout is %v minutes, should be 15 or less",
       "props": [
        {
         "name": "label",
@@ -7971,7 +8081,7 @@
       ],
       "links": [
        {
-        "href": "#4c475122-b2c4-5ec8-8b0e-c973ceeed5a0",
+        "href": "#e6e5dd00-ef01-5068-9bcb-d6d6e1bf077d",
         "rel": "implementation"
        }
       ],
@@ -7979,12 +8089,12 @@
        {
         "id": "cis_ubuntu_20_04-CIS-5.3.6_stmt",
         "name": "statement",
-        "prose": "sudo timestamp_timeout is %d minutes, should be 15 or less"
+        "prose": "sudo timestamp_timeout is %v minutes, should be 15 or less"
        },
        {
         "id": "cis_ubuntu_20_04-CIS-5.3.6_obj.1",
         "name": "assessment-objective",
-        "prose": "sudo timestamp_timeout is negative (0 is recommended for high security)"
+        "prose": "sudo timestamp_timeout is %v; a negative value disables the timeout, should be 0 to 15"
        },
        {
         "id": "cis_ubuntu_20_04-CIS-5.3.6_obj.2",
@@ -8014,7 +8124,7 @@
       ],
       "links": [
        {
-        "href": "#4c475122-b2c4-5ec8-8b0e-c973ceeed5a0",
+        "href": "#e6e5dd00-ef01-5068-9bcb-d6d6e1bf077d",
         "rel": "implementation"
        }
       ],
@@ -8052,7 +8162,7 @@
       ],
       "links": [
        {
-        "href": "#4c475122-b2c4-5ec8-8b0e-c973ceeed5a0",
+        "href": "#e6e5dd00-ef01-5068-9bcb-d6d6e1bf077d",
         "rel": "implementation"
        }
       ],
@@ -8095,7 +8205,7 @@
       ],
       "links": [
        {
-        "href": "#4c475122-b2c4-5ec8-8b0e-c973ceeed5a0",
+        "href": "#e6e5dd00-ef01-5068-9bcb-d6d6e1bf077d",
         "rel": "implementation"
        }
       ],
@@ -8128,7 +8238,7 @@
       ],
       "links": [
        {
-        "href": "#4c475122-b2c4-5ec8-8b0e-c973ceeed5a0",
+        "href": "#e6e5dd00-ef01-5068-9bcb-d6d6e1bf077d",
         "rel": "implementation"
        }
       ],
@@ -8185,7 +8295,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8218,7 +8328,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8251,7 +8361,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8284,7 +8394,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8317,7 +8427,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8350,7 +8460,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8383,7 +8493,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8421,7 +8531,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8459,7 +8569,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8512,7 +8622,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8545,7 +8655,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8578,7 +8688,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8611,7 +8721,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8644,7 +8754,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8677,7 +8787,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8710,7 +8820,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8743,7 +8853,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8776,7 +8886,7 @@
       ],
       "links": [
        {
-        "href": "#6104bc91-8a71-5c26-8533-ee5457bfe11e",
+        "href": "#1feca765-dad2-5755-b039-b7e92900e51f",
         "rel": "implementation"
        }
       ],
@@ -8805,7 +8915,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "94a0abb8-1478-550b-9c5f-1f24073b204d",
+     "uuid": "d4a1604d-c18c-5942-81bf-26314dafc540",
      "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 1.6: Mandatory Access Controls",
      "props": [
       {
@@ -8816,13 +8926,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/apparmor_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/apparmor_validation.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "97562657-7944-5009-a414-b62158300bff",
+     "uuid": "e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
      "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 4.1: Configure System Accounting (auditd)",
      "props": [
       {
@@ -8833,13 +8943,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/auditd_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/auditd_validation.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "814af161-1be5-596e-8b05-571b7f21982a",
+     "uuid": "cab91707-5e3a-5596-9bbb-a276e823e530",
      "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 1.3-1.5: Boot Security and Process Hardening",
      "props": [
       {
@@ -8850,13 +8960,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/boot_security_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/boot_security_validation.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "0e21a0a5-6759-5b00-a680-2141d73b389e",
+     "uuid": "32d7c7a2-ab81-5579-8834-68d3c541cf4f",
      "title": "CIS Ubuntu 20.04 LTS Benchmark - Complete Compliance Assessment",
      "props": [
       {
@@ -8867,13 +8977,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/cis_ubuntu_20_04_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/cis_ubuntu_20_04_complete.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "db1d9ab5-cf85-57d3-a3b4-085bd07f1578",
+     "uuid": "c69e9ab8-84cd-50c8-9be6-f29ecd89e8f5",
      "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 5.1: Configure time-based job schedulers",
      "props": [
       {
@@ -8884,13 +8994,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/cron_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/cron_validation.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "ac81ff17-8a7e-59dc-bb81-2681fb5a9f35",
+     "uuid": "af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
      "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 6.1: System File Permissions",
      "props": [
       {
@@ -8901,13 +9011,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "e53d6909-d23f-5b14-855d-17757748589d",
+     "uuid": "4ca10621-ae21-5374-808d-43638feae6be",
      "title": "CIS Ubuntu 20.04 - Section 1.1 Filesystem Configuration",
      "props": [
       {
@@ -8918,13 +9028,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/filesystem_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/filesystem_validation.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "c3742220-f69f-509c-bba5-3e0d6cb76ab0",
+     "uuid": "45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
      "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 1.2, 1.7, 1.8: Initial System Setup",
      "props": [
       {
@@ -8935,13 +9045,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "e4ba789b-bbe0-5165-b628-dce06af990e5",
+     "uuid": "732c1f4c-907b-50c0-83c9-b3ca87f006c6",
      "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 4.2: Logging Configuration",
      "props": [
       {
@@ -8952,13 +9062,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/logging_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/logging_validation.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "61599137-10ae-5727-961c-e1b96f85507d",
+     "uuid": "5e43629c-f1e4-5910-926e-07b545644b30",
      "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 3.1/3.2/3.3: Network Configuration",
      "props": [
       {
@@ -8969,13 +9079,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/network_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/network_validation.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "9e0933a5-f440-58a5-ad15-049cfd9df18d",
+     "uuid": "9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
      "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 5.4-5.5: PAM and Password Policies",
      "props": [
       {
@@ -8986,13 +9096,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/pam_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/pam_validation.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "6e81562e-3518-5c12-bd48-fec657ee5b9a",
+     "uuid": "f142f2ae-8706-57ea-9442-7c93cf19c59a",
      "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 2.1.x, 2.2.x, 2.3.x: Service Configuration",
      "props": [
       {
@@ -9003,13 +9113,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/services_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/services_validation.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "86553b37-1f2f-5e47-b48f-178770cc8773",
+     "uuid": "afad9744-d742-5ecc-9784-3e493d3aa162",
      "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 5.2: Configure SSH Server",
      "props": [
       {
@@ -9020,13 +9130,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/ssh_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/ssh_validation.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "4c475122-b2c4-5ec8-8b0e-c973ceeed5a0",
+     "uuid": "e6e5dd00-ef01-5068-9bcb-d6d6e1bf077d",
      "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 5.3: Configure Sudo",
      "props": [
       {
@@ -9037,13 +9147,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/sudo_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/sudo_validation.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "6104bc91-8a71-5c26-8533-ee5457bfe11e",
+     "uuid": "1feca765-dad2-5755-b039-b7e92900e51f",
      "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 6.2: User and Group Settings",
      "props": [
       {
@@ -9054,7 +9164,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/cis/ubuntu_20_04/user_group_validation.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/cis/ubuntu_20_04/user_group_validation.rego",
        "media-type": "text/plain"
       }
      ]

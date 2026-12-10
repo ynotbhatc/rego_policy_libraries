@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "f2919f76-b209-5ca2-80eb-0989f10a7e07",
+  "uuid": "2b840f48-e949-590e-a34c-a6495447ab86",
   "metadata": {
    "title": "Rego Policy Libraries — stig_f5_big_ip_tmos_vpn (DISA STIG — F5 BIG-IP TMOS VPN Security Technical Implementation Guide)",
-   "last-modified": "2026-12-07T00:00:00Z",
-   "version": "2.6.0",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#557b1ae6-da15-5028-8410-47cc5fbd0592",
+        "href": "#1bca2985-8b2e-5d04-8377-6a7a0be4fa28",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#557b1ae6-da15-5028-8410-47cc5fbd0592",
+        "href": "#1bca2985-8b2e-5d04-8377-6a7a0be4fa28",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#557b1ae6-da15-5028-8410-47cc5fbd0592",
+        "href": "#1bca2985-8b2e-5d04-8377-6a7a0be4fa28",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#557b1ae6-da15-5028-8410-47cc5fbd0592",
+        "href": "#1bca2985-8b2e-5d04-8377-6a7a0be4fa28",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#557b1ae6-da15-5028-8410-47cc5fbd0592",
+        "href": "#1bca2985-8b2e-5d04-8377-6a7a0be4fa28",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#557b1ae6-da15-5028-8410-47cc5fbd0592",
+        "href": "#1bca2985-8b2e-5d04-8377-6a7a0be4fa28",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#557b1ae6-da15-5028-8410-47cc5fbd0592",
+        "href": "#1bca2985-8b2e-5d04-8377-6a7a0be4fa28",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#557b1ae6-da15-5028-8410-47cc5fbd0592",
+        "href": "#1bca2985-8b2e-5d04-8377-6a7a0be4fa28",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#557b1ae6-da15-5028-8410-47cc5fbd0592",
+        "href": "#1bca2985-8b2e-5d04-8377-6a7a0be4fa28",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#557b1ae6-da15-5028-8410-47cc5fbd0592",
+        "href": "#1bca2985-8b2e-5d04-8377-6a7a0be4fa28",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#557b1ae6-da15-5028-8410-47cc5fbd0592",
+        "href": "#1bca2985-8b2e-5d04-8377-6a7a0be4fa28",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#557b1ae6-da15-5028-8410-47cc5fbd0592",
+        "href": "#1bca2985-8b2e-5d04-8377-6a7a0be4fa28",
         "rel": "implementation"
        }
       ],
@@ -505,7 +505,7 @@
       ],
       "links": [
        {
-        "href": "#0b0b4a68-6db8-5c5a-aa82-5d46d00cc557",
+        "href": "#037e7189-d751-5ad1-9dcb-9c3cc5be4940",
         "rel": "implementation"
        }
       ],
@@ -538,7 +538,7 @@
       ],
       "links": [
        {
-        "href": "#0b0b4a68-6db8-5c5a-aa82-5d46d00cc557",
+        "href": "#037e7189-d751-5ad1-9dcb-9c3cc5be4940",
         "rel": "implementation"
        }
       ],
@@ -557,7 +557,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "557b1ae6-da15-5028-8410-47cc5fbd0592",
+     "uuid": "1bca2985-8b2e-5d04-8377-6a7a0be4fa28",
      "title": "DISA STIG — F5 BIG-IP TMOS VPN Security Technical Implementation Guide",
      "props": [
       {
@@ -568,13 +568,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/f5_big_ip_tmos_vpn/core.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/f5_big_ip_tmos_vpn/core.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "0b0b4a68-6db8-5c5a-aa82-5d46d00cc557",
+     "uuid": "037e7189-d751-5ad1-9dcb-9c3cc5be4940",
      "title": "DISA STIG — F5 BIG-IP TMOS VPN Security Technical Implementation Guide — Master Aggregator",
      "props": [
       {
@@ -585,7 +585,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.6.0/benchmarks/stig/f5_big_ip_tmos_vpn/stig_f5_big_ip_tmos_vpn_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/f5_big_ip_tmos_vpn/stig_f5_big_ip_tmos_vpn_complete.rego",
        "media-type": "text/plain"
       }
      ]

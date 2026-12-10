@@ -3,7 +3,7 @@
 
 OPA ?= opa
 
-.PHONY: test lint metadata check count mutation wasm wasm-classes coverage check-no-data check-no-library-tests check-bad-input check-boolean-rule check-generated check-bundle check-coverage check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases policy-documents policy-documents-docx load-security load-compliance load-ot help
+.PHONY: test lint metadata check count mutation wasm wasm-classes wasm-all coverage check-no-data check-no-library-tests check-bad-input check-boolean-rule check-generated check-bundle check-coverage check-coverage-static check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases policy-documents policy-documents-docx load-security load-compliance load-ot help
 
 help:
 	@echo "Targets:"
@@ -57,12 +57,19 @@ count:
 	@echo "=== Control-level check count (scripts/count_controls.py) — also restamps docs/metrics.json ==="
 	@python3 scripts/count_controls.py --write-json
 
+# One bundle per OPA class (opa-security, opa-compliance, opa-ot): what a release publishes and what the product
+# loads, one per container. `make wasm` and `make wasm-classes` are the same build; both names are kept because the
+# release workflow calls the first and pull-request CI the second.
 wasm:
-	@python3 converters/packaging/wasm/build.py
+	@python3 converters/packaging/wasm/build.py --no-all
 
-# per-class bundles only (pull-request CI; the combined bundle is built at release)
 wasm-classes:
 	@python3 converters/packaging/wasm/build.py --no-all
+
+# Per-class bundles plus one bundle of the whole library. Not built in CI: the combined build already peaked near
+# the 16 GB of a GitHub-hosted runner at v2.5.0. Run it on a machine with 32 GB or more.
+wasm-all:
+	@python3 converters/packaging/wasm/build.py
 
 oscal:
 	@python3 converters/exports/oscal/build.py
@@ -134,6 +141,12 @@ check-bundle:
 	@D=$$(mktemp -d) && { OPA=$(OPA) bash scripts/build_bundle.sh "$$D/bundle.tar.gz" check && OPA=$(OPA) python3 scripts/check_bundle.py "$$D/bundle.tar.gz"; RC=$$?; rm -rf "$$D"; exit $$RC; }
 
 check-coverage:
+	@$(MAKE) --no-print-directory check-coverage-static
+	@$(MAKE) --no-print-directory check-bad-input
+
+# check-coverage without the bad-input harness. CI runs the two halves side by side (the harness is the
+# longest single gate); `make check-coverage` runs both, so the local command is unchanged.
+check-coverage-static:
 	@$(MAKE) --no-print-directory check-bundle
 	@$(MAKE) --no-print-directory check-no-library-tests
 	@python3 scripts/check_duplicate_test_names.py
@@ -142,7 +155,6 @@ check-coverage:
 	@OPA=$(OPA) python3 scripts/check_undefined_negation.py --check
 	@python3 scripts/coverage_report.py --check
 	@$(MAKE) --no-print-directory check-generated
-	@$(MAKE) --no-print-directory check-bad-input
 	@$(MAKE) --no-print-directory check-boolean-rule
 
 # generated files that CI must see current: the no-data test lists every entrypoint; the NIST 800-53 index
@@ -157,6 +169,7 @@ check-coverage:
 # NIST-published maps,
 # their recorded map hash and pinned sources (no network)
 check-generated: check-no-data check-standards
+	@OPA=$(OPA) python3 scripts/policy_lookup.py build --check --verify
 	@OPA=$(OPA) python3 scripts/gen_nist_800_53_index.py --check
 	@echo "NIST 800-53 index current; the evaluated-id count stated in the module header and docs matches"
 	@python3 scripts/gen_pci_dss_evidence_spec.py --check

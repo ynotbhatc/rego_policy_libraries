@@ -411,7 +411,7 @@ test_public_key_bits_reported if {
 	{c.algorithm: c.public_key_bits | some c in r.inventory_classification} == {"ECDSA-P384": [384], "ML-KEM-768": "not applicable"}
 }
 
-# A hybrid's classical half is not judged alone (IR 8547 §4.1.2).
+# A hybrid's classical half is not judged alone (IR 8547 §3.2; §4.1.2 says the same of FIPS 140 validation).
 test_hybrid_with_small_curve_not_undersized if {
 	r := main.compliance_report with input as with_inv([row("h", "SECP192R1MLKEM768", "key_establishment", false)])
 	r.inventory_assets_undersized_public_key == 0
@@ -435,8 +435,8 @@ test_contract_empty_input_federal_and_nss if {
 	rf.total_controls == 21
 	rf.failed_controls == 21
 	rn := main.compliance_report with input as {"pqc": {"profile": "nss"}}
-	rn.total_controls == 26
-	rn.failed_controls == 26
+	rn.total_controls == 20
+	rn.failed_controls == 20
 }
 
 test_contract_missing_inventory_fails_every_data_control if {

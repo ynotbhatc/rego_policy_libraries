@@ -6,17 +6,23 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 35
+#     checks: 40
 #     cited: 22
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.6.0
 package cis_debian_11.initial_setup
 
 # DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 — applied to Debian 11 (provenance: see README) - Sections 1.2, 1.7, 1.8: Initial System Setup
+#
+# Input contract (value bounds confirmed against the publisher's benchmark text, 2026-12).
+#   initial_setup.gdm_idle_delay  number of seconds, 1 to 900 (0 switches the idle lock off and fails)
+#   initial_setup.gdm_lock_delay  NEW FIELD: number of seconds (org.gnome.desktop.screensaver lock-delay), 0 to 5
+# Both are read only when gdm_installed, gui_required and gdm_screen_lock_enabled are true; then a missing value,
+# null or a string is a finding.
 
 import rego.v1
 
@@ -239,6 +245,53 @@ violations contains msg if {
 	is_number(input.initial_setup.gdm_idle_delay)
 	input.initial_setup.gdm_idle_delay > 900
 	msg := sprintf("CIS 1.8.4: GDM idle delay is %d seconds, should be 900 or less", [input.initial_setup.gdm_idle_delay])
+}
+
+# an idle delay of 0 means the session never goes idle, so the screen never locks
+violations contains msg if {
+	input.initial_setup.gdm_installed == true
+	input.initial_setup.gui_required == true
+	input.initial_setup.gdm_screen_lock_enabled == true
+	is_number(input.initial_setup.gdm_idle_delay)
+	input.initial_setup.gdm_idle_delay < 1
+	msg := sprintf("CIS 1.8.4: GDM idle delay is %v, which disables the idle lock; should be 1 to 900 seconds", [input.initial_setup.gdm_idle_delay])
+}
+
+# lock delay (seconds between the screen blanking and the lock): 0 to 5
+violations contains msg if {
+	input.initial_setup.gdm_installed == true
+	input.initial_setup.gui_required == true
+	input.initial_setup.gdm_screen_lock_enabled == true
+	is_number(input.initial_setup.gdm_lock_delay)
+	input.initial_setup.gdm_lock_delay > 5
+	msg := sprintf("CIS 1.8.4: GDM lock delay is %v seconds, should be 5 or less", [input.initial_setup.gdm_lock_delay])
+}
+
+violations contains msg if {
+	input.initial_setup.gdm_installed == true
+	input.initial_setup.gui_required == true
+	input.initial_setup.gdm_screen_lock_enabled == true
+	is_number(input.initial_setup.gdm_lock_delay)
+	input.initial_setup.gdm_lock_delay < 0
+	msg := sprintf("CIS 1.8.4: GDM lock delay is %v, not a valid delay; should be 0 to 5 seconds", [input.initial_setup.gdm_lock_delay])
+}
+
+violations contains msg if {
+	input.initial_setup.gdm_installed == true
+	input.initial_setup.gui_required == true
+	input.initial_setup.gdm_screen_lock_enabled == true
+	v := object.get(input_doc, ["initial_setup", "gdm_lock_delay"], null)
+	not is_null(v)
+	not is_number(v)
+	msg := "CIS 1.8.4: evidence missing — initial_setup.gdm_lock_delay is not a number"
+}
+
+violations contains msg if {
+	input.initial_setup.gdm_installed == true
+	input.initial_setup.gui_required == true
+	input.initial_setup.gdm_screen_lock_enabled == true
+	number_missing(["initial_setup", "gdm_lock_delay"])
+	msg := "CIS 1.8.4: evidence missing — initial_setup.gdm_lock_delay not collected"
 }
 
 violations contains msg if {
