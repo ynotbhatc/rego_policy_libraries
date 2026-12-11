@@ -173,7 +173,7 @@ test_main_aggregates_rts_2024_1774 if {
 	count(r.pillar_summary.rts_2024_1774_ict_risk_management) == 214
 	r.rts_2024_1774_ict_risk_management.rows_by_title == {"II": 228, "III": 80}
 	r.rts_2024_1774_ict_risk_management.gate.title_evaluated == "II"
-	r.total_controls == 300
+	r.total_controls == 303
 }
 
 test_main_rts_2024_1774_not_in_level1_pillars if {

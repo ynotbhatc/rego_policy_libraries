@@ -15,6 +15,10 @@ derived from the rule bodies, so it cannot drift from them by hand:
                     "ge" / "le"       the number bound of _num_ge / _num_le
                     "within"          _within_defined: a number not above the number at the argument path
                     "str_ge"          a string compared with >= (TLS versions)
+                    "inventory"       _crypto_inventory_listed: a non-empty array whose rows each state asset,
+                                      algorithm and usage (requirement 12.3.3)
+                    "date_within_12m" _reviewed_within_12_months: a YYYY-MM-DD date on or before the date at the
+                                      argument path and not more than 12 calendar months before it
 
 A rule body line the generator does not recognise stops it with an error: extend `term()` rather than edit the
 block by hand. Re-run after changing a requirement module:
@@ -90,6 +94,10 @@ def term(expr, rules, where):
         return [[[m[1], "within", m[2]]]]
     if m := re.fullmatch(PATH + r' >= "([0-9.]+)"', expr):
         return [[[m[1], "str_ge", m[2]]]]
+    if m := re.fullmatch(r"_crypto_inventory_listed\(" + PATH + r"\)", expr):
+        return [[[m[1], "inventory"]]]
+    if m := re.fullmatch(r"_reviewed_within_12_months\(" + PATH + ", " + PATH + r"\)", expr):
+        return [[[m[1], "date_within_12m", m[2]]]]
     if re.fullmatch(r"[a-z_][a-z0-9_]*", expr) and expr in rules:
         return alternatives(expr, rules, where)
     sys.exit(f"gen_pci_dss_evidence_spec: {where}: unrecognised rule body line: {expr}")

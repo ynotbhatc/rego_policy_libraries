@@ -3178,7 +3178,7 @@
    "entrypoints": [
     "data.dora.main.compliance_report"
    ],
-   "policy_files": 4,
+   "policy_files": 5,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -5794,7 +5794,7 @@
   },
   {
    "key": "pqc",
-   "title": "Post-Quantum Cryptography (PQC) Readiness \u2014 v1.1",
+   "title": "Post-Quantum Cryptography (PQC) Readiness \u2014 v1.2",
    "internal": false,
    "standards": [
     {
@@ -5833,6 +5833,7 @@
    ],
    "domains": [
     "cryptography",
+    "financial",
     "us-federal"
    ],
    "directories": [
@@ -5845,7 +5846,7 @@
    "entrypoints": [
     "data.pqc.main.compliance_report"
    ],
-   "policy_files": 2,
+   "policy_files": 3,
    "label": "partial",
    "example": null,
    "gaps": [

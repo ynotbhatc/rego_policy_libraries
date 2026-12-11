@@ -21,6 +21,86 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   linked; `find.html?key=stig_rhel_9` opens one set. A set is also found by its module's own title (PQC Readiness by `quantum` or `readiness`), and a
   set with several source documents lists each with its version. The page carries the index inline and fetches nothing. README and the catalog homepage link to it.
 
+### Changed — PQC Readiness (`pqc.main`) v1.2: only NIST-approved post-quantum algorithms are credited; DSA; hybrids under nss (2026-12-10)
+The seven points the 2026-12-09 correction left for a decision. The owner's direction: do what a readable source
+clearly supports, and record the rest. Sources read: NIST IR 8547 (final), FIPS 186-5, SP 800-186, NSA's
+draft-becker-cnsa2-tls-profile-06. **`version` is "1.2". Control counts are unchanged (general 14, federal 21,
+nss 20). Asset counts and some results change:**
+- **A pre-standard or not-yet-published post-quantum name is no longer counted as post-quantum.** Kyber,
+  Dilithium, SPHINCS+, FN-DSA/Falcon and HQC rows had class `post_quantum` and were in `inventory_assets_pqc`.
+  They now have class `post_quantum_not_nist_approved` (`hybrid_not_nist_approved` when combined with a classical
+  algorithm, such as `X25519Kyber768Draft00`) and are counted in the new
+  `inventory_assets_post_quantum_not_nist_approved` (which also holds the sntrup761 classes). IR 8547 §2.1: the
+  FIPS are "derived from" those submissions; §4.1.2: HQC will be approved "after publication". The finding under
+  federal and nss (`data.nist_approved_only`) is unchanged.
+- **`inventory_assets_pqc` = `inventory_assets_post_quantum` (new: post-quantum only) + `inventory_assets_hybrid`**
+  (a classical algorithm with an approved post-quantum one; IR 8547 §3.2). `inventory_assets_hybrid` no longer
+  includes a hybrid whose post-quantum part is pre-standard; `inventory_assets_hybrid_not_nist_approved` is new.
+  `tls_key_establishment_measured.post_quantum_or_hybrid` follows the same rule.
+- **`migration_progress.percent_migrated` keeps its meaning** (migrated + hybrid_deployed over the public-key rows;
+  it never credited an unapproved row). `percent_post_quantum` and `percent_hybrid` are new and give its two parts,
+  at the top level and in `by_usage`.
+- **DSA is not NIST-approved** (`DSA`, `DSA-2048`, `ssh-dss`, `dsaEncryption`). FIPS 186-5: "DSA is no longer
+  approved for digital signature generation. DSA may be used to verify signatures generated prior to the
+  implementation date of this standard." A DSA row now fails `data.nist_approved_only` under federal and nss and
+  sets `not_nist_approved` in every profile. A key that only verifies old signatures is reported too: the row
+  cannot say which it is. **Stricter under federal and nss.**
+- **Brainpool and secp256k1 are checked and not flagged**: SP 800-186 allows the Brainpool curves "for
+  interoperability reasons" and secp256k1 "for blockchain-related applications".
+- **Under `nss` a hybrid is never a pass.** Any hybrid row (`SecP384r1MLKEM1024`, `X25519MLKEM768`, …) gets a
+  `data.cnsa_suite_algorithms` finding that says it is not judged against CNSA 2.0, naming
+  draft-becker-cnsa2-tls-profile-06 §7.2 ("CNSA 2.0 requires the use of ML-KEM-1024 for key establishment in TLS.")
+  and §7.2.1. A hybrid whose parts were each in a suite passed before. **Stricter under nss.**
+- **SHA-1 message**: "deprecated now for all remaining applications and will be disallowed in FIPS-validated
+  cryptographic modules after 2030 — it is not yet disallowed" (IR 8547 Table 8 note 4). The control id
+  `data.disallowed_symmetric_or_hash` keeps its name: it is part of the report contract; the header says why.
+- **Open points** are listed in the module header with the date, behaviour unchanged: P-521 under CNSA 1.0, the
+  2033 per-category CNSA dates, X25519/X448 and ElGamal/ECIES under `data.nist_approved_only`, verification-only
+  DSA, a criticality value for "highly-sensitive data" systems (M-26-15 §3.C.2), the input-schema fields read
+  through an alias. The header also says the module reflects its sources as read on its version date.
+
+Counts on one mixed inventory of 12 rows (2 FIPS post-quantum, 2 hybrids with ML-KEM, 4 pre-standard or pending,
+1 Kyber hybrid, 1 sntrup761 hybrid, RSA-3072 planned, AES-256), every attested fact true:
+
+| Profile | Controls (before → after) | Failed controls | Violations | `inventory_assets_pqc` | post-quantum / hybrid / not approved | `percent_migrated` |
+|---|---|---|---|---|---|---|
+| general | 14 → 14 | 0 → 0 | 0 → 0 | 9 → 4 | – → 2 / 3 → 2 / – → 6 | 36.4 → 36.4 (18.2 + 18.2) |
+| federal | 21 → 21 | 1 → 1 | 6 → 6 | 9 → 4 | same | same |
+| nss | 20 → 20 | 2 → 2 | 12 → 16 | 9 → 4 | same | same |
+
+Tests: `frameworks/federal/pqc/tests/test_pqc_classification_2026_12_10.rego` (12 tests); 171 in the directory. The
+nss test fixture's hybrid row became `MLKEM1024`. **Rollout:** a consumer that reads `class` must accept the two new
+values; one that charts `inventory_assets_pqc` will see it fall where pre-standard names are deployed; an `nss`
+consumer with hybrid rows gets new findings.
+
+### Added — one cryptographic inventory reported against PCI DSS 12.3.3, DORA and 23 NYCRR Part 500
+**Stricter for `pci_dss.main`, `dora.main` and `ny_dfs.main`: a PCI DSS, DORA or 23 NYCRR Part 500 assessment that
+does not supply the PQC cryptographic inventory under `input.pqc` now fails the new checks as evidence missing.**
+This is intended: each provision requires the inventory, so its absence is a finding. Collectors for the three
+frameworks must send `input.pqc` (the PQC readiness module's document, plus `inventory.reviewed_date`); a
+deployment that already runs `pqc.main` sends the same document. Mapping, sources and limits:
+[`frameworks/federal/pqc/README.md`](frameworks/federal/pqc/README.md).
+- **Evidence.** `input.pqc.crypto_inventory` (a non-empty list, every row stating `asset`, `algorithm` and `usage`),
+  `input.pqc.inventory.reviewed_date` (new, `YYYY-MM-DD`) not more than 12 calendar months before
+  `input.pqc.assessment_date`, and `input.pqc.inventory.migration_plan_exists`. No policy reads the clock.
+- **PCI DSS v4.0.1 requirement 12.3.3 (`pci_dss.governance.requirement_12`).** New check
+  `cryptographic_suites_reviewed`, gating requirement 12: the three evidence facts plus
+  `input.pci.cryptography_review.industry_trends_monitored`. Requirement 12 has 21 gating checks (was 20);
+  `pci_dss.main` still reports 12 requirements. `scripts/gen_pci_dss_evidence_spec.py` gains two term tests
+  (`inventory`, `date_within_12m`) so the main report tells evidence missing from a present, failing fact.
+- **DORA (`dora.crypto_inventory`, new, aggregated by `dora.main`).** Three evidence checks: Regulation (EU)
+  2022/2554 Art.8(4) and 8(6); Art.9(4)(d) with Delegated Regulation (EU) 2024/1774 Art.6(1)-(3) and
+  Art.7(1)-(2); Delegated Regulation Art.6(4) with Regulation Art.7. `total_controls` on empty input grows by 3.
+  The attested Level-1 checks and RTS rows are unchanged.
+- **23 NYCRR Part 500 (`ny_dfs.main`).** Two evidence checks, under 500.13(a) and 500.15(a). `total_controls`
+  45 → 47.
+- **PQC readiness (`pqc.main`).** The report gains `regulation_evidence` (`pqc.regulation_evidence`): the three
+  evidence facts and, for each of the six controls above, whether the evidence it reads is met. The module's own
+  controls, counts and verdict are unchanged (`total_controls` 14 on the general profile).
+  `tests/pqc_regulation_evidence/` runs all four modules on the same inputs and requires the same answer.
+- **CISA automated cryptography discovery and inventory strategy (August 2024).** A table in the PQC README of
+  what the module's input covers of the nine OMB M-23-02 inventory data items. Documentation only, no rule.
+
 ### Fixed — `policy_lookup.py` explains a ref that has no index
 - `get`, `find`, `show` and `gaps` with `--ref` set to a release that predates `docs/lookup.json` (v2.7.0 and
   earlier) ended in a Python traceback on the HTTP 404. They now say that the ref carries no index and to use

@@ -10,7 +10,7 @@
   "frameworks/financial/pci_dss/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.pci_dss_tests.main_evidence_test._all_pass",
+ "x-fixture": "data.pci_dss_tests.governance.requirement_12_3_3_test._main_all_pass",
  "type": "object",
  "properties": {
   "cloud": {
@@ -2655,6 +2655,20 @@
          }
         }
        }
+      }
+     }
+    },
+    "cryptography_review": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "industry_trends_monitored": {
+       "description": "Read in requirement_12.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
@@ -10457,6 +10471,85 @@
      }
     }
    }
+  },
+  "pqc": {
+   "description": "Read in requirement_12.rego.",
+   "type": "object",
+   "properties": {
+    "assessment_date": {
+     "description": "Read in requirement_12.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-12-01"
+     ]
+    },
+    "crypto_inventory": {
+     "description": "Read in requirement_12.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "algorithm": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ECDHE-P256"
+        ]
+       },
+       "asset": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "payment-gateway-tls"
+        ]
+       },
+       "pqc_migration_planned": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "usage": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "key_establishment"
+        ]
+       }
+      }
+     }
+    },
+    "inventory": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "migration_plan_exists": {
+       "description": "Read in requirement_12.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "reviewed_date": {
+       "description": "Read in requirement_12.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2026-06-30"
+       ]
+      }
+     }
+    }
+   }
   }
  },
  "additionalProperties": true,
@@ -10840,6 +10933,8 @@
   "pci.cryptography.tls.tls_1_1.disabled",
   "pci.cryptography.tls.weak_cipher_suites",
   "pci.cryptography.tls.weak_cipher_suites.disabled",
+  "pci.cryptography_review",
+  "pci.cryptography_review.industry_trends_monitored",
   "pci.dast",
   "pci.dast.enabled",
   "pci.dast.run_against_staging",
@@ -11987,6 +12082,16 @@
   "pci.wireless.wep",
   "pci.wireless.wep.disabled",
   "pci.wireless.wpa3_or_wpa2",
-  "pci.wireless.wpa3_or_wpa2.enabled"
+  "pci.wireless.wpa3_or_wpa2.enabled",
+  "pqc",
+  "pqc.assessment_date",
+  "pqc.crypto_inventory",
+  "pqc.crypto_inventory[].algorithm",
+  "pqc.crypto_inventory[].asset",
+  "pqc.crypto_inventory[].pqc_migration_planned",
+  "pqc.crypto_inventory[].usage",
+  "pqc.inventory",
+  "pqc.inventory.migration_plan_exists",
+  "pqc.inventory.reviewed_date"
  ]
 }

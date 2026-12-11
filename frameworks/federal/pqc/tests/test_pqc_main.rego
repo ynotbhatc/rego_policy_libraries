@@ -1,4 +1,4 @@
-# Tests for pqc.main — PQC Readiness v1.1
+# Tests for pqc.main — PQC Readiness v1.2
 #
 # Per-rule tests: a fully-compliant nss-profile fixture with exactly one fact
 # flipped false, asserting that rule's violation fires. Plus profile-gating
@@ -38,7 +38,7 @@ base := {"pqc": {
 		{"asset": "api-gw", "algorithm": "ML-KEM-1024", "usage": "key_establishment", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
 		{"asset": "fw-signer", "algorithm": "ML-DSA-87", "usage": "signature", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
 		{"asset": "db", "algorithm": "AES-256", "usage": "symmetric", "pqc_migration_planned": false},
-		{"asset": "tls-edge", "algorithm": "SecP384r1MLKEM1024", "usage": "key_establishment", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
+		{"asset": "tls-edge", "algorithm": "MLKEM1024", "usage": "key_establishment", "pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate"},
 	],
 	"agility": {
 		"algorithms_replaceable": true,
@@ -235,8 +235,16 @@ test_vulnerable_with_planned_migration_not_flagged if {
 }
 
 test_hybrid_counts_as_pqc if {
-	# X25519MLKEM768 is in the compliant base fixture — no violation.
-	count(main.violations) == 0 with input as base
+	# a hybrid with an approved post-quantum part is no violation outside nss, and is counted beside pure PQC
+	inp := json.patch(federal_base, [{"op": "add", "path": "/pqc/crypto_inventory/-", "value": {
+		"asset": "edge", "algorithm": "X25519MLKEM768", "usage": "key_establishment",
+		"pqc_migration_planned": false, "protocol": "tls", "criticality": "moderate",
+	}}])
+	r := main.compliance_report with input as inp
+	count(r.violations) == 0
+	r.inventory_assets_hybrid == 1
+	r.inventory_assets_post_quantum == 3
+	r.inventory_assets_pqc == 4
 }
 
 test_sha1_flagged if {

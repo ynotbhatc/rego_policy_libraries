@@ -2489,7 +2489,7 @@
    {
     "id": "pqc-pqc_main",
     "class": "rego-module",
-    "title": "Post-Quantum Cryptography (PQC) Readiness — v1.1",
+    "title": "Post-Quantum Cryptography (PQC) Readiness — v1.2",
     "props": [
      {
       "name": "rego-package",
@@ -3405,6 +3405,327 @@
       "class": "compliance"
      }
     ]
+   },
+   {
+    "id": "pqc-pqc_regulation_evidence",
+    "class": "rego-module",
+    "title": "PQC readiness — cryptographic inventory evidence for PCI DSS 12.3.3, DORA and 23 NYCRR Part 500",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "pqc.regulation_evidence"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "frameworks/federal/pqc/pqc_regulation_evidence.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "compliance"
+     }
+    ],
+    "controls": [
+     {
+      "id": "pqc-pqc.regulation_evidence-1",
+      "title": "inventory listed",
+      "props": [
+       {
+        "name": "label",
+        "value": "pqc.regulation_evidence#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "pqc.regulation_evidence#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pqc.regulation_evidence"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4af231f-6b9b-5cca-b0d9-fc2e129df307",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pqc-pqc.regulation_evidence-1_stmt",
+        "name": "statement",
+        "prose": "inventory listed"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pqc-pqc.regulation_evidence-2",
+      "title": "inventory reviewed within 12 months",
+      "props": [
+       {
+        "name": "label",
+        "value": "pqc.regulation_evidence#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "pqc.regulation_evidence#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pqc.regulation_evidence"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4af231f-6b9b-5cca-b0d9-fc2e129df307",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pqc-pqc.regulation_evidence-2_stmt",
+        "name": "statement",
+        "prose": "inventory reviewed within 12 months"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pqc-pqc.regulation_evidence-3",
+      "title": "migration plan attested",
+      "props": [
+       {
+        "name": "label",
+        "value": "pqc.regulation_evidence#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "pqc.regulation_evidence#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pqc.regulation_evidence"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4af231f-6b9b-5cca-b0d9-fc2e129df307",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pqc-pqc.regulation_evidence-3_stmt",
+        "name": "statement",
+        "prose": "migration plan attested"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pqc-12.3.3",
+      "title": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "12.3.3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "12.3.3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pqc.regulation_evidence"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4af231f-6b9b-5cca-b0d9-fc2e129df307",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pqc-12.3.3_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pqc-Art.8-4-Art.8-6",
+      "title": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "Art.8(4), Art.8(6)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "Art.8(4), Art.8(6)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pqc.regulation_evidence"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4af231f-6b9b-5cca-b0d9-fc2e129df307",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pqc-Art.8-4-Art.8-6_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pqc-Art.9-4-d-RTS-Art.6-1-3-Art.7-1-2",
+      "title": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "Art.9(4)(d); RTS Art.6(1)-(3), Art.7(1)-(2)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "Art.9(4)(d); RTS Art.6(1)-(3), Art.7(1)-(2)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pqc.regulation_evidence"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4af231f-6b9b-5cca-b0d9-fc2e129df307",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pqc-Art.9-4-d-RTS-Art.6-1-3-Art.7-1-2_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pqc-RTS-Art.6-4-Art.7",
+      "title": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "RTS Art.6(4); Art.7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "RTS Art.6(4); Art.7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pqc.regulation_evidence"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4af231f-6b9b-5cca-b0d9-fc2e129df307",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pqc-RTS-Art.6-4-Art.7_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pqc-500.13-a",
+      "title": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "500.13(a)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "500.13(a)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pqc.regulation_evidence"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4af231f-6b9b-5cca-b0d9-fc2e129df307",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pqc-500.13-a_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pqc-500.15-a",
+      "title": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "500.15(a)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "500.15(a)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pqc.regulation_evidence"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d4af231f-6b9b-5cca-b0d9-fc2e129df307",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pqc-500.15-a_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     }
+    ]
    }
   ],
   "back-matter": {
@@ -3428,7 +3749,7 @@
     },
     {
      "uuid": "43760bc8-ee19-5855-94b0-a62335fd61c6",
-     "title": "Post-Quantum Cryptography (PQC) Readiness — v1.1",
+     "title": "Post-Quantum Cryptography (PQC) Readiness — v1.2",
      "props": [
       {
        "name": "rego-package",
@@ -3439,6 +3760,23 @@
      "rlinks": [
       {
        "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/pqc/pqc_main.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "d4af231f-6b9b-5cca-b0d9-fc2e129df307",
+     "title": "PQC readiness — cryptographic inventory evidence for PCI DSS 12.3.3, DORA and 23 NYCRR Part 500",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "pqc.regulation_evidence"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/pqc/pqc_regulation_evidence.rego",
        "media-type": "text/plain"
       }
      ]

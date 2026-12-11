@@ -2605,7 +2605,7 @@
      },
      {
       "id": "pci_dss-pci_dss.governance.requirement_12-5",
-      "title": "risk management",
+      "title": "cryptographic suites reviewed",
       "props": [
        {
         "name": "label",
@@ -2631,14 +2631,14 @@
        {
         "id": "pci_dss-pci_dss.governance.requirement_12-5_stmt",
         "name": "statement",
-        "prose": "risk management"
+        "prose": "cryptographic suites reviewed"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "pci_dss-pci_dss.governance.requirement_12-6",
-      "title": "targeted risk analysis",
+      "title": "risk management",
       "props": [
        {
         "name": "label",
@@ -2664,14 +2664,14 @@
        {
         "id": "pci_dss-pci_dss.governance.requirement_12-6_stmt",
         "name": "statement",
-        "prose": "targeted risk analysis"
+        "prose": "risk management"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "pci_dss-pci_dss.governance.requirement_12-7",
-      "title": "technology review",
+      "title": "targeted risk analysis",
       "props": [
        {
         "name": "label",
@@ -2697,14 +2697,14 @@
        {
         "id": "pci_dss-pci_dss.governance.requirement_12-7_stmt",
         "name": "statement",
-        "prose": "technology review"
+        "prose": "targeted risk analysis"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "pci_dss-pci_dss.governance.requirement_12-8",
-      "title": "third party acknowledgment",
+      "title": "technology review",
       "props": [
        {
         "name": "label",
@@ -2730,14 +2730,14 @@
        {
         "id": "pci_dss-pci_dss.governance.requirement_12-8_stmt",
         "name": "statement",
-        "prose": "third party acknowledgment"
+        "prose": "technology review"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "pci_dss-pci_dss.governance.requirement_12-9",
-      "title": "third party risk",
+      "title": "third party acknowledgment",
       "props": [
        {
         "name": "label",
@@ -2763,14 +2763,14 @@
        {
         "id": "pci_dss-pci_dss.governance.requirement_12-9_stmt",
         "name": "statement",
-        "prose": "third party risk"
+        "prose": "third party acknowledgment"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "pci_dss-pci_dss.governance.requirement_12-10",
-      "title": "tpsp accountability",
+      "title": "third party risk",
       "props": [
        {
         "name": "label",
@@ -2795,6 +2795,39 @@
       "parts": [
        {
         "id": "pci_dss-pci_dss.governance.requirement_12-10_stmt",
+        "name": "statement",
+        "prose": "third party risk"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "pci_dss-pci_dss.governance.requirement_12-11",
+      "title": "tpsp accountability",
+      "props": [
+       {
+        "name": "label",
+        "value": "pci_dss.governance.requirement_12#11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "pci_dss.governance.requirement_12#11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "pci_dss.governance.requirement_12"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2deb28de-fbab-5c0e-a72f-196445b4067f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "pci_dss-pci_dss.governance.requirement_12-11_stmt",
         "name": "statement",
         "prose": "tpsp accountability"
        }

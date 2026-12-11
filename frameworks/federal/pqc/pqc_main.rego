@@ -1,4 +1,9 @@
-# Post-Quantum Cryptography (PQC) Readiness — v1.1
+# Post-Quantum Cryptography (PQC) Readiness — v1.2
+#
+# This module reflects its sources as they were read on its version date
+# (v1.2: 2026-12-10) and is revised as they change. The post-quantum
+# standards are still moving (FIPS for FN-DSA and HQC, SP 800-131A Rev. 3,
+# the CNSA 2.0 documents); see "Open points" at the end of this header.
 #
 # Sources (all verified 2026-10-06):
 #   FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA) — final Aug 2024
@@ -108,6 +113,11 @@
 # crypto-agility practice view (cswp39_crypto_agility.rego, input
 # input.pqc.cswp39.*), as a separate section with its own compliant flag.
 #
+# The report also carries `regulation_evidence` (pqc_regulation_evidence.rego):
+# whether the inventory evidence here meets what PCI DSS v4.0.1 12.3.3, DORA
+# and 23 NYCRR Part 500 ask of a cryptographic inventory. Those frameworks'
+# own modules read the same input.pqc facts; see README.md in this directory.
+#
 # Fail-closed: every boolean fact must be affirmatively true, and the
 # crypto_inventory must be present, a non-empty array, and every row must
 # classify. Empty input yields the 7 base boolean violations plus "evidence
@@ -147,6 +157,13 @@
 #     hndl_data_identified         bool — long-confidentiality-lifetime data
 #                                  flagged for harvest-now-decrypt-later risk
 #     migration_plan_exists        bool — prioritized, milestoned plan
+#     reviewed_date                "YYYY-MM-DD" — the date the inventory was last
+#                                  reviewed. Not read by this module's own
+#                                  controls (refreshed_within_year is); read,
+#                                  with assessment_date, by the regulation
+#                                  evidence view and by the PCI DSS 12.3.3,
+#                                  DORA and 23 NYCRR Part 500 checks that take
+#                                  this inventory as evidence (README.md)
 #
 #   crypto_inventory             — REQUIRED, non-empty list of asset records
 #                                  (missing / non-array / empty are findings):
@@ -181,6 +198,37 @@
 #                        migrated | hybrid_deployed |
 #                        post_quantum_not_nist_approved | planned |
 #                        not_planned | not_applicable | unrecognised
+#
+# What the asset counts count (v1.2). Only a NIST-approved post-quantum
+# algorithm is credited; a pre-standard, not-yet-published or non-NIST name is
+# reported in a class and a count of its own and is never in a "pqc" figure.
+#   inventory_assets_total          rows supplied
+#   inventory_assets_pqc            rows protected by an approved post-quantum
+#                                   algorithm: inventory_assets_post_quantum +
+#                                   inventory_assets_hybrid
+#   inventory_assets_post_quantum   post-quantum only: ML-KEM, ML-DSA, SLH-DSA,
+#                                   LMS/HSS, XMSS/XMSS^MT (class post_quantum)
+#   inventory_assets_hybrid         a classical algorithm combined with an
+#                                   approved post-quantum one, such as
+#                                   X25519MLKEM768 (class hybrid). IR 8547 §3.2:
+#                                   "NIST will accommodate the use of a hybrid
+#                                   key-establishment mode and dual signatures
+#                                   in FIPS 140 validation when suitably
+#                                   combined with a NIST-approved scheme."
+#   inventory_assets_post_quantum_not_nist_approved
+#                                   every row whose post-quantum part is not an
+#                                   approved algorithm, alone or in a hybrid:
+#                                   classes post_quantum_not_nist_approved
+#                                   (Kyber, Dilithium, SPHINCS+, FN-DSA/Falcon,
+#                                   HQC), hybrid_not_nist_approved
+#                                   (X25519Kyber768Draft00),
+#                                   post_quantum_non_nist (sntrup761) and
+#                                   hybrid_non_nist (sntrup761x25519)
+#   inventory_assets_quantum_vulnerable   classical public-key rows
+#   migration_progress.percent_migrated   migrated + hybrid_deployed over the
+#                                   public-key rows (unchanged since v1.1);
+#                                   percent_post_quantum and percent_hybrid
+#                                   give the two parts
 #
 #     Optional context on a row (v1.1). Each is checked for type when present;
 #     under the federal profile a public-key row must state protocol and
@@ -242,9 +290,33 @@
 #                                    that cannot support CNSA 2.0 phased
 #                                    out by 2030-12-31
 #     symmetric_cnsa_compliant       bool — AES-256, SHA-384/512 only
+#
+# Open points, to revisit as the standards settle (recorded 2026-12-10; the
+# behaviour named is the current one and was left as it is):
+#   - P-521 under CNSA 1.0: the suite check accepts P-384 and P-521 while its
+#     message names P-384 only; the NSA advisory this rests on could not be
+#     opened. Settle from a readable NSA or CNSS source.
+#   - CNSA 2.0 dates: 2031-12-31 is applied to every nss row; the 2022
+#     advisory's per-category dates (some at 2033) are not modelled. Which
+#     FAQ version first carried which date was not established.
+#   - X25519 / X448: classified quantum-vulnerable and not flagged by
+#     data.nist_approved_only. SP 800-186 specifies Curve25519 and Curve448;
+#     whether SP 800-56A approves key agreement on them was not settled here.
+#   - ElGamal and ECIES: not flagged by data.nist_approved_only; neither is a
+#     NIST scheme, but no sentence was found that says so in terms.
+#   - DSA used only to verify earlier signatures is reported like DSA that
+#     signs; an input to tell the two apart does not exist.
+#   - criticality has no value for "any other system with highly-sensitive
+#     data" (OMB M-26-15 §3.C.2), which the memorandum prioritises beside
+#     high impact systems and HVAs.
+#   - The input schema (schemas/input/pqc/) omits fields the module reads
+#     through an alias (host.pqc_capable, host.openssl_version, four row
+#     fields, the CSWP 39 flags).
+#   - Hybrids under nss are reported as not judged on the strength of an
+#     Internet-Draft for TLS; replace with the CNSA 2.0 text when readable.
 
 # METADATA
-# title: "Post-Quantum Cryptography (PQC) Readiness — v1.1"
+# title: "Post-Quantum Cryptography (PQC) Readiness — v1.2"
 # custom:
 #   class: compliance
 #   framework: pqc
@@ -264,6 +336,7 @@ package pqc.main
 import rego.v1
 
 import data.pqc.cswp39
+import data.pqc.regulation_evidence
 
 default compliant := false
 
@@ -330,6 +403,14 @@ compliant if {
 #   tdea        TDEA / Triple DES — NIST SP 800-131A Rev. 2 Table 1: two-key
 #               encryption disallowed, three-key encryption disallowed after
 #               2023, decryption legacy use only (not a migration-plan item)
+#               SHA-1 is DEPRECATED NOW and DISALLOWED AFTER 2030, not
+#               disallowed today (Table 8 note 4: "currently deprecated for
+#               all remaining technical applications and will be disallowed
+#               for use in FIPS-validated cryptographic modules after 2030").
+#               It is reported under control data.disallowed_symmetric_or_hash
+#               all the same: that id is part of the report contract (stored
+#               results and the 800-53 lane map key on it), so it keeps its
+#               name and the message states the status precisely.
 #   sha1        SHA-1 (also HMAC-SHA1-96 and a bare "SHA", which is how TLS
 #               suite names and IKE configurations write it) — IR 8547 Table 8 note 4: deprecated for all remaining
 #               applications, disallowed in FIPS-validated modules after 2030
@@ -367,6 +448,30 @@ compliant if {
 # approved": IR 8547 §3.2 — "NIST will accommodate the use of a hybrid
 # key-establishment mode and dual signatures in FIPS 140 validation when
 # suitably combined with a NIST-approved scheme."
+#
+# Classical public-key algorithms and NIST approval (v1.2, sources read
+# 2026-12-10). One family is added to "not NIST-approved"; two are checked
+# and deliberately not added:
+#   DSA        not NIST-approved for new signatures. FIPS 186-5
+#              (https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf),
+#              Introduction: "The Digital Signature Algorithm (DSA) is no
+#              longer specified in this standard and may only be used to
+#              verify previously generated digital signatures."; Appendix on
+#              revisions: "DSA is no longer approved for digital signature
+#              generation." A DSA row (DSA, DSA-2048, ssh-dss) therefore
+#              fails data.nist_approved_only under federal and nss and is
+#              reported in the other profiles. An inventory row does not say
+#              whether the key signs or only verifies old signatures, so a
+#              verification-only use is reported too; the message says so.
+#   Brainpool  NOT flagged. SP 800-186
+#              (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf),
+#              Introduction: "the Brainpool curves specified in [RFC_5639].
+#              These curves are allowed to be used for interoperability
+#              reasons (i.e., to accommodate inclusion in FIPS-validated
+#              products)."
+#   secp256k1  NOT flagged. Same place: "This curve is allowed to be used for
+#              blockchain-related applications." The row does not state its
+#              application, so the allowance is taken as given.
 _tokens := [
 	# post-quantum, FIPS-approved
 	["pq", `MLKEM(?:1024|768|512)?`],
@@ -526,11 +631,19 @@ _recognised(alg) if {
 }
 
 # One class per asset: quantum_vulnerable | post_quantum | hybrid |
+# post_quantum_not_nist_approved | hybrid_not_nist_approved |
 # hybrid_non_nist | post_quantum_non_nist | symmetric_or_hash |
 # symmetric_non_nist | unrecognised. A hybrid has a post-quantum and a
 # quantum-vulnerable component (e.g. X25519MLKEM768); IR 8547 §3.2 accepts
-# a hybrid when it is suitably combined with a NIST-approved scheme. A hybrid whose only
-# post-quantum part is a non-NIST scheme (sntrup761x25519) is hybrid_non_nist.
+# a hybrid when it is suitably combined with a NIST-approved scheme.
+# post_quantum and hybrid are given only when the post-quantum part is a
+# NIST-approved algorithm (token class pq). A pre-standard name (Kyber,
+# Dilithium, SPHINCS+) or one whose FIPS is not published (FN-DSA/Falcon, HQC)
+# is post_quantum_not_nist_approved, or hybrid_not_nist_approved when combined
+# with a classical algorithm: IR 8547 §2.1 says the FIPS are "derived from"
+# those submissions, not that they are the same algorithm, and §4.1.2 that HQC
+# will be approved "after publication". A hybrid whose only post-quantum part
+# is a non-NIST scheme (sntrup761x25519) is hybrid_non_nist.
 _asset_class(alg) := "unrecognised" if {
 	not _recognised(alg)
 } else := "hybrid_non_nist" if {
@@ -545,8 +658,14 @@ _asset_class(alg) := "unrecognised" if {
 } else := "hybrid" if {
 	c := _classes(alg)
 	"qv" in c
+	"pq" in c
+} else := "hybrid_not_nist_approved" if {
+	c := _classes(alg)
+	"qv" in c
 	count(c & _pq_classes) > 0
 } else := "post_quantum" if {
+	"pq" in _classes(alg)
+} else := "post_quantum_not_nist_approved" if {
 	count(_classes(alg) & _pq_classes) > 0
 } else := "quantum_vulnerable" if {
 	"qv" in _classes(alg)
@@ -564,13 +683,14 @@ _not_nist_approved(alg) if {
 
 _not_nist_approved(alg) if {
 	_asset_class(alg) == "hybrid"
-	c := _classes(alg)
-	not "pq" in c
+	"sym_non_nist" in _classes(alg)
 }
 
+# DSA: FIPS 186-5 no longer approves it for signature generation (quoted above the vocabulary).
 _not_nist_approved(alg) if {
-	_asset_class(alg) == "hybrid"
-	"sym_non_nist" in _classes(alg)
+	_recognised(alg)
+	some tok in regex.find_n(_token_re, _norm(alg), -1)
+	regex.match(`^(?:DSA\d*|DSS|DSAENCRYPTION)$`, tok)
 }
 
 # ── Public-key size (classical security strength) ───────────────────────────
@@ -679,7 +799,12 @@ _public_key_bits(alg) := sort([sz.bits | some sz in _key_sizes(alg)]) if {
 	"qv" in _classes(alg)
 } else := "not applicable"
 
-_is_pqc(alg) if _asset_class(alg) in {"post_quantum", "hybrid"}
+# Protected by an approved post-quantum algorithm, alone or in a hybrid. A row that also names a
+# pre-standard, pending or non-NIST primitive is not credited.
+_is_pqc(alg) if {
+	_asset_class(alg) in {"post_quantum", "hybrid"}
+	not _not_nist_approved(alg)
+}
 
 _size_not_collected(alg) if _public_key_bits(alg) == "not collected"
 
@@ -920,7 +1045,7 @@ _findings contains {"control": "data.nist_approved_only", "msg": msg} if {
 	_valid_item(item)
 	_not_nist_approved(item.algorithm)
 	msg := sprintf(
-		"PQC FIPS 140-3 (profile %v): Asset '%s' uses '%s' (%s), which contains an algorithm that is not NIST-approved (pre-standard, not-yet-published or non-NIST scheme) — federal and NSS systems protecting sensitive information must use approved algorithms",
+		"PQC FIPS 140-3 (profile %v): Asset '%s' uses '%s' (%s), which contains an algorithm that is not NIST-approved (pre-standard, not-yet-published or non-NIST scheme, or DSA, which FIPS 186-5 no longer approves for signature generation and permits only for verifying earlier signatures) — federal and NSS systems protecting sensitive information must use approved algorithms",
 		[input.pqc.profile, item.asset, item.algorithm, _asset_class(item.algorithm)],
 	)
 }
@@ -958,7 +1083,7 @@ _findings contains {"control": "data.disallowed_symmetric_or_hash", "msg": msg} 
 	_valid_item(item)
 	_has_class(item.algorithm, "sha1")
 	msg := sprintf(
-		"PQC NIST IR 8547 Table 8: Asset '%s' uses SHA-1 ('%s'), which is deprecated for all remaining applications and disallowed in FIPS-validated cryptographic modules after 2030",
+		"PQC NIST IR 8547 Table 8 note 4: Asset '%s' uses SHA-1 ('%s'), which is deprecated now for all remaining applications and will be disallowed in FIPS-validated cryptographic modules after 2030 — it is not yet disallowed; plan its removal",
 		[item.asset, item.algorithm],
 	)
 }
@@ -1071,8 +1196,14 @@ _findings contains {"control": "nss.symmetric_cnsa_compliant", "msg": msg} if {
 # Every algorithm a row names must be in one of the two suites. A size, curve or parameter set the name does
 # not carry (RSA, ECDSA, ML-KEM, AES) cannot be confirmed and is reported the same way. A classical CNSA 1.0
 # row still needs its migration plan (finding above); this control only says whether the algorithm is one
-# an NSS may run today. A hybrid passes when each part is in a suite; whether the way the parts are combined
-# is the solution NSA identified (FAQ Ver. 2.2, "Hybrids and composites") is not judged here.
+# an NSS may run today. A hybrid is never a pass under nss (v1.2): this module cannot tell whether the
+# combination is one NSA has identified, so the row is reported as NOT JUDGED against CNSA 2.0, whatever its
+# parts are. The rule it is held against is NSA's draft-becker-cnsa2-tls-profile-06 section 7.2 ("CNSA 2.0
+# requires the use of ML-KEM-1024 for key establishment in TLS.") and 7.2.1 ("Any algorithm other than
+# ML-KEM-1024 offered by the client MUST NOT be accepted by a CNSA TLS server establishing a CNSA-compliant
+# connection."), https://www.ietf.org/archive/id/draft-becker-cnsa2-tls-profile-06.txt, read 2026-12-09. It is
+# an Internet-Draft and covers TLS; for other protocols the finding says the same thing for the same reason
+# (no readable NSA source says a hybrid is CNSA 2.0), which is the fail-closed reading.
 _cnsa_token(tok) if regex.match(`^(?:MLKEM1024|MLDSA87|AES256|SHA384|SHA512|SHA2384|SHA2512)$`, tok)
 
 # Stateful hash-based signatures: single-tree LMS (with its LM-OTS one-time scheme) and XMSS only. The multi-tree
@@ -1127,6 +1258,17 @@ _findings contains {"control": "data.cnsa_suite_algorithms", "msg": msg} if {
 	msg := sprintf(
 		"PQC CNSA (CNSS Policy 15): Asset '%s' uses '%s'; %s is in neither CNSA 2.0 (ML-KEM-1024, ML-DSA-87, AES-256, SHA-384, SHA-512, single-tree LMS and XMSS) nor CNSA 1.0 (RSA and DH of 3072 bits or more, ECDH and ECDSA on P-384), or does not state the size, curve or parameter set that would show it is",
 		[item.asset, item.algorithm, concat(", ", sort(outside))],
+	)
+}
+
+_findings contains {"control": "data.cnsa_suite_algorithms", "msg": msg} if {
+	_nss_profile
+	some item in _inv_rows
+	_valid_item(item)
+	startswith(_asset_class(item.algorithm), "hybrid")
+	msg := sprintf(
+		"PQC CNSA 2.0: Asset '%s' uses the hybrid '%s', which is not judged against CNSA 2.0 and is not a pass — NSA's draft-becker-cnsa2-tls-profile-06 §7.2 requires ML-KEM-1024 for key establishment in TLS and §7.2.1 says any algorithm other than ML-KEM-1024 must not be accepted on a CNSA-compliant connection; confirm with NSA guidance that this combination is permitted, or use the CNSA 2.0 algorithm alone",
+		[item.asset, item.algorithm],
 	)
 }
 
@@ -1430,7 +1572,9 @@ _inventory_total := count(inv) if {
 
 # Posture counts consider only well-formed rows — a malformed row (flagged
 # above) must not be counted as PQC-protected. inventory_assets_pqc counts
-# post-quantum AND hybrid assets (both HNDL-protected).
+# rows protected by a NIST-approved post-quantum algorithm, alone
+# (inventory_assets_post_quantum) or in a hybrid (inventory_assets_hybrid);
+# the header says what every count holds.
 _valid_rows := [item |
 	some item in _inv_rows
 	_valid_item(item)
@@ -1462,13 +1606,23 @@ _inventory_classification := [{
 # has moved. A row counts as migrated only when its post-quantum part is
 # NIST-approved; a pre-standard, pending or non-NIST post-quantum row is
 # counted on its own so it is neither hidden nor credited.
-_pq_family_classes := {"post_quantum", "hybrid", "hybrid_non_nist", "post_quantum_non_nist"}
+_pq_family_classes := {
+	"post_quantum", "hybrid", "post_quantum_not_nist_approved", "hybrid_not_nist_approved",
+	"hybrid_non_nist", "post_quantum_non_nist",
+}
+
+_pq_not_approved_classes := {
+	"post_quantum_not_nist_approved", "hybrid_not_nist_approved",
+	"hybrid_non_nist", "post_quantum_non_nist",
+}
 
 _migration_state(item) := "unrecognised" if {
 	_asset_class(item.algorithm) == "unrecognised"
 } else := "post_quantum_not_nist_approved" if {
 	_asset_class(item.algorithm) in _pq_family_classes
 	_not_nist_approved(item.algorithm)
+} else := "post_quantum_not_nist_approved" if {
+	_asset_class(item.algorithm) in _pq_not_approved_classes
 } else := "migrated" if {
 	_asset_class(item.algorithm) == "post_quantum"
 } else := "hybrid_deployed" if {
@@ -1492,6 +1646,8 @@ _progress(rows) := {
 	"planned": _n(rows, "planned"),
 	"not_planned": _n(rows, "not_planned"),
 	"percent_migrated": _percent(_n(rows, "migrated") + _n(rows, "hybrid_deployed"), count(rows)),
+	"percent_post_quantum": _percent(_n(rows, "migrated"), count(rows)),
+	"percent_hybrid": _percent(_n(rows, "hybrid_deployed"), count(rows)),
 }
 
 _n(rows, state) := count([item | some item in rows; _migration_state(item) == state])
@@ -1616,7 +1772,7 @@ compliance_report := {
 	"framework": "Post-Quantum Cryptography Readiness",
 	# the name crosswalk/pqc_readiness.rego recognises this report by in input.reports
 	"benchmark": "Post-Quantum Cryptography Readiness",
-	"version": "1.1",
+	"version": "1.2",
 	"sources": [
 		"FIPS 203/204/205 (Aug 2024)",
 		"NIST SP 800-208",
@@ -1638,7 +1794,10 @@ compliance_report := {
 	"inventory_assets_total": _inventory_total,
 	"inventory_assets_pqc": count(_pqc_assets),
 	"inventory_assets_quantum_vulnerable": count(_vulnerable_assets),
-	"inventory_assets_hybrid": _count_class("hybrid"),
+	"inventory_assets_post_quantum": count([item | some item in _pqc_assets; _asset_class(item.algorithm) == "post_quantum"]),
+	"inventory_assets_hybrid": count([item | some item in _pqc_assets; _asset_class(item.algorithm) == "hybrid"]),
+	"inventory_assets_post_quantum_not_nist_approved": count([item | some item in _valid_rows; _asset_class(item.algorithm) in _pq_not_approved_classes]),
+	"inventory_assets_hybrid_not_nist_approved": _count_class("hybrid_not_nist_approved"),
 	"inventory_assets_symmetric_or_hash": _count_class("symmetric_or_hash"),
 	"inventory_assets_unrecognised": _count_class("unrecognised"),
 	"inventory_assets_pqc_pre_standard": _count_token_class("pq_pre"),
@@ -1665,4 +1824,8 @@ compliance_report := {
 	# reported and counted separately — not part of this report's
 	# violations, compliant or controls_evaluated.
 	"crypto_agility_cswp39": cswp39.compliance_report,
+	# The same inventory as evidence for PCI DSS 12.3.3, DORA and 23 NYCRR Part 500
+	# (pqc_regulation_evidence.rego): reported separately, as above — the verdicts
+	# are in those frameworks' own reports.
+	"regulation_evidence": regulation_evidence.compliance_report,
 }

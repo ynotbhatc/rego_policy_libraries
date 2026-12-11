@@ -6,6 +6,10 @@ hosts (`pay01.example.com`, `db01.example.com`, both in 192.0.2.0/24) behind an 
 requirements, from firewall rules and stored-data encryption to password policy, log retention, scanning and
 payment-page monitoring. Nothing in it comes from a real organization.
 
+Requirement 12.3.3 reads the cryptographic inventory the PQC readiness module reads, so the file also carries
+`input.pqc`: two inventory rows, the date the inventory was last reviewed, the assessment date and the migration
+plan flag. Without `input.pqc` requirement 12 reports evidence missing.
+
 Scope as the file states it: e-commerce with hosted payment pages and public web applications in scope; wireless is
 not part of the CDE and carries no card data; no POS or POI terminals; the merchant is not a service provider;
 1.5 million card transactions a year (validation level 2). VPN access uses MFA and there is no remote desktop.

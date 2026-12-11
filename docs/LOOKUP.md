@@ -415,7 +415,7 @@ python3 policy_lookup.py get pci_dss --ref main --tar pci_dss.tar.gz
 
 | Standard | Version | Key | Entrypoint | Label | Sample |
 |---|---|---|---|---|---|
-| [NIST CSWP 39 Crypto Agility (upd1); NIST FIPS 203 / 204 / 205 (203); NIST IR 8547 Transition to Post-Quantum Cryptography Standards (current); EO 14412 Securing the Nation Against Advanced Cryptographic Attacks (current); OMB M-26-15 Execution of the Migration to Post-Quantum Cryptography (current); NSA CNSA 2.0 (Commercial National Security Algorithm Suite) (2.0)](../frameworks/federal/pqc/)<br><sub>Post-Quantum Cryptography (PQC) Readiness — v1.1</sub> | 6 documents | `pqc` | `data.pqc.main.compliance_report` | partial | — |
+| [NIST CSWP 39 Crypto Agility (upd1); NIST FIPS 203 / 204 / 205 (203); NIST IR 8547 Transition to Post-Quantum Cryptography Standards (current); EO 14412 Securing the Nation Against Advanced Cryptographic Attacks (current); OMB M-26-15 Execution of the Migration to Post-Quantum Cryptography (current); NSA CNSA 2.0 (Commercial National Security Algorithm Suite) (2.0)](../frameworks/federal/pqc/)<br><sub>Post-Quantum Cryptography (PQC) Readiness — v1.2</sub> | 6 documents | `pqc` | `data.pqc.main.compliance_report` | partial | — |
 
 ### NSA / CISA
 

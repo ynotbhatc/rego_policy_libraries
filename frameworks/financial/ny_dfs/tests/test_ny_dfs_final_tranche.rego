@@ -46,7 +46,10 @@ test_asset_inventory_fields_flagged if {
 test_asset_inventory_complete if {
 	inp := {"asset_inventory": {"maintained": true, "tracks_required_fields": true}}
 	v := main.violations with input as inp
-	count([m | some m in v; contains(m, "500.13(a)")]) == 0
+
+	# the attested asset inventory facts only; the cryptographic inventory evidence check under 500.13(a) is
+	# tested in test_ny_dfs_crypto_inventory.rego
+	count([m | some m in v; contains(m, "500.13(a)"); not contains(m, "cryptographic assets")]) == 0
 }
 
 test_string_true_fails_closed if {

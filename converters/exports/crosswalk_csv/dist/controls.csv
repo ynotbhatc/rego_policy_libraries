@@ -15316,6 +15316,9 @@ digital_sovereignty,digital_sovereignty.software_sovereignty#17,digital_sovereig
 digital_sovereignty,digital_sovereignty.software_sovereignty#18,digital_sovereignty-digital_sovereignty.software_sovereignty-18,SS-018 open source license reviewed,compliance,aac,sovereignty data-residency,digital_sovereignty.software_sovereignty,frameworks/sovereignty/digital_sovereignty/software_sovereignty.rego
 digital_sovereignty,controls,digital_sovereignty-controls,,compliance,aac,sovereignty data-residency,digital_sovereignty.software_sovereignty,frameworks/sovereignty/digital_sovereignty/software_sovereignty.rego
 digital_sovereignty,sbom_summary,digital_sovereignty-sbom_summary,,compliance,aac,sovereignty data-residency,digital_sovereignty.software_sovereignty,frameworks/sovereignty/digital_sovereignty/software_sovereignty.rego
+dora,dora.crypto_inventory#1,dora-dora.crypto_inventory-1,"DORA cryptographic inventory evidence — Regulation (EU) 2022/2554 Art.8(4), Art.8(6): cryptographic assets are not in an inventory updated within the last 12 months — %s",compliance,eu,financial eu,dora.crypto_inventory,frameworks/financial/dora/dora_crypto_inventory.rego
+dora,dora.crypto_inventory#2,dora-dora.crypto_inventory-2,"DORA cryptographic inventory evidence — Regulation (EU) 2022/2554 Art.9(4)(d); Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2): the cryptographic techniques and keys in use are not identified per asset and use — %s",compliance,eu,financial eu,dora.crypto_inventory,frameworks/financial/dora/dora_crypto_inventory.rego
+dora,dora.crypto_inventory#3,dora-dora.crypto_inventory-3,DORA cryptographic inventory evidence — Delegated Regulation (EU) 2024/1774 Art.6(4); Regulation (EU) 2022/2554 Art.7: no plan to update or change the cryptographic technology in use as cryptanalysis develops — %s,compliance,eu,financial eu,dora.crypto_inventory,frameworks/financial/dora/dora_crypto_inventory.rego
 dora,DORA Art.5,dora-DORA-Art.5,ICT risk management governance framework not documented,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
 dora,DORA Art.6,dora-DORA-Art.6,ICT risk appetite and tolerance levels not formally defined,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
 dora,DORA Art.8,dora-DORA-Art.8,"ICT asset inventory not maintained (hardware, software, data assets)",compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
@@ -15336,11 +15339,12 @@ dora,dora.main#1,dora-dora.main-1,,compliance,eu,financial eu,dora.main,framewor
 dora,dora.main#2,dora-dora.main-2,,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
 dora,dora.main#3,dora-dora.main-3,,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
 dora,dora.main#4,dora-dora.main-4,,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
-dora,dora.main#5,dora-dora.main-5,ict risk management,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
-dora,dora.main#6,dora-dora.main-6,incident reporting,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
-dora,dora.main#7,dora-dora.main-7,information sharing,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
-dora,dora.main#8,dora-dora.main-8,resilience testing,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
-dora,dora.main#9,dora-dora.main-9,third party risk,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
+dora,dora.main#5,dora-dora.main-5,,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
+dora,dora.main#6,dora-dora.main-6,ict risk management,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
+dora,dora.main#7,dora-dora.main-7,incident reporting,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
+dora,dora.main#8,dora-dora.main-8,information sharing,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
+dora,dora.main#9,dora-dora.main-9,resilience testing,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
+dora,dora.main#10,dora-dora.main-10,third party risk,compliance,eu,financial eu,dora.main,frameworks/financial/dora/dora_main.rego
 dora,Art.2(1)(a),dora-Art.2-1-a,ensure the security of networks;,compliance,eu,financial eu,dora.rts_ict_risk,frameworks/financial/dora/dora_rts_ict_risk.rego
 dora,Art.2(1)(b),dora-Art.2-1-b,contain safeguards against intrusions and data misuse;,compliance,eu,financial eu,dora.rts_ict_risk,frameworks/financial/dora/dora_rts_ict_risk.rego
 dora,Art.2(1)(c),dora-Art.2-1-c,"preserve the availability, authenticity, integrity, and confidentiality of data, including via the use of cryptographic techniques;",compliance,eu,financial eu,dora.rts_ict_risk,frameworks/financial/dora/dora_rts_ict_risk.rego
@@ -22350,6 +22354,7 @@ ny_dfs,23 NYCRR 500.14(a)(3),ny_dfs-23-NYCRR-500.14-a-3,Annual cybersecurity awa
 ny_dfs,23 NYCRR 500.14(b)(1),ny_dfs-23-NYCRR-500.14-b-1,Endpoint detection and response solution not in place to monitor anomalous activity (required of class A companies),compliance,ny-dfs,financial us-state,ny_dfs.main,frameworks/financial/ny_dfs/ny_dfs_main.rego
 ny_dfs,23 NYCRR 500.14(a)(1),ny_dfs-23-NYCRR-500.14-a-1,Authorized user activity not monitored to detect unauthorized access,compliance,ny-dfs,financial us-state,ny_dfs.main,frameworks/financial/ny_dfs/ny_dfs_main.rego
 ny_dfs,23 NYCRR 500.15(a),ny_dfs-23-NYCRR-500.15-a,Nonpublic information not encrypted in transit over external networks,compliance,ny-dfs,financial us-state,ny_dfs.main,frameworks/financial/ny_dfs/ny_dfs_main.rego
+ny_dfs,ny_dfs.main#5,ny_dfs-ny_dfs.main-5,"23 NYCRR 500.13(a), (a)(2): cryptographic assets are not in a documented inventory reviewed within the last 12 months — %s",compliance,ny-dfs,financial us-state,ny_dfs.main,frameworks/financial/ny_dfs/ny_dfs_main.rego
 ny_dfs,23 NYCRR 500.16(a)(1),ny_dfs-23-NYCRR-500.16-a-1,Written incident response plan not established and maintained,compliance,ny-dfs,financial us-state,ny_dfs.main,frameworks/financial/ny_dfs/ny_dfs_main.rego
 ny_dfs,23 NYCRR 500.16(d)(1),ny_dfs-23-NYCRR-500.16-d-1,Incident response plan not tested at least annually,compliance,ny-dfs,financial us-state,ny_dfs.main,frameworks/financial/ny_dfs/ny_dfs_main.rego
 ny_dfs,23 NYCRR 500.16(a)(1)(iii),ny_dfs-23-NYCRR-500.16-a-1-iii,Roles and responsibilities not defined in incident response plan,compliance,ny-dfs,financial us-state,ny_dfs.main,frameworks/financial/ny_dfs/ny_dfs_main.rego
@@ -22821,12 +22826,13 @@ pci_dss,pci_dss.governance.requirement_12#1,pci_dss-pci_dss.governance.requireme
 pci_dss,pci_dss.governance.requirement_12#2,pci_dss-pci_dss.governance.requirement_12-2,forensic readiness,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
 pci_dss,pci_dss.governance.requirement_12#3,pci_dss-pci_dss.governance.requirement_12-3,incident response plan,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
 pci_dss,pci_dss.governance.requirement_12#4,pci_dss-pci_dss.governance.requirement_12-4,incident scope,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
-pci_dss,pci_dss.governance.requirement_12#5,pci_dss-pci_dss.governance.requirement_12-5,risk management,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
-pci_dss,pci_dss.governance.requirement_12#6,pci_dss-pci_dss.governance.requirement_12-6,targeted risk analysis,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
-pci_dss,pci_dss.governance.requirement_12#7,pci_dss-pci_dss.governance.requirement_12-7,technology review,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
-pci_dss,pci_dss.governance.requirement_12#8,pci_dss-pci_dss.governance.requirement_12-8,third party acknowledgment,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
-pci_dss,pci_dss.governance.requirement_12#9,pci_dss-pci_dss.governance.requirement_12-9,third party risk,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
-pci_dss,pci_dss.governance.requirement_12#10,pci_dss-pci_dss.governance.requirement_12-10,tpsp accountability,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
+pci_dss,pci_dss.governance.requirement_12#5,pci_dss-pci_dss.governance.requirement_12-5,cryptographic suites reviewed,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
+pci_dss,pci_dss.governance.requirement_12#6,pci_dss-pci_dss.governance.requirement_12-6,risk management,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
+pci_dss,pci_dss.governance.requirement_12#7,pci_dss-pci_dss.governance.requirement_12-7,targeted risk analysis,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
+pci_dss,pci_dss.governance.requirement_12#8,pci_dss-pci_dss.governance.requirement_12-8,technology review,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
+pci_dss,pci_dss.governance.requirement_12#9,pci_dss-pci_dss.governance.requirement_12-9,third party acknowledgment,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
+pci_dss,pci_dss.governance.requirement_12#10,pci_dss-pci_dss.governance.requirement_12-10,third party risk,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
+pci_dss,pci_dss.governance.requirement_12#11,pci_dss-pci_dss.governance.requirement_12-11,tpsp accountability,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
 pci_dss,requirement_12_1,pci_dss-requirement_12_1,,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
 pci_dss,requirement_12_10,pci_dss-requirement_12_10,,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
 pci_dss,requirement_12_2,pci_dss-requirement_12_2,,compliance,pci-ssc,financial payment-cards,pci_dss.governance.requirement_12,frameworks/financial/pci_dss/governance/requirement_12.rego
@@ -23055,6 +23061,15 @@ pqc,data.cnsa_suite_algorithms,pqc-data.cnsa_suite_algorithms,,compliance,nist,u
 pqc,data.inventory_context,pqc-data.inventory_context,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,data.deadline_passed,pqc-data.deadline_passed,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
 pqc,host.pqc_not_disabled,pqc-host.pqc_not_disabled,,compliance,nist,us-federal cryptography,pqc.main,frameworks/federal/pqc/pqc_main.rego
+pqc,pqc.regulation_evidence#1,pqc-pqc.regulation_evidence-1,inventory listed,compliance,aac,financial cryptography,pqc.regulation_evidence,frameworks/federal/pqc/pqc_regulation_evidence.rego
+pqc,pqc.regulation_evidence#2,pqc-pqc.regulation_evidence-2,inventory reviewed within 12 months,compliance,aac,financial cryptography,pqc.regulation_evidence,frameworks/federal/pqc/pqc_regulation_evidence.rego
+pqc,pqc.regulation_evidence#3,pqc-pqc.regulation_evidence-3,migration plan attested,compliance,aac,financial cryptography,pqc.regulation_evidence,frameworks/federal/pqc/pqc_regulation_evidence.rego
+pqc,12.3.3,pqc-12.3.3,,compliance,aac,financial cryptography,pqc.regulation_evidence,frameworks/federal/pqc/pqc_regulation_evidence.rego
+pqc,"Art.8(4), Art.8(6)",pqc-Art.8-4-Art.8-6,,compliance,aac,financial cryptography,pqc.regulation_evidence,frameworks/federal/pqc/pqc_regulation_evidence.rego
+pqc,"Art.9(4)(d); RTS Art.6(1)-(3), Art.7(1)-(2)",pqc-Art.9-4-d-RTS-Art.6-1-3-Art.7-1-2,,compliance,aac,financial cryptography,pqc.regulation_evidence,frameworks/federal/pqc/pqc_regulation_evidence.rego
+pqc,RTS Art.6(4); Art.7,pqc-RTS-Art.6-4-Art.7,,compliance,aac,financial cryptography,pqc.regulation_evidence,frameworks/federal/pqc/pqc_regulation_evidence.rego
+pqc,500.13(a),pqc-500.13-a,,compliance,aac,financial cryptography,pqc.regulation_evidence,frameworks/federal/pqc/pqc_regulation_evidence.rego
+pqc,500.15(a),pqc-500.15-a,,compliance,aac,financial cryptography,pqc.regulation_evidence,frameworks/federal/pqc/pqc_regulation_evidence.rego
 pss_kubernetes,k8s_pss.main#1,pss_kubernetes-k8s_pss.main-1,PSS baseline (fail-closed): no pod manifest supplied at input.pod — nothing was evaluated,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
 pss_kubernetes,k8s_pss.main#2,pss_kubernetes-k8s_pss.main-2,PSS baseline (fail-closed): input.pod.spec.containers is not a non-empty list of container objects (or initContainers / ephemeralContainers is not a list of objects) — the containers were not evaluated,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
 pss_kubernetes,k8s_pss.main#3,pss_kubernetes-k8s_pss.main-3,PSS baseline (fail-closed): %s securityContext is not an object — its settings were not evaluated,security,kubernetes,kubernetes container,k8s_pss.main,benchmarks/pss/kubernetes/pss_validation.rego
