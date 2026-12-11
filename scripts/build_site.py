@@ -450,13 +450,19 @@ Is one a replacement for the other? Usually not: {html.escape(cname)} is {html.e
     (ROOT / LABEL_PAGE).write_text(page(ltitle, ldesc, f"{SITE}/{LABEL_PAGE}", lbody, css))
     modified[f"{SITE}/{LABEL_PAGE}"] = lastmod("scripts/coverage_labels.json", "scripts/build_site.py")
 
+    # the search page: docs/lookup.json (scripts/policy_lookup.py build) rendered as a search box and a table
+    import gen_find_page
+    ftitle, fdesc, fbody, fcss = gen_find_page.build(SITE, REPO)
+    (ROOT / gen_find_page.PAGE).write_text(page(ftitle, fdesc, f"{SITE}/{gen_find_page.PAGE}", f'<div class="wrap">\n{fbody}</div>', css + fcss))
+    modified[f"{SITE}/{gen_find_page.PAGE}"] = lastmod("docs/lookup.json", "scripts/gen_find_page.py")
+
     # sitemap
     # <lastmod> is the last commit that touched what the page is made from: the policy directory for a
     # standard page, the policy trees for the homepage, and this script plus the README count line for the rest.
     policy_trees = ["benchmarks", "frameworks", "governance", "enforcement", "threat_detection"]
     modified[f"{SITE}/"] = lastmod(*policy_trees, "scripts/gen_pages_catalog.py")
     generated = lastmod("scripts/build_site.py", "README.md", "docs/metrics.json")
-    urls = [f"{SITE}/", f"{SITE}/largest-policy-library.html", f"{SITE}/{LABEL_PAGE}"] + compare_urls + [f"{SITE}/standard/{s}.html" for s, _, _, _ in built]
+    urls = [f"{SITE}/", f"{SITE}/largest-policy-library.html", f"{SITE}/{LABEL_PAGE}", f"{SITE}/find.html"] + compare_urls + [f"{SITE}/standard/{s}.html" for s, _, _, _ in built]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
@@ -491,6 +497,7 @@ from OPA's parser on every pull request (`make count`); CI fails if the publishe
 ## Start here
 
 - [How big the library is, measured]({SITE}/largest-policy-library.html): the count, the method, and every public library compared
+- [Find a policy]({SITE}/find.html): search every policy set by standard, version, platform or publisher; download one set; list open gaps
 - [Coverage labels]({SITE}/{LABEL_PAGE}): which frameworks are validated on real evidence, partial, or experimental
 - [Size and coverage comparison](https://github.com/ynotbhatc/rego_policy_libraries/blob/main/docs/COMPARISON.md): units, sources and dates for each figure
 - [Repository](https://github.com/ynotbhatc/rego_policy_libraries): source, tests, CHANGELOG
