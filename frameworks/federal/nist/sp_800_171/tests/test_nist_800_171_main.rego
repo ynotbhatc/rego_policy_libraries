@@ -122,6 +122,23 @@ _facts := {
 		},
 	},
 	"nist_800_171": {
+		"access_control": {
+			"account_management": {
+				"account_types_defined": true,
+				"account_lifecycle_per_policy": true,
+				"users_roles_privileges_specified": true,
+				"access_authorized_on_valid_authorization": true,
+				"account_use_monitored": true,
+				"accounts_disabled_when_required": true,
+				"account_managers_notified": true,
+				"logout_required": true,
+			},
+			"access_enforcement": {
+				"approved_authorizations_enforced": true,
+				"covers_cui_and_system_resources": true,
+				"access_control_policies_applied": true,
+			},
+		},
 		"awareness_training": {
 			"awareness": {
 				"program_established": true,
@@ -142,6 +159,20 @@ _facts := {
 			},
 		},
 		"audit_accountability": {
+			"record_content": {
+				"event_type_recorded": true,
+				"event_time_recorded": true,
+				"event_location_recorded": true,
+				"event_source_recorded": true,
+				"event_outcome_recorded": true,
+				"identity_recorded": true,
+				"additional_information_provided": true,
+			},
+			"time_stamps": {
+				"internal_clocks_used": true,
+				"granularity_meets_defined": true,
+				"utc_or_offset_recorded": true,
+			},
 			"audit_logs": {
 				"logging_enabled": true,
 				"retention_period_days": 90,
@@ -189,6 +220,11 @@ _facts := {
 			},
 		},
 		"configuration_management": {
+			"authorized_software": {
+				"authorized_software_identified": true,
+				"deny_all_allow_by_exception_implemented": true,
+				"list_reviewed_and_updated": true,
+			},
 			"baselines": {
 				"documented": true,
 				"inventory_maintained": true,
@@ -240,6 +276,23 @@ _facts := {
 			},
 		},
 		"identification_authentication": {
+			"user_identification": {
+				"users_uniquely_identified": true,
+				"users_authenticated": true,
+				"processes_associated_with_users": true,
+				"reauthentication_enforced": true,
+			},
+			"device_identification": {
+				"device_types_defined": true,
+				"devices_uniquely_identified": true,
+				"devices_authenticated_before_connection": true,
+			},
+			"identifier_assignment": {
+				"assignment_authorized": true,
+				"identifiers_selected_and_assigned": true,
+				"reuse_prevented": true,
+				"individual_status_identified": true,
+			},
 			"identification": {
 				"users_identified": true,
 				"processes_identified": true,

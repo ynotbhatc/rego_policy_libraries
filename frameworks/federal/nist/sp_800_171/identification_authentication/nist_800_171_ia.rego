@@ -29,11 +29,13 @@ import rego.v1
 # requirement that carries its Rev 2 slot. A Rev 2 slot withdrawn in Rev 3 with "Incorporated into"
 # is keyed to the incorporating requirement(s); one withdrawn as "Addressed by", recategorized as
 # NCO, technology-specific or for consistency with SP 800-53 is retired: its rule is kept for lineage
-# but it emits no violation and is not a Rev 3 control. Rev 3 status per requirement (attestation
+# but it emits no violation and is not a Rev 3 control. Where the Rev 3 requirement in a Rev 2 slot is a
+# different duty (audit 2026-12-14), the Rev 3 requirement has its own check written against the Rev 3
+# statements and the Rev 2 rule is marked SUPERSEDED: kept for lineage, it decides no Rev 3 requirement. Rev 3 status per requirement (attestation
 # plus these facts) is computed by nist_800_171_main.rego (package nist_800_171.main).
 # Family: 03.05 Identification and Authentication — Protecting Controlled Unclassified Information (CUI)
 
-# 03.05.01 User Identification and Authentication (Rev 2 3.5.1): Identify system users, processes acting on behalf of users, and devices
+# SUPERSEDED, decides no Rev 3 requirement (Rev 2 3.5.1; 03.05.01 is decided by user_identification_authentication below): Identify system users, processes acting on behalf of users, and devices
 default system_identification := false
 
 system_identification if {
@@ -42,7 +44,7 @@ system_identification if {
 	input.nist_800_171.identification_authentication.identification.devices_identified == true
 }
 
-# 03.05.02 Device Identification and Authentication (Rev 2 3.5.2): Authenticate (or verify) the identities of users, processes, or devices before
+# SUPERSEDED, decides no Rev 3 requirement (Rev 2 3.5.2; 03.05.02 is decided by device_identification_authentication below): Authenticate (or verify) the identities of users, processes, or devices before
 #         allowing access to organizational systems
 default identity_authentication := false
 
@@ -72,7 +74,8 @@ replay_resistant_authentication if {
 	input.nist_800_171.identification_authentication.replay_resistant.covers_non_privileged == true
 }
 
-# 03.05.05 Identifier Management (Rev 2 3.5.5): Employ identifier management including disabling identifiers after 35 days of inactivity
+# SUPERSEDED, decides no Rev 3 requirement (Rev 2 3.5.5; 03.05.05 is decided by identifier_assignment_management below;
+#         disabling inactive accounts is Rev 3 03.01.01.f): Employ identifier management including disabling identifiers after 35 days of inactivity
 default identifier_management := false
 
 identifier_management if {
@@ -137,15 +140,54 @@ authentication_feedback_obscured if {
 	input.nist_800_171.identification_authentication.feedback.all_interfaces_covered == true
 }
 
+# 03.05.01 User Identification and Authentication (Rev 3; source controls IA-2, IA-11): a. Uniquely identify and
+# authenticate system users, and associate that unique identification with processes acting on behalf of those
+# users. b. Re-authenticate users when the organization-defined circumstances or situations require it.
+# Facts under input.nist_800_171.identification_authentication.user_identification.
+default user_identification_authentication := false
+
+user_identification_authentication if {
+	input.nist_800_171.identification_authentication.user_identification.users_uniquely_identified == true
+	input.nist_800_171.identification_authentication.user_identification.users_authenticated == true
+	input.nist_800_171.identification_authentication.user_identification.processes_associated_with_users == true
+	input.nist_800_171.identification_authentication.user_identification.reauthentication_enforced == true
+}
+
+# 03.05.02 Device Identification and Authentication (Rev 3; source control IA-3): Uniquely identify and authenticate
+# the organization-defined devices or types of devices before establishing a system connection.
+# Facts under input.nist_800_171.identification_authentication.device_identification.
+default device_identification_authentication := false
+
+device_identification_authentication if {
+	input.nist_800_171.identification_authentication.device_identification.device_types_defined == true
+	input.nist_800_171.identification_authentication.device_identification.devices_uniquely_identified == true
+	input.nist_800_171.identification_authentication.device_identification.devices_authenticated_before_connection == true
+}
+
+# 03.05.05 Identifier Management (Rev 3; source control IA-4): a. Receive authorization from organizational
+# personnel or roles to assign an individual, group, role, service, or device identifier. b. Select and assign an
+# identifier that identifies an individual, group, role, service, or device. c. Prevent the reuse of identifiers
+# for the organization-defined time period. d. Manage individual identifiers by uniquely identifying each
+# individual as the organization-defined characteristic identifying individual status.
+# Facts under input.nist_800_171.identification_authentication.identifier_assignment.
+default identifier_assignment_management := false
+
+identifier_assignment_management if {
+	input.nist_800_171.identification_authentication.identifier_assignment.assignment_authorized == true
+	input.nist_800_171.identification_authentication.identifier_assignment.identifiers_selected_and_assigned == true
+	input.nist_800_171.identification_authentication.identifier_assignment.reuse_prevented == true
+	input.nist_800_171.identification_authentication.identifier_assignment.individual_status_identified == true
+}
+
 # Violations set
 violations contains msg if {
-	not system_identification
-	msg := "NIST SP 800-171 03.05.01: All system users, processes, and devices must be uniquely identified"
+	not user_identification_authentication
+	msg := "NIST SP 800-171 03.05.01: fact check failed — Uniquely identify and authenticate system users, and associate that unique identification with processes acting on behalf of those users; re-authenticate users when the organization-defined circumstances or situations require re-authentication"
 }
 
 violations contains msg if {
-	not identity_authentication
-	msg := "NIST SP 800-171 03.05.02: Identity must be authenticated before granting access to organizational systems at all entry points"
+	not device_identification_authentication
+	msg := "NIST SP 800-171 03.05.02: fact check failed — Uniquely identify and authenticate the organization-defined devices or types of devices before establishing a system connection"
 }
 
 violations contains msg if {
@@ -159,8 +201,8 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	not identifier_management
-	msg := "NIST SP 800-171 03.05.05: Identifiers must be managed with unique IDs and disabled after a maximum of 35 days of inactivity"
+	not identifier_assignment_management
+	msg := "NIST SP 800-171 03.05.05: fact check failed — Receive authorization from organizational personnel or roles to assign an individual, group, role, service, or device identifier; select and assign an identifier that identifies an individual, group, role, service, or device; prevent the reuse of identifiers for the organization-defined time period; manage individual identifiers by uniquely identifying each individual by the organization-defined status characteristic"
 }
 
 violations contains msg if {
@@ -194,12 +236,17 @@ compliance_report := {
 		"rev2_3.5.8_password_reuse_prohibited": password_reuse_prohibited,
 		"rev2_3.5.9_temporary_password_control": temporary_password_control,
 	},
+	"superseded_rev2_checks": {
+		"rev2_3.5.1_system_identification": system_identification,
+		"rev2_3.5.2_identity_authentication": identity_authentication,
+		"rev2_3.5.5_identifier_management": identifier_management,
+	},
 	"controls": {
-		"03.05.01_system_identification": system_identification,
-		"03.05.02_identity_authentication": identity_authentication,
+		"03.05.01_user_identification_authentication": user_identification_authentication,
+		"03.05.02_device_identification_authentication": device_identification_authentication,
 		"03.05.03_multifactor_authentication": multifactor_authentication,
 		"03.05.04_replay_resistant_authentication": replay_resistant_authentication,
-		"03.05.05_identifier_management": identifier_management,
+		"03.05.05_identifier_assignment_management": identifier_assignment_management,
 		"03.05.07_password_complexity": password_complexity,
 		"03.05.07_password_cryptographic_protection": password_cryptographic_protection,
 		"03.05.11_authentication_feedback_obscured": authentication_feedback_obscured,

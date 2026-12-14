@@ -44,11 +44,22 @@
 #
 # How a requirement is evaluated (fail-closed); `basis` in the report says which applies:
 #   facts         79 requirements are decided by the fact checks of the family modules in this
-#                 directory (data.nist.sp800_171.<family>, written against Rev 2 statements, facts under
-#                 input.nist_800_171.<family> and input.cui_access). Each Rev 2 check is keyed to the Rev 3
-#                 requirement in the same slot (Rev 3 keeps the Rev 2 numbering; the CPRT withdraw reasons cite
-#                 those slots); a Rev 2 slot withdrawn in Rev 3 as "Incorporated into X" is keyed to X. Every
-#                 mapped check must pass. An attestation for one of these ids is accepted but does not decide it.
+#                 directory (data.nist.sp800_171.<family>; facts under input.nist_800_171.<family> and
+#                 input.cui_access). Every mapped check must pass. An attestation for one of these ids is accepted
+#                 but does not decide it. The checks were reviewed one by one against the Rev 3 statements and
+#                 NIST's Rev 2 -> Rev 3 change analysis (2026-12-14); the row's `coverage` says what a pass means:
+#                   full     50 requirements: there is a fact for every lettered statement of the Rev 3
+#                            requirement. 8 of them (03.01.01, 03.01.02, 03.03.02, 03.03.07, 03.04.08, 03.05.01,
+#                            03.05.02, 03.05.05) are decided by checks written against the Rev 3 statements,
+#                            because the Rev 2 check in the same slot is a different duty; those 8 Rev 2 rules are
+#                            listed in superseded_rev2_checks and decide nothing. 03.03.01 and 03.03.03 are
+#                            decided by the Rev 2 checks of the other's slot (3.3.3 and 3.3.1), where the duty is.
+#                            The other 40 are decided by Rev 2-written checks of the same duty; a Rev 2 slot
+#                            withdrawn in Rev 3 as "Incorporated into X" is keyed to X.
+#                   partial  29 requirements: the Rev 2-written checks cover part of the Rev 3 requirement. The
+#                            row lists the Rev 3 statements no fact checks in `not_checked` (table
+#                            partial_coverage). A satisfied row is partial evidence, not a Rev 3 determination;
+#                            the report counts them in requirements_satisfied_on_partial_facts.
 #   attestation   18 requirements have no fact check and are attested, the way bnm_rmit is:
 #                 input.nist_sp_800_171.requirements["<id>"] == true. They are:
 #                 03.04.10, 03.04.11, 03.04.12, 03.05.12, 03.06.04, 03.06.05, 03.10.08, 03.11.04, 03.12.05, 03.14.08,
@@ -56,11 +67,15 @@
 #   retired       11 Rev 2 fact checks whose slot is withdrawn as "Addressed by", "Recategorized as NCO",
 #                 "Technology-specific" or "Consistency with SP 800-53" gate nothing:
 #                 3.1.13, 3.4.9, 3.5.6, 3.5.8, 3.5.9, 3.7.1, 3.13.2, 3.13.3, 3.13.7, 3.13.14, 3.14.5.
+#   superseded    8 Rev 2 fact checks whose slot is an active Rev 3 requirement of a different duty gate nothing:
+#                 3.1.1, 3.1.2, 3.3.2, 3.3.7, 3.4.8, 3.5.1, 3.5.2, 3.5.5 (superseded_rev2_checks gives the reason for
+#                 each). In particular a deny-by-exception (blacklist) fact cannot satisfy 03.04.08.
 # Missing or non-object input.nist_sp_800_171.requirements is a FAIL-CLOSED violation (the 18 attested
 # requirements cannot be evaluated without it); a failed fact check, a non-true attestation, an unknown id
-# or a withdrawn id is a violation. Caveat: a Rev 2-shaped fact check is narrower than its Rev 3 requirement
-# (03.01.01 has parts a-h; its check is three Rev 2 booleans), so a passing fact basis is not a full Rev 3
-# determination — SP 800-171A (frameworks/federal/nist/sp_800_171a) is the statement-level assessment.
+# or a withdrawn id is a violation. A fact is one yes/no (or a number) per statement or less, so even a
+# `full` fact basis is not the determination-level assessment: SP 800-171A (frameworks/federal/nist/sp_800_171a)
+# is that. Organization-defined parameters are fixed in a few Rev 2-written checks (3 logon attempts, 15-minute
+# lock, 90-day retention, 12-character passwords, 15/30-day remediation, FIPS-validated cryptography).
 #
 # Benchmark results (optional): input.reports / input.findings in the shapes data.crosswalk.correlation reads
 # (whole STIG compliance_report objects, or a list of {stig_id, status}). They are carried through the STIG ->
@@ -1192,17 +1207,29 @@ withdrawn := {
 	},
 }
 
-# Rev 3 requirement -> fact rules in data.nist.sp800_171.<pkg> (Rev 2 slot it came from)
+# Rev 3 requirement -> fact rules in data.nist.sp800_171.<pkg>. Two kinds of entry:
+#   {"rev2": "3.x.y", ...}    a check written against that Rev 2 requirement, kept because NIST's Rev 2 -> Rev 3
+#                             change analysis and a reading of the rule against the Rev 3 statements show the same
+#                             duty (or a narrower part of it: see partial_coverage). Keyed by duty, not by slot:
+#                             Rev 2 3.3.1 (create and retain audit records) decides 03.03.03 and Rev 2 3.3.3
+#                             (review and update logged events) decides 03.03.01.
+#   {"rev3": "03.xx.yy", ...} a check written against the Rev 3 statements, with `requires` following the Rev 3
+#                             text. Used where the Rev 2 check in the slot is a different duty; that Rev 2 rule
+#                             is in superseded_rev2_checks and decides nothing.
+# Reviewed entry by entry on 2026-12-14 against sp800-171r2-to-r3-analysis.xlsx
+# (sha256 ad0908f52945e316dec05a4032cbcaa75958eab2534d2627b3a89f696fb30b84).
 fact_checks := {
 	"03.01.01": [{
-		"rev2": "3.1.1",
+		"rev3": "03.01.01",
 		"pkg": "access_control",
-		"rule": "authorized_access_only",
+		"rule": "account_management",
+		"requires": "define the types of system accounts allowed and prohibited; create, enable, modify, disable, and remove system accounts in accordance with policy; specify authorized users, group and role membership, and access authorizations for each account; authorize access based on a valid access authorization and intended system usage; monitor the use of system accounts; disable accounts when required; notify account managers; require that users log out after the defined period of expected inactivity",
 	}],
 	"03.01.02": [{
-		"rev2": "3.1.2",
+		"rev3": "03.01.02",
 		"pkg": "access_control",
-		"rule": "transaction_function_limits",
+		"rule": "access_enforcement",
+		"requires": "enforce approved authorizations for logical access to CUI and system resources in accordance with applicable access control policies",
 	}],
 	"03.01.03": [{
 		"rev2": "3.1.3",
@@ -1325,19 +1352,20 @@ fact_checks := {
 		"rule": "role_based_training",
 	}],
 	"03.03.01": [{
-		"rev2": "3.3.1",
-		"pkg": "audit_accountability",
-		"rule": "audit_logs_created_retained",
-	}],
-	"03.03.02": [{
-		"rev2": "3.3.2",
-		"pkg": "audit_accountability",
-		"rule": "user_accountability",
-	}],
-	"03.03.03": [{
 		"rev2": "3.3.3",
 		"pkg": "audit_accountability",
 		"rule": "logged_events_reviewed",
+	}],
+	"03.03.02": [{
+		"rev3": "03.03.02",
+		"pkg": "audit_accountability",
+		"rule": "audit_record_content",
+		"requires": "include in audit records what type of event occurred, when and where it occurred, the source and the outcome of the event, and the identity of the individuals, subjects, objects, or entities associated with the event; provide additional information for audit records as needed",
+	}],
+	"03.03.03": [{
+		"rev2": "3.3.1",
+		"pkg": "audit_accountability",
+		"rule": "audit_logs_created_retained",
 	}],
 	"03.03.04": [{
 		"rev2": "3.3.4",
@@ -1355,9 +1383,10 @@ fact_checks := {
 		"rule": "audit_reduction_reporting",
 	}],
 	"03.03.07": [{
-		"rev2": "3.3.7",
+		"rev3": "03.03.07",
 		"pkg": "audit_accountability",
-		"rule": "time_synchronization",
+		"rule": "audit_time_stamps",
+		"requires": "use internal system clocks to generate time stamps for audit records; record time stamps that meet the organization-defined granularity of time measurement and that use UTC, have a fixed local time offset from UTC, or include the local time offset",
 	}],
 	"03.03.08": [
 		{
@@ -1415,20 +1444,23 @@ fact_checks := {
 			"rule": "nonessential_services_restricted",
 		},
 		{
-			"rev2": "3.4.8",
+			"rev3": "03.04.08",
 			"pkg": "configuration_management",
-			"rule": "deny_by_exception_policy",
+			"rule": "authorized_software_allow_by_exception",
+			"requires": "identify software programs authorized to execute on the system; implement a deny-all, allow-by-exception policy for the execution of authorized software programs; review and update the list of authorized software programs",
 		},
 	],
 	"03.05.01": [{
-		"rev2": "3.5.1",
+		"rev3": "03.05.01",
 		"pkg": "identification_authentication",
-		"rule": "system_identification",
+		"rule": "user_identification_authentication",
+		"requires": "uniquely identify and authenticate system users, and associate that unique identification with processes acting on behalf of those users; re-authenticate users when the organization-defined circumstances or situations require re-authentication",
 	}],
 	"03.05.02": [{
-		"rev2": "3.5.2",
+		"rev3": "03.05.02",
 		"pkg": "identification_authentication",
-		"rule": "identity_authentication",
+		"rule": "device_identification_authentication",
+		"requires": "uniquely identify and authenticate the organization-defined devices or types of devices before establishing a system connection",
 	}],
 	"03.05.03": [{
 		"rev2": "3.5.3",
@@ -1441,9 +1473,10 @@ fact_checks := {
 		"rule": "replay_resistant_authentication",
 	}],
 	"03.05.05": [{
-		"rev2": "3.5.5",
+		"rev3": "03.05.05",
 		"pkg": "identification_authentication",
-		"rule": "identifier_management",
+		"rule": "identifier_assignment_management",
+		"requires": "receive authorization to assign an individual, group, role, service, or device identifier; select and assign an identifier; prevent the reuse of identifiers for the organization-defined time period; manage individual identifiers by uniquely identifying each individual by the organization-defined status characteristic",
 	}],
 	"03.05.07": [
 		{
@@ -1739,6 +1772,97 @@ fact_checks := {
 	}],
 }
 
+# Rev 2 fact checks whose slot is still an active Rev 3 requirement, but whose Rev 3 requirement is a different
+# duty. They decide no Rev 3 requirement; the Rev 3 requirement is decided by the `rev3` check named in
+# fact_checks. The rules stay in the family modules for lineage and the legacy Rev 2-shaped aggregates.
+superseded_rev2_checks := {
+	"3.1.1": {
+		"pkg": "access_control",
+		"rule": "authorized_access_only",
+		"rev3_slot": "03.01.01",
+		"reason": "Rev 2 limits system access to authorized users, processes and devices; Rev 3 03.01.01 is Account Management (define account types, manage the account lifecycle, monitor, disable, notify)",
+	},
+	"3.1.2": {
+		"pkg": "access_control",
+		"rule": "transaction_function_limits",
+		"rev3_slot": "03.01.02",
+		"reason": "Rev 2 limits access to types of transactions and functions; Rev 3 03.01.02 is enforcement of approved authorizations for logical access to CUI and system resources (NIST classes the change as not significant; the Rev 2 facts do not state enforcement)",
+	},
+	"3.3.2": {
+		"pkg": "audit_accountability",
+		"rule": "user_accountability",
+		"rev3_slot": "03.03.02",
+		"reason": "Rev 2 traces actions to individual users (unique ids, no shared accounts); Rev 3 03.03.02 is the content of audit records (what, when, where, source, outcome, identity)",
+	},
+	"3.3.7": {
+		"pkg": "audit_accountability",
+		"rule": "time_synchronization",
+		"rev3_slot": "03.03.07",
+		"reason": "Rev 2 synchronizes clocks with an authoritative source; Rev 3 03.03.07 is time stamps from internal clocks at a defined granularity in UTC or with an offset, and does not require synchronization",
+	},
+	"3.4.8": {
+		"pkg": "configuration_management",
+		"rule": "deny_by_exception_policy",
+		"rev3_slot": "03.04.08",
+		"reason": "the rule requires a deny-by-exception (blacklist) policy; Rev 3 03.04.08 requires deny-all, allow-by-exception, the opposite policy",
+	},
+	"3.5.1": {
+		"pkg": "identification_authentication",
+		"rule": "system_identification",
+		"rev3_slot": "03.05.01",
+		"reason": "Rev 2 identifies users, processes and devices; Rev 3 03.05.01 is unique identification AND authentication of users, plus re-authentication",
+	},
+	"3.5.2": {
+		"pkg": "identification_authentication",
+		"rule": "identity_authentication",
+		"rev3_slot": "03.05.02",
+		"reason": "Rev 2 authenticates users, processes or devices before access; Rev 3 03.05.02 is identification and authentication of devices before a system connection",
+	},
+	"3.5.5": {
+		"pkg": "identification_authentication",
+		"rule": "identifier_management",
+		"rev3_slot": "03.05.05",
+		"reason": "the rule tests disabling identifiers after 35 days of inactivity (Rev 3 03.01.01.f) and unique identifiers; Rev 3 03.05.05 is authorization, assignment, reuse prevention and status of identifiers",
+	},
+}
+
+# Fact-decided requirements whose checks do not reach every part of the Rev 3 requirement. A pass on one of
+# these is partial evidence: the row reads coverage "partial" and lists here what no fact checks. Each entry
+# starts with the CPRT statement id; text after a colon narrows it to part of that statement. The other
+# fact-decided requirements have at least one fact for every lettered statement (coverage "full"); that is
+# still a yes/no fact per statement, not the determination-level assessment of SP 800-171A.
+partial_coverage := {
+	"03.01.05": ["SR-03.01.05.c", "SR-03.01.05.d"],
+	"03.01.06": ["SR-03.01.06.a"],
+	"03.01.12": ["SR-03.01.12.a", "SR-03.01.12.b"],
+	"03.01.16": ["SR-03.01.16.c"],
+	"03.01.20": ["SR-03.01.20.b", "SR-03.01.20.c.02"],
+	"03.01.22": ["SR-03.01.22.a"],
+	"03.02.01": ["SR-03.02.01.a.02", "SR-03.02.01.b"],
+	"03.02.02": ["SR-03.02.02.a.02", "SR-03.02.02.b"],
+	"03.03.05": ["SR-03.03.05.a"],
+	"03.03.06": ["SR-03.03.06.b"],
+	"03.04.03": ["SR-03.04.03.a", "SR-03.04.03.d"],
+	"03.04.04": ["SR-03.04.04.b"],
+	"03.05.03": ["SR-03.05.03: local access to non-privileged accounts"],
+	"03.05.07": ["SR-03.05.07.a", "SR-03.05.07.b", "SR-03.05.07.e"],
+	"03.06.01": ["SR-03.06.01: eradication; consistency with the incident response plan"],
+	"03.06.02": ["SR-03.06.02.d"],
+	"03.07.04": ["SR-03.07.04.c"],
+	"03.07.05": ["SR-03.07.05.a: approval of nonlocal maintenance and diagnostic activities", "SR-03.07.05.b: replay resistance"],
+	"03.07.06": ["SR-03.07.06.b", "SR-03.07.06.c"],
+	"03.10.01": ["SR-03.10.01.b", "SR-03.10.01.c", "SR-03.10.01.d"],
+	"03.10.02": ["SR-03.10.02.b"],
+	"03.10.07": ["SR-03.10.07.a", "SR-03.10.07.e"],
+	"03.11.01": ["SR-03.11.01.a: supply chain risk"],
+	"03.11.02": ["SR-03.11.02.c"],
+	"03.13.01": ["SR-03.13.01.c"],
+	"03.14.01": ["SR-03.14.01.b"],
+	"03.14.02": ["SR-03.14.02.c"],
+	"03.14.03": ["SR-03.14.03.b"],
+	"03.15.02": ["SR-03.15.02.a.02", "SR-03.15.02.a.03", "SR-03.15.02.a.07", "SR-03.15.02.c"],
+}
+
 retired_rev2_checks := {
 	"3.1.13": {
 		"rule": "remote_access_encryption",
@@ -1840,7 +1964,13 @@ _attested(id) if _attestations[id] == true
 
 _fact_ok(c) if data.nist.sp800_171[c.pkg][c.rule] == true
 
-_failed_facts[id] := [c.rev2 | some c in checks; not _fact_ok(c)] if {
+# The label of a check in the report: the Rev 2 requirement number of a Rev 2-written check, the Rev 3 id of a
+# check written against the Rev 3 statements.
+_check_label(c) := c.rev2
+
+_check_label(c) := c.rev3
+
+_failed_facts[id] := [_check_label(c) | some c in checks; not _fact_ok(c)] if {
 	some id, checks in fact_checks
 }
 
@@ -2066,6 +2196,15 @@ violations contains msg if {
 	msg := sprintf("NIST SP 800-171 %v %v: fact check failed — Rev 2 %v %v (data.nist.sp800_171.%v)", [id, requirements[id].title, rev2, c.rule, c.pkg])
 }
 
+# A check written against the Rev 3 statements names the Rev 3 id only and follows the Rev 3 text.
+violations contains msg if {
+	some id, checks in fact_checks
+	some c in checks
+	c.rev3 == id
+	not _fact_ok(c)
+	msg := sprintf("NIST SP 800-171 %v %v: fact check failed — %v (data.nist.sp800_171.%v.%v)", [id, requirements[id].title, c.requires, c.pkg, c.rule])
+}
+
 violations contains msg if {
 	some id, _ in _attestations
 	w := withdrawn[id]
@@ -2087,6 +2226,8 @@ requirement_status[id] := s if {
 			"title": r.title,
 			"statements": count(r.statements),
 			"basis": _basis(id),
+			"coverage": _coverage(id),
+			"not_checked": object.get(partial_coverage, id, []),
 			"attested": _attested_bool(id),
 			"fact_checks_failed": object.get(_failed_facts, id, []),
 			"satisfied": _satisfied_bool(id),
@@ -2098,6 +2239,15 @@ requirement_status[id] := s if {
 _basis(id) := "facts" if _fact_evaluated(id)
 
 else := "attestation"
+
+# full: a fact for every lettered statement; partial: the statements in not_checked have no fact, so a
+# satisfied row is partial evidence; attested: no fact check at all.
+_coverage(id) := "partial" if {
+	_fact_evaluated(id)
+	partial_coverage[id]
+} else := "full" if {
+	_fact_evaluated(id)
+} else := "attested"
 
 _attested_bool(id) if _attested(id)
 
@@ -2135,6 +2285,9 @@ _report := {
 	"requirements_total": count(requirements),
 	"requirements_satisfied": _n_satisfied,
 	"requirements_fact_evaluated": count(fact_checks),
+	"requirements_fact_full": count(fact_checks) - count(partial_coverage),
+	"requirements_fact_partial": count(partial_coverage),
+	"requirements_satisfied_on_partial_facts": count({id | some id, _ in partial_coverage; _satisfied(id)}),
 	"requirements_attested": count(requirements) - count(fact_checks),
 	"statements_total": sum([count(r.statements) | some r in requirements]),
 	"withdrawn_total": count(withdrawn),
@@ -2144,6 +2297,7 @@ _report := {
 	"requirements": requirement_status,
 	"withdrawn": withdrawn,
 	"retired_rev2_checks": retired_rev2_checks,
+	"superseded_rev2_checks": superseded_rev2_checks,
 	"retired_rev2_input_findings": sort(retired_rev2_input_findings),
 	"violation_count": count(violations),
 	"failed_controls": count({id | some id, _ in requirements; not _satisfied(id)}),
