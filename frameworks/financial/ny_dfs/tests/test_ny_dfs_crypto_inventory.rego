@@ -1,5 +1,6 @@
-# Cryptographic inventory evidence checks of 23 NYCRR 500.13(a) and 500.15(a): they read the inventory the PQC
-# readiness module reads (input.pqc.*). Pass, fail and missing-input cases; missing input always fails.
+# Optional cryptographic inventory evidence toward 23 NYCRR 500.15(a): it reads the inventory the PQC readiness
+# module reads (input.pqc.*) and runs only when the caller supplies input.pqc. 500.13(a) is the inventory of
+# information systems and never reads input.pqc. Pass, fail, not-evaluated and malformed-input cases.
 package ny_dfs.crypto_inventory_test
 
 import rego.v1
@@ -16,9 +17,9 @@ _v(doc) := v if {
 	v := main.violations with input as doc
 }
 
-_inventory_finding(doc) := [m | some m in _v(doc); startswith(m, "23 NYCRR 500.13(a), (a)(2): cryptographic assets")]
+_standards_finding(doc) := [m | some m in _v(doc); startswith(m, "23 NYCRR 500.15(a): evidence toward")]
 
-_standards_finding(doc) := [m | some m in _v(doc); startswith(m, "23 NYCRR 500.15(a): no evidence that the encryption in use")]
+_any_pqc_finding(doc) := [m | some m in _v(doc); contains(m, "pqc.")]
 
 # ── pass ────────────────────────────────────────────────────────────────────
 
@@ -26,78 +27,95 @@ test_crypto_inventory_evidence_passes_on_the_fixture if {
 	_v(_fx) == set()
 	r := main.compliance_report with input as _fx
 	r.compliant == true
-	r.total_controls == 47
-	r.passed_controls == 47
+	r.total_controls == 46
+	r.passed_controls == 46
+	r.not_applicable_controls == 0
+	r.not_evaluated == []
 }
 
-test_review_exactly_12_months_before_the_assessment_passes if {
-	_v(_with({"pqc": {"inventory": {"reviewed_date": "2025-12-01"}}})) == set()
+test_review_date_is_not_read_by_part_500 if {
+	_v(_with({"pqc": {"inventory": {"reviewed_date": "2020-01-01"}}})) == set()
+	_v(_without("/pqc/inventory/reviewed_date")) == set()
+	_v(_without("/pqc/assessment_date")) == set()
 }
 
-# ── missing input fails (fail closed) ───────────────────────────────────────
+# ── not evaluated when input.pqc is absent: no violation, no pass, named in the report ──
 
-test_empty_input_fails_both_evidence_checks if {
-	_inventory_finding({}) == ["23 NYCRR 500.13(a), (a)(2): cryptographic assets are not in a documented inventory reviewed within the last 12 months — evidence missing: pqc.assessment_date not collected; evidence missing: pqc.crypto_inventory not collected; evidence missing: pqc.inventory.reviewed_date not collected"]
-	_standards_finding({}) == ["23 NYCRR 500.15(a): no evidence that the encryption in use is kept to industry standards (the algorithms are not inventoried, or no plan exists to replace those the standards retire) — evidence missing: pqc.crypto_inventory not collected; evidence missing: pqc.inventory.migration_plan_exists not collected"]
-}
-
-test_no_input_document_fails_both_evidence_checks if {
-	v := main.violations
-	count([m | some m in v; contains(m, "pqc.crypto_inventory not collected")]) == 2
-}
-
-test_attested_facts_alone_do_not_pass if {
+test_absent_pqc_raises_no_violation_and_is_not_evaluated if {
 	doc := _without("/pqc")
-	count(_inventory_finding(doc)) == 1
-	count(_standards_finding(doc)) == 1
+	_any_pqc_finding(doc) == []
+	_standards_finding(doc) == []
 	r := main.compliance_report with input as doc
-	r.compliant == false
-	r.failed_controls == 2
+	r.compliant == true
+	r.failed_controls == 0
+	r.total_controls == 46
+	r.not_applicable_controls == 1
 	r.passed_controls == 45
+	count(r.not_evaluated) == 1
+	r.not_evaluated[0].control == "23 NYCRR 500.15(a)"
 }
 
-test_missing_inventory_fails_both if {
-	doc := _without("/pqc/crypto_inventory")
-	count(_inventory_finding(doc)) == 1
-	count(_standards_finding(doc)) == 1
+test_empty_input_does_not_fail_500_13_or_500_15_for_pqc if {
+	_any_pqc_finding({}) == []
+	r := main.compliance_report with input as {}
+	r.total_controls == 46
+	r.failed_controls == 45
+	r.not_applicable_controls == 1
+	r.passed_controls == 0
 }
 
-test_missing_dates_fail_the_inventory_check_only if {
-	every path in ["/pqc/inventory/reviewed_date", "/pqc/assessment_date"] {
-		doc := _without(path)
-		count(_inventory_finding(doc)) == 1
-		contains(_inventory_finding(doc)[0], "evidence missing")
-		_standards_finding(doc) == []
-	}
+test_no_input_document_is_not_evaluated if {
+	r := main.compliance_report
+	r.not_applicable_controls == 1
+	count([m | some m in main.violations; contains(m, "pqc.")]) == 0
 }
 
-test_missing_plan_fails_the_standards_check_only if {
+test_500_13_a_never_reads_pqc if {
+	count([m | some m in _v({"pqc": {}}); startswith(m, "23 NYCRR 500.13(a)"); contains(m, "pqc")]) == 0
+	count([m | some m in _v(_with({"pqc": null})); startswith(m, "23 NYCRR 500.13")]) == 0
+}
+
+# ── supplied but incomplete fails, worded as missing evidence ───────────────
+
+test_supplied_empty_object_fails_as_missing_evidence if {
+	f := _standards_finding({"pqc": {}})
+	count(f) == 1
+	contains(f[0], "this is missing evidence, not a finding that the encryption is deficient")
+	contains(f[0], "evidence missing: pqc.crypto_inventory not collected")
+	contains(f[0], "evidence missing: pqc.inventory.migration_plan_exists not collected")
+	r := main.compliance_report with input as {"pqc": {}}
+	r.not_applicable_controls == 0
+	r.not_evaluated == []
+}
+
+test_missing_inventory_fails if {
+	count(_standards_finding(_without("/pqc/crypto_inventory"))) == 1
+}
+
+test_missing_plan_fails if {
 	doc := _without("/pqc/inventory/migration_plan_exists")
-	_inventory_finding(doc) == []
 	count(_standards_finding(doc)) == 1
 	contains(_standards_finding(doc)[0], "evidence missing: pqc.inventory.migration_plan_exists not collected")
 }
 
-test_null_evidence_fails if {
-	count(_inventory_finding(_with({"pqc": {"crypto_inventory": null}}))) == 1
-	count(_inventory_finding(_with({"pqc": {"inventory": {"reviewed_date": null}}}))) == 1
+test_null_and_malformed_pqc_fail_closed if {
+	count(_standards_finding(_with({"pqc": {"crypto_inventory": null}}))) == 1
 	count(_standards_finding(_with({"pqc": {"inventory": {"migration_plan_exists": null}}}))) == 1
-	count(_inventory_finding(_with({"pqc": null}))) == 1
+	count(_standards_finding(_with({"pqc": null}))) == 1
 	count(_standards_finding(_with({"pqc": "collected"}))) == 1
+	count(_standards_finding(_with({"pqc": []}))) == 1
+	contains(_standards_finding(_with({"pqc": "collected"}))[0], "evidence invalid: pqc is not an object")
+	r := main.compliance_report with input as _with({"pqc": null})
+	r.not_applicable_controls == 0
 }
 
-# ── present and non-compliant fails ─────────────────────────────────────────
-
-test_empty_inventory_fails_both if {
-	doc := _with({"pqc": {"crypto_inventory": []}})
-	contains(_inventory_finding(doc)[0], "pqc.crypto_inventory is empty")
-	contains(_standards_finding(doc)[0], "pqc.crypto_inventory is empty")
+test_empty_inventory_fails if {
+	contains(_standards_finding(_with({"pqc": {"crypto_inventory": []}}))[0], "pqc.crypto_inventory is empty")
 }
 
 test_inventory_that_is_not_a_list_fails if {
 	doc := _with({"pqc": {"crypto_inventory": {"asset": "a", "algorithm": "AES-256", "usage": "symmetric"}}})
-	contains(_inventory_finding(doc)[0], "evidence invalid: pqc.crypto_inventory is not a list (got object)")
-	count(_standards_finding(doc)) == 1
+	contains(_standards_finding(doc)[0], "evidence invalid: pqc.crypto_inventory is not a list (got object)")
 }
 
 test_row_without_asset_algorithm_or_usage_fails if {
@@ -106,29 +124,10 @@ test_row_without_asset_algorithm_or_usage_fails if {
 		{"asset": "npi-database", "algorithm": "AES-256"},
 		"AES-256",
 	]
-	doc := _with({"pqc": {"crypto_inventory": rows}})
-	contains(_inventory_finding(doc)[0], "pqc.crypto_inventory[1] does not state asset, algorithm and usage")
-	contains(_inventory_finding(doc)[0], "pqc.crypto_inventory[2] does not state asset, algorithm and usage")
-	not contains(_inventory_finding(doc)[0], "pqc.crypto_inventory[0]")
-}
-
-test_review_older_than_12_months_fails if {
-	doc := _with({"pqc": {"inventory": {"reviewed_date": "2025-11-30"}}})
-	_inventory_finding(doc) == ["23 NYCRR 500.13(a), (a)(2): cryptographic assets are not in a documented inventory reviewed within the last 12 months — inventory last reviewed 2025-11-30, more than 12 months before the assessment date 2026-12-01"]
-	_standards_finding(doc) == []
-}
-
-test_review_dated_after_the_assessment_fails if {
-	doc := _with({"pqc": {"inventory": {"reviewed_date": "2026-12-02"}}})
-	contains(_inventory_finding(doc)[0], "pqc.inventory.reviewed_date 2026-12-02 is after pqc.assessment_date 2026-12-01")
-}
-
-test_unparseable_dates_fail if {
-	every bad in ["30/06/2026", "2026-13-45", 20260630, true] {
-		doc := _with({"pqc": {"inventory": {"reviewed_date": bad}}})
-		contains(_inventory_finding(doc)[0], "evidence invalid: pqc.inventory.reviewed_date is not a YYYY-MM-DD date")
-	}
-	contains(_inventory_finding(_with({"pqc": {"assessment_date": "today"}}))[0], "evidence invalid: pqc.assessment_date is not a YYYY-MM-DD date")
+	f := _standards_finding(_with({"pqc": {"crypto_inventory": rows}}))
+	contains(f[0], "pqc.crypto_inventory[1] does not state asset, algorithm and usage")
+	contains(f[0], "pqc.crypto_inventory[2] does not state asset, algorithm and usage")
+	not contains(f[0], "pqc.crypto_inventory[0]")
 }
 
 test_only_boolean_true_attests_the_plan if {
@@ -138,10 +137,10 @@ test_only_boolean_true_attests_the_plan if {
 }
 
 # One control is one finding however many problems the evidence has, so failed_controls never exceeds the total.
-test_each_evidence_check_is_one_finding if {
-	doc := _with({"pqc": {"crypto_inventory": [{}, {}, {}], "assessment_date": "x", "inventory": {"reviewed_date": "y", "migration_plan_exists": "no"}}})
-	count(_inventory_finding(doc)) == 1
+test_the_evidence_check_is_one_finding if {
+	doc := _with({"pqc": {"crypto_inventory": [{}, {}, {}], "inventory": {"migration_plan_exists": "no"}}})
 	count(_standards_finding(doc)) == 1
 	r := main.compliance_report with input as doc
-	r.failed_controls == 2
+	r.failed_controls == 1
+	r.passed_controls == 45
 }

@@ -8,6 +8,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed — 23 NYCRR Part 500: the cryptographic inventory no longer fails 500.13(a) and 500.15(a) is optional (audit 2026-12-14)
+- `ny_dfs.main` raised "23 NYCRR 500.13(a), (a)(2): cryptographic assets are not in a documented inventory..." from
+  `input.pqc`, and 500.15(a) fired whenever the algorithm list or migration plan was missing, including on an
+  evaluation that never supplied `input.pqc`. 500.13(a) is an inventory of information systems; a list of
+  algorithms is not that inventory. The 500.13(a) cryptographic finding is removed. The 500.15(a) evidence
+  finding runs only when the caller supplies `input.pqc`, and says the evidence toward "encryption that meets
+  industry standards" is incomplete, not that the encryption is deficient. Without `input.pqc` there is no
+  violation; the report lists the check under the new `not_evaluated` field and counts it in
+  `not_applicable_controls`.
+- `ny_dfs.main` `total_controls` 47 → 46 (empty input: 47 failed of 47 before; 45 failed, 1 not applicable of 46
+  after). `pqc.regulation_evidence` lists five controls, not six. PCI DSS 12.3.3 and the DORA checks are unchanged.
+
 ### Fixed — PQC Readiness names all the documents it implements in `standards.yaml`
 - The `pqc` row listed NIST CSWP 39 and FIPS 203/204/205 only. It now also names NIST IR 8547, EO 14412, OMB
   M-26-15 and NSA CNSA 2.0, as `STANDARDS_UPDATE_REGISTRY.md` and the module header already did, so the lookup

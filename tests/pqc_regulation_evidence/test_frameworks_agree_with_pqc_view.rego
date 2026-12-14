@@ -65,13 +65,12 @@ _ny(doc) := v if {
 
 _pci(doc) if data.pci_dss.governance.requirement_12.cryptographic_suites_reviewed with input as doc
 
-test_the_view_lists_the_six_controls if {
+test_the_view_lists_the_five_controls if {
 	object.keys(_view({})) == {
 		"pci_dss 12.3.3",
 		"dora Art.8(4), Art.8(6)",
 		"dora Art.9(4)(d); RTS Art.6(1)-(3), Art.7(1)-(2)",
 		"dora RTS Art.6(4); Art.7",
-		"ny_dfs 500.13(a)",
 		"ny_dfs 500.15(a)",
 	}
 }
@@ -119,18 +118,28 @@ test_dora_checks_agree_with_the_view_on_every_case if {
 	disagree == []
 }
 
+# 23 NYCRR 500.15(a) evidence check is optional: it runs only when input.pqc is supplied (any value, null
+# included). Then it agrees with the view; when input.pqc is absent it raises no finding.
 test_ny_dfs_checks_agree_with_the_view_on_every_case if {
-	markers := {
-		"ny_dfs 500.13(a)": "23 NYCRR 500.13(a), (a)(2): cryptographic assets",
-		"ny_dfs 500.15(a)": "23 NYCRR 500.15(a): no evidence that the encryption in use",
-	}
-	disagree := [sprintf("%s: %s", [name, key]) |
+	marker := "23 NYCRR 500.15(a): evidence toward"
+	disagree := [name |
 		some name, doc in _cases
-		some key, marker in markers
-		not _same(_view(doc)[key], _no_finding(_ny(doc), marker))
+		_supplied(doc)
+		not _same(_view(doc)["ny_dfs 500.15(a)"], _no_finding(_ny(doc), marker))
 	]
 	disagree == []
 }
+
+test_ny_dfs_raises_no_pqc_finding_when_pqc_is_absent_and_never_reads_it_for_500_13 if {
+	absent := [name | some name, doc in _cases; not _supplied(doc)]
+	count(absent) >= 2
+	bad_absent := [name | some name, doc in _cases; not _supplied(doc); _has(_ny(doc), "pqc.")]
+	bad_absent == []
+	bad_13 := [name | some name, doc in _cases; _has(_ny(doc), "23 NYCRR 500.13(a), (a)(2): cryptographic assets")]
+	bad_13 == []
+}
+
+_supplied(doc) if "pqc" in object.keys(doc)
 
 _no_finding(msgs, marker) if not _has(msgs, marker)
 
@@ -146,6 +155,7 @@ test_framework_reports_are_populated_on_pqc_only_input if {
 	is_number(dora.total_controls)
 	dora.control_summary.cryptographic_inventory_evidence.failed_controls == 0
 	ny := data.ny_dfs.main.compliance_report with input as doc
-	ny.total_controls == 47
+	ny.total_controls == 46
 	ny.failed_controls == 45
+	ny.not_applicable_controls == 0
 }

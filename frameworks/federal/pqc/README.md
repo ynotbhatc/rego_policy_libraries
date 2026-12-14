@@ -27,10 +27,12 @@ Three facts, all under `input.pqc`. The input contract is in the header of [`pqc
 Every fact fails closed. An absent, null, empty or wrongly typed value is not met, and the finding names it. No
 policy reads the clock: the assessment date is supplied, so the same evidence always gives the same result.
 
-**A PCI DSS, DORA or 23 NYCRR Part 500 assessment that does not supply the PQC inventory fails these checks as
-evidence missing.** That is what the provisions ask for: each requires the inventory, so its absence is a
-finding and not a pass. A deployment that already runs `pqc.main` sends the same `input.pqc` document to the
-other three modules.
+**A PCI DSS or DORA assessment that does not supply the PQC inventory fails these checks as evidence missing.**
+That is what those provisions ask for: each requires the inventory, so its absence is a finding and not a pass.
+**23 NYCRR Part 500 is different: its one evidence check (500.15(a)) is optional.** It runs only when the caller
+supplies `input.pqc`. Without it, Part 500 raises no violation for the inventory, and its report lists the check
+under `not_evaluated` and counts it in `not_applicable_controls`; it is neither a pass nor a fail. A deployment
+that already runs `pqc.main` sends the same `input.pqc` document to the other modules.
 
 `inventory.reviewed_date` is new with this page. The PQC module's own controls do not read it (they read
 `inventory.refreshed_within_year`); the regulation checks below do, because each of them sets or implies a review
@@ -39,7 +41,7 @@ interval that has to be checked against a date.
 ## Regulations that read the evidence
 
 Each framework module evaluates the evidence itself, in its own report. `pqc.main.compliance_report` also carries
-`regulation_evidence` ([`pqc_regulation_evidence.rego`](pqc_regulation_evidence.rego)), which lists the six
+`regulation_evidence` ([`pqc_regulation_evidence.rego`](pqc_regulation_evidence.rego)), which lists the five
 controls and whether the PQC evidence each needs is met. That view is not a verdict: the verdict is in the
 framework's report. `tests/pqc_regulation_evidence/` runs all four modules on the same inputs and requires the same
 answer from each.
@@ -50,18 +52,19 @@ answer from each.
 | DORA, Regulation (EU) 2022/2554 | Art.8(4), Art.8(6) | Information assets and ICT assets are identified, and the inventories are updated periodically and on every major change | Inventory listed; reviewed within 12 months | `dora.main` (`dora.crypto_inventory`) |
 | DORA, Regulation (EU) 2022/2554 and Delegated Regulation (EU) 2024/1774 | Art.9(4)(d); RTS Art.6(1)-(3), Art.7(1)-(2) | Cryptographic keys are protected and data is encrypted according to the approved classification and risk assessment; a policy on encryption and cryptographic controls with criteria for selecting techniques; keys managed through their lifecycle | Inventory listed | `dora.main` (`dora.crypto_inventory`) |
 | DORA, Delegated Regulation (EU) 2024/1774 and Regulation (EU) 2022/2554 | RTS Art.6(4); Art.7 | Provisions for updating or changing the cryptographic technology on the basis of developments in cryptanalysis; ICT systems, protocols and tools kept updated | Inventory listed; migration plan attested | `dora.main` (`dora.crypto_inventory`) |
-| 23 NYCRR Part 500 | 500.13(a), (a)(2) | Written policies and procedures that produce and maintain a complete, accurate and documented asset inventory of the information systems, updated and validated at a set frequency | Inventory listed; reviewed within 12 months | `ny_dfs.main` |
-| 23 NYCRR Part 500 | 500.15(a) | A written policy requiring encryption that meets industry standards for nonpublic information in transit over external networks and at rest | Inventory listed; migration plan attested | `ny_dfs.main` |
+| 23 NYCRR Part 500 | 500.15(a) | A written policy requiring encryption that meets industry standards for nonpublic information in transit over external networks and at rest | Optional, when `input.pqc` is supplied: inventory listed; migration plan attested. This is evidence toward the provision, not the provision; a missing item is reported as missing evidence, not as deficient encryption | `ny_dfs.main` |
 
 What these checks do and do not show:
 
 - They are evidence checks beside the attested checks each framework already has, and they do not replace them.
   A listed and current inventory does not show that cardholder data or nonpublic information is encrypted. Those
   facts stay where they were: `pci_dss` requirements 3 and 4, the `dora.main` Level-1 checks on Articles 8 and 9
-  and the `dora.rts_ict_risk` rows Art.6(1)-(5) and Art.7(1)-(5), and the `ny_dfs.main` 500.13 and 500.15 checks.
-- The 12-month interval is the requirement's own in PCI DSS 12.3.3. DORA Art.8(6) says "periodically" and
-  23 NYCRR 500.13(a)(2) leaves the frequency to the entity's written policy; for those two, 12 months is the outer
-  limit the modules accept.
+  and the `dora.rts_ict_risk` rows Art.6(1)-(5) and Art.7(1)-(5), and the `ny_dfs.main` 500.15 checks.
+- The 12-month interval is the requirement's own in PCI DSS 12.3.3. DORA Art.8(6) says "periodically"; for it,
+  12 months is the outer limit the module accepts.
+- 23 NYCRR 500.13(a) is not read from `input.pqc`. It requires an inventory of information systems (owner,
+  location, classification or sensitivity, support expiration, recovery time objectives), which `ny_dfs.main`
+  checks from the attested `asset_inventory` facts. A list of algorithms is not that inventory.
 - The inventory is not the register of certificates and certificate-storing devices of Delegated Regulation
   (EU) 2024/1774 Art.7(4). Rows with `protocol: "x509"` list certificate algorithms, not certificates.
 - 23 NYCRR 500.15(a) says "industry standards" and does not name post-quantum cryptography. The library reads a
@@ -92,7 +95,7 @@ directly and name it in their findings. The two mechanisms do not overlap: the l
 | PCI DSS v4.0.1, Requirements and Testing Procedures, June 2024 | Requirement 12.3.3: the three elements, the 12-month interval, required since 31 March 2025. Only the requirement number is cited; the text is not reproduced | 2026-12-07 |
 | Regulation (EU) 2022/2554, Publications Office, CELEX 32022R2554 | Art.7, Art.8(1), (4), (6), Art.9(4)(d), Art.13(7), Art.15(a) | 2026-12-07 |
 | Commission Delegated Regulation (EU) 2024/1774, Publications Office, CELEX 32024R1774 | Recital 9, Art.6(1)-(5), Art.7(1)-(5) | 2026-12-07 |
-| 23 NYCRR Part 500, second amendment, text adopted 2023-11-01 (Department of Financial Services) | 500.13(a), 500.15(a) and (b), and the effective date of 500.13(a) (2025-11-01) | 2026-12-07 |
+| 23 NYCRR Part 500, second amendment, text adopted 2023-11-01 (Department of Financial Services) | 500.13(a) (what the inventory covers; effective 2025-11-01), 500.15(a) and (b) | 2026-12-07 |
 | CISA, Strategy for Migrating to Automated Post-Quantum Cryptography Discovery and Inventory Tools, 15 August 2024 | Scope, the nine inventory data items of OMB M-23-02 Section II and how each is collected | 2026-12-07 |
 
 ## CISA automated cryptography discovery and inventory strategy
