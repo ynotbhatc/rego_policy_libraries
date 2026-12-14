@@ -29,6 +29,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   and `coverage_note`: HIPAA-oriented healthcare checks from public knowledge, not an assessment against the
   CSF, and CSF v11.0-v11.3 are decommissioned (HAA 2026-007). **Breaking for a consumer that matched the old
   "HITRUST CSF " prefix.** Checks and counts are unchanged (63).
+
 ### Fixed — 23 NYCRR Part 500: the cryptographic inventory no longer fails 500.13(a) and 500.15(a) is optional (audit 2026-12-14)
 - `ny_dfs.main` raised "23 NYCRR 500.13(a), (a)(2): cryptographic assets are not in a documented inventory..." from
   `input.pqc`, and 500.15(a) fired whenever the algorithm list or migration plan was missing, including on an
