@@ -25,8 +25,9 @@ import rego.v1
 # evidence (input.pqc.*), so the three framework modules read the same input instead of asking for it again:
 #
 #   pci_dss.main   PCI DSS v4.0.1 requirement 12.3.3 (check cryptographic_suites_reviewed of requirement 12)
-#   dora.main      Regulation (EU) 2022/2554 Arts 7, 8(4), 8(6), 9(4)(d) and Delegated Regulation (EU)
-#                  2024/1774 Arts 6 and 7 (the three checks of dora.crypto_inventory)
+#   dora.main      Regulation (EU) 2022/2554 Art.8(4), Art.8(6); evidence toward Art.9(4)(d) and Delegated
+#                  Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2); Art.6(4) (the three optional checks of
+#                  dora.crypto_inventory, evaluated only when input.pqc is supplied)
 #   ny_dfs.main    23 NYCRR 500.15(a) only (one optional cryptographic inventory evidence check; it is
 #                  evaluated only when input.pqc is supplied). 500.13(a) is an inventory of information
 #                  systems, not of algorithms, and does not read input.pqc.
@@ -109,23 +110,23 @@ _controls := [
 		"framework_key": "dora",
 		"control": "Art.8(4), Art.8(6)",
 		"citation": "Regulation (EU) 2022/2554 Art.8(4), Art.8(6)",
-		"entrypoint": "dora.main.compliance_report (dora.crypto_inventory)",
+		"entrypoint": "dora.main.compliance_report (dora.crypto_inventory; optional, not evaluated when input.pqc is absent)",
 		"requires": ["inventory_listed", "inventory_reviewed_within_12_months"],
 		"also_requires": [],
 	},
 	{
 		"framework_key": "dora",
 		"control": "Art.9(4)(d); RTS Art.6(1)-(3), Art.7(1)-(2)",
-		"citation": "Regulation (EU) 2022/2554 Art.9(4)(d); Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2)",
-		"entrypoint": "dora.main.compliance_report (dora.crypto_inventory)",
+		"citation": "Evidence toward Regulation (EU) 2022/2554 Art.9(4)(d); Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2); not proof of key protection, an encryption policy or key lifecycle management",
+		"entrypoint": "dora.main.compliance_report (dora.crypto_inventory; optional, not evaluated when input.pqc is absent)",
 		"requires": ["inventory_listed"],
 		"also_requires": [],
 	},
 	{
 		"framework_key": "dora",
 		"control": "RTS Art.6(4); Art.7",
-		"citation": "Delegated Regulation (EU) 2024/1774 Art.6(4); Regulation (EU) 2022/2554 Art.7",
-		"entrypoint": "dora.main.compliance_report (dora.crypto_inventory)",
+		"citation": "Delegated Regulation (EU) 2024/1774 Art.6(4); Regulation (EU) 2022/2554 Art.7 is context only",
+		"entrypoint": "dora.main.compliance_report (dora.crypto_inventory; optional, not evaluated when input.pqc is absent)",
 		"requires": ["inventory_listed", "migration_plan_attested"],
 		"also_requires": [],
 	},

@@ -27,12 +27,13 @@ Three facts, all under `input.pqc`. The input contract is in the header of [`pqc
 Every fact fails closed. An absent, null, empty or wrongly typed value is not met, and the finding names it. No
 policy reads the clock: the assessment date is supplied, so the same evidence always gives the same result.
 
-**A PCI DSS or DORA assessment that does not supply the PQC inventory fails these checks as evidence missing.**
-That is what those provisions ask for: each requires the inventory, so its absence is a finding and not a pass.
-**23 NYCRR Part 500 is different: its one evidence check (500.15(a)) is optional.** It runs only when the caller
-supplies `input.pqc`. Without it, Part 500 raises no violation for the inventory, and its report lists the check
-under `not_evaluated` and counts it in `not_applicable_controls`; it is neither a pass nor a fail. A deployment
-that already runs `pqc.main` sends the same `input.pqc` document to the other modules.
+**A PCI DSS assessment that does not supply the PQC inventory fails 12.3.3 as evidence missing.** That is what the
+requirement asks for: it requires the inventory, so its absence is a finding and not a pass. **DORA and 23 NYCRR
+Part 500 are different: their evidence checks are optional.** They run only when the caller supplies `input.pqc`.
+Without it, neither module raises a violation for the inventory; each report lists the checks under
+`not_evaluated` and counts them in `not_applicable_controls`, so they are neither a pass nor a fail. When
+`input.pqc` is supplied and incomplete or malformed, they fail closed. A deployment that already runs `pqc.main`
+sends the same `input.pqc` document to the other modules.
 
 `inventory.reviewed_date` is new with this page. The PQC module's own controls do not read it (they read
 `inventory.refreshed_within_year`); the regulation checks below do, because each of them sets or implies a review
@@ -49,9 +50,9 @@ answer from each.
 | Regulation | Control | What the provision asks (paraphrase) | Evidence read | Where the verdict is |
 |---|---|---|---|---|
 | PCI DSS v4.0.1 | 12.3.3 | The cipher suites and protocols in use are documented and reviewed at least once every 12 months: a current inventory with purpose and place of use, active monitoring of industry trends on their continued viability, and a documented plan to respond to anticipated changes in cryptographic vulnerabilities | Inventory listed; reviewed within 12 months; migration plan attested; plus `input.pci.cryptography_review.industry_trends_monitored` | `pci_dss.main`, requirement 12, check `cryptographic_suites_reviewed` |
-| DORA, Regulation (EU) 2022/2554 | Art.8(4), Art.8(6) | Information assets and ICT assets are identified, and the inventories are updated periodically and on every major change | Inventory listed; reviewed within 12 months | `dora.main` (`dora.crypto_inventory`) |
-| DORA, Regulation (EU) 2022/2554 and Delegated Regulation (EU) 2024/1774 | Art.9(4)(d); RTS Art.6(1)-(3), Art.7(1)-(2) | Cryptographic keys are protected and data is encrypted according to the approved classification and risk assessment; a policy on encryption and cryptographic controls with criteria for selecting techniques; keys managed through their lifecycle | Inventory listed | `dora.main` (`dora.crypto_inventory`) |
-| DORA, Delegated Regulation (EU) 2024/1774 and Regulation (EU) 2022/2554 | RTS Art.6(4); Art.7 | Provisions for updating or changing the cryptographic technology on the basis of developments in cryptanalysis; ICT systems, protocols and tools kept updated | Inventory listed; migration plan attested | `dora.main` (`dora.crypto_inventory`) |
+| DORA, Regulation (EU) 2022/2554 | Art.8(4), Art.8(6) | Information assets and ICT assets are identified, and the inventories are updated periodically and on every major change | Optional, when `input.pqc` is supplied: inventory listed; reviewed within 12 months (cryptographic assets are ICT assets, so this is a real check) | `dora.main` (`dora.crypto_inventory`) |
+| DORA, Regulation (EU) 2022/2554 and Delegated Regulation (EU) 2024/1774 | Art.9(4)(d); RTS Art.6(1)-(3), Art.7(1)-(2) | Cryptographic keys are protected and data is encrypted according to the approved classification and risk assessment; a policy on encryption and cryptographic controls with criteria for selecting techniques; keys managed through their lifecycle | Optional, when `input.pqc` is supplied: inventory listed. This is evidence toward the provisions, not proof of key protection, an encryption policy or key lifecycle management; the finding says so and does not state the provisions met or failed | `dora.main` (`dora.crypto_inventory`) |
+| DORA, Delegated Regulation (EU) 2024/1774 and Regulation (EU) 2022/2554 | RTS Art.6(4); Art.7 | Provisions for updating or changing the cryptographic technology on the basis of developments in cryptanalysis; ICT systems, protocols and tools kept updated | Optional, when `input.pqc` is supplied: inventory listed; migration plan attested. The plan answers RTS Art.6(4); Regulation Art.7 is context only and is not shown met by a plan | `dora.main` (`dora.crypto_inventory`) |
 | 23 NYCRR Part 500 | 500.15(a) | A written policy requiring encryption that meets industry standards for nonpublic information in transit over external networks and at rest | Optional, when `input.pqc` is supplied: inventory listed; migration plan attested. This is evidence toward the provision, not the provision; a missing item is reported as missing evidence, not as deficient encryption | `ny_dfs.main` |
 
 What these checks do and do not show:
@@ -72,7 +73,7 @@ What these checks do and do not show:
   deprecates the quantum-vulnerable public-key algorithms after 2030). That reading is the library's.
 - Recital 9 of Delegated Regulation (EU) 2024/1774 names threats from quantum advancements among the reasons for
   Article 6(4).
-- Scope is not narrowed. The DORA checks are evaluated for every entity, including those under the simplified
+- Scope is not narrowed. The DORA checks, when evaluated, apply to every entity, including those under the simplified
   framework (Article 16 of the Regulation), and the 23 NYCRR 500.19 exemptions are not modelled.
 
 ### How this sits beside the 800-53 spine

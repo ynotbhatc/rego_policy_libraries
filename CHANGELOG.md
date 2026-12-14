@@ -18,7 +18,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   violation; the report lists the check under the new `not_evaluated` field and counts it in
   `not_applicable_controls`.
 - `ny_dfs.main` `total_controls` 47 → 46 (empty input: 47 failed of 47 before; 45 failed, 1 not applicable of 46
-  after). `pqc.regulation_evidence` lists five controls, not six. PCI DSS 12.3.3 and the DORA checks are unchanged.
+  after). `pqc.regulation_evidence` lists five controls, not six. PCI DSS 12.3.3 is unchanged.
+
+### Changed — DORA cryptographic inventory checks are optional and worded as evidence (audit 2026-12-14)
+- `dora.crypto_inventory` raised three violations on any input without `input.pqc`. The three checks now run only when
+  the caller supplies `input.pqc`; without it they raise no violation and the reports list them under `not_evaluated`
+  and count them in `not_applicable_controls` (neither passed nor failed). Supplied but malformed or incomplete input
+  still fails closed. Art.8(4)/8(6) stays a real evidence check (cryptographic assets are ICT assets). The Art.9(4)(d)
+  and RTS Art.6(1)-(3), 7(1)-(2) finding now says a list is evidence toward those provisions, not proof of key
+  protection, an encryption policy or key lifecycle management. The update-plan finding cites RTS Art.6(4); Regulation
+  Art.7 is context only.
+- `dora.main` on empty input: total_controls 303 (unchanged), failed 303 -> 300, not_applicable 0 -> 3, passed 0;
+  `compliance_score` is floor(100 * passed / (total - not applicable)).
 
 ### Fixed — PQC Readiness names all the documents it implements in `standards.yaml`
 - The `pqc` row listed NIST CSWP 39 and FIPS 203/204/205 only. It now also names NIST IR 8547, EO 14412, OMB

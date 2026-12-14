@@ -85,7 +85,10 @@ test_good_evidence_passes_everywhere_and_empty_input_nowhere if {
 	_pci(_good)
 	not _pci({})
 	_dora(_good) == set()
-	count(_dora({})) == 3
+
+	# DORA and Part 500 evidence checks are optional: no input.pqc, no finding
+	_dora({}) == set()
+	count(_dora({"pqc": {}})) == 3
 }
 
 # PCI DSS 12.3.3: with the PCI-side fact attested, the check passes exactly when the PQC evidence is met.
@@ -104,6 +107,7 @@ else := false
 
 _same(a, b) if a == b
 
+# The DORA checks are optional as well: they run only when input.pqc is supplied and then agree with the view.
 test_dora_checks_agree_with_the_view_on_every_case if {
 	markers := {
 		"dora Art.8(4), Art.8(6)": "Art.8(4), Art.8(6)",
@@ -112,10 +116,13 @@ test_dora_checks_agree_with_the_view_on_every_case if {
 	}
 	disagree := [sprintf("%s: %s", [name, key]) |
 		some name, doc in _cases
+		_supplied(doc)
 		some key, marker in markers
 		not _same(_view(doc)[key], _no_finding(_dora(doc), marker))
 	]
 	disagree == []
+	absent := [name | some name, doc in _cases; not _supplied(doc); count(_dora(doc)) > 0]
+	absent == []
 }
 
 # 23 NYCRR 500.15(a) evidence check is optional: it runs only when input.pqc is supplied (any value, null
