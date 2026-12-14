@@ -8,6 +8,28 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — CSA CCM v4.0: ten checks leave IAM-14 and A&A-04 for library ids (audit 2026-12-14)
+- Single sign-on, its federation and session timeout, account lockout (policy and threshold) and identity
+  federation were reported under **IAM-14** (strong authentication); the four continuous control-monitoring
+  checks under **A&A-04** (requirements compliance). Neither control's subject is tested by them, and no CCM v4.0
+  control title in the repository matches theirs, so they are now reported under library ids that are not CCM
+  control ids: `LIB-SSO` (3 checks), `LIB-LOCKOUT` (2), `LIB-FED` (1), `LIB-CCMON` (4). The ids are listed in the
+  new `library_finding_ids` of the main report and of the identity and audit modules and take no part in
+  `controls_checked`, `failed_controls` or `passed_controls`. **Breaking for a consumer that keyed on those
+  finding prefixes:** the messages now start `LIB-SSO: `, `LIB-LOCKOUT: `, `LIB-FED: `, `LIB-CCMON: `. A&A-04 is
+  no longer assessed: 126 of 197 controls (was 127), 71 not checked. `checks_total` is unchanged (549). The five
+  IAM-14 findings that remain are the four MFA checks and managed identities.
+  `tests/test_csa_ccm_control_ids.rego` locks the new ids; the header of `csa_ccm_main.rego` describes the result.
+
+### Changed — HITRUST (`hitrust.main`): findings carry the module's own ids, `HITRUST-HC-<group>.<letter>` (audit 2026-12-14)
+- Findings were printed as "HITRUST CSF 11.a" ... "18.c". In CSF v11 those numbers name other controls (11.a
+  is reporting information security events, 12.a business continuity, 13.a the privacy notice) or do not exist
+  (14.a-18.c). The ids are the module's own numbering and now read `HITRUST-HC-11.a: ...` (HC = healthcare
+  check). `category_summary` and the technical-debt effort key follow. `compliance_report` carries `id_scheme`
+  and `coverage_note`: HIPAA-oriented healthcare checks from public knowledge, not an assessment against the
+  CSF, and CSF v11.0-v11.3 are decommissioned (HAA 2026-007). **Breaking for a consumer that matched the old
+  "HITRUST CSF " prefix.** Checks and counts are unchanged (63).
+
 ### Fixed — PQC Readiness names all the documents it implements in `standards.yaml`
 - The `pqc` row listed NIST CSWP 39 and FIPS 203/204/205 only. It now also names NIST IR 8547, EO 14412, OMB
   M-26-15 and NSA CNSA 2.0, as `STANDARDS_UPDATE_REGISTRY.md` and the module header already did, so the lookup

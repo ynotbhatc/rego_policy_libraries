@@ -8,10 +8,30 @@ import rego.v1
 # domain). A check sits under the control whose subject it tests. To move a check to another control, change the
 # id in the module, in this table and in the CHANGELOG together; an id cannot drift without this test failing.
 #
+# Ten checks have a subject that no CCM v4.0 control title in the repository matches (audit 2026-12-14). They are
+# filed under library ids ("LIB-..."), which are not CCM control ids: they are in this table so each fact is
+# locked to its id, but every count of CCM controls below leaves them out (_ccm_ids).
+#
 # Each entry is "<domain module>.<fact group>.<fact>". The id is the literal prefix of the finding message, which
 # is what failed_control_ids and the exporters key on.
 
 _ids := {
+	"LIB-CCMON": [
+		"audit_assurance.continuous_monitoring.monitoring_program_exists",
+		"audit_assurance.continuous_monitoring.automated_controls_monitored",
+		"audit_assurance.continuous_monitoring.alerts_configured",
+		"audit_assurance.continuous_monitoring.results_reviewed_regularly",
+	],
+	"LIB-FED": ["identity_access.federated_identity.federation_implemented"],
+	"LIB-LOCKOUT": [
+		"identity_access.account_lockout.lockout_policy_configured",
+		"identity_access.account_lockout.lockout_threshold_appropriate",
+	],
+	"LIB-SSO": [
+		"identity_access.sso.sso_implemented",
+		"identity_access.sso.sso_uses_federated_identity",
+		"identity_access.sso.sso_session_timeout_configured",
+	],
 	"A&A-02": [
 		"audit_assurance.independent_audit.program_established",
 		"audit_assurance.independent_audit.auditor_independence_confirmed",
@@ -25,12 +45,6 @@ _ids := {
 		"audit_assurance.audit_scope.frequency_defined",
 		"audit_assurance.audit_scope.methodology_documented",
 		"audit_assurance.audit_scope.risk_based_approach",
-	],
-	"A&A-04": [
-		"audit_assurance.continuous_monitoring.monitoring_program_exists",
-		"audit_assurance.continuous_monitoring.automated_controls_monitored",
-		"audit_assurance.continuous_monitoring.alerts_configured",
-		"audit_assurance.continuous_monitoring.results_reviewed_regularly",
 	],
 	"A&A-05": [
 		"audit_assurance.reporting.reports_communicated",
@@ -54,9 +68,7 @@ _ids := {
 		"application_security.appsec_policy.developer_acknowledgement",
 		"application_security.appsec_policy.cloud_app_scope_included",
 	],
-	"AIS-02": [
-		"application_security.sdlc.security_requirements_defined",
-	],
+	"AIS-02": ["application_security.sdlc.security_requirements_defined"],
 	"AIS-04": [
 		"application_security.sdlc.lifecycle_implemented",
 		"application_security.sdlc.threat_modeling_performed",
@@ -85,9 +97,7 @@ _ids := {
 		"application_security.sdlc.security_gates_in_cicd",
 		"supply_chain.software_supply_chain.build_pipeline_integrity",
 	],
-	"AIS-07": [
-		"application_security.testing.findings_remediated",
-	],
+	"AIS-07": ["application_security.testing.findings_remediated"],
 	"BCR-01": [
 		"business_continuity.bcm_policy.policy_established",
 		"business_continuity.bcm_policy.executive_approved",
@@ -148,9 +158,7 @@ _ids := {
 		"business_continuity.drp_testing.failover_tested",
 		"business_continuity.drp_testing.test_results_documented",
 	],
-	"BCR-11": [
-		"business_continuity.dependencies.single_points_of_failure_addressed",
-	],
+	"BCR-11": ["business_continuity.dependencies.single_points_of_failure_addressed"],
 	"CCC-01": [
 		"change_control.change_policy.policy_established",
 		"change_control.change_policy.cloud_changes_in_scope",
@@ -221,9 +229,7 @@ _ids := {
 		"cryptography.encryption_in_transit.weak_ciphers_disabled",
 		"cryptography.encryption_in_transit.certificate_validity_enforced",
 	],
-	"CEK-04": [
-		"cryptography.crypto_review.deprecated_crypto_identified",
-	],
+	"CEK-04": ["cryptography.crypto_review.deprecated_crypto_identified"],
 	"CEK-06": [
 		"cryptography.crypto_review.standards_review_process",
 		"cryptography.crypto_review.migration_plan_when_deprecated",
@@ -240,9 +246,7 @@ _ids := {
 		"cryptography.key_rotation.emergency_rotation_procedure",
 		"cryptography.key_rotation.rotation_logged",
 	],
-	"CEK-13": [
-		"cryptography.key_destruction.revocation_timely",
-	],
+	"CEK-13": ["cryptography.key_destruction.revocation_timely"],
 	"CEK-14": [
 		"cryptography.key_destruction.destruction_procedure_defined",
 		"cryptography.key_destruction.destroyed_keys_irrecoverable",
@@ -279,19 +283,13 @@ _ids := {
 		"data_security.data_flows.data_flow_diagrams_maintained",
 		"data_security.data_flows.unauthorized_flows_detected",
 	],
-	"DSP-06": [
-		"data_security.data_inventory.data_owners_assigned",
-	],
-	"DSP-09": [
-		"data_security.privacy.privacy_impact_assessments_conducted",
-	],
+	"DSP-06": ["data_security.data_inventory.data_owners_assigned"],
+	"DSP-09": ["data_security.privacy.privacy_impact_assessments_conducted"],
 	"DSP-10": [
 		"data_security.cross_border.transfer_restrictions_assessed",
 		"data_security.cross_border.transfer_mechanisms_documented",
 	],
-	"DSP-11": [
-		"data_security.privacy.data_subject_rights_honored",
-	],
+	"DSP-11": ["data_security.privacy.data_subject_rights_honored"],
 	"DSP-12": [
 		"data_security.privacy.privacy_notice_provided",
 		"data_security.privacy.consent_mechanism_implemented",
@@ -311,9 +309,7 @@ _ids := {
 		"data_security.access_to_data.least_privilege_enforced",
 		"data_security.access_to_data.privileged_data_access_logged",
 	],
-	"DSP-19": [
-		"data_security.cross_border.cloud_region_data_residency_enforced",
-	],
+	"DSP-19": ["data_security.cross_border.cloud_region_data_residency_enforced"],
 	"GRC-01": [
 		"governance.executive_approval.policies_executive_approved",
 		"governance.executive_approval.cloud_strategy_approved",
@@ -327,9 +323,7 @@ _ids := {
 		"governance.risk_management.risk_review_cadence",
 		"governance.risk_management.risk_aligned_to_business_objectives",
 	],
-	"GRC-03": [
-		"governance.security_framework.reviewed_annually",
-	],
+	"GRC-03": ["governance.security_framework.reviewed_annually"],
 	"GRC-05": [
 		"governance.security_framework.framework_established",
 		"governance.security_framework.cloud_governance_included",
@@ -364,9 +358,7 @@ _ids := {
 		"human_resources.acceptable_use.policy_reviewed_annually",
 		"human_resources.acceptable_use.violations_enforced",
 	],
-	"HRS-05": [
-		"human_resources.termination.asset_return_verified",
-	],
+	"HRS-05": ["human_resources.termination.asset_return_verified"],
 	"HRS-06": [
 		"human_resources.termination.termination_procedure_defined",
 		"human_resources.termination.access_revoked_timely",
@@ -412,9 +404,7 @@ _ids := {
 		"identity_access.password_policy.minimum_length_enforced",
 		"identity_access.password_policy.breached_password_detection",
 	],
-	"IAM-03": [
-		"identity_access.service_accounts.service_accounts_inventoried",
-	],
+	"IAM-03": ["identity_access.service_accounts.service_accounts_inventoried"],
 	"IAM-05": [
 		"identity_access.iam_policy.least_privilege_principle_adopted",
 		"identity_access.service_accounts.service_account_permissions_minimal",
@@ -448,25 +438,15 @@ _ids := {
 		"identity_access.privileged_identity.privileged_identity_governance_defined",
 		"identity_access.privileged_identity.admin_accounts_separate_from_user_accounts",
 	],
-	"IAM-13": [
-		"identity_access.identity_lifecycle.unique_identities_enforced",
-	],
+	"IAM-13": ["identity_access.identity_lifecycle.unique_identities_enforced"],
 	"IAM-14": [
 		"identity_access.mfa.mfa_enforced",
 		"identity_access.mfa.mfa_on_privileged_accounts",
 		"identity_access.mfa.mfa_on_remote_access",
 		"identity_access.mfa.phishing_resistant_mfa_for_admins",
-		"identity_access.sso.sso_implemented",
-		"identity_access.sso.sso_uses_federated_identity",
-		"identity_access.sso.sso_session_timeout_configured",
 		"identity_access.service_accounts.managed_identities_preferred",
-		"identity_access.account_lockout.lockout_policy_configured",
-		"identity_access.account_lockout.lockout_threshold_appropriate",
-		"identity_access.federated_identity.federation_implemented",
 	],
-	"IAM-15": [
-		"identity_access.service_accounts.service_account_credentials_rotated",
-	],
+	"IAM-15": ["identity_access.service_accounts.service_account_credentials_rotated"],
 	"IAM-16": [
 		"identity_access.rbac.rbac_implemented",
 		"identity_access.rbac.roles_defined_per_job_function",
@@ -483,9 +463,7 @@ _ids := {
 		"interoperability.data_format_standards.vendor_lock_in_assessed",
 		"interoperability.data_format_standards.format_standards_documented",
 	],
-	"IPY-02": [
-		"interoperability.api_standards.apis_documented",
-	],
+	"IPY-02": ["interoperability.api_standards.apis_documented"],
 	"IPY-03": [
 		"interoperability.api_standards.standard_protocols_used",
 		"interoperability.api_standards.api_versioning_managed",
@@ -568,9 +546,7 @@ _ids := {
 		"logging_monitoring.metrics_dashboards.kpi_metrics_tracked",
 		"logging_monitoring.monitoring_coverage.network_monitoring_active",
 	],
-	"LOG-04": [
-		"logging_monitoring.log_integrity.log_access_controlled",
-	],
+	"LOG-04": ["logging_monitoring.log_integrity.log_access_controlled"],
 	"LOG-05": [
 		"logging_monitoring.real_time_alerting.alerts_reviewed_and_actioned",
 		"logging_monitoring.anomaly_detection.anomaly_detection_implemented",
@@ -654,9 +630,7 @@ _ids := {
 		"supply_chain.supplier_policy.cloud_suppliers_in_scope",
 		"supply_chain.supplier_policy.policy_reviewed_annually",
 	],
-	"STA-05": [
-		"supply_chain.transparency.csp_shared_responsibility_understood",
-	],
+	"STA-05": ["supply_chain.transparency.csp_shared_responsibility_understood"],
 	"STA-07": [
 		"supply_chain.subprocessor_inventory.inventory_maintained",
 		"supply_chain.subprocessor_inventory.data_sharing_documented",
@@ -766,9 +740,7 @@ _ids := {
 		"endpoint_management.application_control.application_allowlisting_implemented",
 		"endpoint_management.application_control.unauthorized_apps_blocked",
 	],
-	"UEM-04": [
-		"endpoint_management.mdm_deployment.device_inventory_maintained",
-	],
+	"UEM-04": ["endpoint_management.mdm_deployment.device_inventory_maintained"],
 	"UEM-05": [
 		"endpoint_management.mdm_deployment.mdm_uem_solution_deployed",
 		"endpoint_management.mdm_deployment.all_managed_devices_enrolled",
@@ -818,6 +790,9 @@ _ids := {
 }
 
 # Every (id, domain, group, fact) of the table.
+# The CCM controls of the table: the library ids (LIB-) are not controls.
+_ccm_ids := {id: paths | some id, paths in _ids; not startswith(id, "LIB-")}
+
 _entries := [{"id": id, "domain": p[0], "group": p[1], "fact": p[2]} |
 	some id, paths in _ids
 	some path in paths
@@ -882,10 +857,11 @@ test_the_slices_cover_the_entries if {
 }
 
 # The table is complete: the fixture of its facts passes every module, so no module reads a fact the table lacks,
-# and the table holds every check (549 facts, 127 distinct control ids).
+# and the table holds every check (549 facts, 126 distinct CCM control ids and 4 library ids).
 test_the_table_covers_every_check if {
 	count(_entries) == 549
-	count(_ids) == 127
+	count(_ccm_ids) == 126
+	count(_ids) == 130
 	every d in {e.domain | some e in _entries} {
 		v := data.csa_ccm[d].violations with input as _all_true
 		count(v) == 0
@@ -897,15 +873,15 @@ test_the_table_covers_every_check if {
 # The main report counts distinct controls, and every id the table lists is one of the 197 CCM v4.0 ids' domains.
 test_main_counts_the_distinct_ids if {
 	r := data.csa_ccm.main.compliance_report with input as _all_true
-	r.controls_checked == count(_ids)
-	r.checked_control_ids == sort([id | some id, _ in _ids])
+	r.controls_checked == count(_ccm_ids)
+	r.checked_control_ids == sort([id | some id, _ in _ccm_ids])
 	r.passed_controls + r.controls_not_checked == r.total_controls
 }
 
 # No id outside the domains of CCM v4.0 (the infrastructure domain is IVS in v4.0, I&S only from v4.1).
 test_ids_belong_to_ccm_v4_0_domains if {
 	domains := {"A&A", "AIS", "BCR", "CCC", "CEK", "DCS", "DSP", "GRC", "HRS", "IAM", "IPY", "IVS", "LOG", "SEF", "STA", "TVM", "UEM"}
-	every id, _ in _ids {
+	every id, _ in _ccm_ids {
 		split(id, "-")[0] in domains
 	}
 }
@@ -913,9 +889,37 @@ test_ids_belong_to_ccm_v4_0_domains if {
 # Highest control number per domain in v4.0: ids above these do not exist (A&A-07, IVS-10 and LOG-13+ were such).
 test_ids_exist_in_ccm_v4_0 if {
 	max := {"A&A": 6, "AIS": 7, "BCR": 11, "CCC": 9, "CEK": 21, "DSP": 19, "GRC": 8, "HRS": 13, "IAM": 16, "IPY": 4, "IVS": 9, "LOG": 13, "SEF": 8, "STA": 14, "TVM": 10, "UEM": 14}
-	every id, _ in _ids {
+	every id, _ in _ccm_ids {
 		parts := split(id, "-")
 		to_number(parts[1]) >= 1
 		to_number(parts[1]) <= max[parts[0]]
+	}
+}
+
+# A library id is not a CCM control: it is listed apart, and the subjects of IAM-14 and A&A-04 are no longer filed
+# under those controls (audit 2026-12-14).
+test_library_findings_are_not_controls if {
+	r := data.csa_ccm.main.compliance_report with input as {}
+	r.library_finding_ids == ["LIB-CCMON", "LIB-FED", "LIB-LOCKOUT", "LIB-SSO"]
+	every id in r.failed_control_ids {
+		not startswith(id, "LIB-")
+		id in r.checked_control_ids
+	}
+	not "A&A-04" in r.checked_control_ids
+	every msg in r.violations {
+		not startswith(msg, "A&A-04: ")
+	}
+}
+
+test_iam_14_holds_only_authentication_checks if {
+	v := data.csa_ccm.identity_access.violations with input as {}
+	r := data.csa_ccm.identity_access.compliance_report with input as {}
+	r.library_finding_ids == ["LIB-FED", "LIB-LOCKOUT", "LIB-SSO"]
+	iam14 := {msg | some msg in v; startswith(msg, "IAM-14: ")}
+	count(iam14) == 5
+	every msg in iam14 {
+		not contains(msg, "SSO")
+		not contains(msg, "lockout")
+		not contains(msg, "Federated identity not implemented")
 	}
 }
