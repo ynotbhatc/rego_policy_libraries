@@ -12,7 +12,7 @@ It covers the benchmarks and regulations most teams are asked about: CIS Benchma
 
 ## Find a policy
 
-Looking for one standard or one version? Search the index, then take only that set.
+Looking for one standard or one version? **[Open the search page](https://ynotbhatc.github.io/rego_policy_libraries/find.html)**, or search from a terminal and take only that set.
 
 ```bash
 python3 scripts/policy_lookup.py find rhel 9              # standard, platform, publisher or key; every word must match
@@ -21,7 +21,7 @@ python3 scripts/policy_lookup.py get stig_rhel_9 --out ./policies    # only the 
 python3 scripts/policy_lookup.py gaps                     # what is missing or unfinished
 ```
 
-- **Browse or search in a browser:** [docs/LOOKUP.md](docs/LOOKUP.md) lists every framework key with its standard, version, entrypoint and coverage label; the [published catalog](https://ynotbhatc.github.io/rego_policy_libraries/) has a filter box.
+- **Search in a browser:** the [search page](https://ynotbhatc.github.io/rego_policy_libraries/find.html) finds a policy set by standard, version, platform or publisher as you type, and gives the command that downloads only that set. A search can be linked, for example [`find.html?q=rhel+9`](https://ynotbhatc.github.io/rego_policy_libraries/find.html?q=rhel+9). The same index as a plain page: [docs/LOOKUP.md](docs/LOOKUP.md).
 - **Download one set without cloning:** save [`scripts/policy_lookup.py`](scripts/policy_lookup.py) (one file, Python 3.9 or later) and run `python3 policy_lookup.py get <key> --ref main --out ./policies`. Each set carries the modules and data it reads from elsewhere in the library, and CI proves it compiles on its own.
 - **Not there, or not finished?** [Gaps that can be filled](docs/LOOKUP.md#gaps-that-can-be-filled) lists what is open, and a [framework request](https://github.com/ynotbhatc/rego_policy_libraries/issues/new?template=framework_request.yml) asks for a standard that is missing.
 

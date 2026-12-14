@@ -110,6 +110,18 @@ class Helpers(unittest.TestCase):
             pl.fetch("https://raw.githubusercontent.com/x/y/v2.7.0/" + pl.LOOKUP_JSON)
         self.assertIn("--ref main", str(e.exception))
 
+    def test_title_words_match_and_several_documents_keep_their_versions(self):
+        row = dict(ROWS["rows"][0], key="pqc", title="Post-Quantum Cryptography (PQC) Readiness", standards=[
+            {"standard": "NIST FIPS 203 / 204 / 205", "version": "203", "publisher": "NIST"},
+            {"standard": "NSA CNSA 2.0", "version": "2.0", "publisher": "NSA"}])
+        doc = {"rows": [row]}
+        for words in (["quantum"], ["readiness"], ["cnsa"], ["fips", "203"]):
+            self.assertEqual(len(pl.match(doc, words, None)), 1, words)
+        self.assertEqual(pl.match(doc, ["quantum"], "3.0"), [])
+        std, ver, pub = pl.std_cell(row)
+        self.assertEqual((ver, pub), ("2 documents", "NIST + NSA"))
+        self.assertIn("NSA CNSA 2.0 (2.0)", std)
+
     def test_fetch_refuses_anything_but_https(self):
         with self.assertRaises(SystemExit):
             pl.fetch("file:///etc/passwd")

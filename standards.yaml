@@ -519,6 +519,10 @@ frameworks:
     standards:
       - {standard: NIST CSWP 39 Crypto Agility, version: upd1, publisher: NIST, literal: "NIST CSWP 39-upd1", check: {method: manual, url: "https://csrc.nist.gov/pubs/cswp/39/considerations-for-achieving-cryptographic-agility/final"}}
       - {standard: NIST FIPS 203 / 204 / 205, version: "203", publisher: NIST, literal: "FIPS 203", check: {method: manual, url: "https://csrc.nist.gov/projects/post-quantum-cryptography"}}
+      - {standard: NIST IR 8547 Transition to Post-Quantum Cryptography Standards, version: current, publisher: NIST, literal: "NIST IR 8547", check: {method: manual, url: "https://csrc.nist.gov/projects/post-quantum-cryptography", note: "final 2026-10-27"}}
+      - {standard: "EO 14412 Securing the Nation Against Advanced Cryptographic Attacks", version: current, publisher: Executive Office of the President, literal: "EO 14412", check: {method: manual, note: "watch the Federal Register for amendments"}}
+      - {standard: "OMB M-26-15 Execution of the Migration to Post-Quantum Cryptography", version: current, publisher: OMB, literal: "OMB M-26-15", check: {method: manual, note: "watch OMB memoranda for a successor"}}
+      - {standard: NSA CNSA 2.0 (Commercial National Security Algorithm Suite), version: "2.0", publisher: NSA, literal: "CNSA 2.0", check: {method: manual, note: "algorithm lists per NSA advisory PP-26-4956; dates per the CNSA 2.0 FAQ Ver. 2.2"}}
   ferpa:
     standards:
       - {standard: FERPA regulations (34 CFR Part 99), version: current, publisher: US Department of Education, literal: "34 CFR Part 99", check: {method: ecfr, title: 34, parts: [99], checked_through: "2017-03-21"}}
