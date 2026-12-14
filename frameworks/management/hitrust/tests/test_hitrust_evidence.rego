@@ -368,7 +368,24 @@ test_counts_add_up_on_every_input if {
 
 test_every_finding_carries_its_own_id if {
 	r := data.hitrust.main.compliance_report with input as {}
-	ids := {substring(msg, 0, 17) | some msg in r.violations}
+	ids := {substring(msg, 0, 16) | some msg in r.violations}
 	count(ids) == 63
 	r.failed_controls == 63
+}
+
+# The ids are the module's own: no finding may read as a HITRUST CSF reference ("HITRUST CSF 11.a").
+test_no_finding_reads_as_csf_reference if {
+	r := data.hitrust.main.compliance_report with input as {}
+	count(r.violations) == 63
+	every msg in r.violations {
+		not regex.match(`^HITRUST CSF [0-9]`, msg)
+		regex.match(`^HITRUST-HC-[0-9][0-9]\.[a-z]: `, msg)
+	}
+}
+
+test_report_carries_id_scheme_caveat if {
+	r := data.hitrust.main.compliance_report with input as {}
+	contains(r.id_scheme, "not HITRUST CSF control references")
+	contains(r.coverage_note, "not an assessment against the HITRUST CSF")
+	contains(r.coverage_note, "HAA 2026-007")
 }
