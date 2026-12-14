@@ -7,7 +7,7 @@
 #   domains: [us-federal, defense, export-control]
 #   coverage:
 #     checks: 17
-#     cited: 10
+#     cited: 11
 #     expected: 17
 #     found: 17
 #     scope: directory
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.7.0
 package itar.main
 
 import rego.v1

@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [financial, cryptography]
 #   coverage:
-#     checks: 9
-#     cited: 6
+#     checks: 8
+#     cited: 5
 #     density: section
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: orchestrator
-#     as_of: v2.6.0
+#     as_of: v2.7.0
 package pqc.regulation_evidence
 
 import rego.v1

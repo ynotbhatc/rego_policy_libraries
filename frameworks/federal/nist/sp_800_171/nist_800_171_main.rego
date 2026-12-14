@@ -94,14 +94,14 @@
 #   source: nist
 #   domains: [us-federal, security-controls]
 #   coverage:
-#     checks: 55
-#     cited: 48
+#     checks: 69
+#     cited: 61
 #     density: orchestrator
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package nist_800_171.main
 
 import rego.v1

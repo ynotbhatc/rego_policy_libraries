@@ -6,7 +6,7 @@
 #   source: nist
 #   domains: [us-federal, security-controls]
 #   coverage:
-#     checks: 19
+#     checks: 22
 #     cited: 7
 #     expected: 7
 #     found: 7
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package nist.sp800_171.identification_authentication
 
 import rego.v1

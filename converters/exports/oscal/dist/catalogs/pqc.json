@@ -3660,39 +3660,6 @@
       "class": "compliance"
      },
      {
-      "id": "pqc-500.13-a",
-      "title": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
-      "props": [
-       {
-        "name": "label",
-        "value": "500.13(a)"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "500.13(a)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "pqc.regulation_evidence"
-       }
-      ],
-      "links": [
-       {
-        "href": "#d4af231f-6b9b-5cca-b0d9-fc2e129df307",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "pqc-500.13-a_stmt",
-        "name": "statement",
-        "prose": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body."
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "pqc-500.15-a",
       "title": "Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
       "props": [

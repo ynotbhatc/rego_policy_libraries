@@ -6,8 +6,8 @@
 #   source: eu
 #   domains: [financial, eu]
 #   coverage:
-#     checks: 3
-#     cited: 0
+#     checks: 6
+#     cited: 3
 #     expected: 3
 #     found: 3
 #     scope: module
@@ -15,8 +15,8 @@
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
-#     guard: self
-#     as_of: v2.6.0
+#     guard: orchestrator
+#     as_of: v2.7.0
 package dora.crypto_inventory
 
 import rego.v1

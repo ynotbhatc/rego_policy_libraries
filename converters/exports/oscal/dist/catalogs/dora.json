@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "10385273-7abb-5d8e-98e5-7aa478cc4028",
   "metadata": {
-   "title": "Rego Policy Libraries — dora (DORA — cryptographic inventory evidence)",
+   "title": "Rego Policy Libraries — dora (DORA — cryptographic inventory evidence (optional: runs only when input.pqc is supplied))",
    "last-modified": "2026-12-09T00:00:00Z",
    "version": "2.7.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "dora-dora_crypto_inventory",
     "class": "rego-module",
-    "title": "DORA — cryptographic inventory evidence",
+    "title": "DORA — cryptographic inventory evidence (optional: runs only when input.pqc is supplied)",
     "props": [
      {
       "name": "rego-package",
@@ -100,7 +100,7 @@
      },
      {
       "id": "dora-dora.crypto_inventory-2",
-      "title": "DORA cryptographic inventory evidence — Regulation (EU) 2022/2554 Art.9(4)(d); Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2): the cryptographic techniques and keys in use are not iden",
+      "title": "DORA cryptographic inventory evidence — evidence toward Regulation (EU) 2022/2554 Art.9(4)(d) and Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2): the cryptographic algorithms and keys ",
       "props": [
        {
         "name": "label",
@@ -126,14 +126,14 @@
        {
         "id": "dora-dora.crypto_inventory-2_stmt",
         "name": "statement",
-        "prose": "DORA cryptographic inventory evidence — Regulation (EU) 2022/2554 Art.9(4)(d); Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2): the cryptographic techniques and keys in use are not identified per asset and use — %s"
+        "prose": "DORA cryptographic inventory evidence — evidence toward Regulation (EU) 2022/2554 Art.9(4)(d) and Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2): the cryptographic algorithms and keys in use are not listed per asset and use; a list is evidence toward key protection, an encryption policy and key lifecycle management, not proof of them, and this finding does not state that those provisions are met or failed — %s"
        }
       ],
       "class": "compliance"
      },
      {
       "id": "dora-dora.crypto_inventory-3",
-      "title": "DORA cryptographic inventory evidence — Delegated Regulation (EU) 2024/1774 Art.6(4); Regulation (EU) 2022/2554 Art.7: no plan to update or change the cryptographic technology in use as cryptanalysis ",
+      "title": "DORA cryptographic inventory evidence — Delegated Regulation (EU) 2024/1774 Art.6(4): no plan to update or change the cryptographic technology in use as cryptanalysis develops is recorded (Regulation ",
       "props": [
        {
         "name": "label",
@@ -159,7 +159,106 @@
        {
         "id": "dora-dora.crypto_inventory-3_stmt",
         "name": "statement",
-        "prose": "DORA cryptographic inventory evidence — Delegated Regulation (EU) 2024/1774 Art.6(4); Regulation (EU) 2022/2554 Art.7: no plan to update or change the cryptographic technology in use as cryptanalysis develops — %s"
+        "prose": "DORA cryptographic inventory evidence — Delegated Regulation (EU) 2024/1774 Art.6(4): no plan to update or change the cryptographic technology in use as cryptanalysis develops is recorded (Regulation (EU) 2022/2554 Art.7, ICT systems and tools kept updated, is context only and is not shown met by a plan) — %s"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "dora-Regulation-EU-2022-2554-Art.8-4-Art.8-6",
+      "title": "Implemented by a Rego rule in frameworks/financial/dora/dora_crypto_inventory.rego (package dora.crypto_inventory); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "Regulation (EU) 2022/2554 Art.8(4), Art.8(6)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "Regulation (EU) 2022/2554 Art.8(4), Art.8(6)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "dora.crypto_inventory"
+       }
+      ],
+      "links": [
+       {
+        "href": "#83aba2dd-f67c-502a-9c3d-e6dcb9b99389",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "dora-Regulation-EU-2022-2554-Art.8-4-Art.8-6_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/financial/dora/dora_crypto_inventory.rego (package dora.crypto_inventory); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "dora-evidence-toward-Regulation-EU-2022-2554-Art.9-4-d-Delegated-Regulation-EU-2024-1774-Art.6-1-3-Art.7-1-2",
+      "title": "Implemented by a Rego rule in frameworks/financial/dora/dora_crypto_inventory.rego (package dora.crypto_inventory); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "evidence toward Regulation (EU) 2022/2554 Art.9(4)(d); Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "evidence toward Regulation (EU) 2022/2554 Art.9(4)(d); Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "dora.crypto_inventory"
+       }
+      ],
+      "links": [
+       {
+        "href": "#83aba2dd-f67c-502a-9c3d-e6dcb9b99389",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "dora-evidence-toward-Regulation-EU-2022-2554-Art.9-4-d-Delegated-Regulation-EU-2024-1774-Art.6-1-3-Art.7-1-2_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/financial/dora/dora_crypto_inventory.rego (package dora.crypto_inventory); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "dora-Delegated-Regulation-EU-2024-1774-Art.6-4",
+      "title": "Implemented by a Rego rule in frameworks/financial/dora/dora_crypto_inventory.rego (package dora.crypto_inventory); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "Delegated Regulation (EU) 2024/1774 Art.6(4)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "Delegated Regulation (EU) 2024/1774 Art.6(4)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "dora.crypto_inventory"
+       }
+      ],
+      "links": [
+       {
+        "href": "#83aba2dd-f67c-502a-9c3d-e6dcb9b99389",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "dora-Delegated-Regulation-EU-2024-1774-Art.6-4_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/financial/dora/dora_crypto_inventory.rego (package dora.crypto_inventory); see the rule body."
        }
       ],
       "class": "compliance"
@@ -13458,7 +13557,7 @@
    "resources": [
     {
      "uuid": "83aba2dd-f67c-502a-9c3d-e6dcb9b99389",
-     "title": "DORA — cryptographic inventory evidence",
+     "title": "DORA — cryptographic inventory evidence (optional: runs only when input.pqc is supplied)",
      "props": [
       {
        "name": "rego-package",

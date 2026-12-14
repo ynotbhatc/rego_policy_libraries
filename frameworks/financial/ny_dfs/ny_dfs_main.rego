@@ -8,7 +8,7 @@
 #   coverage:
 #     checks: 48
 #     cited: 35
-#     expected: 47
+#     expected: 46
 #     found: 48
 #     scope: directory
 #     density: over
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.7.0
 package ny_dfs.main
 
 import rego.v1
