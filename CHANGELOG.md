@@ -29,6 +29,28 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   and `coverage_note`: HIPAA-oriented healthcare checks from public knowledge, not an assessment against the
   CSF, and CSF v11.0-v11.3 are decommissioned (HAA 2026-007). **Breaking for a consumer that matched the old
   "HITRUST CSF " prefix.** Checks and counts are unchanged (63).
+### Fixed — 23 NYCRR Part 500: the cryptographic inventory no longer fails 500.13(a) and 500.15(a) is optional (audit 2026-12-14)
+- `ny_dfs.main` raised "23 NYCRR 500.13(a), (a)(2): cryptographic assets are not in a documented inventory..." from
+  `input.pqc`, and 500.15(a) fired whenever the algorithm list or migration plan was missing, including on an
+  evaluation that never supplied `input.pqc`. 500.13(a) is an inventory of information systems; a list of
+  algorithms is not that inventory. The 500.13(a) cryptographic finding is removed. The 500.15(a) evidence
+  finding runs only when the caller supplies `input.pqc`, and says the evidence toward "encryption that meets
+  industry standards" is incomplete, not that the encryption is deficient. Without `input.pqc` there is no
+  violation; the report lists the check under the new `not_evaluated` field and counts it in
+  `not_applicable_controls`.
+- `ny_dfs.main` `total_controls` 47 → 46 (empty input: 47 failed of 47 before; 45 failed, 1 not applicable of 46
+  after). `pqc.regulation_evidence` lists five controls, not six. PCI DSS 12.3.3 is unchanged.
+
+### Changed — DORA cryptographic inventory checks are optional and worded as evidence (audit 2026-12-14)
+- `dora.crypto_inventory` raised three violations on any input without `input.pqc`. The three checks now run only when
+  the caller supplies `input.pqc`; without it they raise no violation and the reports list them under `not_evaluated`
+  and count them in `not_applicable_controls` (neither passed nor failed). Supplied but malformed or incomplete input
+  still fails closed. Art.8(4)/8(6) stays a real evidence check (cryptographic assets are ICT assets). The Art.9(4)(d)
+  and RTS Art.6(1)-(3), 7(1)-(2) finding now says a list is evidence toward those provisions, not proof of key
+  protection, an encryption policy or key lifecycle management. The update-plan finding cites RTS Art.6(4); Regulation
+  Art.7 is context only.
+- `dora.main` on empty input: total_controls 303 (unchanged), failed 303 -> 300, not_applicable 0 -> 3, passed 0;
+  `compliance_score` is floor(100 * passed / (total - not applicable)).
 
 ### Fixed — PQC Readiness names all the documents it implements in `standards.yaml`
 - The `pqc` row listed NIST CSWP 39 and FIPS 203/204/205 only. It now also names NIST IR 8547, EO 14412, OMB

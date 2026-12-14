@@ -198,14 +198,14 @@ _bad_inputs(fx) := array.concat(
 test_empty_input_fails if {
 	r := data.ny_dfs.main.compliance_report with input as {}
 	r.compliant == false
-	r.violation_count == 47
+	r.violation_count == 45
 }
 
 # No `with input`: the input document is undefined, as when the caller sends no input at all.
 test_no_input_document_fails_like_empty_input if {
 	r := data.ny_dfs.main.compliance_report
 	r.compliant == false
-	r.violation_count == 47
+	r.violation_count == 45
 }
 
 test_all_pass_input_passes if {
@@ -224,7 +224,7 @@ test_no_mutated_input_passes if {
 }
 
 # The audit's case: every yes/no fact as the string "false" cleared 45 findings down to 2.
-# (The two cryptographic inventory evidence checks read no yes/no fact here and keep passing: 45 of 47.)
+# (The optional cryptographic inventory evidence check reads no yes/no fact here and keeps passing: 45 of 46.)
 test_string_false_everywhere_fails_like_boolean_false if {
 	as_text := json.patch(all_pass_input, [{"op": "replace", "path": path, "value": "false"} | some [path, _] in _leaves(all_pass_input)])
 	as_bool := json.patch(all_pass_input, [{"op": "replace", "path": path, "value": false} | some [path, _] in _leaves(all_pass_input)])
@@ -244,9 +244,9 @@ test_finding_names_the_evidence_problem if {
 	collected_false == {"23 NYCRR 500.4(a): Qualified CISO not designated to oversee cybersecurity program"}
 }
 
-# Counts (audit 2026-11-24, round 3): the total is 47 on every input (45 before the two cryptographic
-# inventory evidence checks), failed is counted (it was capped
-# at a declared 44), and passed + failed + not applicable = total.
+# Counts (audit 2026-11-24, round 3): the total is 46 on every input (45 attested checks plus the optional
+# cryptographic inventory evidence check, which is not applicable when input.pqc is absent), failed is counted
+# (it was capped at a declared 44), and passed + failed + not applicable = total.
 _all_false := json.patch(_attested_only, [{"op": "replace", "path": path, "value": false} |
 	some [path, value] in _leaves(all_pass_input)
 	is_boolean(value)
@@ -258,7 +258,7 @@ _all_string := json.patch(_attested_only, [{"op": "replace", "path": path, "valu
 ])
 
 # The inventory is maintained and nothing else holds: the 500.13(a) field finding stands in for the
-# "not maintained" one, so the count is still 47.
+# "not maintained" one, so the count is still 45 failed.
 _all_false_inventory_kept := json.patch(_all_false, [{"op": "replace", "path": ["asset_inventory", "maintained"], "value": true}])
 
 _count_inputs := [{}, all_pass_input, _all_false, _all_string, _all_false_inventory_kept, "true", object.union(all_pass_input, {"mfa": "yes"})]
@@ -266,10 +266,10 @@ _count_inputs := [{}, all_pass_input, _all_false, _all_string, _all_false_invent
 test_counts_add_up_on_every_input if {
 	every doc in _count_inputs {
 		r := data.ny_dfs.main.compliance_report with input as doc
-		r.total_controls == 47
+		r.total_controls == 46
 		r.failed_controls == r.violation_count
-		r.failed_controls <= 47
-		(r.passed_controls + r.failed_controls) + r.not_applicable_controls == 47
+		r.failed_controls <= 46
+		(r.passed_controls + r.failed_controls) + r.not_applicable_controls == 46
 		r.compliant == (r.failed_controls == 0)
 	}
 }
@@ -277,7 +277,8 @@ test_counts_add_up_on_every_input if {
 test_every_control_can_fail_and_no_more if {
 	every doc in [{}, _all_false, _all_string, _all_false_inventory_kept] {
 		r := data.ny_dfs.main.compliance_report with input as doc
-		r.failed_controls == 47
+		r.failed_controls == 45
+		r.not_applicable_controls == 1
 		r.passed_controls == 0
 	}
 }

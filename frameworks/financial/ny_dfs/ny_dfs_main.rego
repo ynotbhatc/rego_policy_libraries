@@ -57,9 +57,10 @@ import rego.v1
 #   500.17  Notices to Superintendent
 #
 # Input contract: every fact is a yes/no fact at the path shown in its rule and only the boolean true
-# passes; a missing, null or non-boolean fact is a finding (fail closed). The two cryptographic inventory
-# evidence checks (500.13(a), 500.15(a)) read input.pqc.crypto_inventory, input.pqc.inventory.reviewed_date,
-# input.pqc.inventory.migration_plan_exists and input.pqc.assessment_date, the PQC readiness module's input.
+# passes; a missing, null or non-boolean fact is a finding (fail closed). One optional evidence check
+# (500.15(a)) reads the PQC readiness module's input, input.pqc.crypto_inventory,
+# input.pqc.inventory.migration_plan_exists, and runs only when the caller supplies input.pqc; without it the
+# check is not evaluated, no violation is raised and the report names it under not_evaluated (see below).
 # Record retention, 500.6(b) — the fact names state the period the text requires:
 #   audit_trail.retention.minimum_5_years_financial        records under 500.6(a)(1), material financial
 #                                                          transactions, kept not fewer than five years
@@ -361,41 +362,45 @@ violations contains msg if {
 	msg := concat("", [text, note])
 }
 
-# ── Cryptographic inventory evidence for 500.13(a) and 500.15(a) ─────────────
+# ── Optional evidence toward 500.15(a): the cryptographic inventory ───────────
 #
-# Two checks read the cryptographic inventory the PQC readiness module reads (input.pqc.*, see
-# frameworks/federal/pqc/README.md), so one inventory is reported against Part 500 as well:
-#   500.13(a)  the asset inventory is complete, documented and updated at a set frequency. Evidence: the
-#              cryptographic assets of the information systems are listed (pqc.crypto_inventory, each row
-#              stating asset, algorithm and usage) and the list was reviewed not more than 12 months before
-#              pqc.assessment_date (pqc.inventory.reviewed_date). 500.13(a)(2) leaves the frequency to the
-#              entity's written policy; 12 months is the outer limit this module accepts.
-#   500.15(a)  encryption that meets industry standards. Evidence: the algorithms in use are listed and a
-#              plan exists to replace those the standards retire (pqc.inventory.migration_plan_exists).
-# These are evidence checks beside the attested facts above, not a substitute for them: a listed and current
-# inventory does not show that nonpublic information is encrypted. Fail closed: no input.pqc, an empty or
-# malformed inventory, a missing or unparseable date and anything but the boolean true on the plan are findings.
-# The policy never reads the clock.
+# 500.13(a) is an inventory of INFORMATION SYSTEMS (owner, location, classification or sensitivity, support
+# expiration, recovery time objectives); it is checked above from the attested asset_inventory facts only. A
+# list of cryptographic algorithms is not that inventory, so input.pqc is never read for 500.13(a).
+#
+# 500.15(a) requires encryption that meets industry standards. The cryptographic inventory the PQC readiness
+# module reads (input.pqc.*, see frameworks/federal/pqc/README.md) is evidence toward it: the algorithms in use
+# are listed and a plan exists to replace those the standards retire. It is not the requirement itself, and an
+# entity may encrypt to industry standards with no separate replacement plan, so this check runs ONLY when the
+# caller opts in by supplying input.pqc. Then:
+#   - input.pqc present, inventory and plan evidence complete: no finding.
+#   - input.pqc present but the evidence missing or malformed (including input.pqc not an object, or null):
+#     one finding that names the evidence gap. It says the evidence is incomplete, not that the encryption is
+#     deficient; the attested in_transit and at_rest facts above carry the verdict on the encryption.
+#   - input.pqc absent: no violation. The report lists the check under not_evaluated and counts it in
+#     not_applicable_controls, so it is neither a pass nor a fail.
+# Fail closed on what is supplied: the policy never reads the clock and nothing but the boolean true passes the plan.
+
+default _pqc_supplied := false
+
+_pqc_supplied if "pqc" in object.keys(_root)
 
 violations contains msg if {
-	problems := _crypto_inventory_problems | _crypto_review_problems
-	count(problems) > 0
-	msg := sprintf(
-		"23 NYCRR 500.13(a), (a)(2): cryptographic assets are not in a documented inventory reviewed within the last 12 months — %s",
-		[concat("; ", sort(problems))],
-	)
-}
-
-violations contains msg if {
+	_pqc_supplied
 	problems := _crypto_inventory_problems | _crypto_plan_problems
 	count(problems) > 0
 	msg := sprintf(
-		"23 NYCRR 500.15(a): no evidence that the encryption in use is kept to industry standards (the algorithms are not inventoried, or no plan exists to replace those the standards retire) — %s",
+		"23 NYCRR 500.15(a): evidence toward encryption that meets industry standards is incomplete — the supplied cryptographic inventory (input.pqc) does not list the algorithms in use or record a plan to replace those the standards retire; this is missing evidence, not a finding that the encryption is deficient — %s",
 		[concat("; ", sort(problems))],
 	)
 }
 
 _crypto_rows := _fact(_root, ["pqc", "crypto_inventory"])
+
+_crypto_inventory_problems contains "evidence invalid: pqc is not an object" if {
+	_pqc_supplied
+	not is_object(_root.pqc)
+}
 
 _crypto_inventory_problems contains "evidence missing: pqc.crypto_inventory not collected" if _crypto_rows == null
 
@@ -423,45 +428,6 @@ _crypto_row_listed(row) if {
 _nonblank(v) if {
 	is_string(v)
 	trim_space(v) != ""
-}
-
-_is_date(v) if {
-	is_string(v)
-	regex.match(`^[0-9]{4}-[0-9]{2}-[0-9]{2}$`, v)
-	time.parse_ns("2006-01-02", v) > 0
-}
-
-_crypto_reviewed := _fact(_root, ["pqc", "inventory", "reviewed_date"])
-
-_crypto_assessed := _fact(_root, ["pqc", "assessment_date"])
-
-_crypto_review_problems contains "evidence missing: pqc.inventory.reviewed_date not collected" if _crypto_reviewed == null
-
-_crypto_review_problems contains "evidence missing: pqc.assessment_date not collected" if _crypto_assessed == null
-
-_crypto_review_problems contains msg if {
-	some name, value in {"pqc.inventory.reviewed_date": _crypto_reviewed, "pqc.assessment_date": _crypto_assessed}
-	value != null
-	not _is_date(value)
-	msg := sprintf("evidence invalid: %s is not a YYYY-MM-DD date", [name])
-}
-
-_crypto_review_problems contains msg if {
-	_is_date(_crypto_reviewed)
-	_is_date(_crypto_assessed)
-	reviewed := time.parse_ns("2006-01-02", _crypto_reviewed)
-	assessed := time.parse_ns("2006-01-02", _crypto_assessed)
-	reviewed > assessed
-	msg := sprintf("pqc.inventory.reviewed_date %s is after pqc.assessment_date %s", [_crypto_reviewed, _crypto_assessed])
-}
-
-_crypto_review_problems contains msg if {
-	_is_date(_crypto_reviewed)
-	_is_date(_crypto_assessed)
-	reviewed := time.parse_ns("2006-01-02", _crypto_reviewed)
-	assessed := time.parse_ns("2006-01-02", _crypto_assessed)
-	time.add_date(reviewed, 0, 12, 0) < assessed
-	msg := sprintf("inventory last reviewed %s, more than 12 months before the assessment date %s", [_crypto_reviewed, _crypto_assessed])
 }
 
 _crypto_plan := _fact(_root, ["pqc", "inventory", "migration_plan_exists"])
@@ -548,23 +514,39 @@ compliance_report := {
 	"violations": violations,
 	"violation_count": count(violations),
 	"failed_controls": count(violations),
-	"passed_controls": total_controls - count(violations),
-	"not_applicable_controls": 0,
+	"passed_controls": (total_controls - count(violations)) - not_applicable_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"not_evaluated": not_evaluated,
 }
 
 # ── Counting ─────────────────────────────────────────────────────────────────
-# 47 controls, one finding each. By section of 23 NYCRR 500:
-#   .2: 2 · .3: 3 · .4: 3 · .5: 3 · .6: 3 · .7: 4 · .9: 3 · .10: 2 · .11: 4 · .12: 4 · .13: 4
-#   .14: 3 · .15: 3 · .16: 4 · .17: 2  = 47
-# Two of them (one under .13, one under .15) are the cryptographic inventory evidence checks, which read
-# input.pqc.* and report every problem with that evidence in one finding each.
-# The module has 48 check rules: the two attested 500.13(a) rules are one control (the asset inventory is
+# 46 controls, one finding each. By section of 23 NYCRR 500:
+#   .2: 2 · .3: 3 · .4: 3 · .5: 3 · .6: 3 · .7: 4 · .9: 3 · .10: 2 · .11: 4 · .12: 4 · .13: 3
+#   .14: 3 · .15: 3 · .16: 4 · .17: 2  = 46
+# One of them (under .15) is the optional cryptographic inventory evidence check toward 500.15(a), which reads
+# input.pqc.* and reports every problem with that evidence in one finding. It is evaluated only when the caller
+# supplies input.pqc; otherwise it is out of scope, counted once in not_applicable_controls, listed in
+# not_evaluated, and never a pass or a violation. 500.13 has three controls (the asset inventory of
+# information systems, the retention policy and the disposal fact); input.pqc is not read for it.
+# The module has 47 check rules: the two attested 500.13(a) rules are one control (the asset inventory is
 # maintained and tracks the required fields). The field rule fires only when the inventory is stated as
 # maintained and the other fires only when it is not, so they never report together and a failed
 # control is one finding. The total was declared as 44, from before the 2025-11-01 tranche added the
 # 500.12 all-individuals check: 45 findings sat beside 44 and failed_controls was capped (audit
-# 2026-11-24). No check is ever out of scope, so not_applicable_controls is 0.
-total_controls := 47
+# 2026-11-24).
+total_controls := 46
+
+default not_applicable_controls := 1
+
+not_applicable_controls := 0 if _pqc_supplied
+
+default not_evaluated := [{
+	"control": "23 NYCRR 500.15(a)",
+	"check": "cryptographic inventory evidence toward encryption that meets industry standards",
+	"reason": "input.pqc was not supplied; this optional evidence check is neither passed nor failed. The attested encryption.nonpublic_info facts above still apply.",
+}]
+
+not_evaluated := [] if _pqc_supplied
 
 # ── Evidence helpers ─────────────────────────────────────────────────────────
 # Evidence rule: only the boolean true passes a yes/no fact. _unmet is defined when the fact is not the
