@@ -8,6 +8,42 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — NIST SP 800-171 Rev 3: ten requirements decided by their Rev 3 duty, partial fact coverage marked; CMMC `compliance_report` (audit 2026-12-14)
+- `nist.sp800_171.main` keyed each Rev 2 fact check to the Rev 3 requirement in the same slot. For ten requirements
+  (03.01.01, 03.01.02, 03.03.01, 03.03.02, 03.03.03, 03.03.07, 03.04.08, 03.05.01, 03.05.02, 03.05.05) the Rev 3 duty
+  differs from the Rev 2 duty of that slot. Eight (03.01.01, 03.01.02, 03.03.02, 03.03.07, 03.04.08, 03.05.01,
+  03.05.02, 03.05.05) now have a fact check written for the Rev 3 sentence, with new input facts; the eight Rev 2 rules
+  stay in the family modules, are listed in `superseded_rev2_checks` and decide nothing. Two are re-keyed: 03.03.01
+  (review and update the logged event types) is decided by the Rev 2 3.3.3 check and 03.03.03 (generate and retain
+  audit records) by the Rev 2 3.3.1 check; the two were crossed. 03.04.08 requires deny-all, allow-by-exception and no
+  longer passes on the deny-by-exception (blacklist) fact. Findings for these ids carry the Rev 3 sentence and the Rev 3
+  id only.
+- Every row of `requirements` carries `coverage` (`full`, `partial` or `attested`) and `not_checked` (the Rev 3
+  statements no fact checks, from the new `partial_coverage` table). Counts: 50 full, 29 partial, 18 attested
+  (`requirements_fact_full`, `requirements_fact_partial`, `requirements_satisfied_on_partial_facts`); the 79 fact
+  checks are unchanged in number. Fail-closed behaviour is unchanged.
+- **Breaking for collectors:** an input that passed the eight ids above before fails them until the new facts are
+  collected, each a boolean `true` under `input.nist_800_171`: `access_control.account_management` (`account_types_defined`,
+  `account_lifecycle_per_policy`, `users_roles_privileges_specified`, `access_authorized_on_valid_authorization`,
+  `account_use_monitored`, `accounts_disabled_when_required`, `account_managers_notified`, `logout_required`);
+  `access_control.access_enforcement` (`approved_authorizations_enforced`, `covers_cui_and_system_resources`,
+  `access_control_policies_applied`); `audit_accountability.record_content` (`event_type_recorded`,
+  `event_time_recorded`, `event_location_recorded`, `event_source_recorded`, `event_outcome_recorded`,
+  `identity_recorded`, `additional_information_provided`); `audit_accountability.time_stamps`
+  (`internal_clocks_used`, `granularity_meets_defined`, `utc_or_offset_recorded`);
+  `configuration_management.authorized_software` (`authorized_software_identified`,
+  `deny_all_allow_by_exception_implemented`, `list_reviewed_and_updated`);
+  `identification_authentication.user_identification` (`users_uniquely_identified`, `users_authenticated`,
+  `processes_associated_with_users`, `reauthentication_enforced`); `identification_authentication.device_identification`
+  (`device_types_defined`, `devices_uniquely_identified`, `devices_authenticated_before_connection`);
+  `identification_authentication.identifier_assignment` (`assignment_authorized`, `identifiers_selected_and_assigned`,
+  `reuse_prevented`, `individual_status_identified`). 03.03.01 and 03.03.03 read facts that already existed.
+  `tests/test_nist_800_171_rev3_duty.rego` locks the Rev 3 sentences.
+- CMMC: `compliance_report` is added in package `cmmc` as the entry point beside `cmmc_compliance_report`.
+- The composed map `cmmc_l2_via_800_171_r3` was **not** changed and has a known limitation: it joins a Rev 2 practice
+  to the Rev 3 requirement in the same slot, also where NIST labels the change significant (AC.L2-3.1.1,
+  AU.L2-3.3.1, AU.L2-3.3.2, AU.L2-3.3.3, AU.L2-3.3.7, CM.L2-3.4.8, IA.L2-3.5.1, IA.L2-3.5.2). To be corrected separately.
+
 ### Changed — CSA CCM v4.0: eleven checks leave IAM-14 and A&A-04 for library ids (audit 2026-12-14)
 - Single sign-on, its federation and session timeout, account lockout (policy and threshold) and identity
   federation and the preference for managed identities over static service account credentials were reported under **IAM-14** (strong authentication); the four continuous control-monitoring
