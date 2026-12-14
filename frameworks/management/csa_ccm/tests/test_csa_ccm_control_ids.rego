@@ -8,7 +8,7 @@ import rego.v1
 # domain). A check sits under the control whose subject it tests. To move a check to another control, change the
 # id in the module, in this table and in the CHANGELOG together; an id cannot drift without this test failing.
 #
-# Ten checks have a subject that no CCM v4.0 control title in the repository matches (audit 2026-12-14). They are
+# Eleven checks have a subject that no CCM v4.0 control title in the repository matches (audit 2026-12-14). They are
 # filed under library ids ("LIB-..."), which are not CCM control ids: they are in this table so each fact is
 # locked to its id, but every count of CCM controls below leaves them out (_ccm_ids).
 #
@@ -27,6 +27,7 @@ _ids := {
 		"identity_access.account_lockout.lockout_policy_configured",
 		"identity_access.account_lockout.lockout_threshold_appropriate",
 	],
+	"LIB-MANAGED-ID": ["identity_access.service_accounts.managed_identities_preferred"],
 	"LIB-SSO": [
 		"identity_access.sso.sso_implemented",
 		"identity_access.sso.sso_uses_federated_identity",
@@ -444,7 +445,6 @@ _ids := {
 		"identity_access.mfa.mfa_on_privileged_accounts",
 		"identity_access.mfa.mfa_on_remote_access",
 		"identity_access.mfa.phishing_resistant_mfa_for_admins",
-		"identity_access.service_accounts.managed_identities_preferred",
 	],
 	"IAM-15": ["identity_access.service_accounts.service_account_credentials_rotated"],
 	"IAM-16": [
@@ -857,11 +857,11 @@ test_the_slices_cover_the_entries if {
 }
 
 # The table is complete: the fixture of its facts passes every module, so no module reads a fact the table lacks,
-# and the table holds every check (549 facts, 126 distinct CCM control ids and 4 library ids).
+# and the table holds every check (549 facts, 126 distinct CCM control ids and 5 library ids).
 test_the_table_covers_every_check if {
 	count(_entries) == 549
 	count(_ccm_ids) == 126
-	count(_ids) == 130
+	count(_ids) == 131
 	every d in {e.domain | some e in _entries} {
 		v := data.csa_ccm[d].violations with input as _all_true
 		count(v) == 0
@@ -900,7 +900,7 @@ test_ids_exist_in_ccm_v4_0 if {
 # under those controls (audit 2026-12-14).
 test_library_findings_are_not_controls if {
 	r := data.csa_ccm.main.compliance_report with input as {}
-	r.library_finding_ids == ["LIB-CCMON", "LIB-FED", "LIB-LOCKOUT", "LIB-SSO"]
+	r.library_finding_ids == ["LIB-CCMON", "LIB-FED", "LIB-LOCKOUT", "LIB-MANAGED-ID", "LIB-SSO"]
 	every id in r.failed_control_ids {
 		not startswith(id, "LIB-")
 		id in r.checked_control_ids
@@ -914,12 +914,13 @@ test_library_findings_are_not_controls if {
 test_iam_14_holds_only_authentication_checks if {
 	v := data.csa_ccm.identity_access.violations with input as {}
 	r := data.csa_ccm.identity_access.compliance_report with input as {}
-	r.library_finding_ids == ["LIB-FED", "LIB-LOCKOUT", "LIB-SSO"]
+	r.library_finding_ids == ["LIB-FED", "LIB-LOCKOUT", "LIB-MANAGED-ID", "LIB-SSO"]
 	iam14 := {msg | some msg in v; startswith(msg, "IAM-14: ")}
-	count(iam14) == 5
+	count(iam14) == 4
 	every msg in iam14 {
 		not contains(msg, "SSO")
 		not contains(msg, "lockout")
 		not contains(msg, "Federated identity not implemented")
+		not contains(msg, "Managed identities")
 	}
 }

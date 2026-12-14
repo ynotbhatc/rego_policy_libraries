@@ -26,21 +26,22 @@ import rego.v1
 # section was shifted, A&A-07, IVS-10, IVS-11 and others do not exist). Each check now sits under the control whose
 # subject it tests; tests/test_csa_ccm_control_ids.rego locks every id to the fact it reads.
 #
-# Assessed: 126 of the 197 controls have at least one check (549 checks in 16 domain modules, 539 of them under a
-# CCM control and 10 under library ids, see below). The other 71 are NOT
+# Assessed: 126 of the 197 controls have at least one check (549 checks in 16 domain modules, 538 of them under a
+# CCM control and 11 under library ids, see below). The other 71 are NOT
 # assessed and are reported as controls_not_checked, never as passed: A&A 01, 04; AIS 03; BCR 05; CCC 05; CEK 02, 05, 07, 08, 09, 11, 15, 16, 17, 18, 19, 20; DCS 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15; DSP 07, 08, 13, 14, 15, 18; GRC 04, 08; HRS 03, 04, 07, 08, 12, 13; IAM 04, 09, 11, 12; IVS 01, 05, 07, 08; LOG 10, 11, 12, 13; SEF 02; STA 02, 03, 04, 06, 10, 11, 12; TVM 02; UEM 03, 10, 11, 12.
 # The datacenter security domain (DCS, 15 controls) has no module at all.
 #
 # A check whose subject has no control of its own in v4.0 stays under the nearest control and is listed in the
 # CHANGELOG as a decision (API security has no control before v4.1, certificate management, key storage, insider
 # threat, e-discovery, removable media, NAC, SBOM and zero trust have none in any version read). The audit of
-# 2026-12-14 found two more subjects filed under a control that tests something else, and no CCM v4.0 control title
+# 2026-12-14 found more subjects filed under a control that tests something else, and no CCM v4.0 control title
 # in this repository matches them: single sign-on, identity federation, SSO session timeout and account lockout
-# sat under IAM-14 (strong authentication), and the continuous control-monitoring checks under A&A-04
-# (requirements compliance). Ten checks are now reported under library ids, which are not CCM control ids:
+# and the preference for managed identities over static service account credentials sat under IAM-14 (strong
+# authentication), and the continuous control-monitoring checks under A&A-04
+# (requirements compliance). Eleven checks are now reported under library ids, which are not CCM control ids:
 # LIB-SSO (single sign-on, its federation to the enterprise identity provider, its session timeout: 3 checks),
 # LIB-LOCKOUT (account lockout policy and threshold: 2), LIB-FED (identity federation to the enterprise
-# directory: 1) and LIB-CCMON (continuous control monitoring: 4). A LIB- id is listed in library_finding_ids and
+# directory: 1), LIB-MANAGED-ID (managed identities preferred over static service account credentials: 1) and LIB-CCMON (continuous control monitoring: 4). A LIB- id is listed in library_finding_ids and
 # takes no part in controls_checked, failed_controls or passed_controls; A&A-04 has no check of its own and is
 # among the controls not checked. These subjects are parked: no title was invented to place them, and if the
 # owner names the CCM v4.0 control one belongs to, its id changes in the module, in

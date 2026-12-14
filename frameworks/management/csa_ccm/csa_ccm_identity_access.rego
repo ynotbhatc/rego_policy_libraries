@@ -140,7 +140,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("IAM-14: Managed identities or workload identity federation not preferred over static service account credentials", ["service_accounts", "managed_identities_preferred"])
+	msg := _finding("LIB-MANAGED-ID: Managed identities or workload identity federation not preferred over static service account credentials", ["service_accounts", "managed_identities_preferred"])
 }
 
 violations contains msg if {
@@ -245,7 +245,7 @@ compliant if count(violations) == 0
 # both: violations lists one finding per failed check, failed_controls counts the controls they belong to.
 _control_ids := ["IAM-01", "IAM-02", "IAM-03", "IAM-05", "IAM-06", "IAM-07", "IAM-08", "IAM-10", "IAM-13", "IAM-14", "IAM-15", "IAM-16", "IVS-06"]
 
-# Findings under a LIB- id (single sign-on LIB-SSO, account lockout LIB-LOCKOUT, identity federation LIB-FED) are
+# Findings under a LIB- id (single sign-on LIB-SSO, account lockout LIB-LOCKOUT, identity federation LIB-FED, managed identities LIB-MANAGED-ID) are
 # library checks, not CCM controls, and are listed apart: they take no part in the control counts.
 _finding_ids := {id |
 	some msg in violations

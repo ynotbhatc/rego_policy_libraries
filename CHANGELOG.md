@@ -8,17 +8,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
-### Changed — CSA CCM v4.0: ten checks leave IAM-14 and A&A-04 for library ids (audit 2026-12-14)
+### Changed — CSA CCM v4.0: eleven checks leave IAM-14 and A&A-04 for library ids (audit 2026-12-14)
 - Single sign-on, its federation and session timeout, account lockout (policy and threshold) and identity
-  federation were reported under **IAM-14** (strong authentication); the four continuous control-monitoring
+  federation and the preference for managed identities over static service account credentials were reported under **IAM-14** (strong authentication); the four continuous control-monitoring
   checks under **A&A-04** (requirements compliance). Neither control's subject is tested by them, and no CCM v4.0
   control title in the repository matches theirs, so they are now reported under library ids that are not CCM
-  control ids: `LIB-SSO` (3 checks), `LIB-LOCKOUT` (2), `LIB-FED` (1), `LIB-CCMON` (4). The ids are listed in the
+  control ids: `LIB-SSO` (3 checks), `LIB-LOCKOUT` (2), `LIB-FED` (1), `LIB-MANAGED-ID` (1), `LIB-CCMON` (4). The ids are listed in the
   new `library_finding_ids` of the main report and of the identity and audit modules and take no part in
   `controls_checked`, `failed_controls` or `passed_controls`. **Breaking for a consumer that keyed on those
-  finding prefixes:** the messages now start `LIB-SSO: `, `LIB-LOCKOUT: `, `LIB-FED: `, `LIB-CCMON: `. A&A-04 is
-  no longer assessed: 126 of 197 controls (was 127), 71 not checked. `checks_total` is unchanged (549). The five
-  IAM-14 findings that remain are the four MFA checks and managed identities.
+  finding prefixes:** the messages now start `LIB-SSO: `, `LIB-LOCKOUT: `, `LIB-FED: `, `LIB-MANAGED-ID: `, `LIB-CCMON: `. A&A-04 is
+  no longer assessed: 126 of 197 controls (was 127), 71 not checked. `checks_total` is unchanged (549). IAM-14 now holds only the four MFA checks.
   `tests/test_csa_ccm_control_ids.rego` locks the new ids; the header of `csa_ccm_main.rego` describes the result.
 
 ### Changed — HITRUST (`hitrust.main`): findings carry the module's own ids, `HITRUST-HC-<group>.<letter>` (audit 2026-12-14)
