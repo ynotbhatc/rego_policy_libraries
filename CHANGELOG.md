@@ -12,6 +12,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **`make dev`** (`scripts/dev_setup.sh`): `.venv/` with the packages the scripts import and the OPA version CI tests pull requests with, installed after checking the release's published checksum. No `sudo`, nothing written outside the clone.
 - **`CONTRIBUTING.md`** opens with a first-pull-request path: test one module directory (not the tree), what makes a good first change, the sign-off rule (Developer Certificate of Origin, `git commit -s`), a 48-hour first response, AI-assisted changes, and where to ask.
 - **`CONTRIBUTORS.md`**.
+- **Sign-off check** (`.github/workflows/dco.yml`): a pull request check that every commit carries a `Signed-off-by` line, with the command that adds it. Dependency bots and merge commits are skipped. It is not a required check.
 
 ### Changed — every action is pinned by commit
 - `converters.yml` and `publish-ghcr.yml` used `actions/checkout@v7`; they now use the commit the other workflows pin (v7.0.1).
