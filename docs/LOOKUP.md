@@ -452,7 +452,7 @@ python3 policy_lookup.py get pci_dss --ref main --tar pci_dss.tar.gz
 
 | Standard | Version | Key | Entrypoint | Label | Sample |
 |---|---|---|---|---|---|
-| [OWASP Top 10 for LLM Applications (2026); MITRE ATLAS (mitigation crosswalk metadata) (v2026.10)](../governance/owasp_llm/)<br><sub>OWASP Top 10 for LLM Applications — 2026 edition (OWASP GenAI</sub> | 2 documents | `owasp_llm` | `data.owasp_llm.main.compliance_report` | experimental | — |
+| [OWASP Top 10 for LLM Applications (2026); MITRE ATLAS (mitigation crosswalk metadata) (v2026.11)](../governance/owasp_llm/)<br><sub>OWASP Top 10 for LLM Applications — 2026 edition (OWASP GenAI</sub> | 2 documents | `owasp_llm` | `data.owasp_llm.main.compliance_report` | experimental | — |
 
 ### PCI SSC
 

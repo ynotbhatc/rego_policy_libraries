@@ -7,7 +7,7 @@
 #   domains: [us-federal, defense, export-control]
 #   coverage:
 #     checks: 17
-#     cited: 10
+#     cited: 11
 #     expected: 17
 #     found: 17
 #     scope: directory
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.7.0
 package itar.main
 
 import rego.v1
@@ -103,15 +103,19 @@ violations contains msg if {
 	msg := sprintf("ITAR 22 CFR 120.33/121.1: USML-controlled technical data not identified and classified (jurisdiction/classification determinations not documented)%s", [_evidence(facts)])
 }
 
-# The USML moved under us: revisions to §§121.0/121.1/126.9 effective
-# 2025-09-15 (GNSS anti-spoof CRPAs, ACAS antennas and lead-free
-# birdshot moved to the EAR; new §126.9(u) UUV exemption) and the Cat
-# XX(a)(10)/(a)(11) UUV re-scope effective 2026-10-19. Pre-revision
-# classification determinations may now be wrong in either direction.
+# The USML moves: a classification determination is only as current as the
+# USML it was made against. The check does not depend on a closed list of
+# revisions; it requires a review against the USML in effect on the assessment
+# date. Revisions named as examples: §§121.0/121.1/126.9 effective 2025-09-15
+# (GNSS anti-spoof CRPAs, ACAS antennas and lead-free birdshot moved to the
+# EAR; new §126.9(u) UUV exemption), the Cat XX(a)(10)/(a)(11) UUV re-scope
+# effective 2026-10-19, and USML Category I(e) firearm suppressors effective
+# 2026-11-20 (91 FR 46279). Earlier determinations may now be wrong in either
+# direction.
 violations contains msg if {
 	facts := [["jurisdiction", "classification_reviewed_after_usml_revision"]]
 	_unmet(facts)
-	msg := sprintf("ITAR 22 CFR 121.1 (as revised eff. 2025-09-15 and 2026-10-19): classification determinations not re-reviewed against the current USML — pre-revision determinations may misclassify items moved to or from the EAR%s", [_evidence(facts)])
+	msg := sprintf("ITAR 22 CFR 121.1: classification determinations not reviewed against the USML in effect on the assessment date — revisions since a determination was made (for example eff. 2025-09-15, 2026-10-19 and 2026-11-20 Category I(e), 91 FR 46279) may move items to, from or between USML categories and the EAR%s", [_evidence(facts)])
 }
 
 # ── Access Restriction (the core safeguarding obligation) ────────────────────

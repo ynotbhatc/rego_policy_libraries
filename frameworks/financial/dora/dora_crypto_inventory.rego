@@ -6,8 +6,8 @@
 #   source: eu
 #   domains: [financial, eu]
 #   coverage:
-#     checks: 3
-#     cited: 0
+#     checks: 6
+#     cited: 3
 #     expected: 3
 #     found: 3
 #     scope: module
@@ -16,12 +16,12 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.7.0
 package dora.crypto_inventory
 
 import rego.v1
 
-# DORA — cryptographic inventory evidence.
+# DORA — cryptographic inventory evidence (optional: runs only when input.pqc is supplied).
 #
 # Three checks read the cryptographic inventory the PQC readiness module reads (input.pqc.*, see
 # frameworks/federal/pqc/README.md), so one inventory is reported against DORA as well. Each check names the
@@ -29,28 +29,38 @@ import rego.v1
 # Arts 8 and 9, dora.rts_ict_risk rows Art.6(1)-(5) and Art.7(1)-(5)) and are not replaced by these.
 #
 #   inventory_maintained    Regulation (EU) 2022/2554 Art.8(4), Art.8(6): information assets and ICT assets are
-#                           identified, and the inventories are updated periodically. Evidence: the
-#                           cryptographic assets are listed (pqc.crypto_inventory, each row stating asset,
-#                           algorithm and usage) and the list was reviewed not more than 12 months before
-#                           pqc.assessment_date (pqc.inventory.reviewed_date). Art.8(6) says "periodically" and
-#                           on every major change; 12 months is the outer limit this module accepts.
-#   techniques_identified   Regulation Art.9(4)(d) (protection of cryptographic keys, data encrypted according
-#                           to the approved classification and risk assessment) and Delegated Regulation (EU)
-#                           2024/1774 Art.6(1)-(3) (policy on encryption and cryptographic controls, criteria
-#                           for selecting techniques) and Art.7(1)-(2) (keys managed through their lifecycle).
-#                           Evidence: the algorithms and keys actually in use are listed per asset and use.
+#                           identified, and the inventories are updated periodically. Cryptographic assets are
+#                           ICT assets, so this is a real evidence check: the cryptographic assets are listed
+#                           (pqc.crypto_inventory, each row stating asset, algorithm and usage) and the list was
+#                           reviewed not more than 12 months before pqc.assessment_date
+#                           (pqc.inventory.reviewed_date). Art.8(6) says "periodically" and on every major
+#                           change; 12 months is the outer limit this module accepts.
+#   techniques_identified   EVIDENCE TOWARD Regulation Art.9(4)(d) (protection of cryptographic keys, data
+#                           encrypted according to the approved classification and risk assessment) and Delegated
+#                           Regulation (EU) 2024/1774 Art.6(1)-(3) (policy on encryption and cryptographic
+#                           controls, criteria for selecting techniques) and Art.7(1)-(2) (keys managed through
+#                           their lifecycle). A list of the algorithms and keys in use per asset and use is not
+#                           proof of key protection, an encryption policy or key lifecycle management: the
+#                           finding says the list is incomplete, never that those provisions are met or failed.
 #                           The inventory is not the register of certificates and certificate-storing devices
 #                           of Art.7(4); that stays an attested row.
 #   update_plan             Delegated Regulation Art.6(4): provisions for updating or changing the
 #                           cryptographic technology on the basis of developments in cryptanalysis (recital 9
-#                           names threats from quantum advancements), and Regulation Art.7 (ICT systems,
-#                           protocols and tools kept updated). Evidence: the inventory exists and a migration
-#                           plan is recorded (pqc.inventory.migration_plan_exists).
+#                           names threats from quantum advancements). Evidence: the inventory exists and a
+#                           migration plan is recorded (pqc.inventory.migration_plan_exists). Regulation Art.7
+#                           (ICT systems, protocols and tools kept updated) is context only; a plan does not
+#                           show it met.
 #
-# Fail closed: no input.pqc, an empty or malformed inventory, a missing or unparseable date, a review older
-# than 12 months or dated after the assessment, and anything but the boolean true on the plan are findings.
-# The policy never reads the clock. A check is one finding however many problems its evidence has, so
-# passed + failed == total on every input.
+# Opt-in: a cryptographic inventory is not itself a DORA requirement, so the three checks run only when the
+# caller supplies input.pqc (the key is present, whatever its value). Without it no violation is raised and the
+# report lists the three under not_evaluated and counts them in not_applicable_controls: never a pass. This
+# package's own verdict is then `compliant: false` with controls_evaluated 0, because nothing was assessed: a
+# verdict of true is given only on evidence that was supplied and found complete. dora.main does not read this
+# verdict; it takes the findings and the counts, so a DORA report without input.pqc is unaffected.
+# Fail closed on what is supplied: input.pqc that is not an object, an empty or malformed inventory, a missing
+# or unparseable date, a review older than 12 months or dated after the assessment, and anything but the
+# boolean true on the plan are findings. The policy never reads the clock. A check is one finding however many
+# problems its evidence has, so passed + failed + not applicable == total on every input.
 #
 # Scope the module does not narrow (as in dora.main): Articles 6 and 7 of the Delegated Regulation are in its
 # Title II and Article 16(1) of the Regulation exempts simplified-framework entities from Articles 5-15; these
@@ -63,11 +73,18 @@ import rego.v1
 
 default compliant := false
 
+# Not evaluated is not compliant: without input.pqc there is no evidence to pass on.
 compliant if {
+	_pqc_supplied
 	count(violation) == 0
 }
 
+default _pqc_supplied := false
+
+_pqc_supplied if "pqc" in object.keys(_root)
+
 violation contains msg if {
+	_pqc_supplied
 	problems := _inventory_problems | _review_problems
 	count(problems) > 0
 	msg := sprintf(
@@ -77,18 +94,20 @@ violation contains msg if {
 }
 
 violation contains msg if {
+	_pqc_supplied
 	count(_inventory_problems) > 0
 	msg := sprintf(
-		"DORA cryptographic inventory evidence — Regulation (EU) 2022/2554 Art.9(4)(d); Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2): the cryptographic techniques and keys in use are not identified per asset and use — %s",
+		"DORA cryptographic inventory evidence — evidence toward Regulation (EU) 2022/2554 Art.9(4)(d) and Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2): the cryptographic algorithms and keys in use are not listed per asset and use; a list is evidence toward key protection, an encryption policy and key lifecycle management, not proof of them, and this finding does not state that those provisions are met or failed — %s",
 		[concat("; ", sort(_inventory_problems))],
 	)
 }
 
 violation contains msg if {
+	_pqc_supplied
 	problems := _inventory_problems | _plan_problems
 	count(problems) > 0
 	msg := sprintf(
-		"DORA cryptographic inventory evidence — Delegated Regulation (EU) 2024/1774 Art.6(4); Regulation (EU) 2022/2554 Art.7: no plan to update or change the cryptographic technology in use as cryptanalysis develops — %s",
+		"DORA cryptographic inventory evidence — Delegated Regulation (EU) 2024/1774 Art.6(4): no plan to update or change the cryptographic technology in use as cryptanalysis develops is recorded (Regulation (EU) 2022/2554 Art.7, ICT systems and tools kept updated, is context only and is not shown met by a plan) — %s",
 		[concat("; ", sort(problems))],
 	)
 }
@@ -102,6 +121,11 @@ _root := input if is_object(input)
 _fact(path) := object.get(_root, path, null)
 
 _rows := _fact(["pqc", "crypto_inventory"])
+
+_inventory_problems contains "evidence invalid: pqc is not an object" if {
+	_pqc_supplied
+	not is_object(object.get(_root, "pqc", null))
+}
 
 _inventory_problems contains "evidence missing: pqc.crypto_inventory not collected" if _rows == null
 
@@ -184,17 +208,32 @@ _plan_problems contains msg if {
 
 # ── Report ───────────────────────────────────────────────────────────────────
 # Every check is one `violation contains` rule with its own message, so each violation is one failed check.
-# total_controls is the number of those rules; the tests pin it (on an empty input every rule fires).
+# total_controls is the number of those rules. Without input.pqc none of them is evaluated: all three are
+# counted in not_applicable_controls and listed in not_evaluated, and are neither passed nor failed.
 total_controls := 3
+
+default not_applicable_controls := 3
+
+not_applicable_controls := 0 if _pqc_supplied
+
+default not_evaluated := [
+	{"control": "Regulation (EU) 2022/2554 Art.8(4), Art.8(6)", "reason": "input.pqc was not supplied; optional evidence check not evaluated"},
+	{"control": "evidence toward Regulation (EU) 2022/2554 Art.9(4)(d); Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2)", "reason": "input.pqc was not supplied; optional evidence check not evaluated"},
+	{"control": "Delegated Regulation (EU) 2024/1774 Art.6(4)", "reason": "input.pqc was not supplied; optional evidence check not evaluated"},
+]
+
+not_evaluated := [] if _pqc_supplied
 
 compliance_report := {
 	"family": "Cryptographic inventory evidence",
 	"regulation": "Regulation (EU) 2022/2554 Arts 7, 8, 9; Commission Delegated Regulation (EU) 2024/1774 Arts 6, 7",
-	"evidence": "input.pqc (the PQC readiness module's cryptographic inventory)",
+	"evidence": "input.pqc (the PQC readiness module's cryptographic inventory), optional",
 	"total_controls": total_controls,
-	"controls_evaluated": total_controls,
-	"passed_controls": total_controls - count(violation),
+	"controls_evaluated": total_controls - not_applicable_controls,
+	"passed_controls": (total_controls - count(violation)) - not_applicable_controls,
 	"failed_controls": count(violation),
+	"not_applicable_controls": not_applicable_controls,
+	"not_evaluated": not_evaluated,
 	"violations": violation,
 	"violation_count": count(violation),
 	"compliant": compliant,

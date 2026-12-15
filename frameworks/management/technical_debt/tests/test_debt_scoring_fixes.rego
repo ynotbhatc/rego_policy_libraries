@@ -64,3 +64,17 @@ test_age_tiers if {
 test_age_junk_string_counts_as_zero if score_at("soon") == score_at(0)
 
 test_debt_report_empty_when_no_violations if ds.debt_report == {} with input as mk("nerc_cip", [])
+
+# HITRUST findings carry the module's own ids ("HITRUST-HC-<group>.<letter>"); the group keys the effort catalog
+# (group 00 is 16 hours, the catalog default is 8).
+test_hitrust_hc_id_keys_effort_catalog if {
+	items := ds.debt_items with input as mk("hitrust", ["HITRUST-HC-00.a: ISMS not established"])
+	some item in items
+	item.effort_hours == 16
+}
+
+test_hitrust_old_csf_form_falls_to_default if {
+	items := ds.debt_items with input as mk("hitrust", ["HITRUST CSF 00.a: old form"])
+	some item in items
+	item.effort_hours == 8
+}

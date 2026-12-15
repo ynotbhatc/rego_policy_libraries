@@ -36,7 +36,6 @@ _all := {
 	"dora Art.8(4), Art.8(6)",
 	"dora Art.9(4)(d); RTS Art.6(1)-(3), Art.7(1)-(2)",
 	"dora RTS Art.6(4); Art.7",
-	"ny_dfs 500.13(a)",
 	"ny_dfs 500.15(a)",
 }
 
@@ -46,8 +45,8 @@ test_regulation_evidence_all_met if {
 	r := _report(_fx)
 	r.evidence == {"inventory_listed": true, "inventory_reviewed_within_12_months": true, "migration_plan_attested": true}
 	r.all_evidence_met == true
-	r.controls_reading_this_evidence == 6
-	r.controls_with_evidence_met == 6
+	r.controls_reading_this_evidence == 5
+	r.controls_with_evidence_met == 5
 	_met(_fx) == _all
 	every c in r.controls {
 		c.evidence_not_met == []
@@ -93,7 +92,6 @@ test_regulation_evidence_missing_plan_fails_the_controls_that_need_a_plan if {
 	_met(doc) == {
 		"dora Art.8(4), Art.8(6)",
 		"dora Art.9(4)(d); RTS Art.6(1)-(3), Art.7(1)-(2)",
-		"ny_dfs 500.13(a)",
 	}
 	some c in _report(doc).controls
 	c.control == "12.3.3"

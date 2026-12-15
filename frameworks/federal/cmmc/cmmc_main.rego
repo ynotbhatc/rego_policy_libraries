@@ -11,7 +11,7 @@
 #     density: orchestrator
 #     basis: role
 #     tested: true
-#     entrypoint: none
+#     entrypoint: compliance_report
 #     guard: self
 #     as_of: v2.5.0
 package cmmc
@@ -431,6 +431,11 @@ compliance_score := round((practices_passing / practices_evaluated) * 100)
 # ---------------------------------------------------------------------------
 
 cmmc_compliance_report := object.union(_report, _bench_report_part)
+
+# The library's standard entrypoint name (audit 2026-12-14, L3): the same object, so a consumer that queries
+# /v1/data/cmmc/compliance_report gets the report. cmmc_compliance_report stays for existing consumers; the
+# framework-key bridge (package cmmc.main, cmmc_key_main.rego) is the trimmed product view of the same report.
+compliance_report := cmmc_compliance_report
 
 _report := {
 	"standard": "CMMC Program (32 CFR Part 170)",

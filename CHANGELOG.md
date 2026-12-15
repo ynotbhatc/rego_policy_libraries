@@ -16,6 +16,90 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed — every action is pinned by commit
 - `converters.yml` and `publish-ghcr.yml` used `actions/checkout@v7`; they now use the commit the other workflows pin (v7.0.1).
+### Changed — NIST SP 800-171 Rev 3: ten requirements decided by their Rev 3 duty, partial fact coverage marked; CMMC `compliance_report` (audit 2026-12-14)
+- `nist.sp800_171.main` keyed each Rev 2 fact check to the Rev 3 requirement in the same slot. For ten requirements
+  (03.01.01, 03.01.02, 03.03.01, 03.03.02, 03.03.03, 03.03.07, 03.04.08, 03.05.01, 03.05.02, 03.05.05) the Rev 3 duty
+  differs from the Rev 2 duty of that slot. Eight (03.01.01, 03.01.02, 03.03.02, 03.03.07, 03.04.08, 03.05.01,
+  03.05.02, 03.05.05) now have a fact check written for the Rev 3 sentence, with new input facts; the eight Rev 2 rules
+  stay in the family modules, are listed in `superseded_rev2_checks` and decide nothing. Two are re-keyed: 03.03.01
+  (review and update the logged event types) is decided by the Rev 2 3.3.3 check and 03.03.03 (generate and retain
+  audit records) by the Rev 2 3.3.1 check; the two were crossed. 03.04.08 requires deny-all, allow-by-exception and no
+  longer passes on the deny-by-exception (blacklist) fact. Findings for these ids carry the Rev 3 sentence and the Rev 3
+  id only.
+- Every row of `requirements` carries `coverage` (`full`, `partial` or `attested`) and `not_checked` (the Rev 3
+  statements no fact checks, from the new `partial_coverage` table). Counts: 50 full, 29 partial, 18 attested
+  (`requirements_fact_full`, `requirements_fact_partial`, `requirements_satisfied_on_partial_facts`); the 79 fact
+  checks are unchanged in number. Fail-closed behaviour is unchanged.
+- **Breaking for collectors:** an input that passed the eight ids above before fails them until the new facts are
+  collected, each a boolean `true` under `input.nist_800_171`: `access_control.account_management` (`account_types_defined`,
+  `account_lifecycle_per_policy`, `users_roles_privileges_specified`, `access_authorized_on_valid_authorization`,
+  `account_use_monitored`, `accounts_disabled_when_required`, `account_managers_notified`, `logout_required`);
+  `access_control.access_enforcement` (`approved_authorizations_enforced`, `covers_cui_and_system_resources`,
+  `access_control_policies_applied`); `audit_accountability.record_content` (`event_type_recorded`,
+  `event_time_recorded`, `event_location_recorded`, `event_source_recorded`, `event_outcome_recorded`,
+  `identity_recorded`, `additional_information_provided`); `audit_accountability.time_stamps`
+  (`internal_clocks_used`, `granularity_meets_defined`, `utc_or_offset_recorded`);
+  `configuration_management.authorized_software` (`authorized_software_identified`,
+  `deny_all_allow_by_exception_implemented`, `list_reviewed_and_updated`);
+  `identification_authentication.user_identification` (`users_uniquely_identified`, `users_authenticated`,
+  `processes_associated_with_users`, `reauthentication_enforced`); `identification_authentication.device_identification`
+  (`device_types_defined`, `devices_uniquely_identified`, `devices_authenticated_before_connection`);
+  `identification_authentication.identifier_assignment` (`assignment_authorized`, `identifiers_selected_and_assigned`,
+  `reuse_prevented`, `individual_status_identified`). 03.03.01 and 03.03.03 read facts that already existed.
+  `tests/test_nist_800_171_rev3_duty.rego` locks the Rev 3 sentences.
+- CMMC: `compliance_report` is added in package `cmmc` as the entry point beside `cmmc_compliance_report`.
+- The composed map `cmmc_l2_via_800_171_r3` was **not** changed and has a known limitation: it joins a Rev 2 practice
+  to the Rev 3 requirement in the same slot, also where NIST labels the change significant (AC.L2-3.1.1,
+  AU.L2-3.3.1, AU.L2-3.3.2, AU.L2-3.3.3, AU.L2-3.3.7, CM.L2-3.4.8, IA.L2-3.5.1, IA.L2-3.5.2). To be corrected separately.
+
+### Changed — CSA CCM v4.0: eleven checks leave IAM-14 and A&A-04 for library ids (audit 2026-12-14)
+- Single sign-on, its federation and session timeout, account lockout (policy and threshold) and identity
+  federation and the preference for managed identities over static service account credentials were reported under **IAM-14** (strong authentication); the four continuous control-monitoring
+  checks under **A&A-04** (requirements compliance). Neither control's subject is tested by them, and no CCM v4.0
+  control title in the repository matches theirs, so they are now reported under library ids that are not CCM
+  control ids: `LIB-SSO` (3 checks), `LIB-LOCKOUT` (2), `LIB-FED` (1), `LIB-MANAGED-ID` (1), `LIB-CCMON` (4). The ids are listed in the
+  new `library_finding_ids` of the main report and of the identity and audit modules and take no part in
+  `controls_checked`, `failed_controls` or `passed_controls`. **Breaking for a consumer that keyed on those
+  finding prefixes:** the messages now start `LIB-SSO: `, `LIB-LOCKOUT: `, `LIB-FED: `, `LIB-MANAGED-ID: `, `LIB-CCMON: `. A&A-04 is
+  no longer assessed: 126 of 197 controls (was 127), 71 not checked. `checks_total` is unchanged (549). IAM-14 now holds only the four MFA checks.
+  `tests/test_csa_ccm_control_ids.rego` locks the new ids; the header of `csa_ccm_main.rego` describes the result.
+
+### Changed — HITRUST (`hitrust.main`): findings carry the module's own ids, `HITRUST-HC-<group>.<letter>` (audit 2026-12-14)
+- Findings were printed as "HITRUST CSF 11.a" ... "18.c". In CSF v11 those numbers name other controls (11.a
+  is reporting information security events, 12.a business continuity, 13.a the privacy notice) or do not exist
+  (14.a-18.c). The ids are the module's own numbering and now read `HITRUST-HC-11.a: ...` (HC = healthcare
+  check). `category_summary` and the technical-debt effort key follow. `compliance_report` carries `id_scheme`
+  and `coverage_note`: HIPAA-oriented healthcare checks from public knowledge, not an assessment against the
+  CSF, and CSF v11.0-v11.3 are decommissioned (HAA 2026-007). **Breaking for a consumer that matched the old
+  "HITRUST CSF " prefix.** Checks and counts are unchanged (63).
+
+### Fixed — 23 NYCRR Part 500: the cryptographic inventory no longer fails 500.13(a) and 500.15(a) is optional (audit 2026-12-14)
+- `ny_dfs.main` raised "23 NYCRR 500.13(a), (a)(2): cryptographic assets are not in a documented inventory..." from
+  `input.pqc`, and 500.15(a) fired whenever the algorithm list or migration plan was missing, including on an
+  evaluation that never supplied `input.pqc`. 500.13(a) is an inventory of information systems; a list of
+  algorithms is not that inventory. The 500.13(a) cryptographic finding is removed. The 500.15(a) evidence
+  finding runs only when the caller supplies `input.pqc`, and says the evidence toward "encryption that meets
+  industry standards" is incomplete, not that the encryption is deficient. Without `input.pqc` there is no
+  violation; the report lists the check under the new `not_evaluated` field and counts it in
+  `not_applicable_controls`.
+- `ny_dfs.main` `total_controls` 47 → 46 (empty input: 47 failed of 47 before; 45 failed, 1 not applicable of 46
+  after). `pqc.regulation_evidence` lists five controls, not six. PCI DSS 12.3.3 is unchanged.
+
+### Changed — DORA cryptographic inventory checks are optional and worded as evidence (audit 2026-12-14)
+- `dora.crypto_inventory` raised three violations on any input without `input.pqc`. The three checks now run only when
+  the caller supplies `input.pqc`; without it they raise no violation and the reports list them under `not_evaluated`
+  and count them in `not_applicable_controls` (neither passed nor failed). Supplied but malformed or incomplete input
+  still fails closed. Art.8(4)/8(6) stays a real evidence check (cryptographic assets are ICT assets). The Art.9(4)(d)
+  and RTS Art.6(1)-(3), 7(1)-(2) finding now says a list is evidence toward those provisions, not proof of key
+  protection, an encryption policy or key lifecycle management. The update-plan finding cites RTS Art.6(4); Regulation
+  Art.7 is context only.
+- `dora.main` on empty input: total_controls 303 (unchanged), failed 303 -> 300, not_applicable 0 -> 3, passed 0;
+  `compliance_score` is floor(100 * passed / (total - not applicable)).
+- `dora.crypto_inventory` queried on its own without `input.pqc` (empty input, no input document, input that is not
+  an object) reports `compliant: false`, not `true`: nothing was assessed, so there is no pass. The report is
+  otherwise as above (`controls_evaluated` 0, `passed_controls` 0, `failed_controls` 0, `not_applicable_controls` 3,
+  the three checks under `not_evaluated` with the reason, no violation). `compliant: true` needs `input.pqc` supplied
+  and complete. `dora.main` does not read the section's verdict: its `compliant`, totals and score are unchanged.
 
 ### Fixed — PQC Readiness names all the documents it implements in `standards.yaml`
 - The `pqc` row listed NIST CSWP 39 and FIPS 203/204/205 only. It now also names NIST IR 8547, EO 14412, OMB

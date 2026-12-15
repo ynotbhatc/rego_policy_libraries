@@ -2,7 +2,7 @@
  "version": "2.7.0",
  "oscal-version": "1.2.3",
  "frameworks": 234,
- "controls": 27668,
+ "controls": 27687,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -581,7 +581,7 @@
   {
    "framework": "dora",
    "file": "catalogs/dora.json",
-   "controls": 400,
+   "controls": 403,
    "modules": 5,
    "uuid": "10385273-7abb-5d8e-98e5-7aa478cc4028"
   },
@@ -973,7 +973,7 @@
   {
    "framework": "nist_sp_800_171",
    "file": "catalogs/nist_sp_800_171.json",
-   "controls": 272,
+   "controls": 290,
    "modules": 15,
    "uuid": "9137881c-3be2-5695-89bb-a3f032deddc2"
   },
@@ -1043,7 +1043,7 @@
   {
    "framework": "ny_dfs",
    "file": "catalogs/ny_dfs.json",
-   "controls": 40,
+   "controls": 39,
    "modules": 1,
    "uuid": "71d3c6be-a9a0-5434-8e7f-f7c20990e402"
   },
@@ -1085,7 +1085,7 @@
   {
    "framework": "pqc",
    "file": "catalogs/pqc.json",
-   "controls": 109,
+   "controls": 108,
    "modules": 3,
    "uuid": "3b7e2424-30e9-5f8c-a48c-7b631915a42f"
   },

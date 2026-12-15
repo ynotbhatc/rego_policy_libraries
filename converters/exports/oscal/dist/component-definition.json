@@ -353472,7 +353472,7 @@
      {
       "uuid": "3f0fdce2-cafc-5541-be93-2ac739a366c5",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.7.0/converters/exports/oscal/dist/catalogs/dora.json",
-      "description": "Controls of dora evaluated by the Rego Policy Libraries (400 controls, 5 Rego modules).",
+      "description": "Controls of dora evaluated by the Rego Policy Libraries (403 controls, 5 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -353509,7 +353509,7 @@
        {
         "uuid": "8ce477b3-7a95-536c-9e1b-aa06a707b895",
         "control-id": "dora-dora.crypto_inventory-2",
-        "description": "Evaluated by Rego package dora.crypto_inventory (frameworks/financial/dora/dora_crypto_inventory.rego): DORA cryptographic inventory evidence — Regulation (EU) 2022/2554 Art.9(4)(d); Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2): the cryptographic techniques and keys in use are not identified per asset and use — %s",
+        "description": "Evaluated by Rego package dora.crypto_inventory (frameworks/financial/dora/dora_crypto_inventory.rego): DORA cryptographic inventory evidence — evidence toward Regulation (EU) 2022/2554 Art.9(4)(d) and Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2): the cryptographic algorithms and keys in use are not listed per asset and use; a list is evidence toward key protection, an encryption policy and key lifecycle management, not proof of them, and this finding does not state that those provisions are met or failed — %s",
         "props": [
          {
           "name": "label",
@@ -353534,11 +353534,86 @@
        {
         "uuid": "c96c7aae-f25b-5eff-9e9c-b335e83116fa",
         "control-id": "dora-dora.crypto_inventory-3",
-        "description": "Evaluated by Rego package dora.crypto_inventory (frameworks/financial/dora/dora_crypto_inventory.rego): DORA cryptographic inventory evidence — Delegated Regulation (EU) 2024/1774 Art.6(4); Regulation (EU) 2022/2554 Art.7: no plan to update or change the cryptographic technology in use as cryptanalysis develops — %s",
+        "description": "Evaluated by Rego package dora.crypto_inventory (frameworks/financial/dora/dora_crypto_inventory.rego): DORA cryptographic inventory evidence — Delegated Regulation (EU) 2024/1774 Art.6(4): no plan to update or change the cryptographic technology in use as cryptanalysis develops is recorded (Regulation (EU) 2022/2554 Art.7, ICT systems and tools kept updated, is context only and is not shown met by a plan) — %s",
         "props": [
          {
           "name": "label",
           "value": "dora.crypto_inventory#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "dora.crypto_inventory"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/dora/dora_crypto_inventory.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "903761c0-2cdb-52a5-b36e-ca39813be91e",
+        "control-id": "dora-Regulation-EU-2022-2554-Art.8-4-Art.8-6",
+        "description": "Evaluated by Rego package dora.crypto_inventory (frameworks/financial/dora/dora_crypto_inventory.rego): Implemented by a Rego rule in frameworks/financial/dora/dora_crypto_inventory.rego (package dora.crypto_inventory); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "Regulation (EU) 2022/2554 Art.8(4), Art.8(6)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "dora.crypto_inventory"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/dora/dora_crypto_inventory.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "55a8b1bc-48cc-5284-bfee-b58bd8904a00",
+        "control-id": "dora-evidence-toward-Regulation-EU-2022-2554-Art.9-4-d-Delegated-Regulation-EU-2024-1774-Art.6-1-3-Art.7-1-2",
+        "description": "Evaluated by Rego package dora.crypto_inventory (frameworks/financial/dora/dora_crypto_inventory.rego): Implemented by a Rego rule in frameworks/financial/dora/dora_crypto_inventory.rego (package dora.crypto_inventory); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "evidence toward Regulation (EU) 2022/2554 Art.9(4)(d); Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "dora.crypto_inventory"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/financial/dora/dora_crypto_inventory.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "45b955f9-eda0-5b2b-b37d-c5f0cd307b73",
+        "control-id": "dora-Delegated-Regulation-EU-2024-1774-Art.6-4",
+        "description": "Evaluated by Rego package dora.crypto_inventory (frameworks/financial/dora/dora_crypto_inventory.rego): Implemented by a Rego rule in frameworks/financial/dora/dora_crypto_inventory.rego (package dora.crypto_inventory); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "Delegated Regulation (EU) 2024/1774 Art.6(4)"
          },
          {
           "name": "rego-package",
@@ -427731,13 +427806,13 @@
         ]
        },
        {
-        "uuid": "32194c31-8ac1-538d-a25d-7190a85a0ab3",
-        "control-id": "itar-itar.main-1",
-        "description": "Evaluated by Rego package itar.main (frameworks/regulatory/itar/itar_main.rego): ITAR 22 CFR 121.1 (as revised eff. 2025-09-15 and 2026-10-19): classification determinations not re-reviewed against the current USML — pre-revision determinations may misclassify items moved to or from the EAR%s",
+        "uuid": "ab07d23b-e8f6-50a2-b982-23ea6999d794",
+        "control-id": "itar-ITAR-22-CFR-121.1",
+        "description": "Evaluated by Rego package itar.main (frameworks/regulatory/itar/itar_main.rego): classification determinations not reviewed against the USML in effect on the assessment date — revisions since a determination was made (for example eff. 2025-09-15, 2026-10-19 and 2026-11-20 Category I(e), 91 FR 46279) may move items to, from or between USML categories and the EAR%s",
         "props": [
          {
           "name": "label",
-          "value": "itar.main#1"
+          "value": "ITAR 22 CFR 121.1"
          },
          {
           "name": "rego-package",
@@ -427781,13 +427856,13 @@
         ]
        },
        {
-        "uuid": "da6e12d7-7ccb-56ca-b397-2bc5e5b86e97",
-        "control-id": "itar-itar.main-2",
+        "uuid": "32194c31-8ac1-538d-a25d-7190a85a0ab3",
+        "control-id": "itar-itar.main-1",
         "description": "Evaluated by Rego package itar.main (frameworks/regulatory/itar/itar_main.rego): ITAR: Logical access controls not implemented on systems storing ITAR technical data (authentication, authorization, segregation from general data)%s",
         "props": [
          {
           "name": "label",
-          "value": "itar.main#2"
+          "value": "itar.main#1"
          },
          {
           "name": "rego-package",
@@ -427806,13 +427881,13 @@
         ]
        },
        {
-        "uuid": "670ce6d5-8b72-52b4-ba34-e1a1f7c68d88",
-        "control-id": "itar-itar.main-3",
+        "uuid": "da6e12d7-7ccb-56ca-b397-2bc5e5b86e97",
+        "control-id": "itar-itar.main-2",
         "description": "Evaluated by Rego package itar.main (frameworks/regulatory/itar/itar_main.rego): ITAR: Physical access controls not implemented where ITAR technical data or defense articles are located%s",
         "props": [
          {
           "name": "label",
-          "value": "itar.main#3"
+          "value": "itar.main#2"
          },
          {
           "name": "rego-package",
@@ -427931,13 +428006,13 @@
         ]
        },
        {
-        "uuid": "ec5373ee-5611-5e94-aac2-f3ae523b77ba",
-        "control-id": "itar-itar.main-4",
+        "uuid": "670ce6d5-8b72-52b4-ba34-e1a1f7c68d88",
+        "control-id": "itar-itar.main-3",
         "description": "Evaluated by Rego package itar.main (frameworks/regulatory/itar/itar_main.rego): ITAR: Written export compliance program not established (DDTC compliance program guidelines)%s",
         "props": [
          {
           "name": "label",
-          "value": "itar.main#4"
+          "value": "itar.main#3"
          },
          {
           "name": "rego-package",
@@ -427981,13 +428056,13 @@
         ]
        },
        {
-        "uuid": "d91c4b30-22a8-5136-b0fd-bf815a650ef1",
-        "control-id": "itar-itar.main-5",
+        "uuid": "ec5373ee-5611-5e94-aac2-f3ae523b77ba",
+        "control-id": "itar-itar.main-4",
         "description": "Evaluated by Rego package itar.main (frameworks/regulatory/itar/itar_main.rego): ITAR: Export-control training not provided to personnel with access to ITAR technical data%s",
         "props": [
          {
           "name": "label",
-          "value": "itar.main#5"
+          "value": "itar.main#4"
          },
          {
           "name": "rego-package",
@@ -428006,13 +428081,13 @@
         ]
        },
        {
-        "uuid": "1fe4ad60-38a4-5a3e-a751-3221dd9ca53b",
-        "control-id": "itar-itar.main-6",
+        "uuid": "d91c4b30-22a8-5136-b0fd-bf815a650ef1",
+        "control-id": "itar-itar.main-5",
         "description": "Evaluated by Rego package itar.main (frameworks/regulatory/itar/itar_main.rego): ITAR: ITAR safeguarding obligations not flowed down to subcontractors and service providers handling technical data%s",
         "props": [
          {
           "name": "label",
-          "value": "itar.main#6"
+          "value": "itar.main#5"
          },
          {
           "name": "rego-package",
@@ -428081,13 +428156,13 @@
         ]
        },
        {
-        "uuid": "39f130e4-2346-5c3d-867f-7aec397d1d5b",
-        "control-id": "itar-itar.main-7",
+        "uuid": "1fe4ad60-38a4-5a3e-a751-3221dd9ca53b",
+        "control-id": "itar-itar.main-6",
         "description": "Evaluated by Rego package itar.main (frameworks/regulatory/itar/itar_main.rego): ITAR: Access to ITAR technical data not logged (who accessed what, when — the record a deemed-export investigation requires)%s",
         "props": [
          {
           "name": "label",
-          "value": "itar.main#7"
+          "value": "itar.main#6"
          },
          {
           "name": "rego-package",
@@ -475681,7 +475756,7 @@
      {
       "uuid": "6655a12e-a070-5aab-bde5-0e259ebe09fe",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.7.0/converters/exports/oscal/dist/catalogs/nist_sp_800_171.json",
-      "description": "Controls of nist_sp_800_171 evaluated by the Rego Policy Libraries (272 controls, 15 Rego modules).",
+      "description": "Controls of nist_sp_800_171 evaluated by the Rego Policy Libraries (290 controls, 15 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -476243,7 +476318,7 @@
        {
         "uuid": "4a47b204-6370-5b8d-a2d6-57a448361106",
         "control-id": "nist_sp_800_171-NIST-SP-800-171-03.01.01",
-        "description": "Evaluated by Rego package nist.sp800_171.access_control (frameworks/federal/nist/sp_800_171/access_control/cui_access_control.rego): fact check failed — Limit system access to authorized users, processes acting on behalf of authorized users, and devices",
+        "description": "Evaluated by Rego package nist.sp800_171.access_control (frameworks/federal/nist/sp_800_171/access_control/cui_access_control.rego): fact check failed — Account Management: define the types of system accounts allowed and prohibited; create, enable, modify, disable, and remove system accounts in accordance with policy; specify authorized users, group and role membership, and access authorizations for each account; authorize access based on a valid access authorization and intended system usage; monitor the use of system accounts; disable accounts when required; notify account managers; require that users log out after the defined period of expected inactivity",
         "props": [
          {
           "name": "label",
@@ -476268,7 +476343,7 @@
        {
         "uuid": "4cb44222-3c5f-5d59-a13c-5f8bf35c801f",
         "control-id": "nist_sp_800_171-NIST-SP-800-171-03.01.02",
-        "description": "Evaluated by Rego package nist.sp800_171.access_control (frameworks/federal/nist/sp_800_171/access_control/cui_access_control.rego): fact check failed — Limit system access to the types of transactions and functions that authorized users are permitted to execute",
+        "description": "Evaluated by Rego package nist.sp800_171.access_control (frameworks/federal/nist/sp_800_171/access_control/cui_access_control.rego): fact check failed — Enforce approved authorizations for logical access to CUI and system resources in accordance with applicable access control policies",
         "props": [
          {
           "name": "label",
@@ -476768,7 +476843,7 @@
        {
         "uuid": "cf2a8cdd-5174-5a7c-8906-d6e42ce6b7f7",
         "control-id": "nist_sp_800_171-nist.sp800_171.access_control-28",
-        "description": "Evaluated by Rego package nist.sp800_171.access_control (frameworks/federal/nist/sp_800_171/access_control/cui_access_control.rego): 03.01.01 authorized access only",
+        "description": "Evaluated by Rego package nist.sp800_171.access_control (frameworks/federal/nist/sp_800_171/access_control/cui_access_control.rego): 03.01.01 account management",
         "props": [
          {
           "name": "label",
@@ -476793,7 +476868,7 @@
        {
         "uuid": "70cc6a18-11ef-5fb4-bdc7-8a0202a6e909",
         "control-id": "nist_sp_800_171-nist.sp800_171.access_control-29",
-        "description": "Evaluated by Rego package nist.sp800_171.access_control (frameworks/federal/nist/sp_800_171/access_control/cui_access_control.rego): 03.01.02 transaction function limits",
+        "description": "Evaluated by Rego package nist.sp800_171.access_control (frameworks/federal/nist/sp_800_171/access_control/cui_access_control.rego): 03.01.02 access enforcement",
         "props": [
          {
           "name": "label",
@@ -477293,7 +477368,7 @@
        {
         "uuid": "017e6cd9-53a3-548e-b6f4-aada3509d4b7",
         "control-id": "nist_sp_800_171-NIST-SP-800-171-03.03.01",
-        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): System audit logs must be created and retained (minimum 90 days) to support monitoring and investigation",
+        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): fact check failed — Specify the event types selected for logging within the system; review and update the event types selected for logging",
         "props": [
          {
           "name": "label",
@@ -477318,7 +477393,7 @@
        {
         "uuid": "f993dcdb-be07-5ac0-820b-a1455a10b43b",
         "control-id": "nist_sp_800_171-NIST-SP-800-171-03.03.02",
-        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): Individual user actions must be uniquely traceable; shared accounts must be prohibited",
+        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): fact check failed — Include the following content in audit records: what type of event occurred, when the event occurred, where the event occurred, source of the event, outcome of the event, identity of the individuals, subjects, objects, or entities associated with the event; provide additional information for audit records as needed",
         "props": [
          {
           "name": "label",
@@ -477343,7 +477418,7 @@
        {
         "uuid": "cc0addcf-e433-5b9f-a587-49e395876f8e",
         "control-id": "nist_sp_800_171-NIST-SP-800-171-03.03.03",
-        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): Logged events must be defined, periodically reviewed, and updated as needed",
+        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): fact check failed — Generate audit records for the selected event types and audit record content on every system; retain audit records for a time period consistent with the records retention policy (this check requires at least 90 days)",
         "props": [
          {
           "name": "label",
@@ -477443,7 +477518,7 @@
        {
         "uuid": "15f2718f-1b9d-5f94-8f0e-b3fee2e87af0",
         "control-id": "nist_sp_800_171-NIST-SP-800-171-03.03.07",
-        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): All system clocks must be synchronized with an authoritative NTP source for accurate audit timestamps",
+        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): fact check failed — Use internal system clocks to generate time stamps for audit records; record time stamps that meet the organization-defined granularity of time measurement and that use Coordinated Universal Time (UTC), have a fixed local time offset from UTC, or include the local time offset as part of the time stamp",
         "props": [
          {
           "name": "label",
@@ -477518,7 +477593,7 @@
        {
         "uuid": "e3136871-3250-5792-a53a-03231d93ede8",
         "control-id": "nist_sp_800_171-nist.sp800_171.audit_accountability-2",
-        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): 03.03.01 audit logs created retained",
+        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): 03.03.01 logged events reviewed",
         "props": [
          {
           "name": "label",
@@ -477543,7 +477618,7 @@
        {
         "uuid": "902c6a75-0194-568e-b32a-b44111343d1f",
         "control-id": "nist_sp_800_171-nist.sp800_171.audit_accountability-3",
-        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): 03.03.02 user accountability",
+        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): 03.03.02 audit record content",
         "props": [
          {
           "name": "label",
@@ -477568,7 +477643,7 @@
        {
         "uuid": "b8de8839-1782-5e7a-a4e1-125a69ce45f5",
         "control-id": "nist_sp_800_171-nist.sp800_171.audit_accountability-4",
-        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): 03.03.03 logged events reviewed",
+        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): 03.03.03 audit logs created retained",
         "props": [
          {
           "name": "label",
@@ -477668,7 +477743,7 @@
        {
         "uuid": "1f6fef27-bdfd-5f16-9734-2c8a6c82e1ba",
         "control-id": "nist_sp_800_171-nist.sp800_171.audit_accountability-8",
-        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): 03.03.07 time synchronization",
+        "description": "Evaluated by Rego package nist.sp800_171.audit_accountability (frameworks/federal/nist/sp_800_171/audit_accountability/nist_800_171_au.rego): 03.03.07 audit time stamps",
         "props": [
          {
           "name": "label",
@@ -478068,7 +478143,7 @@
        {
         "uuid": "eae41394-bee3-51b9-89d7-54ae14c3db46",
         "control-id": "nist_sp_800_171-NIST-SP-800-171-03.04.08",
-        "description": "Evaluated by Rego package nist.sp800_171.configuration_management (frameworks/federal/nist/sp_800_171/configuration_management/nist_800_171_cm.rego): A deny-by-exception policy must be implemented with an authorized software list and automated enforcement",
+        "description": "Evaluated by Rego package nist.sp800_171.configuration_management (frameworks/federal/nist/sp_800_171/configuration_management/nist_800_171_cm.rego): fact check failed — Identify software programs authorized to execute on the system; implement a deny-all, allow-by-exception policy for the execution of authorized software programs on the system; review and update the list of authorized software programs",
         "props": [
          {
           "name": "label",
@@ -478268,7 +478343,7 @@
        {
         "uuid": "630839b2-fd43-58bb-923c-c45cf8210138",
         "control-id": "nist_sp_800_171-nist.sp800_171.configuration_management-9",
-        "description": "Evaluated by Rego package nist.sp800_171.configuration_management (frameworks/federal/nist/sp_800_171/configuration_management/nist_800_171_cm.rego): 03.04.08 deny by exception policy",
+        "description": "Evaluated by Rego package nist.sp800_171.configuration_management (frameworks/federal/nist/sp_800_171/configuration_management/nist_800_171_cm.rego): 03.04.08 authorized software allow by exception",
         "props": [
          {
           "name": "label",
@@ -478291,9 +478366,34 @@
         ]
        },
        {
+        "uuid": "88d87834-7122-5b25-9a68-06b0ca65b346",
+        "control-id": "nist_sp_800_171-nist.sp800_171.configuration_management-10",
+        "description": "Evaluated by Rego package nist.sp800_171.configuration_management (frameworks/federal/nist/sp_800_171/configuration_management/nist_800_171_cm.rego): 03.04.08 nonessential services restricted",
+        "props": [
+         {
+          "name": "label",
+          "value": "nist.sp800_171.configuration_management#10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist.sp800_171.configuration_management"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/configuration_management/nist_800_171_cm.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "7a38d0e0-e280-5864-85d7-45d5f3cf0824",
         "control-id": "nist_sp_800_171-NIST-SP-800-171-03.05.01",
-        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): All system users, processes, and devices must be uniquely identified",
+        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): fact check failed — Uniquely identify and authenticate system users, and associate that unique identification with processes acting on behalf of those users; re-authenticate users when the organization-defined circumstances or situations require re-authentication",
         "props": [
          {
           "name": "label",
@@ -478318,7 +478418,7 @@
        {
         "uuid": "e3c18e4e-d25a-590a-970e-3b38e8aa09f1",
         "control-id": "nist_sp_800_171-NIST-SP-800-171-03.05.02",
-        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): Identity must be authenticated before granting access to organizational systems at all entry points",
+        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): fact check failed — Uniquely identify and authenticate the organization-defined devices or types of devices before establishing a system connection",
         "props": [
          {
           "name": "label",
@@ -478393,7 +478493,7 @@
        {
         "uuid": "dc87fdae-6583-50dd-88ac-f095f9c8cbd3",
         "control-id": "nist_sp_800_171-NIST-SP-800-171-03.05.05",
-        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): Identifiers must be managed with unique IDs and disabled after a maximum of 35 days of inactivity",
+        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): fact check failed — Receive authorization from organizational personnel or roles to assign an individual, group, role, service, or device identifier; select and assign an identifier that identifies an individual, group, role, service, or device; prevent the reuse of identifiers for the organization-defined time period; manage individual identifiers by uniquely identifying each individual by the organization-defined status characteristic",
         "props": [
          {
           "name": "label",
@@ -478493,7 +478593,7 @@
        {
         "uuid": "92870a72-d096-5bcc-b2b2-dd14fba14103",
         "control-id": "nist_sp_800_171-nist.sp800_171.identification_authentication-2",
-        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): 03.05.01 system identification",
+        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): 03.05.01 user identification authentication",
         "props": [
          {
           "name": "label",
@@ -478518,7 +478618,7 @@
        {
         "uuid": "420b7dbf-a692-5c8d-b751-bf86fb06df92",
         "control-id": "nist_sp_800_171-nist.sp800_171.identification_authentication-3",
-        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): 03.05.02 identity authentication",
+        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): 03.05.02 device identification authentication",
         "props": [
          {
           "name": "label",
@@ -478593,7 +478693,7 @@
        {
         "uuid": "b54f85a8-e963-5b45-a794-f13b76b5cca6",
         "control-id": "nist_sp_800_171-nist.sp800_171.identification_authentication-6",
-        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): 03.05.05 identifier management",
+        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): 03.05.05 identifier assignment management",
         "props": [
          {
           "name": "label",
@@ -478748,6 +478848,81 @@
          {
           "name": "label",
           "value": "nist.sp800_171.identification_authentication#12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist.sp800_171.identification_authentication"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b68ae003-cf15-5431-b6f7-52f0323e4e8b",
+        "control-id": "nist_sp_800_171-nist.sp800_171.identification_authentication-13",
+        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): rev2 3.5.1 system identification",
+        "props": [
+         {
+          "name": "label",
+          "value": "nist.sp800_171.identification_authentication#13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist.sp800_171.identification_authentication"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4ae42c3f-b8d5-5b84-8d4e-101545914ee3",
+        "control-id": "nist_sp_800_171-nist.sp800_171.identification_authentication-14",
+        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): rev2 3.5.2 identity authentication",
+        "props": [
+         {
+          "name": "label",
+          "value": "nist.sp800_171.identification_authentication#14"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist.sp800_171.identification_authentication"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0880d213-f36d-5295-b1f4-18ae54d9130f",
+        "control-id": "nist_sp_800_171-nist.sp800_171.identification_authentication-15",
+        "description": "Evaluated by Rego package nist.sp800_171.identification_authentication (frameworks/federal/nist/sp_800_171/identification_authentication/nist_800_171_ia.rego): rev2 3.5.5 identifier management",
+        "props": [
+         {
+          "name": "label",
+          "value": "nist.sp800_171.identification_authentication#15"
          },
          {
           "name": "rego-package",
@@ -480466,6 +480641,331 @@
         ]
        },
        {
+        "uuid": "d63e5123-3b48-5907-9a30-7f0cedba1533",
+        "control-id": "nist_sp_800_171-3.1.1",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): Implemented by a Rego rule in frameworks/federal/nist/sp_800_171/nist_800_171_main.rego (package nist_800_171.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "3.1.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3b392ca9-9eed-5959-835c-2fa44d98130b",
+        "control-id": "nist_sp_800_171-3.1.2",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): Implemented by a Rego rule in frameworks/federal/nist/sp_800_171/nist_800_171_main.rego (package nist_800_171.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "3.1.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5be5fd21-1ab1-533a-baec-8f451bf86bc7",
+        "control-id": "nist_sp_800_171-3.3.2",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): Implemented by a Rego rule in frameworks/federal/nist/sp_800_171/nist_800_171_main.rego (package nist_800_171.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "3.3.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "37e08dce-2243-593e-894a-4094a925cf58",
+        "control-id": "nist_sp_800_171-3.3.7",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): Implemented by a Rego rule in frameworks/federal/nist/sp_800_171/nist_800_171_main.rego (package nist_800_171.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "3.3.7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b5e53ef0-6604-50a6-b632-e30914bbcd7b",
+        "control-id": "nist_sp_800_171-3.4.8",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): Implemented by a Rego rule in frameworks/federal/nist/sp_800_171/nist_800_171_main.rego (package nist_800_171.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "3.4.8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "bd6bdcc1-305f-5a99-a764-672ee5629f74",
+        "control-id": "nist_sp_800_171-3.5.1",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): Implemented by a Rego rule in frameworks/federal/nist/sp_800_171/nist_800_171_main.rego (package nist_800_171.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "3.5.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f29e5ff1-3107-5285-a8dc-3b7eff1b1416",
+        "control-id": "nist_sp_800_171-3.5.2",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): Implemented by a Rego rule in frameworks/federal/nist/sp_800_171/nist_800_171_main.rego (package nist_800_171.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "3.5.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1da22204-4405-5079-a3de-40be4939adff",
+        "control-id": "nist_sp_800_171-3.5.5",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): Implemented by a Rego rule in frameworks/federal/nist/sp_800_171/nist_800_171_main.rego (package nist_800_171.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "3.5.5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ad288f02-572c-5e87-bc60-1d36de4fc869",
+        "control-id": "nist_sp_800_171-SR-03.05.03",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): local access to non-privileged accounts",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR-03.05.03"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ac9d2835-910a-5826-b3c1-b5ccb92432f0",
+        "control-id": "nist_sp_800_171-SR-03.06.01",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): eradication; consistency with the incident response plan",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR-03.06.01"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0c32bc65-b1a3-590c-9c34-fee42ef1366c",
+        "control-id": "nist_sp_800_171-SR-03.07.05.a",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): approval of nonlocal maintenance and diagnostic activities",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR-03.07.05.a"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "64a408df-d0e8-5397-8e0b-6fc97c3873e6",
+        "control-id": "nist_sp_800_171-SR-03.07.05.b",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): replay resistance",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR-03.07.05.b"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2bc5d24a-45cd-57f3-9118-320bc7177149",
+        "control-id": "nist_sp_800_171-SR-03.11.01.a",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): supply chain risk",
+        "props": [
+         {
+          "name": "label",
+          "value": "SR-03.11.01.a"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "191ce1b0-3319-5f3c-9fd0-2ccd459e308e",
         "control-id": "nist_sp_800_171-3.1.13",
         "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): Implemented by a Rego rule in frameworks/federal/nist/sp_800_171/nist_800_171_main.rego (package nist_800_171.main); see the rule body.",
@@ -480898,6 +481398,31 @@
          {
           "name": "label",
           "value": "nist_800_171.main#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nist_800_171.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/nist/sp_800_171/nist_800_171_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e3a4f3f5-93cc-5089-b4a1-b0d672644ec1",
+        "control-id": "nist_sp_800_171-nist_800_171.main-5",
+        "description": "Evaluated by Rego package nist_800_171.main (frameworks/federal/nist/sp_800_171/nist_800_171_main.rego): NIST SP 800-171 %v %v: fact check failed — %v (data.nist.sp800_171.%v.%v)",
+        "props": [
+         {
+          "name": "label",
+          "value": "nist_800_171.main#5"
          },
          {
           "name": "rego-package",
@@ -526246,7 +526771,7 @@
      {
       "uuid": "2c14938e-a784-557e-8a15-6815b61c49d2",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.7.0/converters/exports/oscal/dist/catalogs/ny_dfs.json",
-      "description": "Controls of ny_dfs evaluated by the Rego Policy Libraries (40 controls, 1 Rego modules).",
+      "description": "Controls of ny_dfs evaluated by the Rego Policy Libraries (39 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -527063,31 +527588,6 @@
          {
           "name": "label",
           "value": "23 NYCRR 500.15(a)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "ny_dfs.main"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/financial/ny_dfs/ny_dfs_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "2fb98da8-5970-5850-8386-589de5011003",
-        "control-id": "ny_dfs-ny_dfs.main-5",
-        "description": "Evaluated by Rego package ny_dfs.main (frameworks/financial/ny_dfs/ny_dfs_main.rego): 23 NYCRR 500.13(a), (a)(2): cryptographic assets are not in a documented inventory reviewed within the last 12 months — %s",
-        "props": [
-         {
-          "name": "label",
-          "value": "ny_dfs.main#5"
          },
          {
           "name": "rego-package",
@@ -542330,7 +542830,7 @@
      {
       "uuid": "ed8c70bd-096e-512f-b13a-1ed8ac7acba7",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.7.0/converters/exports/oscal/dist/catalogs/pqc.json",
-      "description": "Controls of pqc evaluated by the Rego Policy Libraries (109 controls, 3 Rego modules).",
+      "description": "Controls of pqc evaluated by the Rego Policy Libraries (108 controls, 3 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -544997,31 +545497,6 @@
          {
           "name": "label",
           "value": "RTS Art.6(4); Art.7"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "pqc.regulation_evidence"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/federal/pqc/pqc_regulation_evidence.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "d018b0cc-caeb-56f2-a7bb-ea2fce524a0b",
-        "control-id": "pqc-500.13-a",
-        "description": "Evaluated by Rego package pqc.regulation_evidence (frameworks/federal/pqc/pqc_regulation_evidence.rego): Implemented by a Rego rule in frameworks/federal/pqc/pqc_regulation_evidence.rego (package pqc.regulation_evidence); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "500.13(a)"
          },
          {
           "name": "rego-package",

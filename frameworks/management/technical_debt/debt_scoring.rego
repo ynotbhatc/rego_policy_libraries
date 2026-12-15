@@ -316,7 +316,7 @@ effort_catalog := {
 		"_default": {"hours": 12.0, "category": "critical_infrastructure", "complexity": "moderate", "severity": "HIGH"},
 	},
 	# ── HITRUST CSF v11.3.0 ───────────────────────────────────────────────────
-	# Violations: "HITRUST CSF 01.a: ..." — key: 2-digit category "00"–"18"
+	# Violations: "HITRUST-HC-01.a: ..." (module-own ids, not CSF references) — key: 2-digit category "00"–"18"
 	"hitrust": {
 		"00": {"hours": 16.0, "category": "compliance", "complexity": "complex", "severity": "CRITICAL"},
 		"01": {"hours": 4.0, "category": "security", "complexity": "moderate", "severity": "HIGH"},
@@ -600,14 +600,12 @@ _nist_ot_key(violation) := key if {
 	key := parts[0]
 }
 
-# HITRUST: "HITRUST CSF 01.a: ..." → "01"
+# HITRUST: "HITRUST-HC-01.a: ..." → "01" (module-own id scheme, HC = healthcare check)
 _hitrust_key(violation) := key if {
 	is_string(violation)
-	startswith(violation, "HITRUST CSF ")
-	parts := split(violation, " ")
-	count(parts) >= 3
-	ctrl_raw := parts[2] # "01.a:" or "14.a:"
-	key := split(split(ctrl_raw, ".")[0], ":")[0]
+	startswith(violation, "HITRUST-HC-")
+	rest := substring(violation, 11, count(violation))
+	key := split(rest, ".")[0]
 }
 
 # 21 CFR Part 11: "21 CFR 11.10(a): ..." → "11.10"

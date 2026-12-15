@@ -97,7 +97,7 @@ _invariant(r) if {
 	is_number(r.total_controls)
 	r.passed_controls >= 0
 	r.failed_controls >= 0
-	r.passed_controls + r.failed_controls == r.total_controls
+	(r.passed_controls + r.failed_controls) + object.get(r, "not_applicable_controls", 0) == r.total_controls
 }
 
 # ── the invariant, on every report and every input ──────────────────────────
@@ -139,13 +139,14 @@ test_empty_input_counts if {
 	r := main.compliance_report with input as {}
 
 	# 31 Level-1 + 30 + 31 + 208 Title II rows (no role declared, microenterprise not declared true)
-	# + the 3 cryptographic inventory evidence checks
+	# + the 3 cryptographic inventory evidence checks, not applicable without input.pqc (neither passed nor failed)
 	r.total_controls == 303
-	r.failed_controls == 303
+	r.failed_controls == 300
+	r.not_applicable_controls == 3
 	r.passed_controls == 0
 	r.compliance_score == 0
 	r.input_contract_violations == 6
-	r.violation_count == 309
+	r.violation_count == 306
 	r.compliant == false
 }
 
@@ -153,8 +154,9 @@ test_fully_failing_title_ii_fails_every_control if {
 	r := main.compliance_report with input as _fully_failing_title_ii
 
 	# before: total_controls 399 against 320 findings, so 79 controls read as passed with nothing attested
-	r.total_controls == 323 # 320 + the 3 cryptographic inventory evidence checks
-	r.failed_controls == 323
+	r.total_controls == 323 # 320 + the 3 cryptographic inventory evidence checks (not applicable: no input.pqc)
+	r.failed_controls == 320
+	r.not_applicable_controls == 3
 	r.passed_controls == 0
 	r.compliance_score == 0
 	r.input_contract_violations == 0
@@ -165,7 +167,8 @@ test_fully_failing_title_ii_fails_every_control if {
 test_fully_failing_title_iii_fails_every_control if {
 	r := main.compliance_report with input as _fully_failing_title_iii
 	r.total_controls == 175 # 92 + the 80 Title III rows + 3 evidence checks; Title II's 228 are not in scope
-	r.failed_controls == 175
+	r.failed_controls == 172
+	r.not_applicable_controls == 3
 	r.passed_controls == 0
 	r.control_summary.rts_2024_1774_ict_risk_management.total_controls == 80
 	r.control_summary.rts_2024_1774_ict_risk_management.title_evaluated == "III"
@@ -174,10 +177,11 @@ test_fully_failing_title_iii_fails_every_control if {
 test_mixed_input_counts if {
 	r := main.compliance_report with input as _mixed
 	r.total_controls == 303 # 31 + 30 + 31 + 208 + 3
-	r.failed_controls == 67 # 0 Level-1, 30 + 31 RTS, 3 Title II rows (false, "true", null), 3 evidence checks
+	r.failed_controls == 64 # 0 Level-1, 30 + 31 RTS, 3 Title II rows (false, "true", null); evidence checks not applicable
+	r.not_applicable_controls == 3
 	r.passed_controls == 236
-	r.compliance_score == 77 # floor(23600 / 303)
-	r.control_summary.cryptographic_inventory_evidence.failed_controls == 3
+	r.compliance_score == 78 # floor(23600 / 300): the 3 not applicable checks are outside the denominator
+	r.control_summary.cryptographic_inventory_evidence.failed_controls == 0
 	r.control_summary.level_1_regulation_2022_2554.failed_controls == 0
 	r.control_summary.rts_2024_1774_ict_risk_management.failed_controls == 3
 	r.compliant == false

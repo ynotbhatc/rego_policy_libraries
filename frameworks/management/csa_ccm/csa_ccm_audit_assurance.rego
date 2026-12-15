@@ -139,31 +139,37 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("A&A-04: Continuous compliance monitoring program not established", ["continuous_monitoring", "monitoring_program_exists"])
+	msg := _finding("LIB-CCMON: Continuous compliance monitoring program not established", ["continuous_monitoring", "monitoring_program_exists"])
 }
 
 violations contains msg if {
-	msg := _finding("A&A-04: Automated controls not continuously monitored — technical controls require ongoing validation", ["continuous_monitoring", "automated_controls_monitored"])
+	msg := _finding("LIB-CCMON: Automated controls not continuously monitored — technical controls require ongoing validation", ["continuous_monitoring", "automated_controls_monitored"])
 }
 
 violations contains msg if {
-	msg := _finding("A&A-04: Compliance drift alerts not configured — deviations must trigger timely notification", ["continuous_monitoring", "alerts_configured"])
+	msg := _finding("LIB-CCMON: Compliance drift alerts not configured — deviations must trigger timely notification", ["continuous_monitoring", "alerts_configured"])
 }
 
 violations contains msg if {
-	msg := _finding("A&A-04: Continuous monitoring results not reviewed at defined intervals by responsible parties", ["continuous_monitoring", "results_reviewed_regularly"])
+	msg := _finding("LIB-CCMON: Continuous monitoring results not reviewed at defined intervals by responsible parties", ["continuous_monitoring", "results_reviewed_regularly"])
 }
 
 compliant if count(violations) == 0
 
 # The control ids this module carries checks for. A control can have several checks, so the report counts
 # both: violations lists one finding per failed check, failed_controls counts the controls they belong to.
-_control_ids := ["A&A-02", "A&A-03", "A&A-04", "A&A-05", "A&A-06"]
+_control_ids := ["A&A-02", "A&A-03", "A&A-05", "A&A-06"]
 
-failed_control_ids := sort({id |
+# Findings under a LIB- id (continuous control monitoring, LIB-CCMON) are library checks, not CCM controls, and
+# are listed apart: they take no part in the control counts.
+_finding_ids := {id |
 	some msg in violations
 	id := split(msg, ":")[0]
-})
+}
+
+failed_control_ids := sort({id | some id in _finding_ids; not startswith(id, "LIB-")})
+
+library_finding_ids := sort({id | some id in _finding_ids; startswith(id, "LIB-")})
 
 compliance_report := {
 	"domain": "A&A — Audit and Assurance",
@@ -173,6 +179,7 @@ compliance_report := {
 	"failed_controls": count(failed_control_ids),
 	"passed_controls": count(_control_ids) - count(failed_control_ids),
 	"failed_control_ids": failed_control_ids,
+	"library_finding_ids": library_finding_ids,
 	"checks_total": 26,
 	"violation_count": count(violations),
 	"violations": violations,
