@@ -911,16 +911,5 @@ test_library_findings_are_not_controls if {
 	}
 }
 
-test_iam_14_holds_only_authentication_checks if {
-	v := data.csa_ccm.identity_access.violations with input as {}
-	r := data.csa_ccm.identity_access.compliance_report with input as {}
-	r.library_finding_ids == ["LIB-FED", "LIB-LOCKOUT", "LIB-MANAGED-ID", "LIB-SSO"]
-	iam14 := {msg | some msg in v; startswith(msg, "IAM-14: ")}
-	count(iam14) == 4
-	every msg in iam14 {
-		not contains(msg, "SSO")
-		not contains(msg, "lockout")
-		not contains(msg, "Federated identity not implemented")
-		not contains(msg, "Managed identities")
-	}
-}
+# The identity and access module's own checks on its library ids and on IAM-14 are in
+# tests/test_csa_ccm_identity_access.rego, on a fixture that holds that module's facts only.
