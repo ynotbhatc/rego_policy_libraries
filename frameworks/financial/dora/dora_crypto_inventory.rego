@@ -15,7 +15,7 @@
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
-#     guard: orchestrator
+#     guard: self
 #     as_of: v2.7.0
 package dora.crypto_inventory
 
@@ -53,7 +53,10 @@ import rego.v1
 #
 # Opt-in: a cryptographic inventory is not itself a DORA requirement, so the three checks run only when the
 # caller supplies input.pqc (the key is present, whatever its value). Without it no violation is raised and the
-# report lists the three under not_evaluated and counts them in not_applicable_controls: never a pass.
+# report lists the three under not_evaluated and counts them in not_applicable_controls: never a pass. This
+# package's own verdict is then `compliant: false` with controls_evaluated 0, because nothing was assessed: a
+# verdict of true is given only on evidence that was supplied and found complete. dora.main does not read this
+# verdict; it takes the findings and the counts, so a DORA report without input.pqc is unaffected.
 # Fail closed on what is supplied: input.pqc that is not an object, an empty or malformed inventory, a missing
 # or unparseable date, a review older than 12 months or dated after the assessment, and anything but the
 # boolean true on the plan are findings. The policy never reads the clock. A check is one finding however many
@@ -70,7 +73,9 @@ import rego.v1
 
 default compliant := false
 
+# Not evaluated is not compliant: without input.pqc there is no evidence to pass on.
 compliant if {
+	_pqc_supplied
 	count(violation) == 0
 }
 
@@ -119,7 +124,7 @@ _rows := _fact(["pqc", "crypto_inventory"])
 
 _inventory_problems contains "evidence invalid: pqc is not an object" if {
 	_pqc_supplied
-	not is_object(_root.pqc)
+	not is_object(object.get(_root, "pqc", null))
 }
 
 _inventory_problems contains "evidence missing: pqc.crypto_inventory not collected" if _rows == null

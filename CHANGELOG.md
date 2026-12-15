@@ -87,6 +87,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   Art.7 is context only.
 - `dora.main` on empty input: total_controls 303 (unchanged), failed 303 -> 300, not_applicable 0 -> 3, passed 0;
   `compliance_score` is floor(100 * passed / (total - not applicable)).
+- `dora.crypto_inventory` queried on its own without `input.pqc` (empty input, no input document, input that is not
+  an object) reports `compliant: false`, not `true`: nothing was assessed, so there is no pass. The report is
+  otherwise as above (`controls_evaluated` 0, `passed_controls` 0, `failed_controls` 0, `not_applicable_controls` 3,
+  the three checks under `not_evaluated` with the reason, no violation). `compliant: true` needs `input.pqc` supplied
+  and complete. `dora.main` does not read the section's verdict: its `compliant`, totals and score are unchanged.
 
 ### Fixed — PQC Readiness names all the documents it implements in `standards.yaml`
 - The `pqc` row listed NIST CSWP 39 and FIPS 203/204/205 only. It now also names NIST IR 8547, EO 14412, OMB

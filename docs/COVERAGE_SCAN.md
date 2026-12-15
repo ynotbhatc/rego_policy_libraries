@@ -380,7 +380,7 @@ Zero checks found, not an orchestrator. Either the module expresses checks in a 
 - `governance/geisa/geisa_compliance.rego`
 - `governance/owasp_asvs/owasp_asvs_index.rego`
 
-## Fail-closed guard (1020 self, 2 by orchestrator, 0 none, 214 n/a)
+## Fail-closed guard (1021 self, 1 by orchestrator, 0 none, 214 n/a)
 
 Measured by evaluating the whole tree on empty input. `self`: the module's own report is not compliant on empty input. `orchestrator`: the module is silent on empty input, but an orchestrator in its tree that references it is fail-closed, so the gap is caught one level up (by design for sectioned benchmarks). `none`: silent on empty input and nothing above it catches that — **these are fail-open**, the work queue for the library's fail-closed rule.
 

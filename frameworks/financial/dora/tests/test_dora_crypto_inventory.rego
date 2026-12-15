@@ -64,6 +64,27 @@ test_absent_pqc_is_not_evaluated if {
 	r.violation_count == 0
 }
 
+# Not evaluated is not a pass: with no inventory supplied (empty input, no input document, input that is not an
+# object) the package's own verdict is false, nothing is counted as evaluated or passed, and every check is named
+# under not_evaluated with the reason.
+test_absent_pqc_is_never_compliant if {
+	every doc in [{}, _without("/pqc"), "true", null, [], 7] {
+		r := crypto_inventory.compliance_report with input as doc
+		r.compliant == false
+		r.controls_evaluated == 0
+		r.passed_controls == 0
+		every e in r.not_evaluated {
+			contains(e.reason, "input.pqc was not supplied")
+			contains(e.reason, "not evaluated")
+		}
+		not crypto_inventory.compliant with input as doc
+	}
+	r := crypto_inventory.compliance_report
+	r.compliant == false
+	r.controls_evaluated == 0
+	count(r.not_evaluated) == 3
+}
+
 # ── supplied but incomplete fails (fail closed) ─────────────────────────────
 
 test_supplied_empty_pqc_fails_every_check if {
