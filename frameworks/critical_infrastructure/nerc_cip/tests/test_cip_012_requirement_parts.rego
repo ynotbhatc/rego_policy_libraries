@@ -8,12 +8,19 @@ import data.nerc_cip.cip_012 as c
 # check the module evaluates, and, per part, inputs that break only that fact. The parity tests
 # matched a sentence on empty input and could not see whether a part passes or fails.
 
-now := time.parse_rfc3339_ns("2026-11-29T12:00:00Z")
+# The evaluation clock is the wall clock, and the fixture dates an age limit applies to (log review 35 days,
+# plan review and protection test 455 days) are written relative to it, as in test_cip_007_requirement_parts.rego.
+# A fixed clock with fixed dates held in these tests, but `make check-bad-input` evaluates the fixtures at the real
+# time: on 2026-12-15 the other all-pass CIP-012 input (cip_012_test.good, log review dated 2026-11-10) aged past 35
+# days there, and this one (2026-11-20) would have followed on 2026-12-25.
+now := time.now_ns()
+
+days_ago(days) := time.format([now - (days * ns_per_day), "UTC", "2006-01-02T15:04:05Z07:00"])
 
 ns_per_day := 86400000000000
 
 rep(doc) := r if {
-	r := c.report with input as doc with time.now_ns as now
+	r := c.report with input as doc
 }
 
 link := {
@@ -37,8 +44,8 @@ all_pass := {
 		"criticality_assessed": true,
 		"protection_requirements_defined": true,
 		"links": [link],
-		"last_review_date": "2026-06-01T00:00:00Z",
-		"last_test_date": "2026-06-01T00:00:00Z",
+		"last_review_date": days_ago(181),
+		"last_test_date": days_ago(181),
 		"test_documented": true,
 	},
 	"communication_monitoring": {
@@ -46,7 +53,7 @@ all_pass := {
 		"logging_implemented": true,
 		"anomaly_detection": true,
 		"alerting_configured": true,
-		"last_review_date": "2026-11-20T00:00:00Z",
+		"last_review_date": days_ago(9),
 	},
 	"communication_contingency": {
 		"plans_documented": true,
@@ -57,6 +64,14 @@ all_pass := {
 		"backup_links": [{"same_protection_level": true, "encryption_enabled": true, "authentication_implemented": true}],
 	},
 }
+
+# The same input for an entity that declares it has no backup links: `backup_links_exist: false` and none listed.
+# all_pass lists a protected backup link, and a listed link is judged whatever the flag says, so on all_pass the
+# flag decides nothing; on this input the flag is the evidence, and anything but boolean false fails R1.1.
+all_pass_backup_links_none := json.patch(all_pass, [
+	{"op": "replace", "path": "/communication_contingency/backup_links_exist", "value": false},
+	{"op": "remove", "path": "/communication_contingency/backup_links"},
+])
 
 # JSON-patch one leaf; "remove" when value is the marker "<absent>"
 set_leaf(doc, path, value) := json.patch(doc, [{"op": "remove", "path": path}]) if value == "<absent>"
@@ -254,8 +269,7 @@ test_r1_5_undeclared_operator_fails_only_r1_5 if {
 # Backup links: an explicit `backup_links_exist: false` with none listed declares that there
 # are none; anything else needs a listed, protected backup link.
 test_no_backup_links_declared_passes if {
-	doc := set_leaf(set_leaf(all_pass, "/communication_contingency/backup_links_exist", false), "/communication_contingency/backup_links", "<absent>")
-	rep(doc).compliant == true
+	rep(all_pass_backup_links_none).compliant == true
 }
 
 test_backup_links_not_declared_fails_only_backup_part if {
