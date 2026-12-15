@@ -8,6 +8,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — a first pull request in a few minutes
+- **`make dev`** (`scripts/dev_setup.sh`): `.venv/` with the packages the scripts import and the OPA version CI tests pull requests with, installed after checking the release's published checksum. No `sudo`, nothing written outside the clone.
+- **`CONTRIBUTING.md`** opens with a first-pull-request path: test one module directory (not the tree), what makes a good first change, the sign-off rule (Developer Certificate of Origin, `git commit -s`), a 48-hour first response, AI-assisted changes, and where to ask.
+- **`CONTRIBUTORS.md`**.
+
+### Changed — every action is pinned by commit
+- `converters.yml` and `publish-ghcr.yml` used `actions/checkout@v7`; they now use the commit the other workflows pin (v7.0.1).
+
 ### Fixed — PQC Readiness names all the documents it implements in `standards.yaml`
 - The `pqc` row listed NIST CSWP 39 and FIPS 203/204/205 only. It now also names NIST IR 8547, EO 14412, OMB
   M-26-15 and NSA CNSA 2.0, as `STANDARDS_UPDATE_REGISTRY.md` and the module header already did, so the lookup
