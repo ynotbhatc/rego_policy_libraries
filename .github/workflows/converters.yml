@@ -17,7 +17,7 @@ jobs:
     name: "WASM bundles"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: "Install OPA (non-static: includes the wasm engine)"
         env:
           # 1.23.0, the version pull-request CI builds the bundles with. On 1.10.0 the opa-security build

@@ -3,10 +3,11 @@
 
 OPA ?= opa
 
-.PHONY: test lint metadata check count mutation wasm wasm-classes wasm-all coverage check-no-data check-no-library-tests check-bad-input check-boolean-rule check-generated check-bundle check-coverage check-coverage-static check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases policy-documents policy-documents-docx load-security load-compliance load-ot help
+.PHONY: dev test lint metadata check count mutation wasm wasm-classes wasm-all coverage check-no-data check-no-library-tests check-bad-input check-boolean-rule check-generated check-bundle check-coverage check-coverage-static check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases policy-documents policy-documents-docx load-security load-compliance load-ot help
 
 help:
 	@echo "Targets:"
+	@echo "  make dev           Contributor setup: .venv with OPA and the script dependencies (no sudo)"
 	@echo "  make test          Run the full opa test suite (same as CI)"
 	@echo "  make lint          Check syntax of all .rego files"
 	@echo "  make metadata      Verify every package carries a conforming METADATA block"
@@ -25,6 +26,9 @@ help:
 	@echo "  make load-compliance  Load frameworks into opa-compliance (:8182)"
 	@echo "  make load-ot          Load OT policies into opa-ot (:8183)"
 	@echo "  make load-all         Load all three containers"
+
+dev:
+	@./scripts/dev_setup.sh
 
 lint:
 	@echo "=== Checking syntax of all .rego files ==="

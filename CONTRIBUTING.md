@@ -4,6 +4,60 @@ Thank you for contributing! This library grows by community submissions. Whether
 
 ---
 
+## Your first pull request
+
+You need `git`, `curl` and Python 3.9 or newer. No lab, no account, no `sudo`.
+
+```bash
+# 1. Fork the repository on GitHub, then:
+git clone https://github.com/<you>/rego_policy_libraries.git && cd rego_policy_libraries
+make dev                                  # .venv with OPA and the script dependencies
+source .venv/bin/activate
+
+# 2. See a policy work
+opa eval -d benchmarks/cis/rhel_9 -i examples/rhel9/facts.json -f pretty 'data.cis_rhel9.main.compliance_report'
+
+# 3. Make one change on a branch, and test the directory you changed
+git checkout -b fix/the-thing             # or feat/, docs/
+opa test benchmarks/cis/rhel_9 -v         # your module's directory
+git commit -s -m "fix(cis_rhel_9): what was wrong"
+git push origin fix/the-thing
+gh pr create                              # or open the pull request in the browser
+```
+
+**Test one directory, not the tree.** `make test` loads every policy at once and needs several
+gigabytes of memory. CI runs the whole suite, and every check in the list below, on your pull
+request; a red check there tells you what to fix and is not a mark against you.
+
+**Good first changes** do not have to be new policies: tests for a policy that has few (the
+"Add tests for an existing policy" issue form), a control whose id, title or threshold does not
+match its standard, a document that is wrong or unclear, or running a module against facts from a
+system you operate and reporting what happened. Open issues labelled
+[`good first issue`](https://github.com/ynotbhatc/rego_policy_libraries/labels/good%20first%20issue)
+and [`help wanted`](https://github.com/ynotbhatc/rego_policy_libraries/labels/help%20wanted) are
+sized for this. To take one, comment on it so two people do not do the same work.
+
+**What to expect.** A maintainer replies to a new pull request or issue within 48 hours (two
+working days around weekends and holidays). If you hear nothing in that time, comment again: that
+is a fault on our side.
+
+**Sign your work.** Every commit carries a `Signed-off-by:` line, which `git commit -s` adds. By
+adding it you state that you wrote the change or otherwise have the right to submit it under the
+Apache-2.0 licence, as set out in the
+[Developer Certificate of Origin 1.1](https://developercertificate.org/). No contributor licence
+agreement is required. If your employer has a policy on contributing to open-source projects,
+follow it.
+
+**Using an AI assistant.** Welcome. You remain responsible for the change: read what it wrote,
+check every control id and threshold against the standard itself, run the tests, and say in the
+pull request what you verified. A policy that cites a control the standard does not contain is
+the most common fault of generated policy code.
+
+**Questions** go to [Discussions](https://github.com/ynotbhatc/rego_policy_libraries/discussions).
+Everyone whose change has merged is listed in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
+---
+
 ## Three rules CI enforces
 
 1. **Rego v1 only.** Every file carries `import rego.v1` and passes `opa check --strict`.

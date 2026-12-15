@@ -24,3 +24,6 @@ standards-report.json
 
 # Word files built by `make policy-documents-docx` (never committed)
 dist/policy_documents/
+
+# contributor environment (scripts/dev_setup.sh)
+.venv/

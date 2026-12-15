@@ -8,6 +8,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — a first pull request in a few minutes
+- **`make dev`** (`scripts/dev_setup.sh`): `.venv/` with the packages the scripts import and the OPA version CI tests pull requests with, installed after checking the release's published checksum. No `sudo`, nothing written outside the clone.
+- **`CONTRIBUTING.md`** opens with a first-pull-request path: test one module directory (not the tree), what makes a good first change, the sign-off rule (Developer Certificate of Origin, `git commit -s`), a 48-hour first response, AI-assisted changes, and where to ask.
+- **`CONTRIBUTORS.md`**.
+- **Sign-off check** (`.github/workflows/dco.yml`): a pull request check that every commit carries a `Signed-off-by` line, with the command that adds it. Dependency bots and merge commits are skipped. It is not a required check.
+
+### Changed — every action is pinned by commit
+- `converters.yml` and `publish-ghcr.yml` used `actions/checkout@v7`; they now use the commit the other workflows pin (v7.0.1).
 ### Changed — NIST SP 800-171 Rev 3: ten requirements decided by their Rev 3 duty, partial fact coverage marked; CMMC `compliance_report` (audit 2026-12-14)
 - `nist.sp800_171.main` keyed each Rev 2 fact check to the Rev 3 requirement in the same slot. For ten requirements
   (03.01.01, 03.01.02, 03.03.01, 03.03.02, 03.03.03, 03.03.07, 03.04.08, 03.05.01, 03.05.02, 03.05.05) the Rev 3 duty
