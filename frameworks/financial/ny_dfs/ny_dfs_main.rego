@@ -399,7 +399,7 @@ _crypto_rows := _fact(_root, ["pqc", "crypto_inventory"])
 
 _crypto_inventory_problems contains "evidence invalid: pqc is not an object" if {
 	_pqc_supplied
-	not is_object(_root.pqc)
+	not is_object(object.get(_root, "pqc", null))
 }
 
 _crypto_inventory_problems contains "evidence missing: pqc.crypto_inventory not collected" if _crypto_rows == null
