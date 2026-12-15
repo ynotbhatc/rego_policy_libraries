@@ -1,6 +1,7 @@
 # Cryptographic inventory evidence checks for DORA (dora.crypto_inventory): they read the inventory the PQC
 # readiness module reads (input.pqc.*) as evidence for Regulation (EU) 2022/2554 Arts 7, 8(4), 8(6), 9(4)(d) and
-# Delegated Regulation (EU) 2024/1774 Arts 6 and 7. Pass, fail and missing-input cases; missing input always fails.
+# Delegated Regulation (EU) 2024/1774 Arts 6 and 7. The checks are optional: they run only when input.pqc is
+# supplied. Pass, fail, not-evaluated and malformed-input cases; supplied-but-incomplete input always fails.
 package dora.crypto_inventory_test
 
 import rego.v1
@@ -46,35 +47,78 @@ test_review_exactly_12_months_before_the_assessment_passes if {
 	_v(_with({"pqc": {"inventory": {"reviewed_date": "2025-12-01"}}})) == set()
 }
 
-# ── missing input fails (fail closed) ───────────────────────────────────────
+# ── input.pqc absent: not evaluated, never passed, never failed ─────────────
 
-test_empty_input_fails_every_check if {
-	r := crypto_inventory.compliance_report with input as {}
+test_absent_pqc_is_not_evaluated if {
+	every doc in [{}, _without("/pqc"), "true", null, [], 7] {
+		_v(doc) == set()
+		r := crypto_inventory.compliance_report with input as doc
+		r.total_controls == 3
+		r.failed_controls == 0
+		r.passed_controls == 0
+		r.not_applicable_controls == 3
+		count(r.not_evaluated) == 3
+	}
+	r := crypto_inventory.compliance_report
+	r.not_applicable_controls == 3
+	r.violation_count == 0
+}
+
+# Not evaluated is not a pass: with no inventory supplied (empty input, no input document, input that is not an
+# object) the package's own verdict is false, nothing is counted as evaluated or passed, and every check is named
+# under not_evaluated with the reason.
+test_absent_pqc_is_never_compliant if {
+	every doc in [{}, _without("/pqc"), "true", null, [], 7] {
+		r := crypto_inventory.compliance_report with input as doc
+		r.compliant == false
+		r.controls_evaluated == 0
+		r.passed_controls == 0
+		every e in r.not_evaluated {
+			contains(e.reason, "input.pqc was not supplied")
+			contains(e.reason, "not evaluated")
+		}
+		not crypto_inventory.compliant with input as doc
+	}
+	r := crypto_inventory.compliance_report
+	r.compliant == false
+	r.controls_evaluated == 0
+	count(r.not_evaluated) == 3
+}
+
+# ── supplied but incomplete fails (fail closed) ─────────────────────────────
+
+test_supplied_empty_pqc_fails_every_check if {
+	doc := {"pqc": {}}
+	r := crypto_inventory.compliance_report with input as doc
 	r.compliant == false
 	r.total_controls == 3
 	r.failed_controls == 3
 	r.passed_controls == 0
-	_maintained({}) == ["DORA cryptographic inventory evidence — Regulation (EU) 2022/2554 Art.8(4), Art.8(6): cryptographic assets are not in an inventory updated within the last 12 months — evidence missing: pqc.assessment_date not collected; evidence missing: pqc.crypto_inventory not collected; evidence missing: pqc.inventory.reviewed_date not collected"]
-	_identified({}) == ["DORA cryptographic inventory evidence — Regulation (EU) 2022/2554 Art.9(4)(d); Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2): the cryptographic techniques and keys in use are not identified per asset and use — evidence missing: pqc.crypto_inventory not collected"]
-	_update_plan({}) == ["DORA cryptographic inventory evidence — Delegated Regulation (EU) 2024/1774 Art.6(4); Regulation (EU) 2022/2554 Art.7: no plan to update or change the cryptographic technology in use as cryptanalysis develops — evidence missing: pqc.crypto_inventory not collected; evidence missing: pqc.inventory.migration_plan_exists not collected"]
+	r.not_applicable_controls == 0
+	r.not_evaluated == []
+	_maintained(doc) == ["DORA cryptographic inventory evidence — Regulation (EU) 2022/2554 Art.8(4), Art.8(6): cryptographic assets are not in an inventory updated within the last 12 months — evidence missing: pqc.assessment_date not collected; evidence missing: pqc.crypto_inventory not collected; evidence missing: pqc.inventory.reviewed_date not collected"]
+	_identified(doc) == ["DORA cryptographic inventory evidence — evidence toward Regulation (EU) 2022/2554 Art.9(4)(d) and Delegated Regulation (EU) 2024/1774 Art.6(1)-(3), Art.7(1)-(2): the cryptographic algorithms and keys in use are not listed per asset and use; a list is evidence toward key protection, an encryption policy and key lifecycle management, not proof of them, and this finding does not state that those provisions are met or failed — evidence missing: pqc.crypto_inventory not collected"]
+	_update_plan(doc) == ["DORA cryptographic inventory evidence — Delegated Regulation (EU) 2024/1774 Art.6(4): no plan to update or change the cryptographic technology in use as cryptanalysis develops is recorded (Regulation (EU) 2022/2554 Art.7, ICT systems and tools kept updated, is context only and is not shown met by a plan) — evidence missing: pqc.crypto_inventory not collected; evidence missing: pqc.inventory.migration_plan_exists not collected"]
 }
 
-# The total is the number of check rules: on an empty input every rule fires.
+# The total is the number of check rules: when input.pqc is supplied empty, every rule fires.
 test_total_controls_equals_the_rules_implemented if {
-	count(crypto_inventory.violation) == crypto_inventory.total_controls with input as {}
+	count(crypto_inventory.violation) == crypto_inventory.total_controls with input as {"pqc": {}}
 }
 
-test_no_input_document_fails_every_check if {
-	r := crypto_inventory.compliance_report
-	r.compliant == false
-	r.failed_controls == 3
-}
-
-test_input_that_is_not_an_object_fails_every_check if {
-	every doc in ["true", null, [], 7] {
-		r := crypto_inventory.compliance_report with input as doc
+test_malformed_pqc_fails_every_check if {
+	every pqc in ["true", null, [], 7] {
+		r := crypto_inventory.compliance_report with input as {"pqc": pqc}
 		r.failed_controls == 3
+		r.not_applicable_controls == 0
 	}
+	contains(_identified({"pqc": "x"})[0], "evidence invalid: pqc is not an object")
+}
+
+test_check_2_never_claims_the_provisions_are_met_or_failed if {
+	doc := {"pqc": {}}
+	contains(_identified(doc)[0], "evidence toward")
+	contains(_identified(doc)[0], "not proof of them")
 }
 
 test_missing_inventory_fails_every_check if {
@@ -163,21 +207,30 @@ test_only_boolean_true_attests_the_plan if {
 # ── aggregation into dora.main ──────────────────────────────────────────────
 
 test_main_counts_and_lists_the_evidence_checks if {
-	r := main.compliance_report with input as {}
-	r.control_summary.cryptographic_inventory_evidence == {"total_controls": 3, "failed_controls": 3, "passed_controls": 0}
+	r := main.compliance_report with input as {"pqc": {}}
+	r.control_summary.cryptographic_inventory_evidence == {"total_controls": 3, "failed_controls": 3, "passed_controls": 0, "not_applicable_controls": 0}
 	count(r.pillar_summary.cryptographic_inventory_evidence) == 3
 	every m in r.pillar_summary.cryptographic_inventory_evidence {
 		m in r.violations
 	}
 	ok := main.compliance_report with input as _fx
-	ok.control_summary.cryptographic_inventory_evidence == {"total_controls": 3, "failed_controls": 0, "passed_controls": 3}
+	ok.control_summary.cryptographic_inventory_evidence == {"total_controls": 3, "failed_controls": 0, "passed_controls": 3, "not_applicable_controls": 0}
 	ok.total_controls == r.total_controls
 	ok.failed_controls == r.failed_controls - 3
 }
 
-test_evidence_findings_are_not_counted_as_level_1_or_rts_checks if {
+test_main_does_not_fail_or_pass_the_evidence_checks_without_pqc if {
 	r := main.compliance_report with input as {}
-	l1 := main.level1_failed_checks with input as {}
+	r.control_summary.cryptographic_inventory_evidence == {"total_controls": 3, "failed_controls": 0, "passed_controls": 0, "not_applicable_controls": 3}
+	r.pillar_summary.cryptographic_inventory_evidence == set()
+	r.not_applicable_controls == 3
+	count(r.not_evaluated) == 3
+	(r.passed_controls + r.failed_controls) + r.not_applicable_controls == r.total_controls
+}
+
+test_evidence_findings_are_not_counted_as_level_1_or_rts_checks if {
+	r := main.compliance_report with input as {"pqc": {}}
+	l1 := main.level1_failed_checks with input as {"pqc": {}}
 	every m in r.pillar_summary.cryptographic_inventory_evidence {
 		not m in l1
 		not startswith(m, "DORA RTS ")

@@ -26,17 +26,27 @@ import rego.v1
 # section was shifted, A&A-07, IVS-10, IVS-11 and others do not exist). Each check now sits under the control whose
 # subject it tests; tests/test_csa_ccm_control_ids.rego locks every id to the fact it reads.
 #
-# Assessed: 127 of the 197 controls have at least one check (549 checks in 16 domain modules). The other 70 are NOT
-# assessed and are reported as controls_not_checked, never as passed: A&A 01; AIS 03; BCR 05; CCC 05; CEK 02, 05, 07, 08, 09, 11, 15, 16, 17, 18, 19, 20; DCS 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15; DSP 07, 08, 13, 14, 15, 18; GRC 04, 08; HRS 03, 04, 07, 08, 12, 13; IAM 04, 09, 11, 12; IVS 01, 05, 07, 08; LOG 10, 11, 12, 13; SEF 02; STA 02, 03, 04, 06, 10, 11, 12; TVM 02; UEM 03, 10, 11, 12.
+# Assessed: 126 of the 197 controls have at least one check (549 checks in 16 domain modules, 538 of them under a
+# CCM control and 11 under library ids, see below). The other 71 are NOT
+# assessed and are reported as controls_not_checked, never as passed: A&A 01, 04; AIS 03; BCR 05; CCC 05; CEK 02, 05, 07, 08, 09, 11, 15, 16, 17, 18, 19, 20; DCS 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15; DSP 07, 08, 13, 14, 15, 18; GRC 04, 08; HRS 03, 04, 07, 08, 12, 13; IAM 04, 09, 11, 12; IVS 01, 05, 07, 08; LOG 10, 11, 12, 13; SEF 02; STA 02, 03, 04, 06, 10, 11, 12; TVM 02; UEM 03, 10, 11, 12.
 # The datacenter security domain (DCS, 15 controls) has no module at all.
 #
 # A check whose subject has no control of its own in v4.0 stays under the nearest control and is listed in the
 # CHANGELOG as a decision (API security has no control before v4.1, certificate management, key storage, insider
-# threat, e-discovery, removable media, NAC, SBOM and zero trust have none in any version read). Two more such
-# subjects were named by the audit of 2026-12-07: single sign-on and its session timeout stay under IAM-14 (strong
-# authentication), and the continuous control-monitoring checks stay under A&A-04 (requirements compliance); neither
-# control's own subject is tested by those checks. The same audit moved seven checks to the control whose title
-# they match: directory synchronisation to IAM-07, separate administrative accounts to IAM-10, audit logging
+# threat, e-discovery, removable media, NAC, SBOM and zero trust have none in any version read). The audit of
+# 2026-12-14 found more subjects filed under a control that tests something else, and no CCM v4.0 control title
+# in this repository matches them: single sign-on, identity federation, SSO session timeout and account lockout
+# and the preference for managed identities over static service account credentials sat under IAM-14 (strong
+# authentication), and the continuous control-monitoring checks under A&A-04
+# (requirements compliance). Eleven checks are now reported under library ids, which are not CCM control ids:
+# LIB-SSO (single sign-on, its federation to the enterprise identity provider, its session timeout: 3 checks),
+# LIB-LOCKOUT (account lockout policy and threshold: 2), LIB-FED (identity federation to the enterprise
+# directory: 1), LIB-MANAGED-ID (managed identities preferred over static service account credentials: 1) and LIB-CCMON (continuous control monitoring: 4). A LIB- id is listed in library_finding_ids and
+# takes no part in controls_checked, failed_controls or passed_controls; A&A-04 has no check of its own and is
+# among the controls not checked. These subjects are parked: no title was invented to place them, and if the
+# owner names the CCM v4.0 control one belongs to, its id changes in the module, in
+# tests/test_csa_ccm_control_ids.rego and in the CHANGELOG together. The audit of 2026-12-07 moved seven checks to
+# the control whose title they match: directory synchronisation to IAM-07, separate administrative accounts to IAM-10, audit logging
 # enabled to LOG-08, network traffic monitoring to LOG-03, the review of cryptography when standards change and
 # the migration plan to CEK-06, and the search for deprecated algorithms to CEK-04. IAM-09 (segregation of
 # privileged access roles) and CEK-09 (encryption and key management audit) are no longer assessed. The
@@ -193,10 +203,16 @@ _violations := sort({v |
 #   passed_controls + failed_controls + controls_not_checked == total_controls
 _total_controls := 197
 
-_failed_control_ids := sort({id |
+# A finding under a LIB- id is a library check on a subject CCM v4.0 has no control for; it is not a CCM
+# control, so it is listed in library_finding_ids and takes no part in the control counts.
+_finding_ids := {id |
 	some msg in _violations
 	id := split(msg, ":")[0]
-})
+}
+
+_failed_control_ids := sort({id | some id in _finding_ids; not startswith(id, "LIB-")})
+
+_library_finding_ids := sort({id | some id in _finding_ids; startswith(id, "LIB-")})
 
 _checked_control_ids := sort({id |
 	some report in domain_reports
@@ -217,6 +233,7 @@ compliance_report := {
 	"failed_controls": count(_failed_control_ids),
 	"passed_controls": _controls_checked - count(_failed_control_ids),
 	"failed_control_ids": _failed_control_ids,
+	"library_finding_ids": _library_finding_ids,
 	"checks_total": _checks_total,
 	"violations": _violations,
 	"violation_count": count(_violations),

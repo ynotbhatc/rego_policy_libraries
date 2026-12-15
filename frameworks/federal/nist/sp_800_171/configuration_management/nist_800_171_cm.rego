@@ -6,7 +6,7 @@
 #   source: nist
 #   domains: [us-federal, security-controls]
 #   coverage:
-#     checks: 16
+#     checks: 17
 #     cited: 7
 #     expected: 7
 #     found: 7
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package nist.sp800_171.configuration_management
 
 import rego.v1
@@ -29,7 +29,9 @@ import rego.v1
 # requirement that carries its Rev 2 slot. A Rev 2 slot withdrawn in Rev 3 with "Incorporated into"
 # is keyed to the incorporating requirement(s); one withdrawn as "Addressed by", recategorized as
 # NCO, technology-specific or for consistency with SP 800-53 is retired: its rule is kept for lineage
-# but it emits no violation and is not a Rev 3 control. Rev 3 status per requirement (attestation
+# but it emits no violation and is not a Rev 3 control. Where the Rev 3 requirement in a Rev 2 slot is a
+# different duty (audit 2026-12-14), the Rev 3 requirement has its own check written against the Rev 3
+# statements and the Rev 2 rule is marked SUPERSEDED: kept for lineage, it decides no Rev 3 requirement. Rev 3 status per requirement (attestation
 # plus these facts) is computed by nist_800_171_main.rego (package nist_800_171.main).
 # Family: 03.04 Configuration Management — Protecting Controlled Unclassified Information (CUI)
 
@@ -105,7 +107,8 @@ nonessential_services_restricted if {
 	input.nist_800_171.configuration_management.nonessential.programs_restricted == true
 }
 
-# 03.04.08 Authorized Software – Allow by Exception (Rev 2 3.4.8): Apply deny-by-exception (blacklisting) policy to prevent use of unauthorized software
+# SUPERSEDED, decides no Rev 3 requirement (Rev 2 3.4.8; 03.04.08 is decided by authorized_software_allow_by_exception
+#         below; a blacklist is the opposite of the Rev 3 deny-all, allow-by-exception policy): Apply deny-by-exception (blacklisting) policy to prevent use of unauthorized software
 default deny_by_exception_policy := false
 
 deny_by_exception_policy if {
@@ -121,6 +124,19 @@ user_installed_software_controlled if {
 	input.nist_800_171.configuration_management.user_software.installation_restricted == true
 	input.nist_800_171.configuration_management.user_software.monitoring_implemented == true
 	input.nist_800_171.configuration_management.user_software.policy_documented == true
+}
+
+# 03.04.08 Authorized Software – Allow by Exception (Rev 3; source control CM-7(5)): a. Identify software programs
+# authorized to execute on the system. b. Implement a deny-all, allow-by-exception policy for the execution of
+# authorized software programs on the system. c. Review and update the list of authorized software programs at the
+# organization-defined frequency. Facts under input.nist_800_171.configuration_management.authorized_software. A deny-by-exception (blacklist) fact is
+# not read here and cannot satisfy this requirement.
+default authorized_software_allow_by_exception := false
+
+authorized_software_allow_by_exception if {
+	input.nist_800_171.configuration_management.authorized_software.authorized_software_identified == true
+	input.nist_800_171.configuration_management.authorized_software.deny_all_allow_by_exception_implemented == true
+	input.nist_800_171.configuration_management.authorized_software.list_reviewed_and_updated == true
 }
 
 # Violations set
@@ -160,8 +176,8 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	not deny_by_exception_policy
-	msg := "NIST SP 800-171 03.04.08: A deny-by-exception policy must be implemented with an authorized software list and automated enforcement"
+	not authorized_software_allow_by_exception
+	msg := "NIST SP 800-171 03.04.08: fact check failed — Identify software programs authorized to execute on the system; implement a deny-all, allow-by-exception policy for the execution of authorized software programs on the system; review and update the list of authorized software programs"
 }
 
 # Compliance aggregation
@@ -176,6 +192,7 @@ compliance_report := {
 	"violations": violations,
 	"compliant": compliant,
 	"retired_rev2_checks": {"rev2_3.4.9_user_installed_software_controlled": user_installed_software_controlled},
+	"superseded_rev2_checks": {"rev2_3.4.8_deny_by_exception_policy": deny_by_exception_policy},
 	"controls": {
 		"03.04.01_baseline_configurations": baseline_configurations,
 		"03.04.02_security_configuration_settings": security_configuration_settings,
@@ -184,6 +201,7 @@ compliance_report := {
 		"03.04.05_change_access_restrictions": change_access_restrictions,
 		"03.04.06_least_functionality": least_functionality,
 		"03.04.06_nonessential_services_restricted": nonessential_services_restricted,
-		"03.04.08_deny_by_exception_policy": deny_by_exception_policy,
+		"03.04.08_nonessential_services_restricted": nonessential_services_restricted,
+		"03.04.08_authorized_software_allow_by_exception": authorized_software_allow_by_exception,
 	},
 }

@@ -29,11 +29,14 @@ import rego.v1
 # requirement that carries its Rev 2 slot. A Rev 2 slot withdrawn in Rev 3 with "Incorporated into"
 # is keyed to the incorporating requirement(s); one withdrawn as "Addressed by", recategorized as
 # NCO, technology-specific or for consistency with SP 800-53 is retired: its rule is kept for lineage
-# but it emits no violation and is not a Rev 3 control. Rev 3 status per requirement (attestation
+# but it emits no violation and is not a Rev 3 control. Where the Rev 3 requirement in a Rev 2 slot is a
+# different duty (audit 2026-12-14), the Rev 3 requirement has its own check written against the Rev 3
+# statements and the Rev 2 rule is marked SUPERSEDED: kept for lineage, it decides no Rev 3 requirement. Rev 3 status per requirement (attestation
 # plus these facts) is computed by nist_800_171_main.rego (package nist_800_171.main).
 # Family: 03.03 Audit and Accountability — Protecting Controlled Unclassified Information (CUI)
 
-# 03.03.01 Event Logging (Rev 2 3.3.1): Create and retain system audit logs and records to the extent needed to enable
+# 03.03.03 Audit Record Generation (Rev 2 3.3.1; re-keyed 2026-12-14: Rev 3 03.03.03 is "generate audit records ... retain
+#         audit records", the duty this rule tests; Rev 3 03.03.01 is the selection and review of event types): Create and retain system audit logs and records to the extent needed to enable
 #         monitoring, analysis, investigation, and reporting of unlawful or unauthorized
 #         system activity
 default audit_logs_created_retained := false
@@ -45,7 +48,7 @@ audit_logs_created_retained if {
 	input.nist_800_171.audit_accountability.audit_logs.covers_all_systems == true
 }
 
-# 03.03.02 Audit Record Content (Rev 2 3.3.2): Ensure that the actions of individual users can be uniquely traced to those users,
+# SUPERSEDED, decides no Rev 3 requirement (Rev 2 3.3.2; 03.03.02 is decided by audit_record_content below): Ensure that the actions of individual users can be uniquely traced to those users,
 #         so they can be held accountable for their actions
 default user_accountability := false
 
@@ -55,7 +58,8 @@ user_accountability if {
 	input.nist_800_171.audit_accountability.user_tracing.audit_trail_complete == true
 }
 
-# 03.03.03 Audit Record Generation (Rev 2 3.3.3): Review and update logged events
+# 03.03.01 Event Logging (Rev 2 3.3.3; re-keyed 2026-12-14: Rev 3 03.03.01 is "specify the event types selected for
+#         logging; review and update the event types", the duty this rule tests): Review and update logged events
 default logged_events_reviewed := false
 
 logged_events_reviewed if {
@@ -93,7 +97,8 @@ audit_reduction_reporting if {
 	input.nist_800_171.audit_accountability.reduction.on_demand_analysis == true
 }
 
-# 03.03.07 Time Stamps (Rev 2 3.3.7): Provide a system capability that compares and synchronizes internal system clocks
+# SUPERSEDED, decides no Rev 3 requirement (Rev 2 3.3.7; 03.03.07 is decided by audit_time_stamps below; Rev 3 does not
+#         require synchronization with an authoritative source): Provide a system capability that compares and synchronizes internal system clocks
 #         with an authoritative source to generate time stamps for audit records
 default time_synchronization := false
 
@@ -122,20 +127,48 @@ audit_management_limited if {
 	input.nist_800_171.audit_accountability.audit_management.separation_of_duties == true
 }
 
+# 03.03.02 Audit Record Content (Rev 3; source control AU-3): a. Include the following content in audit records:
+# what type of event occurred, when, where, the source of the event, the outcome of the event, and the identity
+# of the individuals, subjects, objects, or entities associated with the event. b. Provide additional information
+# for audit records as needed. Facts under input.nist_800_171.audit_accountability.record_content.
+default audit_record_content := false
+
+audit_record_content if {
+	input.nist_800_171.audit_accountability.record_content.event_type_recorded == true
+	input.nist_800_171.audit_accountability.record_content.event_time_recorded == true
+	input.nist_800_171.audit_accountability.record_content.event_location_recorded == true
+	input.nist_800_171.audit_accountability.record_content.event_source_recorded == true
+	input.nist_800_171.audit_accountability.record_content.event_outcome_recorded == true
+	input.nist_800_171.audit_accountability.record_content.identity_recorded == true
+	input.nist_800_171.audit_accountability.record_content.additional_information_provided == true
+}
+
+# 03.03.07 Time Stamps (Rev 3; source control AU-8): a. Use internal system clocks to generate time stamps for
+# audit records. b. Record time stamps that meet the organization-defined granularity of time measurement and
+# that use UTC, have a fixed local time offset from UTC, or include the local time offset as part of the time
+# stamp. Facts under input.nist_800_171.audit_accountability.time_stamps.
+default audit_time_stamps := false
+
+audit_time_stamps if {
+	input.nist_800_171.audit_accountability.time_stamps.internal_clocks_used == true
+	input.nist_800_171.audit_accountability.time_stamps.granularity_meets_defined == true
+	input.nist_800_171.audit_accountability.time_stamps.utc_or_offset_recorded == true
+}
+
 # Violations set
 violations contains msg if {
-	not audit_logs_created_retained
-	msg := "NIST SP 800-171 03.03.01: System audit logs must be created and retained (minimum 90 days) to support monitoring and investigation"
-}
-
-violations contains msg if {
-	not user_accountability
-	msg := "NIST SP 800-171 03.03.02: Individual user actions must be uniquely traceable; shared accounts must be prohibited"
-}
-
-violations contains msg if {
 	not logged_events_reviewed
-	msg := "NIST SP 800-171 03.03.03: Logged events must be defined, periodically reviewed, and updated as needed"
+	msg := "NIST SP 800-171 03.03.01: fact check failed — Specify the event types selected for logging within the system; review and update the event types selected for logging"
+}
+
+violations contains msg if {
+	not audit_record_content
+	msg := "NIST SP 800-171 03.03.02: fact check failed — Include the following content in audit records: what type of event occurred, when the event occurred, where the event occurred, source of the event, outcome of the event, identity of the individuals, subjects, objects, or entities associated with the event; provide additional information for audit records as needed"
+}
+
+violations contains msg if {
+	not audit_logs_created_retained
+	msg := "NIST SP 800-171 03.03.03: fact check failed — Generate audit records for the selected event types and audit record content on every system; retain audit records for a time period consistent with the records retention policy (this check requires at least 90 days)"
 }
 
 violations contains msg if {
@@ -154,8 +187,8 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	not time_synchronization
-	msg := "NIST SP 800-171 03.03.07: All system clocks must be synchronized with an authoritative NTP source for accurate audit timestamps"
+	not audit_time_stamps
+	msg := "NIST SP 800-171 03.03.07: fact check failed — Use internal system clocks to generate time stamps for audit records; record time stamps that meet the organization-defined granularity of time measurement and that use Coordinated Universal Time (UTC), have a fixed local time offset from UTC, or include the local time offset as part of the time stamp"
 }
 
 violations contains msg if {
@@ -179,14 +212,18 @@ compliance_report := {
 	"total_controls": 8,
 	"violations": violations,
 	"compliant": compliant,
+	"superseded_rev2_checks": {
+		"rev2_3.3.2_user_accountability": user_accountability,
+		"rev2_3.3.7_time_synchronization": time_synchronization,
+	},
 	"controls": {
-		"03.03.01_audit_logs_created_retained": audit_logs_created_retained,
-		"03.03.02_user_accountability": user_accountability,
-		"03.03.03_logged_events_reviewed": logged_events_reviewed,
+		"03.03.01_logged_events_reviewed": logged_events_reviewed,
+		"03.03.02_audit_record_content": audit_record_content,
+		"03.03.03_audit_logs_created_retained": audit_logs_created_retained,
 		"03.03.04_audit_failure_alerting": audit_failure_alerting,
 		"03.03.05_audit_correlation": audit_correlation,
 		"03.03.06_audit_reduction_reporting": audit_reduction_reporting,
-		"03.03.07_time_synchronization": time_synchronization,
+		"03.03.07_audit_time_stamps": audit_time_stamps,
 		"03.03.08_audit_protection": audit_protection,
 		"03.03.08_audit_management_limited": audit_management_limited,
 	},

@@ -115,16 +115,16 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("IAM-14: Single sign-on (SSO) not implemented for cloud applications to centralize access management", ["sso", "sso_implemented"])
+	msg := _finding("LIB-SSO: Single sign-on (SSO) not implemented for cloud applications to centralize access management", ["sso", "sso_implemented"])
 }
 
 violations contains msg if {
 	_fact(["sso", "sso_implemented"]) == true
-	msg := _finding("IAM-14: SSO not federated with enterprise identity provider — applications must authenticate through central IdP", ["sso", "sso_uses_federated_identity"])
+	msg := _finding("LIB-SSO: SSO not federated with enterprise identity provider — applications must authenticate through central IdP", ["sso", "sso_uses_federated_identity"])
 }
 
 violations contains msg if {
-	msg := _finding("IAM-14: SSO session timeout not configured — idle sessions must expire after defined period of inactivity", ["sso", "sso_session_timeout_configured"])
+	msg := _finding("LIB-SSO: SSO session timeout not configured — idle sessions must expire after defined period of inactivity", ["sso", "sso_session_timeout_configured"])
 }
 
 violations contains msg if {
@@ -140,7 +140,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("IAM-14: Managed identities or workload identity federation not preferred over static service account credentials", ["service_accounts", "managed_identities_preferred"])
+	msg := _finding("LIB-MANAGED-ID: Managed identities or workload identity federation not preferred over static service account credentials", ["service_accounts", "managed_identities_preferred"])
 }
 
 violations contains msg if {
@@ -208,15 +208,15 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	msg := _finding("IAM-14: Account lockout policy not configured — repeated failed authentication attempts must lock accounts", ["account_lockout", "lockout_policy_configured"])
+	msg := _finding("LIB-LOCKOUT: Account lockout policy not configured — repeated failed authentication attempts must lock accounts", ["account_lockout", "lockout_policy_configured"])
 }
 
 violations contains msg if {
-	msg := _finding("IAM-14: Account lockout threshold too high — maximum failed attempts before lockout must be set to 10 or fewer", ["account_lockout", "lockout_threshold_appropriate"])
+	msg := _finding("LIB-LOCKOUT: Account lockout threshold too high — maximum failed attempts before lockout must be set to 10 or fewer", ["account_lockout", "lockout_threshold_appropriate"])
 }
 
 violations contains msg if {
-	msg := _finding("IAM-14: Federated identity not implemented — cloud access must authenticate through enterprise directory", ["federated_identity", "federation_implemented"])
+	msg := _finding("LIB-FED: Federated identity not implemented — cloud access must authenticate through enterprise directory", ["federated_identity", "federation_implemented"])
 }
 
 violations contains msg if {
@@ -245,10 +245,16 @@ compliant if count(violations) == 0
 # both: violations lists one finding per failed check, failed_controls counts the controls they belong to.
 _control_ids := ["IAM-01", "IAM-02", "IAM-03", "IAM-05", "IAM-06", "IAM-07", "IAM-08", "IAM-10", "IAM-13", "IAM-14", "IAM-15", "IAM-16", "IVS-06"]
 
-failed_control_ids := sort({id |
+# Findings under a LIB- id (single sign-on LIB-SSO, account lockout LIB-LOCKOUT, identity federation LIB-FED, managed identities LIB-MANAGED-ID) are
+# library checks, not CCM controls, and are listed apart: they take no part in the control counts.
+_finding_ids := {id |
 	some msg in violations
 	id := split(msg, ":")[0]
-})
+}
+
+failed_control_ids := sort({id | some id in _finding_ids; not startswith(id, "LIB-")})
+
+library_finding_ids := sort({id | some id in _finding_ids; startswith(id, "LIB-")})
 
 compliance_report := {
 	"domain": "IAM — Identity & Access Management",
@@ -258,6 +264,7 @@ compliance_report := {
 	"failed_controls": count(failed_control_ids),
 	"passed_controls": count(_control_ids) - count(failed_control_ids),
 	"failed_control_ids": failed_control_ids,
+	"library_finding_ids": library_finding_ids,
 	"checks_total": 48,
 	"violation_count": count(violations),
 	"violations": violations,

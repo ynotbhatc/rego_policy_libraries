@@ -683,9 +683,115 @@
    "description": "Read in nist_800_171_main.rego."
   },
   "nist_800_171": {
-   "description": "Read in nist_800_171_au.rego, nist_800_171_at.rego, nist_800_171_cm.rego, nist_800_171_ia.rego and 9 more.",
+   "description": "Read in cui_access_control.rego, nist_800_171_au.rego, nist_800_171_at.rego, nist_800_171_cm.rego and 10 more.",
    "type": "object",
    "properties": {
+    "access_control": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "access_enforcement": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "access_control_policies_applied": {
+         "description": "Read in cui_access_control.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "approved_authorizations_enforced": {
+         "description": "Read in cui_access_control.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "covers_cui_and_system_resources": {
+         "description": "Read in cui_access_control.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
+      "account_management": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "access_authorized_on_valid_authorization": {
+         "description": "Read in cui_access_control.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "account_lifecycle_per_policy": {
+         "description": "Read in cui_access_control.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "account_managers_notified": {
+         "description": "Read in cui_access_control.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "account_types_defined": {
+         "description": "Read in cui_access_control.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "account_use_monitored": {
+         "description": "Read in cui_access_control.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "accounts_disabled_when_required": {
+         "description": "Read in cui_access_control.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "logout_required": {
+         "description": "Read in cui_access_control.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "users_roles_privileges_specified": {
+         "description": "Read in cui_access_control.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      }
+     }
+    },
     "audit_accountability": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
@@ -870,6 +976,68 @@
         }
        }
       },
+      "record_content": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "additional_information_provided": {
+         "description": "Read in nist_800_171_au.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "event_location_recorded": {
+         "description": "Read in nist_800_171_au.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "event_outcome_recorded": {
+         "description": "Read in nist_800_171_au.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "event_source_recorded": {
+         "description": "Read in nist_800_171_au.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "event_time_recorded": {
+         "description": "Read in nist_800_171_au.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "event_type_recorded": {
+         "description": "Read in nist_800_171_au.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "identity_recorded": {
+         "description": "Read in nist_800_171_au.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
       "reduction": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
@@ -891,6 +1059,36 @@
          ]
         },
         "report_generation": {
+         "description": "Read in nist_800_171_au.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
+      "time_stamps": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "granularity_meets_defined": {
+         "description": "Read in nist_800_171_au.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "internal_clocks_used": {
+         "description": "Read in nist_800_171_au.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "utc_or_offset_recorded": {
          "description": "Read in nist_800_171_au.rego.",
          "type": "boolean",
          "x-type-source": "fixture",
@@ -1078,6 +1276,36 @@
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
+      "authorized_software": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "authorized_software_identified": {
+         "description": "Read in nist_800_171_cm.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "deny_all_allow_by_exception_implemented": {
+         "description": "Read in nist_800_171_cm.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "list_reviewed_and_updated": {
+         "description": "Read in nist_800_171_cm.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
       "baselines": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
@@ -1416,6 +1644,36 @@
         }
        }
       },
+      "device_identification": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "device_types_defined": {
+         "description": "Read in nist_800_171_ia.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "devices_authenticated_before_connection": {
+         "description": "Read in nist_800_171_ia.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "devices_uniquely_identified": {
+         "description": "Read in nist_800_171_ia.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
       "feedback": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
@@ -1467,6 +1725,44 @@
          ]
         },
         "users_identified": {
+         "description": "Read in nist_800_171_ia.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
+      "identifier_assignment": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "assignment_authorized": {
+         "description": "Read in nist_800_171_ia.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "identifiers_selected_and_assigned": {
+         "description": "Read in nist_800_171_ia.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "individual_status_identified": {
+         "description": "Read in nist_800_171_ia.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "reuse_prevented": {
          "description": "Read in nist_800_171_ia.rego.",
          "type": "boolean",
          "x-type-source": "fixture",
@@ -1699,6 +1995,44 @@
          ]
         },
         "secure_delivery": {
+         "description": "Read in nist_800_171_ia.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
+      },
+      "user_identification": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "processes_associated_with_users": {
+         "description": "Read in nist_800_171_ia.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "reauthentication_enforced": {
+         "description": "Read in nist_800_171_ia.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "users_authenticated": {
+         "description": "Read in nist_800_171_ia.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "users_uniquely_identified": {
          "description": "Read in nist_800_171_ia.rego.",
          "type": "boolean",
          "x-type-source": "fixture",
@@ -3915,6 +4249,20 @@
   "cui_access.wireless_protection.encryption_implemented",
   "findings",
   "nist_800_171",
+  "nist_800_171.access_control",
+  "nist_800_171.access_control.access_enforcement",
+  "nist_800_171.access_control.access_enforcement.access_control_policies_applied",
+  "nist_800_171.access_control.access_enforcement.approved_authorizations_enforced",
+  "nist_800_171.access_control.access_enforcement.covers_cui_and_system_resources",
+  "nist_800_171.access_control.account_management",
+  "nist_800_171.access_control.account_management.access_authorized_on_valid_authorization",
+  "nist_800_171.access_control.account_management.account_lifecycle_per_policy",
+  "nist_800_171.access_control.account_management.account_managers_notified",
+  "nist_800_171.access_control.account_management.account_types_defined",
+  "nist_800_171.access_control.account_management.account_use_monitored",
+  "nist_800_171.access_control.account_management.accounts_disabled_when_required",
+  "nist_800_171.access_control.account_management.logout_required",
+  "nist_800_171.access_control.account_management.users_roles_privileges_specified",
   "nist_800_171.audit_accountability",
   "nist_800_171.audit_accountability.audit_logs",
   "nist_800_171.audit_accountability.audit_logs.covers_all_systems",
@@ -3940,10 +4288,22 @@
   "nist_800_171.audit_accountability.failure_alerting.alerts_configured",
   "nist_800_171.audit_accountability.failure_alerting.response_procedures_documented",
   "nist_800_171.audit_accountability.failure_alerting.responsible_personnel_notified",
+  "nist_800_171.audit_accountability.record_content",
+  "nist_800_171.audit_accountability.record_content.additional_information_provided",
+  "nist_800_171.audit_accountability.record_content.event_location_recorded",
+  "nist_800_171.audit_accountability.record_content.event_outcome_recorded",
+  "nist_800_171.audit_accountability.record_content.event_source_recorded",
+  "nist_800_171.audit_accountability.record_content.event_time_recorded",
+  "nist_800_171.audit_accountability.record_content.event_type_recorded",
+  "nist_800_171.audit_accountability.record_content.identity_recorded",
   "nist_800_171.audit_accountability.reduction",
   "nist_800_171.audit_accountability.reduction.on_demand_analysis",
   "nist_800_171.audit_accountability.reduction.reduction_capability",
   "nist_800_171.audit_accountability.reduction.report_generation",
+  "nist_800_171.audit_accountability.time_stamps",
+  "nist_800_171.audit_accountability.time_stamps.granularity_meets_defined",
+  "nist_800_171.audit_accountability.time_stamps.internal_clocks_used",
+  "nist_800_171.audit_accountability.time_stamps.utc_or_offset_recorded",
   "nist_800_171.audit_accountability.time_sync",
   "nist_800_171.audit_accountability.time_sync.all_systems_synchronized",
   "nist_800_171.audit_accountability.time_sync.authoritative_source",
@@ -3968,6 +4328,10 @@
   "nist_800_171.awareness_training.threat_training.reporting_procedures_covered",
   "nist_800_171.awareness_training.threat_training.social_engineering_covered",
   "nist_800_171.configuration_management",
+  "nist_800_171.configuration_management.authorized_software",
+  "nist_800_171.configuration_management.authorized_software.authorized_software_identified",
+  "nist_800_171.configuration_management.authorized_software.deny_all_allow_by_exception_implemented",
+  "nist_800_171.configuration_management.authorized_software.list_reviewed_and_updated",
   "nist_800_171.configuration_management.baselines",
   "nist_800_171.configuration_management.baselines.documented",
   "nist_800_171.configuration_management.baselines.includes_all_components",
@@ -4013,6 +4377,10 @@
   "nist_800_171.identification_authentication.authentication.all_entry_points_covered",
   "nist_800_171.identification_authentication.authentication.mechanism_documented",
   "nist_800_171.identification_authentication.authentication.required_before_access",
+  "nist_800_171.identification_authentication.device_identification",
+  "nist_800_171.identification_authentication.device_identification.device_types_defined",
+  "nist_800_171.identification_authentication.device_identification.devices_authenticated_before_connection",
+  "nist_800_171.identification_authentication.device_identification.devices_uniquely_identified",
   "nist_800_171.identification_authentication.feedback",
   "nist_800_171.identification_authentication.feedback.all_interfaces_covered",
   "nist_800_171.identification_authentication.feedback.no_hint_displayed",
@@ -4021,6 +4389,11 @@
   "nist_800_171.identification_authentication.identification.devices_identified",
   "nist_800_171.identification_authentication.identification.processes_identified",
   "nist_800_171.identification_authentication.identification.users_identified",
+  "nist_800_171.identification_authentication.identifier_assignment",
+  "nist_800_171.identification_authentication.identifier_assignment.assignment_authorized",
+  "nist_800_171.identification_authentication.identifier_assignment.identifiers_selected_and_assigned",
+  "nist_800_171.identification_authentication.identifier_assignment.individual_status_identified",
+  "nist_800_171.identification_authentication.identifier_assignment.reuse_prevented",
   "nist_800_171.identification_authentication.identifier_mgmt",
   "nist_800_171.identification_authentication.identifier_mgmt.disable_on_inactivity",
   "nist_800_171.identification_authentication.identifier_mgmt.inactivity_period_days",
@@ -4052,6 +4425,11 @@
   "nist_800_171.identification_authentication.temp_password.expiry_enforced",
   "nist_800_171.identification_authentication.temp_password.immediate_change_required",
   "nist_800_171.identification_authentication.temp_password.secure_delivery",
+  "nist_800_171.identification_authentication.user_identification",
+  "nist_800_171.identification_authentication.user_identification.processes_associated_with_users",
+  "nist_800_171.identification_authentication.user_identification.reauthentication_enforced",
+  "nist_800_171.identification_authentication.user_identification.users_authenticated",
+  "nist_800_171.identification_authentication.user_identification.users_uniquely_identified",
   "nist_800_171.incident_response",
   "nist_800_171.incident_response.handling",
   "nist_800_171.incident_response.handling.analysis_procedures",

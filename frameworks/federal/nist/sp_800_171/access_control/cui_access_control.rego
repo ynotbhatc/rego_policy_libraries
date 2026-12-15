@@ -29,11 +29,56 @@ import rego.v1
 # requirement that carries its Rev 2 slot. A Rev 2 slot withdrawn in Rev 3 with "Incorporated into"
 # is keyed to the incorporating requirement(s); one withdrawn as "Addressed by", recategorized as
 # NCO, technology-specific or for consistency with SP 800-53 is retired: its rule is kept for lineage
-# but it emits no violation and is not a Rev 3 control. Rev 3 status per requirement (attestation
+# but it emits no violation and is not a Rev 3 control. Where the Rev 3 requirement in a Rev 2 slot is a
+# different duty (audit 2026-12-14), the Rev 3 requirement has its own check written against the Rev 3
+# statements and the Rev 2 rule is marked SUPERSEDED: kept for lineage, it decides no Rev 3 requirement. Rev 3 status per requirement (attestation
 # plus these facts) is computed by nist_800_171_main.rego (package nist_800_171.main).
 # Protecting Controlled Unclassified Information (CUI)
 
-# 03.01.01 Account Management (Rev 2 3.1.1): Limit system access to authorized users, processes acting on behalf of authorized users, and devices
+# 03.01.01 Account Management (Rev 3 statements a-h; source control AC-2). Written against the Rev 3
+# requirement, one fact per lettered statement, under input.nist_800_171.access_control.account_management:
+#   account_types_defined                    a. Define the types of system accounts allowed and prohibited.
+#   account_lifecycle_per_policy             b. Create, enable, modify, disable, and remove system accounts in
+#                                               accordance with policy, procedures, prerequisites, and criteria.
+#   users_roles_privileges_specified         c. Specify authorized users, group and role membership, and access
+#                                               authorizations (privileges) for each account.
+#   access_authorized_on_valid_authorization d. Authorize access based on a valid access authorization and
+#                                               intended system usage.
+#   account_use_monitored                    e. Monitor the use of system accounts.
+#   accounts_disabled_when_required          f. Disable accounts that are expired, inactive for the defined period,
+#                                               no longer associated with a user, in violation of policy, or whose
+#                                               holder presents significant risk.
+#   account_managers_notified                g. Notify account managers and designated personnel within the defined
+#                                               periods (no longer required, terminated or transferred, need changes).
+#   logout_required                          h. Require users to log out after the defined period of expected
+#                                               inactivity or in the defined circumstances.
+default account_management := false
+
+account_management if {
+	input.nist_800_171.access_control.account_management.account_types_defined == true
+	input.nist_800_171.access_control.account_management.account_lifecycle_per_policy == true
+	input.nist_800_171.access_control.account_management.users_roles_privileges_specified == true
+	input.nist_800_171.access_control.account_management.access_authorized_on_valid_authorization == true
+	input.nist_800_171.access_control.account_management.account_use_monitored == true
+	input.nist_800_171.access_control.account_management.accounts_disabled_when_required == true
+	input.nist_800_171.access_control.account_management.account_managers_notified == true
+	input.nist_800_171.access_control.account_management.logout_required == true
+}
+
+# 03.01.02 Access Enforcement (Rev 3; source control AC-3): Enforce approved authorizations for logical access to
+# CUI and system resources in accordance with applicable access control policies. Facts under
+# input.nist_800_171.access_control.access_enforcement.
+default access_enforcement := false
+
+access_enforcement if {
+	input.nist_800_171.access_control.access_enforcement.approved_authorizations_enforced == true
+	input.nist_800_171.access_control.access_enforcement.covers_cui_and_system_resources == true
+	input.nist_800_171.access_control.access_enforcement.access_control_policies_applied == true
+}
+
+# SUPERSEDED, decides no Rev 3 requirement (Rev 2 3.1.1): Limit system access to authorized users, processes acting on behalf of authorized users, and devices.
+# Rev 3 03.01.01 is Account Management, a different duty (NIST change analysis: significant change); the rule is
+# kept for lineage and for the legacy Rev 2-shaped aggregate below.
 default authorized_access_only := false
 
 authorized_access_only if {
@@ -42,7 +87,7 @@ authorized_access_only if {
 	input.cui_access.user_authorization.device_authorization == true
 }
 
-# 03.01.02 Access Enforcement (Rev 2 3.1.2): Limit system access to the types of transactions and functions that authorized users are permitted to execute
+# SUPERSEDED, decides no Rev 3 requirement (Rev 2 3.1.2; 03.01.02 is decided by access_enforcement above): Limit system access to the types of transactions and functions that authorized users are permitted to execute
 default transaction_function_limits := false
 
 transaction_function_limits if {
@@ -293,13 +338,13 @@ nist_sp800_171_ac_compliance := {
 # Violations — one per fact check, keyed to its Rev 3 requirement (retired checks emit none)
 
 violations contains msg if {
-	not authorized_access_only
-	msg := "NIST SP 800-171 03.01.01: fact check failed — Limit system access to authorized users, processes acting on behalf of authorized users, and devices"
+	not account_management
+	msg := "NIST SP 800-171 03.01.01: fact check failed — Account Management: define the types of system accounts allowed and prohibited; create, enable, modify, disable, and remove system accounts in accordance with policy; specify authorized users, group and role membership, and access authorizations for each account; authorize access based on a valid access authorization and intended system usage; monitor the use of system accounts; disable accounts when required; notify account managers; require that users log out after the defined period of expected inactivity"
 }
 
 violations contains msg if {
-	not transaction_function_limits
-	msg := "NIST SP 800-171 03.01.02: fact check failed — Limit system access to the types of transactions and functions that authorized users are permitted to execute"
+	not access_enforcement
+	msg := "NIST SP 800-171 03.01.02: fact check failed — Enforce approved authorizations for logical access to CUI and system resources in accordance with applicable access control policies"
 }
 
 violations contains msg if {
@@ -408,9 +453,13 @@ compliance_report := {
 	"violations": violations,
 	"compliant": compliant,
 	"retired_rev2_checks": {"rev2_3.1.13_remote_access_encryption": remote_access_encryption},
+	"superseded_rev2_checks": {
+		"rev2_3.1.1_authorized_access_only": authorized_access_only,
+		"rev2_3.1.2_transaction_function_limits": transaction_function_limits,
+	},
 	"controls": {
-		"03.01.01_authorized_access_only": authorized_access_only,
-		"03.01.02_transaction_function_limits": transaction_function_limits,
+		"03.01.01_account_management": account_management,
+		"03.01.02_access_enforcement": access_enforcement,
 		"03.01.03_cui_flow_control": cui_flow_control,
 		"03.01.04_duty_separation": duty_separation,
 		"03.01.05_least_privilege_implementation": least_privilege_implementation,

@@ -28,25 +28,29 @@ import rego.v1
 #   RTS (EU) 2025/532  — ICT subcontracting (in force 2025-07-22)
 #   RTS (EU) 2025/1190 — threat-led penetration testing (applicable 2025-07-08)
 # and one evidence module:
-#   dora.crypto_inventory — three checks that read the PQC readiness module's cryptographic inventory
-#                        (input.pqc.*) as evidence for Regulation Arts 7, 8(4), 8(6), 9(4)(d) and
-#                        RTS (EU) 2024/1774 Arts 6 and 7 (dora_crypto_inventory.rego)
+#   dora.crypto_inventory — three OPTIONAL checks that read the PQC readiness module's cryptographic inventory
+#                        (input.pqc.*) as evidence for Regulation Arts 8(4), 8(6), toward Art.9(4)(d) and
+#                        RTS (EU) 2024/1774 Arts 6(1)-(3), 7(1)-(2), and for RTS Art.6(4) (dora_crypto_inventory.rego).
+#                        They run only when input.pqc is supplied; otherwise they are not evaluated (below)
 #
 # Counts (the report total is computed from what was evaluated for this entity, not a fixed number):
 #   total_controls   = Level-1 checks in this file
 #                      + RTS 2025/532 checks + RTS 2025/1190 checks
-#                      + the three cryptographic inventory evidence checks
+#                      + the three cryptographic inventory evidence checks (counted in the total, but when
+#                        input.pqc is absent they are not applicable: in not_applicable_controls and
+#                        not_evaluated, neither passed nor failed)
 #                      + the RTS 2024/1774 rows that apply to this entity: ONE title (II or III, by
 #                        input.dora.rts.simplified_framework) and, in Title II, the rows its declared roles open.
 #                      The two titles are alternatives, so the 308 rows the RTS module carries are never all
 #                      evaluated for one entity; 308 is reported as rows_carried, not as controls.
 #   failed_controls  = the checks among those that did not pass (computed, never clamped)
-#   passed_controls  = total_controls - failed_controls, so passed + failed == total on every input
+#   passed_controls  = total_controls - failed_controls - not_applicable_controls, so
+#                      passed + failed + not applicable == total on every input
 #   input_contract_violations = RTS 2024/1774 input-contract findings (gate or role undeclared, obligations
 #                      container missing, unknown id). They are findings, not controls: they make the report
 #                      non-compliant and are in violations / violation_count, but not in total or failed.
 #                      So violation_count == failed_controls + input_contract_violations.
-#   compliance_score = floor(100 * passed / total); 100 only when every evaluated check passed.
+#   compliance_score = floor(100 * passed / (total - not applicable)); 100 only when every evaluated check passed.
 #
 # A Level-1 check passes only on boolean true. Absent, null, a string ("true", "yes") or a number is not
 # evidence and fails. A check is one `violations contains` rule with its own message, so one Level-1
@@ -327,14 +331,17 @@ total_controls := (((level1_total + _rts_532.total_controls) + _rts_1190.total_c
 
 failed_controls := (((level1_failed + _rts_532.failed_controls) + _rts_1190.failed_controls) + _rts_1774.failed_controls) + _crypto.failed_controls
 
-passed_controls := total_controls - failed_controls
+not_applicable_controls := _crypto.not_applicable_controls
 
-compliance_score := floor((passed_controls * 100) / total_controls)
+passed_controls := (total_controls - failed_controls) - not_applicable_controls
+
+compliance_score := floor((passed_controls * 100) / (total_controls - not_applicable_controls))
 
 _counts(r) := {
 	"total_controls": r.total_controls,
 	"failed_controls": r.failed_controls,
 	"passed_controls": r.passed_controls,
+	"not_applicable_controls": object.get(r, "not_applicable_controls", 0),
 }
 
 # ── Compliance Report ────────────────────────────────────────────────────────
@@ -364,6 +371,8 @@ compliance_report := {
 	"total_controls": total_controls,
 	"passed_controls": passed_controls,
 	"failed_controls": failed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"not_evaluated": _crypto.not_evaluated,
 	"compliance_score": compliance_score,
 	"input_contract_violations": _rts_1774.input_contract_violations,
 	"control_summary": {
