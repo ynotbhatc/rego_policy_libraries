@@ -25,9 +25,13 @@ import rego.v1
 # value is compared with it. Either one missing, or not a number, is a finding.
 # is_number guards every comparison: OPA orders null below numbers and strings
 # above them.
+# An organisation-defined value of zero or less is not a period, frequency or
+# count: it would make an "at least" check pass on anything and stands for
+# "never" or "no limit" on most platforms, so it is treated as not supplied.
 _odp(name) := v if {
 	v := input.org_defined[name]
 	is_number(v)
+	v > 0
 }
 
 _actual(path) := v if {
@@ -35,7 +39,19 @@ _actual(path) := v if {
 	is_number(v)
 }
 
-_at_most(path, name) if _actual(path) <= _odp(name)
+# _at_most is for intervals, timeouts and inactivity periods: an observed value
+# of zero or less means "never" or "disabled" and does not pass.
+# _elapsed_at_most is for time already elapsed (days since a review, days taken
+# to remediate), where zero is a real value and only a negative one is refused.
+_at_most(path, name) if {
+	_actual(path) > 0
+	_actual(path) <= _odp(name)
+}
+
+_elapsed_at_most(path, name) if {
+	_actual(path) >= 0
+	_actual(path) <= _odp(name)
+}
 
 _at_least(path, name) if _actual(path) >= _odp(name)
 
@@ -66,12 +82,17 @@ violation_3_11_1 contains msg if {
 	msg := concat("", [finding, _ev_input("risk.risk_assessment_conducted")])
 }
 
-violation_3_11_1 contains "3.11.1: evidence missing - input.org_defined.risk_assessment_interval_days (organisation-defined value, NIST SP 800-171A 3.11.1[a]) not supplied or not a number" if {
+violation_3_11_1 contains "3.11.1: evidence missing - input.org_defined.risk_assessment_interval_days (organisation-defined value, NIST SP 800-171A 3.11.1[a]) not supplied or not a number above zero" if {
 	not _odp("risk_assessment_interval_days")
 }
 
 violation_3_11_1 contains "3.11.1: evidence missing - input.risk.risk_assessment_frequency_days not collected or not a number" if {
 	not _actual(["risk", "risk_assessment_frequency_days"])
+}
+
+violation_3_11_1 contains msg if {
+	_actual(["risk", "risk_assessment_frequency_days"]) <= 0
+	msg := sprintf("3.11.1: input.risk.risk_assessment_frequency_days is %v; zero or less means never or disabled, not a period, and does not pass", [_actual(["risk", "risk_assessment_frequency_days"])])
 }
 
 violation_3_11_1 contains msg if {
@@ -109,12 +130,17 @@ violation_3_11_2 contains msg if {
 	msg := concat("", [finding, _ev_input("risk.vulnerability_scanning_enabled")])
 }
 
-violation_3_11_2 contains "3.11.2: evidence missing - input.org_defined.vulnerability_scan_interval_days (organisation-defined value, NIST SP 800-171A 3.11.2[a]) not supplied or not a number" if {
+violation_3_11_2 contains "3.11.2: evidence missing - input.org_defined.vulnerability_scan_interval_days (organisation-defined value, NIST SP 800-171A 3.11.2[a]) not supplied or not a number above zero" if {
 	not _odp("vulnerability_scan_interval_days")
 }
 
 violation_3_11_2 contains "3.11.2: evidence missing - input.risk.scan_frequency_days not collected or not a number" if {
 	not _actual(["risk", "scan_frequency_days"])
+}
+
+violation_3_11_2 contains msg if {
+	_actual(["risk", "scan_frequency_days"]) <= 0
+	msg := sprintf("3.11.2: input.risk.scan_frequency_days is %v; zero or less means never or disabled, not a period, and does not pass", [_actual(["risk", "scan_frequency_days"])])
 }
 
 violation_3_11_2 contains msg if {
@@ -144,8 +170,8 @@ default compliant_3_11_3 := false
 
 compliant_3_11_3 if {
 	input.risk.vuln_remediation_policy == true
-	_at_most(["risk", "critical_vuln_remediation_days"], "critical_vulnerability_remediation_days")
-	_at_most(["risk", "high_vuln_remediation_days"], "high_vulnerability_remediation_days")
+	_elapsed_at_most(["risk", "critical_vuln_remediation_days"], "critical_vulnerability_remediation_days")
+	_elapsed_at_most(["risk", "high_vuln_remediation_days"], "high_vulnerability_remediation_days")
 	input.risk.remediation_tracked == true
 }
 
@@ -155,7 +181,7 @@ violation_3_11_3 contains msg if {
 	msg := concat("", [finding, _ev_input("risk.vuln_remediation_policy")])
 }
 
-violation_3_11_3 contains "3.11.3: evidence missing - input.org_defined.critical_vulnerability_remediation_days (organisation-defined value, NIST SP 800-171A (R2 3.11.3: in accordance with risk assessments)) not supplied or not a number" if {
+violation_3_11_3 contains "3.11.3: evidence missing - input.org_defined.critical_vulnerability_remediation_days (organisation-defined value, NIST SP 800-171A (R2 3.11.3: in accordance with risk assessments)) not supplied or not a number above zero" if {
 	not _odp("critical_vulnerability_remediation_days")
 }
 
@@ -164,16 +190,26 @@ violation_3_11_3 contains "3.11.3: evidence missing - input.risk.critical_vuln_r
 }
 
 violation_3_11_3 contains msg if {
+	_actual(["risk", "critical_vuln_remediation_days"]) < 0
+	msg := sprintf("3.11.3: input.risk.critical_vuln_remediation_days is %v; a negative number of days is not a measurement and does not pass", [_actual(["risk", "critical_vuln_remediation_days"])])
+}
+
+violation_3_11_3 contains msg if {
 	_actual(["risk", "critical_vuln_remediation_days"]) > _odp("critical_vulnerability_remediation_days")
 	msg := sprintf("3.11.3: critical vulnerabilities remediated within %v days, beyond the organisation's risk-based %v days", [_actual(["risk", "critical_vuln_remediation_days"]), _odp("critical_vulnerability_remediation_days")])
 }
 
-violation_3_11_3 contains "3.11.3: evidence missing - input.org_defined.high_vulnerability_remediation_days (organisation-defined value, NIST SP 800-171A (R2 3.11.3: in accordance with risk assessments)) not supplied or not a number" if {
+violation_3_11_3 contains "3.11.3: evidence missing - input.org_defined.high_vulnerability_remediation_days (organisation-defined value, NIST SP 800-171A (R2 3.11.3: in accordance with risk assessments)) not supplied or not a number above zero" if {
 	not _odp("high_vulnerability_remediation_days")
 }
 
 violation_3_11_3 contains "3.11.3: evidence missing - input.risk.high_vuln_remediation_days not collected or not a number" if {
 	not _actual(["risk", "high_vuln_remediation_days"])
+}
+
+violation_3_11_3 contains msg if {
+	_actual(["risk", "high_vuln_remediation_days"]) < 0
+	msg := sprintf("3.11.3: input.risk.high_vuln_remediation_days is %v; a negative number of days is not a measurement and does not pass", [_actual(["risk", "high_vuln_remediation_days"])])
 }
 
 violation_3_11_3 contains msg if {

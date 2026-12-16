@@ -248,6 +248,31 @@ violation_l2_ac_1_10 contains msg if {
 	msg := "CMMC AC.L2-3.1.10: evidence missing - input.org_defined.session_lock_minutes (organisation-defined period of inactivity, NIST SP 800-171A 3.1.10[a]) not supplied or not a number."
 }
 
+# A lock timeout of zero or less means "never lock" on most platforms, and an
+# organisation-defined period of zero or less is not a period: neither passes
+# (threshold review 2026-12-04: the comparison below had no lower bound).
+violation_l2_ac_1_10 contains msg if {
+	is_number(input.cmmc_level)
+	input.cmmc_level >= 2
+	is_number(input.session.lock_timeout_minutes)
+	input.session.lock_timeout_minutes <= 0
+	msg := sprintf(
+		"CMMC AC.L2-3.1.10: Session lock timeout is %v minutes; zero or less means the session never locks, so session lock after a period of inactivity is not shown.",
+		[input.session.lock_timeout_minutes],
+	)
+}
+
+violation_l2_ac_1_10 contains msg if {
+	is_number(input.cmmc_level)
+	input.cmmc_level >= 2
+	is_number(input.org_defined.session_lock_minutes)
+	input.org_defined.session_lock_minutes <= 0
+	msg := sprintf(
+		"CMMC AC.L2-3.1.10: input.org_defined.session_lock_minutes is %v; the organisation-defined period of inactivity (NIST SP 800-171A 3.1.10[a]) must be above zero.",
+		[input.org_defined.session_lock_minutes],
+	)
+}
+
 violation_l2_ac_1_10 contains msg if {
 	is_number(input.cmmc_level)
 	input.cmmc_level >= 2

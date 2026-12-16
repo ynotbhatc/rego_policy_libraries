@@ -58,7 +58,9 @@ incident_tracking_reporting if {
 }
 
 # 03.06.03 Incident Response Testing (Rev 2 3.6.3): Test the organizational incident response capability (tabletop exercise or live drill)
-#         at least annually
+#         Rev 3 03.06.03: "Test the effectiveness of the incident response capability [Assignment:
+#         organization-defined frequency]." The fact tested_annually keeps its historical name; it attests that
+#         the capability is tested at the organization-defined frequency.
 default incident_response_testing := false
 
 incident_response_testing if {
@@ -81,7 +83,7 @@ violations contains msg if {
 
 violations contains msg if {
 	not incident_response_testing
-	msg := "NIST SP 800-171 03.06.03: Incident response capability must be tested at least annually with results reviewed and lessons incorporated"
+	msg := "NIST SP 800-171 03.06.03: Incident response capability must be tested at the organization-defined frequency (03.06.03 names no interval), with results reviewed and lessons incorporated"
 }
 
 # Compliance aggregation

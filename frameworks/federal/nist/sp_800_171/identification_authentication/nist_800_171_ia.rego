@@ -80,6 +80,7 @@ default identifier_management := false
 
 identifier_management if {
 	is_number(input.nist_800_171.identification_authentication.identifier_mgmt.inactivity_period_days)
+	input.nist_800_171.identification_authentication.identifier_mgmt.inactivity_period_days > 0
 	input.nist_800_171.identification_authentication.identifier_mgmt.inactivity_period_days <= 35
 	input.nist_800_171.identification_authentication.identifier_mgmt.disable_on_inactivity == true
 	input.nist_800_171.identification_authentication.identifier_mgmt.unique_identifiers == true
@@ -94,12 +95,44 @@ identifier_inactivity_disable if {
 	input.nist_800_171.identification_authentication.inactivity_disable.period_documented == true
 }
 
+# Organization-defined parameters (threshold review 2026-12-04). NIST SP 800-171 Rev 3 leaves these values to
+# the organization ("[Assignment: organization-defined ...]", SP 800-171A ODP statements "... is defined";
+# NIST CPRT export cited above). The organization's value is read from input.nist_800_171.org_defined.<name>.
+# When a name is absent, the library default below applies: it is the number this module compared against
+# before 2026-12-16 and is NOT a figure from SP 800-171. A value that is supplied but is not a number above
+# zero does not pass (0 and negative values stand for "never" or "no limit" on most platforms).
+_odp_defaults := {
+	"password_minimum_length": 12, # 03.05.07.f: "[Assignment: organization-defined composition and complexity rules]", A.03.05.07.ODP[02]
+}
+
+_odp_supplied(name) := object.get(input, ["nist_800_171", "org_defined", name], null)
+
+_odp(name) := _odp_defaults[name] if _odp_supplied(name) == null
+
+_odp(name) := v if {
+	v := _odp_supplied(name)
+	is_number(v)
+	v > 0
+}
+
+_odp_text(name) := sprintf("%v (library default, not a figure from SP 800-171; set input.nist_800_171.org_defined.%s)", [_odp_defaults[name], name]) if _odp_supplied(name) == null
+
+_odp_text(name) := sprintf("%v (organization-defined, input.nist_800_171.org_defined.%s)", [_odp(name), name]) if {
+	_odp_supplied(name) != null
+	_odp(name)
+}
+
+_odp_text(name) := sprintf("not usable: input.nist_800_171.org_defined.%s is %s, and it must be a number above zero", [name, json.marshal(_odp_supplied(name))]) if {
+	_odp_supplied(name) != null
+	not _odp(name)
+}
+
 # 03.05.07 Password Management (Rev 2 3.5.7): Enforce a minimum password complexity and change requirements for passwords
 default password_complexity := false
 
 password_complexity if {
 	is_number(input.nist_800_171.identification_authentication.password_complexity.minimum_length)
-	input.nist_800_171.identification_authentication.password_complexity.minimum_length >= 12
+	input.nist_800_171.identification_authentication.password_complexity.minimum_length >= _odp("password_minimum_length")
 	input.nist_800_171.identification_authentication.password_complexity.complexity_enforced == true
 	input.nist_800_171.identification_authentication.password_complexity.change_requirements_defined == true
 }
@@ -207,7 +240,7 @@ violations contains msg if {
 
 violations contains msg if {
 	not password_complexity
-	msg := "NIST SP 800-171 03.05.07: Password complexity must be enforced including minimum length of 12 characters and defined change requirements"
+	msg := sprintf("NIST SP 800-171 03.05.07: Password composition and complexity rules must be enforced. The rules are organization-defined (03.05.07.f names no length): this check needs a minimum length of at least %s characters, complexity enforced and change requirements defined", [_odp_text("password_minimum_length")])
 }
 
 violations contains msg if {

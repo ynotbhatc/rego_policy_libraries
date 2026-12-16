@@ -141,15 +141,54 @@ privileged_function_prevention if {
 	input.cui_access.privileged_prevention.monitoring_implemented == true
 }
 
+# Organization-defined parameters (threshold review 2026-12-04). NIST SP 800-171 Rev 3 leaves these values to
+# the organization ("[Assignment: organization-defined ...]", SP 800-171A ODP statements "... is defined";
+# NIST CPRT export cited above). The organization's value is read from input.nist_800_171.org_defined.<name>.
+# When a name is absent, the library default below applies: it is the number this module compared against
+# before 2026-12-16 and is NOT a figure from SP 800-171. A value that is supplied but is not a number above
+# zero does not pass (0 and negative values stand for "never" or "no limit" on most platforms).
+_odp_defaults := {
+	"max_unsuccessful_logon_attempts": 3, # 03.01.08.a, A.03.01.08.ODP[01]
+	"lockout_duration_minutes": 15, # 03.01.08.b, A.03.01.08.ODP[04]; compared with cui_access.logon_limits.lockout_duration
+	"device_lock_inactivity_seconds": 900, # 03.01.10.a, A.03.01.10.ODP[02]
+}
+
+_odp_supplied(name) := object.get(input, ["nist_800_171", "org_defined", name], null)
+
+_odp(name) := _odp_defaults[name] if _odp_supplied(name) == null
+
+_odp(name) := v if {
+	v := _odp_supplied(name)
+	is_number(v)
+	v > 0
+}
+
+_odp_text(name) := sprintf("%v (library default, not a figure from SP 800-171; set input.nist_800_171.org_defined.%s)", [_odp_defaults[name], name]) if _odp_supplied(name) == null
+
+_odp_text(name) := sprintf("%v (organization-defined, input.nist_800_171.org_defined.%s)", [_odp(name), name]) if {
+	_odp_supplied(name) != null
+	_odp(name)
+}
+
+_odp_text(name) := sprintf("not usable: input.nist_800_171.org_defined.%s is %s, and it must be a number above zero", [name, json.marshal(_odp_supplied(name))]) if {
+	_odp_supplied(name) != null
+	not _odp(name)
+}
+
 # 03.01.08 Unsuccessful Logon Attempts (Rev 2 3.1.8): Limit unsuccessful logon attempts
+# 03.01.08.a: "Enforce a limit of [Assignment: organization-defined number] consecutive invalid logon attempts by
+# a user during a [Assignment: organization-defined time period]." The number and the lock period are the
+# organization's (_odp: max_unsuccessful_logon_attempts, lockout_duration_minutes). A limit of zero or less is
+# "no limit" on most platforms and does not pass.
 default logon_attempt_limits := false
 
 logon_attempt_limits if {
 	is_number(input.cui_access.logon_limits.maximum_attempts)
-	input.cui_access.logon_limits.maximum_attempts <= 3
+	input.cui_access.logon_limits.maximum_attempts > 0
+	input.cui_access.logon_limits.maximum_attempts <= _odp("max_unsuccessful_logon_attempts")
 	input.cui_access.logon_limits.lockout_implemented == true
 	is_number(input.cui_access.logon_limits.lockout_duration)
-	input.cui_access.logon_limits.lockout_duration >= 15
+	input.cui_access.logon_limits.lockout_duration >= _odp("lockout_duration_minutes")
 }
 
 # 03.01.09 System Use Notification (Rev 2 3.1.9): Provide privacy and security notices consistent with applicable CUI rules
@@ -162,11 +201,15 @@ privacy_security_notices if {
 }
 
 # 03.01.10 Device Lock (Rev 2 3.1.10): Use session lock with pattern-hiding displays to prevent access and viewing of data after a period of inactivity
+# 03.01.10.a: "... initiating a device lock after [Assignment: organization-defined time period] of inactivity".
+# The period is the organization's (_odp: device_lock_inactivity_seconds). A timeout of zero or less is
+# "never lock" on most platforms and does not pass.
 default session_lock_implementation := false
 
 session_lock_implementation if {
 	is_number(input.cui_access.session_lock.inactivity_timeout)
-	input.cui_access.session_lock.inactivity_timeout <= 900 # 15 minutes
+	input.cui_access.session_lock.inactivity_timeout > 0
+	input.cui_access.session_lock.inactivity_timeout <= _odp("device_lock_inactivity_seconds")
 	input.cui_access.session_lock.pattern_hiding == true
 	input.cui_access.session_lock.authentication_required == true
 }
@@ -374,7 +417,7 @@ violations contains msg if {
 
 violations contains msg if {
 	not logon_attempt_limits
-	msg := "NIST SP 800-171 03.01.08: fact check failed — Limit unsuccessful logon attempts"
+	msg := sprintf("NIST SP 800-171 03.01.08: fact check failed — Limit unsuccessful logon attempts. The limit is organization-defined (03.01.08.a): this check needs a limit above zero and at most %s consecutive invalid attempts, lockout implemented, and a lockout of at least %s minutes", [_odp_text("max_unsuccessful_logon_attempts"), _odp_text("lockout_duration_minutes")])
 }
 
 violations contains msg if {
@@ -384,7 +427,7 @@ violations contains msg if {
 
 violations contains msg if {
 	not session_lock_implementation
-	msg := "NIST SP 800-171 03.01.10: fact check failed — Use session lock with pattern-hiding displays to prevent access and viewing of data after a period of inactivity"
+	msg := sprintf("NIST SP 800-171 03.01.10: fact check failed — Use session lock with pattern-hiding displays to prevent access and viewing of data after a period of inactivity. The period is organization-defined (03.01.10.a): this check needs an inactivity timeout above zero and at most %s seconds", [_odp_text("device_lock_inactivity_seconds")])
 }
 
 violations contains msg if {
